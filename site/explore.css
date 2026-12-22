@@ -27,4 +27,35 @@ nav{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
 nav label{border-inline:1px solid #90909055;width:clamp(210px,calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px),265px)}
 #status{left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;padding:.8em 1.35em;font-weight:500}
 @media(max-width:510px){:root{--edge:12px;--h:44px}header strong{display:none}header label{border:0}}
-@media(max-height:440px){:root{--edge:10px;--h:40px}#zoom{top:auto;bottom:var(--bottom);transform:none}}
+@media(max-height:440px){:root{--edge:10px;--h:44px}#zoom{top:auto;bottom:var(--bottom);transform:none}}
+#map{isolation:isolate}
+#map .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right)}
+#drive{display:grid;place-items:center;width:var(--h);height:var(--h);border-radius:17px;color:inherit}
+#drive:hover{background:#8882}
+#locate{top:calc(50% + 1.5 * var(--h) + 11px);right:var(--edge);width:var(--h);height:var(--h);justify-content:center}
+#locate svg{pointer-events:none;position:absolute;width:21px}
+#locate .maplibregl-ctrl{float:none;margin:0;box-shadow:none;overflow:hidden;border-radius:inherit;background:none}
+#locate button{width:var(--h);height:var(--h)}
+#locate button span{display:none}
+#locate:has(.maplibregl-ctrl-geolocate-active) svg{fill:var(--location);stroke:var(--location)}
+#locate:has(.maplibregl-ctrl-geolocate-background) svg{stroke:var(--location)}
+#locate:has(.maplibregl-ctrl-geolocate-waiting) svg{color:var(--location)}
+#locate:has(:disabled) svg{opacity:.48}
+.location{width:20px;height:20px;pointer-events:none}
+#notice{max-width:min(85vw,350px);padding:12px 17px;bottom:calc(var(--bottom) + var(--h) + 14px);
+  left:50%;transform:translateX(-50%);font-size:15px;text-align:center;pointer-events:none}
+:root{--location:#0a6ded;--bottom:calc(env(safe-area-inset-bottom) + 41px)}
+body.night{--location:#62baff}
+@media(max-width:365px){header{padding-left:6px;font-size:15px}header select{padding-left:6px}nav label{min-width:0;width:calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px)}}
+@media(max-height:490px) and (min-width:550px){
+  #zoom{top:50%;bottom:auto;transform:translateY(-50%)}
+  #locate{top:calc(50% + 1.5 * var(--h) + 11px)}
+}
+@media(max-height:366px){#locate{right:auto;left:calc(var(--edge) + env(safe-area-inset-left));top:50%;transform:translateY(-50%)}}
+@supports(padding:max(0px)){
+  #zoom,aside,#locate{right:calc(var(--edge) + env(safe-area-inset-right))}
+  header{left:calc(var(--edge) + env(safe-area-inset-left))}
+}
+#map .maplibregl-ctrl-attrib{background:#ffffffe0;color:#405064;line-height:15px;font-size:10.5px;text-align:right;border-radius:8px 0 0 0;padding:2px 6px}
+.night #map .maplibregl-ctrl-attrib{background:#111c34db;color:#d0e0fc}
+#map .maplibregl-ctrl-attrib a{color:inherit}
