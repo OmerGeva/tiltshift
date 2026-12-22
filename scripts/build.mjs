@@ -16,6 +16,15 @@ await cp('site','dist',{recursive:true});
 // Demo only. Keep the sample's geography out of the distributed SDK.
 await build({...common,entryPoints:['src/camera/route.ts'],outfile:'dist/drive-route.js',format:'esm',
   footer:{js:'export const ground='+JSON.stringify(await driveGround())+';'}});
+// Deliver the first map in the HTML response. Both 3D imports stay lazy.
+// esbuild escapes script-closing tags, including ones in survey labels.
+const replay=await build({...common,entryPoints:['dist/replay.js'],write:false,format:'esm',
+  external:['boroughkit','maplibre-gl'],supported:{'inline-script':true}});
+const html=await readFile('site/navigation.html','utf8');
+const tag='<script type="module" src="./replay.js"></script>';
+if(!html.includes(tag))throw Error('Missing navigation entry');
+await writeFile('dist/navigation.html',html.replace(tag,
+  ()=>'<script type="module">'+replay.outputFiles[0].text+'</script>'));
 for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   const file='maplibre-gl'+ext;
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
