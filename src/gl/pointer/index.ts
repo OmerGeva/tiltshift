@@ -97,8 +97,8 @@ export class Pointer {
     gl.uniform1f(u.night,night);
     gl.uniform1f(u.bead,bead);
     gl.uniform1i(u.direction,+options.showHeading);
-    // In overview a bead is a point symbol. Test visibility at its
-    // anchor, never at a distant rooftop underneath its screen edge.
+    // Contact follows the street as the shape rounds into a position dot.
+    // The host handles visibility of the solid at its geographic anchor.
     gl.uniform1f(u.footprint,(1-bead)*Math.min(1,3.8/(size*mpp)));
     gl.uniform1i(u.local,+(!!depth&&this.onRoad));
     gl.uniform1i(u.shadow,+(!!light&&!!c&&c.mpp<5&&night<1&&bead<1));

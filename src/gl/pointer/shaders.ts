@@ -1,5 +1,6 @@
-// Render a cropped camera frustum. Depth remains in scene space so a
-// building can occlude just part of the pointer, down to individual pixels.
+// Render a cropped camera frustum. Anchors.draw tests the whole arrow at
+// its position against buildings and terrain. Only its contact shadow
+// needs per-pixel depth, so a branch cannot cut into the direction cue.
 export const vertex=`#version 300 es
 layout(location=0) in vec3 position;
 layout(location=1) in vec3 normal;
@@ -71,7 +72,7 @@ float direct(){
 }
 
 void main(){
-  if(local){
+  if(local && finish<0.){
     vec2 st=.5+.5*crop.xy+(gl_FragCoord.xy/side-.5)*crop.zw*footprint;
     if(mix(baseDepth,gl_FragCoord.z,footprint)>texture(depth,st).r+.000035)discard;
   }
