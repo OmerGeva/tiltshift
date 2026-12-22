@@ -6,11 +6,13 @@ import {gunzipSync} from 'node:zlib'
 
 export async function driveGround(){
   const root='tiles/new-york/'
-  const city=await readFile(root+'city.json','utf8').catch(e=>{
+  // A library build can run with just the source or a partial tile pack.
+  const input=async name=>readFile(root+name).catch(e=>{
     if(e.code!=='ENOENT')throw e
   })
+  const city=await input('city.json')
   if(!city)return null
-  const {origin,scale}=JSON.parse(city)
+  const {origin,scale}=JSON.parse(city.toString('utf8'))
   const bundle=await build({stdin:{contents:`export {decodeTile} from './src/decode'
     export {street} from './src/labels/type'
     export {STRIDE} from './src/mesh'`,resolveDir:process.cwd()},
@@ -19,7 +21,9 @@ export async function driveGround(){
     Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
   const layers=[[],[],[],[]],names=[]
   for(const tile of ['0/0_0','2/-1_-1','2/0_-1','2/-1_0','2/0_0']){
-    const data=gunzipSync(await readFile(root+tile+'.bkt'))
+    const bytes=await input(tile+'.bkt')
+    if(!bytes)return null
+    const data=gunzipSync(bytes)
     const {indices,vertices,compact,labels}=decodeTile(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength))
     const stride=compact?4:STRIDE/4
     if(!compact)for(const {x,y,text,angle,role} of labels){
