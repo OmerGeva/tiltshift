@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {driveGround} from './drive-ground.mjs';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 
@@ -12,6 +13,9 @@ for(const [entry,file] of [['index','boroughkit'],['map','map']])
   await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',
   define:{__WORKER__:JSON.stringify(code)},banner:{js:'/*! Earcut\n'+notice+'\n*/'}});
 await cp('site','dist',{recursive:true});
+// Demo only. Keep the sample's geography out of the distributed SDK.
+await build({...common,entryPoints:['src/camera/route.ts'],outfile:'dist/drive-route.js',format:'esm',
+  footer:{js:'export const ground='+JSON.stringify(await driveGround())+';'}});
 for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   const file='maplibre-gl'+ext;
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
