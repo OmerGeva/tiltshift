@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/kent-esplanade",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Riverside promenade adjoining the 416 and 420 Kent development. The retaining wall follows the computed tidal edge. Pocket plantings, fixture sizes, garden paths, bench counts and trees are an approximate visual treatment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BINs 3425676 and 3418297",
+      "use": "Orientation, alignment and setbacks between the public walk and towers.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-water",
+      "record": "Tidal surfaces 2620 and 2660 within 200 m of BIN 3425676",
+      "use": "River boundary for retaining walls.",
+      "url": "https://data.cityofnewyork.us/d/pjs3-c3z5",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-boro",
+      "record": "Brooklyn boundary west of Kent Avenue",
+      "use": "Land side of the tidal edge.",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Kings County 36047 area water, East River",
+      "use": "County water joined to the city edge.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "Physical IDs 393560, 396570 and 1098620",
+      "use": "Check the gap and cross street alignment.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3021280005, 3021340056",
+      "use": "Brooklyn lot identity check. Address, reported floor count or construction year where available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://420kent.com/",
+      "terms": "reference-only",
+      "use": "Riverside esplanade and landscaped outdoor space."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the waterfront path and relationship to the towers."
+    }
+  ]
+}
