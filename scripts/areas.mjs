@@ -12,6 +12,7 @@ const areas=[
   ['models','Object compiler, primitives, importers and skill',/^(compiler\/(art|landmarks|object_cli|surfaces|architecture|sculpt|bridges|details|lettering|streetscape|groundplan|skyline|lofts|transit|massing|model-requirements|gltf)\.|scripts\/model\.|\.agents\/skills\/boroughkit-model\/|docs\/objects\.md|tests\/test_(art|surfaces)\.)/],
   ['data','Survey compiler and sources',/^(compiler\/(?!world\.py)|tests\/test_|docs\/(data|sources)\.md)/],
   ['web','Explorer and controls',/^(site\/(index\.html|explore[./]|mark\.svg|portraits\.|detail\.html|ui\/)|tests\/views\.)/],
+  ['website','Landing page and its stills',/^site\/home\//],
   ['ios','Swift package and Apple platform demos',/^(ios\/|Package\.swift$|Sources\/|Tests\/)/],
   ['story','Interactive article, demonstration and film',/^(site\/story\/|media\/|film\/|scripts\/film\/)/],
   ['integration','Worktrees, build, distribution and shared tests',/^(scripts\/|package(-lock)?\.json$|tsconfig\.json|tests\/|\.github\/|\.agents\/|docs\/|[A-Z][A-Z._-]+$|\.git)/]
