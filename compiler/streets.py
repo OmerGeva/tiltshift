@@ -20,6 +20,29 @@ MAJOR = {"motorway", "trunk", "primary", "secondary", "tertiary"}
 WALK = {"footway", "path", "pedestrian", "steps", "bridleway"}
 
 
+class Shoreline:
+    """Park property lines can extend far into a navigable channel.
+    Intersect against the same hydrography before every level of detail.
+    Keep mapped pier decks, including the gardens built on them.
+    """
+    def __init__(self, db):
+        water, decks = [], []
+        for kind, _, p in db.nearby(db.city.bounds, ("sea", "pier")):
+            (water if kind == "sea" else decks).append(p)
+        self.water = sh.STRtree(water)
+        self.decks = sh.STRtree(decks)
+
+    def ground(self, p):
+        ids = self.water.query(p, predicate="intersects")
+        if not len(ids):
+            return p
+        tide = sh.union_all(self.water.geometries[ids])
+        piers = self.decks.query(p, predicate="intersects")
+        if len(piers):
+            tide = tide.difference(sh.union_all(self.decks.geometries[piers]))
+        return (p if p.is_valid else p.buffer(0)).difference(tide)
+
+
 def num(s, fallback=0):
     if not s:
         return fallback

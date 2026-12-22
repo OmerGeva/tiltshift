@@ -6,19 +6,21 @@ import {resolve} from 'node:path';
 import {server} from './serve.mjs';
 
 const [action,city,id,...args]=process.argv.slice(2);
-if(action!=='sources'&&(!['new','check','preview','shots','cite'].includes(action)||!city||!id)){
+const query=action==='lookup'||action==='sources';
+if(!query&&(!['new','check','preview','shots','cite'].includes(action)||!city||!id)){
   console.log('npm run model -- new CITY ID "Name" LONGITUDE LATITUDE [--moving] [--invented]\n'+
               'npm run model -- cite CITY ID DATASET "Record ID" "Use"\n'+
               'npm run model -- sources [--release]\n'+
+              'npm run model -- lookup CITY TILE_X TILE_Y ORDINAL\n'+
               'npm run model -- check|preview|shots CITY ID');
   process.exit(action==='--help'?0:1);
 }
-if(action!=='sources'&&![city,id].every(s=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)))throw Error('Use lowercase identifiers with dashes');
+if(!query&&![city,id].every(s=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)))throw Error('Use lowercase identifiers with dashes');
 const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python';
 const python=process.env.PYTHON||(existsSync(venv)?venv:'python3');
 const tiles=resolve(process.env.BOROUGH_OUT||'tiles');
 const overlay=resolve('.cache','models',city||'',id||'');
-const build=['new','cite','sources'].includes(action)?process.argv.slice(2):['check',city,id,'--out',overlay];
+const build=query||['new','cite'].includes(action)?process.argv.slice(2):['check',city,id,'--out',overlay];
 const task=spawnSync(python,['compiler/object_cli.py',...build],{stdio:'inherit'});
 if(task.error)throw task.error;
 if(task.status!==0)process.exit(task.status||1);
