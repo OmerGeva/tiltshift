@@ -13,9 +13,11 @@ for(const [entry,file] of [['index','boroughkit'],['map','map']])
   await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',
   define:{__WORKER__:JSON.stringify(code)},banner:{js:'/*! Earcut\n'+notice+'\n*/'}});
 await cp('site','dist',{recursive:true});
-// Demo only. Keep the sample's geography out of the distributed SDK.
-await build({...common,entryPoints:['src/camera/route.ts'],outfile:'dist/drive-route.js',format:'esm',
-  footer:{js:'export const ground='+JSON.stringify(await driveGround())+';'}});
+// The small route entry must work without a map library or a worker.
+await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
+// Only the demo includes the Fifth Avenue sample geography.
+await writeFile('dist/drive-route.js',`export {RouteCamera,routeProjector} from './route.js';
+export const ground=${JSON.stringify(await driveGround())};`);
 // Deliver the first map in the HTML response. Both 3D imports stay lazy.
 // esbuild escapes script-closing tags, including ones in survey labels.
 const replay=await build({...common,entryPoints:['dist/replay.js'],write:false,format:'esm',
