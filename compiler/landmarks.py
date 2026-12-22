@@ -12,6 +12,7 @@ import numpy as np
 from art import Model, rectangle, color_of
 from surfaces import single_skin
 from common import City, city_arg
+from provenance import provenance, register, write_receipt
 
 
 def encode(model, rotation):
@@ -141,6 +142,7 @@ def recipe(directory):
 
 
 def one(city, path):
+    sources = provenance(path.parent)
     id = path.parent.name
     if not re.fullmatch("[a-z0-9-]+", id):
         raise ValueError(f"Use a lowercase id with dashes: {id}")
@@ -236,11 +238,18 @@ def one(city, path):
         entry["overview"]=f"landmarks/{id}-small.bkm"
         entry["detail"]=meta.get("detail",65)
     print(f"{id:27} {struct.unpack_from("<I",gzip.decompress(blob),10)[0]:6} tris  {len(blob):7} bytes · far {len(preview):6}")
+    write_receipt(path, sources, city.out, entry)
     return entry
 
 
 def run(city):
-    models=[one(city,p) for p in recipes(city)]
+    datasets=register(city.path)
+    paths=list(recipes(city))
+    # Validate every record before running the first recipe or touching outputs.
+    for path in paths:
+        provenance(path.parent,datasets)
+    models=[one(city,p) for p in paths]
+    (city.out/"source.json").write_bytes((city.path/"source.json").read_bytes())
     if len({m['id'] for m in models})!=len(models):
         raise ValueError("Duplicate landmark id")
     models.sort(key=lambda m:(m["order"],m["id"]))

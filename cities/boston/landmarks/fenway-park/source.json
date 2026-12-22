@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "boston/fenway-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original ballpark built with surveyed stands and an illustrated playing surface.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS-73AP7-T4BL0-O4QDM",
+      "use": "Ballpark envelope and stand layout.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Check the orientation of home plate, outfield and stands"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/redsox/ballpark/facts-figures",
+      "terms": "reference-only",
+      "use": "Field dimensions"
+    }
+  ]
+}
