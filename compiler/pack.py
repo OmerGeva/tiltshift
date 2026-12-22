@@ -18,7 +18,7 @@ import supplement
 from intersections import crossings, on_road, Junctions, sidewalk_signals, lamp_location, bench_angle
 from common import City, city_arg
 from store import Index, polygons, lines
-from streets import MAJOR, WALK
+from streets import MAJOR, WALK, Shoreline
 from planting import canopy, transport_clearance
 from tile import Tile, SIZE, SURFACE
 
@@ -51,13 +51,17 @@ def trimmed(geom, rect):
 
 
 def setup(id, output, with_lidar=False):
-    global city, db, out, include_estimates, decks, cover
+    global city, db, out, include_estimates, decks, cover, shoreline
     include_estimates=with_lidar
     city = City(id)
     data=city.temp/'decks.json'
     decks={int(k):v for k,v in json.loads(data.read_text()).items()} if data.exists() else {}
     out = output
     db = {k: Index(city, k) for k in ("streets", "survey", "curbs", "trees")}
+    shoreline = Shoreline(db["streets"])
+    if "hudson" in city.config.get("surveys", []):
+        import hudson
+        db["hudson"] = hudson.opened(city)
     if (city.temp/"fixtures.sqlite").exists():
         db["fixtures"]=Index(city,"fixtures")
     cover = None
@@ -66,24 +70,34 @@ def setup(id, output, with_lidar=False):
         cover = Cover(city)
 
 
+def survey_buildings(x, y, references=None):
+    """Both the packer and the offline source writer use this ordering."""
+    rows = list(nearby(db["streets"], x, y, ("infill", "part")))
+    rows.extend(nearby(db["survey"], x, y))
+    if "hudson" in db:
+        rows.extend(nearby(db["hudson"], x, y, ("building",)))
+    return buildings.match(rows, city, references=references)
+
+
 def load(x, y):
     data = []
     limit = sh.box(x-80, y-80, x+S+80, y+S+80)
     for k, t, p in nearby(db["streets"], x, y):
         if k in ("part", "infill"):
-            data.append((k, t, p))
             continue
         if not p.intersects(limit):
             continue
+        if k in PARKS:
+            p = shoreline.ground(p)
+            if p.is_empty:
+                continue
         if k in SURFACE and (p.area > 500000 or sh.get_num_coordinates(p) > 500):
             for geom in polygons(trimmed(p, limit)):
                 data.append((k, t, geom))
         else:
             data.append((k, t, p))
     data.extend(nearby(db["curbs"], x, y))
-    official = list(nearby(db["survey"], x, y))
-    structures = buildings.match([r for r in data if r[0] in ("infill","part")] + official, city)
-    return [r for r in data if r[0] not in ("infill","part")], structures
+    return data, survey_buildings(x, y)
 
 
 def flora(x, y, features, structures, extra=(), tally=None):
@@ -277,8 +291,12 @@ def draw_surface(t, k, m, p, rect, scale, owner):
     for q in polygons(geom.simplify(scale)):
         if q.area >= scale:
             t.surface(k, q)
-    if k == "park" and m[0] and owner(p.centroid.coords[0]) and p.area > 1100:
-        t.label(m[0], *p.centroid.coords[0], 1, 0, math.log(p.area)*10)
+    if k == "park" and m[0] and p.area > 1100:
+        label = p.centroid
+        if not p.contains(label):
+            label = p.representative_point()
+        if owner(label.coords[0]):
+            t.label(m[0], *label.coords[0], 1, 0, math.log(p.area)*10)
 
 
 def draw_line(t, k, m, g, rect, scale, owner):
@@ -386,10 +404,11 @@ def draw_block(tile, x, y, size, features, structures, trees, index, paint):
             tile.point("lamp", p.x, p.y, 5.2, 12, m[0])
         else:
             draw_line(tile, k, m, p, outer, scale, owner)
-    municipal = roofs = refined = recovered = fitted = 0
+    municipal = roofs = refined = recovered = fitted = hudson = 0
     for b in structures:
         if owner(b[1]) and buildings.write(tile, b):
-            municipal += int(b[-1])
+            municipal += int(b[-1] and b[-2] != 'hudson')
+            hudson += int(b[-2] == 'hudson')
             roofs += int(b[-2] == 'survey')
             refined += int(b[-2] == 'parts')
             recovered += int(b[-2] in supplement.SHAPES)
@@ -400,7 +419,7 @@ def draw_block(tile, x, y, size, features, structures, trees, index, paint):
                 tile.point(name, px, py, h, key, form=form)
     elif d == 1:
         tile.canopies(trees)
-    return [municipal, roofs, refined, recovered, fitted]
+    return [municipal, roofs, refined, recovered, fitted, hudson]
 
 
 def promenades(features):
@@ -426,6 +445,8 @@ def district(xy):
     extra = []
     if include_estimates:
         structures, extra = supplement.read(city, i, j, structures)
+    if "hudson" in db:
+        extra.extend((*p.coords[0],h) for _,(h,),p in nearby(db["hudson"], x,y, ("crown",)))
     if "fixtures" in db:
         import fixtures
         features.extend(fixtures.placed(nearby(db["fixtures"],x,y),structures))

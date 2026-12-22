@@ -1,4 +1,5 @@
-import {LngLat,Marker} from 'maplibre-gl';
+import {Marker} from 'maplibre-gl'
+import {RouteCamera} from './map.js';
 
 // Sample trace along the municipal centerlines. Replace with the geometry
 // from any routing provider and supply its live location and instructions.
@@ -19,33 +20,35 @@ for(let i=0;i<=16;i++){
   coordinates.push(mix(mix(entry,turn,t),mix(turn,exit,t),t))
 }
 coordinates.push(...road.slice(8))
-const distance=[0]
-for(let i=1;i<coordinates.length;i++)
-  distance.push(distance[i-1]+LngLat.convert(coordinates[i-1]).distanceTo(LngLat.convert(coordinates[i])))
-export const junction=distance[15]
-export const length=distance.at(-1)
+export const camera=new RouteCamera(coordinates)
+export const junction=camera.distanceAt(15)
+export const length=camera.length
 export const route={type:'Feature',properties:{name:'Fifth Avenue'},geometry:{type:'LineString',coordinates}}
-export function at(metres) {
-  if(metres>=length)return coordinates.at(-1)
-  if(metres<=0)return coordinates[0]
-  const i=distance.findIndex(d=>d>metres)
-  return mix(coordinates[i-1],coordinates[i],(metres-distance[i-1])/(distance[i]-distance[i-1]))
-}
-export function direction(metres,span=6) {
-  const [x,y]=delta(at(metres-span),at(metres+span))
-  return Math.atan2(x,y)*180/Math.PI
-}
+export const at=metres=>camera.pointAt(metres)
+export const direction=metres=>camera.bearingAt(metres,8)
 
 export function routeLayers(map) {
   map.addSource('trip',{type:'geojson',data:route,lineMetrics:true,tolerance:0})
   const ids=[]
-  for(const [id,color,width] of [['rim','#103485',1.46],['edge','#f6ffff',1.31],['path','#177eff',1]]){
+  const tone=(day,night)=>['case',['global-state','bk-night'],night,day]
+  const lines=[['rim',tone('#14388a','#081f43'),1.59],['edge',tone('#f7fbff','#c4ebff'),1.31],
+    ['path',tone('#116cfa','#2ea8ff'),1]]
+  for(const [id,color,width] of lines){
     ids.push(id)
     map.addLayer({id,type:'line',source:'trip',layout:{'line-join':'round','line-cap':'round'},
       paint:{'line-color':color,'line-width':['interpolate',['exponential',1.55],['zoom'],
-        10,3*width,15,5*width,17,10*width,19,21*width,21,42*width]}})
+        10,2*width,15,3.5*width,17,5.45*width,19,11.3*width,21,22*width]}})
   }
   map.borough.drape(ids)
+}
+
+// The block narrows at the crossing east of Fifth Avenue. Ease into its
+// measured clearance before arrival, then relax after passing the curb.
+// A routing provider can supply these limits along any polyline.
+const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+export function arrowWidth(metres) {
+  const d=metres-junction
+  return 6.1-1.6*ramp((d-24)/40)+1.15*ramp((d-83)/38)
 }
 
 // Use a real marker. Position, bearing, accessibility and interactions stay
@@ -55,13 +58,11 @@ export function cursor(map,point) {
   el.className='vehicle'
   el.role='img'
   el.setAttribute('aria-label','Simulated position')
-  el.innerHTML=`<svg width="52" height="56" viewBox="0 0 52 56">
-  <path d="M24 7 Q26 2 28 7 L46 47 Q47 51 43 49 L26 41 L9 49 Q5 51 6 47Z" fill="#143887" stroke="#143887" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M24 4 Q26 0 28 4 L46 44 Q47 48 43 46 L26 38 L9 46 Q5 48 6 44Z" fill="#207aff" stroke="white" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M26 5 L26 35 10 42Z" fill="#67bcff"/>
-  </svg>`
   const marker=new Marker({element:el,anchor:'center',subpixelPositioning:true,
     pitchAlignment:'viewport',rotationAlignment:'map'}).setLngLat(point).addTo(map)
-  map.borough.anchor(marker)
-  return marker
+  const shape=map.borough.positionMarker(marker,{kind:'navigation'})
+  return metres=>{
+    marker.setLngLat(at(metres)).setRotation(direction(metres))
+    shape.update({maxWidth:arrowWidth(metres)})
+  }
 }

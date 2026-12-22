@@ -5,12 +5,14 @@ from pathlib import Path
 
 from common import City, OUTPUT, ROOT
 from landmarks import one, recipes
-from object_cli import provenance, slug, validate_item, write
+from object_cli import slug, validate_item, write
+from provenance import audit
 
 
 def assemble(destination):
     if destination.resolve().is_relative_to(OUTPUT.resolve()):
         raise ValueError("Keep the review directory outside the released map")
+    audit()
     destination.mkdir(parents=True, exist_ok=False)
     catalog = json.loads((OUTPUT / "catalog.json").read_text())
     entries = {slug(r["id"]): r for r in catalog["cities"]}
@@ -30,7 +32,6 @@ def assemble(destination):
         files = set()
         for path in recipes(city):
             slug(path.parent.name)
-            provenance(path.parent)
             item = one(city, path)
             validate_item(item)
             paths = {item[k] for k in ("file", "overview") if k in item}

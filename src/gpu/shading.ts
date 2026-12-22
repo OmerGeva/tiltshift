@@ -1156,6 +1156,110 @@ fn fragment_main(){
   color=vec4f(mix(mix(day,dark,night),sky,.81 * t),cover * (1. - t * .76));
 }`};
 
+export const pointer:Shading={uniforms:{"camera":"mat4x4f","crop":"vec4f","base":"vec3f","sun":"vec3f","heading":"mat2x2f","tilt":"vec3f","bead":"f32","scale":"vec2f","night":"f32","footprint":"f32","baseDepth":"f32","direction":"bool","eye":"vec3f","light":"mat4x4f","side":"f32","local":"bool","shadow":"bool"},code:`
+var<private> camera:mat4x4f;
+var<private> crop:vec4f;
+var<private> base:vec3f;
+var<private> sun:vec3f;
+var<private> heading:mat2x2f;
+var<private> tilt:vec3f;
+var<private> bead:f32;
+var<private> scale:vec2f;
+var<private> night:f32;
+var<private> footprint:f32;
+var<private> baseDepth:f32;
+var<private> direction:bool;
+var<private> eye:vec3f;
+var<private> light:mat4x4f;
+var<private> side:f32;
+var<private> local:bool;
+var<private> shadow:bool;
+var<private> position:vec3f;
+var<private> normal:vec3f;
+var<private> material:f32;
+var<private> disk:vec3f;
+var<private> plane:vec2f;
+var<private> world:vec3f;
+var<private> n:vec3f;
+var<private> finish:f32;
+var<private> forward:f32;
+var<private> color:vec4f;
+fn lean(p:vec3f)->vec3f{
+  var q:f32=dot(p.xy,tilt.xy);var s:f32=sin(tilt.z);var c:f32=cos(tilt.z);
+  return vec3f(p.xy + tilt.xy * ((c - 1.) * q - s * p.z),q * s + p.z * c);
+}
+fn vertex_main(){
+  var p:vec3f=vec3f(heading * (position.xy * vec2f(1.,scale.y)),position.z);
+  n=vec3f(heading * (normal.xy / vec2f(1.,scale.y)),normal.z);
+  var roundNormal:vec3f=vec3f(disk.xy * sqrt(max(0.,1. - normal.z * normal.z)),normal.z);
+  var ball:vec3f=vec3f(heading * (disk.xy * disk.z * .5),position.z);
+  if(material < 0.){
+    {let v=vec2f(3.08);ball.x*=v.x;ball.y*=v.y;}
+    {let v=sun.xy * (1. - night) * .13 / max(sun.z,.36);p.x-=v.x;p.y-=v.y;}
+  }else {
+    ball=lean(ball);
+    ball.z+=.475 * sin(tilt.z);
+    n=mix(n,lean(vec3f(heading * roundNormal.xy,roundNormal.z)),bead);
+  }
+  plane=disk.xy * disk.z * 1.54;
+  world=base + mix(p,ball,bead) * scale.x;
+  finish=material;
+  forward=mix(position.y,dot(heading * disk.xy,tilt.xy) * disk.z * .5,bead);
+  var clip:vec4f=camera * vec4f(world,1.);
+  clipPosition=vec4f((clip.xy - crop.xy * clip.w) / crop.zw,clip.zw);
+}
+fn direct()->f32{
+  if( ! shadow){
+    return 1.;
+  }
+  var uv:vec3f=(light * vec4f(world,1.)).xyz * .5 + .5;
+  var edge:f32=min(min(uv.x,uv.y),min(1. - uv.x,1. - uv.y));
+  if(edge <= 0.){
+    return 1.;
+  }
+  var dx:vec2f=vec2f(.87,.37) / vec2f(size_shade());var dy:vec2f=vec2f( - dx.y,dx.x);
+  uv.z-=.00012;
+  var lit:f32=.25 * (sample_shade(uv + vec3f(dx,0.)) + sample_shade(uv - vec3f(dx,0.)) + sample_shade(uv + vec3f(dy,0.)) + sample_shade(uv - vec3f(dy,0.)));
+  return mix(1.,lit,smoothstep(0.,.08,edge));
+}
+fn fragment_main(){
+  if(local && finish < 0.){
+    var st:vec2f=.5 + .5 * crop.xy + (fragCoord.xy / side - .5) * crop.zw * footprint;
+    if(mix(baseDepth,fragCoord.z,footprint) > sample_depth(st).r + .000035){
+      discard;
+    }
+  }
+  var key:f32=mix(direct(),1.,bead) * (1. - night);
+  if(finish < 0.){
+    var a:f32=smoothstep(0.,1., - finish - 1.) * (.32 + .18 * key);
+    var contact:vec4f=vec4f(vec3f(.015,.052,.17) * a,a);
+    var r:f32=length(plane);
+    var glow:f32=.23 * (1. - smoothstep(.33,.88,r));
+    var cone:f32=select(0.,smoothstep(.76,.92,plane.y / max(.001,r)) * (1. - smoothstep(.54,1.97,r)),direction);
+    var alpha:f32=glow + .54 * cone;
+    var tint:vec3f=mix(vec3f(.04,.41,1.),vec3f(.06,.67,1.),cone);
+    color=mix(contact,vec4f(tint * alpha,alpha),bead);
+    return;
+  }
+  var N:vec3f=normalize(n);var V:vec3f=normalize(eye - world);
+  var sky:f32=.5 + .5 * N.z;
+  var fresnel:f32=pow(1. - max(0.,dot(N,V)),3.);
+  var diffuse:f32=max(0.,dot(N,sun));
+  var gloss:f32=pow(max(0.,dot(N,normalize(sun + V))),32.);
+  var sheen:vec3f=normalize(mix(sun,vec3f(0.,0.,1.),.47));
+  var skyLight:f32=smoothstep(.79,1.,dot(N,sheen));
+  var pearl:vec3f=mix(vec3f(.28,.55,.89),vec3f(1.),smoothstep( - .53,.63,N.z));
+  pearl=mix(pearl,pearl * vec3f(.8,.96,1.),night);
+  var low:vec3f=mix(vec3f(.022,.29,.97),vec3f(.023,.47,1.),night);
+  var high:vec3f=mix(vec3f(.044,.635,1.),vec3f(.19,.86,1.),night);
+  var face:vec3f=mix(low,high,smoothstep( - .4,.45,forward));
+  var tint:vec3f=mix(vec3f(.026,.12,.35),pearl,smoothstep(.1,.77,finish));
+  tint=mix(tint,face,smoothstep(1.2,1.75,finish));
+  var rgb:vec3f=tint * (.65 + .22 * sky + .21 * diffuse * key + .12 * night);
+  rgb+=vec3f(.65,.9,1.) * (.14 * fresnel + gloss * (.10 + .26 * key) + .18 * skyLight);
+  color=vec4f(rgb,1.);
+}`};
+
 export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","clip":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
 var<private> drape:bool;
 var<private> hasDepth:bool;

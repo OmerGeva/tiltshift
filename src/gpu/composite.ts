@@ -18,10 +18,10 @@ fn sample_coverage(p:vec2f)->vec4f{return textureSampleLevel(coverage,linear,p,0
 fn size_coverage()->vec2u{return textureDimensions(coverage);}
 ${depthRead('zbuf','zbuf')}`);
 
-/** A pipeline for a pass over the whole of the host's canvas. */
-function over({device,format,depthFormat}:HostFrame,label:string,source:string) {
+/** A pipeline for a draw on the host's canvas. */
+export function over({device,format,depthFormat}:HostFrame,label:string,source:string,topology:GPUPrimitiveTopology='triangle-list') {
   const module=device.createShaderModule({label,code:source});
-  return device.createRenderPipeline({label,layout:'auto',vertex:{module},depthStencil:untouched(depthFormat),
+  return device.createRenderPipeline({label,layout:'auto',vertex:{module},primitive:{topology},depthStencil:untouched(depthFormat),
     fragment:{module,targets:[{format,blend:premultiplied}]}});
 }
 

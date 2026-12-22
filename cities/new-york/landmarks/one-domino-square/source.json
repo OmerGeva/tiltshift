@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/one-domino-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original geometry from the city parcel outline and the architect’s stated heights. The tower widths, window grid, mechanical screens and terrace planting are visual estimates. The 163.07 m city roof record is lower than the taller tower’s 550 ft architectural top.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3425050",
+      "use": "Building footprint, roof record and placement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3024147502",
+      "use": "Brooklyn lot identity check. Address, reported floor count or construction year where available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.selldorf.com/projects/one-domino-square-selldorf",
+      "terms": "reference-only",
+      "use": "Tower heights, podium height, pearl tile grid, penthouse setbacks and landscape features."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Check the relationship of the two tower roofs to the bridge and to each other."
+    }
+  ]
+}

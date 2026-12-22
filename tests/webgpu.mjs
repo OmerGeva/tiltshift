@@ -7,14 +7,15 @@ assert.ok(webgpu,'Run with RENDERER=webgpu');
 const views=[['day','-73.98966,40.74132,16.2,55,31'],['night','-73.98966,40.74132,17.4,64,31'],
   ['day','-73.9712,40.7721,16.3,62,-30'],['day','-71.0589,42.3601,15.6,55,20']];
 await session(async(browser,origin,family)=>{
-  const open=async(view,theme,setup)=>{
+  const visit=async(path,setup)=>{
     const page=await browser.newPage({viewport:{width:700,height:600}});
     const errors=watch(page);
     if(setup)await page.addInitScript(setup);
-    await page.goto(origin+'/world.html?local&hide&theme='+theme+'&view='+view);
+    await page.goto(origin+path);
     await idle(page);
     return {page,errors};
   };
+  const open=(view,theme,setup)=>visit('/world.html?local&hide&theme='+theme+'&view='+view,setup);
   const idle=async page=>{
     await page.waitForFunction(()=>window.map?.borough?.getStats().groundTiles>0,null,{timeout:60000});
     await page.evaluate(()=>map.borough.whenIdle());
@@ -43,10 +44,33 @@ await session(async(browser,origin,family)=>{
     assert.deepEqual([...a.errors,...b.errors],[]);
     await a.page.close();await b.page.close();
   }
-  const {page}=await open(views[0][1],'night',()=>{
+  // The route and its arrow, on the street and as a dot in the overview.
+  for(const [theme,query] of [['day','from=124'],['night','from=36'],['day','overview']]){
+    const path='/navigation.html?local&theme='+theme+'&'+query;
+    const a=await visit(path,hide),b=await visit(path),crops=[];
+    for(const {page,errors} of [a,b]){
+      await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'));
+      const all=await pixels(page);
+      const [x,y,w,hidden]=await page.evaluate(()=>[...map.borough.project(trip.at(trip.position),.18),
+        map.getCanvas().width,document.querySelector('.vehicle').style.visibility==='hidden']);
+      assert.equal(hidden,false);
+      const crop=[],r=24;
+      for(let j=Math.round(y)-r;j<y+r;j++)for(let i=Math.round(x)-r;i<x+r;i++)crop.push(...all.slice(4*(j*w+i),4*(j*w+i)+3));
+      crops.push(crop);
+      assert.deepEqual(errors,[]);
+    }
+    const [p,q]=crops,mean=p.reduce((sum,v,i)=>sum+Math.abs(v-q[i]),0)/p.length;
+    const blue=q.filter((v,i)=>i%3===2&&v>200&&q[i-2]<90).length;
+    console.log(family,'arrow',{theme,query,mean:+mean.toFixed(3),blue});
+    assert.ok(mean<4,'The arrows disagree');
+    assert.ok(blue>40,'No arrow');
+    await a.page.close();await b.page.close();
+  }
+  const grab=()=>{
     const request=GPUAdapter.prototype.requestDevice;
     GPUAdapter.prototype.requestDevice=async function(...args){return window.device=await request.apply(this,args);};
-  });
+  };
+  const {page}=await open(views[0][1],'night',grab);
   await page.evaluate(()=>device.destroy());
   await page.waitForFunction(()=>map.borough.backend==='webgl2');
   await idle(page);
@@ -54,4 +78,20 @@ await session(async(browser,origin,family)=>{
   assert.ok(after.some((v,i)=>i%4!==3&&v>150),'No city after the device was lost');
   console.log(family,'device loss continues with',await page.evaluate(()=>map.borough.backend));
   await page.close();
+  // The drive goes on after the loss, with its route, arrow and camera mode.
+  const drive=(await visit('/navigation.html?local',grab)).page;
+  await drive.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'));
+  const state=()=>drive.evaluate(()=>{const b=map.borough;return {backend:b.backend,mode:trip.mode,route:!!map.getLayer('path')&&!!b.surface?.result,
+    arrow:!!b.pointer?.model,labels:document.querySelectorAll('.borough-labels').length};});
+  assert.deepEqual(await state(),{backend:'webgpu',mode:'follow',route:true,arrow:true,labels:1});
+  await drive.evaluate(()=>{trip.play();device.destroy();});
+  await drive.waitForFunction(()=>map.borough.backend==='webgl2');
+  const metres=await drive.evaluate(()=>trip.position);
+  await drive.waitForFunction(m=>trip.position>m+3,metres);
+  await drive.evaluate(()=>trip.stop());
+  await idle(drive);
+  assert.deepEqual(await state(),{backend:'webgl2',mode:'follow',route:true,arrow:true,labels:1});
+  assert.equal(await drive.evaluate(()=>{const b=map.borough;map.remove();return !b.pointer&&!b.anchors&&!b.map;}),true);
+  console.log(family,'the drive continues after the loss');
+  await drive.close();
 });

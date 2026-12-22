@@ -20,7 +20,7 @@ export const shadowFormat:GPUTextureFormat='depth32float';
 
 type Value=number|boolean|ArrayLike<number>;
 const layout:Record<string,[words:number,align:number]>={f32:[1,1],i32:[1,1],u32:[1,1],bool:[1,1],
-  vec2f:[2,2],vec3f:[3,4],vec4f:[4,4],mat3x3f:[12,4],mat4x4f:[16,4]};
+  vec2f:[2,2],vec3f:[3,4],vec4f:[4,4],mat2x2f:[4,2],mat3x3f:[12,4],mat4x4f:[16,4]};
 
 /** Packs named values into a WGSL uniform struct. */
 export class Block {

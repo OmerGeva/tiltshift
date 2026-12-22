@@ -46,7 +46,10 @@ def distinct_outlines(records):
     return list(selected.values())
 
 
-def match(records, city):
+def match(records, city, *, references=None):
+    """Optionally record the exact source key of each accepted volume.
+    Reference order matches the returned buildings, after all rejections.
+    """
     municipal, infill = [], []
     for k, t, p in records:
         if k == "building":
@@ -130,12 +133,16 @@ def match(records, city):
                 source = 'parts'
         if len(faces)>900:
             source = 'flat'
+        if isinstance(ref, str) and ref.startswith("3DEP/"):
+            source = 'hudson'
         xy = p.centroid.coords[0]
         variant = seed(*xy)
         style = skin(height, year, role, mat, variant, city.key)
         if levels < 1 or not 2.3 < height / levels < 5.8:
             levels = max(1, round(height / (3.8 if style in (3, 4, 5) else 3.15)))
         result.append((p, xy, height, style, variant, levels, faces, source, measured))
+        if references is not None:
+            references.append(ref)
     return result
 
 

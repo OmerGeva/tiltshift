@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/brooklyn-point",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original interpretation of the glass tower and its folded double-height frames. The NYC roof measurement constrains the high corner. Window rhythm, the crown profile and pool proportions are estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3396962",
+      "use": "Building footprint, roof record and placement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001497502",
+      "use": "Brooklyn lot identity check. Address, reported floor count or construction year where available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.kpf.com/project/brooklyn-point",
+      "terms": "reference-only",
+      "use": "Folded surfaces, double-height panels, corner reveals, lobby and roof pool."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Check the tower's orientation at the north end of the complex."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturaldigest.com/story/7-luxurious-homes-for-sale-with-breathtaking-infinity-pools",
+      "terms": "reference-only",
+      "use": "Check the recessed roof terrace and pool orientation."
+    }
+  ]
+}

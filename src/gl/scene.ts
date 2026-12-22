@@ -1,6 +1,7 @@
 import type {Camera} from '../camera';
 import type {Geometry} from '../mesh';
 import type {PageMask} from '../tiles/pages';
+import type {Pose,Scene} from './pointer/pose';
 import type {MotionKey,Quality,Sun,Vec3} from '../types';
 
 /** What selection, labels and picking need to know about an uploaded mesh. */
@@ -32,6 +33,8 @@ export interface Engine {
   readonly ready?:boolean;
   readonly refining:boolean;
   readonly sceneDepth:unknown;
+  /** The sun and its shadow map. Borrow them for the current frame only. */
+  readonly sceneLight:{sun:Vec3;matrix:Float32Array;shadow:unknown};
   upload(mesh:Geometry):Batch;
   render(frame:Frame):{drawCalls:number;triangles:number};
   destroy():void;
@@ -40,5 +43,13 @@ export interface Engine {
 export interface Compositor {
   target(w:number,h:number):Output;
   draw(camera:Camera,opacity:number,ink?:unknown,depth?:unknown):void;
+  destroy():void;
+}
+/** The solid that stands in for a marker, in a small image of its own. */
+export interface PositionModel {
+  /** Only a road-scale solid can be hidden behind local geometry. */
+  readonly onRoad:boolean;
+  prepare(width:number,height:number,pose:Pose,scene?:Scene):void;
+  draw():void;
   destroy():void;
 }

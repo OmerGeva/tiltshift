@@ -180,9 +180,10 @@ async function generate() {
     export {vertex,fragment,skyFragment,post,lightVS,lightFS} from './src/gl/shaders';
     export {bloomShader} from './src/gl/bloom';
     export {cableVertex,cableFragment} from './src/gl/wires';
+    export {vertex as pointerVertex,fragment as pointerFragment} from './src/gl/pointer/shaders';
     export {combine} from './src/gl/composite';
     export {orbit} from './src/gl/orbit';`,resolveDir:process.cwd()},
-    bundle:true,write:false,format:'esm',platform:'neutral',external:['maplibre-gl'],logLevel:'error'});
+    bundle:true,write:false,format:'esm',platform:'neutral',external:['maplibre-gl','*/gpu'],logLevel:'error'});
   const glsl=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
   let out='// Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.\n'+
     'export interface Shading {uniforms:Record<string,string>;code:string}\n';
@@ -201,6 +202,7 @@ async function generate() {
   add('lamps',glsl.lightVS,glsl.lightFS);
   add('bloom',glsl.bloomShader);
   add('cables',glsl.cableVertex,glsl.cableFragment);
+  add('pointer',glsl.pointerVertex,glsl.pointerFragment);
   add('combine',glsl.combine);
   add('orbit',glsl.orbit);
   return out;

@@ -274,6 +274,9 @@ export class Renderer implements Scene.Engine {
   }
   /** Resolved depth belongs to the last scene, even when labels update alone. */
   get sceneDepth(){return this.target?.valid?this.target.z:undefined;}
+  /** Borrow only for the current frame. A moving pointer never invalidates
+   * the city's cached shadow map. */
+  get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
   upload(g:Geometry){return new Batch(this.gl,g);}
   private draw(items:Batch[], loc:Record<string,WebGLUniformLocation>, camera:Camera, shadow?:{pivot:Vec3;radius:number},skipGround=false) {
     const gl=this.gl;

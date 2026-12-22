@@ -5,6 +5,8 @@ import { Camera, clamp, ease, interpolate, mix, sanitized, toGeo, toLocal, displ
 import { Renderer } from './gl/renderer';
 import { Labels } from './labels';
 import { gestures } from './gestures';
+import {Perspective,placeFlight,profile} from './camera/perspective';
+import {scenePivot} from './camera/anchor';
 import {sceneScale} from './quality';
 import { Stream,traffic } from './stream';
 import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, MapOptions, Point, Stats, Theme, View, Sun, Lighting, Shot } from './types';
@@ -30,6 +32,8 @@ export class BoroughMap {
   private readonly root:string;
   private readonly listeners=new Map<string,Set<(x:never)=>void>>();
   private controls?:ReturnType<typeof gestures>;
+  private perspective=new Perspective();
+  private zoomTarget?:number;
   private cityAbort?:AbortController;
   private camera?:Camera;
   private stream?:Stream;
@@ -148,11 +152,18 @@ export class BoroughMap {
       if(request.signal.aborted)return this;
       if(this.options.streetDetail===false)city.pavement=undefined;
       const place=view.place??(view.center?undefined:city.landmarks[0]?.id);
-      const start=sanitized(city,merge(place?this.preset(city,place):merge(defaults,city.home),view));
+      const base=place?this.preset(city,place):merge(defaults,city.home);
+      if(view.center&&!place){
+        base.altitude=0;base.bearing=0;
+        if(view.pitch===undefined&&this.options.adaptivePitch!==false&&!reduced())
+          base.pitch=profile({width:this.width,height:this.height},view.center[1])(view.zoom??base.zoom);
+      }
+      const start=sanitized(city,merge(base,view));
       const stream=new Stream(this.renderer,city,root,this.invalidate,e=>this.emit('error',e),this.options.workerURL,atlas);
       this.stop();
       this.stream?.destroy();
       this.stream=stream;this.visible=[];stream.terrainBytes=extra;
+      this.perspective.reset();
       this.camera=new Camera(city,start,this.width,this.height);
       this.dirty=true;this.moving=false;
       this.credits(city);
@@ -160,6 +171,7 @@ export class BoroughMap {
         this.canvas.style.touchAction='none';this.canvas.style.cursor='grab';
         this.controls=gestures(this.canvas,{
           camera:()=>this.current(),change:v=>{this.moving=true;this.change(v);},
+          zoom:(c,p)=>this.zoomPath(c,p),
           stop:()=>this.stop(),finish:()=>this.finish(),
           tap:p=>this.emit('click',{point:p,lngLat:this.unproject(p),
             landmark:this.landmarkAt(p)})
@@ -199,7 +211,16 @@ export class BoroughMap {
     this.dirty=true;this.invalidate();
     this.emit('move',this.getView());
   }
+  private zoomPath(c:Camera,point:Point){
+    const pivot=scenePivot(c,point);
+    const guide=this.options.adaptivePitch!==false&&!reduced()?this.perspective.start(c,c.view):undefined;
+    return (value:number,after=point,bearing=c.view.bearing)=>{
+      const zoom=clamp(value,10,21.5);
+      return pivot({...c.view,bearing,zoom,pitch:guide?.(zoom)??c.view.pitch},after);
+    };
+  }
   private finish(){
+    this.zoomTarget=undefined;
     this.dirty=true;
     this.moving=false;
     this.invalidate();
@@ -207,6 +228,7 @@ export class BoroughMap {
   }
   stop(){
     this.controls?.halt();
+    this.zoomTarget=undefined;
     this.flight=undefined;
     if(this.moving){this.moving=false;this.dirty=true;this.invalidate();}
     return this;
@@ -225,7 +247,26 @@ export class BoroughMap {
     this.finish();
     return this;
   }
+  /** Animated, interruptible zoom. Repeated button presses accumulate. */
+  zoomBy(delta:number,animation:Animation&{around?:Point}={}){
+    const c=this.current(),a=c.view;
+    if(!Number.isFinite(delta)||animation.around?.some(x=>!Number.isFinite(x)))throw RangeError('Invalid zoom');
+    const zoom=clamp((this.zoomTarget??a.zoom)+delta,10,21.5);
+    this.stop();
+    const path=this.zoomPath(c,animation.around??[c.width/2,c.height/2]);
+    const duration=reduced()&&!animation.essential?0:animation.duration??290;
+    if(duration<=0)return this.jumpTo(path(zoom));
+    this.zoomTarget=zoom;
+    this.flight={at:t=>path(mix(a.zoom,zoom,1-(1-t)**3)),start:performance.now(),duration};
+    this.moving=true;
+    this.invalidate();
+    return this;
+  }
   flyTo(view:Partial<View>,animation:Animation={}) {
+    if(view.zoom!==undefined&&Object.keys(view).length===1){
+      this.stop();
+      return this.zoomBy(view.zoom-this.current().view.zoom,animation);
+    }
     this.stop();
     const c=this.current(),a=c.view,b=sanitized(c.city,merge(a,view));
     const duration=reduced()&&!animation.essential?0:animation.duration??1250;
@@ -238,8 +279,20 @@ export class BoroughMap {
     this.invalidate();
     return this;
   }
-  show(id:string,animation?:Animation){
-    return this.flyTo(this.preset(this.current().city,id),animation);
+  show(id:string,animation:Animation={}){
+    const c=this.current(),b=sanitized(c.city,this.preset(c.city,id));
+    const [x,y]=toLocal(c.city,b.center);
+    const distance=Math.hypot(x-c.target[0],y-c.target[1]);
+    const spans=distance/(Math.max(c.width,c.height)*c.mpp);
+    const duration=reduced()&&!animation.essential?0:animation.duration??clamp(540+300*Math.log2(1+spans),600,1900);
+    this.perspective.reset();
+    if(duration<=0)return this.jumpTo(b);
+    this.stop();
+    const at=placeFlight(c,c.view,b,distance,c.mpp);
+    this.flight={at,start:performance.now(),duration};
+    this.moving=true;
+    this.invalidate();
+    return this;
   }
   /** Follow a model along its motion path, turning the view by orbit degrees. */
   follow(id:string,options:Animation & {from?:number;to?:number;orbit?:number}={}){

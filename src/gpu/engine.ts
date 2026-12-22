@@ -26,7 +26,7 @@ export class ImageTarget implements Output {
   destroy(){this.texture.destroy();}
 }
 
-class Target {
+export class Target {
   readonly color:GPUTexture;
   readonly depth:GPUTexture;
   private multisampled?:GPUTexture;
@@ -114,6 +114,7 @@ export class Renderer implements Engine {
   private settled?:{camera:Camera;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
   get refining(){return this.history.active;}
   get sceneDepth(){return this.target?.depth;}
+  get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
 
   constructor(private kit:Kit,readonly quality:Quality,fade?:number) {
     const device=this.device=kit.device;

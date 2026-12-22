@@ -1,0 +1,247 @@
+"""Check source records without importing a contributor's executable recipe.
+
+An entry in a reviewed city register is the permission boundary for survey
+data. A URL by itself says nothing about redistribution rights. Human review
+is still necessary to establish what was actually used and how.
+"""
+from datetime import date
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+from common import OUTPUT, ROOT
+
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+# These grants were checked for the named publishers. Add a new publisher
+# together with its primary evidence and credit, outside an object-only PR.
+GOV = "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+BOS = "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+GRANTS = {
+    "US-Public-Domain": {
+        "rockyweb.usgs.gov": GOV,
+        "data.usgs.gov": GOV,
+        "usgs-lidar-public.s3.amazonaws.com": GOV,
+        "www.census.gov": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+    },
+    "PDDL-1.0": {
+        "www.bostonplans.org": BOS,
+        "data.boston.gov": "https://data.boston.gov/api/3/action/package_show?id=",
+        "data.sf.gov": "https://data.sf.gov/api/views/",
+    },
+    "NYC-Open-Data": {"data.cityofnewyork.us": "https://www.nyc.gov/opendata/get-started/FAQs"},
+    "MassGIS-Open": {"www.mass.gov": "https://www.mass.gov/info-details/learn-about-massgis-data"},
+    "NOAA-4921": {"noaa-nos-coastal-lidar-pds.s3.amazonaws.com": "https://www.fisheries.noaa.gov/inport/item/49867"},
+    "NOAA-9306": {"noaa-nos-coastal-lidar-pds.s3.amazonaws.com": "https://www.fisheries.noaa.gov/inport/item/64728"},
+}
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def unique(pairs):
+    doc = {}
+    for k,v in pairs:
+        require(k not in doc, f"Duplicate key {k}")
+        doc[k] = v
+    return doc
+
+
+def read(path):
+    require(path.is_file() and not path.is_symlink(), f"Expected a regular file at {path}")
+    doc = json.loads(path.read_text(encoding="utf8"),object_pairs_hook=unique)
+    require(isinstance(doc,dict) and type(doc.get('version')) is int and doc['version']==1,
+            "Expected version 1")
+    return doc
+
+
+def text(doc, key, minimum=1):
+    value = doc.get(key)
+    require(isinstance(value,str) and len(value.strip())>=minimum and
+            value.strip().lower() not in ("unknown","pending","tbd","todo","n/a","none","unspecified"),
+            f"Supply {key}")
+    return value
+
+
+def url(doc, key="url"):
+    value = text(doc,key)
+    parsed = urlsplit(value)
+    require(parsed.scheme=='https' and parsed.hostname and parsed.hostname==parsed.netloc and
+            '.' in parsed.hostname and not re.search(r"[\s\\]",value) and
+            parsed.hostname not in ('example.org','example.net','example.com'),
+            f"Supply a direct HTTPS link for {key}")
+    return parsed
+
+
+def checked(doc):
+    when = text(doc,'checked')
+    require(date.fromisoformat(when).isoformat()==when and when<=date.today().isoformat(),
+            "Use the date you checked the sources in YYYY-MM-DD format")
+
+
+def register(city):
+    path = city/'source.json'
+    try:
+        doc = read(path)
+        require(doc.get('city')==city.name,"Wrong city")
+        checked(doc)
+        text(doc,"scope",24)
+        items = doc.get('datasets')
+        require(isinstance(items,dict) and items, "Declare the city's geographic inputs")
+        for key, item in items.items():
+            require(SLUG.fullmatch(key) and isinstance(item,dict), f"Bad dataset {key}")
+            text(item,'name')
+            text(item,'use',8)
+            parsed = url(item)
+            grant = GRANTS.get(text(item,'terms'),{}).get(parsed.hostname)
+            require(grant, f"Unreviewed grant or publisher for {key}")
+            if parsed.hostname in ('data.boston.gov','data.sf.gov'):
+                grant += parsed.path.rsplit('/',1)[1]
+            require(text(item,'termsUrl')==grant,f"Wrong terms evidence for {key}")
+            hashes = item.get('sha256')
+            require(isinstance(hashes,dict) and hashes and all(
+                not Path(k).is_absolute() and '..' not in Path(k).parts and
+                isinstance(v,str) and re.fullmatch('[0-9a-f]{64}',v) for k,v in hashes.items()),
+                f"Missing or invalid snapshot fingerprints for {key}")
+        return items
+    except (ValueError,OSError) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+
+
+def data_source(datasets, key, record, use):
+    require(isinstance(key,str) and key in datasets, f"Unknown dataset {key}")
+    return dict(kind='data',dataset=key,record=record,use=use,
+                **{k:datasets[key][k] for k in ('url','terms','termsUrl')})
+
+
+def validate(doc, name, datasets):
+    require(doc.get('id')==name, f"Expected id {name}")
+    require(doc.get('license')=="MIT","Use MIT for the original contribution only")
+    origin = doc.get('origin')
+    require(origin in ("survey","invented"),"Finish the draft. Choose survey or invented")
+    checked(doc)
+    text(doc,'description',24)
+    require(set(doc)=={'id','version','license','description','origin','checked','sources'},
+            "Check the source.json fields against docs/objects.md")
+    sources = doc.get('sources')
+    require(isinstance(sources,list),"Expected a sources array")
+    used = False
+    for s in sources:
+        require(isinstance(s,dict),"Expected an object for each source")
+        use = text(s,'use',8)
+        site = url(s)
+        if s.get('kind')=='data':
+            record = text(s,'record',3)
+            expected = data_source(datasets,s.get('dataset'),record,use)
+            require(s==expected, "Dataset URL and rights must match the reviewed city register")
+            used = True
+        elif s.get('kind')=='reference':
+            require(set(s)=={'kind','url','use','terms'} and s.get('terms')=='reference-only',
+                    "Reference links cover only factual or visual checks. Register any geometry as data")
+            require(not any(site.hostname==d or site.hostname.endswith('.'+d)
+                            for d in ('openstreetmap.org','openfreemap.org','openmaptiles.org')),
+                    "Keep network map services outside first-party models")
+        else:
+            raise ValueError("Use kind data or reference")
+    if origin=='survey':
+        require(used, "Cite the reviewed input and record used for geographic placement")
+    else:
+        require(not sources,"Invented objects must be entirely original, with no external inputs")
+    return doc
+
+
+def provenance(folder, datasets=None):
+    city = folder.parent.parent
+    path = folder/'source.json'
+    try:
+        require(not folder.is_symlink() and SLUG.fullmatch(folder.name), "Invalid model directory")
+        require(not (folder/'sources.json').exists(), "Replace the old plural file with source.json")
+        doc = read(path)
+        return validate(doc,city.name+'/'+folder.name,register(city) if datasets is None else datasets)
+    except (ValueError,OSError) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+
+
+def digest(file):
+    with file.open('rb') as stream:
+        return hashlib.file_digest(stream,'sha256').hexdigest()
+
+
+def receipt(path, doc, out, item):
+    return dict(**doc, build={
+        "recipe": path.name,
+        "recipeSha256": digest(path),
+        "sha256": {item[k]:digest(out/item[k]) for k in ('file','overview') if k in item}
+    })
+
+
+def write_receipt(path, doc, out, item):
+    dest = out/'landmarks'/item['id']/'source.json'
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(json.dumps(receipt(path,doc,out,item),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+def audit(release=False, root=ROOT, output=OUTPUT):
+    from pathlib import PurePosixPath
+    found = set()
+    surveyed = 0
+    cities = sorted(p.parent for p in (root/'cities').glob('*/city.json'))
+    require(cities, "Missing city definitions")
+    for city in cities:
+        datasets = register(city)
+        base = city/'landmarks'
+        folders = {p.name:p for p in base.glob('*') if p.is_dir() and not p.name.startswith(('_','.'))}
+        for file in (list(base.rglob('model.py'))+list(base.rglob('model.json'))+
+                     list(base.rglob('sources.json'))+list(base.rglob('source.json'))):
+            require(file.parent in folders.values(), f"Unexpected or hidden object file {file}")
+        for name,folder in folders.items():
+            recipes = [p for p in (folder/'model.py',folder/'model.json') if p.is_file()]
+            require(len(recipes)==1 and not recipes[0].is_symlink(),f"Expected one recipe in {folder}")
+            provenance(folder,datasets)
+            found.add(f'{city.name}/{name}')
+        if not release:
+            continue
+        out = output/city.name
+        require((out/'source.json').read_bytes()==(city/'source.json').read_bytes(),
+                f"Outdated city source.json for {city.name}")
+        if (out/'3').is_dir() or (city/'coverage.json').is_file():
+            from records import audit_archives
+            surveyed += audit_archives(city, out, root/'sources'/city.name)
+        manifest = json.loads((out/'city.json').read_text())
+        items = manifest['landmarks']
+        require(len(items)==len(folders) and {i['id'] for i in items}==set(folders),
+                f"Unexpected or missing models in {city.name} release")
+        expected = set()
+        for item in items:
+            name = item['id']
+            src = folders[name]
+            recipe = src/('model.py' if (src/'model.py').exists() else 'model.json')
+            for field,suffix in (('file',''),('overview','-small')):
+                if field=='overview' and field not in item:
+                    continue
+                key = f"landmarks/{name}{suffix}.bkm"
+                require(item.get(field)==key and key not in expected,f"Unexpected binary path for {name}")
+                expected.add(key)
+            record = out/'landmarks'/name/'source.json'
+            doc = read(src/'source.json')
+            require(receipt(recipe,doc,out,item)==read(record),f"Stale receipt for {name}")
+            expected.add(record.relative_to(out).as_posix())
+        actual = {f.relative_to(out).as_posix() for pattern in ('*.bkm','source.json')
+                  for f in (out/'landmarks').rglob(pattern)}
+        require(expected==actual,f"Unexpected or missing artifacts in {city.name}: {sorted(expected^actual)[:4]}")
+    known = {f.relative_to(root/'cities').as_posix() for f in (root/'cities').rglob('source.json')}
+    expected = {f'{p.name}/source.json' for p in cities}
+    for name in found:
+        city,obj = PurePosixPath(name).parts
+        expected.add(f'{city}/landmarks/{obj}/source.json')
+    require(known==expected, "Orphan source records")
+    if release:
+        all_binaries = {p for p in output.rglob('*.bkm')}
+        require(all(p.parent.name=='landmarks' and p.parent.parent.parent==output
+                    and p.parent.parent.name in {c.name for c in cities} for p in all_binaries),
+                "Out-of-pack model binary")
+    print(f"Source checks passed · {len(cities)} cities · {len(found)} models" +
+          (f" · {len(all_binaries)} artifacts · {surveyed:,} mapped buildings" if release else ""))
+    return len(found)

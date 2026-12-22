@@ -10,7 +10,7 @@ test('object and city ownership is precise, including untracked sources and outp
   const area='object/new-york/flatiron'
   assert.equal(branchArea('bk/'+area+'/cornice'),area)
   assert.equal(owner('cities/new-york/city.json'),'city/new-york')
-  assert.equal(owner('cities/new-york/landmarks/flatiron/sources.json'),area)
+  assert.equal(owner('cities/new-york/landmarks/flatiron/source.json'),area)
   assert.equal(violations(area,[
     'cities/new-york/landmarks/flatiron/model.py',
     'cities/new-york/landmarks/flatiron-west/model.py',
@@ -20,6 +20,8 @@ test('object and city ownership is precise, including untracked sources and outp
   assert.throws(()=>describe('city/test/extra'))
   assert.throws(()=>branchArea('--help'))
   assert.equal(owner('src/labels/track.ts'),'labels')
+  assert.equal(owner('src/camera/perspective.ts'),'host')
+  assert.equal(owner('site/replay.js'),'navigation')
   assert.equal(owner('src/gl/composite.ts'),'world')
   assert.equal(owner('src/gl/surface.ts'),'navigation')
   assert.equal(owner('src/gl/shaders.ts'),'render')

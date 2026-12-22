@@ -1,14 +1,23 @@
+/// <reference types="geojson" preserve="true" />
+// The host's declarations use the GeoJSON namespace even when an app
+// opts out of automatic ambient types. The standalone scene stays separate.
 import * as maplibre from 'maplibre-gl';
-import type {Map as LibreMap,MapOptions} from 'maplibre-gl';
+import {LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
 import {BoroughLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
+import {bindCamera} from './camera/host';
+import {profile} from './camera/perspective';
 import {loadCatalog,pose,streetView} from './catalog';
 import {orbitLayer} from './gl/orbit';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
 export {BoroughLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
+export type {PositionBinding} from './layer';
 export type {WorldSource};
+export {RouteCamera,type RouteFrame,type FollowFrame} from './camera/route';
+export {RouteFollower,type FollowOptions,type FollowMode} from './camera/follower';
 export type {AnchorOptions} from './anchors';
+export type {PositionMarkerOptions} from './gl/pointer';
 export type {Catalog,Region,Place} from './catalog';
 export type {Landmark,View,Theme,Stats,LngLat,Point,Quality,Sun} from './types';
 
@@ -25,6 +34,9 @@ export interface Options extends MapOptions, LayerOptions {
    * docs/webgpu.md. WebGL 2 takes over without one, without a suitable GPU,
    * and when the device is lost. Read `map.borough.backend` for the outcome. */
   renderer?:'webgl2'|'webgpu';
+  /** Frame touch, wheel and control zooms by ground span. Enabled unless
+   * the caller supplies transformCameraUpdate or requests a fixed angle. */
+  adaptivePitch?:boolean;
 }
 
 /** The part of the MapLibre fork that upstream does not have yet. */
@@ -34,7 +46,7 @@ export type Map=LibreMap&{readonly borough:BoroughLayer};
 /** Resolve when callers can safely add regular MapLibre sources and layers. */
 export async function createMap(options:Options):Promise<Map>{
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme='day',catalog,id,onError,
-    world=OPENFREEMAP,city,place,beforeId,style,renderer,...host}=options;
+    world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const [directory,device]=await Promise.all([catalog??loadCatalog(tiles),
     renderer==='webgpu'?(maplibre as DeviceSource).requestWebGPUDevice?.():undefined]);
   const region=city?directory.cities.find(r=>r.id===city):place?
@@ -49,6 +61,11 @@ export async function createMap(options:Options):Promise<Map>{
   const view=region&&preset&&!host.center?
     streetView(preset,region,Math.max(1,el.clientHeight*1.58,el.clientWidth*.82)):undefined;
   const {altitude=0,...start}=view??{center:[0,20] as [number,number],zoom:1.2,altitude:0};
+  if(adaptivePitch&&!host.transformCameraUpdate&&!style&&!view&&host.pitch===undefined&&
+      host.zoom!==undefined&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const latitude=Position.convert(host.center??start.center).lat;
+    host.pitch=profile({width:el.clientWidth,height:el.clientHeight},latitude)(host.zoom);
+  }
   const settings:MapOptions&{webgpuDevice?:GPUDevice|null}={webgpuDevice:device,
     maxPitch:70,maxZoom:21.5,centerClampedToGround:false,
     pixelRatio:Math.min(devicePixelRatio||1,compactView(quality??'auto',el.clientWidth,el.clientHeight)?1.5:2),
@@ -81,12 +98,11 @@ export async function createMap(options:Options):Promise<Map>{
     map.on('error',error);map.on('style.load',loaded);
   });
   install();
-  // The restored style can still be loading when the context is back. This
+  if(adaptivePitch&&!host.transformCameraUpdate)bindCamera(map,layer,host);
+  // Restoration starts an asynchronous style rebuild. The native route
+  // layers and insertion points become available on its next style.load. The
   // event also reports the move to WebGL after the loss of a GPU device.
-  map.on('webglcontextrestored',()=>{
-    if(map.style?._loaded)install();
-    else map.once('style.load',install);
-  });
+  map.on('webglcontextrestored',()=>{map.once('style.load',install);});
   if(!style){
     const sync=bindWorld(map,layer,world,labels,tiles);
     map.once('render',sync);
