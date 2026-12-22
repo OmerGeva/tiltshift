@@ -116,6 +116,8 @@ export interface MapOptions extends Destination {
   /** Fetch measured sidewalk and lane markings at street scale. */
   streetDetail?: boolean;
   interactive?: boolean;
+  /** Adjust pitch to the visible ground span while zooming. Enabled by default. */
+  adaptivePitch?: boolean;
   /** Maximum render scale. Defaults to 2 on high-density screens. */
   pixelRatio?: number;
   /** Use a same-origin worker instead of a blob on strict CSP sites. */

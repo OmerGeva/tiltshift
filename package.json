@@ -42,6 +42,7 @@
     "test:transport": "node tests/transport.mjs",
     "test:continuity": "node tests/continuity.mjs",
     "test:views": "node tests/views.mjs",
+    "test:camera": "npm run build && tsc --ignoreConfig --target es2022 --module preserve --noEmit --strict tests/host/consumer.ts && node --test tests/motion.test.mjs tests/render/pointer.test.mjs tests/navigation/clearance.test.mjs && node tests/host/gestures.mjs && node tests/navigation/guidance.mjs && node tests/navigation/recovery.mjs && node tests/web/location.mjs",
     "test:drive": "node tests/drive.mjs && node tests/overlay.mjs"
   },
   "engines": {
