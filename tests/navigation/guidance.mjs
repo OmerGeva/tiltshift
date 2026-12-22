@@ -12,7 +12,7 @@ await session(async(browser,origin,family)=>{
   const control=id=>page.locator('#'+id).click()
   const finish=()=>page.waitForFunction(()=>!trip.transitioning)
   const settle=()=>page.evaluate(()=>map.borough.whenIdle())
-  const footprints=()=>page.evaluate(async()=>{
+  const footprints=(canopy=false)=>page.evaluate(async canopy=>{
     const b=map.borough,gl=map.getCanvas().getContext('webgl2')
     const {tile,crop}=b.pointer.model,body=new Uint8Array(tile.w*tile.h*4)
     const mask=()=>{
@@ -38,7 +38,10 @@ await session(async(browser,origin,family)=>{
     // The view ray crosses the Flatiron roof just before the turn.
     for(let i=-36;i<=36;i+=2)distances.push(trip.junction+i)
     for(let i=54;i<=90;i+=2)distances.push(trip.junction+i)
-    for(const m of distances.sort((a,b)=>a-b)){
+    // A low canopy reaches over the route. The street is a constant
+    // width here, so the opaque body should retain its full silhouette.
+    const underTrees=Array.from({length:33},(_,i)=>trip.junction+211+i*.5)
+    for(const m of canopy?underTrees:distances.sort((a,b)=>a-b)){
       samples.push(await new Promise(resolve=>{
         map.once('render',()=>resolve(mask()))
         trip.seek(m);map.triggerRepaint()
@@ -48,7 +51,13 @@ await session(async(browser,origin,family)=>{
     return {width:range('width'),height:range('height'),area:range('area'),slip:range('slip')[1],
       hidden:samples.filter(s=>s.hidden).length,green:samples.reduce((a,s)=>a+s.green,0)/samples.length,
       samples:samples.length,error:gl.getError()}
-  })
+  },canopy)
+  const checkCanopy=async()=>{
+    const {area,hidden,error}=await footprints(true)
+    assert.equal(hidden,0)
+    assert.equal(error,0)
+    assert.ok(area[0]>.93*area[1],`Clipped arrow under tree, area ${area}`)
+  }
   const checks=[]
   for(const theme of ['day','night']){
     if(theme==='night'){
@@ -75,6 +84,25 @@ await session(async(browser,origin,family)=>{
     }
   }
   assert.ok(checks[2].green>checks[0].green+10&&checks[3].green>checks[1].green+10)
+  // Keep the camera still and move only the solid across the street
+  // behind Flatiron. It should disappear completely and reappear intact.
+  await page.evaluate(()=>trip.seek(trip.junction-97))
+  await control('recenter')
+  await finish()
+  await settle()
+  const visibility=await page.evaluate(async()=>{
+    const {marker,model}=map.borough.pointer,states=[]
+    for(const d of [3,21,30,36,51,60]){
+      marker.setLngLat(trip.at(trip.junction+d))
+      await new Promise(resolve=>{map.once('render',resolve);map.triggerRepaint()})
+      states.push(model.onRoad&&model.visible&&marker.getElement().style.visibility!=='hidden')
+    }
+    return states
+  })
+  assert.deepEqual(visibility,[true,false,false,false,true,true])
+  await checkCanopy()
+  await control('overview')
+  await finish()
   await page.evaluate(()=>trip.seek(0))
   await settle()
   // Geographic centre interpolation used to swing the arrow off the
@@ -158,6 +186,11 @@ await session(async(browser,origin,family)=>{
     unlock()
   }
   await settle()
+  await page.setViewportSize({width:320,height:568})
+  await page.goto((process.env.ORIGIN||origin)+'/navigation.html?local&pitch=0&from=-214')
+  await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'))
+  assert.equal(await page.evaluate(()=>map.getPitch()),0)
+  await checkCanopy()
   assert.deepEqual(errors,[])
   await page.close()
 })
