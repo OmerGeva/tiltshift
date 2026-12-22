@@ -42,27 +42,14 @@ export function routeLayers(map) {
   map.borough.drape(ids)
 }
 
-// The block narrows at the crossing east of Fifth Avenue. Ease into its
-// measured clearance before arrival, then relax after passing the curb.
-// A routing provider can supply these limits along any polyline.
-const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
-export function arrowWidth(metres) {
-  const d=metres-junction
-  return 6.1-1.6*ramp((d-24)/40)+1.15*ramp((d-83)/38)
-}
-
-// Use a real marker. Position, bearing, accessibility and interactions stay
-// with the standard library. The additional call accounts for local terrain.
-export function cursor(map,point) {
+// The road width is an upper limit. Local sidewalk geometry can reduce
+// it, with the follower preparing the change before the crossing arrives.
+export function cursor(map,driver) {
   const el=document.createElement('div')
   el.className='vehicle'
   el.role='img'
   el.setAttribute('aria-label','Simulated position')
   const marker=new Marker({element:el,anchor:'center',subpixelPositioning:true,
-    pitchAlignment:'viewport',rotationAlignment:'map'}).setLngLat(point).addTo(map)
-  const shape=map.borough.positionMarker(marker,{kind:'navigation'})
-  return metres=>{
-    marker.setLngLat(at(metres)).setRotation(direction(metres))
-    shape.update({maxWidth:arrowWidth(metres)})
-  }
+    pitchAlignment:'viewport',rotationAlignment:'map'}).setLngLat(at(driver.position)).addTo(map)
+  return map.borough.positionMarker(marker,{follow:driver,maxWidth:6.1})
 }
