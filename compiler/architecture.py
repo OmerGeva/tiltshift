@@ -52,3 +52,33 @@ def chamfered_slabs(m,ring,z,top,side,cap,bevel=.19):
     diameter=max(hypot(u-x,v-y) for u,v in a)*2
     m.prism(a,z,top-bevel*.63,side,cap=False)
     m.prism(a,top-bevel*.63,top,cap,roof=scale(a,1-1.8*bevel/diameter,x,y))
+
+
+def glass_stack(m, y, depth, floors, blocks, colors, frame):
+    """Compose a long glass facade from interlocking runs. Each block
+    contains floor indices, west and east limits, and a tint index. Each
+    run owns only the exposed part of each horizontal shared face.
+    """
+    for k,(low,high,a,b,color) in enumerate(blocks):
+        base, top = floors[low], floors[high]
+        ring = [(a,y),(b,y),(b,y+depth),(a,y+depth)]
+        m.sides(ring,base,ring,top,colors[color])
+        for z,idx in ((base,k-1),(top,k+1)):
+            if not 0<=idx<len(blocks):
+                if z==top:
+                    m.cap(ring,z,"b4c0c3")
+                continue
+            u,v=blocks[idx][2:4]
+            for x,x2 in ((a,min(u,b)),(max(a,v),b)):
+                if x2-x>.02:
+                    m.quad((x,y,z),(x2,y,z),(x2,y+depth,z),(x,y+depth,z),"ccd0cb")
+        if not m.detail:
+            continue
+        for w in m.walls(ring):
+            width=w.length
+            for j in range(low,high):
+                w.panel(width/2,floors[j],width,.14,frame,.046)
+            n=max(2,round(width/3.12))
+            for i in range(n):
+                w.panel(.06+i*width/n,base,.13,top-base,frame,.064)
+            w.panel(width/2,top-.17,width,.17,metal("bac8c8"),.044)
