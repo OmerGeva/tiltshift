@@ -17,18 +17,23 @@ export async function firstView(page,origin,family){
       await page.goto(origin+'/navigation.html?local&'+query,{waitUntil:'commit'})
       await page.waitForFunction(()=>document.body?.classList.contains('planned'))
       if(rotate){
+        await page.addStyleTag({content:':root{--left:76px;--right:76px;--bottom:60px} nav{bottom:32px}'})
         await page.setViewportSize({width:874,height:292})
         await page.waitForFunction(()=>document.querySelector('#plan canvas').width===1748)
       }
       prior=await page.evaluate(()=>{
         const canvas=document.querySelector('#plan canvas'),ctx=canvas.getContext('2d')
         const {e,f}=ctx.getTransform(),color=ctx.getImageData(Math.round(e),Math.round(f),1,1).data
-        const ratio=canvas.width/innerWidth
-        return {x:e/ratio,y:f/ratio,blue:color[2]>color[0]+70&&color[3]===255,
+        const ratio=canvas.width/innerWidth,x=e/ratio,y=f/ratio
+        const clear=[...document.querySelectorAll('section,.back,#plan span,#plan small')].every(el=>{
+          const r=el.getBoundingClientRect()
+          return x<r.left-16||x>r.right+16||y<r.top-16||y>r.bottom+16
+        })
+        return {x,y,clear,blue:color[2]>color[0]+70&&color[3]===255,
           map:!!window.map?.borough,distance:document.querySelector('#distance').innerText,
           night:document.body.classList.contains('night')}
       })
-      assert.ok(!prior.map&&prior.blue,JSON.stringify(prior))
+      assert.ok(!prior.map&&prior.blue&&prior.clear,JSON.stringify(prior))
       assert.equal(prior.night,query.includes('night'))
     }finally{unblock()}
     await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready')&&!document.getElementById('plan'))
@@ -67,6 +72,9 @@ async function retry3D(page,origin,outage){
   await retry.waitFor({timeout:10000})
   assert.ok(await page.locator('#plan canvas').isVisible())
   assert.equal(await page.locator('#distance').textContent(),'180 ft')
+  await page.setViewportSize({width:874,height:292})
+  await page.waitForFunction(()=>document.querySelector('#plan canvas').width===874*Math.min(2,devicePixelRatio))
+  assert.ok((await retry.boundingBox()).x<280)
   await page.unrouteAll()
   await retry.click()
   await page.waitForFunction(()=>window.trip&&document.body.classList.contains('interactive')&&!document.getElementById('plan'))

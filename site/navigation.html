@@ -92,6 +92,7 @@ section svg{width:39px}section b{font-size:23px}section span{font-size:15px}}
 @media(max-width:365px){nav label{padding:0 3px}nav{gap:1px}nav span{font-size:12px}}
 @media(max-height:490px) and (min-aspect-ratio:7/5) and (min-width:500px){
   nav{left:var(--left);transform:none;width:min(38vw,305px);bottom:calc(12px + env(safe-area-inset-bottom))}
+  #plan span{left:var(--left);transform:none;bottom:calc(20px + env(safe-area-inset-bottom))}
   nav label{padding:0 4px}
   #recenter{bottom:var(--bottom)}
 }
@@ -102,7 +103,7 @@ section svg{width:39px}section b{font-size:23px}section span{font-size:15px}}
 <body>
 <script>if(document.documentElement.classList.contains('dusk'))document.body.classList.add('night')</script>
 <div id="map"></div>
-<div id="plan"><canvas aria-hidden="true"></canvas><span role="status">Loading 3D streets…</span><small>NYC Open Data · US Census</small></div>
+<div id="plan"><canvas aria-hidden="true"></canvas><span role="status">Loading 3D streets…</span><small>NYC Open Data · USGS · US Census</small></div>
 <section aria-label="Next instruction">
   <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="turn" d="M35 42V21Q35 14 28 14H6M16 4L6 14L16 24"/>
