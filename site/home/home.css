@@ -1,0 +1,207 @@
+@font-face{font-family:'Borough Round';src:url(/home/font/borough-round.woff2) format('woff2');font-weight:200 900;font-display:swap}
+/* The page borrows the map's own palette. Sky, land, water, buildings and
+   label inks match src/world.ts, and panels match the explorer. Registering
+   the colors lets the page change light in step with the 3D scene. */
+@property --sky{syntax:'<color>';inherits:true;initial-value:#b7dcf7}
+@property --horizon{syntax:'<color>';inherits:true;initial-value:#f5fbff}
+@property --land{syntax:'<color>';inherits:true;initial-value:#f4f1ed}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#fff}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#212635}
+@property --soft{syntax:'<color>';inherits:true;initial-value:#495669}
+@property --wall{syntax:'<color>';inherits:true;initial-value:#c9d6dd}
+@property --pane{syntax:'<color>';inherits:true;initial-value:#4f7391}
+@property --lit{syntax:'<color>';inherits:true;initial-value:#4f7391}
+@property --act{syntax:'<color>';inherits:true;initial-value:#212635}
+@property --on-act{syntax:'<color>';inherits:true;initial-value:#fff}
+:root{
+  --sky:#b7dcf7;--horizon:#f5fbff;--land:#f4f1ed;--paper:#fff;--ink:#212635;--soft:#495669;
+  --wall:#c9d6dd;--pane:#4f7391;--lit:#4f7391;--act:#212635;--on-act:#fff;
+  --word:#63418f;--string:#246445;--call:#124885;--halo:#faf9f3;--glass:#ffffffb8;--edge:#fff;--aura:#ffffff80;--mark:#0b57a4;--glow:#fff;--veil:#e9f7ff;
+  --gutter:clamp(16px,3.4vw,40px);--radius:19px;
+  --shadow:0 1px 5px #0b143513,0 9px 28px #020e281d;
+  font:17px/1.5 "Borough Round",ui-rounded,-apple-system,"Helvetica Neue",Arial,sans-serif;color-scheme:light;
+  scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;
+  transition:--sky .85s,--horizon .85s,--land .85s,--paper .85s,--ink .85s,--soft .85s,--wall .85s,--pane .85s,--lit .85s,--act .85s,--on-act .85s;
+}
+:root.night{
+  --sky:#070f24;--horizon:#223758;--land:#20283c;--paper:#172037;--ink:#f8f8fa;--soft:#c1cbe1;--glass:#7fc4ff4d;--edge:#8fd0ff;--aura:#2a8cf23d;--mark:#fff;--glow:#46a9ff;--veil:#061127;
+  --wall:#35405b;--pane:#53658d;--lit:#ffcf79;--act:#ffcf79;--on-act:#212635;
+  --word:#e0ceff;--string:#77e0ae;--call:#b5deff;--halo:#162441;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--land);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #2f8fd0;outline-offset:3px}
+h1,h2{margin:0;font-weight:780;text-wrap:balance}
+h1{font-size:clamp(46px,6.5vw,92px);line-height:.98;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.7vw,46px);line-height:1.08;letter-spacing:-.028em}
+p{margin:0;text-wrap:pretty}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;z-index:9;top:12px;left:12px;padding:10px 16px;border-radius:12px;background:var(--paper)}
+
+.bar{position:sticky;z-index:5;top:0;display:flex;align-items:center;gap:24px;height:68px;
+  padding:0 max(var(--gutter),calc((100vw - 1240px)/2))}
+/* The bar has no edge at rest. A soft veil arrives once content scrolls under it. */
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--land) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .25s}
+.scrolled .bar::before{opacity:1}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:19px;font-weight:750;letter-spacing:-.025em;text-decoration:none}
+.bar nav{display:flex;gap:24px;font-weight:600;letter-spacing:-.005em}
+.bar nav a{text-decoration:none;padding:10px 0}
+.bar nav a:hover{text-decoration:underline}
+.switch{position:relative;display:flex;align-items:center;padding:4px;border-radius:19px;background:var(--paper);box-shadow:var(--shadow)}
+.switch svg{position:relative;box-sizing:content-box;width:19px;height:19px;padding:8px}
+.switch::before{content:"";position:absolute;width:35px;height:35px;border-radius:15px;background:#ffcf79;transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .85s}
+.switch svg:first-child{color:#212635}
+.night .switch::before{transform:translateX(35px);background:#35405b}
+.night .switch svg:first-child{color:inherit}
+
+main>section{padding-inline:max(var(--gutter),calc((100vw - 1240px)/2))}
+.hero{position:relative;isolation:isolate;margin-top:-68px;padding-top:clamp(90px,11.5vh,150px);padding-bottom:190px;text-align:center;
+  background:linear-gradient(var(--sky),var(--horizon) 70%,var(--land))}
+/* The planet runs past the box, then settles into the land below. */
+.planet{position:absolute;z-index:-1;inset:0;width:100%;height:100%;
+  -webkit-mask:linear-gradient(#000 calc(100% - 200px),transparent);mask:linear-gradient(#000 calc(100% - 200px),transparent)}
+.lead{max-width:43em;margin:14px auto 0;font-size:clamp(17px,1.5vw,20px);color:var(--soft);letter-spacing:0}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.command{display:flex;align-items:center;min-width:0;max-width:100%;height:50px;padding-left:18px;border-radius:17px;background:var(--paper);box-shadow:var(--shadow)}
+.command code{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+code{font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+.command button{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:17px}
+.command svg{width:20px;height:20px}
+.button{display:grid;place-items:center;height:50px;padding:0 24px;border-radius:17px;background:var(--act);color:var(--on-act);
+  font-weight:600;letter-spacing:-.005em;text-decoration:none;box-shadow:var(--shadow)}
+.button:hover{filter:brightness(1.12)}
+.button:active,.picker button:active{transform:scale(.97)}
+.quiet{background:var(--paper);color:var(--ink)}
+
+.scene{position:relative;overflow:hidden;background:var(--wall)}
+.scene canvas{touch-action:pan-y!important}
+/* Keep the renderer's credits clear of the rounded corner and lit like a pane. */
+.scene>div>div:last-child{padding:3px 20px 4px 9px!important;background:var(--paper)!important;color:var(--soft)!important;border-radius:9px 0 0!important}
+.stage{position:relative;width:min(100%,clamp(640px,60vw,900px));height:clamp(370px,calc(100svh - 476px),580px);margin:clamp(88px,11.5vh,132px) auto 0;border-radius:24px;overflow:hidden;isolation:isolate;
+  background:var(--wall);box-shadow:0 0 0 1px var(--glass),0 0 34px var(--aura),0 34px 90px #04102f70;text-align:left}
+/* A hairline of light runs over the map's edge, brightest at the top. */
+.stage::after{content:"";position:absolute;z-index:3;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(170deg,#fff,var(--edge) 34%,color-mix(in srgb,var(--edge) 26%,transparent) 72%,var(--edge));
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.stage .scene{position:absolute;inset:0}
+/* The box opens from the beacon like an inset on a printed map. */
+.wait .stage{opacity:0;visibility:hidden;transform:translate(var(--from-x,0),var(--from-y,0)) scale(.04)}
+.stage{transition:transform 1.25s cubic-bezier(.16,.9,.24,1),opacity .3s,visibility 0s}
+.beam{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible;stroke:none;transition:opacity .7s .55s}
+.beam stop{stop-color:var(--edge);transition:stop-color .85s}
+#cone{fill:url(#ray)}
+#rays,#pulse{fill:none;stroke:url(#line);stroke-width:1.25}
+/* A short glint travels from the city to the corners of the box. */
+#pulse{stroke:#fff;stroke-width:1.75;stroke-dasharray:.09 1.4;stroke-dashoffset:.09;animation:glint 3.6s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes glint{0%{stroke-dashoffset:.09;opacity:0}12%{opacity:1}55%{stroke-dashoffset:-.92;opacity:.9}62%,to{stroke-dashoffset:-1.05;opacity:0}}
+.wait .beam{opacity:0}
+.beacon{position:absolute;z-index:1;left:0;top:0;pointer-events:none;transition:opacity .4s}
+.beacon.off{opacity:0}
+.beacon svg{position:absolute;width:88px;height:88px;left:-44px;top:-44px;overflow:visible;stroke:var(--mark);stroke-width:1.5;filter:drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 7px var(--glow))}
+.beacon circle{transform-box:fill-box;transform-origin:center}
+.beacon .core{fill:var(--mark);stroke:none}
+.beacon .dial{stroke-dasharray:.17 .08;animation:turn 16s linear infinite}
+.beacon .ping{stroke-width:1;animation:ping 3.6s cubic-bezier(.15,.6,.35,1) infinite}
+.beacon p{position:absolute;left:0;bottom:29px;transform:translateX(-50%);display:grid;gap:1px;justify-items:center;white-space:nowrap;line-height:1.25;text-shadow:0 0 3px var(--veil),0 0 10px var(--veil),0 0 18px var(--veil)}
+.beacon b{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.beacon small{font-size:12.5px;font-weight:550;font-feature-settings:"tnum";opacity:.86}
+@keyframes ping{from{transform:scale(.5);opacity:.9}70%,to{transform:scale(2.7);opacity:0}}
+@keyframes turn{to{transform:rotate(1turn)}}
+.picker{position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;border-radius:19px;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px var(--glass),0 8px 28px #04102f45}
+.picker button{display:grid;place-items:center;width:48px;height:48px;border-radius:17px}
+.picker svg{width:22px;height:22px}
+.picker output{width:200px;text-align:center;font-weight:600;letter-spacing:-.01em}
+.hint{position:absolute;z-index:2;top:20px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:14px;white-space:nowrap;
+  background:var(--paper);font-size:15px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+.hint.on{opacity:1}
+
+.weight,.code,.landmarks{padding-top:clamp(84px,11vw,144px)}
+.intro{max-width:37em}
+.intro p{margin-top:14px;color:var(--soft);font-size:18px}
+#total{font-variant-numeric:tabular-nums}
+.weight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 72px;align-items:end}
+.weight .intro{align-self:center}
+/* Towers share one street line, however long their names are. */
+.skyline{display:grid;grid-template:auto auto/repeat(7,minmax(0,1fr));column-gap:clamp(6px,1.3vw,18px)}
+.tower{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.tower svg{display:block;align-self:end;width:100%;stroke:none;overflow:visible}
+.tower .wall{fill:var(--wall)}
+.tower .w{fill:var(--pane)}.tower .w.l{fill:var(--lit)}
+.tower p{border-top:3px solid var(--soft);padding-top:11px;font-size:14px;line-height:1.3;color:var(--soft)}
+.tower b{display:block;margin-bottom:3px;color:var(--ink);font-size:19px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);margin-top:38px;border-radius:26px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.bench .scene{min-height:500px}
+.editor{display:flex;flex-direction:column;min-width:0;padding:16px}
+[role=tablist]{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}
+[role=tab]{flex:none;height:40px;padding:0 13px;border-radius:13px;font-size:15.5px;font-weight:600;letter-spacing:-.005em;color:var(--soft)}
+[role=tab]:hover{background:#8882}
+[role=tab][aria-selected=true]{background:var(--land);color:var(--ink)}
+[role=tab]:focus-visible,pre:focus-visible{outline-offset:-3px}
+pre{flex:1;margin:0;padding:26px 13px;overflow-x:auto}
+pre i{font-style:normal;color:var(--word)}pre s{text-decoration:none;color:var(--string)}pre u{text-decoration:none;color:var(--call)}
+#note{padding:0 13px 9px;min-height:3.4em;font-size:15.5px;color:var(--soft)}
+
+.gallery{display:grid;grid-template-columns:1fr 1.35fr 1fr;grid-auto-rows:320px;gap:16px;margin-top:38px}
+.gallery a{position:relative;overflow:hidden;border-radius:22px;background:var(--wall)}
+.gallery .tall{grid-row:span 2}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .85s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery .dark{opacity:0}.night .gallery .dark{opacity:1}
+.gallery a:hover img{transform:scale(1.025)}
+/* The same halo the map gives its place names. */
+.gallery b{position:absolute;left:18px;bottom:15px;font-size:19px;font-weight:700;letter-spacing:-.005em;-webkit-text-stroke:4px var(--halo);paint-order:stroke fill}
+
+.extend{padding-top:clamp(84px,11vw,144px)}
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);margin-top:38px;border-radius:26px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.steps{display:flex;flex-direction:column;padding:16px;min-width:0}
+.steps button{display:block;width:100%;padding:13px 14px;border-radius:15px;text-align:left;transition:background .25s}
+.steps button:hover{background:#8881}
+.steps button[aria-pressed=true]{background:var(--land)}
+.steps b{display:block;font-size:17px;font-weight:700}
+.steps pre{padding:6px 0 0;font-size:0;overflow-x:auto}
+.steps pre code{font-size:13.5px;line-height:1.6}
+.steps button:not([aria-pressed=true]) pre{opacity:.62}
+.build{position:relative;min-height:560px;background:var(--wall)}
+.build img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.build img.on{opacity:1}
+.commands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 40px;margin:38px 0 0;padding:0;list-style:none}
+.commands b{display:block;font-size:19px;font-weight:700}
+.commands p{margin-top:4px;color:var(--soft);font-size:16px}
+.commands code{display:block;margin-top:10px;font-size:13.5px;overflow-wrap:anywhere;color:var(--call)}
+.reach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 72px;margin-top:clamp(56px,7vw,92px)}
+.reach h3{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:750;text-wrap:balance}
+.reach dl{margin:0}
+.reach dl>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 24px;padding:15px 0;border-top:1px solid var(--wall)}
+.reach dt{font-weight:700}.reach dd{margin:0;color:var(--soft)}
+
+.closing{padding-block:clamp(100px,14vw,180px);text-align:center;background:linear-gradient(var(--land),var(--horizon) 45%,var(--sky))}
+footer{display:grid;grid-template-columns:1fr 1.6fr;gap:16px 60px;padding:34px max(var(--gutter),calc((100vw - 1240px)/2)) calc(40px + env(safe-area-inset-bottom));background:var(--sky);font-size:14.5px;color:var(--soft)}
+
+@media(max-width:1099px){
+  .stage{margin-top:150px}
+  .beacon p{left:29px;bottom:auto;top:0;transform:translateY(-50%);justify-items:start}
+}
+@media(max-width:860px){
+  .weight,.maker,.commands,.reach{grid-template-columns:minmax(0,1fr)}
+  .build{min-height:0;aspect-ratio:1;order:-1}
+  .bench{grid-template-columns:minmax(0,1fr)}.bench .scene{min-height:360px;order:-1}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:230px;grid-auto-flow:dense}
+  .gallery a:not(.tall){grid-column:span 2}
+  footer{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .bar{gap:16px}.bar nav a:not(:last-child){display:none}
+  .hero{padding-top:92px;padding-bottom:150px}
+  .stage{height:400px;margin-top:150px;border-radius:22px}
+  .picker{bottom:46px}.picker output{width:176px}
+  .command,.actions .button{width:100%}.command code{flex:1;font-size:13px;text-align:left}
+  .gallery b{left:13px;bottom:11px;font-size:16px}
+  .reach dl>div{grid-template-columns:minmax(0,1fr)}
+  .tower p{font-size:11.5px}.tower b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after,:root{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.more{margin-top:26px;font-weight:600}

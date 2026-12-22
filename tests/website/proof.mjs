@@ -1,0 +1,69 @@
+// The gallery must match what ships today and stay quick with a long list.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,readdir,access} from 'node:fs/promises';
+import {session,watch} from '../engine.mjs';
+
+const json=async path=>JSON.parse(await readFile(path,'utf8'));
+const sha=async path=>createHash('sha256').update(await readFile(path)).digest('hex');
+const list=await json('site/home/license/buildings.json'),shots=process.env.FRAMES;
+const audit=Object.fromEntries((await json('tests/website/audit.json')).models.map(m=>[m.id,m]));
+let models=0;
+for(const city of await readdir('cities'))for(const id of (await readdir(`cities/${city}/landmarks`).catch(()=>[])).filter(n=>/^[a-z0-9]/.test(n))){
+  models++;
+  const receipt=await json(`tiles/${city}/landmarks/${id}/source.json`),record=await json(`site/home/license/records/${city}/${id}.json`);
+  const rerun=id+' changed. Rerun audit.py and license.mjs';
+  assert.ok(list.some(b=>b.id===id&&b.city===city),rerun);
+  assert.equal(await sha('tiles'+record.file.slice(6)),record.sha256,rerun);
+  assert.equal(await sha(`cities/${city}/landmarks/${id}/${receipt.build.recipe}`),audit[city+'/'+id].recipeSha256,rerun);
+  assert.equal(record.data.length+record.reading.length,receipt.sources.length,rerun);
+  for(const theme of ['day','night'])await access(`site/home/license/portraits/${city}/${id}-${theme}.webp`);
+}
+assert.equal(list.length,models);
+await session(async(browser,origin)=>{
+  const visit=async(name,width,height,theme)=>{
+    const page=await browser.newPage({viewport:{width,height}}),errors=watch(page);
+    const flat=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' overflows');
+    const shot=async part=>{if(shots)await page.waitForTimeout(500),await page.screenshot({path:`${shots}/license-${name}-${part}.png`})};
+    const cards=()=>page.locator('.card').count();
+    await page.goto(`${origin}/home/license/?theme=${theme}`);
+    await page.waitForSelector('.card');
+    assert.equal(await cards(),Math.min(60,models));await flat();await shot('1-all');
+    await page.fill('#search','world trade');
+    assert.ok(await cards()>=4);
+    await page.fill('#search','flatiron');assert.equal(await cards(),1);await shot('2-search');
+    await page.click('.card');await page.waitForSelector('#sheet[open]');
+    assert.match(await page.textContent('#record'),/Commercial use\s*Allowed/);
+    assert.ok(page.url().endsWith('#new-york/flatiron'));await shot('3-record');
+    await page.keyboard.press('Escape');assert.equal(await page.locator('#sheet[open]').count(),0);
+    await page.fill('#search','zzz');assert.ok(await page.isVisible('#none'));await shot('4-none');await page.click('#clear');
+    assert.equal(await cards(),Math.min(60,models));
+    await page.click('[data-city=boston]');
+    assert.equal(await cards(),list.filter(b=>b.city==='boston').length);
+    await page.click('[data-view=data]');await flat();await shot('5-data');
+    await page.click('[data-view=software]');await flat();await shot('6-software');
+    await page.locator('.answers').scrollIntoViewIfNeeded();await shot('7-answers');
+    await page.click('#theme');
+    assert.ok((await page.evaluate(()=>document.documentElement.classList.contains('night')))===(theme==='day'));
+    await page.goto(origin+'/home/license/#boston/fenway-park');await page.reload();await page.waitForSelector('#sheet[open]');
+    const broken=await page.evaluate(async()=>(await Promise.all([...document.querySelectorAll('a')].map(a=>a.href.split('#')[0]).filter(u=>u.startsWith(location.origin)).map(async u=>(await fetch(u,{method:'HEAD'})).ok?'':u))).filter(Boolean));
+    assert.deepEqual(broken,[]);assert.deepEqual(errors,[]);
+    await page.close();
+  };
+  // Pretend the catalog has thousands of buildings.
+  const crowd=async()=>{
+    const page=await browser.newPage({viewport:{width:1360,height:850}});
+    const many=Array.from({length:4000},(_,i)=>({...list[i%list.length],name:list[i%list.length].name+' '+i}));
+    await page.route('**/buildings.json',r=>r.fulfill({json:many}));
+    await page.goto(origin+'/home/license/');await page.waitForSelector('.card');
+    assert.ok(await page.locator('.card').count()<=180);
+    const ms=await page.evaluate(()=>{const i=document.querySelector('#search');i.value='tower 3999';const t=performance.now();i.dispatchEvent(new Event('input'));document.body.offsetHeight;return performance.now()-t});
+    console.log('4,000 buildings searched in',ms.toFixed(1),'ms');
+    assert.ok(ms<200);
+    await page.fill('#search','');await page.evaluate(()=>scrollTo(0,document.querySelector('#more').offsetTop));
+    await page.waitForFunction(()=>document.querySelectorAll('.card').length>60);
+    await page.close();
+  };
+  await Promise.all([visit('desktop',1360,850,'day'),visit('dark',1360,850,'night'),visit('phone',390,844,'day'),crowd()]);
+});
+console.log('License gallery matches',models,'buildings');

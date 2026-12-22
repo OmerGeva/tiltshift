@@ -1,0 +1,2168 @@
+{
+ "date": "2026-12-22",
+ "models": [
+  {
+   "id": "boston/200-clarendon",
+   "name": "200 Clarendon",
+   "description": "Original glass volume with recesses and a north-facing reflective plane.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "bos-3d",
+     "record": "BOS-P65JM-OO4A1-HYDGP",
+     "use": "Tower placement, facade envelope and roof height.",
+     "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+     "terms": "PDDL-1.0",
+     "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+     "kind": "reference",
+     "url": "https://200clarendon.com/the-building/",
+     "terms": "reference-only",
+     "use": "Tower details"
+    }
+   ],
+   "recipe": "cities/boston/landmarks/200-clarendon/model.py",
+   "recipeSha256": "1882a5f9bb5b1ea642cf34dba1854c54fefafccb08caffb7d70b9011cbd0acfa",
+   "files": {
+    "landmarks/200-clarendon.bkm": "cb7849ec153c97357b4190954444972bc998385a731a93d7c94aba44900f7546",
+    "landmarks/200-clarendon-small.bkm": "1f0b9cbbfd2963380d0cbff85f181e4606f7a1f46261cfc22bd8c25ec8181f72"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "boston/fenway-park",
+   "name": "Fenway Park",
+   "description": "Original ballpark built with surveyed stands and an illustrated playing surface.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "bos-3d",
+     "record": "BOS-73AP7-T4BL0-O4QDM",
+     "use": "Ballpark envelope and stand layout.",
+     "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+     "terms": "PDDL-1.0",
+     "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+     "terms": "reference-only",
+     "use": "Check the orientation of home plate, outfield and stands"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.mlb.com/redsox/ballpark/facts-figures",
+     "terms": "reference-only",
+     "use": "Field dimensions"
+    }
+   ],
+   "recipe": "cities/boston/landmarks/fenway-park/model.py",
+   "recipeSha256": "4b2cfa561b306013e804f2d8f39aa438e561a8389c1aca5ca3bfcb73cea507e6",
+   "files": {
+    "landmarks/fenway-park.bkm": "7532c482fefe3288cf7eb79c68d68c1165a8954587112f1b6a1025c75e551d0b",
+    "landmarks/fenway-park-small.bkm": "d1dd4aa552ef35ef3d05b6f1b7559dafd62027285d10e44f2ef423cfcae39e04"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/10-hudson-yards",
+   "name": "10 Hudson Yards",
+   "description": "The footprint supplies the podium and the surveyed south wall. The city file has a low 45.42 m construction-stage roof. Used the completed 895 ft height for the inclined crown. Atrium, fins and shoulder are approximate.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1089323 and plaza origin BIN 1090391",
+     "use": "Base envelope, replacement mask and local anchor (125, -88) m. Set out in the plaza grid rotated -29 degrees.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/news/10-hudson-yards-opens-to-first-employees",
+     "terms": "reference-only",
+     "use": "Completed height, number of storeys and clearance over the High Line."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/project/10-30-hudson-yards",
+     "terms": "reference-only",
+     "use": "Folded glazing and roof angle."
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Visual confirmation of roof orientation and neighboring structures. No material incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/10_Hudson_Yards",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/High_Line",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the site and its setting. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/10-hudson-yards/model.py",
+   "recipeSha256": "22039e530a01e668a30a66c51dc0379a969df75e70ed30224b2a2121057a1fcc",
+   "files": {
+    "landmarks/10-hudson-yards.bkm": "6e3d17166931f73a219d913add424ed4cdceca971c6036dcf0341f13ac80a0bc",
+    "landmarks/10-hudson-yards-small.bkm": "0e81bd9c1ec730112e36be187b6949782f3805640849407b636b6be948198a71"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/15-hudson-yards",
+   "name": "15 Hudson Yards",
+   "description": "The municipal outline includes both the tower and The Shed. Only the western volume is drawn here. Heights follow the 275.54 m record with a small roof allowance. The four lobes are original cubic segments.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1089411 and plaza origin BIN 1090391",
+     "use": "Shared block limits and tower center near local (-63, -71) m. Set out in the plaza grid rotated -29 degrees.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://dsrny.com/project/15-hudson-yards",
+     "terms": "reference-only",
+     "use": "Bowed lobes, glazing and gradual change from the uncurved base."
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Visual confirmation of roof orientation and neighboring structures. No material incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/15_Hudson_Yards",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/15-hudson-yards/model.py",
+   "recipeSha256": "4f09d1ff70296f8cdc57ecc46c9542ed3e5abfe9eadf6decd99a73b4fd7ff28d",
+   "files": {
+    "landmarks/15-hudson-yards.bkm": "ab8132f3e446ffacf24bbddef2aef1dd5db621ed4b691fc3d08400608f0394c8",
+    "landmarks/15-hudson-yards-small.bkm": "5d8c3b492b1b170cf767189a278b015a2e031e1e519d4c9e2a97ec1b86e6b224"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/35-hudson-yards",
+   "name": "35 Hudson Yards",
+   "description": "Four rounded returns are drawn on the municipal base. The architect reports a 1,000 ft building. The survey reports 316.69 m. The model estimates each setback, roof enclosure, terrace and mast.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1091590 and plaza origin BIN 1090391",
+     "use": "Placement near local (-53, 77) m, building limits and roof comparison. Set out in the plaza grid rotated -29 degrees.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.som.com/projects/35-hudson-yards/",
+     "terms": "reference-only",
+     "use": "Overall height, folding stone sections, terraces and recessed glass bays."
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Visual confirmation of roof orientation and neighboring structures. No material incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/35_Hudson_Yards",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/35-hudson-yards/model.py",
+   "recipeSha256": "8c6ba0a5b709aef1cbcb26f3c7d81f547dfb6ef63f871ec196dd51739f915d28",
+   "files": {
+    "landmarks/35-hudson-yards.bkm": "55863ae192270d36299f158802a7d852ddaedf69d40f3c8830de4bc6d45477c6",
+    "landmarks/35-hudson-yards-small.bkm": "2807bd68b3e69b4a5ccaa8386531cdb8b7a534eaf9bdd8e1024ea9f71bb3c76d"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/chrysler",
+   "name": "Chrysler Building",
+   "description": "City footprint and multilevel roof. Seven arched metal stages and the slender spire use an original simplified profile. Glazing, lighting and corner details are estimates.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1036156",
+     "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "BIN 1036156, 56 roof planes",
+     "use": "Compare the elevations and offsets of the main roof and setbacks.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://smarthistory.org/van-alen-the-chrysler-building/",
+     "terms": "reference-only",
+     "use": "Tapered crown structure, radiating triangles and stainless steel."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Chrysler_Building",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/chrysler/model.py",
+   "recipeSha256": "53735292cc6958a9f95bacef07181906f215cbf3042ddd83f90b99c948f5c8b2",
+   "files": {
+    "landmarks/chrysler.bkm": "633b0acd4527995431b38e6621db6b3768b73e47904777f9b92272360086b15d",
+    "landmarks/chrysler-small.bkm": "fc49bcb74902f36d4f099e29608fc0910033520f6dbfffdb8acb32525c773f64"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/edge",
+   "name": "Edge at 30 Hudson Yards",
+   "description": "Original observation decks and exposed roof structure. Stair treads and enclosure dimensions are visual estimates.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1088961",
+     "use": "Anchor and outline of 30 Hudson Yards.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Plan orientation and setbacks"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/project/edge",
+     "terms": "reference-only",
+     "use": "Observation level and deck dimensions"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/news/edge-at-30-hudson-yards-unveils-city-climb",
+     "terms": "reference-only",
+     "use": "Stair counts and platforms"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/project/10-30-hudson-yards",
+     "terms": "reference-only",
+     "use": "Tower profile"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.edgenyc.com/news/how-tall-is-edge/",
+     "terms": "reference-only",
+     "use": "Observation level and Skyline Steps"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.skyscrapercenter.com/building/30/13325",
+     "terms": "reference-only",
+     "use": "Architectural height"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.rockwellgroup.com/projects/edge",
+     "terms": "reference-only",
+     "use": "Upper room"
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/30_Hudson_Yards",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/edge/model.py",
+   "recipeSha256": "5adc02357304a5f3515cb2f5e09135b43efd7be715e8442e09b2830e9956cf4f",
+   "files": {
+    "landmarks/edge.bkm": "4f6d75aba1080b12ce6f46d7524fe564752673f84beeced950b96ac13b6a93d1",
+    "landmarks/edge-small.bkm": "693d39de4b1565efaef727f0f023660161a6600eb9f7d4dd284969ff98211387"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/empire-state",
+   "name": "Empire State Building",
+   "description": "The city building centroid and aligned extents set the base and the matching CityGML roof faces set the setbacks. An original stylized tower, observatory, portal and mast use approximate decorative spacing. The upper antenna reaches approximately 443 metres.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1015862",
+     "use": "City centroid, building alignment, replacement extent and 377.58 m roof record.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "BIN 1015862, 75 matched planes",
+     "use": "Tower position above the block, recesses and shoulder elevations.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.esbnyc.com/about/architecture-design",
+     "terms": "reference-only",
+     "use": "Fifth Avenue entrance, limestone and metal finish, Art Deco form, 102 storeys and 1,454 ft height to antenna."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.esbnyc.com/about/tower-lights",
+     "terms": "reference-only",
+     "use": "Illuminated crown and mast. The model uses its own static colors."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Empire_State_Building",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/empire-state/model.py",
+   "recipeSha256": "1b14d27f70bfe0aa69415e37cbd4ba8a343039b3de63a4f10b7f6ab06b0247c2",
+   "files": {
+    "landmarks/empire-state.bkm": "a376c6e7f3f8dfe41b27ed1e7d725e5a64105f8b66f2bf2c370b18fce0dd1335",
+    "landmarks/empire-state-small.bkm": "f0123ba9a9b964ff232fcc5bb66679a1f5ea8f3d2a0709a428af338d6bc93af5"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/flatiron",
+   "name": "Flatiron Building",
+   "description": "Original metric model with rounded corners, cornice and roof. Vertical and facade details are interpretations.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1016278",
+     "use": "Site position and external dimensions.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "BIN 1016278, 12 matched planes",
+     "use": "Survey roof profile check.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Plan orientation and roof reference"
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/flatiron/model.py",
+   "recipeSha256": "d4ab429ba9b88a072125d52e03f353f168f3ab23075aba5eba306f35670050dc",
+   "files": {
+    "landmarks/flatiron.bkm": "1220db39990225ef0708f3422e07a60617eb10dcac22788e478903344874be61",
+    "landmarks/flatiron-small.bkm": "f9ff80d79de7d3b8bbfe02474a2cff4f41dccaf61fb342899f8ab6b6478fddbd"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/four-world-trade-center",
+   "name": "4 World Trade Center",
+   "description": "Matches the city base including the projecting corner. The step to the trapezoidal upper volume and the metal reveals are estimates. Top aligns to the 298.23 m city roof.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1088795",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://wtc.com/work-place/4wtc/",
+     "terms": "reference-only",
+     "use": "Reflective glass finish, setback and orientation."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/4_World_Trade_Center",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/four-world-trade-center/model.py",
+   "recipeSha256": "942e43d9463f6e3a404d6777aa5d4197b6919b628f602d39b21ee6c6a5a7db6c",
+   "files": {
+    "landmarks/four-world-trade-center.bkm": "fae8420652ecd770c0f9baba46c6a06d6d771c5f96fb002ff6505ae4b038ae78",
+    "landmarks/four-world-trade-center-small.bkm": "d8cc13bb67992e922c474c63d5613d857a1353baedc6786bfee83f0fc04bbfb6"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/madison-square-park-tower",
+   "name": "Madison Square Park Tower",
+   "description": "The municipal footprint and 237.13 m building record set the base and main roof. Original estimates of the upper cantilever, glass facets and edge bands.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1089831",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/project/45-east-22nd-street",
+     "terms": "reference-only",
+     "use": "Faceted silhouette, tapered residential base and stone podium."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Madison_Square_Park_Tower",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/madison-square-park-tower/model.py",
+   "recipeSha256": "e40bb7103714e7ec82c6c99fbb5d05f874d1f0cc767d7e351fd365869f0c29bd",
+   "files": {
+    "landmarks/madison-square-park-tower.bkm": "4fc55d2be3d2c511bc2c89065850c65a5f085b69ce984999ddcb9185edb90dfd",
+    "landmarks/madison-square-park-tower-small.bkm": "be091ffbdade0e9efa967a412d08cbd3f67c7fc4f3d37bb2c41bcc003cf7dae0"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/memorial",
+   "name": "9/11 Memorial",
+   "description": "The public laser survey locates each pool independently by fitting the four sides of its return gap. The city survey gives the museum pavilion. Coping, cascade and angular cladding are simplified. No inscriptions or artwork are reproduced.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BINs 1088469 and 1088798",
+     "use": "One WTC centroid and site axes. The second footprint provides the pavilion corners and its height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "BIN 1088798, three roof planes",
+     "use": "Compare pavilion elevations.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-lidar",
+     "record": "NY_NewYorkCity, depth 7, within 270 m of BIN 1088469, local axes rotated -29.4 degrees",
+     "use": "Fit the rims at local (47.89, -85.67) and (114.71, -187.91) m. Estimated from returns above 3.52 m in 41 parallel transects per axis.",
+     "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.911memorial.org/visit/memorial/about-memorial",
+     "terms": "reference-only",
+     "use": "Pool layout, water drop, plaza trees and bronze edging."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/National_September_11_Memorial_%26_Museum",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/memorial/model.py",
+   "recipeSha256": "d38cef8573e10ca67ef69b69e6bdaa327213cb1f1aa8ab44c443e9e9a417f8b5",
+   "files": {
+    "landmarks/memorial.bkm": "2d5dad6c573fd2fd13c25a53d3318ebb7c1d84efeb8dac3784cc9e5cb15727be",
+    "landmarks/memorial-small.bkm": "858ecf6252c8da29268846d5dcca9617364595d4a902dbf479361729907a73bb"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/met-life-north",
+   "name": "Metropolitan Life North Building",
+   "description": "City envelope and 134.72 m survey height. The illustrated limestone steps, setbacks and arched bays are estimates.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1088910",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Metropolitan_Life_North_Building",
+     "terms": "reference-only",
+     "use": "Reference page for corner portals and terraced silhouette. Factual and visual checks only."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/met-life-north/model.py",
+   "recipeSha256": "a71e13463c4727f86186c2bd1e5a10709ed35307fd683d81d3e45a9331179189",
+   "files": {
+    "landmarks/met-life-north.bkm": "92fe3190bef70ef5982e961fee096270a5d5d15ca036fae710d79cc06fe571ca",
+    "landmarks/met-life-north-small.bkm": "9334678b6f7b8a791f0ae46af7486797aec60d86afbd904fa1287593f7294e32"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/met-life-tower",
+   "name": "Met Life Tower",
+   "description": "Measured on the small clock tower parcel. The domed lantern rises above the registered shoulder. Arcade, clock faces and bell openings are original approximations.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1016741",
+     "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "BIN 1016741, 14 roof planes",
+     "use": "Compare the elevations and offsets of the main roof and setbacks.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://s-media.nyc.gov/agencies/lpc/lp/1530.pdf",
+     "terms": "reference-only",
+     "use": "Clock tower height, successive levels and relation to the adjacent office building."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Metropolitan_Life_Insurance_Company_Tower",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/met-life-tower/model.py",
+   "recipeSha256": "c810b13d4165ea8a0b969bda525eb9f5db41e6d515bebe04afd5aeb8665b21cf",
+   "files": {
+    "landmarks/met-life-tower.bkm": "0bcf91438189532683f167596787408edfc2d1dce4f816cb453d1621a88074ea",
+    "landmarks/met-life-tower-small.bkm": "00e1fb218019ca6f24a23530b4d641233bb498584f2578b646159784f8f7d505"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/new-york-life",
+   "name": "New York Life Building",
+   "description": "Georeferenced footprint, shoulder height and upper offsets from the municipal records. Gold roof, lighted lantern, tracery and windows are interpreted.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1016880",
+     "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "BIN 1016880, 14 roof planes",
+     "use": "Compare the elevations and offsets of the main roof and setbacks.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://s-media.nyc.gov/agencies/lpc/lp/2067.pdf",
+     "terms": "reference-only",
+     "use": "Roof form, limestone facade and golden finish."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/New_York_Life_Building",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/new-york-life/model.py",
+   "recipeSha256": "3975b2b4967351e368790f4699bd01569c03a1ac017cf7b525e0c0b5174fcb19",
+   "files": {
+    "landmarks/new-york-life.bkm": "987934dd292ac74f90d545c4c8875323845e17c70014229fc364b0a677b36343",
+    "landmarks/new-york-life-small.bkm": "d71ac4e5ba7bacef186b8de847b3520c389e03e99d77f8b94dd80bbf958b9e51"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/oculus",
+   "name": "The Oculus",
+   "description": "The plan and 33.03 m roof record are from the city. Ellipse, paired rib fans, entry walls and the central opening are original mathematical profiles. The spacing and curves are visual estimates.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1089309",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://calatrava.com/projects/world-trade-center-transportation-hub-new-york.html",
+     "terms": "reference-only",
+     "use": "Elliptical envelope, paired steel arches, 330 ft skylight and the two canopy directions."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/World_Trade_Center_station_(PATH)",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/oculus/model.py",
+   "recipeSha256": "80490b628f417690ae5b27f65adc2dc44951b1ac4713fa607056d09f1cc7c553",
+   "files": {
+    "landmarks/oculus.bkm": "0ba28cb6b83bea9af9a30176884945f9c17f99d7a3ce5b203f0b2c6b72ed3ed1",
+    "landmarks/oculus-small.bkm": "be9280f23cfce39700e4a75b0acbac74258f9889f80083e6f50885fbfb73c7e6"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/one-madison",
+   "name": "One Madison",
+   "description": "Municipal lot outline and overall height. The residential plates, entrance block and seven glass projections are schematic.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1087769",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://cetraruddy.com/project/one-madison",
+     "terms": "reference-only",
+     "use": "Stacking of projected clear glass boxes on a bronze volume."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/One_Madison",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/one-madison/model.py",
+   "recipeSha256": "ce3ff4c10537042fd35d6da50ee81369549bb619ad5d24439fbf936d95d5dae2",
+   "files": {
+    "landmarks/one-madison.bkm": "804e2b0f1486292bfc9a913625edac0cb7ff9a5e9dcf261c2725fb1b2852fb67",
+    "landmarks/one-madison-small.bkm": "654258b65e212933197700e4db8196a2fa2992940e81ba4bbdb539ddd436bb77"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/one-world-trade-center",
+   "name": "One World Trade Center",
+   "description": "The plan and its orientation follow the municipal footprint. The geometric roof is below the 429.27 m city roof measurement. A ring of equipment and mast complete the 1,776 ft silhouette. Spacing of the entrances, podium ribs and beacon details is approximate.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1088469",
+     "use": "Building footprint, roof record and placement.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.som.com/projects/one-world-trade-center/",
+     "terms": "reference-only",
+     "use": "Architectural height, glass faces, rotation of the square roof and mast form."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/One_World_Trade_Center",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/one-world-trade-center/model.py",
+   "recipeSha256": "0c9fe84c6c05c5293e3b86dec494df8081a5c7993b304a923427914044b2c7a5",
+   "files": {
+    "landmarks/one-world-trade-center.bkm": "be1a9e0239ee13fe3cafc02ecd2973a21960b3a1ad596986c5cd4352e7b7bfc5",
+    "landmarks/one-world-trade-center-small.bkm": "4ced17a3a3366642cae8be24588a513597fcfaa83911699e2c6e75be89c08390"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/perelman",
+   "name": "Perelman Performing Arts Center",
+   "description": "The municipal envelope sets the site, block, and roofline. Estimated entrance depth, stair rise, marble translucency and services. No images, tile patterns or logos are reproduced.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1090954",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://rex-ny.com/project/perelman-wtc/",
+     "terms": "reference-only",
+     "use": "Visual relationship of the translucent marble block, recessed lobby and stairs."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/perelman/model.py",
+   "recipeSha256": "907f23e88b1cd4feaade752982fc091b888c6aad0fdd6705705383211dd35f02",
+   "files": {
+    "landmarks/perelman.bkm": "fe5e1da798b85e2d6df1c80cad29a61f63f1384f8ecd0e1c00e3af6bef205e3e",
+    "landmarks/perelman-small.bkm": "6eb7cf58a0563f5acd0850040719737b59a02710ac429edc003db66a6d55f6ed"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/seven-world-trade-center",
+   "name": "7 World Trade Center",
+   "description": "Municipal parallelogram and 226.7 m roof record. Parapet, louvres, podium screen, lights and equipment are hand-modeled.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1086510",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://wtc.com/work-place/7wtc/",
+     "terms": "reference-only",
+     "use": "Steel spandrels, glazing and upper lighting."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.som.com/projects/7-world-trade-center/",
+     "terms": "reference-only",
+     "use": "Position of the screened base under the glazed tower."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/7_World_Trade_Center",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/seven-world-trade-center/model.py",
+   "recipeSha256": "1efb6db475db93300948186f3101b85b0d61aa123c641ab055c6d94bfe0f09a9",
+   "files": {
+    "landmarks/seven-world-trade-center.bkm": "6e6fabbb870cc00869ba177a6a08c00924c8aa2a4cc5ef865c83e319beeab420",
+    "landmarks/seven-world-trade-center-small.bkm": "8f017d663432146a6d913e9466f59f07b04780ec7b7f6ea99e901ae967333e22"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/shops-at-hudson-yards",
+   "name": "The Shops at Hudson Yards",
+   "description": "The southern section of the same city footprint as 30 Hudson Yards. Original roof folds and estimated storefront glazing, plantings and terrace furniture. No shop logos or images.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1088961 and plaza origin BIN 1090391",
+     "use": "Base extent and relation to the shared site. Local origin near (107, -3) m. Set out in the plaza grid rotated -29 degrees.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.kpf.com/project/20-hudson-yards",
+     "terms": "reference-only",
+     "use": "Retail height, entrance and public arcade."
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Visual confirmation of roof orientation and neighboring structures. No material incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/The_Shops_%26_Restaurants_at_Hudson_Yards",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Hudson_Yards_(development)",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the site and its setting. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/shops-at-hudson-yards/model.py",
+   "recipeSha256": "f0fb1d20611c5200f35f1b14a03340b8cacd5df26dd2efe8321acf0068d93973",
+   "files": {
+    "landmarks/shops-at-hudson-yards.bkm": "49092d45b0059df5634b7d07b0b0fe45d6dae1068586c573100be2cfba390b76",
+    "landmarks/shops-at-hudson-yards-small.bkm": "7d3056f44dcda3899b21374fc702cf920a0ef843fb3c15e6a64a3b4ca2351890"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/the-shed",
+   "name": "The Shed",
+   "description": "East part of the joint parcel, displayed with the retractile roof open over the plaza. Original profile and pillow subdivisions. Quoted envelope measurements, platform outline and wheel layout are simplified.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1089411 and plaza origin BIN 1090391",
+     "use": "Eastern section of the shared envelope centered near local (-6, -71) m and overlap with the adjacent tower. Set out in the plaza grid rotated -29 degrees.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://dsrny.com/project/the-shed",
+     "terms": "reference-only",
+     "use": "Telescoping shell over a fixed gallery, steel frame and translucent cushions."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.theshed.org/support/rentals",
+     "terms": "reference-only",
+     "use": "Base and moveable hall arrangement."
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+     "terms": "reference-only",
+     "use": "Visual confirmation of roof orientation and neighboring structures. No material incorporated."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/The_Shed_(arts_center)",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/the-shed/model.py",
+   "recipeSha256": "072dd4218aace3fac84231db0c11456e5e115ef0aeb3e17d07f77cb4540bc0ae",
+   "files": {
+    "landmarks/the-shed.bkm": "810fec0cb2d004fc97a8a4a0316a9db4e877a771083d3b9b4419907730df56c6",
+    "landmarks/the-shed-small.bkm": "a90545f46832cd647bb08f25300d541e70484f83a41f82a775671c2ca9def89c"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/three-world-trade-center",
+   "name": "3 World Trade Center",
+   "description": "The building centroid, city roof height and podium corners come from the city footprint. Upper steps, diagonal bracing, parapet rise above the 324.31 m roof record and glazing are approximate.",
+   "checked": "2026-12-22",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1088797",
+     "use": "Public footprint, city roof record, placement and clearance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://rshp.com/projects/office/3-world-trade-center/",
+     "terms": "reference-only",
+     "use": "Upper setbacks, expressed bracing and facade configuration."
+    },
+    {
+     "kind": "reference",
+     "url": "https://wtc.com/work-place/3wtc/",
+     "terms": "reference-only",
+     "use": "Identity, association with the plaza and office terraces."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/3_World_Trade_Center",
+     "terms": "reference-only",
+     "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/three-world-trade-center/model.py",
+   "recipeSha256": "2f0cecc58bca40da4ef78fe38c52ce0cceac49472cc0f7894bab526847e2e717",
+   "files": {
+    "landmarks/three-world-trade-center.bkm": "509ea720a1b3206be9fef41562389eaca58d4e9dd0e4f61d0705c5aa76d6bbff",
+    "landmarks/three-world-trade-center-small.bkm": "bdcc4cafdfdc2f9d40125cb4d7b48599510dde4ce01a6577526432651e0753af"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  }
+ ],
+ "cities": {
+  "boston": {
+   "bos-3d": {
+    "name": "Boston Planning Department 3D Smart Model",
+    "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+    "use": "June 2026 building OBJ and ground plan DXF sheets. Positions, outlines, roof geometry and survey heights.",
+    "buildings": "https://maps.bostonplans.org/3d/Bos3d_BldgModels_20260624_OBJ/",
+    "ground": "https://maps.bostonplans.org/3d/Bos3d_Groundplan_DXF/",
+    "grid": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Bos3D_TileGrid_PopUps_20260624/FeatureServer/70/query",
+    "sha256": {
+     "BOS_A_10.zip": "714f9adbe42970949b10bf87ea177b331252438acffb6d814d667f37c37a8cc5",
+     "BOS_B_10.zip": "f76266f8ab5d1cc63fa4c5dc3976cb5fee9ab6bbb902f66682a138be06a558a1",
+     "BOS_B_11.zip": "abd15baaf64794057fa92338f11d56c3342e6d1ddbc605c14180d8852cbd0e9f",
+     "BOS_B_4.zip": "415ff9f562d4063acf7f13198884c565746a2e6970cbef9ec943136a775c6e51",
+     "BOS_B_5.zip": "21ee6b8ee6841371149df1bc13e0970a370773b3789079bb311ce71de9fdfc34",
+     "BOS_B_6.zip": "0caae2892395b9b14f691d187720f80578beb91aa4de60ecb1105a3fe4e43679",
+     "BOS_B_8.zip": "39e931815ee621be68e1033649f27e3577ca325ccbce2f5672a4af2745ae6dc6",
+     "BOS_B_9.zip": "cfa0a45740fdfa8b4230a96a79e6d612266019d2bf2c9b5d36feb52702219a08",
+     "BOS_C_10.zip": "819cfaed8a5389829d22ad2a828e0bef7aee4ba9eefbade227e29a7d4708e2a9",
+     "BOS_C_11.zip": "485cb1f11a875e7080f40be59a3198dbf9ecfbc634c90c24cb5e954ed7979291",
+     "BOS_C_4.zip": "c8306c46ca2d1d87452167b39431b34d39bf396b12971bb7ee37b278078ad005",
+     "BOS_C_5.zip": "5574dd1a2e7edce6574f95e021fe03913f3f1c374c39ae49b24b77f0cedfbfe7",
+     "BOS_C_6.zip": "b356b08a1d83bfdd98f02277cdc156be3fde430f657ea6bdcc51016edcfa84be",
+     "BOS_C_8.zip": "78ec795062ed32a2c91e806b2561ea617fb8ae7a4a5bea0c30e455b3a2614612",
+     "BOS_C_9.zip": "6efb6dd5f7ab161cb65a8d406ecf4b0b39cc0283ad230ee3968d46c1de31ba0f",
+     "BOS_D_10.zip": "44a3e38e1877ab8167e47b07425b2e5e5e52841e1e3d0e6f145dded550d1b192",
+     "BOS_D_11.zip": "d80c5161dbd6baa081bc8f62057f12b0bbafafc9c616a5fe297551d05a583ce1",
+     "BOS_D_12.zip": "7a771464e4f56b907df4cac6d17afa0542fc7bf61e01813ebe48e2a775e124be",
+     "BOS_D_13.zip": "d26c0e0744a814154b9d7264427d5f65617b7fee68b2692100b63f303dbfb9c6",
+     "BOS_D_3.zip": "7051e0a13e561cba357a73568b3b19ef7fc7d06da7eb3e10b7b0cee57128e46f",
+     "BOS_D_4.zip": "0a7725930b2c9c1768a49ba321abc0ec2ae0235aa7cb12627c105756ccaddb1f",
+     "BOS_D_5.zip": "ef62476fed1578e78dc4e2288d5d283d45b8fa916187cf84e5311233825cc672",
+     "BOS_D_6.zip": "b1eab8c057688df05106614fc1201b4ccc3fe72a6384fe243f98b0c4b63779b7",
+     "BOS_D_7.zip": "0017c6ac7a7c290e25c9f22d82254368df0a00744060f34c80b0e0da2c68db32",
+     "BOS_D_8.zip": "ea17c4a025c61a4a0d667a032e461005825a40edb63989672c944a09098e47d8",
+     "BOS_D_9.zip": "2e43897f5cf6fd9c90b27704a6ad9c5f1a073cfe1836094ff8fb4472a6589495",
+     "BOS_E_10.zip": "1fefd65999ddd12b0aef66208af4b72377c5905d4f9c6db80bb7a3cb82459b79",
+     "BOS_E_11.zip": "7a73ae0e4045c4f8a7c5c3c2ac97e5832646470848b743244534cc2ccb8dfe73",
+     "BOS_E_12.zip": "e191a13bba77d67743b8cc21855a9ef4d0b1ba584c66ed869ab5b3691c5a9a41",
+     "BOS_E_13.zip": "ca1f4dddeff5a27de0f215de82d11e75d3a7565393595f22382b60895aa7baaf",
+     "BOS_E_3.zip": "a06698702c5e8d58f49e094958c4edf47ecc3bd45f87b2ec096aa51b305f319b",
+     "BOS_E_4.zip": "7a41f9e4ae2810ab14b681c0d2a1547489f6f536d2f7a071b8169ff18e8d8e55",
+     "BOS_E_5.zip": "505d50dd3be5378db7b4742426983f788c48c16139fde3c7a05f77ddf9366cdb",
+     "BOS_E_6.zip": "dbefeced47c3e8cc23c930edaa3532c24dd71fd3889321e7533003c2878a4f0e",
+     "BOS_E_7.zip": "a3a9ad8c96555ec7a85da0d7f76c6207d0105cbc19026c9b35014008a6508334",
+     "BOS_E_8.zip": "19732535f84213a2b9458472e538e0ac8be9684ae891c389f25a67703c636e1f",
+     "BOS_E_9.zip": "91f3507d37f3375b5b4c1b35f1c0e407b6e62dd79dd7d27cdc6bcf8e4447c9b7",
+     "BOS_F_10.zip": "09de176f92459ef42e78c4cd753f3375789b84f8992fa8f82b524ad4109fc2ae",
+     "BOS_F_11.zip": "cbdffa1e5202ea07db3ca166f4f43cd759118f655ef7d70757b4b80d94e68bbe",
+     "BOS_F_12.zip": "d7a8fb76f3b2356051957182e59d531dfa558e460ed34cbe2710b9b56d362df4",
+     "BOS_F_4.zip": "34757974fea65269da590176624e31205531704d089cb75957c5241c6330adcb",
+     "BOS_F_5.zip": "e2ac07dd90f9de66734d109cf59a81b5537b493fdf1d7d301b1241d99c153915",
+     "BOS_F_6.zip": "d0f4e7c7dd16dfd653ec1156248f496f0ce6b240709395901ff60043b79e225b",
+     "BOS_F_7.zip": "e9ad31341a75c388094325d7a896f1888603ff050fb3c7adc4a72e22e7e470b5",
+     "BOS_F_8.zip": "4b328ad33637e61cce2e9caec2486199ed33381d3705fce7a35e26169783c09e",
+     "BOS_F_9.zip": "5991d4d7844ca2fc4381a8dfbd83e96263174c99e28d7814c3644fe8b3bb9ddc",
+     "BOS_G_10.zip": "e4ae2493fafbb939c8bf35802d4d40388d851628063facf67e28589eebda978c",
+     "BOS_G_11.zip": "982c9f003c0d13b0441eb9e88ead3da6f01ef3e2f0a81ca2503b385187341ee0",
+     "BOS_G_2.zip": "b5c4aa7ace8f83c5a9df271105a224cb338bf7a1a0c713b13be419bb5eb42cfa",
+     "BOS_G_4.zip": "4bcf5413394f6a9aac09c193114c8941de1e2146ca9b41bf03568d89f7be77e9",
+     "BOS_G_5.zip": "697f414f633a261c340c9a651eb00d8824a3d60c9b5576199c9e8460e9e88af4",
+     "BOS_G_6.zip": "1be002553b686cfd76af767d9057f8690b579bef6ae3d5217bdf55409d4ab1f6",
+     "BOS_G_7.zip": "3e43bdae8c3f94ed57fdcc0638ea099ca43299e0b421be9d4dc7e0b106a9c368",
+     "BOS_G_8.zip": "3556066957938858a655585d9b41c9c0338ddfc10791eed2992e75990dc1af16",
+     "BOS_G_9.zip": "843221b45cd0d05eaef90442dd94ad1b551626c98440029bba388f41c6019982",
+     "BOS_H_10.zip": "e0fae4f098bedfe5adb732bf59532c9d4eb81aae7cb13c496e6cd78bea1229bb",
+     "BOS_H_11.zip": "4cf00ad686dce093d459c9f6ba991b4e6ca418984eda17bcd565e07d91326f6d",
+     "BOS_H_2.zip": "742c257ebbd8acfc091799eddbae52ace0c8de00edbf8b91c009f588ea88e71e",
+     "BOS_H_3.zip": "324aa39deeff71b72f70b7783adbc81cbab65620eed24f9ba981628c93379c31",
+     "BOS_H_4.zip": "5eec1178104768e88e8a126d4428a7a37a05b8a22aee0f42e70df1d11be70b8f",
+     "BOS_H_5.zip": "d1e3d8111fc67b4574fc301cd3113e3724f3f4345cee07723bb20820b02deff7",
+     "BOS_H_6.zip": "b7262b0c511eb67ce0edae6cd20a1e6ae594e6e2bec6529b155ed330df0c95a2",
+     "BOS_H_7.zip": "6e29b3a5ae7698dfe0ccb6a504b813b66f64b83c057342f47d4edf312363d478",
+     "BOS_H_8.zip": "6f30e7e410ac47b95e3bab0aca997f47f635ad55f8620359a19de832e94c6944",
+     "BOS_H_9.zip": "f0733454b3c0cc80ca6d0e68b18f18a901eba31e7688bbeeb7150c92e66c40cd",
+     "BOS_I_10.zip": "9be119ff8fa61e2c3c026c7ba64a6c31ebe8de112af65a951605a0093ada419b",
+     "BOS_I_2.zip": "c1be43e6468c4ca2f2e657bd9ef67e5ad21c57143d0e6de08f29a4acb3b6231b",
+     "BOS_I_3.zip": "601b6a5be64886cc076a3bb4d003e5eef255e813290f1ff1c50b103b1adb2cfb",
+     "BOS_I_4.zip": "55b54c481da9d6d87b408f6accb65fcad5ffe4d3b19990d9df7d303de98b7129",
+     "BOS_I_5.zip": "177efc8f7d05a0fd1551606819caed717eaa4139315b0824f9ee9a6ef62c13fc",
+     "BOS_I_6.zip": "5fcc71da14177daf1a7e31c307ef749e5c9ba81615f792dad0675aec08b3009d",
+     "BOS_I_7.zip": "d0fd5a9a3de804718e1c3d74fd8b1a3936e6a4996336751ffa4c8f5ee18464a4",
+     "BOS_I_8.zip": "d58a5da476bb03ee8e18cacad5e55005a2732864853462a5f2ee13dfb442fac7",
+     "BOS_I_9.zip": "c4960d81bacd55a0f14a07482f9a355b69f0894dfba8017489613e22688c7368",
+     "BOS_J_2.zip": "9bf1f9a1fb77a56efd36628e23c86889cce0a9b99b227092883f0e5866c1be40",
+     "BOS_J_3.zip": "3dd6f7cced70624dab1aa7c50efa485c80a5f3c4509b1795fc1d7575d67cc77f",
+     "BOS_J_4.zip": "9a07d584ba8b36d9f1a3dc4281099778ec89982a3013bb544fe733923bbb905e",
+     "BOS_J_5.zip": "6e83718ad72c4184ed64f5f199fdf9b6bb60db6df606629fa89cf6f691a9c2df",
+     "BOS_J_6.zip": "b2b2f9ab8413dcdee1acbb4c05261a1da624bf0eaf92f8c1df959e0242a36d0c",
+     "BOS_J_7.zip": "0f86f11e4c21e775ec88efa885ae4083b753c1a64f96125cb3d55522d60c65d9",
+     "BOS_J_9.zip": "b0a8139e121b4af20f40079dc819f612f3f985e1e6c7097c80fbe7798827626b",
+     "BOS_K_1.zip": "3e88faab464a4d4b2f46dd38c0c085a833c8c5a0ccceeba126654c752451989e",
+     "BOS_K_2.zip": "476fe01c9391ba8d1c4cef851963003262adfbcb5a9c5f5fc3a9fcbca0bb9c17",
+     "BOS_K_3.zip": "07e0ec42fb629a1a74bed42ea7c03f594d1418c1a160bab8d70317947438cffa",
+     "BOS_K_4.zip": "bc355a2e7b1ec9d558e170b25fbe64d84da121f0dabdbaac0fd1eb7042bf7012",
+     "BOS_K_5.zip": "1cdc7cb23b2b3c0b828cb71d92a55f6113a714271553047bc5da67b40466fb19",
+     "BOS_K_6.zip": "21ee6a5e4e8524b9edad21dbf045cf9ca085b5e3f4f311b888bdd1a38fab2b53",
+     "BOS_K_7.zip": "6f177a8a40a73e25db9512e18f221cf7d990b006e6a1ff2c20d3c8188d9e6419",
+     "BOS_L_1.zip": "7145bbed99e14f260b99c58f67f57d8e35c8d7a54ef49cf69d763d2a7db5f2f3",
+     "BOS_L_2.zip": "6578480511c8345383531f78481631baa31fd4baad5b96992fa23a155ea0dce4",
+     "BOS_L_4.zip": "47a5231f444dacc2b71efcdfcc679ea83a7ac05322886c8bc6c5e245341743a6",
+     "BOS_L_6.zip": "12f1925d1d16b1582894bba5e1483d2d2c1d1a524c4fbeacb4091a7008bb5848",
+     "BOS_L_7.zip": "0caeaf1e4b0812224e1d20b68c3ddb23ea027f4fb0fd33ec004ed574232fcc7f",
+     "BOS_M_4.zip": "1c89da6db3ddbe9058ad7239d26eb2fd6ca1e8c6d0bccdf9f6f3cad5ce4e5c7c",
+     "BOS_M_6.zip": "96dab0b790feb8afd9b5a1d0708f59993faad6e2c884bc30d5483fed65b82c3f",
+     "BOS_M_7.zip": "2fd0a86ca0d5b34471f94e0daf055bc3c305df257c8a4c52cc7cdf980513ab6a",
+     "BOS_N_4.zip": "177340b5a0d9893b6fcd141742c1022f28d40dd3be1fbd09d30f75a87e9716d7",
+     "BOS_N_5.zip": "c419c67fd06b357cf2ea8e3a5d06a79de5c5bf6d6113cb6681b3257fa7642adf",
+     "BOS_N_6.zip": "c075cb8651f3b23c1e241d1583e36f18816ce7147e46e0e24748309b4a048069",
+     "BOS_N_7.zip": "cff3e4b8446d519013b8ad40d734c3caf0f65fce4ff62e3de1509866153d4359",
+     "BOS_O_6.zip": "212c4d82b1aa9c8fa94fe0d2aeac490a2b7051e3778ea0bc9b0d99f6396df9b7",
+     "BOS_O_7.zip": "52ff9996495d07acbfa68d018c0611362d9de2aab0014447fd74367e62a27439",
+     "plan-BOS_A_10.zip": "b840fc77f5390336c1d02f2ef0fcb3098a78d5a5f33e14e4d85af68b9ff64cb9",
+     "plan-BOS_A_9.zip": "022e251a5ede3ca49a5f45c385bbd1146dae9521e7e5cf0c57cc472ff9e9d795",
+     "plan-BOS_B_10.zip": "34d99358198d9c06de200b8fbb8f292ec8aea8f1a77847d2ab868d1fc780002a",
+     "plan-BOS_B_11.zip": "6a9392a7e1c071d48f7422b56a637c01a9bb0506fcf9360d040bd5e193968e21",
+     "plan-BOS_B_4.zip": "54e6aa2f3480940eb0f8cd4a8031dbe65622530752bf11d98c2941ffb5b891ce",
+     "plan-BOS_B_5.zip": "a694d47ab8ee57dd433b22a7e106ec57d7f301b949d75d81cf0411947cb90e71",
+     "plan-BOS_B_6.zip": "1b045277df6dce692cadd43086489c45de364cabc74526bbf241584a60e10b42",
+     "plan-BOS_B_8.zip": "7d84488194570449b016d1824a370bb42c6dc33f6c616d99086dc17a78cfae7e",
+     "plan-BOS_B_9.zip": "2be79bd063c492fe36fcb5ed0bb52bca8d690a18b08c116ee96ff225a4dbbe7f",
+     "plan-BOS_C_10.zip": "9d013342c7453ba9c10354fd20dc44b17978c0c2a68a0b86eed5b6ffb80546e2",
+     "plan-BOS_C_11.zip": "73053939c062a31cb3e04b5d0c83b8eb38f24f769b4bcccbc2195df0553af8c1",
+     "plan-BOS_C_4.zip": "b7b94495620684a4fa6a9c3476accb0f76f9ea48373ae4303985cd5d7f39d397",
+     "plan-BOS_C_5.zip": "32d751c2d85f6f62f6e5c94d21dae2da8568807c73916ac1fb437f7b634c9d15",
+     "plan-BOS_C_6.zip": "5623e91c154849e5c59f8625cc996fe2c8339d1e38f0b41a0514b9c7e39eca93",
+     "plan-BOS_C_8.zip": "cf242ad302d9f1804d63e9b367d47f9c4331e70d76f3b3a376bba29fba12614a",
+     "plan-BOS_C_9.zip": "4eac913b096b608677dcb3bb1c81d510c2195b764438b37aee226c25d4a2d2ef",
+     "plan-BOS_D_10.zip": "880143d2a219094360776ebd96aa998c5bd8539d8ffbe29096c3d3aa0212290e",
+     "plan-BOS_D_11.zip": "507030988985d714a9f20b85827b40cae0ec3ded872d0629ae75880c441ee764",
+     "plan-BOS_D_12.zip": "2c9a8a49a7f1d96d76eea4c2a2ccdaabc835950d34458680e773d7f882cc17d3",
+     "plan-BOS_D_13.zip": "f5a65d479979c4c2192d7399c31d111926c71c4607e11a444e79a42e1f8296c4",
+     "plan-BOS_D_3.zip": "c7f7fd126ce7330cdaaac70a8a6cf76cf55e54c09f855286e439436f82f1b28e",
+     "plan-BOS_D_4.zip": "c36cbcfda50b92dc9a3f49b8a0d108347d2733929cd5eaa85841b17399fcb024",
+     "plan-BOS_D_5.zip": "0da65d312f4e980caa1b6248f48ccc3c9804596bdbc07f6d30f5416a8f8e62cc",
+     "plan-BOS_D_6.zip": "7c3090dcf874aff2881ba8d015902e352234625b293cdc4388faa21af1341b70",
+     "plan-BOS_D_7.zip": "dac1e57029a49da2cdf4a6fd6eb6b3403b0ec47abf80b48b6e2581f2926f6d6d",
+     "plan-BOS_D_8.zip": "4fafa10ba52525d2b072f6df698665c0575505a3dc25650324074166dab28fb2",
+     "plan-BOS_D_9.zip": "7d5cf634a0098a4a7f827250c5046bf41b3e2ad72f5b2173823604a9d9af1945",
+     "plan-BOS_E_10.zip": "7e33f15b2dc4815f07aff72288be1742a4deb5d992e26fa095943cacb21bad19",
+     "plan-BOS_E_11.zip": "a6fe206c226f72d90dc7b034f4b9b63f82620bb8b51247693c1cb26038d01a41",
+     "plan-BOS_E_12.zip": "4ec00fee7e67d785cafaaa1893409d585224fc3be39beffef42fc7029f74014f",
+     "plan-BOS_E_13.zip": "9c6d615e071c1288d584940e3a6be4a5bd0c1d0a5efb1900667bf7e06eb2bbb3",
+     "plan-BOS_E_3.zip": "b95434e30c68a97589f40893489e82ea4651074af13e99893cee232d3893e37e",
+     "plan-BOS_E_4.zip": "48ceee5ce723f03fb719f56326c33839cffabf4374f14b0338cfc5547ecacd18",
+     "plan-BOS_E_5.zip": "4c3d6a71255306d3323716e622149727e02d786b05f1ce9e0e9e5e7ec54c4ee4",
+     "plan-BOS_E_6.zip": "07e5ccf085d17b04acff50fedb2082c899b3678edd0699b341ee37ef238fa847",
+     "plan-BOS_E_7.zip": "71b25a8d0dc07488baaf1bfc9b5655a686bd1bbe0c77e8eda848b067b4b11750",
+     "plan-BOS_E_8.zip": "9635d5b0e9efa1424d65ffbeb1ddbfd9fb4bcd78f98db51585d94ae0677bc57e",
+     "plan-BOS_E_9.zip": "c78ac6ac4d7277df882ceec885d4972583e0e9e4e9ba70e4d36502d5d9f79956",
+     "plan-BOS_F_10.zip": "614e113cae8779659c2c60a162caa72a3360e408db27d29e43e43b0e68a0384a",
+     "plan-BOS_F_11.zip": "86fcbde76746268f290b81c1eae98eff3e1a75c46b0beca8df2f9a81fe73b666",
+     "plan-BOS_F_12.zip": "5ecbe9a8c82c7b9a93681a41eb8e17ce95c9530d5dc5c3815b765525cfb20922",
+     "plan-BOS_F_4.zip": "ec1efdf7430317b8ea6aedaa3f8eced197a782ca53031326063ddd767d79b14a",
+     "plan-BOS_F_5.zip": "0b01dbea14a63cccfbaddce5adb59ddf3cd315a18a2c0e26d752c287abb7af3b",
+     "plan-BOS_F_6.zip": "661adfcc6fd862614cd292568187dbc6359e633bc844138707add9654bac52c5",
+     "plan-BOS_F_7.zip": "43d767cbd4a6c4ae26a6282ae328e9e5fb4edd50dcba2afb28554b18e0a47213",
+     "plan-BOS_F_8.zip": "61c212b51e440446ab5118430f598d8f79758175b4f239b5e3703d895c9f9f93",
+     "plan-BOS_F_9.zip": "0d82f15393b312fb569d4bd728cd043954196770e5c1c3bf005629782eaa7c90",
+     "plan-BOS_G_10.zip": "b2dc8dcf51cee88f7bae6c873e0313ab0ede5eb040ee680f660dbf1b27c326d3",
+     "plan-BOS_G_11.zip": "2e53ea3e52401945b15b0929dc0172bafd47373ee470ae73d7909f64780815ac",
+     "plan-BOS_G_2.zip": "8f397d89d9448f26649858893d29569a6049d56068ce52e90c92cf08e38d5446",
+     "plan-BOS_G_4.zip": "d500c98ff108625175ed5a138693d243c018b61f01d66a39fe550622b6edfd3d",
+     "plan-BOS_G_5.zip": "24bd3dc8862e171fc44f3e0f887536a5a919a9f0359f86770e5cf01cf2e29b2b",
+     "plan-BOS_G_6.zip": "662283c88cdc68fe6cc47a17d192147242816d38397f8e9982a55c3ffa11640c",
+     "plan-BOS_G_7.zip": "f54770d32a777fb6208822f3932de799a7e177a978d789ed1de714c649cdf5eb",
+     "plan-BOS_G_8.zip": "483788447d627413fd5c621cf948df621f3e2f7690ddc8f3bc3ebe228fd7e51d",
+     "plan-BOS_G_9.zip": "c2e8bdd260ab3390f456a7d3834eb6ebe743bc8c909f13633daf3f2ffa14ac79",
+     "plan-BOS_H_10.zip": "5f00075f8547ce5796563a2fc4652a713bba64aeeafb51a45ea9990b0b465f35",
+     "plan-BOS_H_11.zip": "91c62c7f50a26359fd40eef3df757dc2322b2af13021b217707de84a0959da26",
+     "plan-BOS_H_2.zip": "08a0e5daaadc57a910a740f4b1cc81cffc93aa406a262bada74b44d6f5036b4b",
+     "plan-BOS_H_3.zip": "4e5d434d9c66a98ce47a3c235bf657f566c702bf937ad988d872991ab8db405c",
+     "plan-BOS_H_4.zip": "d8947848657da7ebd9dff2e06259bdc7164cad2d4cf53b186f615d4433fd44ad",
+     "plan-BOS_H_5.zip": "d65e6c92f5b42574c1c4b8af4fcc399542879bc9477d8dba86b21f9f9b9e0b17",
+     "plan-BOS_H_6.zip": "095cf65cc166eca21efa26185a2e78c13d571099befee1767013f349799340de",
+     "plan-BOS_H_7.zip": "05b188d5b928aa7a4e5679aff3e91087105e0e63973b38921cb4015cdf64c074",
+     "plan-BOS_H_8.zip": "eb7c83a539bdb76d80b2d8ab3cc242a9ee146cac17f44946709755784eb499fb",
+     "plan-BOS_H_9.zip": "5e48408bc542103fe8f2db712cdd60d0b868ea84e4f196af096cead34b444aec",
+     "plan-BOS_I_10.zip": "71ad61dc503cd437de2a3774bc1f60830d4855fb3b041df01a8cb0f634d8a805",
+     "plan-BOS_I_2.zip": "c819357305610507b32df3bc964407f2ae3c664ad389f41dab88d5cb8ec29ea6",
+     "plan-BOS_I_3.zip": "a79b39595668b16f9a4d98ed384c150c251f52505a06e2c945fbbb87199d1bd3",
+     "plan-BOS_I_4.zip": "baf712904bdb74a556e1c15a393fd017ac4e37c0f7ef250ade1dc6bb87de0529",
+     "plan-BOS_I_5.zip": "6220917b7553f76e8938221a3fdd149c4768f32a1e61439b975ebdda0df7fe6c",
+     "plan-BOS_I_6.zip": "a6ece9bee00993d93cd9997c99cc8ed77f8812581f13a6dbe9c938033efb5895",
+     "plan-BOS_I_7.zip": "aeebb3040e630e7ed9da756f362f0f82371925d235b7e725a0a3a4473ec6c26d",
+     "plan-BOS_I_8.zip": "bac77522bf037ab1a2d090d55f3d5704873737b46cf7a5a329164375ed112ff6",
+     "plan-BOS_I_9.zip": "14059634e240a58253db62e966ee30be397fdbd7491acb2794bae40b1e6b2650",
+     "plan-BOS_J_2.zip": "8d50f8fac0fa6feb72984c1631c67f4ae122357d7d44ac7ebdb133159c85177d",
+     "plan-BOS_J_3.zip": "991b711649f3003a7cabe36dd7bcf64841807172b57de6b7bc1f716005885e5a",
+     "plan-BOS_J_4.zip": "1cc85776b9d6633a3a079c8602632d1a4620b2275229f3861e78be4b82e4e242",
+     "plan-BOS_J_5.zip": "c331f738f318de10de6b27c0366106674ac3cf5afe9176654dcc888bf9b9b8e2",
+     "plan-BOS_J_6.zip": "93899417c1352c70681c9991f88bcfd0c7f679ae7ee3f3e0538924d9c4a0a9e7",
+     "plan-BOS_J_7.zip": "7505cabc81b090ca4f1aa67dd7b51abc18252dd2631438f6a9e27d987200aa09",
+     "plan-BOS_J_9.zip": "f8671b5fdfc27d336cc1472d201ca0b173080c0bc8f780d7ca241d9bd2df3eb0",
+     "plan-BOS_K_1.zip": "febec97a4d67dde238b29c46fc1dd33e1d8066578678d735faf2e9c467a52aaa",
+     "plan-BOS_K_2.zip": "000d42b75595db1965b381070edeffbd5cceb48672f3969a35a63df31b3c1d3b",
+     "plan-BOS_K_3.zip": "2e48a5e18bedc75a80ba687f2b9967bca2a22750e1b68de4da5dd82a520fce43",
+     "plan-BOS_K_4.zip": "ce30470f52ee0fedc7317bf087e4cb93838c88e8756e193adf6c37ef9704b482",
+     "plan-BOS_K_5.zip": "d97c4c2f82d189744387151d214e271186599a5b95dc527747059a509ea6a46e",
+     "plan-BOS_K_6.zip": "018250c463ae2e44c0647ff9fb24fca9a29fff0e439a7fc5a5a1c9c96004bf10",
+     "plan-BOS_K_7.zip": "31447686e81b8e6f370c363ffb84ca4dea83e7e713b74584871a1b433aabc638",
+     "plan-BOS_L_1.zip": "4888ee627748d37e26ee15992c8de7fb29420bdb2fa09cbd6d01c706d77e9325",
+     "plan-BOS_L_2.zip": "4139fe641a7b38c58e59058be7aff8ac43d3dfc46118d11414142bd14eb1158f",
+     "plan-BOS_L_4.zip": "723b1d41adcea2d1cb11cb6e0763f584d55dff8b2ff4bca5268c53ad351f9ca2",
+     "plan-BOS_L_6.zip": "a806043629d170e3388dacc29b7167936df8100deff190499fa626f1d27c853a",
+     "plan-BOS_L_7.zip": "3dc282becc5f36c15e5dbb664abc35d5b1ebff613ea1f8de3ed6056e641c5c7d",
+     "plan-BOS_M_4.zip": "21f3654f499b9340fa29412768475b2236b53e396fdd7ba59997447fa97d9bc5",
+     "plan-BOS_M_6.zip": "d401229930fccc4fb944227af70990e70ac1ec38be47bba0f51e287620b2cb82",
+     "plan-BOS_M_7.zip": "1b224cfe45048d9761b7e932cabb0ee517d0b17e2f0c26d90fb46d545a702015",
+     "plan-BOS_N_4.zip": "f619636a0dd0c59514f1a6deff514adc8c75fb92268a3d81ed32bc016a5a876c",
+     "plan-BOS_N_5.zip": "5f59d066b695d6309315f6d185ae153b57f707d5972e7af756d76969282a1dac",
+     "plan-BOS_N_6.zip": "8e01c32c4f0b81e608aa6a31a50d02f8ac4e94a44c82bf9eba1036d604429201",
+     "plan-BOS_N_7.zip": "0606f9cc62a456564d050f7385067502d86d0a6469e614ae9fdad5abbc21422a",
+     "plan-BOS_O_6.zip": "63f56c75ad754c38cee5b852ca8b0477dc1b06ce5f689118d5014a773449443d",
+     "plan-BOS_O_7.zip": "9045daf8c56e7977ee281144a6afe471334d9e29530ee66868bd5bf1c9f8890e"
+    }
+   },
+   "bos-park": {
+    "name": "Open Space",
+    "url": "https://data.boston.gov/dataset/66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+    "use": "Park records in the local map.",
+    "sha256": {
+     "bos-park.geojson": "a55f72b187bafe57828624dc437b6fce15d78e0d91c4aeed6283bafe2ee1947d"
+    }
+   },
+   "bos-centerline": {
+    "name": "Boston Street Segments (SAM System)",
+    "url": "https://data.boston.gov/dataset/b9b8b634-f28a-410f-9727-b53d0d006308",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=b9b8b634-f28a-410f-9727-b53d0d006308",
+    "use": "Centerline records in the local map.",
+    "sha256": {
+     "bos-centerline.geojson": "2c4472255915ce3cdf3eccc1de944ceee24b72de5d5102189088a721b8d8e791"
+    }
+   },
+   "bos-furniture": {
+    "name": "Park_Features",
+    "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+    "use": "Furniture records in the local map.",
+    "sha256": {
+     "bos-furniture.geojson": "39f4f9f223137ec29ebcdfaf53e1d123479146bd0d1de8e15e537452a5cad7b8"
+    }
+   },
+   "bos-land": {
+    "name": "City of Boston Outline Boundary (Water Excluded)",
+    "url": "https://data.boston.gov/dataset/a70595d2-fd38-4bcb-8a81-6f7807621d38",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=a70595d2-fd38-4bcb-8a81-6f7807621d38",
+    "use": "Land records in the local map.",
+    "sha256": {
+     "bos-land.geojson": "e6856e838b0d6dbe5c20b872765524bdcf336f25be560a655a12e7c2271f19c0"
+    }
+   },
+   "bos-lamps": {
+    "name": "Streetlight Locations",
+    "url": "https://data.boston.gov/dataset/52b0fdad-4037-460c-9c92-290f5774ab2b",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=52b0fdad-4037-460c-9c92-290f5774ab2b",
+    "use": "Lamps records in the local map.",
+    "sha256": {
+     "bos-lamps.csv": "1cc83975d04096f594f6be04f52e6a5ba5bf7c46ca016e1aa106070e37c42824"
+    }
+   },
+   "bos-trees": {
+    "name": "BPRD Trees",
+    "url": "https://data.boston.gov/dataset/e4c76e72-dcf1-40a0-b426-97c52214a9fe",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=e4c76e72-dcf1-40a0-b426-97c52214a9fe",
+    "use": "Trees records in the local map.",
+    "sha256": {
+     "bos-trees.csv": "bcad4bb96d26b1f1e4100060d517c755516c1f68c1c42fb779262d69ccf2dff0"
+    }
+   },
+   "mass-buildings": {
+    "name": "MassGIS Building Structures 2-D",
+    "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+    "terms": "MassGIS-Open",
+    "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data",
+    "use": "Regional infill. Skip archived rows and GOOGLE ORTHO polygons. Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+    "sha256": {
+     "structures_poly.zip": "327cfefd349a227d6f567004d4b008604370a3a2450980fcbf1719e417cb1a23"
+    }
+   },
+   "usgs-lidar": {
+    "name": "USGS 3DEP point clouds / MA_CentralEastern_1_2021",
+    "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Survey roof samples, deck or canopy estimates to octree depth 9.",
+    "sha256": {
+     "ept/MA_CentralEastern_1_2021/ept.json": "68adfe80e074a89784592e424a49a12eb5a681cc5a8bcb26c46d3e8a08503828"
+    }
+   },
+   "usgs-dem": {
+    "name": "USGS 3DEP one third arc second DEM",
+    "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Local relief and elevation grid.",
+    "sha256": {
+     "n43w071.tif": "104d96bba5229b2ddf7122f510329b0ccbe8315737bc112110f707d33e78589c",
+     "n43w072.tif": "a744485fe14c8d236de9125472a527ada76171551bb7a464fa32375ec001c7ad"
+    }
+   },
+   "tiger": {
+    "name": "U.S. Census Bureau TIGER/Line 2025",
+    "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+    "use": "County edges, water and state landmarks. File names identify state, county and layer.",
+    "sha256": {
+     "tl_2025_25009_areawater.zip": "8f9fb247f4972dfe6ca9280150580c02f989c5222d5fd2e4bdc32c25941408d0",
+     "tl_2025_25009_edges.zip": "8aa4c7693da93ab5bc652e61709297f3a713f968fd7d3dffa6e36d6c5abb6261",
+     "tl_2025_25017_areawater.zip": "e7c3033513b220a01958eaa302a118ccb5363145d20478b3e116e7340c673fd7",
+     "tl_2025_25017_edges.zip": "68853b10b6a100138ab82f9ddc8d484090504c69cb49cb3ad6470dc97cbd8bc6",
+     "tl_2025_25021_areawater.zip": "1b6234bd6b2bffb588507342d980996d575e712cde56fcf4ba011aa89598d0c4",
+     "tl_2025_25021_edges.zip": "f933feefdcaadf81bd0667c3f2e283dc986cf5a03a3f4a3769ecaf00ef5f1b19",
+     "tl_2025_25025_areawater.zip": "c154cf13b4ce2d19753ba06d4ce4bb3bd87f26daee3ce416e3af712702ad5604",
+     "tl_2025_25025_edges.zip": "3f539db7dfbc7346bcf6c7f93e5cad3c269b52afcbaeeaeac8a69019eff51b00",
+     "tl_2025_25_arealm.zip": "48bc67d2b8de5fb902ace983995861d0417bda87c4eae47dc2eca00e1dc7f62b"
+    }
+   }
+  },
+  "new-york": {
+   "nyc-footprints": {
+    "name": "BUILDING",
+    "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Plan polygons, roof height, year and building identifier (BIN).",
+    "metadata": "https://data.cityofnewyork.us/api/views/5zhs-2jue",
+    "sha256": {
+     "nyc-buildings-000.csv": "66555081f29fe7e252a5b0103589e086f8f9bc68543e3c3a71c7d2349002794b",
+     "nyc-buildings-001.csv": "682050b2c7365ad10a765172b8f4b4a6cb1b9d379fce30f5aac09985f4e972ad",
+     "nyc-buildings-002.csv": "f7dbd093dbbfb5e17a3deb3b87164d16d0e0d83af2eb24ae268e0fb27ed9d0d4",
+     "nyc-buildings-003.csv": "4dd16089b724c2dd65ad4f20e2bc5a23f2bf4c5ac171ba17be8071133ef6967c",
+     "nyc-buildings-004.csv": "003228e76faea82c683c7e3317af4618043dd212dfe25777b9489200b6d126cb",
+     "nyc-buildings-005.csv": "2fe3ba898178c03b7cb8c68b9785605d31e8fda9c125128b1a476d7cd670db8d",
+     "nyc-buildings-006.csv": "7720d0267ea8ce6c396557d4629c6e07add4dbc208a6c97c717a4cb272bcb83a",
+     "nyc-buildings-007.csv": "56a7414ca023fe2194da9d7fa9a523026e6e3021f92fd37fa89a6c4d67248a6f",
+     "nyc-buildings-008.csv": "4cb47c8e88b0b252ed02f1f19665319afb69d1fb2b858ea0682e260fcaee7768",
+     "nyc-buildings-009.csv": "d1b9987d93a00e2c2d7986b5a1c1014802426648dc5427901d33321d3b0741f1",
+     "nyc-buildings-010.csv": "d4cb3e436f66e9dbbf4151105cb63d24015f030dc83875090982cd96caf28b8b",
+     "nyc-buildings-011.csv": "e9a6e4a2530cc7529558736c3cdd33c895fdd819937408fa1509a02bdf915fbd",
+     "nyc-buildings-012.csv": "395c26bc28f0e3ea61eb584509a9207135ff824dce87b9b34f13b5b9c9e49e36",
+     "nyc-buildings-013.csv": "fe8dbd6789ac8e4a7f09de243d7393ae943cce35a05e1b8d948e331a1c459574",
+     "nyc-buildings-014.csv": "8b396c21ffa38355c9d3017b88a5e4adb2320a7fa119845acf19669b84f57cc4",
+     "nyc-buildings-015.csv": "33b7417105de95ad9db756f2a121d40bbd000199efed9927e6c2cd3a7ad7316b",
+     "nyc-buildings-016.csv": "f2cc73e90b3776714cfffc5056884e928f5140ff302fe03dbe557050c28942d7",
+     "nyc-buildings-017.csv": "c5aacd8f10bf4775daeade0d596e96741575997c7e01826f841d14a673b051e9",
+     "nyc-buildings-018.csv": "17defb9054cb94019edb45827ac8d204b9aa3a67d65bc711d8f1cb2ac837443f",
+     "nyc-buildings-019.csv": "9db74cc9d1d494b415f8cc7daf690b681815b72a07a39af76de675be6e80c7a3",
+     "nyc-buildings-020.csv": "88bf09412c4d0ef129c50e213f2071d325702b08132d0847d8d95efd8f7a89d2",
+     "nyc-buildings-021.csv": "f15e8c1b9e8608380f237b81ee94086b62f1bfd835db746cbd60051fa0c370d2"
+    }
+   },
+   "nyc-model": {
+    "name": "3-D Building Model",
+    "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "CityGML survey roof planes joined on DOITT ID.",
+    "metadata": "https://data.cityofnewyork.us/api/views/tnru-abg2",
+    "sha256": {
+     "nyc.zip": "5df2790e32b9f95fa8d8ed09b726bd37c3b378f246fdef9d481d20622b5d3365"
+    }
+   },
+   "nyc-pluto": {
+    "name": "Primary Land Use Tax Lot Output (PLUTO)",
+    "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Manhattan lot age, floor count and building class.",
+    "metadata": "https://data.cityofnewyork.us/api/views/64uk-42ks",
+    "sha256": {
+     "nyc-lots-000.csv": "3203f4178da5fb8cc5da69d045783cd44d7836082c347c1b803a2a9bcb7f5dc2"
+    }
+   },
+   "nyc-trees": {
+    "name": "Forestry Tree Points",
+    "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Trunk position, diameter and species.",
+    "metadata": "https://data.cityofnewyork.us/api/views/hn5i-inap",
+    "sha256": {
+     "nyc-trees-000.csv": "faf08e27478f60cbbc671b1299b9b9368d3ee0f135120785a99a917318b3a066",
+     "nyc-trees-001.csv": "b5d624f8a90b0c0821efb28c7da3f2ed606518b8d4679ff79024f63b2906db5d",
+     "nyc-trees-002.csv": "39bd14819d213d0c498cebe7b543de380f1b168b0549018ad65e92eace74e935",
+     "nyc-trees-003.csv": "0996aeab49b25023e2a7ff52ce07dc07a7dd4bac68f70bd8f9d760b121a50076",
+     "nyc-trees-004.csv": "687ade2c180b4864a2ef1944dde05189aac473a9c5f8929cc8ccca1c8d378a90",
+     "nyc-trees-005.csv": "56926886d7a6d5f65dfccc3153f019422d7a2cd436a2cc15c03d18162d4135fe",
+     "nyc-trees-006.csv": "3ec3a624cc188da16ed2cf20526b29e1657571e71ee0e9e5d4d9b746944af4bf",
+     "nyc-trees-007.csv": "f532987f6a7390247b85df713318d2960647f0f8474aabe026a10100096ab73c",
+     "nyc-trees-008.csv": "d72458ab8bd652ed8f751cce4227f7f1d841e76fab8729ab5ed52fa39ec8a8cd",
+     "nyc-trees-009.csv": "24c5a18c7b9cfde4920f333c354e02ffd365f152ba699106c66ac873640b0ba0",
+     "nyc-trees-010.csv": "8bb33ddadde679ca2d853c01bddaceb0a1be02ba80da3dcc048f7186d6365c94",
+     "nyc-trees-011.csv": "d1ef34d951ac6440b09e555080f5e2cde2bcf352e375957527278e172175b30d",
+     "nyc-trees-012.csv": "db09f839226e4c0914a6b0617a08b3c09bc2ca87b372966e53ab1f3f96bad993",
+     "nyc-trees-013.csv": "045a7ab3855db68eb2250203ac236c29a6b1caa3fd554de9f6043b7a474821db",
+     "nyc-trees-014.csv": "316243f708b29030516d6599ce2a5287b03a26986740ad1fa1c4c61632b4e7dc",
+     "nyc-trees-015.csv": "2ca355b4f6add9a7fee036696ec4956bd42592398907eddb7e2a3a1da886000b",
+     "nyc-trees-016.csv": "01ee05023a74080759a910d9f001ad56ade587e1fd5f136057cf5d312bd1ef2e",
+     "nyc-trees-017.csv": "17e90653ab122d699b7e06d91f902b26f509bb9dabda6fecc7b991978d60ed12"
+    }
+   },
+   "nyc-landcover": {
+    "name": "Land Cover Raster Data (2017) – 6in Resolution",
+    "url": "https://data.cityofnewyork.us/d/he6d-2qns",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "2017 canopy and lawn classes.",
+    "metadata": "https://data.cityofnewyork.us/api/views/he6d-2qns",
+    "sha256": {
+     "nyc-landcover.zip": "c8f9e9a8b7172ce850ae80d9f74859e94eca4565a215bf05c7daba87035aac1b"
+    }
+   },
+   "nyc-sidewalk": {
+    "name": "NYC Planimetric Database: Sidewalk",
+    "url": "https://data.cityofnewyork.us/d/52n9-sdep",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Sidewalk and park paving.",
+    "metadata": "https://data.cityofnewyork.us/api/views/52n9-sdep",
+    "sha256": {
+     "nyc-sidewalk-000.csv": "871d664f3de3761f056b1700b8efe6e7add9a16abc637a1d42721a9a65a2f9aa",
+     "nyc-sidewalk-001.csv": "a43e30e5a8ee59093889d0287f1ef5da91839bf65b475e9a04ae7ac12bd495fe"
+    }
+   },
+   "nyc-roadbed": {
+    "name": "NYC Planimetric Database: Roadbed",
+    "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Roadbed outlines.",
+    "metadata": "https://data.cityofnewyork.us/api/views/i36f-5ih7",
+    "sha256": {
+     "nyc-roads-000.csv": "906971949471da9f71080be5fe3059462f1e0b7c35135a94bef5b6ff08d0a52f",
+     "nyc-roads-001.csv": "2403a8d3df3cf2f35ff3470fc0efaf7222e77e2be8f64c2f06966aaad934328b",
+     "nyc-roads-002.csv": "c66657bb5d888ddeaef8b26aeb09561b67bbf76e601127d22778cf1414b8edf1"
+    }
+   },
+   "nyc-median": {
+    "name": "NYC Planimetric Database: Median",
+    "url": "https://data.cityofnewyork.us/d/ees7-4ufv",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Traffic island geometry.",
+    "metadata": "https://data.cityofnewyork.us/api/views/ees7-4ufv",
+    "sha256": {
+     "nyc-medians-000.csv": "8f1a2cff0af9fa9854dc9786e30af9e6596fedb27adc36208cacd4827d4ef518"
+    }
+   },
+   "nyc-cooling": {
+    "name": "NYC Planimetric Database: Cooling Towers",
+    "url": "https://data.cityofnewyork.us/d/x748-37q7",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Rooftop equipment positions.",
+    "metadata": "https://data.cityofnewyork.us/api/views/x748-37q7",
+    "sha256": {
+     "nyc-cooling-000.csv": "51503181ca53eb6626d7e57c7f7529346fc1236ee3c5716027c6bd9382fa3a87",
+     "nyc-cooling-001.csv": "637adb3ca956bec32a5c261204a068add5542ed1f86a1b27046a619630c9c88f"
+    }
+   },
+   "nyc-tanks": {
+    "name": "Self-Reported Drinking Water Tank Inspection Results",
+    "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "2025 tank counts by building.",
+    "metadata": "https://data.cityofnewyork.us/api/views/gjm4-k24g",
+    "sha256": {
+     "nyc-tanks-000.csv": "faa4cd137f56ef1242082cb51909d125d83ee5dd2cf88955e76dde27fb4e9b25"
+    }
+   },
+   "nyc-centerline": {
+    "name": "Centerline",
+    "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Centerline records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/inkn-q76z",
+    "sha256": {
+     "nyc-centerline-000.csv": "73d518057ce1d1741c7d5dceb2ffccb8fca9b6106d1fa67e3e3637790120f337",
+     "nyc-centerline-001.csv": "3f053e2c68469e209f628c6507206408c99120b0f97a9342d2518c8a8721346d",
+     "nyc-centerline-002.csv": "f50e207b056dd12ea6cc2fecc1acd66524be236564db6907f2759b183b6379a3"
+    }
+   },
+   "nyc-water": {
+    "name": "NYC Planimetric Database: Hydrography",
+    "url": "https://data.cityofnewyork.us/d/pjs3-c3z5",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Water records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/pjs3-c3z5",
+    "sha256": {
+     "nyc-water-000.csv": "488308db386be29c6d7c27520681a77db841c2896a2b65fac2f21169b4b40008"
+    }
+   },
+   "nyc-shore": {
+    "name": "NYC Planimetric Database: Shoreline",
+    "url": "https://data.cityofnewyork.us/d/59xk-wagz",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Shore records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/59xk-wagz",
+    "sha256": {
+     "nyc-shore-000.csv": "d6a0e3c26ab30ac46195dfa994dc4cdda6bd031c92ea0f0351ecdeeb0fd3764d"
+    }
+   },
+   "nyc-park": {
+    "name": "Parks Properties",
+    "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Park records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/enfh-gkve",
+    "sha256": {
+     "nyc-park-000.csv": "dca8b3e4830d41d3d62c3c92c812d7f0c84f1284e544bf6ef90451188cf9d95d"
+    }
+   },
+   "nyc-play": {
+    "name": "Playgrounds with Dedicated Children's Areas (DCAs)",
+    "url": "https://data.cityofnewyork.us/d/j55h-3upk",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Play records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/j55h-3upk",
+    "sha256": {
+     "nyc-play-000.csv": "e848172c10bced1879fcc6fd589f2dc7162b8350738a913b33a7db3d0f5ef2ae"
+    }
+   },
+   "nyc-fields": {
+    "name": "Synthetic Turf Fields",
+    "url": "https://data.cityofnewyork.us/d/weh8-3ujf",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Fields records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/weh8-3ujf",
+    "sha256": {
+     "nyc-fields-000.csv": "677f13b25b3de4d00db49d21ea8f62a4e554d9b360759e09aaa0c50fdd6006b3"
+    }
+   },
+   "nyc-green": {
+    "name": "Greenstreets",
+    "url": "https://data.cityofnewyork.us/d/mk9u-qu7i",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Green records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/mk9u-qu7i",
+    "sha256": {
+     "nyc-green-000.csv": "d432989aaf6f6ce23375ce145d9da3f5a695951d6f7b75cab0165030ecb4d5e4"
+    }
+   },
+   "nyc-trail": {
+    "name": "Parks Trails",
+    "url": "https://data.cityofnewyork.us/d/vjbm-hsyr",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Trail records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/vjbm-hsyr",
+    "sha256": {
+     "nyc-trail-000.csv": "5b30816a72744393a1ce359f573fd4495e86b085512c8dd1e0db8bd20a3f01a4"
+    }
+   },
+   "nyc-boro": {
+    "name": "Borough Boundaries",
+    "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Boro records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/gthc-hcne",
+    "sha256": {
+     "nyc-boro-000.csv": "df3c8ca2e2db74486c3d6e68b16ccee5d33e0cce5108177a10673deef431acfa"
+    }
+   },
+   "nyc-pier": {
+    "name": "NYC Planimetric Database: Hydrography Structures",
+    "url": "https://data.cityofnewyork.us/d/6hbv-tek4",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Pier records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/6hbv-tek4",
+    "sha256": {
+     "nyc-pier-000.csv": "18aa951791c5b354021bbde2a7e42b06ad7d58f3971f9b37d5e6e17b82c9d01a"
+    }
+   },
+   "nyc-bike": {
+    "name": "New York City Bike Routes",
+    "url": "https://data.cityofnewyork.us/d/mzxg-pwib",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Bike records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/mzxg-pwib",
+    "sha256": {
+     "nyc-bike-000.csv": "6bfdc0927ebe08c516b7140e705bacd70172ac80f5886fe6fc38458d97604d88"
+    }
+   },
+   "nyc-seat": {
+    "name": "Seating Locations",
+    "url": "https://data.cityofnewyork.us/d/esmy-s8q5",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Seat records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/esmy-s8q5",
+    "sha256": {
+     "nyc-seat-000.csv": "16a7c8b7290765c20181f9c573f0a8c17abf1b3518e626dc0c15f3315c004a08"
+    }
+   },
+   "nyc-pool": {
+    "name": "NYC Planimetric Database: Swimming Pools",
+    "url": "https://data.cityofnewyork.us/d/6uj9-35vn",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Pool records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/6uj9-35vn",
+    "sha256": {
+     "nyc-pool-000.csv": "06188ef66fdf4e35fc7063de61e8a3c19ee767dfeb645e8a62d77c446f6c3244"
+    }
+   },
+   "nyc-plaza": {
+    "name": "NYC DOT Pedestrian Plazas - Polygon",
+    "url": "https://data.cityofnewyork.us/d/k5k6-6jex",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Plaza records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/k5k6-6jex",
+    "sha256": {
+     "nyc-plaza-000.csv": "41d8a1423ed21677f7a63b04005839add042a002bd8c834b93a0f4a5c0906d99"
+    }
+   },
+   "nyc-rail": {
+    "name": "NYC Planimetric Database: Railroad Line",
+    "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Rail records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/anc7-97cy",
+    "sha256": {
+     "nyc-rail-000.csv": "ab12c1ae1dea3ecb7418b76e4c7cb180a495fa20947c6ef57cbc317d09f7bcb4"
+    }
+   },
+   "nyc-station": {
+    "name": "NYC Planimetric Database: Railroad Structure",
+    "url": "https://data.cityofnewyork.us/d/dwer-xbgx",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Station records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/dwer-xbgx",
+    "sha256": {
+     "nyc-station-000.csv": "6ddfd3aa552a1f3156aa11855ea824d35dd924eab6c87375f08097f59237aab4"
+    }
+   },
+   "nyc-signal": {
+    "name": "Accessible Pedestrian Signal Locations",
+    "url": "https://data.cityofnewyork.us/d/de3m-c5p4",
+    "terms": "NYC-Open-Data",
+    "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "use": "Signal records selected by compiler/sources.py.",
+    "metadata": "https://data.cityofnewyork.us/api/views/de3m-c5p4",
+    "sha256": {
+     "nyc-signal-000.csv": "ebf2d56dc239843af2c0e6ba11d6b9aed3d8f5aeccc23335ce3c01be65ded782"
+    }
+   },
+   "nyc-lidar": {
+    "name": "NYC 2017 topobathymetric lidar via NOAA Digital Coast",
+    "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+    "terms": "NOAA-9306",
+    "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728",
+    "use": "Bridge deck and local terrain samples. Check survey dates before use. Unsuitable for critical applications.",
+    "sha256": {
+     "noaa-9306.gpkg": "9ede36fc91931580a251c6fa3be9b36226d82e7b76d342797b2672fee5c59021"
+    }
+   },
+   "hudson": {
+    "name": "USGS 3DEP NJ_NE6County_B23 / NJ_NE6Co_2_B23",
+    "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Class 6 roofs relative to class 2 ground. First returns of multi-echo pulses suggest crowns. NAD83(2011) New Jersey US survey feet. See compiler/hudson.py.",
+    "index": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/NJ_NE6Co_2_B23.vpc",
+    "sha256": {
+     "nj2.vpc": "838367186fbe4333debdedb9f57b294b83663f4e4e6096e8a87ceff99e6eb8ff",
+     "USGS_LPC_NJ_NE6County_B23_K6D10.laz": "1f9d0dde894e4f16da01bcbebae7344c310b42b275792c1ab7cff10eea5c9406",
+     "USGS_LPC_NJ_NE6County_B23_K6D11.laz": "5157ffa2d1a8d2c641c6bfb1f67eb0cb27f4971973024912ccb02a0e0e44067a",
+     "USGS_LPC_NJ_NE6County_B23_K6D12.laz": "7b465933c6bacdf16f8cbd2523d63fcfc229daa992c46d1bbe4307de87d5c177",
+     "USGS_LPC_NJ_NE6County_B23_K6D14.laz": "69ed0789559cdeae5aaf1bd6ec36e9dd222c2dc2c0d8be861b62a72147fc060a",
+     "USGS_LPC_NJ_NE6County_B23_K6D15.laz": "0130919a1126581a64326024b8af2c50cb27a407f17374901065e35db3e0d53e",
+     "USGS_LPC_NJ_NE6County_B23_K6D16.laz": "4b4fe38f1d8e6b3fe4013754b5719894faf5e584d9c2a36294ecb1093c6d9359",
+     "USGS_LPC_NJ_NE6County_B23_K6D3.laz": "7cc85c5aff28302bc863f12e51422a351dda1eb1e4bd367dc43a0e03ef2b8b5e",
+     "USGS_LPC_NJ_NE6County_B23_K6D4.laz": "fd85fc75ee1661eca2e0f9e3b712ed65d279e55bce2f99720f2673b6500457b8",
+     "USGS_LPC_NJ_NE6County_B23_K6D7.laz": "851d7f021a69e99eddebf28d72c5529bfa2244169a1869c4d5d8335a07b4e7fe",
+     "USGS_LPC_NJ_NE6County_B23_K6D8.laz": "ad2510dc7c21f5fcb65814dd654c9360fd0660f92002692e7da5e03ebafaaaaa",
+     "USGS_LPC_NJ_NE6County_B23_K7B2.laz": "e4f92b1bea361939aa08a0a3ce7f5518a37a28b2388a729d6a684fda72c8c386",
+     "USGS_LPC_NJ_NE6County_B23_K7B3.laz": "09dcd631728a4f682cecccb7a394ed36fa1b7724461b146c111776794b1afd6f",
+     "USGS_LPC_NJ_NE6County_B23_K7B4.laz": "5d59c12cdffdebde133c769b5c58f9846f9a4ab4ee2ca27a56d0b57e5df22e37",
+     "USGS_LPC_NJ_NE6County_B23_K7B6.laz": "d493cc7307a59226911d068a5e11265c0c08614241f5fd9a0e16c07422eedf2b",
+     "USGS_LPC_NJ_NE6County_B23_K7B7.laz": "0ebdf9ff104fde73dc75e16ac7437bde60e589566fd9ab8d285302f20a8b8067"
+    }
+   },
+   "usgs-lidar": {
+    "name": "USGS 3DEP point clouds / NY_NewYorkCity",
+    "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Survey roof samples, deck or canopy estimates to octree depth 7.",
+    "sha256": {
+     "ept/NY_NewYorkCity/ept.json": "85caeb216bd063928f4916bdad435df40dd6cad15ece0502ba8c7b05d399c0d2"
+    }
+   },
+   "usgs-dem": {
+    "name": "USGS 3DEP one third arc second DEM",
+    "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Local relief and elevation grid.",
+    "sha256": {
+     "n41w074.tif": "76c761bf69ddea7e48805139cc6bc139df1e65e41aa66f4de19c7bb124fa2050",
+     "n41w075.tif": "063663abd5757830910483f23f7f88fa4dc36dc33f9f07dd43180c7c2952eeb6"
+    }
+   },
+   "tiger": {
+    "name": "U.S. Census Bureau TIGER/Line 2025",
+    "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+    "use": "County edges, water and state landmarks. File names identify state, county and layer.",
+    "sha256": {
+     "tl_2025_34003_areawater.zip": "6a763a1609d3c59b9513eaa114c978388edb10ecf023177d24e22192229c2a2a",
+     "tl_2025_34003_edges.zip": "5abefef40beb35d27c4d0d8942f94d17ed94c407bcc2244496a821d9741469e0",
+     "tl_2025_34013_areawater.zip": "90c033b2556dbc0cd421bd005f0a19d4185d052a776c440b2be6571fcda0252f",
+     "tl_2025_34013_edges.zip": "46bdc3b5833373b3e9577b49e639d6d022d110c23a3b7d61118ec571c9b3999f",
+     "tl_2025_34017_areawater.zip": "58e3a89b8be16f3c2598f1839774e5661bb4ac405cb2595663ba597e917982ce",
+     "tl_2025_34017_edges.zip": "c9b2513246bce68b99ee9df67b1cd85dc30ccf206298fe745a0170c4db9382cf",
+     "tl_2025_34023_areawater.zip": "af5db4f77562e172a11dc2a163c7fef23215e1951512ce65de0acfe5bc33142b",
+     "tl_2025_34023_edges.zip": "ba5d489a868361747a6a820dc1ba24f6f4865a96f54589895e9de15ac0c273c1",
+     "tl_2025_34025_areawater.zip": "717589e5a438f971944fc75f990b286c12afd9face45906e9a0fc6e0ae26d127",
+     "tl_2025_34025_edges.zip": "d5a2a9c2d9c6942b43a29823b404899ebce2d9b6f188a10553f9a7efe51f8fa8",
+     "tl_2025_34031_areawater.zip": "0c983effea0dd6d456b012671351df156b11fa9de124167a18759d88685508ec",
+     "tl_2025_34031_edges.zip": "f68c90a83ba03aba446d4384e67ad9c4165afb46af6274dee1434ae29663b6d4",
+     "tl_2025_34039_areawater.zip": "6fa87fdf278ec6d7aae68959e91fd26e6f117ec2ebd78f25c4865b23a86f678d",
+     "tl_2025_34039_edges.zip": "fc46b792e91f6f7132a6038994d0f805e9cafc2195f8adf0864bf3d0229598f2",
+     "tl_2025_34_arealm.zip": "1d60e66d1dbae98c958610b4ae29d3e4971b539d0894cc3a7e1c1439ce592c28",
+     "tl_2025_36005_areawater.zip": "d75cf18daf9eb86e72641ed4f40f067e6757cd40d696028b9dc006dd5cc7a99e",
+     "tl_2025_36005_edges.zip": "4d1d8ffa9cc05ed62fd75ae47a5657d522dfe8ba1dcacb102f12f50883c28be9",
+     "tl_2025_36047_areawater.zip": "084b7538bbd196b86d6638790eaad18e14e541503a968b7736c9c3ecad4bd015",
+     "tl_2025_36047_edges.zip": "75c080c36cdd5f91460be31a0de816a0fcc5d490504157e8543a1a3efa78d3c9",
+     "tl_2025_36059_areawater.zip": "be5eef77e52905447fb88a1dd9bddd98e6fdd9cf23f63a4313265768e657ac22",
+     "tl_2025_36059_edges.zip": "b5644ebe1e2d58029b9932e9048fc693e8c90825c2042f6bc7a04aebb58a49bc",
+     "tl_2025_36061_areawater.zip": "84f6cc65a48aac2363b8a5a971bf06044dc866a84a89ce94f09ae466eca12cd8",
+     "tl_2025_36061_edges.zip": "19a39f9206d01fbc354b7cc5c1c3398a68293035d47511d4c9231b47b15ff823",
+     "tl_2025_36081_areawater.zip": "c368ff58f4b1846ecb84d8f2724b5a1c02afe18efdf36a5a72db9b76f3a59978",
+     "tl_2025_36081_edges.zip": "2371a230c8ba0c1236e86fd3535d60518de0a909656869e85c1ed688ac435e9e",
+     "tl_2025_36085_areawater.zip": "3ce61f7f7d9eb5d9ce74d63b94902b806796bef6ae8512eee3e87b42434dd2be",
+     "tl_2025_36085_edges.zip": "95755efa8d1260583d0d420861b7887e4109cf1fef3d51cae83892c84c171859",
+     "tl_2025_36119_areawater.zip": "9ce8a071b5d1cb5f90a9c687cadf8dcaee5de932d5ecee1206b6f9cdcdb3899d",
+     "tl_2025_36119_edges.zip": "94478ca9342f8340b7eb842cbc1800dc9b7ddadaeb1a2721151b9565139acf81",
+     "tl_2025_36_arealm.zip": "2c40daa05cec76eafb0bc1f5dc4e15f6077aa94031453a876638107e116912d8"
+    }
+   }
+  },
+  "san-francisco": {
+   "sf-centerline": {
+    "name": "Streets – Active and Retired",
+    "url": "https://data.sf.gov/d/3psu-pn9h",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h",
+    "use": "Centerline records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/3psu-pn9h",
+    "sha256": {
+     "sf-centerline-000.csv": "72098cd14872024b58b16521bdfec26b2b2811b85e39415b2425f0d50efc83fe"
+    }
+   },
+   "sf-curb": {
+    "name": "Curbs and Islands",
+    "url": "https://data.sf.gov/d/emxt-b6yg",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/emxt-b6yg",
+    "use": "Curb records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/emxt-b6yg",
+    "sha256": {
+     "sf-curb-000.csv": "cda89dd826d303aeeb71ea4355829477fbb979dc5f0576bad16434e8d6fdbe0c"
+    }
+   },
+   "sf-park": {
+    "name": "RPD Parks",
+    "url": "https://data.sf.gov/d/3nje-yn2u",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/3nje-yn2u",
+    "use": "Park records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/3nje-yn2u",
+    "sha256": {
+     "sf-park-000.csv": "9a01a65c251ad81a191bcfea41a20092d8886a5d1c6176cc4df526bd6ae9eaae"
+    }
+   },
+   "sf-fields": {
+    "name": "Functional Areas maintained by Recreation and Parks Department",
+    "url": "https://data.sf.gov/d/38b7-6db3",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/38b7-6db3",
+    "use": "Fields records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/38b7-6db3",
+    "sha256": {
+     "sf-fields-000.csv": "37a86614dea7c12eefe1a5358777ad9b45f048fbe262c301e01530a36e64773f"
+    }
+   },
+   "sf-trail": {
+    "name": "Linear Assets Maintained by the Recreation and Parks Department",
+    "url": "https://data.sf.gov/d/rny7-88gk",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/rny7-88gk",
+    "use": "Trail records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/rny7-88gk",
+    "sha256": {
+     "sf-trail-000.csv": "9ec8b9aedb16fa8726d24b607acf0d7634b408e3abfc8189c367dd3417418485"
+    }
+   },
+   "sf-signal": {
+    "name": "Traffic Signals",
+    "url": "https://data.sf.gov/d/ybh5-27n2",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/ybh5-27n2",
+    "use": "Signal records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/ybh5-27n2",
+    "sha256": {
+     "sf-signal-000.csv": "d83c1d6aae31298853ade187e29a4a1ba6a0b8ea1e5fd3cb4518a080f8ea34ee"
+    }
+   },
+   "sf-land": {
+    "name": "SF Shoreline and Islands",
+    "url": "https://data.sf.gov/d/txuc-3kzm",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/txuc-3kzm",
+    "use": "Land records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/txuc-3kzm",
+    "sha256": {
+     "sf-land-000.csv": "592c7c1c78976af9f526cdec7b88467b072f2d42935a3ca666218a3946e263a1"
+    }
+   },
+   "sf-water": {
+    "name": "Water Bodies",
+    "url": "https://data.sf.gov/d/xgse-mjer",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/xgse-mjer",
+    "use": "Water records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/xgse-mjer",
+    "sha256": {
+     "sf-water-000.csv": "d74b79bbf49aa437cf963b147b59c107a363b2863a534947dc4089369790ae8e"
+    }
+   },
+   "sf-row": {
+    "name": "Right of Way Polygons",
+    "url": "https://data.sf.gov/d/h8n7-e4ns",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/h8n7-e4ns",
+    "use": "Row records selected by compiler/sources.py.",
+    "metadata": "https://data.sf.gov/api/views/h8n7-e4ns",
+    "sha256": {
+     "sf-row-000.csv": "e439c132c53c480c5d3488e9435ceaec255eeed3f100f3a536698c77fc72334e"
+    }
+   },
+   "sf-footprints": {
+    "name": "Building Footprints",
+    "url": "https://data.sf.gov/d/ynuv-fyni",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni",
+    "use": "Footprints and median heights, peak and ground elevations as fallback.",
+    "metadata": "https://data.sf.gov/api/views/ynuv-fyni",
+    "sha256": {
+     "sf-buildings-000.csv": "d383d4d803cd93621b5a159bd97b2078ca50931322b96171e5c07e9e3200882d",
+     "sf-buildings-001.csv": "70355e6338589cea9944582d81ac26583fb44dd68ddecbc3bd30edd40cd1ec21",
+     "sf-buildings-002.csv": "59202ee3419950a4eacc7837d14c83e37f2adf4defc98bb6216d6befa5c9b03a",
+     "sf-buildings-003.csv": "2c0fd48a636baf1bd587c0f61f2e3bf09bafe94b858dd614b91b16e5378d54a4"
+    }
+   },
+   "sf-trees": {
+    "name": "San Francisco Street Tree Inventory",
+    "url": "https://data.sf.gov/d/tkzw-k3nq",
+    "terms": "PDDL-1.0",
+    "termsUrl": "https://data.sf.gov/api/views/tkzw-k3nq",
+    "use": "Coordinates, species and stem diameter.",
+    "metadata": "https://data.sf.gov/api/views/tkzw-k3nq",
+    "sha256": {
+     "sf-trees-000.csv": "291d4de7fa9c2c5fcc8efe7c0c714444022af8cdd731ed61a58d30601aa66bbd",
+     "sf-trees-001.csv": "a32edb62993af5c33016a3fc885507753cadbb39024f60a1564f00b96fe88f80",
+     "sf-trees-002.csv": "be07ca94b899a8d6962f5b89e674dd17799e09ea12945dbfa284fb00f3145d20"
+    }
+   },
+   "usgs-lidar": {
+    "name": "USGS 3DEP point clouds / CA_SanFrancisco_1_B23",
+    "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Survey roof samples, deck or canopy estimates to octree depth 7.",
+    "sha256": {
+     "ept/CA_SanFrancisco_1_B23/ept.json": "85c7c5879cef7ef65155776c41c583acd1c6d3bb450041732dbf00877c6a5c29"
+    }
+   },
+   "usgs-dem": {
+    "name": "USGS 3DEP one third arc second DEM",
+    "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "use": "Local relief and elevation grid.",
+    "sha256": {
+     "n38w123.tif": "73c9935d3b750c01f19b292760547b8c2db0a1c8beb3ee0aaea375425b713538"
+    }
+   },
+   "tiger": {
+    "name": "U.S. Census Bureau TIGER/Line 2025",
+    "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+    "terms": "US-Public-Domain",
+    "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+    "use": "County edges, water and state landmarks. File names identify state, county and layer.",
+    "sha256": {
+     "tl_2025_06001_areawater.zip": "8a92c74c2132e7de6fe8160673300b503571528dfe03a980a11a0003158f22b9",
+     "tl_2025_06001_edges.zip": "a4c08d14bf27d98b3f9296399fcb17b433aaabd8ffa557eba9376fbaab963f2a",
+     "tl_2025_06013_areawater.zip": "7e4375b22fd1274fb90206cde618f25d593487c8b390aad29101b7250f40b842",
+     "tl_2025_06013_edges.zip": "939d0a551153c6f45fbd8c83af08680fda63dfa09a342bb18d6721ce156b0ef0",
+     "tl_2025_06041_areawater.zip": "d3aa5b25f1e3f235bccdf5e521f26ea768132767b240cebfac80a9a084a06e8d",
+     "tl_2025_06041_edges.zip": "ab114bd9cbb55a362de428013812fdb3ec4c2d15ab1e4d6335668fbb5a41efc5",
+     "tl_2025_06075_areawater.zip": "792fea61ada9e5f67493278b4fec005dd443656e1a573280b20bbabff6031601",
+     "tl_2025_06075_edges.zip": "528a767bd0107b5086a9a22bcb2f0e07ee9d67794b208aa2c2d7e1c3cd72d1d4",
+     "tl_2025_06081_areawater.zip": "6f9cdcebedb058050ce24855dbc34a70b18bb2c511a46e2bed4c8e1716a8b5f5",
+     "tl_2025_06081_edges.zip": "3a2de30423ed41899b0acbfd18eec997712a5967c4b2b5fe54b1836cda3125b4",
+     "tl_2025_06_arealm.zip": "57bacfb6540a779d6814cbc2299c84a815ea863162f309b5d857b8a2229c9172"
+    }
+   }
+  }
+ },
+ "live": {
+  "date": "2026-12-22",
+  "cited": 20,
+  "buildings": {
+   "1015862": {
+    "bin": "1015862",
+    "name": "Empire State Building",
+    "construction_year": "1931",
+    "height_roof": "1238.79032716"
+   },
+   "1016278": {
+    "bin": "1016278",
+    "name": "Flatiron Building",
+    "construction_year": "1903",
+    "height_roof": "300.29"
+   },
+   "1016741": {
+    "bin": "1016741",
+    "construction_year": "1909",
+    "height_roof": "600.16"
+   },
+   "1016880": {
+    "bin": "1016880",
+    "construction_year": "1928",
+    "height_roof": "467.71"
+   },
+   "1036156": {
+    "bin": "1036156",
+    "name": "Chrysler Building",
+    "construction_year": "1930",
+    "height_roof": "947.01"
+   },
+   "1086510": {
+    "bin": "1086510",
+    "name": "7 World Trade Center",
+    "construction_year": "2003",
+    "height_roof": "743.75"
+   },
+   "1087769": {
+    "bin": "1087769",
+    "construction_year": "2008",
+    "height_roof": "624.97981298"
+   },
+   "1088469": {
+    "bin": "1088469",
+    "name": "Tower 1 World Trade Ctr",
+    "construction_year": "2009",
+    "height_roof": "1408.377901"
+   },
+   "1088795": {
+    "bin": "1088795",
+    "name": "Tower 4 World Trade Ctr",
+    "construction_year": "2009",
+    "height_roof": "978.45258"
+   },
+   "1088797": {
+    "bin": "1088797",
+    "construction_year": "2009",
+    "height_roof": "1064"
+   },
+   "1088798": {
+    "bin": "1088798",
+    "construction_year": "2009",
+    "height_roof": "77.94315672"
+   },
+   "1088910": {
+    "bin": "1088910",
+    "construction_year": "1932",
+    "height_roof": "442"
+   },
+   "1088961": {
+    "bin": "1088961",
+    "construction_year": "2018",
+    "height_roof": "1265"
+   },
+   "1089309": {
+    "bin": "1089309",
+    "name": "WTC Transportation Hub",
+    "construction_year": "2009",
+    "height_roof": "108.36546684"
+   },
+   "1089323": {
+    "bin": "1089323",
+    "construction_year": "2013",
+    "height_roof": "149"
+   },
+   "1089411": {
+    "bin": "1089411",
+    "construction_year": "2016",
+    "height_roof": "904"
+   },
+   "1089831": {
+    "bin": "1089831",
+    "construction_year": "2015",
+    "height_roof": "778"
+   },
+   "1090391": {
+    "bin": "1090391",
+    "construction_year": "2018",
+    "height_roof": "155"
+   },
+   "1090954": {
+    "bin": "1090954",
+    "construction_year": "2023",
+    "height_roof": "140"
+   },
+   "1091590": {
+    "bin": "1091590",
+    "construction_year": "2018",
+    "height_roof": "1039"
+   }
+  },
+  "grants": {
+   "boston/bos-park": "odc-pddl",
+   "boston/bos-centerline": "odc-pddl",
+   "boston/bos-furniture": "odc-pddl",
+   "boston/bos-land": "odc-pddl",
+   "boston/bos-lamps": "odc-pddl",
+   "boston/bos-trees": "odc-pddl",
+   "new-york/nyc-footprints": "official",
+   "new-york/nyc-model": "official",
+   "new-york/nyc-pluto": "official",
+   "new-york/nyc-trees": "official",
+   "new-york/nyc-landcover": "official",
+   "new-york/nyc-sidewalk": "official",
+   "new-york/nyc-roadbed": "official",
+   "new-york/nyc-median": "official",
+   "new-york/nyc-cooling": "official",
+   "new-york/nyc-tanks": "official",
+   "new-york/nyc-centerline": "official",
+   "new-york/nyc-water": "official",
+   "new-york/nyc-shore": "official",
+   "new-york/nyc-park": "official",
+   "new-york/nyc-play": "official",
+   "new-york/nyc-fields": "official",
+   "new-york/nyc-green": "official",
+   "new-york/nyc-trail": "official",
+   "new-york/nyc-boro": "official",
+   "new-york/nyc-pier": "official",
+   "new-york/nyc-bike": "official",
+   "new-york/nyc-seat": "official",
+   "new-york/nyc-pool": "official",
+   "new-york/nyc-plaza": "official",
+   "new-york/nyc-rail": "official",
+   "new-york/nyc-station": "official",
+   "new-york/nyc-signal": "official",
+   "san-francisco/sf-centerline": "PDDL",
+   "san-francisco/sf-curb": "PDDL",
+   "san-francisco/sf-park": "PDDL",
+   "san-francisco/sf-fields": "PDDL",
+   "san-francisco/sf-trail": "PDDL",
+   "san-francisco/sf-signal": "PDDL",
+   "san-francisco/sf-land": "PDDL",
+   "san-francisco/sf-water": "PDDL",
+   "san-francisco/sf-row": "PDDL",
+   "san-francisco/sf-footprints": "PDDL",
+   "san-francisco/sf-trees": "PDDL"
+  }
+ }
+}
