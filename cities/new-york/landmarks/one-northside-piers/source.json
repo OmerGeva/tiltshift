@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/one-northside-piers",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Hand-built glazed residential tower, stacked projecting balconies, white frames and a split rooftop screen. The neighboring houses remain separate survey objects. Facade bays, balconies, lobby lights and railings are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3391008",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 3391008, 6 roof planes",
+      "use": "Compare the elevations and offsets of the main roof and setbacks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3023407501",
+      "use": "Address cross-check and reported floors when available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3391009, 3391010, 3391011, 3391012 and 3391206",
+      "use": "Check lot boundaries and leave neighboring buildings intact.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bhsusa.com/development/one-northside-piers",
+      "terms": "reference-only",
+      "use": "Tower names and 29 residential storeys for One Northside Piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://siny.org/project/one_northside_piers/",
+      "terms": "reference-only",
+      "use": "Visual reference for slab edge color and rooftop silhouette."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/one-northside-piers/15049",
+      "terms": "reference-only",
+      "use": "Visual reference for the stacked balconies and white return."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the podium along the southern edge and its orientation against the second tower."
+    }
+  ]
+}
