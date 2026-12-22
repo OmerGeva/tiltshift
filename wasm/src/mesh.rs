@@ -1,0 +1,453 @@
+//! Port of the Mesh class in mesh.ts. Vertices are written in their final
+//! layout, so a compact mesh never stores the attributes it drops.
+use crate::arena::{Arena, Buf};
+use crate::math::{ceil, floor, hypot, length, max, min, round};
+use crate::terrain::Relief;
+
+pub type Point = [f64; 2];
+pub type Vec3 = [f64; 3];
+
+pub const fn pack(a: u32, b: u32, c: u32, d: u32) -> u32 {
+    a | b << 8 | c << 16 | d << 24
+}
+pub fn norm(a: f64, b: f64, c: f64) -> u32 {
+    let f = 127.0 / length([a, b, c]);
+    let [a, b, c] = [a, b, c].map(|v| round(v * f) as i32 as u32 & 255);
+    pack(a, b, c, 0)
+}
+pub const UP: u32 = 127 << 16;
+
+/// Width and height of a face in sixteenths of a metre.
+pub fn dims(width: f64, height: f64) -> u32 {
+    let int = |v: f64| round(v * 16.0) as i64 as u32;
+    int(width) & 65535 | int(height) << 16
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Layer {
+    Building = 1,
+    Tree = 2,
+    Furniture = 4,
+    Cut = 8,
+    Road = 16,
+    Shell = 32,
+    Overpass = 64,
+    Outline = 128,
+}
+
+/// x y z normal, then material u v dims. A compact vertex is x y z material.
+type Quad = [u32; 4];
+
+pub struct Mesh<'a> {
+    pub terrain: Option<&'a Relief>,
+    pub compact: bool,
+    pub anchor: f64,
+    pub drape: bool,
+    pub follow_slope: bool,
+    pub wet: bool,
+    pub clear: bool,
+    /// Set if a polygon could not be split, which takes absurd coordinates.
+    pub broken: bool,
+    depth: u32,
+    flat_z: f64,
+    verts: Buf<'a, Quad>,
+    pub tris: Buf<'a, [u32; 3]>,
+    pub objects: [Buf<'a, [f32; 7]>; 7],
+    pub buildings: u32,
+    /// Polygons of the recursive split, innermost last.
+    poly: Buf<'a, u32>,
+    rows: [Buf<'a, u32>; 2],
+}
+
+impl<'a> Mesh<'a> {
+    /// `size` is the length of the command stream, to guess capacities.
+    pub fn new(arena: &'a Arena, terrain: Option<&'a Relief>, compact: bool, size: usize) -> Self {
+        let tris = Buf::with_capacity(arena, size * 2 / 3 + 1024);
+        let buf = || Buf::with_capacity(arena, 64);
+        Self {
+            terrain,
+            compact,
+            anchor: 0.0,
+            drape: false,
+            follow_slope: false,
+            wet: false,
+            clear: false,
+            broken: false,
+            depth: 0,
+            flat_z: 0.0,
+            tris,
+            objects: core::array::from_fn(|_| Buf::new(arena)),
+            buildings: 0,
+            poly: buf(),
+            rows: [buf(), buf()],
+            // Last, so that it can grow in place.
+            verts: Buf::with_capacity(arena, size * 2 + 4096),
+        }
+    }
+    pub fn ground(&self, x: f64, y: f64) -> f64 {
+        self.terrain.map_or(0.0, |t| t.height(x, y))
+    }
+
+    #[inline(always)]
+    fn at(&self, i: u32) -> usize {
+        if self.compact { i as usize } else { 2 * i as usize }
+    }
+    #[inline(always)]
+    pub fn count(&self) -> u32 {
+        (if self.compact { self.verts.len() } else { self.verts.len() / 2 }) as u32
+    }
+    #[inline(always)]
+    pub fn pos(&self, i: u32, axis: usize) -> f64 {
+        f32::from_bits(self.verts[self.at(i)][axis]) as f64
+    }
+    #[inline(always)]
+    pub fn material(&self, i: u32) -> u32 {
+        let at = self.at(i);
+        if self.compact { self.verts[at][3] } else { self.verts[at + 1][0] }
+    }
+    #[inline(always)]
+    pub fn kind(&self, i: u32) -> u32 {
+        self.material(i) & 255
+    }
+    fn normal(&self, i: u32) -> u32 {
+        if self.compact { UP } else { self.verts[self.at(i)][3] }
+    }
+    /// The words material, u, v and dims.
+    fn rest(&self, i: u32) -> Quad {
+        let at = self.at(i);
+        if self.compact { [self.verts[at][3], 0, 0, 0] } else { self.verts[at + 1] }
+    }
+    pub fn finish(self) -> (&'a mut [Quad], &'a mut [[u32; 3]]) {
+        (self.verts.finish(), self.tris.finish())
+    }
+
+    #[inline(always)]
+    fn put(&mut self, [x, y, z]: Vec3, normal: u32, rest: Quad) -> u32 {
+        let i = self.count();
+        let p = [x, y, z].map(|v| (v as f32).to_bits());
+        if self.compact {
+            self.verts.push([p[0], p[1], p[2], rest[0]]);
+        } else {
+            self.verts.push([p[0], p[1], p[2], normal]);
+            self.verts.push(rest);
+        }
+        i
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn vertex(&mut self, x: f64, y: f64, mut z: f64, normal: u32, material: u32, u: f64, mut v: f64, dims: u32) -> u32 {
+        self.flat_z = z;
+        let kind = material & 255;
+        self.wet |= matches!(kind, 1 | 2 | 31 | 68);
+        self.clear |= kind == 111;
+        if kind < 32 || self.drape || self.follow_slope {
+            z += self.ground(x, y);
+        } else if kind < 48 {
+            if z == 0.0 && self.terrain.is_some() {
+                z = min(self.anchor, self.ground(x, y)) - 2.0;
+                v = z - self.anchor;
+            } else {
+                z += self.anchor;
+            }
+        }
+        self.put([x, y, z], normal, [material, (u as f32).to_bits(), (v as f32).to_bits(), dims])
+    }
+    /// A vertex without texture coordinates.
+    pub fn plain(&mut self, x: f64, y: f64, z: f64, normal: u32, material: u32) -> u32 {
+        self.vertex(x, y, z, normal, material, 0.0, 0.0, 0)
+    }
+
+    /// Already triangulated in 3D. Never drapes a deck over terrain again.
+    #[inline(always)]
+    pub fn raw(&mut self, a: u32, b: u32, c: u32) {
+        self.tris.push([a, b, c]);
+    }
+    pub fn tri(&mut self, a: u32, b: u32, c: u32) {
+        match self.terrain {
+            Some(t) if self.drape || self.kind(a) < 32 => {
+                self.poly.clear();
+                for i in [a, b, c] { self.poly.push(i); }
+                self.split(0, 3, 0, self.flat_z, t, t.step);
+            }
+            _ => self.raw(a, b, c),
+        }
+    }
+    pub fn quad(&mut self, i: u32) {
+        self.tri(i, i + 1, i + 2);
+        self.tri(i, i + 2, i + 3);
+    }
+
+    /// Subdivide poly[from..to] on the elevation grid, so that a footpath and
+    /// a park occupy exactly parallel planes, even over a hill.
+    fn split(&mut self, from: usize, to: usize, first_axis: usize, z: f64, t: &Relief, step: f64) {
+        let n = to - from;
+        for axis in first_axis..3 {
+            // X and Y clipping have confined this polygon to one coarse cell.
+            // Use an interior point since a vertex could lie on its upper edge.
+            if axis == 2 && t.has_detail() && step == t.step {
+                let (mut x, mut y) = (0.0, 0.0);
+                for k in from..to {
+                    x += self.pos(self.poly[k], 0);
+                    y += self.pos(self.poly[k], 1);
+                }
+                let finer = t.cell_step(x / n as f64, y / n as f64);
+                if finer < step {
+                    return self.split(from, to, 0, z, t, finer);
+                }
+            }
+            let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+            for k in from..to {
+                let d = self.along(axis, self.poly[k]);
+                lo = min(lo, d);
+                hi = max(hi, d);
+            }
+            let first = floor((lo + 0.004) / step) + 1.0;
+            let last = ceil((hi - 0.004) / step) - 1.0;
+            if first > last { continue; }
+            let cut = floor((first + last) * 0.5) * step;
+            // An edge adds up to two corners to a side. Leave room for both.
+            self.poly.truncate(to);
+            for _ in 0..4 * n { self.poly.push(0); }
+            let (left, right) = (to, to + 2 * n);
+            let (mut l, mut r) = (left, right);
+            for j in 0..n {
+                let a = self.poly[from + j];
+                let b = self.poly[from + if j + 1 == n { 0 } else { j + 1 }];
+                let (p, q) = (self.along(axis, a), self.along(axis, b));
+                if p <= cut { self.poly[l] = a; l += 1; }
+                if p >= cut { self.poly[r] = a; r += 1; }
+                if (p < cut && q > cut) || (p > cut && q < cut) {
+                    let i = self.between(a, b, (cut - p) / (q - p), z);
+                    self.poly[l] = i;
+                    self.poly[r] = i;
+                    l += 1;
+                    r += 1;
+                }
+            }
+            // Far from the origin an f32 may round back to a corner forever.
+            // Real tiles stay below 40.
+            if self.depth == 200 { self.broken = true; }
+            if self.broken { return; }
+            self.depth += 1;
+            // The second call may reuse the room behind its own corners only.
+            if l - left >= 3 { self.split_copy(left, l, right + 2 * n, axis, z, t, step); }
+            if r - right >= 3 { self.split(right, r, axis, z, t, step); }
+            self.depth -= 1;
+            return;
+        }
+        for i in from + 2..to {
+            self.raw(self.poly[from], self.poly[i - 1], self.poly[i]);
+        }
+    }
+    /// Split a copy at `top`, past everything which is still needed.
+    #[allow(clippy::too_many_arguments)]
+    fn split_copy(&mut self, from: usize, to: usize, top: usize, axis: usize, z: f64, t: &Relief, step: f64) {
+        self.poly.truncate(top);
+        for k in from..to {
+            let i = self.poly[k];
+            self.poly.push(i);
+        }
+        self.split(top, top + to - from, axis, z, t, step);
+    }
+    #[inline(always)]
+    fn along(&self, axis: usize, i: u32) -> f64 {
+        if axis < 2 { self.pos(i, axis) } else { self.pos(i, 0) + self.pos(i, 1) }
+    }
+    /// A new vertex at the fraction `t` from a to b.
+    fn between(&mut self, a: u32, b: u32, t: f64, z: f64) -> u32 {
+        let (p, q) = (self.rest(a), self.rest(b));
+        let mix = |a: f64, b: f64| a + (b - a) * t;
+        let word = |k: usize| mix(f32::from_bits(p[k]) as f64, f32::from_bits(q[k]) as f64);
+        let x = mix(self.pos(a, 0), self.pos(b, 0));
+        let y = mix(self.pos(a, 1), self.pos(b, 1));
+        // The height loses its fraction, as it does in TypeScript.
+        self.vertex(x, y, z, UP, p[0], word(1), word(2), p[3] & 0xfff0_ffff)
+    }
+
+    pub fn floor(&mut self, x: f64, y: f64, size: f64) {
+        let Some(t) = self.terrain else { return };
+        let (step, n) = (t.step, round(size / t.step) as i32);
+        for j in 0..=n {
+            self.rows.swap(0, 1);
+            self.rows[1].clear();
+            for i in 0..=n {
+                let v = self.plain(x + i as f64 * step, y + j as f64 * step, 0.0, UP, 0);
+                self.rows[1].push(v);
+                if i == 0 || j == 0 { continue; }
+                let (a, b) = (x + (i - 1) as f64 * step, y + (j - 1) as f64 * step);
+                let local = t.cell_step(a, b);
+                if local == step {
+                    let k = i as usize;
+                    let (p, q, r) = (self.rows[0][k - 1], self.rows[0][k], self.rows[1][k - 1]);
+                    self.raw(p, q, r);
+                    self.raw(q, v, r);
+                } else {
+                    self.patch(a, b, local, round(step / local) as u32);
+                }
+            }
+        }
+    }
+    fn patch(&mut self, x: f64, y: f64, step: f64, n: u32) {
+        for j in 0..=n {
+            for i in 0..=n {
+                let v = self.plain(x + i as f64 * step, y + j as f64 * step, 0.0, UP, 0);
+                if i > 0 && j > 0 {
+                    self.raw(v - n - 2, v - n - 1, v - 1);
+                    self.raw(v - n - 1, v, v - 1);
+                }
+            }
+        }
+    }
+
+    pub fn curb(&mut self, [ax, ay]: Point, [bx, by]: Point, z: f64, order: f64) {
+        // A clipping edge on a tile boundary is not a real kerb.
+        let edge = |v: f64| v % 512.0 == 0.0;
+        if (ax == bx && edge(ax)) || (ay == by && edge(ay)) { return; }
+        let (dx, dy) = (bx - ax, by - ay);
+        let w = hypot([dx, dy]);
+        if w < 0.11 { return; }
+        let (nx, ny) = (dy * order / w, -dx * order / w);
+        let n = norm(nx, ny, 0.68);
+        let (u, v) = (0.082 * nx, 0.082 * ny);
+        // Endpoints already follow the local terrain, like the walking surface.
+        // A vertical lip has two heights, so bypass planar polygon splitting.
+        let i = self.plain(ax + u, ay + v, 0.068, n, 30);
+        self.plain(bx + u, by + v, 0.068, n, 30);
+        self.plain(bx, by, z, n, 30);
+        self.plain(ax, ay, z, n, 30);
+        self.raw(i, i + 1, i + 2);
+        self.raw(i, i + 2, i + 3);
+    }
+
+    pub fn face(&mut self, a: Vec3, b: Vec3, c: Vec3, material: u32) -> u32 {
+        let [u, v, w] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        let [x, y, z] = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        let n = norm(v * z - w * y, w * x - u * z, u * y - v * x);
+        let first = self.plain(a[0], a[1], a[2], n, material);
+        let second = self.plain(b[0], b[1], b[2], n, material);
+        let third = self.plain(c[0], c[1], c[2], n, material);
+        self.tri(first, second, third);
+        if material & 255 == 88 && !self.compact {
+            // Give a curved glass face a fixed window grid before smoothing.
+            let (tx, ty) = (w * x - u * z, w * y - v * z);
+            let scale = 1.0 / length([tx, ty]);
+            for i in first..first + 3 {
+                let at = self.at(i);
+                let along = (tx * self.pos(i, 0) + ty * self.pos(i, 1)) * scale;
+                self.verts[at + 1][1] = (along as f32).to_bits();
+                self.verts[at + 1][2] = self.verts[at][2];
+            }
+        }
+        first
+    }
+
+    /// Subtract a convex loop after triangulation. Used on tiles touching a
+    /// basin, plaza or a partially replaced building.
+    pub fn cut(&mut self, arena: &'a Arena, ring: &[Point], layer: Layer) {
+        let (mut x0, mut x1) = (f64::INFINITY, f64::NEG_INFINITY);
+        let (mut y0, mut y1) = (x0, x1);
+        for &[x, y] in ring {
+            (x0, x1) = (min(x0, x), max(x1, x));
+            (y0, y1) = (min(y0, y), max(y1, y));
+        }
+        let hit = |m: &Self, [a, b, c]: [u32; 3]| {
+            let mat = m.material(a);
+            let kind = mat & 255;
+            let affected = match layer {
+                Layer::Road => matches!(kind, 14 | 15 | 19..=30),
+                Layer::Outline => matches!(kind, 14 | 15 | 25..=29),
+                Layer::Overpass => kind == 15 || (matches!(kind, 19 | 22) && mat & 0x100_0000 != 0),
+                Layer::Shell => (32..64).contains(&kind),
+                _ => kind < 32,
+            };
+            let over = |axis| {
+                let [a, b, c] = [a, b, c].map(|i| m.pos(i, axis));
+                (min(min(a, b), c), max(max(a, b), c))
+            };
+            if !affected { return false; }
+            let ((l, r), (b, t)) = (over(0), over(1));
+            !(r <= x0 || l >= x1 || t <= y0 || b >= y1)
+        };
+        let Some(start) = (0..self.tris.len()).find(|i| hit(self, self.tris[*i])) else { return };
+        // Triangles ahead of the first hit keep their place.
+        let mut old = Buf::with_capacity(arena, self.tris.len() - start);
+        for i in start..self.tris.len() { old.push(self.tris[i]); }
+        self.tris.truncate(start);
+        let [mut poly, mut inside, mut outside] = [0; 3].map(|_| Buf::with_capacity(arena, 32));
+        for &t in old.iter() {
+            if !hit(self, t) {
+                self.tris.push(t);
+                continue;
+            }
+            poly.clear();
+            for i in t { poly.push(i); }
+            for (j, &[x, y]) in ring.iter().enumerate() {
+                if poly.len() < 3 { break; }
+                let [u, v] = ring[if j + 1 == ring.len() { 0 } else { j + 1 }];
+                let distance = |m: &Self, i| (u - x) * (m.pos(i, 1) - y) - (v - y) * (m.pos(i, 0) - x);
+                inside.clear();
+                outside.clear();
+                for i in 0..poly.len() {
+                    let (l, r) = (poly[i], poly[if i + 1 == poly.len() { 0 } else { i + 1 }]);
+                    let (d, e) = (distance(self, l), distance(self, r));
+                    if d >= 0.0 { inside.push(l); }
+                    if d <= 0.0 { outside.push(l); }
+                    if d * e < 0.0 {
+                        let p = self.blend(l, r, d / (d - e));
+                        inside.push(p);
+                        outside.push(p);
+                    }
+                }
+                for i in 2..outside.len() { self.raw(outside[0], outside[i - 1], outside[i]); }
+                core::mem::swap(&mut poly, &mut inside);
+            }
+        }
+    }
+    /// All corners are in the same face. Preserve its normal and dimensions,
+    /// interpolating the height and window coordinates.
+    fn blend(&mut self, l: u32, r: u32, t: f64) -> u32 {
+        let mix = |a: f64, b: f64| a + t * (b - a);
+        let p = [0, 1, 2].map(|k| mix(self.pos(l, k), self.pos(r, k)));
+        let (a, b) = (self.rest(l), self.rest(r));
+        let word = |k: usize| (mix(f32::from_bits(a[k]) as f64, f32::from_bits(b[k]) as f64) as f32).to_bits();
+        let rest = [a[0], word(1), word(2), a[3]];
+        self.put(p, self.normal(l), rest)
+    }
+
+    /// Small bounds for visible water. The main thread can select a reflection
+    /// plane without reading GPU memory or asking for a second set of tiles.
+    pub fn water(&self, arena: &'a Arena) -> &'a [[f32; 5]] {
+        let mut water = Buf::new(arena);
+        if !self.wet { return water.finish(); }
+        for &[a, b, c] in self.tris.iter() {
+            if !matches!(self.kind(a), 1 | 2 | 31 | 68) { continue; }
+            let (x, y) = (self.pos(a, 0), self.pos(a, 1));
+            let (bx, by) = (self.pos(b, 0) - x, self.pos(b, 1) - y);
+            let (cx, cy) = (self.pos(c, 0) - x, self.pos(c, 1) - y);
+            let area = (bx * cy - by * cx).abs() * 0.5;
+            if area < 2.0 { continue; }
+            let (dx, dy) = ((bx + cx) / 3.0, (by + cy) / 3.0);
+            let radius = [dx, dy, bx - dx, by - dy, cx - dx, cy - dy].iter().fold(0.0, |r, v| max(r, v.abs()));
+            let z = (self.pos(a, 2) + self.pos(b, 2) + self.pos(c, 2)) / 3.0;
+            water.push([x + dx, y + dy, z, radius, area].map(|v| v as f32));
+        }
+        water.finish()
+    }
+
+    /// Keep thin, translucent panels out of depth, shadows and picking. A
+    /// stable partition preserves the artist's pane order with one upload.
+    /// Returns the number of triangles which are not panes.
+    pub fn sort_panes(&mut self, arena: &'a Arena) -> usize {
+        let mut opaque = self.tris.len();
+        if self.clear {
+            let mut next = Buf::with_capacity(arena, self.tris.len());
+            for pane in [false, true] {
+                for &t in self.tris.iter() {
+                    if (self.kind(t[0]) == 111) == pane { next.push(t); }
+                }
+                if !pane { opaque = next.len(); }
+            }
+            self.tris = next;
+        }
+        opaque
+    }
+}

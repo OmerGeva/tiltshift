@@ -4,7 +4,8 @@ import {gzipSync} from 'node:zlib';
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
 await mkdir('dist',{recursive:true});
-const worker=await build({...common,entryPoints:['src/worker.ts'],write:false,format:'iife'});
+const worker=await build({...common,entryPoints:['src/worker.ts'],write:false,format:'iife',
+  define:{__WASM__:JSON.stringify(gzipSync(await readFile('wasm/mesh.wasm'),{level:9}).toString('base64'))}});
 const code=worker.outputFiles[0].text;
 await writeFile('dist/worker.js',code);
 const notice=(await readFile('node_modules/earcut/LICENSE','utf8')).trim();
