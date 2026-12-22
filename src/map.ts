@@ -1,3 +1,6 @@
+/// <reference types="geojson" preserve="true" />
+// The host's declarations use the GeoJSON namespace even when an app
+// opts out of automatic ambient types. The standalone scene stays separate.
 import {Map as LibreMap,LngLat as Position,type MapOptions} from 'maplibre-gl';
 import {BoroughLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
