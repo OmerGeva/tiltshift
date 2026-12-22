@@ -16,10 +16,11 @@ Try it with `npm start` and `/world.html?renderer=webgpu`. The same parameter wo
 * `src/gl/scene.ts` has the interface that both renderers implement.
 * `src/gpu` has the WebGPU renderer. It ships as `dist/webgpu.js`, which only a WebGPU map downloads.
 * `src/gpu/shading.ts` is generated. Edit the GLSL in `src/gl` and run `node scripts/wgsl.mjs`. `npm test` fails while the two differ.
+* `src/gpu/programs.ts` compiles variants for day, night and views without a mirror, in the background. The general pipeline draws until a variant is ready.
 * Trees, street furniture and lights are selected in a compute shader (`src/gpu/crowd.ts`). Its limits match `src/gl/instances.ts`. Change both together.
 
 ## Limits
 
 The MapLibre build skips these with a console warning: terrain, hillshade, color relief, heatmaps, patterns, dashed gradients, layer opacity groups and blend modes, and debug views. BoroughKit's own styles use none of them. `getStats().triangles` leaves out instanced objects on WebGPU, because only the GPU knows their number.
 
-Run a browser test on this renderer with `RENDERER=webgpu`, for example `RENDERER=webgpu node tests/overlay.mjs`.
+`npm run test:webgpu` compares both renderers on the same views and then takes the GPU device away. It needs a real GPU. Other browser tests run on this renderer with `RENDERER=webgpu`, for example `RENDERER=webgpu node tests/drive.mjs`.
