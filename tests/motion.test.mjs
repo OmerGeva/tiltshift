@@ -1,3 +1,4 @@
+import './host/tracking.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {source} from './modules.mjs'
