@@ -53,7 +53,32 @@ await session(async(browser,origin,family)=>{
   assert.deepEqual(await move(paris),{covered:false,world:true});
   await page.waitForFunction(()=>map.isSourceLoaded('bk-planet'));
   assert.equal(await page.evaluate(()=>map.borough.city),undefined);
+  // The survey can cover the entire viewport before a single local
+  // pixel exists. Keep the previous map until its replacement arrives.
+  let release;
+  const held=new Promise(resolve=>{release=resolve;});
+  await page.route('**/new-york/overview.bka',async route=>{
+    await held;
+    await route.continue();
+  });
+  await move(inside);
+  await page.waitForFunction(()=>map.borough.covered&&map.borough.getStats().pending);
+  await page.waitForTimeout(950);
+  assert.equal(await page.evaluate(()=>map.borough.city),undefined);
+  assert.notEqual(await page.evaluate(()=>map.getLayoutProperty('bk-houses','visibility')),'none',
+    'world disappeared before local ground arrived');
+  await page.evaluate(()=>{map.easeTo({center:[-73.973,40.775],duration:3000,essential:true});});
+  release();
+  await page.waitForFunction(()=>map.getLayoutProperty('bk-houses','visibility')==='none');
+  const hidden=await page.evaluate(()=>{
+    const stats=map.borough.getStats();
+    return {moving:map.isMoving(),ground:stats.overview||stats.groundTiles>0};
+  });
+  assert.deepEqual(hidden,{moving:true,ground:true});
+  await page.evaluate(()=>map.stop().getZoom());
+  await move({center:[5,26],zoom:1.7,pitch:0,bearing:0});
+  await page.waitForFunction(()=>map.queryRenderedFeatures().some(f=>f.layer.id==='bk-land'));
   assert.deepEqual(errors,[]);
-  console.log(family,'transient corner, settled edge, return and city exit passed');
+  console.log(family,'corner, settled edge, city exit, slow return and globe passed');
   await page.close();
 });

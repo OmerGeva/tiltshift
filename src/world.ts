@@ -40,7 +40,9 @@ export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
       attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
     layers:[
       {id:'bk-sea',type:'background',paint:{'background-color':['interpolate',['linear'],['zoom'],4.8,water,5.9,land]}},
-      {id:'bk-land',type:'fill',source:earth,filter:kind('land'),paint:{'fill-color':land,'fill-antialias':false}},
+      // Above the globe transition the background already uses land.
+      // Retire the last Earth tiles with the borders at city scales.
+      {id:'bk-land',type:'fill',source:earth,maxzoom:6.5,filter:kind('land'),paint:{'fill-color':land,'fill-antialias':false}},
       {id:'bk-lakes',type:'fill',source:earth,maxzoom:5.9,filter:kind('lake'),paint:{'fill-color':water}},
       {id:relief,type:'raster',source:relief,maxzoom:6.1,
         paint:{'raster-fade-duration':150,'raster-opacity':['interpolate',['linear'],['zoom'],4.83,1,6,0]}},
@@ -219,12 +221,18 @@ export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=
     }
     deadline=0;
     // Keep the same style and decoded vectors on a brief reversal.
-    // Restyle at rest, after the local city completely covers the host.
+    // Once local ground covers the screen, a long swipe should no
+    // longer keep the hidden world downloading in the background.
     if(!need){
       if(!retireTimer)retireTimer=window.setTimeout(()=>{
         retireTimer=0;
         if(!map.getLayer(layer.id)||(!layer.covered&&map.getZoom()>=4.55))return;
-        if(map.isMoving()){queue();return;}
+        if(layer.covered){
+          // Coverage describes the survey footprint. It can become true
+          // while the first local image is still on the wire.
+          const {groundTiles,overview,pending}=layer.getStats();
+          if(!groundTiles&&!overview){if(pending)queue();return;}
+        }else if(map.isMoving()){queue();return;}
         live=false;
         for(const entry of layers)show(entry.id,false);
       },800);
