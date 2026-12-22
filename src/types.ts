@@ -67,7 +67,7 @@ export interface Landmark extends View {
   order?: number;
 }
 /** Lightweight cuts are applied by the worker to selected triangle materials. */
-export const cutLayers = ['cut','road','shell','overpass','outline','rail','water'] as const;
+export const cutLayers = ['cut','road','shell','overpass','outline','rail','water','pier'] as const;
 export type CutLayer = typeof cutLayers[number];
 export interface Mask {
   ring: Point[];

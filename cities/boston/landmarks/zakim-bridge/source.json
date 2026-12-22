@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "boston/zakim-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original cable-stayed span with asymmetric lanes. Two independent city pylon positions set the bearing and midpoint. The graded deck is fitted to public laser samples. Cable counts are simplified at distance.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-2E9SM-83L3W-UVT08",
+      "use": "High points of the two spires, obelisk heights, transverse offsets and roadway cross section.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, I-93 over the Charles River, class 17",
+      "use": "Roadway elevations along the span.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/the-big-dig-tunnels-and-bridges",
+      "terms": "reference-only",
+      "use": "Lane groups, bridge width and nominal main span."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Visual check of approach, adjoining roads and roof colors. No imagery is bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Leonard_P._Zakim_Bunker_Hill_Memorial_Bridge",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
