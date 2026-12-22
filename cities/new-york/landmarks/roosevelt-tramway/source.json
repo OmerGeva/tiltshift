@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/roosevelt-tramway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Two original tram terminals and three tapered pylons with paired track ropes. Public building corners define a new route independent of the road bridge. Cable sag, gauge, hanger geometry and station internals are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1089267 and 1089287",
+      "use": "Reconstruct the travel axis from the front edges of the two terminals.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_995215.copc.laz and 20170504_992215.copc.laz, east to west pylon crests at 59.4, 90.53 and 69.27 m",
+      "use": "Estimate support heights from the upper returns and longitudinal positions from the densest support clusters.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "New York relief cell beneath the model origin given by PLACE.at",
+      "use": "Subtract local ground from absolute survey height to keep the moving contact points on the fixed ropes.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.poma.net/en/work/airtram-roosevelt-island/",
+      "terms": "reference-only",
+      "use": "Twin independently driven carriages, glazing and suspension details. No logo, photography or manufactured model used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Roosevelt_Island_Tramway",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
