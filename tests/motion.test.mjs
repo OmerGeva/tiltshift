@@ -201,6 +201,11 @@ test('a route switch keeps the fix on a direct screen path and takes the same pa
 test('invalid routes and empty safe areas reject before changing a host',()=>{
   for(const bad of [[],[[0,0]],[[0,0],[0,0]],[[0,0],[0,89]],[[0,0],[NaN,0]]])
     assert.throws(()=>new RouteCamera(bad),RangeError)
+  const view=route.viewAt(0,phone),project=routeProjector(phone,view)
+  const point=route.pointAt(0),before=project(point)
+  view.center[0]+=1
+  assert.deepEqual(project(point),before)
+  for(const bad of [[],[NaN,0],[0,89]])assert.throws(()=>project(bad),RangeError)
   assert.throws(()=>route.pointAt(NaN),RangeError)
   assert.throws(()=>route.bearingAt(34,0),RangeError)
   assert.throws(()=>route.distanceAt(22),RangeError)

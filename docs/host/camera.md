@@ -10,6 +10,26 @@ A pinch follows the midpoint of the two fingers. When they land on a modeled lan
 
 `createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.borough.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `boroughkit/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
 
+## Show the route while the map loads
+
+Use `boroughkit/route` on its own for a first view. It needs only your coordinates and the size of the map in CSS pixels. It works on a server and in a browser without a canvas, tile server or map library.
+
+```js
+import {RouteCamera, routeProjector} from 'boroughkit/route'
+
+function preview(coordinates, width, height, metres) {
+  const route = new RouteCamera(coordinates)
+  const frame = {width, height, padding: {top: 112, bottom: 116}}
+  const view = route.viewAt(metres, frame)
+  const project = routeProjector(frame, view)
+  return {route, view, line: coordinates.map(project), fix: project(route.pointAt(metres))}
+}
+```
+
+Draw `line` and `fix` in SVG or on a canvas. Recompute the view and projection after a resize. For an overview use `route.overview(frame)`. The preview assumes a flat surface. Terrain, buildings and shadows arrive with the full map.
+
+Load `const {createMap, RouteFollower} = await import('boroughkit')` when ready. Start `createMap` with the same centre, zoom, pitch and bearing as `view`. Reuse `route` with the follower and use the same padding and distance. See [the drive](../navigation/replay.md) for the handoff, data sources and slow-connection test.
+
 ## Follow a route
 
 Supply a longitude/latitude polyline from your router. Each update takes distance along that polyline in metres and speed in metres per second. Map matching, rerouting and instructions stay with the provider.

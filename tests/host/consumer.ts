@@ -1,10 +1,15 @@
 // Compile the public entry as an app would, with library checks enabled.
 import {Marker} from 'maplibre-gl'
-import {createMap, RouteCamera, RouteFollower, type PositionBinding, type FollowMode, type RouteFix} from 'boroughkit'
+import {RouteCamera, routeProjector, type Point} from 'boroughkit/route'
+import {createMap, RouteFollower, type PositionBinding, type FollowMode, type RouteFix} from 'boroughkit'
 
 export async function guide(container:HTMLElement, coordinates:number[][]) {
-  const map=await createMap({container, adaptivePitch:true, place:'flatiron', world:false})
   const route=new RouteCamera(coordinates)
+  const frame={width:390,height:765,padding:{bottom:120}}
+  const first=route.viewAt(0,frame)
+  const points:Point[]=coordinates.map(routeProjector(frame,first))
+  if(!points.length)throw Error('Empty preview')
+  const map=await createMap({container, adaptivePitch:true, world:false,...first})
   const follower=new RouteFollower(map,route,{padding:{bottom:120}})
   const marker=new Marker({anchor:'center'}).setLngLat(route.pointAt(0)).addTo(map)
   const shape:PositionBinding=map.borough.positionMarker(marker,{follow:follower})
