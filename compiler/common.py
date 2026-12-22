@@ -13,6 +13,16 @@ FOOT = 1200 / 3937  # US survey foot
 RAW.mkdir(parents=True, exist_ok=True)
 
 
+def compact_json(data):
+    return json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
+
+
+def place_links(items):
+    """Details are addressable, but the explorer lists named places first."""
+    keys = ('id','name','center','zoom','pitch','bearing','altitude','group','frame','order')
+    return [{k:p[k] for k in keys} for p in sorted(items, key=lambda p: p['group']=='detail')]
+
+
 def city_arg(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("city", help="folder name inside cities/")

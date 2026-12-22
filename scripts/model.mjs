@@ -10,7 +10,7 @@ const query=action==='lookup'||action==='sources';
 if(!query&&(!['new','check','preview','shots','cite'].includes(action)||!city||!id)){
   console.log('npm run model -- new CITY ID "Name" LONGITUDE LATITUDE [--moving] [--invented]\n'+
               'npm run model -- cite CITY ID DATASET "Record ID" "Use"\n'+
-              'npm run model -- sources [--release]\n'+
+              'npm run model -- sources [--release] [--preview URL]\n'+
               'npm run model -- lookup CITY TILE_X TILE_Y ORDINAL\n'+
               'npm run model -- check|preview|shots CITY ID');
   process.exit(action==='--help'?0:1);

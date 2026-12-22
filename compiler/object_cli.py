@@ -97,7 +97,9 @@ def compile_one(city,obj,directory):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(required=True,dest="action")
-    sub.add_parser("sources").add_argument("--release",action="store_true")
+    sources=sub.add_parser("sources")
+    sources.add_argument("--release",action="store_true")
+    sources.add_argument("--preview",metavar="URL",help="Check the release and compare the served model files")
     lookup_parser = sub.add_parser("lookup", help="Read one generated building's source.json")
     lookup_parser.add_argument("city", type=slug)
     for field in ("x","y","ordinal"):
@@ -121,7 +123,7 @@ def main():
     arg=parser.parse_args()
     try:
         if arg.action=="sources":
-            audit(arg.release)
+            audit(arg.release,preview=arg.preview)
             return
         city=City(arg.city)
         if arg.action=="lookup":

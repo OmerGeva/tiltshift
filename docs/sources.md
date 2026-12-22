@@ -13,7 +13,19 @@ npm run model -- sources
 npm run model -- sources --release
 ```
 
-The first command reads the register and source records without executing model code. The second also checks the local catalog of models, recipe hashes and published files. See [how to add a model](objects.md#sources-and-review).
+The first command reads the register and source records without executing model code. The second also checks local place links, recipe hashes, published models and the survey archive index. See [how to add a model](objects.md#sources-and-review).
+
+## Verify a shared preview
+
+From the checkout that built the release, replace the example address with the HTTP or HTTPS root that serves `tiles/`.
+
+```sh
+npm run model -- sources --preview http://127.0.0.1:4827/
+```
+
+This runs the release checks first. It then requests the catalog, city manifests, city registers, model receipts and every listed mesh at both detail levels. A missing, redirected or changed file fails the check. Requests use the audited local paths and ask for the stored bytes without extra HTTP compression. Pass the final base URL without a query, credentials or a fragment. No external source sites are contacted.
+
+The preview comparison covers the named model layer. It skips the basemap tiles, offline survey archives, application bundle and unrelated files. Check the map visually in both themes as well.
 
 ## Generated buildings
 
