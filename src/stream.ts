@@ -19,17 +19,21 @@ export interface Job {
   key:string;
   url:string;
   priority:number;
-  masks?:Mask[];
+  cell?:Cell;
   position?:Vec3;
   landmark?:string;
 }
 interface Resident { batch:Batch; frame:number }
 interface Pending {job:Job; controller:AbortController; id:number; sent:number}
 interface Decoded {id:number;mesh?:Geometry;error?:string}
+interface Transit {moving?:Camera; until:number; timer:number}
+const motionPauseMs=260; // milliseconds of stillness, including the gap between pinches
+const foregroundCutoff=.15;
 
 export class Stream {
   private predictor=new Predictor();
   private parallel=6;
+  private transit?:Transit;
   private resident=new Map<string,Resident>();
   private busy=new Map<string,Pending>();
   private messages=new Map<number,Pending>();
@@ -131,7 +135,7 @@ export class Stream {
         this.cache.remember(job.key,data);
       }
       this.messages.set(id,req);
-      this.worker.postMessage({id,data,masks:job.masks,position:job.position},[data]);
+      this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position},[data]);
       this.accelerate();
     } catch(e) {
       if (this.dead||controller.signal.aborted) return;
@@ -144,16 +148,54 @@ export class Stream {
   /** Fetch the faster decoder once there is a map and nothing on the wire.
    * Then the view is complete, or decoding is what holds it up. */
   private accelerate() {
-    if(!this.module||!this.started||this.busy.size>this.messages.size)return;
+    // A quiet wire between two touches is reserved for the next swipe.
+    if(!this.module||!this.started||this.transit||this.busy.size>this.messages.size)return;
     this.worker.postMessage({code:this.module});
     this.module=undefined;
   }
+  private masks({x,y,size}:Cell) {
+    const r=size*.5+120;
+    return this.maskBounds.filter(({bounds:b})=>b[0]<=x+r && b[1]<=y+r && b[2]>=x-r && b[3]>=y-r).map(m=>m.mask);
+  }
+  // Keep one timer per burst. A new pinch extends the deadline, while
+  // slow trailing events can immediately start nearby street tiles.
+  private prioritize(moving:Camera|undefined,now:number){
+    if(!moving&&!this.transit?.moving)return;
+    if(!this.transit){
+      this.transit={moving,until:now+motionPauseMs,timer:window.setTimeout(this.resume,motionPauseMs)};
+    }else{
+      this.transit.moving=moving;
+      this.transit.until=now+motionPauseMs;
+    }
+  }
+  private resume=()=>{
+    const transit=this.transit;
+    if(!transit||this.dead||this.workerFault)return;
+    const left=transit.until-performance.now();
+    if(left>0){transit.timer=window.setTimeout(this.resume,Math.ceil(left));return;}
+    this.transit=undefined;
+    // MapLibre emits no moveend when two fingers stop without lifting.
+    // Rebuild the full selection once if the last frame was still fast.
+    if(transit.moving){this.update(transit.moving);this.invalidate();}
+    else this.pump();
+    this.accelerate();
+  };
   private pump(){
     if (this.dead || this.workerFault) return;
     // Avoid competing with the central city block for bandwidth on a
     // cold mobile connection. A map and its featured model go first.
-    const parallel=this.started?this.parallel:2;
+    const parallel=this.started&&!this.transit?this.parallel:2;
     while (this.busy.size<parallel && this.queue.length && this.uploads.length<10) {
+      if(this.transit){
+        // Allow only one district-sized transfer at a time. Leave
+        // bandwidth for a landmark or a street under the fingers.
+        const head=this.queue[0];
+        const nearby=!this.transit.moving&&head.cell?.level===3&&head.priority<=1.5;
+        if(head.priority>=foregroundCutoff&&!nearby)break;
+        if(head.cell&&head.cell.level<=1){
+          for(const {job} of this.busy.values())if(job.cell&&job.cell.level<=1)return;
+        }
+      }
       const job=this.queue.shift()!;
       const req={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
       this.busy.set(job.key,req);
@@ -168,16 +210,23 @@ export class Stream {
     this.queue.push(job);
   }
   private request(cell:Cell,c:Camera,forecast=false) {
+    const {x,y,key,priority}=cell;
+    const center=Math.abs(x-c.target[0])<=cell.size*.5 && Math.abs(y-c.target[1])<=cell.size*.5;
     if(cell.children.length) {
+      // Keep an incoming ancestor useful across a zoom. If several
+      // districts are cold, one shared tile can cover a whole swipe.
+      if(this.busy.has(key))this.wanted.add(key);
+      if(this.transit?.moving&&center&&cell.level===0&&c.mpp>mobile[1]&&!this.resident.has(key)){
+        let cold=0;
+        for(const sub of cell.children)if(!this.resident.has(sub.key))cold++;
+        if(cold>=3)this.add({key,url:this.root+key+'.bkt',priority:-110,cell});
+      }
       for(const sub of cell.children) this.request(sub,c,forecast);
       return;
     }
-    const {x,y,key,priority}=cell,r=cell.size*.5+120;
-    const masks=this.maskBounds.filter(({bounds:b})=>b[0]<=x+r && b[1]<=y+r && b[2]>=x-r && b[3]>=y-r).map(m=>m.mask);
-    const center=Math.abs(x-c.target[0])<=cell.size*.5 && Math.abs(y-c.target[1])<=cell.size*.5;
-    if(forecast&&!center&&priority>1)return;
+    if(forecast&&!center&&(priority>1||this.transit&&cell.level<=1))return;
     const rank=center?(forecast?-46:-100):forecast?priority-.93:priority;
-    this.add({key,url:this.root+key+'.bkt',priority:rank,masks});
+    this.add({key,url:this.root+key+'.bkt',priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
       const [w,s,e]=c.city.bounds;
@@ -188,7 +237,7 @@ export class Stream {
       const pad=height ? coverage(c.city)(3,Math.floor(x/512),Math.floor(y/512)).pad : 0;
       if(height && c.intersects(x,y,256+pad,height)){
         const extra='paint'+key.slice(1);
-        this.add({key:extra,url:this.root+extra+'.bkt',priority:6+priority,masks});
+        this.add({key:extra,url:this.root+extra+'.bkt',priority:6+priority,cell});
         this.overlays.set(key,extra);
       }
     }
@@ -212,6 +261,10 @@ export class Stream {
     const small=compactView(this.renderer.quality,c.width,c.height);
     const budget=small?mobile:limits;
     this.budget=(small?44:this.renderer.quality==='high'?310:112)*1024*1024;
+    const fast=moving&&this.predictor.speed>.52;
+    const overview=this.resident.has('overview');
+    this.parallel=fast?3:6;
+    this.prioritize(small&&overview&&lead?c:undefined,now);
     this.cells=visibleCells(c,budget);
     this.wanted.clear();this.queue=[];
     this.models=shownModels(c).map(m=>this.model(m,c));
@@ -224,19 +277,25 @@ export class Stream {
       for(const cell of visibleCells(next,budget))this.request(cell,next,true);
       for(const m of shownModels(next))this.model(m,next,2);
     }
-    const fast=moving&&this.predictor.speed>.52;
-    this.parallel=fast?3:6;
-    if(fast&&this.resident.has('overview')){
-      // Discard queued refinements, not responses in transit. The next
-      // camera update will re-evaluate what still contributes on screen.
-      this.queue=this.queue.filter(job=>job.priority<.15);
+    if(fast&&overview){
+      // Across a fast zoom, favour broad coverage on the way out
+      // and street detail on the way in. A held pinch or a slower
+      // update brings every intermediate level back into contention.
+      const zoom=small&&next?next.view.zoom-c.view.zoom:0;
+      this.queue=this.queue.filter(job=>{
+        if(job.priority>=foregroundCutoff)return false;
+        if(!job.cell)return true;
+        if(zoom<-.22)return job.cell.level===0;
+        if(zoom>.22)return job.cell.level===3;
+        return true;
+      });
     }
     this.queue.sort((a,b)=>a.priority-b.priority);
     for (const [key,{controller,id,sent}] of this.busy) {
       if(this.wanted.has(key)||this.messages.has(id))continue;
       // Give small responses a chance to finish. A cancelled transfer
       // consumes bandwidth and cannot serve a reverse pan.
-      if(now-sent<1100&&(moving||now-sent>120))continue;
+      if(now-sent<(this.transit?1650:1100)&&(moving||now-sent>120))continue;
       controller.abort();this.busy.delete(key);
     }
     this.pump();
@@ -304,7 +363,9 @@ export class Stream {
     return active;
   }
   destroy(){
-    this.dead=true;this.cache.clear();
+    this.dead=true;
+    if(this.transit)clearTimeout(this.transit.timer);
+    this.transit=undefined;this.cache.clear();
     this.worker.terminate();
     for (const request of this.busy.values()) request.controller.abort();
     for (const {batch} of this.resident.values()) batch.destroy();
