@@ -1,5 +1,5 @@
 import type {Map as Host,Marker} from 'maplibre-gl';
-import type {Batch} from './gl/renderer';
+import type {Batch} from './gl/scene';
 import {Camera,toLocal} from './camera';
 import {groundAt} from './terrain';
 import type {LngLat,Point,Vec3} from './types';

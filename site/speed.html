@@ -11,7 +11,7 @@
 <script>
 const params=new URLSearchParams(location.search)
 if(!params.has('scene')){
-  for(const [rel,href,as] of [['preload','/tiles/catalog.json','fetch'],['stylesheet','./maplibre-gl.css'],['modulepreload','./maplibre-gl.mjs'],['modulepreload','./map.js']]){
+  for(const [rel,href,as] of [['preload','/tiles/catalog.json','fetch'],['stylesheet','./maplibre-gl.css'],['modulepreload',params.get('renderer')==='webgpu'?'./maplibre-webgpu/maplibre-gl.mjs':'./maplibre-gl.mjs'],['modulepreload','./map.js']]){
     const l=document.createElement('link')
     l.rel=rel;l.href=href
     if(as){l.as=as;l.crossOrigin='anonymous'}
@@ -19,7 +19,10 @@ if(!params.has('scene')){
   }
 }
 </script>
-<script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
+<script>
+// ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
+document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
+</script>
 <style>
 *{box-sizing:border-box}
 :root{font:15px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#152139;--paper:#fffffff5;--sub:#52647a}

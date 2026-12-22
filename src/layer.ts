@@ -1,11 +1,13 @@
 import {sceneScale} from './quality';
 import {Anchors,type AnchorOptions} from './anchors';
-import {Surface} from './gl/surface';
+import {Surface,webgpu} from './gl/surface';
 import type {CustomLayerInterface,Map as Host,Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mix,rad,toGeo,toLocal} from './camera';
 import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region} from './catalog';
 import {begin,end,Composite} from './gl/composite';
-import {Renderer,type Batch} from './gl/renderer';
+import {Renderer} from './gl/renderer';
+import type {Batch,Compositor,Engine} from './gl/scene';
+import type {HostFrame,Kit,Composite as WebGPUComposite,Renderer as WebGPURenderer} from './gpu';
 import {Labels} from './labels';
 import {pick} from './pick';
 import {Stream,traffic} from './stream';
@@ -47,8 +49,11 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private overlay=document.createElement('canvas');
   private labels=new Labels(this.overlay);
   private showLabels:boolean;
-  private renderer?:Renderer;
-  private pass?:Composite;
+  private renderer?:Engine;
+  private pass?:Compositor;
+  /** Loaded on first use, so a WebGL page never downloads it. */
+  private gpu?:typeof import('./gpu');
+  private kit?:Kit;
   private surface?:Surface;
   private anchors?:Anchors;
   private stream?:Stream;
@@ -90,6 +95,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   get catalog(){return this.directory;}
   get city(){return this.stream?.city.id;}
+  /** The graphics API of the host map, once the layer is on it. */
+  get backend():'webgl2'|'webgpu'|undefined{return this.map&&(this.device?'webgpu':'webgl2');}
   get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
   get covered(){return this.full;}
   getTheme(){return this.theme;}
@@ -154,9 +161,23 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
         if(!req.signal.aborted){this.request=undefined;this.invalidate();}
       });
   }
-  onAdd(map:Host) {
+  /** Compile shaders while the city's own files are on the way. */
+  private async prepareGPU(device:GPUDevice) {
+    try {
+      const gpu=await import('./gpu');
+      const kit=new gpu.Kit(device,this.options.quality??'auto');
+      await kit.ready;
+      if(this.device!==device){kit.destroy();return;}
+      this.gpu=gpu;this.kit=kit;
+      this.invalidate();
+    } catch(error) {if(this.device===device)this.report(error as Error);}
+  }
+  private device?:GPUDevice;
+  onAdd(map:Host,_gl?:GL|null,...rest:unknown[]) {
     if(this.map)throw Error('A BoroughLayer belongs to one map');
     this.map=map;
+    this.device=(rest[0] as HostFrame|undefined)?.device;
+    if(this.device)void this.prepareGPU(this.device);
     const canvas=map.getCanvas();
     canvas.after(this.overlay);
     map.on('move',this.move);map.on('resize',this.move);map.on('moveend',this.finish);
@@ -171,6 +192,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     this.anchors?.destroy();this.anchors=undefined;
     this.release();
     this.renderer?.destroy();this.renderer=undefined;
+    this.kit?.destroy();this.kit=this.gpu=this.device=undefined;
     this.overlay.remove();
     for(const w of this.waiters)w.reject(Error('City layer removed'));
     this.waiters.clear();
@@ -258,6 +280,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   private settle=()=>{
     if(this.asleep||this.labels.fading||this.dirty||this.request||this.data||this.stream?.pending||
+      (this.device&&!this.kit)||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
     const stats=this.getStats();
@@ -265,11 +288,13 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     this.waiters.clear();
     this.dispatchEvent(new CustomEvent('idle',{detail:stats}));
   }
-  prerender(gl:GL) {
-    this.prepare(gl);
-    this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full);
+  prerender(gl:GL,args?:unknown) {
+    const host=webgpu(args);
+    if(host&&!this.kit)return;
+    this.prepare(gl,host);
+    this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full,host,this.gpu?.Capture);
   }
-  private prepare(gl:GL){
+  private prepare(gl:GL,host?:HostFrame){
     if(!this.dirty||!this.map||!this.directory)return;
     const map=this.map,moving=map.isMoving();
     this.dirty=false;
@@ -279,25 +304,37 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       this.cover(!!s?.full&&!!(this.request||this.stream||this.data));
     }
     if(!this.data&&!this.stream)return;
-    begin(gl);
+    if(!host)begin(gl);
     try {
-      this.paint(gl,map,moving);
+      this.paint(gl,map,moving,host);
     } catch(error) {
       this.release();this.cover(false);this.report(error as Error);
     } finally {
-      end(gl);
+      if(!host)end(gl);
     }
   }
-  private paint(gl:GL,map:Host,moving:boolean) {
+  /** The renderer and compositor for the graphics API of the host. */
+  private setup(gl:GL,map:Host,region:Region) {
+    const quality=this.options.quality??'auto',{gpu,kit}=this;
+    if(gpu&&kit){
+      this.renderer??=new gpu.Renderer(kit,quality,this.options.detailFade);
+      this.pass=new gpu.Composite(kit.device,region);
+    }else{
+      this.renderer??=new Renderer(map.getCanvas(),quality,gl,this.options.detailFade);
+      this.pass=new Composite(gl,region);
+    }
+    return this.renderer;
+  }
+  private paint(gl:GL,map:Host,moving:boolean,host?:HostFrame) {
     if(this.data) {
       const {city,root,overview,bytes}=this.data;
       this.data=undefined;
-      this.renderer??=new Renderer(map.getCanvas(),this.options.quality??'auto',gl,this.options.detailFade);
-      this.pass=new Composite(gl,this.region!);
-      this.stream=new Stream(this.renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
+      const renderer=this.setup(gl,map,this.region!);
+      this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
       this.stream.terrainBytes=bytes;
       this.dispatchEvent(new Event('region'));
     }
+    if(host)(this.renderer as WebGPURenderer).host=(this.pass as WebGPUComposite).host=host;
     const s=this.stream!;
     if(this.changed||!this.camera||this.moving!==moving){
       this.changed=false;
@@ -314,7 +351,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       if(t<1)this.invalidate();else this.lighting=undefined;
     }
     this.moving=moving;
-    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+    const {width:w,height:h}=map.getCanvas();
     const scale=sceneScale(this.options.quality??'auto',c.width,c.height,w/c.width)*c.width/w;
     const output=this.pass!.target(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
     this.scale=output.w/c.width;

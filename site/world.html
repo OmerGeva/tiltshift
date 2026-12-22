@@ -6,13 +6,16 @@
 <link rel="icon" href="/mark.svg">
 <style>html,body,#map{height:100%;margin:0}body{background:#c8e9f6}</style>
 <div id="map"></div>
-<script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
+<script>
+// ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
+document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
+</script>
 <script type="module">
 import {createMap} from './map.js'
 import * as library from 'maplibre-gl'
 const params=new URLSearchParams(location.search)
 window.lib=library
-const options={container:'map',theme:params.get('theme')||'day',city:params.get('city')||undefined,
+const options={container:'map',renderer:params.get('renderer')||undefined,theme:params.get('theme')||'day',city:params.get('city')||undefined,
   place:params.get('place')||undefined,labels:!params.has('hide'),world:params.has('local')?false:undefined,
   onError:e=>console.error(e.message)}
 if(params.has('view')){

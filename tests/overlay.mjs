@@ -12,7 +12,7 @@ await session(async(browser,origin,family)=>{
     const result=await page.evaluate(async()=>{
       const b=map.borough,cv=map.getCanvas(),gl=cv.getContext('webgl2');
       const w=cv.width,h=cv.height;
-      const {Marker}=await import('/maplibre-gl.mjs');
+      const {Marker}=await import('maplibre-gl');
       const probe=direction=>{
         const point=trip.at(trip.junction+direction);
         const pin=new Marker({anchor:'center',subpixelPositioning:true}).setLngLat(point).addTo(map);

@@ -1,0 +1,1258 @@
+// Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.
+export interface Shading {uniforms:Record<string,string>;code:string}
+
+export const surface:Shading={uniforms:{"transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
+var<private> transform:mat4x4f;
+var<private> instanced:bool;
+var<private> viewRight:vec3f;
+var<private> viewUp:vec3f;
+var<private> offset:vec3f;
+var<private> eye:vec3f;
+var<private> sun:vec3f;
+var<private> night:f32;
+var<private> detail:f32;
+var<private> haze:vec2f;
+var<private> farEnd:f32;
+var<private> horizon:vec3f;
+var<private> pageLevel:i32;
+var<private> bounds:vec4f;
+var<private> reflectance:f32;
+var<private> plane:vec3f;
+var<private> resolution:vec2f;
+var<private> mpp:f32;
+var<private> cssFocal:f32;
+var<private> shadows:bool;
+var<private> light:mat4x4f;
+var<private> span:f32;
+var<private> soft:i32;
+var<private> texel:f32;
+var<private> time:f32;
+var<private> position:vec3f;
+var<private> normal:vec3f;
+var<private> properties:vec4f;
+var<private> uv:vec2f;
+var<private> metric:vec2f;
+var<private> instance:vec4f;
+var<private> orientation:vec3f;
+var<private> P:vec3f;
+var<private> N:vec3f;
+var<private> UV:vec4f;
+var<private> M:vec4f;
+var<private> color:vec4f;
+fn vertex_main(){
+  P=position + offset;
+  N=normal;
+  M=properties;
+  UV=vec4f(uv,metric / 16.);
+  if(M.x >= 128.){
+    M.x-=128.;
+    UV=vec4f(0.);
+    N=vec3f(0.,0.,1.);
+    if(M.x >= 32. && M.x < 40.){
+      M.x+=64.;
+    }
+  }
+  if(instanced){
+    var rot:mat2x2f=mat2x2f(orientation.x,orientation.y, - orientation.y,orientation.x);
+    var p:vec3f=position;
+    M.y=modulo(instance.w,256.);
+    M.z=floor(instance.w / 256.);
+    if(M.x == 50. && M.w == 254.){
+      var spread:f32=.854 + .218 * fract(M.y * .382344);
+      if(M.z == 1. || M.z == 6.){
+        spread*=1.136;
+      }
+      if(M.z == 3. || M.z == 5.){
+        spread*=.852;
+      }
+      P=vec3f(instance.xy,orientation.z + .635 * instance.z + .14);
+      P+=instance.z * (viewRight * p.x * spread + viewUp * p.y * spread + cross(viewRight,viewUp) * p.z);
+      clipPosition=transform * vec4f(P,1.);
+      return;
+    }
+    if(M.x == 50. && M.w > 254.){
+      var seed:f32=fract(M.y * .382344);
+      var spread:f32=.851 + .218 * seed;
+      if(M.z == 1. || M.z == 6.){
+        spread*=1.136;
+      }
+      if(M.z == 3. || M.z == 5.){
+        spread*=.852;
+      }
+      P=vec3f(instance.xy,orientation.z + .648 * instance.z + .14);
+      P+=instance.z * (viewRight * p.x * .376 * spread + viewUp * p.y * (.353 + .026 * seed));
+      {let v=p.xy;UV.x=v.x;UV.y=v.y;}
+      clipPosition=transform * vec4f(P,1.);
+      return;
+    }
+    if(M.x == 50. || M.x == 51. || M.x == 52. || M.x == 55.){
+      var seed:f32=fract(M.y * .382344);
+      var spread:f32=.858 + .215 * seed;
+      if(M.z == 1.){
+        spread*=1.146;
+      }else if(M.z == 2.){
+        spread*=1.074;
+      }else if(M.z == 3.){
+        spread*=.687 + .286 * (1. - p.z);
+      }else if(M.z == 4.){
+        spread*=1.044;
+      }else if(M.z == 5.){
+        spread*=.61 + .422 * p.z;
+      }else if(M.z == 6.){
+        spread*=1.226;
+      }
+      p.x*=spread;
+      p.y*=spread * (.871 + .193 * fract(M.y * .546));
+      if(M.z == 2.){
+        p.z+=.119 * max(0.,.51 - abs(.5 - p.z));
+      }
+      if(M.z == 6.){
+        p.z-=.219 * length(p.xy);
+      }
+      p.x+=max(0.,p.z - .056) * (.108 * fract(M.y * .838) - .037);
+      p.z+=max(0.,.5 - abs(.5 - p.z)) * (.2 * seed - .096);
+    }
+    {let v=instance.xy + (rot * p.xy) * instance.z;P.x=v.x;P.y=v.y;}
+    P.z=p.z * instance.z + 0.14 + orientation.z;
+    {let v=rot * normal.xy;N.x=v.x;N.y=v.y;}
+    UV.y=p.z;
+  }
+  clipPosition=transform * vec4f(P,1.);
+  if(M.x < .5){
+    clipPosition.z+=.0000017 * clipPosition.w;
+  }
+}
+fn replaced()->bool{
+  if(pageLevel < 0){
+    return false;
+  }
+  var cell:vec2f=floor(P.xy / 512.);
+  if(pageLevel > 0 && M.z > 0. && ((M.x >= 32. && M.x < 48.) || M.x >= 96.)){
+    var local:vec2f=vec2f(modulo(M.w,16.),floor(M.w / 16.));
+    cell=local + 16. * round((cell - local) / 16.);
+  }
+  var uv:vec2f=((cell + .5) * 512. - bounds.xy) / (bounds.zw - bounds.xy);
+  return sample_pages(uv).r * 255. > f32(pageLevel) + .5;
+}
+fn skyColor(ray:vec3f,horizon:vec3f,sun:vec3f,night:f32)->vec3f{
+  var a:f32=clamp(ray.z,0.,1.);
+  var dusk:f32=4. * night * (1. - night);
+  var sunward:f32=max(0.,dot(ray,sun));
+  var top:vec3f=mix(vec3f(.331,.683,.961),vec3f(.033,.053,.139),night);
+  top+=dusk * vec3f(.187, - .017, - .003);
+  var altitude:f32=1. - exp( - a * (2.77 + dusk * 1.695));
+  var c:vec3f=mix(horizon,top,altitude);
+  c+=vec3f(.097,.04,.008) * dusk * exp( - 55. * (a - .067) * (a - .067));
+  c+=vec3f(1.,.692,.381) * (.131 * pow(sunward,7.) + .45 * pow(sunward,137.)) * (1. - night);
+  return c;
+}
+const honey:vec3f=vec3f(1.,.736,.378);
+fn saturate(v:f32)->f32{
+  return clamp(v,0.,1.);
+}
+fn hash(q:vec2f)->f32{
+  var p:vec3f=fract(vec3f(q.xyx) * vec3f(.1031,.1030,.0973));
+  p+=dot(p,p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+fn noise2(p:vec2f)->f32{
+  var i:vec2f=floor(p);
+  var f:vec2f=fract(p);
+  f=f * f * (3. - 2. * f);
+  return mix(mix(hash(i),hash(i + vec2f(1,0)),f.x),mix(hash(i + vec2f(0,1)),hash(i + 1.),f.x),f.y);
+}
+fn box2(uv:vec2f,ext:vec2f,aa:vec2f)->f32{
+  var d:vec2f=smoothstep(ext - aa,ext + aa,abs(uv));
+  return (1. - d.x) * (1. - d.y);
+}
+fn coverage(normal:vec3f,lit:f32)->f32{
+  var s:vec3f=(light * vec4f(P,1.)).xyz * .5 + .5;
+  var edge:f32=max(abs(s.x - .5),abs(s.y - .5));
+  if(edge >= .5 || s.z > 1. || s.z < 0.){
+    return 0.;
+  }
+  var fade:f32=1. - smoothstep(.408,.499,edge);
+  var depth:f32=max(span,1200.) / .775;
+  var bias:f32=texel * (.147 + .64 * (1. - lit)) * span / depth;
+  s.z-=bias;
+  if(soft == 0){
+    var t:vec2f=vec2f(texel * .82,texel * .39);
+    var u:vec2f=vec2f( - t.y,t.x);
+    var c:f32=sample_shade(vec3f(s.xy + t,s.z)) + sample_shade(vec3f(s.xy - t,s.z)) + sample_shade(vec3f(s.xy + u,s.z)) + sample_shade(vec3f(s.xy - u,s.z));
+    return (1. - c * .25) * fade;
+  }
+  var slope:vec2f=(light * vec4f(normal,0.)).xy * (span * .5) * span / depth / max(.115,lit);
+  var penumbra:f32=0.;var blocked:f32=0.;
+  var offset:vec2f=vec2f(.92387953,.38268343);
+  for(var i:i32=0;i < 5;i++){
+    var pt:vec2f=select(offset * min(.0023,max(.34 / span,texel * 1.85)),vec2f(0.),i == 0);
+    var d:f32=s.z + dot(slope,pt) - sample_blockers(s.xy + pt).r;
+    penumbra+=max(0.,d);
+    blocked+=step(.000001,d);
+    offset=vec2f(offset.y, - offset.x);
+  }
+  var gap:f32=penumbra * depth / max(blocked,1.);
+  var spread:f32=clamp((.12 + gap * .060) / span,texel * .995,texel * (select(6.5,15.,soft > 1)));
+  var lightSum:f32=0.;
+  var samples:i32=select(8,16,soft > 1);
+  offset=vec2f(.667614,.744507);
+  for(var i:i32=0;i < 16;i++){
+    if(i == samples){
+      break;
+    }
+    offset=mat2x2f( - .737369,.67549, - .67549, - .737369) * offset;
+    var delta:vec2f=offset * spread * sqrt((f32(i) + .42) / f32(samples));
+    lightSum+=sample_shade(vec3f(s.xy + delta,s.z + dot(slope,delta)));
+  }
+  return (1. - lightSum / f32(samples)) * fade;
+}
+fn stone(k:i32,tint:f32)->vec3f{
+  var base:vec3f;
+  if(k == 1){
+    base=vec3f(.98,.87,.705);
+  }else if(k == 2){
+    base=vec3f(.82,.548,.403);
+  }else if(k == 3){
+    base=vec3f(.569,.759,.854);
+  }else if(k == 4){
+    base=vec3f(.655,.823,.846);
+  }else if(k == 5){
+    base=vec3f(.754,.78,.78);
+  }else if(k == 6){
+    base=vec3f(.707,.405,.312);
+  }else if(k == 7){
+    base=vec3f(.962,.791,.66);
+  }else {
+    base=vec3f(.921,.875,.807);
+  }
+  return mix(base,vec3f(.96,.943,.925),.365 + .108 * (1. - detail)) * (.941 + .093 * tint);
+}
+fn rooms(grid:vec2f,seed:f32,office:bool,resolution:f32,window:f32,density:f32)->vec3f{
+  var id:vec2f=floor(grid);
+  var r:f32=hash(id + vec2f(seed,4.));
+  var floorId:f32=hash(vec2f(id.y,seed));
+  var room:vec2f=vec2f(floor((id.x + floorId * 2.) * (select(.53,.18,office))),id.y);
+  var open:f32=hash(room + vec2f(seed,31.));
+  var scheme:f32=hash(room + vec2f(47.,seed));
+  var lit:f32=smoothstep(.69,.96,open + floorId * (select(.102,.22,office)) + r * .048);
+  var cool:f32=select(.094,.43,office);
+  var warm:vec3f=mix(vec3f(1.,.55,.22),vec3f(1.,.888,.592),scheme);
+  var rgb:vec3f=mix(warm,vec3f(.543,.821,1.),1. - smoothstep(cool - .08,cool + .05,scheme));
+  var strip:f32=1. - smoothstep(.1,.42,abs(fract(grid.y) - .731));
+  var close:vec3f=rgb * lit * window * (.565 + .216 * r + .19 * strip);
+  var far:vec3f=(select(vec3f(.18,.136,.083),vec3f(.212,.189,.164),office)) * density * (.78 + .44 * fract(seed * .109));
+  return mix(far,close,resolution);
+}
+fn roof(family:i32,tint:f32,n:vec3f)->vec3f{
+  var stonework:vec3f=mix(stone(family,tint),vec3f(.843,.848,.841),.71);
+  if(family == 7 || family == 6){
+    stonework=mix(stonework,vec3f(.56,.611,.648),.32);
+  }
+  if(n.z < .965){
+    stonework*=vec3f(.86,.878,.903);
+  }
+  return stonework;
+}
+fn closeFacade(family:i32,glass:bool,var_:f32,n:vec3f,v:vec3f,widths:vec2f,base:ptr<function,vec3f>,emissive:ptr<function,vec3f>,ambient:ptr<function,f32>){
+  var historic:bool=family == 1 || family == 2 || family == 6;
+  var ratio:f32=select(select(select(select(2.65,2.35,family == 1),3.3,family == 7),4.8,family == 5),1.95,glass);
+  var cols:f32=max(1.,round(UV.z / ratio));
+  var grid:vec2f=vec2f(UV.x / max(.05,UV.z) * cols,UV.y / max(1.,UV.w));
+  var cell:vec2f=fract(grid) - .5;
+  var delta:vec2f=widths * vec2f(cols / max(.05,UV.z),1. / max(1.,UV.w)) * .56;
+  var aa:vec2f=clamp(delta,vec2f(.002),vec2f(.25));
+  var fine:f32=1. - smoothstep(.14,.58,max(delta.x,delta.y));
+  var shop:bool=UV.y < UV.w && M.z > 2.5 && family != 5 && family != 7;
+  var opening:vec2f=select(select(select(vec2f(.227,.282),vec2f(.262,.315),family == 1),vec2f(.365,.33),shop),vec2f(.476,.407),glass);
+  var window:f32=box2(cell,opening,aa);
+  var bay:f32=select(0.,1.,(UV.z > 1.7 && UV.y > .37 && UV.y < UV.w * M.z + .1));
+  var room:f32=hash(floor(grid) + vec2f(M.y,4.));
+  var density:f32=4. * opening.x * opening.y;
+  var mask:f32=mix(density,window,fine) * bay;
+  var falloff:f32=1. - smoothstep(.2,5.,UV.y);
+  (*ambient)=1. - .166 * falloff;
+  (*base)=stone(family,var_);
+  var ray:vec3f=reflect( - v,n);
+  var a:f32=dot(ray.xy,vec2f(.64,.73));
+  var sky:f32=smoothstep( - .78,.216,ray.z + .2 * a + P.z * .002);
+  var shine:f32=.5 + .5 * sin(ray.z * 9. - a * 2. + P.z * .018);
+  var tint:vec3f=select(mix(vec3f(.307,.412,.471),vec3f(.589,.68,.741),.36 * sky + .55 * var_),mix(vec3f(.351,.55,.682),vec3f(.767,.89,.95),.54 * sky + .15 * shine + .17 * var_),glass);
+  var recess:f32=box2(cell + vec2f( - .009,.009),opening + .032,aa) * bay;
+  var shade:f32=box2(cell + vec2f(.013,.037),opening - .015,aa);
+  var sill:f32=1. - smoothstep(.012,.03 + aa.y,abs(cell.y + opening.y + .036));
+  var mullion:f32=1. - smoothstep(.011,.021 + aa.x,abs(cell.x));
+  var divider:f32=1. - smoothstep(.014,.025 + aa.y,abs(cell.y - .089));
+  var frame:f32=(mullion * (select(.37,.18,glass)) + divider * (select(.45,.04,glass))) * fine;
+  var edge:f32=1. - smoothstep(.015,.035 + aa.y,abs(cell.y + .45));
+  if(historic){
+    (*base)*=1. - .067 * edge * detail;
+  }
+  if( ! glass){
+    (*base)*=1. - .094 * recess * fine;
+  }
+  if(shop &&  ! glass){
+    (*base)*=.91;
+  }
+  tint*=1. - .089 * (1. - shade) * fine + .065 * room;
+  var strength:f32=select(.49,.70,glass);
+  (*base)=mix((*base),tint,mask * strength * (.73 + .27 * fine) * (1. - frame));
+  var ledge:f32=1. - smoothstep(.015,.035 + aa.y,abs(cell.y - opening.y - .034));
+  (*base)+=sill * bay * fine * (select(.074,.022,glass));
+  (*base)*=1. - (select(.047,.02,glass)) * ledge * bay * fine;
+  (*emissive)=rooms(grid,M.y,glass,fine,window,density) * bay * (select(.65,.57,glass)) * (1. - frame);
+  if(shop){
+    (*emissive)+=honey * .136 * mask;
+  }
+}
+fn facade(family:i32,compact:bool,n:vec3f,v:vec3f,metres:f32,widths:vec3f,uvWidths:vec2f,base:ptr<function,vec3f>,emissive:ptr<function,vec3f>,glaze:ptr<function,f32>,ambient:ptr<function,f32>){
+  var var_:f32=M.y / 255.;
+  (*ambient)=1.;
+  (*emissive)=vec3f(0.);
+  (*glaze)=0.;
+  if(compact && n.z > .5){
+    (*base)=roof(family,var_,n);
+    return;
+  }
+  var office:bool=family == 3 || family == 4;
+  if(office){
+    (*glaze)=.25;
+  }
+  var blend:f32=select(smoothstep(.32,.91,metres),1.,compact);
+  if(blend < 1.){
+    closeFacade(family,office,var_,n,v,uvWidths,&(*base),&(*emissive),&(*ambient));
+    if(blend == 0.){
+      return;
+    }
+  }else {
+    (*base)=vec3f(0.);
+  }
+  var east:bool=abs(n.x) > abs(n.y);
+  var spacing:vec2f=select(vec2f(.268,.28),vec2f(.243,.241),office);
+  var block:vec2f=vec2f(select(P.x,P.y,east),P.z) * spacing + fract(M.y * vec2f(.432,.271));
+  var delta:vec2f=vec2f(select(widths.x,widths.y,east),widths.z) * spacing;
+  var fine:f32=1. - smoothstep(.36,1.,max(delta.x,delta.y));
+  var extent:vec2f=select(vec2f(.283,.275),vec2f(.439,.323),office);
+  var coverage:f32=4. * extent.x * extent.y;
+  var pane:f32=box2(fract(block) - .5,extent,clamp(delta * .5,vec2f(.018),vec2f(.42)));
+  var glass:f32=mix(coverage,pane,fine);
+  var tint:vec3f=select(mix(vec3f(.331,.417,.51),vec3f(.645,.715,.793),var_),mix(vec3f(.39,.566,.69),vec3f(.692,.818,.89),.67 * var_ + .33 * smoothstep(0.,134.,P.z)),office);
+  var shell:vec3f=mix(stone(family,var_),tint,glass * (select(.48,.69,office)));
+  (*base)=mix((*base),shell,blend);
+  (*ambient)=mix((*ambient),.976,blend);
+  if(night > .23){
+    var scatter:vec3f=rooms(block,M.y,office,fine,pane,coverage);
+    (*emissive)=mix((*emissive),scatter * (select(1.09,.91,office)),blend);
+  }
+}
+fn ground(k:i32)->vec3f{
+  if(k == 1 || k == 2 || k == 13){
+    return select(vec3f(.329,.712,.842),vec3f(.377,.784,.891),k == 13);
+  }
+  if(k == 31){
+    return vec3f(.325,.672,.653);
+  }
+  if(k == 3){
+    return vec3f(.70,.827,.561);
+  }
+  if(k == 4){
+    return vec3f(.535,.757,.50);
+  }
+  if(k == 5){
+    return vec3f(.646,.814,.505);
+  }
+  if(k == 6){
+    return vec3f(1.,.887,.656);
+  }
+  if(k == 7){
+    return vec3f(.928,.874,.799);
+  }
+  if(k == 8){
+    return vec3f(.678,.631,.578);
+  }
+  if(k == 9){
+    return vec3f(.795,.801,.795);
+  }
+  if(k == 10){
+    return vec3f(.50,.747,.57);
+  }
+  if(k == 11){
+    return vec3f(.926,.706,.477);
+  }
+  if(k == 12){
+    return vec3f(.818,.483,.37);
+  }
+  if(k == 16){
+    return vec3f(.75,.701,.427);
+  }
+  if(k == 17){
+    return vec3f(.36,.684,.698);
+  }
+  if(k == 18){
+    return vec3f(.48,.747,.53);
+  }
+  if(k == 20){
+    return vec3f(.965,.903,.773);
+  }
+  if(k == 22){
+    return vec3f(.97,.957,.918);
+  }
+  if(k == 25){
+    return vec3f(.967,.963,.917);
+  }
+  if(k == 26){
+    return vec3f(.958,.927,.873);
+  }
+  if(k == 27){
+    return vec3f(.90,.864,.82);
+  }
+  if(k == 28){
+    return vec3f(.68,.81,.49);
+  }
+  if(k == 29){
+    var d:f32=P.x * .27 + P.y * .36;
+    var a:f32=min(.25,fwidth(d) * .63);
+    var line:f32=1. - smoothstep(.09 - a,.09 + a,abs(fract(d) - .5));
+    return mix(vec3f(.62,.66,.68),vec3f(.958,.93,.87),detail * line);
+  }
+  return vec3f(.922,.912,.871);
+}
+fn fragment_main(){
+  var dx:vec3f=dpdx(P);var dy:vec3f=(-dpdy(P));
+  var uvWidths:vec2f=fwidth(UV.xy);
+  var metres:f32=1. / (cssFocal * fragCoord.w);
+  if(replaced()){
+    discard;
+  }
+  var side:f32=dot(vec3f(P.xy,1.),plane);
+  var k:i32=i32(M.x + .5);
+  var pane:bool=k == 111;
+  var silvered:bool=k == 112;
+  if(pane || silvered){
+    k=66;
+  }
+  var deck:bool=k == 110;
+  if(deck){
+    k=64;
+  }
+  var river:bool=dot(plane.xy,plane.xy) < .1;
+  var water:bool=k == 1 || k == 2 || k == 13 || k == 31 || k == 68;
+  if(reflectance < 0.){
+    if(river){
+      if(water || P.z <= plane.z + .15 || (k < 32 && k != 15 && k != 19)){
+        discard;
+      }
+    }else if(side < .024){
+      discard;
+    }
+  }
+  var var_:f32=M.y / 255.;
+  var n:vec3f=normalize(N + vec3f(.00001));
+  var v:vec3f=normalize(eye - P);
+  if(k == 50 && M.w > 254.){
+    var r:f32=dot(UV.xy,UV.xy);
+    if(r > 1.){
+      discard;
+    }
+    var toward:vec3f=cross(viewRight,viewUp);
+    if(dot(toward,v) < 0.){
+      toward= - toward;
+    }
+    n=UV.x * viewRight + UV.y * viewUp + sqrt(max(0.,1. - r)) * toward;
+  }
+  if(k >= 96){
+    n=normalize(cross(dx,dy));
+  }
+  if(k >= 64 && k != 69 && dot(v,n) < 0.){
+    n= - n;
+  }
+  var cosine:f32=dot(n,sun);
+  var lit:f32=max(0.,cosine);
+  var base:vec3f=vec3f(1.);
+  var emissive:vec3f=vec3f(0.);
+  var glaze:f32=0.;var ambient:f32=1.;
+  var nightMix:f32=night;
+  var road:bool=k == 14 || k == 15 || k == 19;
+  if(k >= 96 || (k >= 32 && k < 40)){
+    facade(select(k - 32,k - 96,k >= 96),k >= 96,n,v,metres,abs(dx) + abs(dy),uvWidths,&base,&emissive,&glaze,&ambient);
+  }else if(road){
+    base=vec3f(.613,.655,.68);
+    var boulevard:f32=select(.41,1. - smoothstep(1.,4.,M.y),k == 19);
+    var distant:f32=smoothstep(.24,3.3,mpp);
+    var streetlights:f32=.086 + .399 * distant;
+    var pools:f32=1.;
+    if(k == 19 && UV.z > .25){
+      var u:f32=UV.x / UV.z;
+      var d:f32=abs(u - .5);
+      var pool:f32=.5 + .5 * cos(UV.y * .233 + step(.5,u) * 2.);
+      pools=mix(.24 + (.36 + .46 * pool) * smoothstep(.0,.4,d),1.,distant);
+      if((i32(M.w) & 2) == 0){
+        base*=1. - .061 * smoothstep(.454,.51,d) * detail;
+      }
+      if(M.w < 1.5 && M.y < 2.5){
+        base*=.96;
+      }
+    }
+    emissive=vec3f(1.,.557,.188) * streetlights * (.527 + .637 * boulevard) * pools;
+    if(k == 19 && UV.z > .25 && detail > .06 && M.z > 1.5){
+      var w:f32=UV.z;
+      var nlanes:f32=clamp(M.z,2.,6.);
+      var x:f32=UV.x / max(.1,w) * nlanes;
+      var dist:f32=abs(x - round(x)) * w / nlanes;
+      var aa:f32=max(.014,fwidth(UV.x) * .64);
+      var dashed:f32=1. - smoothstep(.18,.24,abs(fract(UV.y / 5.2) - .5));
+      var center:f32=select(0.,1.,abs(x - nlanes * .5) < .15 && M.w < 4.);
+      var paint:f32=(1. - smoothstep(.06 - aa,.07 + aa,dist)) * max(center,dashed) * step(.28,x) * step(x,nlanes - .28);
+      base=mix(base,mix(vec3f(.985),vec3f(1.,.836,.502),center),.88 * paint * detail);
+    }
+  }else if(k == 21){
+    base=mix(vec3f(.368,.74,.612),vec3f(.903,.987,.904),smoothstep(.38,.45,abs(UV.x / UV.z - .5)));
+  }else if(k == 23){
+    var s:f32=abs(fract(UV.y / .74) - .5);
+    base=mix(vec3f(.665,.64,.605),vec3f(.492,.522,.555),step(.24,s));
+  }else if(k == 24){
+    var aa:f32=min(.26,fwidth(UV.y));
+    var u:f32=abs(fract(UV.y) - .5);
+    var stripe:f32=mix(.14,1. - smoothstep(.245 - aa,.27 + aa,u),detail);
+    if(stripe < .34){
+      discard;
+    }
+    base=vec3f(.977,.966,.917);
+  }else if(k == 26 || k == 27){
+    var slab:vec2f=UV.xy / 1.49;
+    var aa:vec2f=clamp(fwidth(slab) * .58,vec2f(.002),vec2f(.39));
+    var fade:f32=1. - smoothstep(.071,.28,max(aa.x,aa.y));
+    var inset:f32=box2(fract(slab) - .5,vec2f(.491),aa);
+    var tint:f32=hash(floor(slab));
+    base=ground(k) * (.988 + (.033 * tint - .016 - .123 * (1. - inset)) * fade);
+  }else if(k == 30){
+    base=vec3f(.817,.781,.727);
+  }else if(k < 32){
+    base=ground(k);
+    if(k == 3 || k == 5){
+      var meadow:f32=noise2(P.xy * .031) - .48;
+      base+=vec3f(.137,.079,.043) * meadow * (.24 + .76 * smoothstep(.47,4.,mpp)) * (1. - smoothstep(7.,22.,mpp));
+    }
+  }else if(k < 48){
+    base=roof(k - 40,var_,n);
+  }else if(k == 50 || k == 51 || k == 55){
+    var tip:f32=smoothstep(.32,1.,UV.y);
+    if(k == 50 && M.w > 254.){
+      tip=smoothstep(.32,1.,.648 + n.z * .351);
+    }
+    var seed:f32=fract(var_ * 31.753);
+    var grade:f32=var_ * .52 + .48 * tip;
+    var deep:vec3f=vec3f(.186,.548,.402);var pale:vec3f=vec3f(.643,.848,.409);
+    if(M.z == 1.){
+      pale=vec3f(.513,.785,.398);
+    }
+    if(M.z == 2.){
+      deep=vec3f(.341,.617,.302);
+      pale=vec3f(.722,.857,.372);
+    }
+    if(M.z == 3.){
+      deep=vec3f(.142,.468,.32);
+    }
+    if(M.z == 4. && seed > .47){
+      deep=vec3f(.873,.458,.499);
+      pale=vec3f(1.,.891,.814);
+    }
+    if(M.z == 5.){
+      pale=vec3f(.856,.862,.318);
+    }
+    if(M.z == 6.){
+      pale=vec3f(.68,.803,.486);
+    }
+    if(k == 55){
+      deep=vec3f(.148,.413,.384);
+      pale=vec3f(.379,.701,.483);
+    }
+    base=mix(deep,pale,grade);
+    if(k == 51){
+      base*=vec3f(.931,.963,.989);
+    }
+    ambient=.767 + .244 * tip;
+    var back:f32=pow(saturate(dot( - v,sun)),4.);
+    base+=vec3f(.042,.059,.013) * back;
+    var fine:f32=1. - smoothstep(.062,.247,mpp);
+    if(fine > .0){
+      base*=1. + fine * .086 * (noise2(P.xy * 4.6 + P.z * 2.2) - .52);
+    }
+  }else if(k < 64){
+    base=select(select(vec3f(.337,.374,.391),vec3f(.788,.485,.26),k == 54),vec3f(.54,.393,.26),k == 52);
+    if(k == 56){
+      base=vec3f(1.,.952,.8);
+      emissive=vec3f(1.3,1.08,.68);
+    }
+    if(k == 57){
+      base=vec3f(.991,.647,.155);
+    }
+    if(k == 60){
+      base=vec3f(.968,.249,.103);emissive=base;
+    }
+    if(k == 61){
+      base=vec3f(1.,.73,.23);
+      emissive=base * .88;
+    }
+  }else {
+    base=M.yzw / 255.;
+    if(k == 89){
+      var aa:vec2f=clamp(.52 * fwidth(UV.xy),vec2f(.004),vec2f(.42));
+      var fade:f32=1. - smoothstep(.15,.55,max(aa.x,aa.y));
+      var local:vec2f=vec2f(fract(UV.x),UV.y) - .5;
+      var upright:bool=abs(n.z) < .59;
+      var q:vec2f=local;
+      q.y+=select(.045 - .05 * q.x * q.x, - .045 + .159 * q.x * q.x,upright);
+      var size:vec2f=select(vec2f(.462,.416),vec2f(.461,.39),upright);
+      var chair:f32=box2(q,size,aa);
+      var bevel:f32=box2(q - vec2f(0.,.026),size - vec2f(.044,.087),aa);
+      var gloss:f32=1. - smoothstep(.015,.044 + aa.y,abs(q.y - (select(.328,.285,upright))));
+      var tint:f32=hash(vec2f(floor(UV.x),floor(P.z * 2.)));
+      var shade:vec3f=base * (.55 + .59 * chair - .154 * bevel + (.098 * tint - .043) + .185 * q.y);
+      base=mix(base * .928,shade + .144 * gloss * chair,fade);
+      glaze=.078;
+      emissive=base * .113;
+    }
+    if(k == 90 || k == 91){
+      var fine:f32=1. - smoothstep(.06,.35,mpp);
+      var fiber:f32=noise2(P.xy * 8.34) - .5;
+      var broad:f32=noise2(P.xy * .61) - .5;
+      base*=1. + .086 * broad + fine * .144 * fiber;
+      emissive=base * (select(.438,.527,k == 90));
+    }
+    if(k == 92){
+      var axis:vec3f=normalize(vec3f( - n.y,n.x,.00001));
+      var grid:vec2f=vec2f(dot(P,axis),P.z) / .202;
+      var aa:vec2f=clamp(.49 * fwidth(grid),vec2f(.014),vec2f(.428));
+      var fine:f32=1. - smoothstep(.08,.38,max(aa.x,aa.y));
+      var led:f32=box2(fract(grid) - .5,vec2f(.352),aa);
+      base*=1. - .58 * fine * (1. - led);
+      emissive=base * .84;
+    }
+    if(k == 79){
+      var dims:vec2f=UV.zw;
+      var units:f32=clamp(round(dims.x / max(dims.y,.1)),1.,6.);
+      var fan:vec2f=vec2f(fract(UV.x * units) - .5,UV.y - .5) * vec2f(dims.x / units,dims.y);
+      var r:f32=length(fan) / min(dims.x / units,dims.y);
+      var aa:f32=clamp(fwidth(r) * .54,.01,.2);
+      var disk:f32=1. - smoothstep(.368 - aa,.387 + aa,r);
+      var hub:f32=1. - smoothstep(.102 - aa,.113 + aa,r);
+      var grille:f32=.065 * cos(r * 59.) * (1. - smoothstep(.03,.09,aa));
+      base=mix(vec3f(.737,.75,.77),vec3f(.422,.476,.51) + grille + .19 * hub,disk);
+    }
+    if(k == 94){
+      emissive=base * vec3f(.283,.19,.091) * (.6 + .4 * abs(n.z - 1.));
+      k=81;
+    }
+    if(k >= 80 && k <= 83){
+      var along:vec3f=select(normalize(vec3f( - n.y,n.x,0)),vec3f(1,0,0),abs(n.z) > .996);
+      var up:vec3f=normalize(cross(n,along));
+      var panel:vec2f=vec2f(dot(P,along),dot(P,up));
+      var pitch:vec2f=select(select(vec2f(.347,.219),vec2f(1.23,.546),k == 81),vec2f(.224,.084),k == 80);
+      if(k == 82){
+        var u:f32=panel.x / .458;
+        var aa:f32=min(.3,fwidth(u) * .57);
+        var f:f32=fract(u);
+        var rib:f32=1. - smoothstep(.017,.021 + aa,abs(f - .47));
+        var highlight:f32=1. - smoothstep(.012,.017 + aa,abs(f - .514));
+        var shade:f32=(.16 * highlight - .268 * rib + .057 * (f - .5)) * (1. - smoothstep(.077,.276,aa));
+        base*=1. + shade;
+        glaze=.175;
+      }else if(k == 80 || k == 83 || abs(n.z) < .87){
+        var grid:vec2f=panel / pitch;
+        var delta:vec2f=fwidth(grid);
+        var aa:vec2f=clamp(delta * .53,vec2f(.002),vec2f(.316));
+        var fine:f32=1. - smoothstep(.23,1.,max(delta.x,delta.y));
+        grid.x+=fract(.5 * floor(grid.y));
+        var shade:f32=hash(floor(grid));
+        var size:vec2f=select(select(vec2f(.488,.467),vec2f(.494,.488),k == 81),vec2f(.476,.451),k == 80);
+        var inner:f32=box2(fract(grid) - .5,size,aa);
+        var joint:f32=1. - smoothstep(.008,.019 + aa.y,abs(fract(grid.y) - .068));
+        var mortar:vec3f=select(base * (select(.626,.761,k == 81)),vec3f(.958,.856,.774),k == 80);
+        base*=1. + (shade - .51) * fine * (select(select(.087,.044,k == 81),.114,k == 80));
+        base=mix(base,mortar,(1. - inner) * fine * (select(.93,.52,k == 80)));
+        base*=1. + (select(.045,.114,k == 83)) * joint * fine;
+      }
+    }
+    if(k == 95 && abs(n.z) > .86){
+      var st:vec2f=P.xy / vec2f(.292,.167);
+      var width:vec2f=fwidth(st);
+      st.x+=.45 * modulo(floor(st.y),2.) + .35 * hash(vec2f(floor(st.y),0.));
+      var uv:vec2f=fract(st) - .5;
+      var t:f32=hash(floor(st));
+      var edge:f32=length(max(abs(uv) - vec2f(.411,.354),vec2f(0.)));
+      var aa:f32=max(.01,.525 * max(width.x,width.y));
+      var face:f32=1. - smoothstep(.082 - aa,.091 + aa,edge);
+      var fade:f32=1. - smoothstep(.175,.746,aa);
+      base*=1. + ((t - .51) * .27 + (face - .877) * .415 + .066 * uv.y) * fade + .074 * (noise2(P.xy * .716) - .5);
+      base.r+=.038 * (t - .51) * fade;
+      glaze=.133;
+    }
+    if(k == 93 && abs(n.z) > .86){
+      var grid:vec2f=mat2x2f(.87882,.47715, - .47715,.87882) * P.xy / .158;
+      var g:vec2f=floor(grid);var f:vec2f=fract(grid);
+      var width:vec2f=fwidth(grid);
+      var tag:f32=modulo(g.x + g.y,4.);
+      var horizontal:bool=tag < 2.;
+      var second:vec2f=(select(vec2f(0.,1.),vec2f(1.,0.),horizontal)) * modulo(tag,2.);
+      var uv:vec2f=f + second;
+      var size:vec2f=select(vec2f(.5,1.),vec2f(1.,.5),horizontal);
+      var solid:f32=box2(uv - size,size - .025,clamp(width * .5,vec2f(.006),vec2f(.39)));
+      var fade:f32=1. - smoothstep(.41,1.53,max(width.x,width.y));
+      var d:f32=hash(g - second);
+      base*=1. + (.19 * (d - .49) + .061 * (solid - .86) - (select( - .034,.034,horizontal))) * fade;
+      base=mix(base,vec3f(.98,.861,.694),(1. - solid) * fade * .36);
+      base*=.989 + .034 * noise2(P.xy * .265);
+    }
+    if(k == 84){
+      var beads:f32=.5 + .5 * cos(P.z * 8.92 + P.x * 3.7 + time * 11.8);
+      base=mix(base,vec3f(.984,1.,1.),.345 + .51 * beads);
+      glaze=.244;
+      emissive=base * vec3f(.314,.562,.721) * (.55 + .504 * beads);
+    }
+    if(k == 85){
+      var ray:vec3f=reflect( - v,n);
+      var sky:f32=smoothstep( - .71,.715,ray.z);
+      var sweep:f32=smoothstep(.49,.995,dot(ray,normalize(vec3f( - .59,.128,.796))));
+      base=mix(base * vec3f(.753,.524,.238),base,sky);
+      base+=vec3f(.291,.237,.109) * sweep;
+      emissive=base * vec3f(.774,.685,.492) * (.711 + .223 * sweep);
+      glaze=.371;
+    }
+    if(k == 86){
+      glaze=.123;
+    }
+    if(k == 87){
+      var back:f32=.103 * max(0.,dot( - sun,n));
+      var tip:f32=.5 + .5 * n.z;
+      var veins:f32=noise2(P.xy * 3.0 + P.z * .574) - .48;
+      base*=.958 + .117 * tip + .123 * veins * detail;
+      base+=vec3f(.043,.024, - .013) * tip + vec3f(.88,.79,.34) * back;
+      ambient=.85 + .16 * tip;
+    }
+    if(k == 65){
+      emissive=base * 1.16;
+    }
+    if(k == 66){
+      glaze=.318;
+      base*=.978 + .116 * max(n.z,0.);
+    }
+    if(k == 67){
+      emissive=vec3f(1.06,.735,.365) * .82;
+    }
+    if(k == 68){
+      base*=.906;
+      glaze=.262;
+      emissive=base * .135;
+    }
+    if(k == 69){
+      emissive=base * .54;
+      ambient=1.07;
+    }
+    if(k == 70){
+      glaze=.42;
+      emissive=base * .27;
+    }
+    if(k == 71){
+      emissive=base * (.283 + .195 * lit);
+      glaze=.16;
+    }
+    if(k == 72){
+      glaze=.26;
+      emissive=vec3f(.99,.681,.36) * .56;
+    }
+    if(k == 73 || k == 88){
+      var tangent:vec3f=normalize(vec3f(n.y, - n.x,.000001));
+      var x:f32=dot(P,tangent);
+      var grid:vec2f=select(vec2f(x / 2.08,P.z / 4.07),UV.xy / vec2f(1.81,3.79),k == 88);
+      var aa:vec2f=fwidth(grid);
+      var near:f32=1. - smoothstep(.31,.91,max(aa.x,aa.y));
+      var panel:f32=box2(fract(grid) - .5,vec2f(.469,.39),max(vec2f(.01),aa * .53));
+      var band:f32=hash(vec2f(floor(grid.y),13.));
+      var shade:f32=hash(floor(grid * vec2f(.41,1.)));
+      var shine:f32=.5 + .5 * sin(7. * dot(reflect( - v,n),vec3f(.6, - .52,1.)) + .013 * P.z);
+      var sky:f32=smoothstep(5.,339.,P.z);
+      base=mix(base,vec3f(.81,.941,.98),.07 + .21 * sky + .14 * shine * shine);
+      base*=.853 + .11 * sky + .056 * band + near * (.06 * shade + .088 * (1. - panel));
+      glaze=.27 + .11 * shine;
+      emissive=rooms(grid,197.,true,near,panel,.89) * (.659 + .23 * shine);
+    }
+    if(k == 78 && abs(n.z) < .22){
+      var u:f32=dot(P,normalize(vec3f(n.y, - n.x,.001)));
+      var g:vec2f=vec2f(u / 3.29,P.z / 3.92);
+      var delta:vec2f=fwidth(g);
+      var visible:f32=1. - smoothstep(.29,.98,max(delta.x,delta.y));
+      var cell:vec2f=fract(g) - .5;
+      var opening:f32=box2(cell,vec2f(.283,.31),clamp(delta * .47,vec2f(.013),vec2f(.32)));
+      var shade:f32=hash(floor(g) + vec2f(4.,6.));
+      base=mix(base,vec3f(.32,.44,.52) + .08 * shade,mix(.35,opening,visible) * .83);
+      var strip:f32=smoothstep(.37,.51,abs(cell.x));
+      base*=1. + .037 * visible * strip;
+      emissive=vec3f(1.,.73,.47) * mix(.061,opening * smoothstep(.67,.79,shade) * .515,visible);
+      glaze=.1;
+    }
+    if(k == 77){
+      emissive=base * .61;
+      base=vec3f(.942,.95,.975);
+      glaze=.16;
+    }
+    if(k == 76){
+      var ray:vec3f=reflect( - v,n);
+      var slope:f32=dot(ray.xy,vec2f(.39,.34));
+      var sky:f32=smoothstep( - .65,.1,ray.z + .24 * slope + .0022 * P.z);
+      var cloud:f32=sin(7.1 * ray.z + 3. * slope) * .5 + .5;
+      base=mix(base * .65,vec3f(.76,.935,.996),.18 + sky * .53 + cloud * .12);
+      var stripe:f32=smoothstep(.956,.993,cos(ray.x * 5. + ray.y * 4. + ray.z * 6.));
+      base+=stripe * vec3f(.026,.047,.058);
+      glaze=.396;
+      var g:vec2f=vec2f(dot(P,vec3f(n.y, - n.x,0.)) / 1.52,P.z / 4.);
+      var f:vec2f=clamp(fwidth(g) * .51,vec2f(.01),vec2f(.43));
+      var coverage:f32=box2(fract(g) - .5,vec2f(.471,.434),f);
+      var v:f32=hash(floor(g * vec2f(.45,1.)));
+      var face:f32=1. - smoothstep(.14,.43,max(f.x,f.y));
+      base*=.855 + .145 * mix(.75,coverage,face) + v * .022 * face;
+      emissive=mix(vec3f(.47,.792,.94),vec3f(1.,.76,.44),step(.882,v)) * (mix(.056,coverage * smoothstep(.705,.863,v) * .45,face) + .017);
+    }
+    if(k == 74){
+      var d:f32=dot(P,normalize(vec3f(n.y, - n.x,.001)));
+      var froth:f32=sin(d * 9.2 + time * .7) * .6 + sin(d * 17. + P.z * 2.2 + time * 3.) * .29;
+      base*=1. + detail * froth * .16;
+      emissive=base * .55;
+      glaze=.16;
+    }
+    if(k == 75){
+      var u:f32=dot(P,normalize(vec3f(n.y, - n.x,.0001)));
+      var grid:vec2f=vec2f(u / 1.54,P.z / .94);
+      var a:f32=hash(floor(grid));
+      var seam:f32=1. - box2(fract(grid) - .5,vec2f(.48),clamp(fwidth(grid) * .53,vec2f(.01),vec2f(.41)));
+      base*=1. + (.09 * a - .05) * detail - .112 * detail * seam;
+      emissive=base * vec3f(.74,.478,.20) * (.82 + .26 * a - .44 * seam) * detail;
+      glaze=.07;
+    }
+  }
+  var shadow:f32=0.;
+  if(shadows && lit > 0.){
+    shadow=coverage(n,lit) * (1. - smoothstep(3.4,5.,mpp)) * (1. - smoothstep(.8,1.,night));
+  }
+  var ao:f32=ambient * (1. - shadow * .059);
+  var dusk:f32=night * (1. - night) * 4.;
+  var lowSun:f32=1. - smoothstep(.22,.69,sun.z);
+  var sky:vec3f=mix(vec3f(.598,.604,.68),vec3f(.757,.809,.907),n.z * .5 + .5);
+  sky*=1. - vec3f(.195,.18,.149) * lowSun;
+  var direct:vec3f=mix(vec3f(.414,.339,.219),vec3f(.775,.445,.115),lowSun);
+  var day:vec3f=base * (sky + direct * lit * (1. - shadow)) * ao;
+  if(k < 32 || k >= 96 || (k >= 32 && k < 48)){
+    day*=.956;
+  }
+  var reflected:vec3f=reflect( - v,n);
+  var spec:f32=pow(max(0.,dot(reflected,sun)),32.) * .67 + .235 * pow(max(0.,1. - abs(dot(v,n))),2.) + .29 * saturate(reflected.z * .5 + .5);
+  day+=mix(vec3f(.766,.908,1.),vec3f(1.,.71,.443),lowSun) * spec * glaze;
+  var shadeColor:vec3f=vec3f(.176,.255,.398);
+  if(k >= 64 && k < 96){
+    shadeColor=vec3f(.391,.442,.59);
+  }
+  if(k == 1 || k == 2 || k == 13){
+    shadeColor=vec3f(.085,.215,.42);
+  }
+  if(k == 31){
+    shadeColor=vec3f(.12,.307,.42);
+  }
+  if(k == 3 || k == 4 || k == 5 || k == 50 || k == 51 || k == 55 || k == 87){
+    shadeColor=vec3f(.135,.381,.502);
+  }
+  if(road || k == 20 || k == 22 || k == 24 || k == 25 || k == 26){
+    shadeColor=vec3f(.28,.328,.433);
+  }
+  var dark:vec3f=(base * shadeColor + vec3f(.012,.022,.064)) * (.772 + lit * .325 + max(0.,n.z) * .109) * ao;
+  dark+=glaze * spec * vec3f(.23,.411,.717);
+  if(road){
+    dark*=1. - .29 * smoothstep(.31,2.93,mpp);
+  }
+  var c:vec3f=mix(day,dark,smoothstep(.0,.958,nightMix));
+  c+=emissive * smoothstep(.23,.964,night);
+  if(water){
+    var grazing:f32=(1. - abs(v.z)) * (select(1.,.72,k == 31));
+    var q:vec2f=P.xy + vec2f(.26,.11) * time;
+    var scale:f32=1. / (1. + mpp * 1.64);
+    var longwave:f32=2. * noise2(q * .022) - 1.;
+    var uvw:vec2f=mat2x2f(.84,.542, - .542,.84) * q;
+    var a:f32=2. * noise2(uvw * vec2f(.083,.312) + longwave) - 1.;
+    var b:f32=2. * noise2(uvw * vec2f(.251,.873) + vec2f(.22, - .52) * time) - 1.;
+    var wave:f32=sin(a * 3.2 + b * 1.59 + longwave);
+    var r:f32=wave * .59 + b * .32 * scale + longwave * .21;
+    var sparkle:f32=smoothstep(.837,1.,wave) * smoothstep(.42,.99,b);
+    c+=vec3f(.102,.242,.197) * grazing * grazing * (1. - night * .77) * (select(1.,.34,k == 68));
+    var rippleFade:f32=(1. - .95 * smoothstep(.4,4.,mpp)) * (select(1.,.534,k == 31));
+    c+=vec3f(.042,.067,.071) * rippleFade * (.59 * r * scale + .56 * longwave) * (1. - night * .65);
+    c+=vec3f(.34,.38,.31) * rippleFade * sparkle * scale * (1. - night * .94);
+    if(reflectance > 0. && river){
+      var warp:vec2f=vec2f(b * .28 + .12 * longwave,r) * (.0029 + .0062 * scale);
+      var uv:vec2f=fragCoord.xy / resolution + warp;
+      var image_:vec4f=sample_mirrorImage(uv);
+      var reflectionWeight:f32=reflectance * (.373 + .376 * grazing + .14 * night) * (select(1.,.627,k == 68));
+      var level:f32=1. - smoothstep(1.,4.,abs(P.z - plane.z));
+      c+=level * reflectionWeight * (image_.rgb * vec3f(.793,.937,1.) - image_.a * c);
+    }
+  }
+  if(silvered){
+    var ray:vec3f=reflect( - v,n);
+    var skyLight:vec3f=skyColor(ray,horizon,sun,night);
+    var facing:f32=abs(dot(n,v));
+    c=mix(c,skyLight * vec3f(.77,.89,1.),(.18 + .36 * (1. - facing)) * (.36 + .64 * smoothstep( - .45,.22,ray.z)));
+  }
+  if((k == 76 || silvered) && reflectance > .0 &&  ! river && abs(side) < .10){
+    var image:vec3f=sample_mirrorImage(fragCoord.xy / resolution).rgb;
+    c=mix(c,image * vec3f(.85,.925,1.),reflectance * (.49 - .12 * night));
+  }
+  c+=dusk * (vec3f(.246,.081,.009) * lit * (1. - shadow) + vec3f(.01,.0,.05));
+  var range:f32=distance(eye,P);
+  var mist:f32=smoothstep(haze.x,haze.y,range) * (.712 - .118 * night);
+  mist=mix(mist,1.,smoothstep(haze.y * 1.13,haze.y * 2.71 + 388.,range));
+  if(farEnd > 0.){
+    mist=smoothstep(haze.x,farEnd,range) * (.893 - .095 * night);
+    mist=mix(mist,1.,smoothstep(.82 * farEnd,farEnd,range));
+  }
+  var edge:vec2f=min(P.xy - bounds.xy,bounds.zw - P.xy);
+  var dissolve:f32=1. - smoothstep(0.,min(1200.,max(84.,mpp * 68.)),min(edge.x,edge.y));
+  var fog:vec3f=select(horizon,skyColor( - v,horizon,sun,night),farEnd > 0.);
+  var receiver:bool=(k < 32 || deck || k == 93 || k == 95) &&  ! water && n.z > .52;
+  color=vec4f(mix(c,fog,max(mist,dissolve)),select(1.,0.,receiver && reflectance >= 0.));
+  if(pane){
+    color.a=.133 + .355 * pow(max(0.,1. - abs(dot(n,v))),2.7);
+  }
+}`};
+
+export const sky:Shading={uniforms:{"center":"vec3f","east":"vec3f","north":"vec3f","horizon":"vec3f","sun":"vec3f","night":"f32"},code:`
+var<private> center:vec3f;
+var<private> east:vec3f;
+var<private> north:vec3f;
+var<private> horizon:vec3f;
+var<private> sun:vec3f;
+var<private> night:f32;
+var<private> st:vec2f;
+var<private> color:vec4f;
+fn skyColor(ray:vec3f,horizon:vec3f,sun:vec3f,night:f32)->vec3f{
+  var a:f32=clamp(ray.z,0.,1.);
+  var dusk:f32=4. * night * (1. - night);
+  var sunward:f32=max(0.,dot(ray,sun));
+  var top:vec3f=mix(vec3f(.331,.683,.961),vec3f(.033,.053,.139),night);
+  top+=dusk * vec3f(.187, - .017, - .003);
+  var altitude:f32=1. - exp( - a * (2.77 + dusk * 1.695));
+  var c:vec3f=mix(horizon,top,altitude);
+  c+=vec3f(.097,.04,.008) * dusk * exp( - 55. * (a - .067) * (a - .067));
+  c+=vec3f(1.,.692,.381) * (.131 * pow(sunward,7.) + .45 * pow(sunward,137.)) * (1. - night);
+  return c;
+}
+fn fragment_main(){
+  var ray:vec3f=normalize(center + (st.x - .5) * east + (st.y - .5) * north);
+  var d:f32=fract(52.982 * fract(dot(fragCoord.xy,vec2f(.06711056,.00583715)))) - .5;
+  color=vec4f(skyColor(ray,horizon,sun,night) + d / 255.,1.);
+}`};
+
+export const present:Shading={uniforms:{"clip":"vec2f","pixel":"vec2f","focal":"f32","night":"f32","radius":"f32","orbit":"f32","focus":"f32","aperture":"f32","taps":"i32","keepSurface":"bool","priorClip":"mat4x4f","retain":"f32"},code:`
+var<private> clip:vec2f;
+var<private> pixel:vec2f;
+var<private> focal:f32;
+var<private> night:f32;
+var<private> radius:f32;
+var<private> orbit:f32;
+var<private> focus:f32;
+var<private> aperture:f32;
+var<private> taps:i32;
+var<private> keepSurface:bool;
+var<private> priorClip:mat4x4f;
+var<private> retain:f32;
+var<private> st:vec2f;
+var<private> color:vec4f;
+fn refine(fresh:vec3f,z:f32)->vec3f{
+  if(retain <= 0.){
+    return fresh;
+  }
+  var p:vec4f=priorClip * vec4f((st - .5) * z,z,1.);
+  if(p.w <= 0.){
+    return fresh;
+  }
+  var uv:vec2f=p.xy * (.5 / p.w) + .5;
+  var rim:vec2f=min(uv,1. - uv) / pixel;
+  var shift:vec2f=(uv - st) / pixel;
+  var motion:f32=dot(shift,shift);
+  var weight:f32=retain * smoothstep(.5,6.,min(rim.x,rim.y)) * (1. - smoothstep(144.,6400.,motion));
+  if(weight <= 0.){
+    return fresh;
+  }
+  var old:vec3f=sample_priorImage(uv).rgb;
+  return mix(fresh,old,weight);
+}
+fn at(p:vec2f)->f32{
+  var d:f32=sample_zbuf(p).r;
+  return clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
+}
+fn tangent(axis:vec2f,z:f32,ray:vec3f)->vec3f{
+  var a:f32=at(st - pixel * axis);var b:f32=at(st + pixel * axis);
+  return select(vec3f(axis * b / focal,0.) + ray * (b - z),vec3f(axis * a / focal,0.) + ray * (z - a),abs(a - z) < abs(b - z));
+}
+fn fragment_main(){
+  var texelColor:vec4f=sample_image(st);
+  var raw:vec3f=texelColor.rgb;
+  var z:f32=at(st);
+  var ray:vec3f=vec3f((st - .5) / pixel / focal,1.);
+  var n:vec3f=normalize(cross(tangent(vec2f(0,1),z,ray),tangent(vec2f(1,0),z,ray)));
+  var r:f32=clamp(radius * focal / z,4.,64.);
+  var world:f32=r * z / focal;
+  var off:vec2f=vec2f(.924,.383);
+  var occlusion:f32=0.;
+  var bokeh:vec3f=raw;
+  var weight:f32=1.;
+  var blur:f32=clamp(abs(1. - focus / z) * aperture,0.,46.);
+  for(var i:i32=0;i < 24;i++){
+    if(i >= taps){
+      break;
+    }
+    off=mat2x2f( - .73737,.67549, - .67549, - .73737) * off;
+    var f:f32=(f32(i) + .5) / f32(taps);
+    var shift:vec2f=off * (1.3 + r * f * f);
+    var sampleZ:f32=at(st + shift * pixel);
+    var delta:vec3f=vec3f(shift * sampleZ / focal,0.) + ray * (sampleZ - z);
+    var d:f32=max(length(delta),.0001);
+    var hemisphere:f32=max(0.,dot(n,delta) / d - .087);
+    occlusion+=hemisphere * (1. - smoothstep(.18,1.63,d / world));
+    if(blur > .55){
+      var b:vec2f=st + off * pixel * (blur * sqrt(f));
+      var w:f32=smoothstep(.72,.98,at(b) / z);
+      var c:vec3f=sample_image(b).rgb;
+      w*=1. + 1.8 * smoothstep(.62,.975,max(c.r,c.g));
+      bokeh+=c * w;
+      weight+=w;
+    }
+  }
+  raw=mix(raw,bokeh / weight,smoothstep(.55,1.9,blur));
+  var ao:f32=min(.43,1.37 * occlusion / f32(taps)) * (1. - smoothstep(orbit * 1.42 + 41.,orbit * 3.71 + 115.,z));
+  raw*=1. - ao * vec3f(1.,.916,.724) * (1. - night * .34);
+  if(night > .07){
+    var bloom:vec3f=sample_halo(st).rgb * .239 + sample_aura(st).rgb * .471;
+    var lum:f32=max(raw.r,max(raw.g,raw.b));
+    raw+=bloom * smoothstep(.07,.89,night) * (1. - smoothstep(.32,.957,lum) * .915) * (1. - raw * .5);
+  }
+  var vignette:f32=dot(st - .5,st - .5);
+  raw*=1.017 - .115 * vignette;
+  color=vec4f(refine(raw,z),select(1.,texelColor.a,keepSurface));
+}`};
+
+export const lamps:Shading={uniforms:{"street":"bool","camera":"mat3x3f","eye":"vec3f","scale":"vec2f","clip":"vec2f","pixel":"vec2f","opacity":"f32"},code:`
+var<private> street:bool;
+var<private> camera:mat3x3f;
+var<private> eye:vec3f;
+var<private> scale:vec2f;
+var<private> clip:vec2f;
+var<private> pixel:vec2f;
+var<private> opacity:f32;
+var<private> origin:vec4f;
+var<private> data:vec3f;
+var<private> centre:vec3f;
+var<private> lamp:vec4f;
+var<private> color:vec4f;
+fn vertex_main(){
+  var source:vec3f=origin.xyz;
+  lamp=vec4f(data,origin.w);
+  if(street){
+    source.z+=data.z + .14;
+    lamp=vec4f(1.,.669,.306,origin.z * 1.97);
+  }
+  centre=camera * (source - eye);
+  var axis:vec2f=vec2f(f32((vertexIndex & 1) * 2 - 1),f32((vertexIndex & 2) - 1));
+  var radius:f32=abs(lamp.w);
+  var z:f32=max(.1,centre.z);
+  var size:vec2f=radius * (1. + abs(centre.xy) / z) / max(.1,z - radius);
+  var corner:vec2f=(centre.xy / z + axis * size) / scale;
+  clipPosition=select(vec4f(corner,0.,1.),vec4f(3.,3.,0.,1.),centre.z + radius < .1);
+}
+fn fragment_main(){
+  var uv:vec2f=fragCoord.xy * pixel;
+  var d:f32=sample_zbuf(uv).r;
+  var depth:f32=clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
+  var ray:vec3f=vec3f((2. * uv - 1.) * scale,1.);
+  var delta:vec3f=depth * ray - centre;
+  var x:f32=max(0.,1. - dot(delta,delta) / (lamp.w * lamp.w));
+  var falloff:f32=x * x * x * .235;
+  if(lamp.w > 0. && depth > centre.z - lamp.w * .07){
+    var offset:vec2f=(ray.xy * centre.z - centre.xy) / lamp.w;
+    var r:f32=dot(offset,offset);
+    falloff+=.48 / (1. + r * 438.) + .55 / (1. + r * 5850.);
+  }
+  color=vec4f(lamp.rgb * falloff * opacity,0.);
+}`};
+
+export const bloom:Shading={uniforms:{"stepBy":"vec2f","extract":"bool"},code:`
+var<private> stepBy:vec2f;
+var<private> extract:bool;
+var<private> st:vec2f;
+var<private> color:vec4f;
+fn bright(p:vec2f)->vec3f{
+  var c:vec3f=sample_image(p).rgb;
+  var light:f32=max(c.r,max(c.g * .887,c.b * .704));
+  return c * smoothstep(.357,.90,light) * (.867 + light * .48);
+}
+fn fragment_main(){
+  var c:vec3f;
+  if(extract){
+    var t:vec2f=stepBy;var u:vec2f=t * vec2f(1., - 1.);
+    c=.25 * (bright(st + t) + bright(st + u) + bright(st - u) + bright(st - t));
+  }else {
+    var a:vec2f=stepBy * 1.384615;var b:vec2f=stepBy * 3.230769;
+    c=sample_image(st).rgb * .227027;
+    c+=(sample_image(st + a).rgb + sample_image(st - a).rgb) * .316216;
+    c+=(sample_image(st + b).rgb + sample_image(st - b).rgb) * .070270;
+  }
+  color=vec4f(c,1.);
+}`};
+
+export const cables:Shading={uniforms:{"transform":"mat4x4f","focal":"f32","size":"vec2f","night":"f32","sky":"vec3f","fog":"vec2f"},code:`
+var<private> transform:mat4x4f;
+var<private> focal:f32;
+var<private> size:vec2f;
+var<private> night:f32;
+var<private> sky:vec3f;
+var<private> fog:vec2f;
+var<private> corner:vec2f;
+var<private> start:vec3f;
+var<private> finish:vec3f;
+var<private> radius:f32;
+var<private> paint:vec4f;
+var<private> arc:vec2f;
+var<private> tint:vec4f;
+var<private> color:vec4f;
+fn vertex_main(){
+  var a:vec4f=transform * vec4f(start,1.);
+  var b:vec4f=transform * vec4f(finish,1.);
+  tint=paint;
+  arc=vec2f(0.);
+  var p:f32=a.w + a.z;var q:f32=b.w + b.z;
+  if(p < 0. && q < 0.){
+    clipPosition=vec4f(2.,2.,2.,1.);
+    return;
+  }
+  if(p < 0.){
+    a=mix(a,b,p / (p - q));
+  }else if(q < 0.){
+    b=mix(b,a,q / (q - p));
+  }
+  var d:vec2f=(b.xy / b.w - a.xy / a.w) * size;
+  var normal:vec2f=vec2f( - d.y,d.x) / max(length(d),.001);
+  var pos:vec4f=mix(a,b,corner.y);
+  var r:f32=radius * focal;
+  arc=vec2f((r + 1.21 * pos.w) * corner.x,r);
+  {let v=normal * (arc.x * 2.) / size;pos.x+=v.x;pos.y+=v.y;}
+  clipPosition=pos;
+}
+fn fragment_main(){
+  var line:vec2f=arc * fragCoord.w;
+  var rad:f32=line.y;
+  var distance:f32=abs(line.x);
+  var cover:f32=clamp(min(2. * rad,.5 + rad - distance),0.,1.);
+  var shade:f32=clamp(line.x / max(.5,rad), - 1.,1.);
+  var highlight:f32=smoothstep( - .4,.7,shade);
+  var day:vec3f=tint.rgb * (.79 + .265 * highlight);
+  var dark:vec3f=tint.rgb * mix(vec3f(.24,.32,.47),vec3f(1.14,1.11,1.1),tint.a);
+  var t:f32=smoothstep(fog.x,fog.y,1. / fragCoord.w);
+  color=vec4f(mix(mix(day,dark,night),sky,.81 * t),cover * (1. - t * .76));
+}`};
+
+export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","clip":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
+var<private> drape:bool;
+var<private> hasDepth:bool;
+var<private> clip:vec2f;
+var<private> vertical:vec3f;
+var<private> span:vec2f;
+var<private> shift:vec2f;
+var<private> limits:vec4f;
+var<private> origin:vec3f;
+var<private> right:vec3f;
+var<private> up:vec3f;
+var<private> forward:vec3f;
+var<private> opacity:f32;
+var<private> st:vec2f;
+var<private> color:vec4f;
+fn weight(xy:vec2f)->f32{
+  var uv:vec2f=(xy - limits.xy) / (limits.zw - limits.xy);
+  var mask:f32=sample_coverage(clamp(uv,vec2f(0.),vec2f(1.))).r;
+  var edge:vec2f=min(uv,1. - uv) * vec2f(size_coverage());
+  return smoothstep(.04,0.32,mask) * smoothstep(0.,1.,min(edge.x,edge.y));
+}
+fn fragment_main(){
+  var p:vec2f=(st - .5) * span - shift;
+  var ray:vec3f=forward + p.x * right + p.y * up;
+  var range:f32=origin.z / min(ray.z, - .001);
+  var alpha:f32=weight(origin.xy + range * ray.xy);
+  var scene:vec4f=sample_image(st);
+  var z:f32=range;
+  var paint:bool=drape && scene.a < 1.;
+  if(hasDepth && (paint || alpha < 1.)){
+    var d:f32=sample_zbuf(st).r;
+    z=clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
+    if(alpha < 1. && d < 1.){
+      alpha=max(alpha,weight(origin.xy + z * ray.xy));
+    }
+  }
+  alpha=opacity * max(alpha,1. - smoothstep(.105,.204, - ray.z));
+  if(paint){
+    var dz:f32=origin.z - z * ray.z;
+    var flatClip:vec3f=vec3f(st * 2. - 1.,1.) * z + vertical * dz;
+    var sampleAt:vec2f=.5 + .5 * flatClip.xy / flatClip.z;
+    var edge:vec2f=min(sampleAt,1. - sampleAt);
+    if(min(edge.x,edge.y) > 0. && flatClip.z > 0.){
+      var nativeLine:vec4f=sample_ink(sampleAt) * (1. - scene.a);
+      scene.rgb=scene.rgb * (1. - nativeLine.a) + nativeLine.rgb;
+    }
+  }
+  color=vec4f(scene.rgb * alpha,alpha);
+}`};
+
+export const orbit:Shading={uniforms:{"size":"vec2f","shift":"vec2f","radius":"f32","tilt":"f32","lens":"f32","night":"f32","visibility":"f32"},code:`
+var<private> size:vec2f;
+var<private> shift:vec2f;
+var<private> radius:f32;
+var<private> tilt:f32;
+var<private> lens:f32;
+var<private> night:f32;
+var<private> visibility:f32;
+var<private> st:vec2f;
+var<private> color:vec4f;
+fn seed(p:vec2f)->f32{
+  var s:vec3f=fract(vec3f(p.xyx) * vec3f(.151,.128,.244));
+  s+=dot(s,s.yzx + 33.53);
+  return fract((s.x + s.y) * s.z);
+}
+fn fragment_main(){
+  var p:vec2f=(st - .5) * size - shift;
+  var ray:vec3f=normalize(vec3f(p, - lens));
+  var center:vec3f=vec3f(0., - sin(tilt), - cos(tilt)) * radius - vec3f(0.,0.,lens);
+  var d:f32=length(cross(ray,center)) / radius;
+  var light:f32=mix(.44,.61,night);
+  var haze:vec3f=mix(vec3f(.65,.91,1.),vec3f(.152,.542,.97),night);
+  if(d > 1.){
+    var glow:f32=exp( - (d - 1.) * 23.);
+    var wide:f32=1. - smoothstep(.985,1.72,d);
+    var space:vec3f=mix(vec3f(.874,.928,.98),vec3f(.72,.858,.976),st.y);
+    var cell:vec2f=p / 12.;
+    var sparkle:f32=smoothstep(.87,1.,seed(floor(cell)));
+    var shine:f32=1. - smoothstep(.004,.07,length(fract(cell) - .21 - .58 * seed(floor(cell) + 27.)));
+    var stars:vec3f=vec3f(.021,.041,.104) + vec3f(.021,.025,.043) * st.y + vec3f(.78,.823,.91) * shine * sparkle;
+    var outside:vec3f=mix(space,stars,night);
+    outside=mix(outside,haze,.24 * wide + .34 * glow);
+    var a:f32=visibility * smoothstep(.999,1.014,d);
+    color=vec4f(outside * a,a);
+  }else {
+    var at:vec3f=ray * (dot(ray,center) - radius * sqrt(max(0.,1. - d * d))) - center;
+    var n:vec3f=normalize(at);
+    var sun:f32=dot(n,normalize(vec3f( - .62,.52,.53)));
+    var rim:f32=1. - max(0.,dot(n, - ray));
+    var shade:f32=pow(clamp((.69 - sun) * .81,0.,1.),1.48);
+    var dark:f32=light * (.85 * shade + .31 * rim);
+    var sheen:f32=(.145 - .125 * night) * smoothstep(.36,1.,sun);
+    var air:f32=pow(rim,4.) * (.76 - .09 * night);
+    var pigment:vec3f=mix(vec3f(.115,.285,.49),vec3f(.01,.037,.094),night) * dark;
+    pigment=mix(pigment,vec3f(1.,.981,.86),sheen);
+    pigment=mix(pigment,haze,air);
+    var a:f32=1. - (1. - dark) * (1. - sheen) * (1. - air);
+    color=vec4f(pigment,a) * visibility;
+  }
+}`};

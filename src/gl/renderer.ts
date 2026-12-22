@@ -1,13 +1,15 @@
-import { Camera, clamp, dot, rad, displacement } from '../camera';
+import { Camera, clamp, rad, displacement } from '../camera';
 import {Ranges,clipPlanes} from './ranges';
 import {DetailHistory} from './history';
 import {compactView} from '../quality';
 import { Mesh, STRIDE, UP } from '../mesh';
 import type { Geometry, Label } from '../mesh';
+import type * as Scene from './scene';
 import type { PageMask } from '../tiles/pages';
-import type { Quality, Vec3, Sun, MotionKey } from '../types';
+import type { Quality, Vec3, MotionKey } from '../types';
 import { objectMesh } from '../objects';
 import { reflection } from './reflection';
+import {lightMatrix} from './light';
 import { Bloom, bloomShader } from './bloom';
 import { Instances } from './instances';
 import { Cables,cableVertex,cableFragment } from './wires';
@@ -40,7 +42,7 @@ export class Program {
 
 
 let serial=0;
-export class Batch {
+export class Batch implements Scene.Batch {
   readonly id=++serial;
   readonly vao: WebGLVertexArrayObject;
   readonly count: number;
@@ -51,7 +53,7 @@ export class Batch {
   readonly clusters?:Geometry['clusters'];
   readonly groundIndices?:number;
   cover?:PageMask;
-  readonly instances:Float32Array[];
+  readonly instances:Float32Array<ArrayBuffer>[];
   readonly labels:Label[];
   readonly water:Geometry['water'];
   readonly field:Geometry['field'];
@@ -188,35 +190,11 @@ export class Target {
   }
 }
 
-function lightMatrix(point:Vec3,sun:Vec3,width:number,resolution:number) {
-  const l=Math.hypot(sun[0],sun[1]);
-  const right:Vec3=[-sun[1]/l,sun[0]/l,0];
-  const up:Vec3=[-sun[0]*sun[2]/l,-sun[1]*sun[2]/l,l];
-  const matrix=new Float32Array(16);
-  const depth=Math.max(width,1200);
-  for(let i=0;i<4;i++) {
-    matrix[4*i]=(i===3?-dot(right,point):right[i])*2/width;
-    matrix[4*i+1]=(i===3?-dot(up,point):up[i])*2/width;
-    matrix[4*i+2]=(i===3?-dot(sun,point):sun[i])*(-1.55/depth);
-  }
-  // Quantize in light space. Reusing a cache cell or moving to the next
-  // now samples the very same texels on a stationary cornice.
-  for(const i of [12,13])matrix[i]=Math.round(matrix[i]*resolution*.5)*2/resolution;
-  matrix[15]=1;
-  return matrix;
-}
-
-export interface Frame {
-  camera:Camera;
+export interface Frame extends Scene.Frame {
   batches:Batch[];
-  night:number;
-  time:number;
-  sun?:Sun;
-  aperture:number;
-  focus:number;
   output?:ImageTarget;
 }
-export class Renderer {
+export class Renderer implements Scene.Engine {
   gl:GL;
   private main:Program;
   private cast:Program;
@@ -414,7 +392,8 @@ export class Renderer {
     gl.bindVertexArray(null);
     gl.disable(gl.BLEND);
   }
-  render(frame:Frame) {
+  render(input:Scene.Frame) {
+    const frame=input as Frame;
     const gl=this.gl,{camera:c,batches,night}=frame;
     const w=frame.output?.w??this.canvas.width,h=frame.output?.h??this.canvas.height;
     const output=frame.output?.draw??null;

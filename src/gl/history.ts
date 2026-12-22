@@ -1,5 +1,6 @@
 import type {Camera} from '../camera';
 import type {Frame} from './renderer';
+import type {Frame as Scene} from './scene';
 
 type GL=WebGL2RenderingContext;
 
@@ -60,9 +61,9 @@ export function retention(progress:number,next:number) {
   return value(next)/value(progress);
 }
 
-export class DetailHistory {
-  private texture?:WebGLTexture;
-  private source?:WebGLTexture;
+/** Decides how much of the last frame stays visible while detail arrives.
+ * The drawing backends own the images. */
+export class FadeClock {
   private width=0;
   private height=0;
   private prior?:Camera;
@@ -71,18 +72,11 @@ export class DetailHistory {
   private clock=0;
   private progress=1;
   private reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
-  private capture=false;
   get active(){return this.progress<1;}
-  constructor(private gl:GL,readonly duration:number) {}
-
-  bind(uniforms:Record<string,WebGLUniformLocation>,frame:Frame,w:number,h:number,empty:WebGLTexture){
-    const gl=this.gl,{camera:c,night,batches}=frame;
-    // Units 0, 2 and 4 carry the fresh image and its two glow textures.
-    gl.activeTexture(gl.TEXTURE5);
-    gl.uniform1i(uniforms.priorImage,5);
-    gl.uniform1f(uniforms.retain,0);
-    gl.bindTexture(gl.TEXTURE_2D,empty);
-    this.capture=false;
+  constructor(readonly duration:number) {}
+  /** Undefined means that no image is worth keeping. */
+  advance(frame:Scene,w:number,h:number,ready:boolean):{retain:number;clip?:Float32Array}|undefined {
+    const {camera:c,night,batches}=frame;
     if(!this.duration||this.reduced?.matches||c.shot||!batches.length){
       this.prior=undefined;
       this.progress=1;
@@ -98,16 +92,46 @@ export class DetailHistory {
     // A series of arrivals must not keep resetting the response to zero.
     // Preserve the running slope while the visible set is in flux.
     else if(changed)this.progress=this.active?Math.min(.34,this.progress):0;
-    if(this.active&&prior&&this.source){
+    let retain=0,clip:Float32Array|undefined;
+    if(this.active&&prior&&ready){
       // A response can arrive after seconds at rest. Give it its first
       // short frame instead of charging all the waiting time to the fade.
       const advance=Math.min(changed?16.67:36,Math.max(1,dt))/this.duration;
       const next=Math.min(1,this.progress+advance);
-      const weight=retention(this.progress,next);
+      retain=retention(this.progress,next);
       this.progress=next;
-      gl.uniform1f(uniforms.retain,weight);
-      gl.uniformMatrix4fv(uniforms.priorClip,false,reprojection(c,prior));
-      gl.bindTexture(gl.TEXTURE_2D,this.source);
+      clip=reprojection(c,prior);
+    }
+    this.prior=c;this.width=w;this.height=h;
+    this.light=night;this.clock=now;
+    return {retain,clip};
+  }
+}
+
+export class DetailHistory {
+  private texture?:WebGLTexture;
+  private source?:WebGLTexture;
+  private width=0;
+  private height=0;
+  private clock:FadeClock;
+  private capture=false;
+  get active(){return this.clock.active;}
+  constructor(private gl:GL,duration:number) {this.clock=new FadeClock(duration);}
+
+  bind(uniforms:Record<string,WebGLUniformLocation>,frame:Frame,w:number,h:number,empty:WebGLTexture){
+    const gl=this.gl;
+    // Units 0, 2 and 4 carry the fresh image and its two glow textures.
+    gl.activeTexture(gl.TEXTURE5);
+    gl.uniform1i(uniforms.priorImage,5);
+    gl.uniform1f(uniforms.retain,0);
+    gl.bindTexture(gl.TEXTURE_2D,empty);
+    this.capture=false;
+    const fade=this.clock.advance(frame,w,h,!!this.source);
+    if(!fade)return;
+    if(fade.clip){
+      gl.uniform1f(uniforms.retain,fade.retain);
+      gl.uniformMatrix4fv(uniforms.priorClip,false,fade.clip);
+      gl.bindTexture(gl.TEXTURE_2D,this.source!);
     }
     if(frame.output){
       // The host already renders to alternating colour textures. Refer to
@@ -127,8 +151,7 @@ export class DetailHistory {
       }
       this.source=this.texture;
     }
-    this.prior=c;this.width=w;this.height=h;
-    this.light=night;this.clock=now;
+    this.width=w;this.height=h;
   }
   presented(){
     if(this.capture){
@@ -141,6 +164,6 @@ export class DetailHistory {
   }
   destroy(){
     if(this.texture)this.gl.deleteTexture(this.texture);
-    this.texture=undefined;this.source=undefined;this.prior=undefined;
+    this.texture=undefined;this.source=undefined;
   }
 }

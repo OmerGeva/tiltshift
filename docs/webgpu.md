@@ -1,0 +1,25 @@
+# WebGPU
+
+WebGL 2 is the default. The WebGPU renderer is experimental and optional. It draws the city and the host map on one GPU device.
+
+```js
+const map = await createMap({container: 'map', renderer: 'webgpu'})
+map.borough.backend // 'webgpu' or 'webgl2'
+```
+
+It needs the MapLibre build in [vendor/maplibre-webgpu](../vendor/maplibre-webgpu/README.md), since upstream has no WebGPU backend yet. Point the import map or bundler at `dist/maplibre-webgpu/maplibre-gl.mjs`. With the npm package, without a suitable GPU and after a lost device the map uses WebGL 2.
+
+Try it with `npm start` and `/world.html?renderer=webgpu`. The same parameter works on `/navigation.html` and `/speed.html`. The standalone scene (`BoroughMap`) has no WebGPU path.
+
+## Structure
+
+* `src/gl/scene.ts` has the interface that both renderers implement.
+* `src/gpu` has the WebGPU renderer. It ships as `dist/webgpu.js`, which only a WebGPU map downloads.
+* `src/gpu/shading.ts` is generated. Edit the GLSL in `src/gl` and run `node scripts/wgsl.mjs`. `npm test` fails while the two differ.
+* Trees, street furniture and lights are selected in a compute shader (`src/gpu/crowd.ts`). Its limits match `src/gl/instances.ts`. Change both together.
+
+## Limits
+
+The MapLibre build skips these with a console warning: terrain, hillshade, color relief, heatmaps, patterns, dashed gradients, layer opacity groups and blend modes, and debug views. BoroughKit's own styles use none of them. `getStats().triangles` leaves out instanced objects on WebGPU, because only the GPU knows their number.
+
+Run a browser test on this renderer with `RENDERER=webgpu`, for example `RENDERER=webgpu node tests/overlay.mjs`.

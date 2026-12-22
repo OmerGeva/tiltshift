@@ -2,10 +2,12 @@ import {clamp,ease,rad} from '../camera';
 import type {CustomLayerInterface,Map as Host} from 'maplibre-gl';
 import {Program} from './renderer';
 import {fullScreen} from './shaders';
+import {webgpu} from './surface';
+import type {Orbit} from '../gpu';
 
 /** Soft light on the planet plus an untextured sky. Solve in view space so
  * the transition follows pitch, asymmetric padding and the host's lens. */
-const orbit=`#version 300 es
+export const orbit=`#version 300 es
 precision highp float;
 in vec2 st;
 out vec4 color;
@@ -53,23 +55,31 @@ void main(){
 }`;
 
 export function orbitLayer(map:Host):CustomLayerInterface {
-  let shader:Program|undefined;
-  return {id:'bk-atmosphere',type:'custom',render(gl){
+  let shader:Program|undefined,gpu:Orbit|undefined;
+  return {id:'bk-atmosphere',type:'custom',onAdd(_map,_gl,...rest:unknown[]){
+    if(rest[0])void import('../gpu').then(m=>{gpu=new m.Orbit();map.triggerRepaint();});
+  },render(gl,args){
     const zoom=map.getZoom();
     if(zoom>=5.4||map.getProjection()?.type!=='globe')return;
-    shader??=new Program(gl,fullScreen,orbit);
     const canvas=map.getCanvas(),w=canvas.clientWidth,h=canvas.clientHeight;
     const radius=512*2**zoom/(2*Math.PI*Math.cos(Math.min(85.051129,Math.abs(map.getCenter().lat))*rad));
     const lens=h*.5/Math.tan(map.getVerticalFieldOfView()*.5*rad);
     const {left=0,right=0,top=0,bottom=0}=map.getPadding();
+    const host=webgpu(args),visibility=1-ease(clamp((zoom-3.35)/2.05,0,1)),shift=[(left-right)*.5,(bottom-top)*.5];
+    const tilt=map.getPitch()*rad,night=+!!map.getGlobalState()['bk-night'];
+    if(host){
+      gpu?.draw(host,{size:[w,h],shift,radius,tilt,lens,night,visibility});
+      return;
+    }
+    shader??=new Program(gl,fullScreen,orbit);
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.STENCIL_TEST);gl.disable(gl.CULL_FACE);
     gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     const u=shader.use();
-    gl.uniform1f(u.tilt,map.getPitch()*rad);
-    gl.uniform1f(u.night,+!!map.getGlobalState()['bk-night']);
+    gl.uniform1f(u.tilt,tilt);
+    gl.uniform1f(u.night,night);
     gl.uniform1f(u.radius,radius);gl.uniform1f(u.lens,lens);
-    gl.uniform1f(u.visibility,1-ease(clamp((zoom-3.35)/2.05,0,1)));
-    gl.uniform2f(u.size,w,h);gl.uniform2f(u.shift,(left-right)*.5,(bottom-top)*.5);
+    gl.uniform1f(u.visibility,visibility);
+    gl.uniform2f(u.size,w,h);gl.uniform2f(u.shift,shift[0],shift[1]);
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
-  },onRemove(){shader?.destroy();shader=undefined;}};
+  },onRemove(){shader?.destroy();gpu?.destroy();shader=gpu=undefined;}};
 }

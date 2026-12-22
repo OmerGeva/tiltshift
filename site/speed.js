@@ -46,6 +46,7 @@ function failure(error){
 async function start(){
   const opts={container:get('map'),city:'new-york',...view(path[0]),labels:!q.has('hide'),
     theme:night?'night':'day',quality:['low','high'].includes(q.get('quality'))?q.get('quality'):'auto',interactive:false}
+  if(q.has('renderer'))opts.renderer=q.get('renderer')
   const map=window.map=scene?new (await import('./boroughkit.js')).BoroughMap(opts):
     await (await import('./map.js')).createMap(opts)
   const renderer=map.borough||map

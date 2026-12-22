@@ -28,7 +28,7 @@ function pose(metres) {
   return {center:[x+Math.sin(a)*lead/84466,y+Math.cos(a)*lead/111049],
     zoom,bearing:heading+Number(p.get('offset')||0),pitch}
 }
-const map=window.map=await createMap({container:'map',tiles:'/tiles/',quality:film?'high':'auto',
+const map=window.map=await createMap({container:'map',renderer:new URLSearchParams(location.search).get('renderer')||undefined,tiles:'/tiles/',quality:film?'high':'auto',
   theme:night?'night':'day',labels:false,world:film?false:undefined,interactive:!film,
   ...pose(position),attributionControl:{customAttribution:'<a href="https://data.cityofnewyork.us/">NYC Open Data</a>'}})
 routeLayers(map)

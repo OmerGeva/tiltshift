@@ -9,7 +9,10 @@
 <link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
 <link rel="preload" href="/tiles/new-york/terrain.bkh" as="fetch" crossorigin>
 <link rel="preload" href="/tiles/new-york/overview.bka" as="fetch" crossorigin>
-<script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
+<script>
+// ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
+document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
+</script>
 <style>
 *{box-sizing:border-box}
 :root{--inset:24px;--paper:#fff;--text:#17223a;--accent:#0564e4;

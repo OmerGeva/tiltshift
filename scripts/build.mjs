@@ -8,8 +8,10 @@ const worker=await build({...common,entryPoints:['src/worker.ts'],write:false,fo
 const code=worker.outputFiles[0].text;
 await writeFile('dist/worker.js',code);
 const notice=(await readFile('node_modules/earcut/LICENSE','utf8')).trim();
-for(const [entry,file] of [['index','boroughkit'],['map','map']])
-  await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',
+// The WebGPU renderer is a file of its own. Only a map that uses it loads it.
+const gpu={name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'./webgpu.js',external:true}))};
+for(const [entry,file] of [['index','boroughkit'],['map','map'],['gpu/index','webgpu']])
+  await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',plugins:[gpu],
   define:{__WORKER__:JSON.stringify(code)},banner:{js:'/*! Earcut\n'+notice+'\n*/'}});
 await cp('site','dist',{recursive:true});
 for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
@@ -17,5 +19,7 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
 }
 await cp('node_modules/maplibre-gl/LICENSE.txt','dist/maplibre-license.txt');
+await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
+await cp('vendor/maplibre-webgpu/LICENSE.txt','dist/maplibre-webgpu/LICENSE.txt');
 const bytes=await readFile('dist/boroughkit.js');
 console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (decoder included)`);

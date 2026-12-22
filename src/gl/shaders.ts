@@ -480,7 +480,7 @@ void main() {
       st.x+=.45*mod(floor(st.y),2.)+.35*hash(vec2(floor(st.y),0.));
       vec2 uv=fract(st)-.5;
       float t=hash(floor(st));
-      float edge=length(max(abs(uv)-vec2(.411,.354),0.));
+      float edge=length(max(abs(uv)-vec2(.411,.354),vec2(0.)));
       float aa=max(.01,.525*max(width.x,width.y));
       float face=1.-smoothstep(.082-aa,.091+aa,edge);
       float fade=1.-smoothstep(.175,.746,aa);
@@ -796,7 +796,7 @@ void main(){
     lamp=vec4(1.,.669,.306,origin.z*1.97);
   }
   centre=camera*(source-eye);
-  vec2 axis=vec2((gl_VertexID&1)*2-1, (gl_VertexID&2)-1);
+  vec2 axis=vec2(float((gl_VertexID&1)*2-1),float((gl_VertexID&2)-1));
   float radius=abs(lamp.w);
   float z=max(.1,centre.z);
   vec2 size=radius*(1.+abs(centre.xy)/z)/max(.1,z-radius);
