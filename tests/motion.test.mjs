@@ -7,7 +7,7 @@ const {Camera,rad,spin}=await source('src/camera.ts')
 const {profile,Perspective,placeFlight}=await source('src/camera/perspective.ts')
 const {scenePivot,landmarkAnchor,northing,shifted}=await source('src/camera/anchor.ts')
 const {twoFingers}=await source('src/gestures.ts')
-const {RouteCamera,routeTransition}=await source('src/camera/route.ts')
+const {RouteCamera,routeTransition,routeProjector}=await source('src/camera/route.ts')
 
 const phone={width:390,height:844},desktop={width:1410,height:872}
 const city={origin:[-74,40.75],scale:[84300,111040],bounds:[-25000,-25000,25000,25000]}
@@ -140,6 +140,16 @@ test('look ahead on straight roads, see both exits on a turn, settle on arrival'
     assert.ok(Math.abs(v.pitch-last.pitch)<.28&&Math.abs(spin(v.bearing-last.bearing))<.37)
     assert.ok(Math.abs(v.zoom-last.zoom)<.003)
     last=v
+  }
+})
+
+test('flat route projection matches the follow camera and keeps distant rear points offscreen',()=>{
+  for(const frame of [phone,{width:874,height:292},desktop]){
+    const view=route.viewAt(0,frame),point=route.pointAt(0)
+    const project=routeProjector(frame,view)
+    const [x,y]=project(point),[a,b]=screen(point,view,frame)
+    near(x,a);near(y,b)
+    assert.ok(project([point[0],point[1]-.03])[1]>frame.height)
   }
 })
 

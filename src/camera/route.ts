@@ -44,9 +44,18 @@ function screenPoint(lens:Lens,point:LngLat,v:View):Point {
   const y=(northing(point[1])-northing(v.center[1]))*k;
   const a=v.bearing*rad,b=v.pitch*rad;
   const forward=Math.sin(a)*x+Math.cos(a)*y;
-  const scale=lens.focal/(lens.focal+forward*Math.sin(b));
+  // Clamp points behind the eye to the near plane. Otherwise a street
+  // behind a pitched camera can be mirrored back onto the screen.
+  const scale=lens.focal/Math.max(.05*lens.focal,lens.focal+forward*Math.sin(b));
   return [lens.origin[0]+scale*(x*Math.cos(a)-y*Math.sin(a)),
     lens.origin[1]-scale*forward*Math.cos(b)];
+}
+
+/** Draw a flat route before a host map or elevation field is available.
+ * Use the same lens and projection as the camera transition. */
+export function routeProjector(frame:RouteFrame,view:View){
+  const {lens}=viewport(frame);
+  return (point:LngLat)=>screenPoint(lens,point,view);
 }
 
 /** Keep a visible fix on a direct screen path. Level the camera before
