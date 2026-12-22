@@ -68,6 +68,13 @@ def provenance(folder):
     return doc
 
 
+def validate_item(item):
+    if not item["name"].strip() or not 0<item["zoom"]<=26 or not 0<=item["pitch"]<90:
+        raise ValueError("Check name, zoom and pitch")
+    if not all(math.isfinite(n) for n in [*item["center"],item["bearing"],item["altitude"]]):
+        raise ValueError("All camera coordinates must be finite")
+
+
 def compile_one(city,obj,directory):
     from landmarks import one, recipe
     src=city.path/"landmarks"/obj
@@ -80,10 +87,7 @@ def compile_one(city,obj,directory):
     city.out=directory/city.id
     city.out.mkdir(parents=True,exist_ok=True)
     item=one(city,path)
-    if not item["name"].strip() or not 0<item["zoom"]<=26 or not 0<=item["pitch"]<90:
-        raise ValueError("Check name, zoom and pitch")
-    if not all(math.isfinite(n) for n in [*item["center"],item["bearing"],item["altitude"]]):
-        raise ValueError("All camera coordinates must be finite")
+    validate_item(item)
     data["landmarks"]=[m for m in data["landmarks"] if m["id"]!=obj]+[item]
     data["landmarks"].sort(key=lambda m:(m["order"],m["id"]))
     write(city.out/"city.json",data)

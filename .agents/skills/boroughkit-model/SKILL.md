@@ -5,7 +5,7 @@ description: Add or refine a building, landmark, park, bridge, sculpture, vehicl
 
 # Build a BoroughKit object
 
-Work from the root of a BoroughKit checkout. A contribution lives in **one folder** at `cities/<city>/landmarks/<id>/`. Give independent contributors separate checkouts or worktrees and nonoverlapping object IDs. Find the existing folder before creating a new one. The name shown on the map is independent of the lowercase slug.
+Work from the root of a BoroughKit checkout. A contribution lives in **one folder** at `cities/<city>/landmarks/<id>/`. Give independent contributors separate checkouts or worktrees and nonoverlapping object IDs. If you have no assigned checkout, run `npm run work -- start object/CITY/ID TASK --install` at the root and move to the printed directory. See [parallel development](../../../docs/parallel.md). Find the existing folder before creating a new one. The name shown on the map is independent of the lowercase slug.
 
 ## Establish the site
 
@@ -37,4 +37,4 @@ npm run model -- preview CITY ID
 
 `check` reports compressed bytes and triangles. `shots` uses the installed Playwright browser. Inspect the four PNGs in `.cache/models/CITY/ID/shots/`. The preview runs on its own loopback port. Rerun `check` and reload after changes. Check lit windows, nearby occlusion, placement, detail transitions and any motion. Stop the temporary server after use unless the user wants it left up.
 
-Deliver the object folder, source terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, generated previews and downloaded references stay out of an object-only change. Integration rebuilds shared outputs separately. If the skill was installed globally, use `docs/objects.md` in the active checkout.
+On a task branch, run `npm run work -- check` before handoff. Deliver the object folder, source terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, generated previews and downloaded references stay out of an object-only change. Integration rebuilds shared outputs separately. If the skill was installed globally, use `docs/objects.md` in the active checkout.

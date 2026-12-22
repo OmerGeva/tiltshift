@@ -17,4 +17,4 @@ map.borough.setTheme('night')
 
 The result is a MapLibre map. The world style uses an external tile service by default. Set `world: false` for the included overview and city packs.
 
-[Make an object](docs/objects.md) · [Modeling skill](.agents/skills/boroughkit-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)
+[Work in parallel](docs/parallel.md) · [Make an object](docs/objects.md) · [Modeling skill](.agents/skills/boroughkit-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)
