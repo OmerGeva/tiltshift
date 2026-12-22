@@ -37,6 +37,39 @@ function aim(lens:Lens,ll:LngLat,point:Point,zoom:number,pitch:number,bearing:nu
   return {center:shifted(ll,zoom,-x,-y),zoom,pitch,bearing,altitude:0};
 }
 
+/** Resolve the screen point for a ground fix in an arbitrary camera. */
+function screenPoint(lens:Lens,point:LngLat,v:View):Point {
+  const k=512*2**v.zoom/(2*Math.PI);
+  const x=spin(point[0]-v.center[0])*rad*k;
+  const y=(northing(point[1])-northing(v.center[1]))*k;
+  const a=v.bearing*rad,b=v.pitch*rad;
+  const forward=Math.sin(a)*x+Math.cos(a)*y;
+  const scale=lens.focal/(lens.focal+forward*Math.sin(b));
+  return [lens.origin[0]+scale*(x*Math.cos(a)-y*Math.sin(a)),
+    lens.origin[1]-scale*forward*Math.cos(b)];
+}
+
+/** Keep a visible fix on a direct screen path. Level the camera before
+ * turning across tall street walls. On the way back, align with the street
+ * before descending. Only use this local construction for visible fixes. */
+export function routeTransition(lens:Lens,from:View,to:View,point:LngLat,outward:boolean) {
+  if(from.zoom<8||to.zoom<8||from.altitude)return;
+  const [x,y]=screenPoint(lens,point,from);
+  if(!(x>=0&&y>=0&&x<=lens.width&&y<=lens.height))return;
+  let turn=spin(to.bearing-from.bearing);
+  return (t:number,next:View,fix:LngLat):View=>{
+    if(t<=0)return from;
+    if(t>=1)return next;
+    // Hold the direction of rotation if the moving target crosses south.
+    turn+=spin(next.bearing-from.bearing-turn);
+    const phase=(a:number,b:number)=>outward?ramp(a,b,t):1-ramp(a,b,1-t);
+    const end=screenPoint(lens,fix,next),pan=ramp(0,1,t);
+    return aim(lens,fix,[mix(x,end[0],pan),mix(y,end[1],pan)],
+      mix(from.zoom,next.zoom,phase(0,.9)),mix(from.pitch,next.pitch,phase(0,.48)),
+      from.bearing+turn*phase(.125,1));
+  };
+}
+
 /** A distance-indexed camera for a supplied route polyline. No clock,
  * requests or map mutations. Seeking and live playback use identical math. */
 export class RouteCamera {

@@ -6,7 +6,7 @@ const {Camera,rad,spin}=await source('src/camera.ts')
 const {profile,Perspective,placeFlight}=await source('src/camera/perspective.ts')
 const {scenePivot,landmarkAnchor,northing,shifted}=await source('src/camera/anchor.ts')
 const {twoFingers}=await source('src/gestures.ts')
-const {RouteCamera}=await source('src/camera/route.ts')
+const {RouteCamera,routeTransition}=await source('src/camera/route.ts')
 
 const phone={width:390,height:844},desktop={width:1410,height:872}
 const city={origin:[-74,40.75],scale:[84300,111040],bounds:[-25000,-25000,25000,25000]}
@@ -157,6 +157,34 @@ test('route overview fits narrow, wide and asymmetric frames, including the date
       }
     }
   }
+})
+
+test('a route switch keeps the fix on a direct screen path and takes the same path back',()=>{
+  const lens={...phone,focal:1333,origin:[168,360]}
+  const frame={...lens,padding}
+  for(const d of [0,turn-21,turn,turn+89,route.length]){
+    const point=route.pointAt(d),from=route.viewAt(d,frame),to=route.overview(frame)
+    const a=screen(point,from,frame),b=screen(point,to,frame)
+    const out=routeTransition(lens,from,to,point,true)
+    const back=routeTransition(lens,to,from,point,false)
+    assert.deepEqual(out(0,to,point),from)
+    assert.deepEqual(out(1,to,point),to)
+    for(let i=0;i<=100;i++){
+      const t=i/100,u=t*t*(3-2*t)
+      const v=out(t,to,point),w=back(1-t,from,point)
+      const [x,y]=screen(point,v,frame)
+      near(x,a[0]+u*(b[0]-a[0]),.001)
+      near(y,a[1]+u*(b[1]-a[1]),.001)
+      near(v.pitch,w.pitch);near(v.zoom,w.zoom);near(spin(v.bearing-w.bearing),0)
+    }
+  }
+  const wide=route.overview(frame),point=route.pointAt(0)
+  const before={...route.viewAt(0,frame),bearing:179}
+  const path=routeTransition(lens,wide,before,point,false)
+  const a=path(.45,before,point)
+  const b=path(.46,{...before,bearing:-179},point)
+  assert.ok(Math.abs(spin(b.bearing-a.bearing))<6)
+  assert.equal(routeTransition(lens,wide,before,[11,48],false),undefined)
 })
 
 test('invalid routes and empty safe areas reject before changing a host',()=>{

@@ -44,7 +44,7 @@ function guide(map, coordinates) {
 ```
 
 - `RouteCamera` is the geometry only. Use `distanceAt(index)` for an original vertex, `pointAt` and `bearingAt` for the arrow, and `viewAt` or `overview` for a camera pose. Input coordinates should trace the road. Consecutive duplicate points are fine.
-- `RouteFollower` looks further ahead at speed. It opens up a bend before the car turns and leaves space for the exit. At arrival the car moves towards the centre. It emits `modechange` on entry into `follow`, `free` or `overview`. A drag or scroll releases the camera. Keep sending progress in every mode. Recentring tracks the moving car during the transition.
+- `RouteFollower` looks further ahead at speed. It opens up a bend before the car turns and leaves space for the exit. At arrival the car moves towards the centre. It emits `modechange` on entry into `follow`, `free` or `overview`. A drag or scroll releases the camera. Keep sending progress in every mode. Recentring tracks the moving car during the transition. When the car is on screen, the camera levels out before rotating and keeps the car on a direct screen path. `overview({duration: 0})` skips the flight. Read `transitioning` while a flight is in progress.
 - Add the usual GeoJSON source and line layers to MapLibre. Pass their IDs in paint order to `map.borough.drape(['rim', 'edge', 'path'])` to place them below buildings. See [the replay](../../site/navigation.js) for line progress, themes and a complete example.
 
 ## Position and width

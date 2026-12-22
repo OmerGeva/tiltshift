@@ -4,7 +4,7 @@ import type {Animation,View} from '../types';
 import {metresPerPixel} from './anchor';
 import {lens,current} from './host';
 import {placeFlight} from './perspective';
-import type {RouteCamera,RouteFrame,FollowFrame} from './route';
+import {routeTransition,type RouteCamera,type RouteFrame,type FollowFrame} from './route';
 
 export type FollowMode='follow'|'overview'|'free';
 export type FollowOptions=Omit<FollowFrame,keyof RouteFrame>&Pick<RouteFrame,'padding'>&{
@@ -32,6 +32,7 @@ export class RouteFollower extends EventTarget {
   }
 
   get mode(){return this.state;}
+  get transitioning(){return !!this.frame;}
 
   /** Call with distance along the supplied geometry, even in free mode. */
   update(metres:number,options?:FollowOptions){
@@ -87,10 +88,13 @@ export class RouteFollower extends EventTarget {
     const origin=this.map.getCenter();
     const span=Math.max(this.screen.width,this.screen.height)*mpp;
     const travel=origin.distanceTo(LngLat.convert(to.center))/span;
-    const duration=animation.duration??clamp(500+200*Math.log2(1+travel)+65*Math.abs(to.zoom-from.zoom),520,2000);
+    const run=500+200*Math.log2(1+travel)+65*Math.abs(to.zoom-from.zoom);
+    const rotate=110+8.1*Math.abs(spin(to.bearing-from.bearing));
+    const duration=animation.duration??clamp(Math.max(run,rotate),520,2000);
     if(!(duration>0&&Number.isFinite(duration))||(!animation.essential&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
       this.apply(to);return this;
     }
+    const direct=routeTransition(this.screen,from,to,this.route.pointAt(this.metres),mode==='overview');
     // Re-evaluate the destination as the vehicle moves. A fixed easeTo
     // would land several metres behind it, then snap on the next update.
     const step=(now:number)=>{
@@ -98,9 +102,10 @@ export class RouteFollower extends EventTarget {
       if(!next){this.frame=0;return;}
       next.center[0]=from.center[0]+spin(next.center[0]-from.center[0]);
       const t=clamp((now-start)/duration,0,1);
-      const path=placeFlight(this.screen,from,next,origin.distanceTo(LngLat.convert(next.center)),mpp);
+      const view=direct?direct(t,next,this.route.pointAt(this.metres)):
+        placeFlight(this.screen,from,next,origin.distanceTo(LngLat.convert(next.center)),mpp)(t);
       this.frame=t<1?requestAnimationFrame(step):0;
-      this.apply(path(t));
+      this.apply(view);
     };
     this.frame=requestAnimationFrame(step);
     return this;
