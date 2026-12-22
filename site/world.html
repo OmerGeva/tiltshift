@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>BoroughKit · MapLibre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="./maplibre-gl.css">
+<link rel="icon" href="/mark.svg">
+<style>html,body,#map{height:100%;margin:0}body{background:#c8e9f6}</style>
+<div id="map"></div>
+<script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
+<script type="module">
+import {createMap} from './map.js'
+import * as library from 'maplibre-gl'
+const params=new URLSearchParams(location.search)
+window.lib=library
+const options={container:'map',theme:params.get('theme')||'day',city:params.get('city')||undefined,
+  place:params.get('place')||undefined,labels:!params.has('hide'),world:params.has('local')?false:undefined,
+  onError:e=>console.error(e.message)}
+if(params.has('view')){
+  const [x,y,zoom,pitch=0,bearing=0,elevation=0]=params.get('view').split(',').map(Number)
+  Object.assign(options,{center:[x,y],zoom,pitch,bearing,elevation})
+}
+const m=window.map=await createMap(options)
+m.on('error',e=>console.error(e.error?.message||e))
+m.addControl(new library.NavigationControl({visualizePitch:true}))
+</script></html>

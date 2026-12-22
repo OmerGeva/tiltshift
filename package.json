@@ -1,0 +1,62 @@
+{
+  "name": "boroughkit",
+  "version": "0.1.0",
+  "description": "Small, self-hosted 3D maps for the web and iOS",
+  "license": "MIT",
+  "repository": "github:sridvijay/boroughkit",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/map.js",
+  "types": "./dist/types/map.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/map.d.ts",
+      "import": "./dist/map.js"
+    },
+    "./worker.js": "./dist/worker.js",
+    "./scene": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/boroughkit.js"
+    }
+  },
+  "files": [
+    "dist/map.js",
+    "dist/boroughkit.js",
+    "dist/worker.js",
+    "dist/types",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc --emitDeclarationOnly",
+    "start": "npm run build && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "model": "node scripts/model.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "bench": "node tests/bench.mjs",
+    "prepack": "npm run build",
+    "test:tiles": "node tests/tiles.mjs",
+    "test:views": "node tests/views.mjs",
+    "test:drive": "node tests/drive.mjs && node tests/overlay.mjs"
+  },
+  "engines": {
+    "node": ">=22.16"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "earcut": "3.2.5",
+    "esbuild": "0.28.2",
+    "maplibre-gl": "6.22.0",
+    "pbf": "5.2.1",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "maplibre-gl": "^6.22.0"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
+  }
+}

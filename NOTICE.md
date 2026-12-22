@@ -1,0 +1,47 @@
+# Sources and credits
+
+[MIT](LICENSE) covers the SDK, compiler, original art and documentation, and the contributors' rights in the generated packs. It does not change third-party rights or remove source credits. Use the [source list](docs/sources.md), the per-object `sources.json` files and the visible credits together. The cities and agencies do not endorse this project.
+
+## Bundled maps
+
+The example packs use government data and original geometry. Their build does not need a commercial map subscription or an OpenStreetMap extract. Public-domain inputs, local open data terms and third-party notices remain separate from MIT.
+
+* **World overview** · Made with [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain.
+* **Regional context** · [U.S. Census Bureau TIGER/Line 2025](https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html), public data for roads, rail, water and parks.
+* **Relief** · [USGS 3D Elevation Program](https://www.usgs.gov/3d-elevation-program/about-3dep-products-services), [1/3 arc-second elevation models](https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3), sampled into a coarser local grid.
+* **Roof estimates and canopy** · [USGS 3DEP public point clouds](https://registry.opendata.aws/usgs-lidar/) sampled from NY_NewYorkCity, MA_CentralEastern_1_2021 and CA_SanFrancisco_1_B23. BoroughKit fits roof shapes to subsets of laser returns and estimates additional Boston canopies. The USGS does not provide these fitted models.
+* **Bridge decks and local terrain** · [2017 NYC Topobathymetric LiDAR via NOAA](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html) in New York ([survey report](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/supplemental/New_York_City_2017_Topobathymetric_LiDAR_Report_FINAL.pdf)) and the USGS surveys above in Boston and San Francisco. Deck elevations are fitted along mapped roads. The New York survey also supplies ground and lake elevations around Central Park. We also consulted [MassGIS 2025 imagery](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) for visual checks in Boston.
+* **New York City** · [Building footprints](https://data.cityofnewyork.us/d/5zhs-2jue), [3-D Building Model](https://data.cityofnewyork.us/d/tnru-abg2), [PLUTO](https://data.cityofnewyork.us/d/64uk-42ks), [Forestry tree points](https://data.cityofnewyork.us/d/hn5i-inap), [2017 six-inch land cover](https://data.cityofnewyork.us/d/he6d-2qns), [Sidewalks](https://data.cityofnewyork.us/d/52n9-sdep), [Planimetric Roadbed](https://data.cityofnewyork.us/d/i36f-5ih7), [Medians](https://data.cityofnewyork.us/d/ees7-4ufv), [Cooling Towers](https://data.cityofnewyork.us/d/x748-37q7) and [Drinking Water Tank Inspection Results](https://data.cityofnewyork.us/d/gjm4-k24g) via [NYC Open Data](https://opendata.cityofnewyork.us/). We also used [NYC OTI 2024 orthophotography](https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer) for visual checks. See [NYC terms](https://www.nyc.gov/home/terms-of-use.page).
+* **Boston** · City of Boston Planning Department [3D Smart Model](https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download), June 2026 OBJ collection and planimetric DXF sheets, Parks and Recreation [tree inventory](https://data.boston.gov/dataset/bprd-trees) and Public Works [streetlight locations](https://data.boston.gov/dataset/streetlight-locations) via Analyze Boston, under [PDDL](https://opendatacommons.org/licenses/pddl/1-0/).
+* **San Francisco** · [Building footprints](https://data.sf.gov/d/ynuv-fyni) and [Street Tree List](https://data.sf.gov/d/tkzw-k3nq) via [DataSF](https://data.sf.gov/).
+
+* **Massachusetts** · [MassGIS building structures](https://www.mass.gov/info-details/massgis-data-building-structures-2-d). Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS. See [MassGIS terms](https://www.mass.gov/info-details/about-massgis).
+* **Other municipal tables** · See [the complete table list](docs/sources.md) and [compiler/sources.py](compiler/sources.py) for the selected fields and download paths.
+
+Some surveys predate redevelopment. Heights, terrain, canopies, colors, lights and facade details are generalized or inferred. This is an illustrated map, unsuitable for surveying or safety decisions.
+
+## Network layers
+
+The world example can request live [OpenFreeMap](https://openfreemap.org/) tiles, including [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Those tiles are outside this repository. The OSM database is licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution and check database obligations before distributing extracts or changes. See the [attribution guidance](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines). The OpenMapTiles schema and design have [their own attribution terms](https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md). Set `world: false` to disable the default network source or use a provider for which you have rights.
+
+MapLibre GL JS is a separate, optional peer under [BSD-3-Clause](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt). The demo copies the package's notice to `dist/maplibre-license.txt`. Keep notices with redistributions. The standalone city scene does not load MapLibre.
+
+## Triangulation
+
+The web bundle includes [Earcut](https://github.com/mapbox/earcut). Its notice follows.
+
+ISC License
+
+Copyright (c) 2026, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.

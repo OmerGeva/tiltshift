@@ -1,0 +1,149 @@
+/** Geographic coordinates are always longitude first, in degrees. */
+export type LngLat = [longitude: number, latitude: number];
+export type Point = [x: number, y: number];
+export type Vec3 = [x: number, y: number, z: number];
+/** Seconds and translation in metres along the east, north and up axes. */
+export type MotionKey = [time: number, east: number, north: number, up: number];
+/** Direction toward the key light. Both angles are in degrees. */
+export type Sun = [bearing:number, elevation:number];
+/** A photographic viewpoint. Coordinates are [longitude, latitude, height in metres].
+ * Both heights are above local ground unless the city datum is requested. */
+export interface Shot {
+  eye: Vec3;
+  target: Vec3;
+  datum?: 'ground' | 'city';
+  /** Vertical angle in degrees, from 4 to 110. Defaults to 35. */
+  fieldOfView?: number;
+  /** Atmospheric range in metres, from 100 to 30000. Longer views stream more tiles. */
+  visibility?: number;
+}
+export interface Lighting {
+  /** Clockwise from north, then degrees above the horizon. */
+  sun?:Sun;
+  /** Seconds used by ripples, fountains and other procedural materials. */
+  time?:number;
+  /** Blur strength at 1080p. Zero keeps all distances sharp. */
+  aperture?:number;
+  /** Focal distance as a multiple of camera-to-target distance. */
+  focus?:number;
+}
+export type Theme = 'day' | 'night';
+export type Quality = 'auto' | 'low' | 'high';
+export interface View {
+  center: LngLat;
+  /** Web Mercator zoom convention with 512px tiles. */
+  zoom: number;
+  /** Clockwise degrees from north. */
+  bearing: number;
+  /** Degrees from overhead. */
+  pitch: number;
+  /** Camera target above the street, in metres. */
+  altitude: number;
+}
+export interface Landmark extends View {
+  id: string;
+  name: string;
+  group: string;
+  position: Vec3;
+  /** Optional time-keyed translation for a rigid model. */
+  motion?: MotionKey[];
+  radius: number;
+  height: number;
+  file: string;
+  masks: Mask[];
+  /** Optional ground selection polygon in city metres. */
+  area?: Point[];
+  /** Optional label anchor. The default is above the model origin. */
+  anchor?: Vec3;
+  /** Survey road segments whose decks are supplied by this model. */
+  replaceWays?: number[];
+  reflect?: [Point,Point][];
+  /** Height range of the part of the facade which acts as a mirror. */
+  reflectRange?: [number,number];
+  frame?: number;
+  overview?: string;
+  detail?: number;
+  /** A lower value is shown first in the sample explorer. */
+  order?: number;
+}
+export interface Mask {
+  ring: Point[];
+  layers: ('building' | 'tree' | 'furniture' | 'cut' | 'road' | 'shell' | 'overpass' | 'outline')[];
+}
+export interface CityManifest {
+  version: number;
+  /** Two bytes per finest tile, in row-major order. */
+  ceilings?: string;
+  /** Presence and terrain ceiling of optional street overlays. */
+  pavement?: string;
+  terrain?: string;
+  /** Small permanent 3D underlay used during navigation. */
+  overview?: string;
+  relief?: import('./terrain').Relief;
+  id: string;
+  name: string;
+  origin: LngLat;
+  scale: Point;
+  bounds: [number, number, number, number];
+  home: View;
+  landmarks: Landmark[];
+  attribution: {name: string; href: string}[];
+}
+export interface Animation {
+  /** Milliseconds. Zero jumps immediately. */
+  duration?: number;
+  /** Preserve motion even when the OS requests reduced motion. */
+  essential?: boolean;
+}
+export interface Destination extends Partial<View> {
+  /** Frame a landmark for the size of the container, before any camera overrides. */
+  place?: string;
+}
+export interface MapOptions extends Destination {
+  container: HTMLElement | string;
+  /** Folder name inside the tile root. */
+  city?: string;
+  /** Base URL, e.g. "/tiles/". No service token is needed. */
+  tiles?: string;
+  theme?: Theme;
+  quality?: Quality;
+  sun?: Sun;
+  labels?: boolean;
+  terrain?: boolean;
+  /** Fetch measured sidewalk and lane markings at street scale. */
+  streetDetail?: boolean;
+  interactive?: boolean;
+  /** Maximum render scale. Defaults to 2 on high-density screens. */
+  pixelRatio?: number;
+  /** Use a same-origin worker instead of a blob on strict CSP sites. */
+  workerURL?: string | URL;
+  /** Supply a custom accessible name for the interactive surface. */
+  ariaLabel?: string;
+}
+export interface Stats {
+  city: string;
+  frames: number;
+  activeTiles: number;
+  /** Visible base tiles, excluding models and street overlays. */
+  groundTiles: number;
+  /** Whether the resident overview was needed to cover pending tiles. */
+  overview:boolean;
+  /** Regions of the current view waiting for a detailed or parent tile. */
+  refining:number;
+  triangles: number;
+  drawCalls: number;
+  bytes: number;
+  pending: number;
+  errors: number;
+  residentBytes: number;
+  renderScale: number;
+}
+export type Events = {
+  load: CityManifest;
+  move: View;
+  moveend: View;
+  theme: Theme;
+  idle: Stats;
+  error: Error;
+  click: { point: Point; lngLat: LngLat; landmark?: Landmark };
+};

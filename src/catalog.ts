@@ -1,0 +1,108 @@
+import {rad,spin} from './camera';
+import {parseRelief} from './terrain';
+import type {Map as Host} from 'maplibre-gl';
+import type {CityManifest,Landmark,LngLat,Point,View} from './types';
+
+export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
+export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'> {
+  places:Place[];
+  coverage:{width:number;height:number;values:string};
+}
+export interface Catalog {version:1; cities:Region[]}
+export const rootURL=(base='/tiles/')=>base.replace(/\/?$/,'/');
+
+async function get(path:string,signal?:AbortSignal) {
+  const response=await fetch(path,{signal});
+  if(!response.ok)throw Error(path+' returned HTTP '+response.status);
+  return response;
+}
+
+export async function loadCatalog(root?:string,signal?:AbortSignal):Promise<Catalog> {
+  const doc:Catalog=await (await get(rootURL(root)+'catalog.json',signal)).json();
+  if(doc.version!==1||!Array.isArray(doc.cities))throw Error('Unsupported city catalog');
+  for(const c of doc.cities){
+    const {width,height,values}=c.coverage;
+    if(!/^[a-z0-9-]+$/.test(c.id)||atob(values).length!==width*height)
+      throw Error('Invalid region '+c.id);
+  }
+  return doc;
+}
+
+export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean) {
+  const root=base+region.id+'/';
+  const binary=async(file?:string)=>file?(await get(root+file,signal)).arrayBuffer():undefined;
+  const [city,overview,heights]:[CityManifest,ArrayBuffer|undefined,ArrayBuffer|undefined]=await Promise.all([
+    get(root+'city.json',signal).then(r=>r.json()),binary(region.overview),binary(terrain?region.terrain:undefined)
+  ]);
+  if(city.version!==1||city.id!==region.id)throw Error('Unsupported city manifest');
+  if(heights){
+    const raw=new Uint8Array(heights)[0]===31?
+      await new Response(new Blob([heights]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():heights;
+    city.relief=parseRelief(raw);
+  }
+  if(!streetDetail)city.pavement=undefined;
+  return {root,city,overview,bytes:heights?.byteLength??0};
+}
+
+const fields=new WeakMap<Region,Uint8Array<ArrayBuffer>>();
+export function field(r:Region){
+  if(!fields.has(r))fields.set(r,Uint8Array.from(atob(r.coverage.values),v=>v.charCodeAt(0)));
+  return fields.get(r)!;
+}
+export function sample(r:Region,x:number,y:number) {
+  const [w,s,e,n]=r.bounds;
+  if(x<w||y<s||x>=e||y>=n)return 0;
+  const {width,height}=r.coverage;
+  return field(r)[Math.floor((y-s)/(n-s)*height)*width+Math.floor((x-w)/(e-w)*width)];
+}
+
+export function local(r:Region,p:LngLat):Point {
+  return [spin(p[0]-r.origin[0])*r.scale[0],(p[1]-r.origin[1])*r.scale[1]];
+}
+
+/** A very small directory lets us reject a city before requesting any of it.
+ * Check the whole frustum, so the opposite bank can enter first during a pan. */
+export function survey(map:Host,cities:Region[]) {
+  const zoom=map.getZoom();
+  if(zoom<=9.85||Math.abs(map.getRoll())>.001)return;
+  const ll=map.getCenter().toArray();
+  const canvas=map.getCanvas();
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const reach=Math.min(100000,Math.hypot(w,h)*40075016.69*Math.cos(ll[1]*rad)/512/2**zoom*6);
+  let probes:LngLat[]|undefined;
+  for(const r of cities) {
+    const [x,y]=local(r,ll),[l,b,u,t]=r.bounds;
+    if(x<l-reach||y<b-reach||x>u+reach||y>t+reach)continue;
+    if(!probes){
+      probes=[];
+      for(const j of [0,.5,1])for(const i of [0,.5,1])probes.push(map.unproject([i*w,j*h]).toArray());
+    }
+    let min=255,max=0;
+    for(const p of probes){
+      const v=sample(r,...local(r,p));
+      min=Math.min(v,min);max=Math.max(v,max);
+    }
+    if(max>0)return {region:r,full:min===255&&zoom>=11.7};
+  }
+}
+
+/** Aim through the landmark down to the street plane. This preserves the
+ * shot's eye position and field of view, while MapLibre markers, zoom
+ * anchors and route lines all keep using their native zero-height plane. */
+export function streetView(view:View,region:Region,focal:number):View {
+  if(!view.altitude)return view;
+  const {center,pitch,bearing,altitude}=view;
+  const angle=bearing*rad;
+  const mpp=40075016.68558*Math.cos(region.origin[1]*rad)/512/2**view.zoom;
+  const horizontal=altitude*Math.tan(pitch*rad);
+  const lon=center[0]+horizontal*Math.sin(angle)/region.scale[0];
+  const lat=center[1]+horizontal*Math.cos(angle)/region.scale[1];
+  const zoom=view.zoom-Math.log2(1+altitude/(Math.cos(pitch*rad)*mpp*focal));
+  return {center:[lon,lat],pitch,bearing,altitude:0,zoom};
+}
+
+export function pose(model:Place,width:number,height:number):View {
+  const {center,pitch,bearing,altitude}=model;
+  return {center:[...center],pitch,bearing,altitude,zoom:model.zoom+Math.log2(
+    Math.max(.01,Math.min(height/700,width/(model.frame??720))))};
+}

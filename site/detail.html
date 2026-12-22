@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122034">
+<link rel="icon" href="./mark.svg">
+<title>Edge · BoroughKit</title>
+<style>
+  *{box-sizing:border-box}
+  body{font:550 14px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#fff;background:#122034;margin:0}
+  #scene{height:100dvh;touch-action:pan-y pinch-zoom}
+  header a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;border:0;padding:0;background:transparent;min-width:44px;min-height:44px}
+  header a:focus-visible,button:focus-visible{outline:3px solid #ff955d;outline-offset:2px}
+  header a:hover,button:hover{background:#ffffff21}
+  svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+  .bar{position:absolute;display:flex;align-items:center;gap:10px;user-select:none;-webkit-user-select:none}
+  .glass{background:rgba(23,33,49,.72);border:1px solid #ffffff40;border-radius:40px;box-shadow:0 5px 24px #1b233223;
+    backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+  header{top:calc(16px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));right:calc(16px + env(safe-area-inset-right));justify-content:space-between}
+  header a{gap:7px;padding:0 18px 0 11px}
+  header a svg{width:17px}
+  nav{bottom:calc(34px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:4px}
+  nav button{border-radius:100%}
+  nav div{min-width:154px;text-align:center}
+  nav small{font-size:10px;font-weight:600;letter-spacing:.18em;color:#d8dee9;font-variant-numeric:tabular-nums}
+  output{font-size:15px;display:block;letter-spacing:-.015em;margin-top:2px}
+  .night #moon,body:not(.night) #sunlight{display:none}
+  #loading{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;background:#122034;transition:opacity .23s}
+  #loading[hidden]{opacity:0}
+  @media(prefers-reduced-motion:reduce){#loading{transition:none}}
+</style>
+<main id="scene" aria-label="Architectural study of Edge in Hudson Yards"></main>
+<div id="loading" role="status">Edge · New York</div>
+<header class="bar">
+<a class="glass" href="./?place=edge&city=new-york"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hudson Yards</a>
+<button class="glass" id="light" aria-label="Night view" aria-pressed="false">
+<svg id="moon" viewBox="0 0 24 24"><path d="M20.7 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.7 14Z"/></svg>
+<svg id="sunlight" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
+</header>
+<nav class="bar glass" aria-label="Edge perspectives">
+<button id="prev" aria-label="Previous view"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<div><small id="frame"></small><output id="caption" aria-live="polite"></output></div>
+<button id="next" aria-label="Next view"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+<script type="module">
+import {BoroughMap} from './boroughkit.js'
+import {portraits} from './portraits.js'
+const views=portraits.edge, url=new URL(location.href)
+let index=Math.max(0,views.findIndex(v=>v.id===url.searchParams.get('view')))
+let night=url.searchParams.get('theme')==='night'
+const get=id=>document.getElementById(id)
+const map=window.map=new BoroughMap({container:'#scene',quality:'high',theme:night?'night':'day',place:'edge',labels:false,interactive:false})
+await map.ready
+function show(i){
+  index=(i+views.length)%views.length
+  const v=views[index],aspect=innerWidth/innerHeight
+  const [eye,target,fov]=aspect>.93?v.wide:v.tall
+  const fieldOfView=Math.min(103,Math.max(12,fov*(aspect>.93?Math.min(1.32,Math.max(.86,1.47/aspect)):Math.min(1.19,.478/aspect+.08))))
+  document.body.classList.toggle('night',night)
+  get('light').setAttribute('aria-pressed',String(night))
+  get('caption').textContent=v.name
+  get('frame').textContent='EDGE   '+String(index+1).padStart(2,'0')+' / '+String(views.length).padStart(2,'0')
+  map.lookAt({eye,target,fieldOfView,datum:'city',visibility:4400}).setLight(night?.974:v.night,{sun:v.sun})
+  url.searchParams.set('view',v.id)
+  url.searchParams.set('theme',night?'night':'day')
+  document.querySelector('header a').href='./?city=new-york&place=edge&theme='+(night?'night':'day')
+  if(location.href!==url.href)history.replaceState(null,'',url)
+}
+get('prev').onclick=()=>show(index-1)
+get('next').onclick=()=>show(index+1)
+get('light').onclick=()=>{night=!night;show(index)}
+let down
+get('scene').onpointerdown=e=>{down=e.clientX}
+get('scene').onpointerup=e=>{if(Math.abs(down-e.clientX)>35)show(index+Math.sign(down-e.clientX));down=undefined}
+get('scene').onpointercancel=()=>{down=undefined}
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}
+})
+addEventListener('resize',()=>show(index))
+show(index)
+Promise.race([map.whenIdle(),new Promise(r=>setTimeout(r,1250))]).then(()=>get('loading').hidden=true)
+</script>
+</html>

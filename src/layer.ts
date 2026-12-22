@@ -1,0 +1,338 @@
+import {Anchors,type AnchorOptions} from './anchors';
+import {Surface} from './gl/surface';
+import type {CustomLayerInterface,Map as Host,Marker} from 'maplibre-gl';
+import {Camera,clamp,displacement,ease,mix,rad,toGeo,toLocal} from './camera';
+import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region} from './catalog';
+import {begin,end,Composite} from './gl/composite';
+import {Renderer,type Batch} from './gl/renderer';
+import {Labels} from './labels';
+import {pick} from './pick';
+import {Stream} from './stream';
+import {groundAt} from './terrain';
+import type {Animation,Landmark,LngLat,MapOptions,Point,Stats,Theme,View} from './types';
+
+export interface LayerOptions extends Pick<MapOptions,
+  'tiles'|'workerURL'|'quality'|'sun'|'terrain'|'streetDetail'|'labels'|'theme'> {
+  id?:string;
+  catalog?:Catalog;
+  onError?:(error:Error)=>void;
+}
+type GL=WebGL2RenderingContext;
+type Loaded=Awaited<ReturnType<typeof loadRegion>>;
+
+function camera(map:Host,city:Loaded['city'],view:View) {
+  const canvas=map.getCanvas();
+  const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
+  const {left=0,right=0,top=0,bottom=0}=map.getPadding();
+  const scale=40075016.68558*Math.cos(city.origin[1]*rad)/360;
+  return new Camera(city,view,width,height,undefined,undefined,{
+    focal:height*.5/Math.tan(map.getVerticalFieldOfView()*rad*.5),
+    offset:[(left-right)/2,(top-bottom)/2],
+    scale:[scale/city.scale[0],scale/Math.cos(view.center[1]*rad)/city.scale[1]]
+  });
+}
+
+/** MapLibre owns the canvas, controls, picking of normal layers, and camera.
+ * The detailed city is a single composited layer with its own depth buffer.
+ * Hosts can draw lines, points, icons and controls over it as usual. */
+export class BoroughLayer extends EventTarget implements CustomLayerInterface {
+  readonly id:string;
+  readonly type='custom';
+  readonly renderingMode='2d';
+  readonly ready:Promise<Catalog>;
+  private directory?:Catalog;
+  private root:string;
+  private map?:Host;
+  private overlay=document.createElement('canvas');
+  private labels=new Labels(this.overlay);
+  private showLabels:boolean;
+  private renderer?:Renderer;
+  private pass?:Composite;
+  private surface?:Surface;
+  private anchors?:Anchors;
+  private stream?:Stream;
+  private region?:Region;
+  private request?:AbortController;
+  private data?:Loaded;
+  private visible:Batch[]=[];
+  private camera?:Camera;
+  private destination?:View;
+  private dirty=true;
+  private changed=true;
+  private moving=false;
+  private full=false;
+  private frames=0;
+  private errors=0;
+  private scale=1;
+  private triangles=0;
+  private calls=0;
+  private theme:Theme;
+  private night:number;
+  private time=0;
+  private lighting?:{from:number;to:number;start:number;duration:number};
+  private alpha=0;
+  private asleep=false;
+  private waiters=new Set<{resolve:(s:Stats)=>void;reject:(e:Error)=>void}>();
+
+  constructor(private options:LayerOptions={}) {
+    super();
+    this.id=options.id??'boroughkit';
+    this.root=rootURL(options.tiles);
+    this.theme=options.theme??'day';
+    this.night=+(this.theme==='night');
+    this.showLabels=options.labels!==false;
+    this.ready=Promise.resolve(options.catalog??loadCatalog(this.root));
+    this.ready.then(catalog=>{this.directory=catalog;this.move();},this.report);
+    this.overlay.setAttribute('aria-hidden','true');
+    this.overlay.className='borough-labels';
+    this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+  }
+  get catalog(){return this.directory;}
+  get city(){return this.stream?.city.id;}
+  get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
+  get covered(){return this.full;}
+  getTheme(){return this.theme;}
+  getView():View{
+    const map=this.host();
+    return {center:map.getCenter().wrap().toArray(),zoom:map.getZoom(),bearing:map.getBearing(),
+      pitch:map.getPitch(),altitude:map.getCenterElevation()};
+  }
+  getStats():Stats{
+    const s=this.stream;
+    return {city:s?.city.id??'',frames:this.frames,activeTiles:this.visible.length,groundTiles:s?.groundTiles??0,
+      overview:s?.overview??false,refining:s?.refining??0,triangles:this.triangles,drawCalls:this.calls,
+      bytes:s?.bytes??0,pending:s?.pending??+(!!this.request||!!this.data||!this.directory),
+      errors:this.errors,renderScale:this.scale,residentBytes:s?.gpuBytes??0};
+  }
+  private host(){if(!this.map)throw Error('Add the layer to a map first');return this.map;}
+  private report=(error:Error)=>{
+    this.errors++;
+    this.options.onError?.(error);
+    this.dispatchEvent(new CustomEvent('error',{detail:error}));
+  };
+  private invalidate=()=>{
+    this.asleep=false;this.dirty=true;
+    this.map?.triggerRepaint();
+  };
+  private move=()=>{
+    if(!this.map)return;
+    this.changed=true;this.invalidate();
+  };
+  private finish=()=>{this.destination=undefined;this.move();};
+  private retry=()=>{
+    if(this.stream)this.stream.retry();
+    else this.region=undefined;
+    this.move();
+  };
+  private cover(full:boolean){
+    if(this.full===full)return;
+    this.full=full;
+    this.dispatchEvent(new Event('coverage'));
+  }
+  private release() {
+    this.request?.abort();this.request=undefined;
+    this.stream?.destroy();this.stream=undefined;
+    this.pass?.destroy();this.pass=undefined;
+    this.visible=[];this.data=undefined;this.camera=undefined;this.region=undefined;
+    this.labels.clear();this.alpha=this.triangles=this.calls=0;
+  }
+  private enter(region?:Region) {
+    this.release();
+    if(!region){
+      this.renderer?.destroy();this.renderer=undefined;
+      this.dispatchEvent(new Event('region'));return;
+    }
+    this.region=region;
+    const req=this.request=new AbortController();
+    loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false)
+      .then(result=>{
+        if(!req.signal.aborted){this.data=result;this.changed=true;}
+      }).catch(error=>{
+        if(!req.signal.aborted){this.report(error);this.cover(false);}
+      }).finally(()=>{
+        if(!req.signal.aborted){this.request=undefined;this.invalidate();}
+      });
+  }
+  onAdd(map:Host) {
+    if(this.map)throw Error('A BoroughLayer belongs to one map');
+    this.map=map;
+    const canvas=map.getCanvas();
+    canvas.after(this.overlay);
+    map.on('move',this.move);map.on('resize',this.move);map.on('moveend',this.finish);
+    window.addEventListener('online',this.retry);
+    this.move();
+  }
+  onRemove(map:Host) {
+    map.off('move',this.move);map.off('resize',this.move);map.off('moveend',this.finish);
+    window.removeEventListener('online',this.retry);
+    this.map=undefined;
+    this.surface?.destroy();this.surface=undefined;
+    this.anchors?.destroy();this.anchors=undefined;
+    this.release();
+    this.renderer?.destroy();this.renderer=undefined;
+    this.overlay.remove();
+    for(const w of this.waiters)w.reject(Error('City layer removed'));
+    this.waiters.clear();
+  }
+  setTheme(theme:Theme,animation:Animation={}) {
+    this.theme=theme;
+    const duration=!animation.essential&&matchMedia('(prefers-reduced-motion: reduce)').matches?
+      0:animation.duration??720;
+    const to=+(theme==='night');
+    this.lighting=undefined;
+    if(duration>0&&this.camera)this.lighting={from:this.night,to,start:performance.now(),duration};
+    else this.night=to;
+    this.dispatchEvent(new Event('theme'));
+    this.invalidate();return this;
+  }
+  setLabels(on:boolean) {
+    this.showLabels=on;
+    this.dispatchEvent(new CustomEvent('labels',{detail:on}));this.invalidate();return this;
+  }
+  setTime(seconds:number) {
+    if(!Number.isFinite(seconds))throw RangeError('Invalid scene time');
+    this.time=seconds;this.invalidate();return this;
+  }
+  viewFor(id:string,city?:string):View{
+    const list=this.directory?.cities;
+    const r=city?list?.find(c=>c.id===city):list?.find(c=>c.places.some(p=>p.id===id));
+    const model=r?.places.find(p=>p.id===id);
+    if(!model)throw Error('Unknown place '+id);
+    const canvas=this.host().getCanvas();
+    const view=pose(model,canvas.clientWidth,canvas.clientHeight);
+    const live=this.stream?.city;
+    const motion=live?.landmarks.find(m=>m.id===id)?.motion;
+    if(live&&motion) {
+      const [x,y]=toLocal(live,view.center),[a,b,h]=displacement(motion,this.time);
+      view.center=toGeo(live,[x+a,y+b]);
+      view.altitude+=h+groundAt(live.relief,x,y)-groundAt(live.relief,x+a,y+b);
+    }
+    const f=canvas.clientHeight*.5/Math.tan(this.host().getVerticalFieldOfView()*rad*.5);
+    return streetView(view,r!,f);
+  }
+  show(id:string,options:Animation&{city?:string}={}) {
+    const map=this.host();
+    const view=this.viewFor(id,options.city);
+    const {altitude,...camera}=view;
+    const [x,y]=this.getView().center;
+    const far=Math.hypot((x-camera.center[0])*Math.cos(y*rad),y-camera.center[1])>.135;
+    const duration=options.duration??(far?2200:1200);
+    const settings={...camera,elevation:altitude,duration,essential:options.essential};
+    if(!duration)map.jumpTo(settings);
+    else {
+      if(far)map.flyTo(settings);
+      else map.easeTo(settings);
+      if(map.isMoving()&&!far)this.destination=view;
+    }
+    return this;
+  }
+  /** Drape native line, symbol and circle layers in this order. Pass [] to clear. */
+  drape(ids:string|string[],before?:string) {
+    const map=this.host();
+    this.surface??=new Surface(map,this.id);
+    this.surface.set(typeof ids==='string'?[ids]:ids,before??(map.getLayer('bk-houses')?'bk-houses':this.id));
+    this.invalidate();return this;
+  }
+  /** Keep a normal MapLibre Marker synchronized with terrain and visibility.
+   * The returned function removes the adjustment and leaves the pin in place. */
+  anchor(marker:Marker,options?:AnchorOptions) {
+    this.anchors??=new Anchors(this.host());
+    return this.anchors.add(marker,options);
+  }
+  landmarkAt(point:Point) {
+    if(this.camera&&this.alpha>.45)return pick(point,this.camera,this.labels,this.visible);
+  }
+  /** Projection adjusted for local terrain and building height. */
+  project(ll:LngLat,altitude=0):Point {
+    const c=this.camera;
+    if(c)return c.project(...toLocal(c.city,ll),altitude);
+    const {x,y}=this.host().project(ll);return [x,y];
+  }
+  /** Resolves after the last local detail upload and final-quality render.
+   * The host map's idle event is still authoritative for its other layers. */
+  whenIdle():Promise<Stats> {
+    this.host();
+    if(this.asleep)return Promise.resolve(this.getStats());
+    return new Promise((resolve,reject)=>this.waiters.add({resolve,reject}));
+  }
+  private settle() {
+    if(this.asleep||this.dirty||this.request||this.data||this.stream?.pending||
+      this.map?.isMoving()||(!this.directory&&!this.errors))return;
+    this.asleep=true;
+    const stats=this.getStats();
+    for(const w of this.waiters)w.resolve(stats);
+    this.waiters.clear();
+    this.dispatchEvent(new CustomEvent('idle',{detail:stats}));
+  }
+  prerender(gl:GL) {
+    this.prepare(gl);
+    this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full);
+  }
+  private prepare(gl:GL){
+    if(!this.dirty||!this.map||!this.directory)return;
+    const map=this.map,moving=map.isMoving();
+    this.dirty=false;
+    if(this.changed) {
+      const s=survey(map,this.directory.cities);
+      if(s?.region!==this.region)this.enter(s?.region);
+      this.cover(!!s?.full&&!!(this.request||this.stream||this.data));
+    }
+    if(!this.data&&!this.stream)return;
+    begin(gl);
+    try {
+      this.paint(gl,map,moving);
+    } catch(error) {
+      this.release();this.cover(false);this.report(error as Error);
+    } finally {
+      end(gl);
+    }
+  }
+  private paint(gl:GL,map:Host,moving:boolean) {
+    if(this.data) {
+      const {city,root,overview,bytes}=this.data;
+      this.data=undefined;
+      this.renderer??=new Renderer(map.getCanvas(),this.options.quality??'auto',gl);
+      this.pass=new Composite(gl,this.region!);
+      this.stream=new Stream(this.renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
+      this.stream.bytes+=bytes;
+      this.dispatchEvent(new Event('region'));
+    }
+    const s=this.stream!;
+    if(this.changed||!this.camera||this.moving!==moving){
+      this.changed=false;
+      this.camera=camera(map,s.city,this.getView());
+      s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination):undefined);
+    }
+    const c=this.camera;
+    const batches=this.visible=s.draw();
+    if(!s.groundTiles&&!s.overview){this.alpha=0;return;}
+    const light=this.lighting;
+    if(light) {
+      const t=clamp((performance.now()-light.start)/light.duration,0,1);
+      this.night=mix(light.from,light.to,ease(t));
+      if(t<1)this.invalidate();else this.lighting=undefined;
+    }
+    this.moving=moving;
+    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+    const budget=this.options.quality==='low'?700000:2000000;
+    const scale=this.options.quality==='high'?1:Math.min(1,Math.sqrt(budget/(w*h)));
+    const output=this.pass!.target(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
+    this.scale=output.w/c.width;
+    const result=this.renderer!.render({camera:c,batches,output,night:this.night,
+      time:this.time,aperture:0,focus:1,sun:this.options.sun});
+    this.triangles=result.triangles+1;this.calls=result.drawCalls+1;
+    this.frames++;
+    this.alpha=ease(clamp((c.view.zoom-9.85)/1.75,0,1));
+    if(this.showLabels&&this.alpha>.75) {
+      if(this.overlay.width!==w)this.overlay.width=w;
+      if(this.overlay.height!==h)this.overlay.height=h;
+      this.labels.draw(c,batches,this.night);
+    } else this.labels.clear();
+  }
+  render(_gl:GL) {
+    if(this.alpha&&this.pass&&this.camera)this.pass.draw(this.camera,this.alpha,
+      this.surface?.result,this.renderer?.sceneDepth);
+    this.anchors?.draw(this.camera,this.visible,p=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95);
+    this.settle();
+  }
+}
