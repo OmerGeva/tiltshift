@@ -7,11 +7,15 @@ const common={bundle:true,minify:true,legalComments:'none',target:['safari17','c
 await mkdir('dist',{recursive:true});
 const worker=await build({...common,entryPoints:['src/worker.ts'],write:false,format:'iife'});
 const code=worker.outputFiles[0].text;
-await writeFile('dist/worker.js',code);
 const notice=(await readFile('node_modules/earcut/LICENSE','utf8')).trim();
+const banner={js:'/*! Earcut\n'+notice+'\n*/'};
+await writeFile('dist/worker.js',banner.js+'\n'+code);
+// The worker fetches this after the first tiles. Zipped like the tiles, since
+// many hosts don't compress WebAssembly.
+await writeFile('dist/mesh.bin',gzipSync(await readFile('wasm/mesh.wasm'),{level:9}));
 for(const [entry,file] of [['index','boroughkit'],['map','map']])
   await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',
-  define:{__WORKER__:JSON.stringify(code)},banner:{js:'/*! Earcut\n'+notice+'\n*/'}});
+  define:{__WORKER__:JSON.stringify(code)},banner});
 await cp('site','dist',{recursive:true});
 // The small route entry must work without a map library or a worker.
 await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
@@ -33,4 +37,4 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
 }
 await cp('node_modules/maplibre-gl/LICENSE.txt','dist/maplibre-license.txt');
 const bytes=await readFile('dist/boroughkit.js');
-console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (decoder included)`);
+console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);

@@ -1,0 +1,19 @@
+[package]
+name = "boroughkit-mesh"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT AND ISC"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
