@@ -15,6 +15,8 @@ const map = await createMap({ container: 'map', place: 'flatiron', tiles: '/tile
 map.borough.setTheme('night')
 ```
 
+Serve `dist/mesh.bin` beside the SDK for the faster tile decoder. A strict CSP also needs `'wasm-unsafe-eval'` for it. The map works without either, though the browser may log an error.
+
 The result is a MapLibre map. The world style uses an external tile service by default. Set `world: false` for the included overview and city packs.
 
 [Work in parallel](docs/parallel.md) · [Make an object](docs/objects.md) · [Modeling skill](.agents/skills/boroughkit-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)

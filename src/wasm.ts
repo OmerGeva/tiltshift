@@ -13,11 +13,14 @@ interface Exports {
   overview(at:number,bytes:number):number;
   model(at:number,bytes:number):number;
 }
-const layers=['building','tree','furniture','cut','road','shell','overpass','outline'];
+/** The bits which lib.rs reads. A new layer has to be added on both sides. */
+const layers:Record<Mask['layers'][number],number>={building:1,tree:2,furniture:4,cut:8,road:16,shell:32,overpass:64,outline:128};
 /** Memory never shrinks, so replace an instance which a large tile has grown. */
 const LIMIT=32*1024*1024;
-/** Stop trying after this many traps in a row. */
-const TRAPS=3;
+/** After this many traps in a row, leave some files to TypeScript. */
+const TRAPS=3,REST=50;
+/** The smallest module with a SIMD instruction. */
+const PROBE=new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
 
 function trig() {
   const out:number[]=[];
@@ -37,6 +40,8 @@ function trig() {
 export class Kernel {
   private exports?:Exports;
   private traps=0;
+  private rest=0;
+  private usable=true;
   private terrain?:Relief;
   private ways=new Uint32Array();
   private readonly text=new TextDecoder();
@@ -44,10 +49,15 @@ export class Kernel {
   peak=0;
   constructor(private readonly module:WebAssembly.Module) {}
 
-  /** Undefined without WebAssembly or SIMD, or if the page's CSP forbids it. */
-  static async load(code:BufferSource|Promise<BufferSource>):Promise<Kernel|undefined> {
+  /** Undefined without WebAssembly or SIMD, or if the page's CSP forbids it.
+   * A download only starts once the browser is known to accept it. */
+  static async load(code:BufferSource|(()=>Promise<BufferSource>)):Promise<Kernel|undefined> {
     try {
-      const kernel=new Kernel(await WebAssembly.compile(await code));
+      if(typeof code==='function'){
+        await WebAssembly.compile(PROBE);
+        code=await code();
+      }
+      const kernel=new Kernel(await WebAssembly.compile(code));
       kernel.open();
       return kernel;
     } catch {return;}
@@ -55,12 +65,14 @@ export class Kernel {
 
   city(terrain:Relief|undefined,ways:Iterable<number>) {
     this.terrain=terrain;
+    this.traps=this.rest=0;
+    this.usable=true;
     this.ways=Uint32Array.from([...ways].filter(w=>w===w>>>0)).sort();
     try {
       if(this.exports)this.upload(this.exports);
     } catch {
       // A grid the module can't hold stays with TypeScript.
-      this.traps=TRAPS;
+      this.usable=false;
       this.exports=undefined;
     }
   }
@@ -99,8 +111,10 @@ export class Kernel {
   // Undefined if a file is malformed or this can't be used. Then decode.ts
   // builds the mesh, or says what is wrong.
   tile(data:ArrayBuffer,masks:Mask[]=[]) {
+    // A newer city may name a layer which only decode.ts can judge.
+    if(masks.some(m=>m.layers.some(layer=>!Object.hasOwn(layers,layer))))return;
     const shapes=masks.flatMap(({ring,layers:on})=>[
-      on.reduce((bits,layer)=>bits|1<<layers.indexOf(layer),0),ring.length,...ring.flatMap(([x,y])=>[x,y])]);
+      on.reduce((bits,layer)=>bits|layers[layer],0),ring.length,...ring.flatMap(([x,y])=>[x,y])]);
     return this.run(shapes,data,(wasm,at)=>wasm.decode(at,shapes.length,data.byteLength));
   }
   overview(data:ArrayBuffer) {
@@ -113,7 +127,8 @@ export class Kernel {
   }
   /** Place the numbers and then the file in memory, call, and copy the mesh. */
   private run(head:number[],data:ArrayBuffer,call:(wasm:Exports,at:number)=>number):Geometry|undefined {
-    if(this.traps>=TRAPS)return;
+    if(!this.usable||this.rest-->0)return;
+    this.rest=0;
     try {
       const wasm=this.exports??this.open();
       const at=wasm.reserve(8*head.length+data.byteLength)>>>0;
@@ -128,7 +143,7 @@ export class Kernel {
       return mesh;
     } catch {
       // Memory may be in any state after a trap. The next file starts afresh.
-      this.traps++;
+      if(++this.traps>=TRAPS)this.rest=REST;
       this.exports=undefined;
       return;
     }

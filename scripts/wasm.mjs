@@ -27,13 +27,16 @@ export function compiler() {
   return run('--print','target-libdir','--target',TARGET).status===0
     && readdirSync(run('--print','sysroot').stdout.trim()+'/lib/rustlib').includes(TARGET);
 }
+/** What mesh.sha256 holds: the source, and the binary built from it. */
+export const record=code=>sources()+' source\n'+createHash('sha256').update(code).digest('hex')+' mesh.wasm\n';
 export function compile() {
   // Paths of this checkout must not leak into the binary.
   const target=join(tmpdir(),'boroughkit-wasm-'+createHash('sha256').update(root).digest('hex').slice(0,12));
   const {RUSTFLAGS,CARGO_ENCODED_RUSTFLAGS,...env}=process.env;
-  const {status}=spawnSync('cargo',['build','--release','--locked','--offline','--quiet','--target-dir',target],
+  const {status,signal,error}=spawnSync('cargo',['build','--release','--locked','--offline','--quiet','--target-dir',target],
     {cwd:root,stdio:'inherit',env:{...env,CARGO_INCREMENTAL:'0',RUSTUP_AUTO_INSTALL:'0'}});
-  if(status)throw Error('cargo build failed');
+  // No status means that cargo never ran or was stopped. An older build may be there.
+  if(status!==0)throw Error('cargo build failed: '+(error?.message??signal??'exit '+status));
   return readFileSync(join(target,TARGET,'release/boroughkit_mesh.wasm'));
 }
 
@@ -41,10 +44,11 @@ if(process.argv[1]===fileURLToPath(import.meta.url)) {
   if(!compiler())throw Error(`Needs Rust ${VERSION} with the ${TARGET} target`);
   const code=compile();
   if(process.argv.includes('--check')) {
-    if(!code.equals(readFileSync(root+'mesh.wasm')))throw Error('wasm/mesh.wasm is stale. Run npm run wasm');
+    if(!code.equals(readFileSync(root+'mesh.wasm'))||record(code)!==readFileSync(root+'mesh.sha256','utf8').replaceAll('\r\n','\n'))
+      throw Error('wasm/mesh.wasm is stale. Run npm run wasm');
   } else {
     writeFileSync(root+'mesh.wasm',code);
-    writeFileSync(root+'mesh.sha256',sources()+'\n');
+    writeFileSync(root+'mesh.sha256',record(code));
   }
   console.log(`mesh.wasm ${code.length} B`);
 }

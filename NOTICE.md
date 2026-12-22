@@ -28,7 +28,7 @@ MapLibre GL JS is a separate, optional peer under [BSD-3-Clause](https://github.
 
 ## Triangulation
 
-The web bundle includes [Earcut](https://github.com/mapbox/earcut). Its notice follows.
+The web bundle and its worker include [Earcut](https://github.com/mapbox/earcut). `wasm/src/earcut.rs` is a port of it to Rust, compiled into `wasm/mesh.wasm` and `dist/mesh.bin`. Its notice follows.
 
 ISC License
 

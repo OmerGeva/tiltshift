@@ -10,6 +10,11 @@ import { PageTable, selectResidents } from './tiles/pages';
 export { shownModels } from './tiles/spatial';
 
 declare const __WORKER__: string;
+/** The faster decoder, next to the SDK. A worker in a blob can't find it.
+ * Undefined in a classic script, and then the worker does without. */
+function decoder() {
+  try {return new URL('./mesh.bin',import.meta.url).href;} catch {return;}
+}
 export interface Job {
   key:string;
   url:string;
@@ -33,6 +38,7 @@ export class Stream {
   private wanted=new Set<string>();
   private failed=new Set<string>();
   private worker:Worker;
+  private module=decoder();
   private version=0;
   private id=0;
   private started=false;
@@ -81,6 +87,7 @@ export class Stream {
       }
       else this.fail(key,error||'Tile worker failed');
       this.pump();
+      this.accelerate();
       this.invalidate();
     };
     this.worker.onerror=(e)=>{
@@ -125,6 +132,7 @@ export class Stream {
       }
       this.messages.set(id,req);
       this.worker.postMessage({id,data,masks:job.masks,position:job.position},[data]);
+      this.accelerate();
     } catch(e) {
       if (this.dead||controller.signal.aborted) return;
       this.messages.delete(id);
@@ -132,6 +140,13 @@ export class Stream {
       this.fail(job.key,String(e));
       this.pump();this.invalidate();
     }
+  }
+  /** Fetch the faster decoder once there is a map and nothing on the wire.
+   * Then the view is complete, or decoding is what holds it up. */
+  private accelerate() {
+    if(!this.module||!this.started||this.busy.size>this.messages.size)return;
+    this.worker.postMessage({code:this.module});
+    this.module=undefined;
   }
   private pump(){
     if (this.dead || this.workerFault) return;
