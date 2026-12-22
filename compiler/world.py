@@ -90,8 +90,10 @@ def catalog():
         item['coverage']=territory(city)
         for k in ['overview','terrain']:
             if k in doc:item[k]=doc[k]
+        # Include unlisted detail objects for direct URLs and viewFor().
+        # The explorer filters these from the normal place picker.
         item['places']=[{k:p[k]for k in ('id','name','center','zoom','pitch','bearing','altitude','group','frame','order')}
-                        for p in doc['landmarks'] if p['group']!='detail']
+                        for p in sorted(doc['landmarks'],key=lambda p:p['group']=='detail')]
         result.append(item)
     save('catalog.json',dict(version=1,cities=result))
 

@@ -42,7 +42,7 @@ def assemble(destination):
         items.sort(key=lambda i: (i["order"], i["id"]))
         data["landmarks"] = items
         keys = ("id", "name", "center", "zoom", "pitch", "bearing", "altitude", "group", "frame", "order")
-        record["places"] = [{k:item[k] for k in keys} for item in items if item["group"] != "detail"]
+        record["places"] = [{k:item[k] for k in keys} for item in sorted(items, key=lambda item: item["group"] == "detail")]
         write(city.out / "city.json", data)
         total += len(items)
     write(destination / "catalog.json", catalog)

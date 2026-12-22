@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/brookfield-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Winter Garden and the four office towers. The public outlines and roof returns identify separate towers, lower wings and the atrium. The shapes of the crowns, small connecting volumes and vault ribs are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BINs 1087217, 1000057, 1000058, 1000059 and 1000060",
+      "use": "Site footprints, clearance and height records.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BINs 1000057, 1000059 and 1000060",
+      "use": "Rooftop tier and offset checks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity, 340 m around BIN 1087217, roof samples inside each named tower footprint",
+      "use": "Check the upper center and height of each tower separately.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://media.bpca.ny.gov/wp-content/uploads/2025/12/11113637/Brookfield-Place-Update-12102025-Board-Presentation_v3.pdf",
+      "terms": "reference-only",
+      "use": "Four roof profiles and atrium location, visual reference only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brookfieldproperties.com/en/our-properties/brookfield-place-200-liberty-street-198/",
+      "terms": "reference-only",
+      "use": "Building identity and material palette at the south end of the complex."
+    }
+  ]
+}

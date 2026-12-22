@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/washington-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Replace the selection area with the city park boundary. The arch footprint defines the axis of the fountain court. The simplified relief, benches, spray and lamps are original illustrations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-park",
+      "record": "M098",
+      "use": "Park property polygon simplified to its four principal corners.",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1088400",
+      "use": "Footprint, width and base of the arch. Establish the local north axis and select the building to replace.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity depth 7, arch BIN 1088400 and central pool 55 m south in the local frame",
+      "use": "Check the arch elevation and level of the fountain basin.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_982205.copc.laz and 20170504_985205.copc.laz, root levels at M098",
+      "use": "Compare the entrance and fountain court elevation relative to the park.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nycgovparks.org/parks/washington-square-park/monuments/1657",
+      "terms": "reference-only",
+      "use": "Marble arch, architectural proportions and historic design."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the site in relation to neighboring paths, planting and buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Washington_Square_Arch",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Washington_Square_Park",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

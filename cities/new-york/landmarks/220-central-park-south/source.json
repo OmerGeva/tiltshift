@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/220-central-park-south",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Two separately reconstructed masses within one surveyed L-shaped plan. Roof tiers follow bands of laser returns. Construction-era returns include equipment, so the final parapet uses the municipal record. Windows, terraces, forecourt and fixtures are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1090184",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987217.copc.laz, levels 0 and 1 within 38 m of BIN 1090184",
+      "use": "Isolate upper bands of the south tower and lower north villa. Estimate the separate setbacks and tier widths.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ramsa.com/expertise/project/220-central-park-south",
+      "terms": "reference-only",
+      "use": "Tower and lower 18-story villa, light limestone, varied windows and stepped terraces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Check the forecourt and separate lot to the west of the villa."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/220_Central_Park_South",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

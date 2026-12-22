@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/steinway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "New tower with a 1 to 24 proportion, eased terrace spacing and a flat park face. Historical laser returns describe the original hall. Ceramic relief, setback rhythm, shaft position and bronze bands are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1023728",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity, within 60 metres of BIN 1023728, survey before the residential tower",
+      "use": "Locate the older hall and check its roof massing relative to street level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.shoparc.com/projects/111-west-57-street-2/",
+      "terms": "reference-only",
+      "use": "Setback silhouette, terra cotta side piers and overall height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/111_West_57th_Street",
+      "terms": "reference-only",
+      "use": "Slenderness and orientation relative to Steinway Hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Confirm relationship between the tower and earlier buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://111w57.com/design",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
