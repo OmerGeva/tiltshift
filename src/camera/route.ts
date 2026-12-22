@@ -161,9 +161,10 @@ export class RouteCamera {
     const arrival=1-ramp(0,reach*2.2,this.length-m);
     const pitch=clamp(mix(cruise,Math.min(20,cruise),turn)-18*arrival*(1-turn),0,65);
     const span=47+5.45*velocity;
-    // A landscape phone can use the long sight line through the middle
-    // of the screen. Keep the same road scale as on a taller phone.
-    const spanPx=Math.min(w,h*mix(1/1.19,1.08,ramp(1.1,1.8,w/h)));
+    // Keep a road-scale pointer when browser bars leave only ~230 px
+    // of height. Bound the correction to preserve the approaching turn.
+    const wide=clamp(315/h,1.08,1.48);
+    const spanPx=Math.min(w,h*mix(1/1.19,wide,ramp(1.1,1.8,w/h)));
     const scale=spanPx*metresPerPixel(point[1],0)/span;
     // Pitch already reveals both streets. Keep the change in scale small
     // so block widths stay familiar as the camera rounds the corner.
