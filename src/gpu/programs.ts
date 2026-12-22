@@ -30,6 +30,18 @@ struct Draw{offset:vec3f,page:i32}
 override paged=false;
 override clipped=false;
 override holes=false;
+/** Values that a whole pass shares. As constants they remove branches and
+ * free registers, so more fragments run at once. */
+override phase=0;
+override plain=false;
+override softness=-1;
+fn specialize(){
+  if(phase==1){night=0.;}
+  if(phase==2){night=1.;shadows=false;}
+  if(plain){reflectance=0.;farEnd=0.;}
+  if(clipped){reflectance=-1.;}
+  if(softness>=0){soft=softness;}
+}
 fn sample_pages(p:vec2f)->vec4f{
   let size=vec2i(textureDimensions(pages));
   return textureLoad(pages,clamp(vec2i(floor(p*vec2f(size))),vec2i(0),size-1),0);
@@ -84,6 +96,7 @@ fn place(slot:u32){
 }
 @fragment fn lit(in:Varyings)->@location(0) vec4f{
   load();
+  specialize();
   P=in.P;N=in.N;UV=in.UV;M=in.M;pageLevel=in.page;
   fragCoord=vec4f(in.clip.x,uniforms.height-in.clip.y,in.clip.zw);
   fragment_main();
@@ -175,6 +188,11 @@ export interface Paint extends Kind {
   samples:number;
   /** Ground without depth, or glass panes over everything opaque. */
   mode?:'flat'|'pane';
+  /** Day or night without a transition between them. */
+  phase?:1|2;
+  /** Without a mirror image or a street-level sky. */
+  plain?:boolean;
+  softness?:number;
 }
 const additive:GPUBlendState={color:{srcFactor:'one',dstFactor:'one'},alpha:{srcFactor:'one',dstFactor:'one'}};
 
@@ -206,7 +224,8 @@ export class Programs {
     const module=this.module('surface',surfaceCode),{mode}=p;
     return {label:'surface',layout:this.layout,
       vertex:{module,entryPoint:p.shape,buffers:layouts[p.shape]},
-      fragment:{module,entryPoint:'lit',constants:{paged:+!!p.paged,clipped:+!!p.clipped,holes:+!!p.holes},
+      fragment:{module,entryPoint:'lit',constants:{paged:+!!p.paged,clipped:+!!p.clipped,holes:+!!p.holes,
+        phase:p.phase??0,plain:+!!p.plain,softness:p.softness??-1},
         targets:[{format:sceneFormat,...mode==='pane'&&{blend:{
           color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},
           // Keep the receiver flag of the opaque surface behind each pane.
@@ -226,7 +245,25 @@ export class Programs {
     if(!pipeline)this.pipelines.set(key,pipeline=this.device.createRenderPipeline(describe()));
     return pipeline;
   }
-  paint(p:Paint){return this.get(paintKey(p),()=>this.surface(p));}
+  /** Use the general pipeline while a specialized one compiles. */
+  paint(p:Paint){
+    const key=paintKey(p),pipeline=this.pipelines.get(key);
+    if(pipeline)return pipeline;
+    const general=this.pipelines.get(paintKey(generalize(p)));
+    if(!general)return this.get(key,()=>this.surface(p));
+    void this.compile(key,this.surface(p)).catch(()=>{});
+    return general;
+  }
+  private pending=new Map<string,Promise<void>>();
+  private compile(key:string,descriptor:GPURenderPipelineDescriptor) {
+    let job=this.pending.get(key);
+    if(!job&&!this.pipelines.has(key))this.pending.set(key,job=this.device.createRenderPipelineAsync(descriptor).then(pipeline=>{
+      // A frame can have needed it sooner.
+      if(!this.pipelines.has(key))this.pipelines.set(key,pipeline);
+      this.pending.delete(key);
+    }));
+    return job??Promise.resolve();
+  }
   cast(p:Kind){return this.get('cast '+p.shape+!!p.paged,()=>this.caster(p));}
   private full(label:string,code:string,blend?:GPUBlendState,samples=1,constants?:Record<string,number>):GPURenderPipelineDescriptor {
     const module=this.module(label,code);
@@ -272,23 +309,25 @@ export class Programs {
     return layout;
   }
   /** Compile what the first frames need without blocking the page. */
-  async warm(samples:number) {
-    const list:[string,GPURenderPipelineDescriptor][]=[];
+  async warm(samples:number,look:Pick<Paint,'phase'|'plain'|'softness'>) {
+    const list:[string,GPURenderPipelineDescriptor][]=[],later:Paint[]=[];
+    const add=(p:Paint)=>{
+      const q={...p,...look};
+      list.push([paintKey(q),this.surface(q)]);later.push(p);
+    };
     for(const shape of ['compact','full','object'] as const)for(const paged of shape==='object'?[false]:[false,true]){
       for(const holes of shape==='compact'?[false]:[false,true]){
-        const p={shape,paged,holes,samples};
-        list.push([paintKey(p),this.surface(p)]);
+        add({shape,paged,holes,samples});
       }
       list.push(['cast '+shape+paged,this.caster({shape,paged})]);
     }
     for(const p of [{shape:'full',mode:'flat',samples},{shape:'compact',mode:'flat',paged:true,samples},
-      {shape:'full',mode:'pane',samples}] as const)list.push([paintKey(p),this.surface(p)]);
+      {shape:'full',mode:'pane',samples}] as const)add(p);
     list.push(['present'+samples,this.full('present'+samples,presentCode(samples))]);
-    await Promise.all(list.map(async([key,descriptor])=>{
-      if(this.pipelines.has(key))return;
-      const pipeline=await this.device.createRenderPipelineAsync(descriptor);
-      this.pipelines.set(key,pipeline);
-    }));
+    await Promise.all(list.map(([key,descriptor])=>this.compile(key,descriptor)));
+    // A change of theme or a reflection needs these. Nothing waits for them.
+    for(const p of later)void this.compile(paintKey(p),this.surface(p)).catch(()=>{});
   }
 }
-const paintKey=(p:Paint)=>`paint ${p.shape} ${p.samples} ${p.mode??''}${p.paged?' paged':''}${p.holes?' holes':''}${p.clipped?' clipped':''}`;
+const generalize=({phase:_,plain:_p,softness:_s,...p}:Paint):Paint=>p;
+const paintKey=(p:Paint)=>`${p.phase??0}${+!!p.plain}${p.softness??''} paint ${p.shape} ${p.samples} ${p.mode??''}${p.paged?' paged':''}${p.holes?' holes':''}${p.clipped?' clipped':''}`;

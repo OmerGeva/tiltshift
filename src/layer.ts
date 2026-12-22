@@ -165,7 +165,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private async prepareGPU(device:GPUDevice) {
     try {
       const gpu=await import('./gpu');
-      const kit=new gpu.Kit(device,this.options.quality??'auto');
+      const kit=new gpu.Kit(device,this.options.quality??'auto',this.night);
       await kit.ready;
       if(this.device!==device){kit.destroy();return;}
       this.gpu=gpu;this.kit=kit;

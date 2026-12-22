@@ -11,7 +11,7 @@ import {MeshBatch} from './batch';
 import {Bloom} from './bloom';
 import {Crowd,Crowds,type Shadow} from './crowd';
 import {Uniforms,depthFormat,image,sceneFormat,shadowFormat,type HostFrame} from './device';
-import {Programs,blocks} from './programs';
+import {Programs,blocks,type Paint} from './programs';
 
 /** Late detail joins small gaps between runs, to save calls. */
 const JOIN=600;
@@ -71,11 +71,12 @@ export class Kit {
   readonly crowds:Crowds;
   readonly linear:GPUSampler;
   readonly ready:Promise<void>;
-  constructor(readonly device:GPUDevice,quality:Quality) {
+  constructor(readonly device:GPUDevice,quality:Quality,night=0) {
     this.programs=new Programs(device);
     this.crowds=new Crowds(device);
     this.linear=device.createSampler({magFilter:'linear',minFilter:'linear'});
-    this.ready=Promise.all([this.crowds.pipeline,this.programs.warm(quality==='low'?1:4)]).then(()=>{});
+    this.ready=Promise.all([this.crowds.pipeline,this.programs.warm(quality==='low'?1:4,
+      {phase:night?2:1,plain:true,softness:quality==='high'?2:1})]).then(()=>{});
   }
   destroy(){this.crowds.destroy();}
 }
@@ -196,17 +197,17 @@ export class Renderer implements Engine {
     pass.setVertexBuffer(0,batch.vertices);
     pass.setIndexBuffer(batch.indices,batch.format);
   }
-  private scene(pass:GPURenderPassEncoder,view:Viewpoint,group:GPUBindGroup,batches:MeshBatch[],c:Camera,samples:number,
-    clipped=false,skipGround=false) {
+  private scene(pass:GPURenderPassEncoder,view:Viewpoint,group:GPUBindGroup,batches:MeshBatch[],c:Camera,
+    look:Pick<Paint,'samples'|'clipped'|'phase'|'plain'|'softness'>,skipGround=false) {
     const {programs}=this.kit;
     pass.setBindGroup(0,group);
     if(!skipGround){
-      this.bindMesh(pass,this.ground,programs.paint({shape:'full',mode:'flat',samples,clipped}));
+      this.bindMesh(pass,this.ground,programs.paint({shape:'full',mode:'flat',...look}));
       pass.drawIndexed(6);this.calls++;
       batches.forEach((batch,n)=>{
         const ground=batch.groundIndices;
         if(ground===undefined||!batch.count)return;
-        const {shape,holes}=batch,kind={shape,holes,samples,clipped,paged:true};
+        const {shape,holes}=batch,kind={shape,holes,paged:true,...look};
         this.bindMesh(pass,batch,programs.paint({...kind,mode:'flat'}));
         pass.drawIndexed(ground,1,0,0,n+1);
         pass.setPipeline(programs.paint(kind));
@@ -214,12 +215,12 @@ export class Renderer implements Engine {
         this.calls+=2;this.triangles+=batch.count/3;
       });
     }
-    this.meshes(pass,batches,c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,samples,clipped}));
-    this.calls+=view.crowd.draw(pass,programs.paint({shape:'object',samples,clipped}),
-      programs.paint({shape:'object',holes:true,samples,clipped}));
+    this.meshes(pass,batches,c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
+    this.calls+=view.crowd.draw(pass,programs.paint({shape:'object',...look}),
+      programs.paint({shape:'object',holes:true,...look}));
     batches.forEach((batch,n)=>{
       if(!batch.panes)return;
-      this.bindMesh(pass,batch,programs.paint({shape:batch.shape,mode:'pane',samples,clipped}));
+      this.bindMesh(pass,batch,programs.paint({shape:batch.shape,mode:'pane',...look}));
       pass.drawIndexed(batch.panes,1,batch.count,0,n+1);
       this.calls++;this.triangles+=batch.panes/3;
     });
@@ -292,6 +293,7 @@ export class Renderer implements Engine {
     const shared={light:this.light,sun:this.sun,night,time:frame.time,bounds:c.city.bounds,mpp:c.mpp,cssFocal:c.focal,
       detail:clamp(1.4-c.mpp*.94,0,1),horizon:sky,haze:c.haze,farEnd:c.shot?.visibility?c.far:0,
       texel:1/this.resolution,shadows:useShadow,span:this.shadowSpan};
+    const phase=night===0?1 as const:night===1&&!useShadow?2 as const:undefined;
     if(mirror){
       const scale=Math.min(quality==='high'?.8:.5,2048/Math.max(w,h));
       const a=Math.max(1,Math.round(w*scale)),b=Math.max(1,Math.round(h*scale));
@@ -303,7 +305,8 @@ export class Renderer implements Engine {
       reflected.surface.set({...shared,transform:lens.matrix,eye:lens.eye,viewRight:lens.right,viewUp:lens.up,plane:mirror.plane,reflectance:-1,soft:0,height:b});
       reflected.crowd.select(encoder,lens,batches,pages);
       const pass=layer.begin(encoder,'reflection',mirror.water?[0,0,0,0]:[...sky,1]);
-      this.scene(pass,reflected,this.bind('mirror'),batches,lens,layer.samples,true,mirror.water);
+      this.scene(pass,reflected,this.bind('mirror'),batches,lens,
+        {samples:layer.samples,clipped:true,phase,softness:0},mirror.water);
       if(mirror.water)this.wires(pass,reflected,batches,lens,night,sky,layer);
       pass.end();
       if(night>.015)this.lights(encoder,reflected,lens,layer,night);
@@ -313,7 +316,8 @@ export class Renderer implements Engine {
     main.crowd.select(encoder,c,batches,pages);
     const pass=target.begin(encoder,'city',[...sky,1]);
     if(c.shot&&c.forward[2]+Math.abs(c.up[2])*.5*c.height/c.focal>-.02)this.sky(pass,c,night,sky,target);
-    this.scene(pass,main,this.bind('main',!!mirror),batches,c,target.samples);
+    this.scene(pass,main,this.bind('main',!!mirror),batches,c,
+      {samples:target.samples,phase,plain:!mirror&&!shared.farEnd,softness:quality==='high'?2:1});
     this.wires(pass,main,batches,c,night,sky,target);
     pass.end();
     if(night>.015)this.lights(encoder,main,c,target,night);
