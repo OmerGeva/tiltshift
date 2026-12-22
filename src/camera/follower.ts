@@ -1,6 +1,7 @@
 import {LngLat,type Map as Host} from 'maplibre-gl';
 import {clamp,spin} from '../camera';
 import type {Animation,View} from '../types';
+import {RouteMotion,type RouteFix} from './motion';
 import {metresPerPixel} from './anchor';
 import {lens,current} from './host';
 import {placeFlight} from './perspective';
@@ -18,6 +19,10 @@ export type FollowOptions=Omit<FollowFrame,keyof RouteFrame>&Pick<RouteFrame,'pa
 export class RouteFollower extends EventTarget {
   private state:FollowMode='follow';
   private frame=0;
+  private flight?:(now:number)=>View|undefined;
+  private motion?:RouteMotion;
+  private sampling=false;
+  private pace?:number;
   private metres=0;
   private removed=false;
   private screen:ReturnType<typeof lens>;
@@ -32,16 +37,78 @@ export class RouteFollower extends EventTarget {
   }
 
   get mode(){return this.state;}
-  get transitioning(){return !!this.frame;}
+  get transitioning(){return !!this.flight;}
+  /** Displayed progress in metres. Read during a progress event to sync UI. */
+  get position(){return this.metres;}
 
-  /** Call with distance along the supplied geometry, even in free mode. */
+  /** Immediate seek, or a per-frame update from an app's own animation.
+   * This explicitly resets the ordered fix stream, including its clock. */
   update(metres:number,options?:FollowOptions){
     if(!Number.isFinite(metres))throw RangeError('Invalid route progress');
-    this.metres=clamp(metres,0,this.route.length);
+    if(this.removed)return this;
+    this.motion=undefined;this.sampling=false;this.pace=undefined;
+    this.cancelIdleFrame();
     if(options)this.options={...this.options,...options};
-    if(!this.frame&&(this.state==='follow'||(this.state==='overview'&&(options?.padding||options?.overviewPadding))))this.paint();
+    this.progress(clamp(metres,0,this.route.length));
+    if(!this.flight&&(this.state==='follow'||(this.state==='overview'&&(options?.padding||options?.overviewPadding))))this.paint();
     return this;
   }
+
+  /** Smooth intermittent forward progress supplied by a routing provider.
+   * Out-of-order fixes are ignored. Stop exactly at the last known fix. */
+  track(metres:number,fix:RouteFix={}){
+    if(!Number.isFinite(metres))throw RangeError('Invalid route progress');
+    if(this.removed)return this;
+    const now=performance.now();
+    const motion=this.motion??=new RouteMotion();
+    const direct=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(motion.push(clamp(metres,0,this.route.length),fix,now,this.options.speed??11,direct)){
+      this.advance(now);
+      if(!this.sampling&&!this.flight&&this.state==='follow')this.paint();
+      this.schedule();
+    }
+    return this;
+  }
+
+  private progress(metres:number){
+    if(this.metres===metres)return;
+    this.metres=metres;
+    this.dispatchEvent(new Event('progress'));
+  }
+  private advance(now:number){
+    const {metres,speed,done}=this.motion!.sample(now);
+    this.pace=speed;this.sampling=!done;
+    this.progress(metres);
+  }
+  private cancelIdleFrame(){
+    if(!this.sampling&&!this.flight&&this.frame){
+      cancelAnimationFrame(this.frame);this.frame=0;
+    }
+  }
+  private schedule(){
+    if(!this.removed&&!this.frame&&(this.sampling||this.flight))
+      this.frame=requestAnimationFrame(this.tick);
+  }
+  // One clock for position, marker and camera. Recentring while the user is
+  // moving must never emit an intermediate jump to a second camera pose.
+  private tick=(now:number)=>{
+    this.frame=0;
+    if(this.sampling)this.advance(now);
+    if(this.removed)return;
+    if(this.flight){
+      const view=this.flight(now);
+      if(view)this.apply(view);
+    }else if(this.state==='follow')this.paint();
+    this.schedule();
+  };
+  /** Update control insets without interrupting a fix or flight. */
+  setPadding(padding:RouteFrame['padding'],overviewPadding?:RouteFrame['padding']){
+    if(this.removed)return this;
+    this.options={...this.options,padding,overviewPadding};
+    this.resize();
+    return this;
+  }
+
   follow(animation?:Animation){return this.transition('follow',animation);}
   overview(animation?:Animation){return this.transition('overview',animation);}
   release(){return this.transition('free');}
@@ -55,11 +122,16 @@ export class RouteFollower extends EventTarget {
   };
   private resize=()=>{
     this.screen=lens(this.map);
-    if(!this.frame)this.paint();
+    if(!this.flight)this.paint();
   };
   private target(){
     if(this.removed||this.state==='free'||!this.screen.width||!this.screen.height)return;
-    const frame={...this.options,...this.screen};
+    const frame={...this.options,...this.screen,speed:this.pace??this.options.speed};
+    // Rotation can notify the map before an app has measured its new
+    // controls. Wait for usable insets instead of painting a broken frame.
+    const insets=this.state==='overview'?frame.overviewPadding??frame.padding:frame.padding;
+    if(insets&&((insets.left??0)+(insets.right??0)>=frame.width||
+                (insets.top??0)+(insets.bottom??0)>=frame.height))return;
     return this.state==='overview'?
       this.route.overview({...frame,padding:frame.overviewPadding??frame.padding}):this.route.viewAt(this.metres,frame);
   }
@@ -73,7 +145,8 @@ export class RouteFollower extends EventTarget {
 
   private transition(mode:FollowMode,animation:Animation={}){
     if(this.removed)return this;
-    cancelAnimationFrame(this.frame);this.frame=0;
+    this.flight=undefined;
+    this.cancelIdleFrame();
     if(mode!==this.state){
       this.state=mode;
       this.dispatchEvent(new Event('modechange'));
@@ -97,24 +170,25 @@ export class RouteFollower extends EventTarget {
     const direct=routeTransition(this.screen,from,to,this.route.pointAt(this.metres),mode==='overview');
     // Re-evaluate the destination as the vehicle moves. A fixed easeTo
     // would land several metres behind it, then snap on the next update.
-    const step=(now:number)=>{
+    this.flight=(now:number)=>{
       const next=this.target();
-      if(!next){this.frame=0;return;}
+      if(!next){this.flight=undefined;return;}
       next.center[0]=from.center[0]+spin(next.center[0]-from.center[0]);
       const t=clamp((now-start)/duration,0,1);
-      const view=direct?direct(t,next,this.route.pointAt(this.metres)):
+      if(t>=1)this.flight=undefined;
+      return direct?direct(t,next,this.route.pointAt(this.metres)):
         placeFlight(this.screen,from,next,origin.distanceTo(LngLat.convert(next.center)),mpp)(t);
-      this.frame=t<1?requestAnimationFrame(step):0;
-      this.apply(view);
     };
-    this.frame=requestAnimationFrame(step);
+    this.schedule();
     return this;
   }
 
   destroy=()=>{
     if(this.removed)return;
     this.removed=true;
-    cancelAnimationFrame(this.frame);
+    this.flight=undefined;this.motion=undefined;this.sampling=false;
+    this.cancelIdleFrame();
+    this.dispatchEvent(new Event('destroy'));
     const map=this.map;
     map.off('movestart',this.interrupt);
     map.off('wheel',this.wheel);

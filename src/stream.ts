@@ -233,11 +233,14 @@ export class Stream {
     const item=this.resident.get(key);
     if(item){item.frame=this.version;return item.batch;}
   }
-  draw():Batch[] {
+  /** Optional, synchronous observation of new pavement geometry before the
+   * decoded mesh is released. The observer must not keep the mesh alive. */
+  draw(onPavement?:(batch:Batch,mesh:Geometry)=>void):Batch[] {
     const start=performance.now();
     while(this.uploads.length) {
       const {job:{key,landmark},mesh}=this.uploads.shift()!;
       const batch=this.renderer.upload(mesh);
+      if(onPavement&&key.startsWith('paint/'))onPavement(batch,mesh);
       batch.landmark=landmark;
       if(landmark)batch.motion=this.city.landmarks.find(m=>m.id===landmark)?.motion;
       this.resident.set(key,{batch,frame:this.version});

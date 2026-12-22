@@ -2,6 +2,8 @@
 // clipped silhouette even if the transparent MapLibre element is centred.
 import assert from 'node:assert/strict'
 import {session,watch} from '../engine.mjs'
+import {live} from './live.mjs'
+import {firstView} from './plan.mjs'
 
 await session(async(browser,origin,family)=>{
   const page=await browser.newPage({viewport:{width:390,height:765},deviceScaleFactor:2,isMobile:true,hasTouch:true})
@@ -91,12 +93,17 @@ await session(async(browser,origin,family)=>{
   await finish()
   await settle()
   const visibility=await page.evaluate(async()=>{
-    const {marker,model}=map.borough.pointer,states=[]
+    const {marker,model,follow}=map.borough.pointer,states=[]
+    follow.release()
     for(const d of [3,21,30,36,51,60]){
-      marker.setLngLat(trip.at(trip.junction+d))
+      // Keep the correct heading on the cross street while the camera
+      // stays on Fifth Avenue. The long axis affects curb clearance.
+      follow.update(trip.junction+d)
       await new Promise(resolve=>{map.once('render',resolve);map.triggerRepaint()})
-      states.push(model.onRoad&&model.visible&&marker.getElement().style.visibility!=='hidden')
+      if(!model.visible||!model.onRoad)throw Error('Lost road-scale marker at '+d)
+      states.push(marker.getElement().style.visibility!=='hidden')
     }
+    follow.follow({duration:0})
     return states
   })
   assert.deepEqual(visibility,[true,false,false,false,true,true])
@@ -191,6 +198,8 @@ await session(async(browser,origin,family)=>{
   await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'))
   assert.equal(await page.evaluate(()=>map.getPitch()),0)
   await checkCanopy()
+  await live(page,process.env.ORIGIN||origin,family)
   assert.deepEqual(errors,[])
   await page.close()
+  await firstView(browser,process.env.ORIGIN||origin,family)
 })

@@ -12,6 +12,8 @@ import {pick,zoomAnchor} from './pick';
 import {Stream,traffic} from './stream';
 import {groundAt} from './terrain';
 import {metresPerPixel} from './camera/anchor';
+import {StreetClearance} from './camera/clearance';
+import type {RouteFollower} from './camera/follower';
 import type {Animation,Landmark,LngLat,MapOptions,Point,Stats,Theme,View} from './types';
 
 export interface LayerOptions extends Pick<MapOptions,
@@ -19,6 +21,10 @@ export interface LayerOptions extends Pick<MapOptions,
   id?:string;
   catalog?:Catalog;
   onError?:(error:Error)=>void;
+}
+export interface MarkerOptions extends PositionMarkerOptions {
+  /** Bind a navigation marker to the follower's progress and route heading. */
+  follow?:RouteFollower;
 }
 export interface PositionBinding {
   /** Update a lane limit or heading availability without rebuilding the mesh. */
@@ -60,7 +66,9 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private surface?:Surface;
   private draped?:{ids:string[];before?:string};
   private anchors?:Anchors;
-  private pointer?:{marker:Marker;style:Required<PositionMarkerOptions>;model?:Pointer;binding:AnchorOptions;remove:()=>void};
+  private streets=new StreetClearance();
+  private pointer?:{marker:Marker;style:Required<PositionMarkerOptions>;model?:Pointer;binding:AnchorOptions;
+    follow?:RouteFollower;limit:number;widening?:boolean;remove:()=>void};
   private stream?:Stream;
   private region?:Region;
   private request?:AbortController;
@@ -143,6 +151,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private release() {
     this.request?.abort();this.request=undefined;
     this.stream?.destroy();this.stream=undefined;
+    this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
     this.visible=[];this.data=undefined;this.camera=undefined;this.region=undefined;
     this.labels.clear();this.alpha=this.triangles=this.calls=0;
@@ -277,10 +286,11 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     return this.anchors.add(marker,options);
   }
   /** Replace one attached MapLibre marker's artwork with a rounded solid.
-   * setLngLat and setRotation remain the source of position and heading.
+   * Supply a follower or drive the marker via setLngLat and setRotation.
    * Use the returned binding to change width or restore the original marker. */
-  positionMarker(marker:Marker,options:PositionMarkerOptions={}):PositionBinding {
-    const {kind='location',size=kind==='navigation'?31:19,maxWidth=4.4,showHeading=kind==='navigation'}=options;
+  positionMarker(marker:Marker,options:MarkerOptions={}):PositionBinding {
+    const {follow,kind=follow?'navigation':'location',size=kind==='navigation'?31:19,maxWidth=4.4,showHeading=kind==='navigation'}=options;
+    if(follow&&kind!=='navigation')throw RangeError('A route follower needs a navigation marker');
     if(!Number.isFinite(maxWidth)||maxWidth<=0)throw RangeError('Maximum road width must be positive');
     if(!Number.isFinite(size)||size<16||size>96)throw RangeError('Marker size must be 16..96 CSS pixels');
     const map=this.host(),el=marker.getElement();
@@ -291,20 +301,28 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     // that signal intact and suppress only the marker's original artwork.
     const unanchor=this.anchor(marker,binding),filter=el.style.filter;
     el.style.filter='opacity(0)';
+    const move=()=>{
+      if(follow)marker.setLngLat(follow.route.pointAt(follow.position)).setRotation(follow.route.bearingAt(follow.position));
+    };
     const remove=()=>{
       if(this.pointer?.remove!==remove)return;
+      follow?.removeEventListener('progress',move);
+      follow?.removeEventListener('destroy',remove);
       this.pointer.model?.destroy();
       this.pointer=undefined;
       unanchor();el.style.filter=filter;
       this.map?.triggerRepaint();
     };
     const style={kind,size,maxWidth,showHeading};
-    this.pointer={marker,binding,style,remove};
+    const pointer=this.pointer={marker,binding,style,remove,follow,limit:maxWidth};
+    follow?.addEventListener('progress',move);
+    follow?.addEventListener('destroy',remove);
+    move();
     map.triggerRepaint();
-    return {remove,update:({maxWidth=style.maxWidth,showHeading=style.showHeading})=>{
-      if(this.pointer?.remove!==remove||maxWidth===style.maxWidth&&showHeading===style.showHeading)return;
+    return {remove,update:({maxWidth=pointer.limit,showHeading=style.showHeading})=>{
+      if(this.pointer!==pointer||maxWidth===pointer.limit&&showHeading===style.showHeading)return;
       if(!Number.isFinite(maxWidth)||maxWidth<=0)throw RangeError('Maximum road width must be positive');
-      style.maxWidth=maxWidth;
+      pointer.limit=maxWidth;
       style.showHeading=showHeading;
       this.map?.triggerRepaint();
     }};
@@ -330,7 +348,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     return new Promise((resolve,reject)=>this.waiters.add({resolve,reject}));
   }
   private settle=()=>{
-    if(this.asleep||this.labels.fading||this.dirty||this.request||this.data||this.stream?.pending||
+    if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.stream?.pending||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
     const stats=this.getStats();
@@ -349,6 +367,23 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
         const {x,y}=map.project(point),canvas=map.getCanvas();
         const scene=this.camera&&this.renderer&&this.inside(ll)?
           {camera:this.camera,renderer:this.renderer}:undefined;
+        const {style,limit,follow}=pointer;
+        pointer.widening=false;
+        style.maxWidth=!this.directory||this.request?Math.min(4.4,limit):limit;
+        if(scene?.camera.city.pavement&&style.kind==='navigation'){
+          const city=scene.camera.city,[east,north]=toLocal(city,ll);
+          style.maxWidth=this.streets.width(this.visible,east,north,marker.getRotation(),limit);
+          if(follow)style.maxWidth=Math.min(style.maxWidth,
+            this.streets.alongRoute(this.visible,city,follow.route,follow.position,limit));
+          const room=this.streets.arrival(this.visible,east,north,style.maxWidth,performance.now());
+          if(room<style.maxWidth&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+            style.maxWidth=room;
+            pointer.widening=true;
+            this.asleep=false;
+            // Repaint the marker alone. The city and its depth stay valid.
+            map.triggerRepaint();
+          }
+        }
         begin(gl);
         try {
           pointer.model??=new Pointer(gl,pointer.style);
@@ -398,7 +433,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination):undefined);
     }
     const c=this.camera;
-    const batches=this.visible=s.draw();
+    const batches=this.visible=s.draw(this.streets.capture);
     if(!s.groundTiles&&!s.overview){this.alpha=0;return;}
     const light=this.lighting;
     if(light) {
