@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "boston/parkman",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original bandstand with a copper roof, radial steps and balustrade. The city building fixes the center and height. The masonry courses, stair rails and column profiles are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-6I31C-ULTE0-QVS61 and 2,804 m² sidewalk feature intersecting the bandstand apron",
+      "use": "Position, canopy diameter, stage elevation check, circular apron and grass islands.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-furniture",
+      "record": "OBJECTID 731, Boston Common bandstand",
+      "use": "Verify the site and feature identity.",
+      "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/file/2026/10/BostonCommonProjects_Meeting1-Presentation_261027%20%281%29.pdf",
+      "terms": "reference-only",
+      "use": "Boston public presentation on stage repairs, p. 47, used to understand the stair direction and column layout. No plans reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Parkman_Bandstand",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

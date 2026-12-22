@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/common-fields",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Rebuilt the two diamonds, tennis courts and bleachers from city park assets. The fields use rounded sectors, with home plates inset from the dugouts. Turf edges, chalk lines, fence heights and seating are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-park",
+      "record": "OBJECTID 205, Boston Common",
+      "use": "Use the public perimeter of the Common for the site polygon and orientation.",
+      "url": "https://data.boston.gov/dataset/66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=66a3324e-066f-4caf-897b-a2b4dcb8bc42"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-U6WPS-FE5U4-HTWWF and Boston 3D sidewalk layer within Open Space 205",
+      "use": "Orient the local field grid relative to the surveyed monument, check separation from the surrounding paths.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-furniture",
+      "record": "OBJECTIDs 473 and 1776, 493 and 592, 78, 123, 786, 966, 1114, 1269, 1642, 1648, 1786, 1804 and 1811",
+      "use": "Reconstruct diamond centers and orientation from the fields and dugouts. Locate both tennis courts and align bleachers with seating groups.",
+      "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Visual orientation check only. No pixels or paths taken from the aerial."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/parks/boston-common",
+      "terms": "reference-only",
+      "use": "Boston Common recreational uses."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import {inside} from './visibility';
 import {track} from './labels/track';
 import {cluster} from './tiles/clusters';
 export {inside} from './visibility';
-import type { Mask, Vec3 } from './types';
+import {cutLayers,type Mask,type Vec3} from './types';
 
 import {SIZES,pageId} from './tiles/grid';
 export {SIZES};
@@ -405,7 +405,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
       default: throw Error('Unknown tile command');
     }
   }
-  for (const layer of ['cut','road','shell','overpass','outline','rail'] as const) {
+  for (const layer of cutLayers) {
     const cuts=masks.filter(mask=>mask.layers.includes(layer));
     if(!cuts.length)continue;
     m.cut(cuts.map(mask=>mask.ring),layer);
