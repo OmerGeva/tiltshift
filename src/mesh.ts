@@ -234,6 +234,7 @@ export class Mesh {
         const a=old[k],b=old[k+1],c=old[k+2], mat=this.i[8*a+4];
         const type=mat&255;
         if ((layer==='water' && type!==2 && type!==31) ||
+            (layer==='pier' && type!==8) ||
             (layer==='rail' && type!==23) ||
             (layer==='road' && type!==14 && type!==15 && (type<19||type>30)) ||
             // The municipal pavement survey may have a second copy of an

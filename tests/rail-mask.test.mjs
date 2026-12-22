@@ -36,3 +36,15 @@ test('inland water replacement preserves the sea, lawn and pedestrian path',()=>
   assert.equal(indices.length,9);
   assert.deepEqual([0,3,6].map(i=>materials[8*indices[i]+4]&255),[1,3,26]);
 });
+
+test('a replaced pier leaves the channel and the adjacent landing intact',()=>{
+  const mesh=new Mesh();
+  for(const type of [1,2,8,19,26])mesh.face([1,1,0],[4,1,0],[1,4,0],pack(type));
+  mesh.face([11,1,0],[14,1,0],[11,4,0],pack(8));
+  mesh.cut([[[0,0],[5,0],[5,5],[0,5]]],'pier');
+  const {vertices,indices}=mesh.finish();
+  const materials=new Uint32Array(vertices),coords=new Float32Array(vertices);
+  assert.equal(indices.length,15);
+  assert.deepEqual([0,3,6,9,12].map(i=>materials[8*indices[i]+4]&255),[1,2,19,26,8]);
+  assert.ok(coords[8*indices[12]]>10);
+});
