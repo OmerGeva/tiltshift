@@ -25,8 +25,10 @@ export class RouteMotion {
     const t=this.span?clamp((now-this.start)/this.span,0,1):1;
     const u=1-t,travel=this.to-this.from;
     // Hermite in distance. Tangents are in metres per segment.
-    const metres=this.from+travel*ease(t)+t*u*(u*this.enter-t*this.leave);
-    const velocity=this.span?
+    const metres=t===1?this.to:this.from+travel*ease(t)+t*u*(u*this.enter-t*this.leave);
+    // Preserve the tangent for small delivery jitter. After a missed
+    // sample the marker is stopped, so the next segment restarts at rest.
+    const velocity=this.span&&now<=this.start+this.span+80?
       (6*t*u*travel+u*(1-3*t)*this.enter+t*(3*t-2)*this.leave)/this.span:0;
     const speed=mix(this.pace,this.cruise,ease(t));
     return {metres,speed,velocity,done:t===1};

@@ -68,7 +68,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private anchors?:Anchors;
   private streets=new StreetClearance();
   private pointer?:{marker:Marker;style:Required<PositionMarkerOptions>;model?:Pointer;binding:AnchorOptions;
-    follow?:RouteFollower;limit:number;remove:()=>void};
+    follow?:RouteFollower;limit:number;widening?:boolean;remove:()=>void};
   private stream?:Stream;
   private region?:Region;
   private request?:AbortController;
@@ -151,6 +151,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private release() {
     this.request?.abort();this.request=undefined;
     this.stream?.destroy();this.stream=undefined;
+    this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
     this.visible=[];this.data=undefined;this.camera=undefined;this.region=undefined;
     this.labels.clear();this.alpha=this.triangles=this.calls=0;
@@ -347,7 +348,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     return new Promise((resolve,reject)=>this.waiters.add({resolve,reject}));
   }
   private settle=()=>{
-    if(this.asleep||this.labels.fading||this.dirty||this.request||this.data||this.stream?.pending||
+    if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.stream?.pending||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
     const stats=this.getStats();
@@ -367,12 +368,21 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
         const scene=this.camera&&this.renderer&&this.inside(ll)?
           {camera:this.camera,renderer:this.renderer}:undefined;
         const {style,limit,follow}=pointer;
-        style.maxWidth=limit;
+        pointer.widening=false;
+        style.maxWidth=!this.directory||this.request?Math.min(4.4,limit):limit;
         if(scene?.camera.city.pavement&&style.kind==='navigation'){
           const city=scene.camera.city,[east,north]=toLocal(city,ll);
           style.maxWidth=this.streets.width(this.visible,east,north,marker.getRotation(),limit);
           if(follow)style.maxWidth=Math.min(style.maxWidth,
             this.streets.alongRoute(this.visible,city,follow.route,follow.position,limit));
+          const room=this.streets.arrival(this.visible,east,north,style.maxWidth,performance.now());
+          if(room<style.maxWidth&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+            style.maxWidth=room;
+            pointer.widening=true;
+            this.asleep=false;
+            // Repaint the marker alone. The city and its depth stay valid.
+            map.triggerRepaint();
+          }
         }
         begin(gl);
         try {

@@ -18,6 +18,7 @@ test('each fix moves along the route, stops at the last observation and rejects 
   assert.equal(motion.sample(2040).metres,24)
   assert.equal(motion.sample(22040).metres,24)
   assert.equal(motion.sample(22040).done,true)
+  assert.equal(motion.sample(22040).velocity,0)
   motion.push(22.1,{timestamp:stamp+23000,speed:0},23100,11)
   assert.equal(motion.sample(24500).metres,24)
   assert.throws(()=>motion.push(40,{timestamp:NaN},24000,11),RangeError)
@@ -46,6 +47,18 @@ test('arriving mid-segment preserves position and velocity with no frame-rate de
   }
   assert.equal(at60.sample(3000).metres,21)
   assert.ok(at60.sample(3000).speed>10)
+})
+
+test('a fresh fix after a dropout restarts from rest, capped at 1100 ms',()=>{
+  const motion=new RouteMotion()
+  motion.push(12,{speed:10},0,11)
+  motion.push(22,{speed:10},1000,11)
+  motion.push(63.7,{speed:8},6500,11)
+  assert.equal(motion.sample(6500).metres,22)
+  assert.equal(motion.sample(6500).velocity,0)
+  assert.ok(motion.sample(6750).metres>22)
+  assert.equal(motion.sample(7600).metres,63.7)
+  assert.equal(motion.sample(7600).done,true)
 })
 
 test('uneven fixes cannot reverse, overshoot, or oscillate at a stop',()=>{
