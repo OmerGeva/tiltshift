@@ -72,7 +72,7 @@ await session(async(browser,origin,family)=>{
     const page=await browser.newPage({viewport:{width:700,height:600}}),errors=watch(page);
     if(setup)await page.addInitScript(setup);
     await page.goto(origin+'/world.html?theme=day&view=-75.163,39.952,14.5,50,10');
-    await page.waitForFunction(()=>window.map?.getSource('bk-planet')&&map.areTilesLoaded());
+    await page.waitForFunction(()=>window.map?.borough&&map.getSource('bk-planet')&&map.areTilesLoaded());
     await page.evaluate(()=>new Promise(r=>{map.once('idle',r);map.triggerRepaint();}));
     names.push(await pixels(page));
     assert.deepEqual(errors,[]);
