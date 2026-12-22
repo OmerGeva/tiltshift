@@ -440,6 +440,7 @@ export class Renderer {
     gl.uniform1f(l.time,frame.time);
     gl.uniform4fv(l.bounds,c.city.bounds);
     gl.uniform1f(l.mpp,c.mpp);
+    gl.uniform1f(l.cssFocal,c.focal);
     gl.uniform1f(l.detail,clamp(1.4-c.mpp*.94,0,1));
     gl.uniform3fv(l.horizon,sky);
     gl.uniform2f(l.haze,...c.haze);

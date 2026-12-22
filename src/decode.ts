@@ -1,5 +1,6 @@
 import {groundAt,overview,type Relief} from './terrain';
 import earcut from 'earcut';
+import { unpackTile } from './wire';
 import { fixture } from './fixtures';
 import { Mesh, norm, pack, UP } from './mesh';
 import type { Geometry } from './mesh';
@@ -303,6 +304,7 @@ function skipFaces(r:Reader,n:number) {
 }
 
 export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,replaced?:Set<number>): Geometry {
+  buffer=unpackTile(buffer);
   const r=new Reader(buffer);
   const version=r.string(4), overlay=version==='BP01';
   if (!overlay && version!=='BK01') throw Error('Unsupported tile version');

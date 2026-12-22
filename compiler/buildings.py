@@ -170,6 +170,11 @@ def sections(d, building):
         return []
     if d < 3 and poly.area < (16 if d == 2 else 40):
         return []
+    # The two neighbourhood levels can be neighbours on screen. They
+    # must agree on the exposed roofs, setbacks and shadow of each tower.
+    # Keep the same tiers, even when a district uses compact wall vertices.
+    if d == 1 and faces and h >= 32:
+        d = 2
     pieces = []
     if faces and ((d == 3 and len(faces) <= 900) or (d == 2 and h > 36 and len(faces) < 40)):
         pieces = simplify_faces(faces, d, h)

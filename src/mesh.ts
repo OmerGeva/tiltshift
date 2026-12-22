@@ -299,7 +299,9 @@ export class Mesh {
     if(this.compact){
       for(let i=0;i<this.length;i+=8){
         this.i[i/2]=this.i[i];this.i[i/2+1]=this.i[i+1];this.i[i/2+2]=this.i[i+2];
-        this.i[i/2+3]=this.i[i+4];
+        // Bit 7 distinguishes compact vertices independently of any
+        // generic attribute values left behind by a host GL context.
+        this.i[i/2+3]=this.i[i+4]|128;
       }
     }
     const vertices=this.f.buffer.slice(0,this.length*(this.compact?2:4)),indices=this.ix.slice(0,this.count);

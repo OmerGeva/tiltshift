@@ -50,11 +50,13 @@ class Tile:
     def xy(self, x, y):
         return round((x - self.x) * self.q), round((y - self.y) * self.q)
 
-    def sequence(self, points, varying=False):
+    def sequence(self, points, varying=False, *, half_metre=False):
         data = []
         last = None
         for p in points:
             xy = self.xy(p[0], p[1])
+            if half_metre:
+                xy = (round(xy[0]*.5)*2, round(xy[1]*.5)*2)
             if xy == last:
                 continue
             data.extend(xy)
@@ -66,8 +68,9 @@ class Tile:
             return b"\0\0"
         return struct.pack(f"<H{len(data)}h", count, *data)
 
-    def outline(self, paths, varying=False):
-        return struct.pack("<H", len(paths)) + b"".join(self.sequence(p, varying) for p in paths)
+    def outline(self, paths, varying=False, *, half_metre=False):
+        return struct.pack("<H", len(paths)) + b"".join(
+            self.sequence(p, varying, half_metre=half_metre) for p in paths)
 
     def surface(self, kind, geom):
         self.data += bytes([1, SURFACE[kind]]) + self.outline(list(rings(geom)))
@@ -90,7 +93,9 @@ class Tile:
         out = bytearray(struct.pack("<BBBBHhhH", 3, style, seed, clamp(levels), clamp(height*10, 65535),
                                     *self.xy(*centre), len(faces)))
         for h, face in faces:
-            out += struct.pack("<H", max(1, clamp(h*10, 65535)) if h else 0) + self.outline(face, h == 0)
+            out += struct.pack("<H", max(1, clamp(h*10, 65535)) if h else 0)
+            # Preserve the anchor used by terrain and replacement masks.
+            out += self.outline(face, h == 0, half_metre=self.level == 1)
         self.data += out
         self.counts[2] += 1
         self.counts[5] += len(faces)

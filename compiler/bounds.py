@@ -8,6 +8,7 @@ import math
 import struct
 
 from common import City, city_arg
+from wire import decode
 
 
 def unpack_relief(path):
@@ -29,6 +30,7 @@ def unpack_relief(path):
 
 
 def scan(data):
+    data = decode(data)
     version, level, _, _ = struct.unpack_from("<4sBhh", data)
     if version != b"BK01" or level != 3:
         raise ValueError("Expected a fine-resolution tile")
