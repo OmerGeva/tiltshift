@@ -1,0 +1,12 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+# The shadow stack sits below the data, so overflowing it traps. Hitting
+# the memory limit traps too, and the worker then uses TypeScript.
+[target.wasm32-unknown-unknown]
+rustflags = [
+  "-Ctarget-feature=+simd128",
+  "-Clink-arg=-zstack-size=262144",
+  "-Clink-arg=--stack-first",
+  "-Clink-arg=--max-memory=268435456",
+]

@@ -19,6 +19,7 @@
     },
     "./worker.js": "./dist/worker.js",
     "./maplibre-webgpu/*": "./dist/maplibre-webgpu/*",
+    "./mesh.bin": "./dist/mesh.bin",
     "./scene": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/boroughkit.js"
@@ -31,6 +32,7 @@
     "dist/maplibre-webgpu",
     "dist/boroughkit.js",
     "dist/worker.js",
+    "dist/mesh.bin",
     "dist/types",
     "NOTICE.md"
   ],
@@ -41,9 +43,10 @@
     "model": "node scripts/model.mjs",
     "work": "node scripts/work.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs tests/codec/*.test.mjs",
     "test:browser": "node tests/refinement.mjs && node tests/retention.mjs && node tests/continuity.mjs",
     "test:mobile": "node tests/mobile.mjs",
+    "wasm": "node scripts/wasm.mjs",
     "bench": "node tests/bench.mjs",
     "prepack": "npm run build",
     "test:tiles": "node tests/tiles.mjs",
