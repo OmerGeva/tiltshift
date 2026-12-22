@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {session,watch} from '../engine.mjs'
 import {live} from './live.mjs'
+import {firstView} from './plan.mjs'
 
 await session(async(browser,origin,family)=>{
   const page=await browser.newPage({viewport:{width:390,height:765},deviceScaleFactor:2,isMobile:true,hasTouch:true})
@@ -197,6 +198,7 @@ await session(async(browser,origin,family)=>{
   await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'))
   assert.equal(await page.evaluate(()=>map.getPitch()),0)
   await checkCanopy()
+  await firstView(page,process.env.ORIGIN||origin,family)
   await live(page,process.env.ORIGIN||origin,family)
   assert.deepEqual(errors,[])
   await page.close()
