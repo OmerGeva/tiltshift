@@ -1,8 +1,8 @@
 # The WebAssembly tile decoder
 
-The worker builds city tiles in Rust, compiled to `wasm/mesh.wasm`. `src/wasm.ts` is the host side. One call takes an unzipped tile and its masks and returns every final buffer. Terrain, replaced roads and the sine tables are uploaded once per city. The overview and the models still use TypeScript.
+The worker builds city tiles, overviews and landmark models in Rust, compiled to `wasm/mesh.wasm`. `src/wasm.ts` is the host side. One call takes an unzipped file, with the masks of a tile or the position of a model, and returns every final buffer. Terrain, replaced roads and the sine tables are uploaded once per city.
 
-`src/decode.ts` stays the reference. The worker uses it when WebAssembly or SIMD is missing, when a page's CSP blocks compilation, after a trap, and for any tile the module turns down. It also words the error for a malformed tile. A strict CSP needs `'wasm-unsafe-eval'` in the policy that covers the worker for the faster path. Without it the map looks the same.
+`src/decode.ts` stays the reference. The worker uses it when WebAssembly or SIMD is missing, when a page's CSP blocks compilation, after a trap, and for any file the module turns down. It also words the error for a malformed file. A strict CSP needs `'wasm-unsafe-eval'` in the policy that covers the worker for the faster path. Without it the map looks the same.
 
 ## Changing it
 
@@ -14,7 +14,7 @@ npm run wasm -- --check  # compare the binary with a fresh build
 FUZZ=20000 node --test tests/codec/*.test.mjs
 ```
 
-`npm test` compares real, random and damaged tiles in both decoders, bit for bit. It checks the source digest everywhere, and rebuilds the binary where that compiler is installed.
+`npm test` compares real, random and damaged files in both decoders, bit for bit. It checks the source digest everywhere, and rebuilds the binary where that compiler is installed.
 
 ## Memory
 

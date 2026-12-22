@@ -1,8 +1,8 @@
 import type {Geometry,Label} from './mesh';
 import type {Relief} from './terrain';
-import type {Mask} from './types';
+import type {Mask,Vec3} from './types';
 
-// Host side of wasm/src/lib.rs. One call builds a whole tile, and each final
+// Host side of wasm/src/lib.rs. One call builds a whole file, and each final
 // buffer is copied out of linear memory once, ready to transfer.
 interface Exports {
   memory:WebAssembly.Memory;
@@ -10,6 +10,8 @@ interface Exports {
   start(at:number):void;
   reserve(bytes:number):number;
   decode(at:number,maskWords:number,bytes:number):number;
+  overview(at:number,bytes:number):number;
+  model(at:number,bytes:number):number;
 }
 const layers=['building','tree','furniture','cut','road','shell','overpass','outline'];
 /** Memory never shrinks, so replace an instance which a large tile has grown. */
@@ -28,6 +30,7 @@ function trig() {
   add(14,i=>(i+.5)*Math.PI*2/14);
   add(15,i=>i*Math.PI*2/14);
   add(15,i=>i*Math.PI/7);
+  add(256,i=>i*Math.PI/255);
   return out;
 }
 
@@ -93,18 +96,30 @@ export class Kernel {
     wasm.start(at);
   }
 
-  /** Undefined if the tile is malformed or this can't be used. Then decodeTile
-   * builds the tile, or says what is wrong with it. */
-  decode(data:ArrayBuffer,masks:Mask[]=[]):Geometry|undefined {
+  // Undefined if a file is malformed or this can't be used. Then decode.ts
+  // builds the mesh, or says what is wrong.
+  tile(data:ArrayBuffer,masks:Mask[]=[]) {
+    const shapes=masks.flatMap(({ring,layers:on})=>[
+      on.reduce((bits,layer)=>bits|1<<layers.indexOf(layer),0),ring.length,...ring.flatMap(([x,y])=>[x,y])]);
+    return this.run(shapes,data,(wasm,at)=>wasm.decode(at,shapes.length,data.byteLength));
+  }
+  overview(data:ArrayBuffer) {
+    const mesh=this.run([],data,(wasm,at)=>wasm.overview(at,data.byteLength));
+    if(mesh)mesh.groundIndices??=0;
+    return mesh;
+  }
+  model(data:ArrayBuffer,position:Vec3) {
+    return this.run(position,data,(wasm,at)=>wasm.model(at,data.byteLength));
+  }
+  /** Place the numbers and then the file in memory, call, and copy the mesh. */
+  private run(head:number[],data:ArrayBuffer,call:(wasm:Exports,at:number)=>number):Geometry|undefined {
     if(this.traps>=TRAPS)return;
     try {
       const wasm=this.exports??this.open();
-      const shapes=masks.flatMap(({ring,layers:on})=>[
-        on.reduce((bits,layer)=>bits|1<<layers.indexOf(layer),0),ring.length,...ring.flatMap(([x,y])=>[x,y])]);
-      const at=wasm.reserve(8*shapes.length+data.byteLength)>>>0;
-      new Float64Array(wasm.memory.buffer,at,shapes.length).set(shapes);
-      new Uint8Array(wasm.memory.buffer,at+8*shapes.length).set(new Uint8Array(data));
-      const out=wasm.decode(at,shapes.length,data.byteLength)>>>0;
+      const at=wasm.reserve(8*head.length+data.byteLength)>>>0;
+      new Float64Array(wasm.memory.buffer,at,head.length).set(head);
+      new Uint8Array(wasm.memory.buffer,at+8*head.length).set(new Uint8Array(data));
+      const out=call(wasm,at)>>>0;
       const mesh=out?this.read(wasm.memory.buffer,out):undefined;
       const size=wasm.memory.buffer.byteLength;
       this.peak=Math.max(this.peak,size);
@@ -112,16 +127,16 @@ export class Kernel {
       this.traps=0;
       return mesh;
     } catch {
-      // Memory may be in any state after a trap. The next tile starts afresh.
+      // Memory may be in any state after a trap. The next file starts afresh.
       this.traps++;
       this.exports=undefined;
       return;
     }
   }
   private read(buffer:ArrayBuffer,out:number):Geometry {
-    const f=new Float64Array(buffer,out,4),u=new Uint32Array(buffer,out,39);
+    const f=new Float64Array(buffer,out,4),u=new Uint32Array(buffer,out,44);
     const floats=(i:number,width:number)=>new Float32Array(buffer.slice(u[i],u[i]+4*width*u[i+1]));
-    const compact=!!u[38];
+    const compact=!!u[40];
     const indices=buffer.slice(u[13],u[13]+u[14]*u[15]);
     const labels:Label[]=[];
     for(let i=0;i<u[21];i++){
@@ -133,12 +148,14 @@ export class Kernel {
       vertices:buffer.slice(u[11],u[11]+16*u[12]),
       indices:u[15]===2?new Uint16Array(indices):new Uint32Array(indices),
       water:u[19]?floats(18,5):undefined,
-      compact,paneIndices:u[37],
+      compact,paneIndices:u[39],
       field:u[10]?{x:f[0],y:f[1],width:u[8],height:u[9],step:f[2],top:f[3],
         values:new Uint16Array(buffer.slice(u[10],u[10]+2*u[8]*u[9]))}:undefined,
-      instances:Array.from({length:7},(_,i)=>floats(22+2*i,7)),labels,buildings:u[36],
+      instances:Array.from({length:u[37]?8:7},(_,i)=>floats(22+2*i,7)),labels,buildings:u[38],
     };
     if(u[17])mesh.clusters=floats(16,8);
+    if(u[41])mesh.groundIndices=u[41];
+    if(u[43])mesh.wires=floats(42,1);
     return mesh;
   }
 }

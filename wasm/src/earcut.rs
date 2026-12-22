@@ -3,6 +3,9 @@
 //! Ring nodes live in a scope of the arena and link to each other through
 //! `Cell`s, so list surgery needs neither bounds checks nor reference counts.
 //! Function names and evaluation order follow the original.
+//!
+//! Rings of up to 64 points on a grid, which is almost all of them, are cut in
+//! `Small` instead. Whole numbers of 16 bits test four points at once there.
 use crate::arena::{List, Scratch};
 use core::arch::wasm32::*;
 use core::cell::Cell;
@@ -115,6 +118,112 @@ struct Pending<'a> {
 
 type Keyed<'a> = (u32, Ref<'a>);
 
+/// A ring of up to 64 corners in clockwise order. Coordinates count from its first point, in
+/// steps of the grid, so differences and their cross products are exact in 16 and 32 bits.
+struct Small<'a> {
+    /// y in the high half and x in the low.
+    at: &'a mut [u32],
+    ids: &'a mut [u32],
+    prev: &'a mut [u8],
+    next: &'a mut [u8],
+    n: usize,
+    origin: v128,
+    grid: v128,
+    /// Set if a point is too far from the first one.
+    far: bool,
+}
+impl<'a> Small<'a> {
+    const MAX: usize = 64;
+    #[inline(always)]
+    fn new(arena: Scratch<'a>, [x, y]: [f64; 2], grid: f64) -> Self {
+        Self {
+            at: arena.slice(Self::MAX),
+            ids: arena.slice(Self::MAX),
+            prev: arena.slice(Self::MAX),
+            next: arena.slice(Self::MAX),
+            n: 0,
+            origin: f64x2(x, y),
+            grid: f64x2_splat(grid),
+            far: false,
+        }
+    }
+    #[inline(always)]
+    fn push(&mut self, i: u32, [x, y]: [f64; 2]) {
+        let v = i32x4_trunc_sat_f64x2_zero(f64x2_mul(f64x2_sub(f64x2(x, y), self.origin), self.grid));
+        let (x, y) = (i32x4_extract_lane::<0>(v), i32x4_extract_lane::<1>(v));
+        // Two such points are less than 1 << 15 apart.
+        self.far |= (x + 0x3fff) as u32 | (y + 0x3fff) as u32 > 0x7fff;
+        self.at[self.n] = x as u32 & 0xffff | (y as u32) << 16;
+        self.ids[self.n] = i;
+        self.n += 1;
+    }
+    /// The same sign as `area`.
+    #[inline(always)]
+    fn convex(&self, p: usize, q: usize, r: usize) -> bool {
+        let [[px, py], [qx, qy], [rx, ry]] = [p, q, r].map(|i| split(self.at[i]));
+        (qy - py) * (rx - qx) < (qx - px) * (ry - qy)
+    }
+    /// Cut off ears until none are left, or until a lap finds no more. Returns where it stopped.
+    #[inline(always)]
+    fn clip(&mut self, mut ear: usize, triangles: &mut [[u32; 3]], count: &mut usize) -> Option<usize> {
+        let n = self.n;
+        // Only corners which are not convex can block an ear.
+        let mut reflex = 0u64;
+        for k in 0..n {
+            let (i, j) = (if k == 0 { n - 1 } else { k - 1 }, if k + 1 == n { 0 } else { k + 1 });
+            (self.prev[k], self.next[k]) = (i as u8, j as u8);
+            reflex |= (!self.convex(i, k, j) as u64) << k;
+        }
+        let mut stop = ear;
+        loop {
+            let (i, k) = (self.prev[ear] as usize, self.next[ear] as usize);
+            if i == k { return None; }
+            if reflex >> ear & 1 == 0 && !self.blocked(i, ear, k, reflex & !(1 << i | 1 << k)) {
+                triangles[*count] = [self.ids[i], self.ids[ear], self.ids[k]];
+                *count += 1;
+                (self.next[i], self.prev[k]) = (k as u8, i as u8);
+                let (h, l) = (self.prev[i] as usize, self.next[k] as usize);
+                reflex = reflex & !(1 << i | 1 << k)
+                    | (!self.convex(h, i, k) as u64) << i
+                    | (!self.convex(i, k, l) as u64) << k;
+                (ear, stop) = (k, k);
+                continue;
+            }
+            ear = k;
+            if ear == stop { return Some(ear); }
+        }
+    }
+    /// Whether one of the `others` lies in the triangle, its edges included. A corner in the
+    /// same place as the first doesn't count.
+    #[inline(always)]
+    fn blocked(&self, i: usize, ear: usize, k: usize, others: u64) -> bool {
+        if others == 0 { return false; }
+        let [a, b, c] = [i, ear, k].map(|i| self.at[i]);
+        // (y, -x) of an edge from p to q.
+        let normal = |p: u32, q: u32| {
+            let ([px, py], [qx, qy]) = (split(p), split(q));
+            u32x4_splat((qy - py) as u32 & 0xffff | ((px - qx) as u32) << 16)
+        };
+        let (ca, ab, bc) = (normal(a, c), normal(b, a), normal(c, b));
+        let (a, b) = (u32x4_splat(a), u32x4_splat(b));
+        let mut hit = u32x4_splat(0);
+        for (g, p) in self.at[..self.n.next_multiple_of(4)].as_chunks::<4>().0.iter().enumerate() {
+            let p = u32x4(p[0], p[1], p[2], p[3]);
+            let (u, v) = (i16x8_sub(p, a), i16x8_sub(p, b));
+            // The sign bit is clear on the inner side of an edge.
+            let out = v128_or(v128_or(i32x4_dot_i16x8(u, ca), i32x4_dot_i16x8(u, ab)), i32x4_dot_i16x8(v, bc));
+            let among = v128_and(u32x4_splat((others >> (4 * g)) as u32), u32x4(1, 2, 4, 8));
+            let inside = v128_and(i32x4_gt(out, i32x4_splat(-1)), i32x4_ne(p, a));
+            hit = v128_or(hit, v128_and(inside, among));
+        }
+        v128_any_true(hit)
+    }
+}
+#[inline(always)]
+fn split(p: u32) -> [i32; 2] {
+    [p as i16 as i32, p as i32 >> 16]
+}
+
 struct Earcut<'a> {
     arena: Scratch<'a>,
     triangles: &'a mut [[u32; 3]],
@@ -129,9 +238,10 @@ struct Earcut<'a> {
 }
 
 /// `holes` are the first points of rings after the outer one, which must be
-/// ascending. Every ring has a point. `None` where the order of the holes, and so the
+/// ascending. Every ring has a point. All coordinates are multiples of `1 / grid` from each
+/// other, unless it's zero. `None` where the order of the holes, and so the
 /// result, depends on the sort of the JS engine.
-pub fn earcut<'a>(arena: Scratch<'a>, points: &[[f64; 2]], holes: &[u32]) -> Option<&'a [[u32; 3]]> {
+pub fn earcut<'a>(arena: Scratch<'a>, points: &[[f64; 2]], holes: &[u32], grid: f64) -> Option<&'a [[u32; 3]]> {
     let n = points.len();
     let outer = &points[..holes.first().map_or(n, |h| *h as usize)];
     // Every bridge adds two nodes. A ring of m nodes gives at most m - 2 triangles and a split
@@ -147,9 +257,12 @@ pub fn earcut<'a>(arena: Scratch<'a>, points: &[[f64; 2]], holes: &[u32]) -> Opt
         max_nodes,
         filtered_out: false,
     };
+    if holes.is_empty() && e.cut_points(outer, grid) { return Some(&e.triangles[..e.count]); }
     let ring = e.linked_list(outer, 0, true);
     if !ring.next().is(ring.prev()) {
         let ring = if holes.is_empty() { ring } else { e.eliminate_holes(points, holes, ring)? };
+        // Past 80 points a hole outside of the outer ring confuses the original's hashes.
+        if !holes.is_empty() && n <= 80 && e.cut_list(ring, grid) { return Some(&e.triangles[..e.count]); }
         // Hash by z-order only when the shape is not too simple.
         let grid = if n > 80 { Grid::new(outer) } else { None };
         match grid {
@@ -298,10 +411,13 @@ fn outside(p: v128, lo: v128, hi: v128) -> bool {
 
 impl<'a> Earcut<'a> {
     fn clip_all<S: Search<'a>>(&mut self, ring: Ref<'a>, search: S) {
-        self.earcut_linked(ring, search);
+        self.earcut_linked(ring, search, false);
+        self.clip_pending(search);
+    }
+    fn clip_pending<S: Search<'a>>(&mut self, search: S) {
         while let Some(half) = self.pending {
             self.pending = half.below;
-            self.earcut_linked(half.ring, search);
+            self.earcut_linked(half.ring, search, false);
         }
     }
 
@@ -352,6 +468,7 @@ impl<'a> Earcut<'a> {
 
     /// Drop collinear and coincident points. With `end == start` lap the ring until nothing
     /// changes, otherwise heal only that window.
+    #[inline(never)]
     fn filter_points(&mut self, start: Ref<'a>, mut end: Ref<'a>) -> Ref<'a> {
         let full = end.is(start);
         let mut p = start;
@@ -373,37 +490,92 @@ impl<'a> Earcut<'a> {
         }
     }
 
-    fn earcut_linked<S: Search<'a>>(&mut self, mut ear: Ref<'a>, search: S) {
+    /// `lapped` if no corner from `ear` on is an ear.
+    fn earcut_linked<S: Search<'a>>(&mut self, mut ear: Ref<'a>, search: S, mut lapped: bool) {
         if S::HASHED { self.index_curve(ear, search); }
         let (mut stop, mut cured) = (ear, false);
         // Nothing can block an ear of a strictly convex ring.
         let mut convex = S::HASHED && is_convex(ear);
         while !ear.prev().is(ear.next()) {
-            let (prev, next) = (ear.prev(), ear.next());
-            if area(prev, ear, next) < 0.0 && (convex || search.is_ear(ear)) {
-                self.triangle(prev, ear, next);
-                self.remove_node(ear);
-                ear = next;
-                stop = next;
-                continue;
-            }
-            convex = false;
-            ear = next;
-            if ear.is(stop) {
-                // Each removal can expose new ears, so filter for as long as that helps.
-                self.filtered_out = false;
-                ear = self.filter_points(ear, ear);
-                if self.filtered_out {
-                    stop = ear;
-                } else if !cured {
-                    ear = self.cure_local_intersections(ear);
-                    stop = ear;
-                    cured = true;
-                } else {
-                    return self.split_earcut(ear);
+            if !lapped {
+                let (prev, next) = (ear.prev(), ear.next());
+                if area(prev, ear, next) < 0.0 && (convex || search.is_ear(ear)) {
+                    self.triangle(prev, ear, next);
+                    self.remove_node(ear);
+                    ear = next;
+                    stop = next;
+                    continue;
                 }
+                convex = false;
+                ear = next;
+                if !ear.is(stop) { continue; }
+            }
+            lapped = false;
+            // Each removal can expose new ears, so filter for as long as that helps.
+            self.filtered_out = false;
+            ear = self.filter_points(ear, ear);
+            if self.filtered_out {
+                stop = ear;
+            } else if !cured {
+                ear = self.cure_local_intersections(ear);
+                stop = ear;
+                cured = true;
+            } else {
+                return self.split_earcut(ear);
             }
         }
+    }
+
+    /// Cut a ring without holes if it is small. Otherwise nothing has happened.
+    fn cut_points(&mut self, ring: &[[f64; 2]], grid: f64) -> bool {
+        let n = ring.len();
+        if n > Small::MAX || grid == 0.0 { return false; }
+        let forward = signed_area(ring) > 0.0;
+        let mut small = Small::new(self.arena, ring[0], grid);
+        for k in 0..n {
+            let i = if forward { k } else { n - 1 - k };
+            small.push(i as u32, ring[i]);
+        }
+        // As in linked_list, start at the last point, or at the first if they're equal.
+        let mut first = n - 1;
+        if n > 1 && small.at[0] == small.at[first] { (small.n, first) = (first, 0); }
+        if small.far { return false; }
+        if let Some(stop) = small.clip(first, self.triangles, &mut self.count) {
+            let start = self.linked_list(ring, 0, true);
+            self.resume(&small, stop, if first == 0 { start } else { start.next() });
+        }
+        true
+    }
+    /// The same for a ring which holes have been merged into.
+    fn cut_list(&mut self, ring: Ref<'a>, grid: f64) -> bool {
+        if grid == 0.0 { return false; }
+        let mut small = Small::new(self.arena, [ring.x, ring.y], grid);
+        let mut p = ring;
+        loop {
+            if small.n == Small::MAX { return false; }
+            small.push(p.i, [p.x, p.y]);
+            p = p.next();
+            if p.is(ring) { break; }
+        }
+        if small.far { return false; }
+        if let Some(stop) = small.clip(0, self.triangles, &mut self.count) { self.resume(&small, stop, ring); }
+        true
+    }
+    /// Go on where `small` found no more ears. `first` is the node of its first corner.
+    #[inline(never)]
+    fn resume(&mut self, small: &Small, stop: usize, first: Ref<'a>) {
+        let mut nodes = [first; Small::MAX];
+        for k in 1..small.n { nodes[k] = nodes[k - 1].next(); }
+        let mut k = stop;
+        loop {
+            let next = small.next[k] as usize;
+            nodes[k].next.set(nodes[next].into());
+            nodes[next].prev.set(nodes[k].into());
+            k = next;
+            if k == stop { break; }
+        }
+        self.earcut_linked(nodes[stop], &NoGrid, true);
+        self.clip_pending(&NoGrid);
     }
 
     fn cure_local_intersections(&mut self, mut start: Ref<'a>) -> Ref<'a> {

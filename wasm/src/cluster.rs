@@ -33,9 +33,10 @@ pub struct Packed<'a> {
     pub clusters: &'a [[u32; RECORD]],
 }
 
-/// Assign triangles to bins, or `None` if one bin takes them all.
+/// Assign triangles to bins, or `None` if one bin takes them all. Marks the
+/// vertices they use.
 fn bin<'a>(
-    arena: &'a Arena, verts: &[Quad], wide: usize, tris: &[[u32; 3]], origin: [f64; 2], size: f64,
+    arena: &'a Arena, verts: &[Quad], wide: usize, tris: &[[u32; 3]], origin: [f64; 2], size: f64, used: &mut [u32],
 ) -> Option<(&'a [u8], &'a [[u32; RECORD]], [u32; BINS])> {
     let scale = SIDE as f64 / size;
     let limit = f64x2_splat(1.45 / scale);
@@ -46,6 +47,7 @@ fn bin<'a>(
     let empty = Bin { lo: f32x4_splat(f32::INFINITY), hi: f32x4_splat(f32::NEG_INFINITY), tris: 0 };
     let mut bins = [empty; BINS];
     for (t, group) in tris.iter().zip(groups.iter_mut()) {
+        for i in t { used[*i as usize] = 1; }
         let [a, b, c] = t.map(|i| load(&verts[i as usize * wide]));
         let lo = f32x4_min(f32x4_min(a, b), c);
         let hi = f32x4_max(f32x4_max(a, b), c);
@@ -95,17 +97,21 @@ fn bin<'a>(
 pub fn finish<'a>(
     arena: &'a Arena, verts: &'a mut [Quad], wide: usize, tris: &[[u32; 3]], area: Option<([f64; 2], f64)>,
 ) -> Packed<'a> {
-    let bins = match area {
-        Some((origin, size)) if tris.len() >= 2048 => bin(arena, verts, wide, tris, origin, size),
-        _ => None,
-    };
     let count = verts.len() / wide;
+    let used = arena.slice::<u32>(count);
+    used.fill(0);
+    let bins = match area {
+        Some((origin, size)) if tris.len() >= 2048 => bin(arena, verts, wide, tris, origin, size, used),
+        _ => {
+            if count >= 4096 {
+                for i in tris.as_flattened() { used[*i as usize] = 1; }
+            }
+            None
+        }
+    };
     let mut kept = count;
     let mut remap: &[u32] = &[];
     if count >= 4096 {
-        let used = arena.slice::<u32>(count);
-        used.fill(0);
-        for i in tris.as_flattened() { used[*i as usize] = 1; }
         let n = used.iter().sum::<u32>() as usize;
         if (n as f64) < count as f64 * 0.97 || (n <= 65535 && count > 65535) {
             let mut to = 0;

@@ -26,9 +26,8 @@ self.onmessage = async ({data:{id,data,masks,position,grid,ways,overview}}:Messa
     if(ways){terrain=grid;replaced=new Set(ways);kernel?.city(terrain,replaced);return;}
     let raw=data;
     if (new Uint8Array(raw)[0]===31)raw=await gunzip(raw);
-    const tile=!overview&&!position;
-    if(tile)await ready;
-    let mesh=tile?kernel?.decode(raw,masks):undefined;
+    await ready;
+    let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
     if(!mesh){
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);

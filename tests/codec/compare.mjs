@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {json,bytes,source} from '../modules.mjs';
 
-export const {decodeTile,SIZES}=await source('src/decode.ts');
+export const {decodeTile,decodeOverview,decodeModel,SIZES}=await source('src/decode.ts');
 export const {narrow}=await source('src/tiles/clusters.ts');
 export const {parseRelief}=await source('src/terrain.ts');
 export const {Kernel}=await source('src/wasm.ts');
@@ -33,18 +33,23 @@ export function difference(a,b,path='mesh') {
     if(d)return d;
   }
 }
-/** Both decoders agree on a tile, or both reject it. A few made-up tiles are
+/** Both decoders agree on a file, or both reject it. A few made-up files are
  * left to TypeScript, and `declined` hears of those. */
-export function same(kernel,data,masks,terrain,ways,declined) {
+export function agree(oracle,got,declined) {
   let want,error;
-  try {want=typescript(data,masks,terrain,ways);} catch(e) {error=e;}
-  const got=kernel.decode(data,masks);
+  try {want=oracle();} catch(e) {error=e;}
   if(error)assert.equal(got,undefined,'WebAssembly accepts what TypeScript rejects: '+error);
   else if(!got&&declined)declined();
-  else if(!got)assert.fail('WebAssembly rejects a good tile');
+  else if(!got)assert.fail('WebAssembly rejects a good file');
   else assert.equal(difference(want,got),undefined);
   return want;
 }
+export const same=(kernel,data,masks,terrain,ways,declined)=>
+  agree(()=>typescript(data,masks,terrain,ways),kernel.tile(data,masks),declined);
+export const sameOverview=(kernel,data,declined)=>
+  agree(()=>{const mesh=decodeOverview(data);narrow(mesh);return mesh;},kernel.overview(data),declined);
+export const sameModel=(kernel,data,position,terrain,declined)=>
+  agree(()=>{const mesh=decodeModel(data,position,terrain);narrow(mesh);return mesh;},kernel.model(data,position),declined);
 export function city(id) {
   const doc=json(`tiles/${id}/city.json`);
   const terrain=doc.terrain?parseRelief(bytes(`tiles/${id}/${doc.terrain}`)):undefined;
@@ -57,5 +62,6 @@ export function city(id) {
       return Math.min(...x)<=(i+1)*size+pad&&Math.max(...x)>=i*size-pad&&Math.min(...y)<=(j+1)*size+pad&&Math.max(...y)>=j*size-pad;
     });
   };
-  return {terrain,ways,masks};
+  const models=doc.landmarks.flatMap(l=>[l.file,l.overview].filter(Boolean).map(file=>({file,position:l.position})));
+  return {terrain,ways,masks,models};
 }

@@ -15,28 +15,35 @@ pub struct Field<'a> {
     pub values: &'a [u16],
 }
 
-pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], landmark: bool) -> Option<Field<'a>> {
-    let (mut x, mut y) = (f64::INFINITY, f64::INFINITY);
-    let (mut r, mut t, mut top) = (-x, -x, -x);
+/// `spacing` is the least size of a cell.
+pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], spacing: f64) -> Option<Field<'a>> {
+    let (mut lo, mut hi) = (f32x4_splat(f32::INFINITY), f32x4_splat(f32::NEG_INFINITY));
     for i in 0..m.count() {
         if matches!(m.kind(i), 0..32 | 111) { continue; }
-        let [a, b, c] = [0, 1, 2].map(|k| m.pos(i, k));
-        (x, r) = (min(x, a), max(r, a));
-        (y, t) = (min(y, b), max(t, b));
-        top = max(top, c);
+        // The fourth lane is a normal.
+        let p = m.position(i);
+        lo = f32x4_pmin(lo, p);
+        hi = f32x4_pmax(hi, p);
     }
+    let [x, y, r, t] = [f32x4_extract_lane::<0>(lo), f32x4_extract_lane::<1>(lo), f32x4_extract_lane::<0>(hi), f32x4_extract_lane::<1>(hi)].map(f64::from);
+    let top = f32x4_extract_lane::<2>(hi) as f64;
     if !top.is_finite() { return None; }
-    let step = max(if landmark { 0.55 } else { 3.5 }, max(r - x, t - y) / 196.0);
+    let step = max(spacing, max(r - x, t - y) / 196.0);
     let width = 1 + floor((r - x) / step) as usize;
     let height = 1 + floor((t - y) / step) as usize;
     let values = arena.slice::<u16>(width * height);
     values.fill(0);
+    let (corner, spacing) = (f64x2(x, y), f64x2_splat(step));
     for &t in tris {
         if m.kind(t[0]) < 32 { continue; }
         // Two corners of a wall share a point on the map, so it has no area.
-        let [a, b, c] = t.map(|i| (m.pos(i, 0), m.pos(i, 1)));
-        if a == b || b == c || a == c { continue; }
-        let [[ax, ay], [bx, by], [cx, cy]] = [a, b, c].map(|(a, b)| [(a - x) / step - 0.5, (b - y) / step - 0.5]);
+        let [a, b, c] = t.map(|i| m.position(i));
+        let [p, q, r] = [a, b, c].map(|p| u64x2_extract_lane::<0>(p));
+        if p == q || q == r || p == r { continue; }
+        let [a, b, c] = [a, b, c].map(|p| {
+            f64x2_sub(f64x2_div(f64x2_sub(f64x2_promote_low_f32x4(p), corner), spacing), f64x2_splat(0.5))
+        });
+        let [[ax, ay], [bx, by], [cx, cy]] = [a, b, c].map(|p| [f64x2_extract_lane::<0>(p), f64x2_extract_lane::<1>(p)]);
         let (u, v, p, q) = (bx - ax, by - ay, cx - ax, cy - ay);
         let area = u * q - v * p;
         if area.abs() < 1e-5 { continue; }

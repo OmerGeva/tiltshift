@@ -11,6 +11,7 @@ pub type Vec3 = [f64; 3];
 pub const fn pack(a: u32, b: u32, c: u32, d: u32) -> u32 {
     a | b << 8 | c << 16 | d << 24
 }
+#[inline(never)]
 pub fn norm(a: f64, b: f64, c: f64) -> u32 {
     let f = 127.0 / length([a, b, c]);
     let [a, b, c] = [a, b, c].map(|v| round(v * f) as i32 as u32 & 255);
@@ -49,21 +50,17 @@ pub enum Layer {
 /// x y z normal, then material u v dims. A compact vertex is x y z material.
 type Quad = [u32; 4];
 
-/// A vertex and its position, as stored.
+/// A vertex and its position as stored: x, y and their sum, the third
+/// direction in which the terrain has edges.
 #[derive(Clone, Copy)]
 struct Corner {
+    at: [f64; 3],
     id: u32,
-    x: f64,
-    y: f64,
 }
 impl Corner {
     #[inline(always)]
-    fn along(&self, axis: usize) -> f64 {
-        match axis {
-            0 => self.x,
-            1 => self.y,
-            _ => self.x + self.y,
-        }
+    fn new(id: u32, x: f64, y: f64) -> Self {
+        Self { at: [x, y, x + y], id }
     }
 }
 
@@ -83,16 +80,18 @@ pub struct Mesh<'a> {
     pub tris: Buf<'a, [u32; 3]>,
     pub objects: [Buf<'a, [f32; 7]>; 7],
     pub buildings: u32,
-    /// Polygons of the recursive split, innermost last.
+    /// Polygons of the recursive split. Never shrinks.
     poly: Buf<'a, Corner>,
     rows: [Buf<'a, u32>; 2],
 }
 
 impl<'a> Mesh<'a> {
-    /// `size` is the length of the command stream, to guess capacities.
-    pub fn new(arena: &'a Arena, terrain: Option<&'a Relief>, compact: bool, size: usize) -> Self {
-        let tris = Buf::with_capacity(arena, size * 2 / 3 + 1024);
+    /// Expects about `quads` of vertex data and `tris` triangles.
+    pub fn new(arena: &'a Arena, terrain: Option<&'a Relief>, compact: bool, quads: usize, tris: usize) -> Self {
+        let tris = Buf::with_capacity(arena, tris + 1024);
         let buf = || Buf::with_capacity(arena, 64);
+        let mut poly = Buf::with_capacity(arena, 256);
+        for _ in 0..3 { poly.push(Corner::new(0, 0.0, 0.0)); }
         Self {
             terrain,
             compact,
@@ -107,10 +106,10 @@ impl<'a> Mesh<'a> {
             tris,
             objects: core::array::from_fn(|_| Buf::new(arena)),
             buildings: 0,
-            poly: Buf::with_capacity(arena, 256),
+            poly,
             rows: [buf(), buf()],
             // Last, so that it can grow in place.
-            verts: Buf::with_capacity(arena, size * 2 + 4096),
+            verts: Buf::with_capacity(arena, quads + 4096),
         }
     }
     pub fn ground(&self, x: f64, y: f64) -> f64 {
@@ -128,6 +127,12 @@ impl<'a> Mesh<'a> {
     #[inline(always)]
     pub fn pos(&self, i: u32, axis: usize) -> f64 {
         f32::from_bits(self.verts[self.at(i)][axis]) as f64
+    }
+    /// x, y and z as f32, then a word of something else.
+    #[inline(always)]
+    pub fn position(&self, i: u32) -> v128 {
+        let [x, y, z, w] = self.verts[self.at(i)];
+        u32x4(x, y, z, w)
     }
     #[inline(always)]
     pub fn material(&self, i: u32) -> u32 {
@@ -208,6 +213,7 @@ impl<'a> Mesh<'a> {
         self.raw(i, i + 2, i + 3);
     }
     /// A vertex without texture coordinates.
+    #[inline(never)]
     pub fn plain(&mut self, x: f64, y: f64, z: f64, normal: u32, material: u32) -> u32 {
         self.vertex(x, y, z, normal, material, 0.0, 0.0, 0)
     }
@@ -221,8 +227,7 @@ impl<'a> Mesh<'a> {
         match self.terrain {
             Some(t) if self.drape || self.kind(a) < 32 => {
                 if self.within(t, a, b, c) { return self.raw(a, b, c); }
-                self.poly.clear();
-                for id in [a, b, c] { self.poly.push(self.corner(id)); }
+                for (k, id) in [a, b, c].into_iter().enumerate() { self.poly[k] = self.corner(id); }
                 self.split(0, 3, 0, self.flat_z, t, t.step);
             }
             _ => self.raw(a, b, c),
@@ -255,44 +260,43 @@ impl<'a> Mesh<'a> {
     }
 
     /// Subdivide poly[from..to] on the elevation grid, so that a footpath and
-    /// a park occupy exactly parallel planes, even over a hill.
+    /// a park occupy exactly parallel planes, even over a hill. Uses what lies
+    /// behind it as scratch space.
     fn split(&mut self, from: usize, to: usize, first_axis: usize, z: f64, t: &Relief, step: f64) {
         let n = to - from;
+        let (mut lo, mut hi) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+        for c in &self.poly[from..to] {
+            for k in 0..3 { (lo[k], hi[k]) = (min(lo[k], c.at[k]), max(hi[k], c.at[k])); }
+        }
         for axis in first_axis..3 {
             // X and Y clipping have confined this polygon to one coarse cell.
             // Use an interior point since a vertex could lie on its upper edge.
             if axis == 2 && t.has_detail() && step == t.step {
                 let (mut x, mut y) = (0.0, 0.0);
-                for k in from..to {
-                    x += self.poly[k].x;
-                    y += self.poly[k].y;
+                for c in &self.poly[from..to] {
+                    x += c.at[0];
+                    y += c.at[1];
                 }
                 let finer = t.cell_step(x / n as f64, y / n as f64);
                 if finer < step {
                     return self.split(from, to, 0, z, t, finer);
                 }
             }
-            let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
-            for c in &self.poly[from..to] {
-                let d = c.along(axis);
-                lo = min(lo, d);
-                hi = max(hi, d);
-            }
-            let first = floor((lo + 0.004) / step) + 1.0;
-            let last = ceil((hi - 0.004) / step) - 1.0;
+            let first = floor((lo[axis] + 0.004) / step) + 1.0;
+            let last = ceil((hi[axis] - 0.004) / step) - 1.0;
             if first > last { continue; }
             let cut = floor((first + last) * 0.5) * step;
-            // An edge adds up to two corners to a side. Leave room for both.
-            self.poly.truncate(to);
-            for _ in 0..4 * n { self.poly.push(Corner { id: 0, x: 0.0, y: 0.0 }); }
-            let (left, right) = (to, to + 2 * n);
+            // An edge adds up to two corners to a side. The left side comes
+            // first and must leave the right one alone.
+            let (right, left) = (to, to + 2 * n);
+            while self.poly.len() < left + 2 * n { self.poly.push(Corner::new(0, 0.0, 0.0)); }
             let (mut l, mut r) = (left, right);
             let mut b = self.poly[from];
-            let mut q = b.along(axis);
-            for j in 0..n {
-                let (a, p) = (b, q);
-                b = self.poly[from + if j + 1 == n { 0 } else { j + 1 }];
-                q = b.along(axis);
+            let first = b;
+            for j in from + 1..=to {
+                let a = b;
+                b = if j == to { first } else { self.poly[j] };
+                let (p, q) = (a.at[axis], b.at[axis]);
                 if p <= cut { self.poly[l] = a; l += 1; }
                 if p >= cut { self.poly[r] = a; r += 1; }
                 if (p < cut && q > cut) || (p > cut && q < cut) {
@@ -308,8 +312,7 @@ impl<'a> Mesh<'a> {
             if self.depth == 200 { self.broken = true; }
             if self.broken { return; }
             self.depth += 1;
-            // The second call may reuse the room behind its own corners only.
-            if l - left >= 3 { self.split_copy(left, l, right + 2 * n, axis, z, t, step); }
+            if l - left >= 3 { self.split(left, l, axis, z, t, step); }
             if r - right >= 3 { self.split(right, r, axis, z, t, step); }
             self.depth -= 1;
             return;
@@ -318,25 +321,15 @@ impl<'a> Mesh<'a> {
             self.raw(self.poly[from].id, self.poly[i - 1].id, self.poly[i].id);
         }
     }
-    /// Split a copy at `top`, past everything which is still needed.
-    #[allow(clippy::too_many_arguments)]
-    fn split_copy(&mut self, from: usize, to: usize, top: usize, axis: usize, z: f64, t: &Relief, step: f64) {
-        self.poly.truncate(top);
-        for k in from..to {
-            let i = self.poly[k];
-            self.poly.push(i);
-        }
-        self.split(top, top + to - from, axis, z, t, step);
-    }
     #[inline(always)]
     fn corner(&self, id: u32) -> Corner {
-        Corner { id, x: self.pos(id, 0), y: self.pos(id, 1) }
+        Corner::new(id, self.pos(id, 0), self.pos(id, 1))
     }
     /// A new vertex at the fraction `t` from a to b.
     #[inline(always)]
     fn between(&mut self, a: Corner, b: Corner, t: f64, z: f64, terrain: &Relief) -> Corner {
         let mix = |a: f64, b: f64| a + (b - a) * t;
-        let (x, y) = (mix(a.x, b.x), mix(a.y, b.y));
+        let (x, y) = (mix(a.at[0], b.at[0]), mix(a.at[1], b.at[1]));
         // These lie on the ground or drape over it, whatever their material.
         let at = [x, y, z + terrain.height(x, y)];
         let id = if self.compact {
@@ -347,7 +340,7 @@ impl<'a> Mesh<'a> {
             // The height loses its fraction, as it does in TypeScript.
             self.put(at, UP, [p[0], word(1), word(2), p[3] & 0xfff0_ffff])
         };
-        Corner { id, x: x as f32 as f64, y: y as f32 as f64 }
+        Corner::new(id, x as f32 as f64, y as f32 as f64)
     }
 
     pub fn floor(&mut self, x: f64, y: f64, size: f64) {
@@ -425,6 +418,48 @@ impl<'a> Mesh<'a> {
             }
         }
         first
+    }
+
+    /// Turn two triangles from `first` on into one row of chairs. Recover its
+    /// four UVs from the order in which Model.quad() emits them.
+    pub fn chairs(&mut self, first: u32) {
+        let [x, y] = [0, 1].map(|k| self.pos(first, k) - self.pos(first + 1, k));
+        let count = max(1.0, round(hypot([x, y]) / 0.539)) as f32;
+        let at = self.at(first);
+        for (i, u, v) in [(1, true, false), (2, true, true), (4, true, true), (5, false, true)] {
+            let rest = &mut self.verts[at + 2 * i + 1];
+            if u { rest[1] = count.to_bits(); }
+            if v { rest[2] = 1f32.to_bits(); }
+        }
+    }
+    /// Smooth a curved surface while keeping a sharp crease at a roof edge.
+    /// `ids` are vertices which share a position and one material.
+    pub fn soften(&mut self, ids: &[u32]) {
+        if !(2..=128).contains(&ids.len()) { return; }
+        let limit = (if self.kind(ids[0]) == 87 { 0.15 } else { 0.819 }) * 127.0 * 127.0;
+        let mut normals = [[0i32; 3]; 128];
+        let normals = &mut normals[..ids.len()];
+        for (n, id) in normals.iter_mut().zip(ids) {
+            let [x, y, z, _] = self.normal(*id).to_le_bytes();
+            *n = [x, y, z].map(|v| v as i8 as i32);
+        }
+        for (i, id) in ids.iter().enumerate() {
+            let a = normals[i];
+            // Flat faces repeat a normal.
+            let normal = if let Some(j) = normals[..i].iter().position(|b| *b == a) {
+                self.normal(ids[j])
+            } else {
+                let mut sum = [0; 3];
+                for b in normals.iter() {
+                    if ((a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) as f64) < limit { continue; }
+                    for k in 0..3 { sum[k] += b[k]; }
+                }
+                let [x, y, z] = sum.map(f64::from);
+                norm(x, y, z)
+            };
+            let at = self.at(*id);
+            self.verts[at][3] = normal;
+        }
     }
 
     /// Subtract a convex loop after triangulation. Used on tiles touching a

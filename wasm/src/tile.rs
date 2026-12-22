@@ -18,30 +18,33 @@ const GRADE: [f64; 32] = [
     0.089, 0.089, 0.052, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.204, 0.219, 0.226, 0.246, 0.181, 0.0, 0.084,
 ];
 
-struct Reader<'a> {
-    rest: &'a [u8],
+pub struct Reader<'a> {
+    pub rest: &'a [u8],
 }
 impl<'a> Reader<'a> {
     #[inline(always)]
-    fn take(&mut self, n: usize) -> Option<&'a [u8]> {
+    pub fn take(&mut self, n: usize) -> Option<&'a [u8]> {
         let (head, tail) = self.rest.split_at_checked(n)?;
         self.rest = tail;
         Some(head)
     }
     #[inline(always)]
-    fn array<const N: usize>(&mut self) -> Option<[u8; N]> {
+    pub fn array<const N: usize>(&mut self) -> Option<[u8; N]> {
         self.take(N)?.try_into().ok()
     }
-    fn u8(&mut self) -> Option<u8> {
+    pub fn u8(&mut self) -> Option<u8> {
         Some(self.array::<1>()?[0])
     }
-    fn u16(&mut self) -> Option<u32> {
+    pub fn u16(&mut self) -> Option<u32> {
         Some(u16::from_le_bytes(self.array()?) as u32)
     }
-    fn i16(&mut self) -> Option<f64> {
+    pub fn i16(&mut self) -> Option<f64> {
         Some(i16::from_le_bytes(self.array()?) as f64)
     }
-    fn u32(&mut self) -> Option<u32> {
+    pub fn f32(&mut self) -> Option<f64> {
+        Some(f32::from_le_bytes(self.array()?) as f64)
+    }
+    pub fn u32(&mut self) -> Option<u32> {
         Some(u32::from_le_bytes(self.array()?))
     }
 }
@@ -89,10 +92,14 @@ pub struct Tile<'a> {
     pub field: Option<Field<'a>>,
     pub water: &'a [[f32; 5]],
     pub labels: &'a [Label],
-    pub objects: [&'a [[f32; 7]]; 7],
+    /// Three kinds of tree and four of furniture, then the lights of a model.
+    pub objects: [&'a [[f32; 7]]; 8],
     pub buildings: u32,
     pub panes: usize,
     pub compact: bool,
+    /// Indices of the ground in an overview.
+    pub ground: u32,
+    pub wires: &'a [f32],
 }
 
 /// Unit vector to the next knot, or the previous direction at the end.
@@ -105,7 +112,7 @@ fn heading(line: &[Point], j: usize, last: Point) -> Point {
 
 /// A planar path with mitred joins. The fragment shader adds curbs, dashes,
 /// zebra markings and bike-lane edges from two vertices per knot.
-fn stroke(m: &mut Mesh, line: &[Point], width: f64, z: f64, material: u32) {
+pub fn stroke(m: &mut Mesh, line: &[Point], width: f64, z: f64, material: u32) {
     if line.len() < 2 { return; }
     let step = |j: usize| hypot([line[j][0] - line[j - 1][0], line[j][1] - line[j - 1][1]]);
     // Whole bars at both curbs. Use distance along the way for all other paint.
@@ -316,7 +323,7 @@ fn face(m: &mut Mesh, arena: &Arena, r: &mut Reader, o: &mut Outline, at: Frame,
     let (xy, zs, holes) = (&o.xy[..], &o.zs[..], &o.holes[..]);
     if xy.len() < 3 { return Some(()); }
     arena.scope(|scratch| {
-        let ids: &[[u32; 3]] = if xy.len() == 3 { &[[0, 1, 2]] } else { earcut(scratch, xy, holes)? };
+        let ids: &[[u32; 3]] = if xy.len() == 3 { &[[0, 1, 2]] } else { earcut(scratch, xy, holes, 1.0 / at.q)? };
         let Some(&[a, b, c]) = ids.first() else { return Some(()) };
         let height = |i: usize| if varying { zs[i] } else { z };
         if m.compact && wall != 0 {
@@ -425,7 +432,7 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
         holes: Buf::with_capacity(arena, 16),
         feet: Buf::with_capacity(arena, 256),
     };
-    let mut m = Mesh::new(arena, terrain, d <= 1, bytes.len());
+    let mut m = Mesh::new(arena, terrain, d <= 1, bytes.len() * 2, bytes.len() * 2 / 3);
     if !overlay { m.floor(ox - size / 2.0, oy - size / 2.0, size); }
     let hide = |x, y, layer: Layer| hidden(masks, x, y, layer as u32);
     let point = |r: &mut Reader| Some([ox + r.i16()? * q, oy + r.i16()? * q]);
@@ -545,10 +552,6 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
         if m.broken { return None; }
     }
 
-    // No survey has panes on a compact building. TypeScript sorts those by
-    // whatever lies in the compacted buffer.
-    if m.compact && m.clear { return None; }
-
     let mut gone = 0;
     for layer in [Layer::Cut, Layer::Road, Layer::Shell, Layer::Overpass, Layer::Outline] {
         for mask in masks.iter().filter(|m| m.layers & layer as u32 != 0) {
@@ -568,11 +571,25 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
         }
     }
 
+    let edge = ([ox - size / 2.0, oy - size / 2.0], size);
+    let result = seal(arena, m, (d > 1 && !overlay).then_some(3.5), Some(edge))?;
+    Some(Tile { labels: &labels[..kept], ..result })
+}
+
+/// Mesh.finish() in mesh.ts, then cluster() with the west and south edge and
+/// the size of a tile, and narrow(). `field` is the spacing of a height field.
+pub fn seal<'a>(arena: &'a Arena, mut m: Mesh<'a>, field: Option<f64>, area: Option<(Point, f64)>) -> Option<Tile<'a>> {
+    // No survey has panes on a compact building. TypeScript sorts those by
+    // whatever lies in the compacted buffer.
+    if m.broken || m.compact && m.clear { return None; }
     let water = m.water(arena);
     let opaque = m.sort_panes(arena);
-    let field = if d > 1 && !overlay { heights(arena, &m, &m.tris[..opaque], false) } else { None };
+    let field = field.and_then(|step| heights(arena, &m, &m.tris[..opaque], step));
     let (compact, buildings) = (m.compact, m.buildings);
-    let objects = core::mem::replace(&mut m.objects, core::array::from_fn(|_| Buf::new(arena))).map(|b| &*b.finish());
+    let mut objects = [&[][..]; 8];
+    for (to, from) in objects.iter_mut().zip(core::mem::replace(&mut m.objects, core::array::from_fn(|_| Buf::new(arena)))) {
+        *to = from.finish();
+    }
     let (verts, tris) = m.finish();
     // Clusters are ranges of indices in f32. Leave absurd sizes to TypeScript.
     if tris.len() > 5_000_000 { return None; }
@@ -582,7 +599,6 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
         for v in verts.iter_mut() { v[3] |= 128; }
     }
     let panes = tris.len() - opaque;
-    let area = (panes == 0).then_some(([ox - size / 2.0, oy - size / 2.0], size));
-    let packed = cluster::finish(arena, verts, if compact { 1 } else { 2 }, tris, area);
-    Some(Tile { packed, field, water, labels: &labels[..kept], objects, buildings, panes, compact })
+    let packed = cluster::finish(arena, verts, if compact { 1 } else { 2 }, tris, area.filter(|_| panes == 0));
+    Some(Tile { packed, field, water, labels: &[], objects, buildings, panes, compact, ground: 0, wires: &[] })
 }

@@ -1,8 +1,8 @@
 //! Tile decoder and mesh builder for the BoroughKit worker. This file is the
 //! edge to src/wasm.ts: raw addresses become slices here and nowhere else.
 //!
-//! The host calls `setup` and `start` once for a city, then `reserve` and
-//! `decode` for every tile. Results stay valid until the next `reserve`.
+//! The host calls `setup` and `start` once for a city, then `reserve` and one
+//! of `decode`, `overview` and `model` for every file. Results stay valid until the next `reserve`.
 #![no_std]
 #![deny(unsafe_op_in_unsafe_fn)]
 
@@ -13,6 +13,8 @@ mod fixtures;
 mod heights;
 mod math;
 mod mesh;
+mod model;
+mod overview;
 mod terrain;
 mod tile;
 mod unpack;
@@ -22,7 +24,7 @@ use core::cell::Cell;
 use core::slice;
 use mesh::Point;
 use terrain::Relief;
-use tile::Mask;
+use tile::{Mask, Tile};
 
 #[panic_handler]
 fn panic(_: &core::panic::PanicInfo) -> ! {
@@ -40,6 +42,8 @@ pub struct Trig {
     pub side: [Point; 14],
     pub corner: [Point; 15],
     pub slice: [Point; 15],
+    /// 256 steps up to half a turn, for the towers of an overview.
+    pub half: [Point; 256],
 }
 
 /// What outlives a tile.
@@ -118,10 +122,13 @@ struct Output {
     clusters: [u32; 2],
     water: [u32; 2],
     labels: [u32; 2],
-    objects: [[u32; 2]; 7],
+    objects: [[u32; 2]; 8],
     buildings: u32,
     panes: u32,
     compact: u32,
+    /// Indices of the ground in an overview.
+    ground: u32,
+    wires: [u32; 2],
 }
 fn span<T>(s: &[T]) -> [u32; 2] {
     [s.as_ptr() as u32, s.len() as u32]
@@ -143,7 +150,33 @@ pub unsafe extern "C" fn decode(at: *const u8, mask_words: usize, bytes: usize) 
         masks.push(Mask { layers: *layers as u32, ring: ring.as_chunks().0 });
         words = tail;
     }
-    let Some(t) = tile::decode(&ARENA, state, &masks, input) else { return core::ptr::null() };
+    emit(tile::decode(&ARENA, state, &masks, input))
+}
+/// A city-wide mesh. Input: the unzipped file. Output as for `decode`.
+/// # Safety
+/// As for `decode`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn overview(at: *const u8, bytes: usize) -> *const u8 {
+    let Some(state) = STATE.0.get() else { return core::ptr::null() };
+    // SAFETY: the host wrote this layout.
+    let input = unsafe { slice::from_raw_parts(at, bytes) };
+    emit(overview::decode(&ARENA, state.trig, input))
+}
+/// A landmark. Input: its position as f64, then the unzipped file. Output as
+/// for `decode`.
+/// # Safety
+/// As for `decode`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn model(at: *const u8, bytes: usize) -> *const u8 {
+    let Some(state) = STATE.0.get() else { return core::ptr::null() };
+    // SAFETY: the host wrote this layout. The block is aligned to 16 bytes.
+    let position = unsafe { *at.cast::<mesh::Vec3>() };
+    let input = unsafe { slice::from_raw_parts(at.add(size_of::<mesh::Vec3>()), bytes) };
+    emit(model::decode(&ARENA, state, position, input))
+}
+
+fn emit(result: Option<Tile>) -> *const u8 {
+    let Some(t) = result else { return core::ptr::null() };
     let mut out = Buf::with_capacity(&ARENA, 1);
     let f = t.field.as_ref();
     out.push(Output {
@@ -160,6 +193,8 @@ pub unsafe extern "C" fn decode(at: *const u8, mask_words: usize, bytes: usize) 
         buildings: t.buildings,
         panes: t.panes as u32 * 3,
         compact: t.compact as u32,
+        ground: t.ground,
+        wires: span(t.wires),
     });
     out.finish().as_ptr().cast()
 }
