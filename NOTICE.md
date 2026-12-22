@@ -1,6 +1,6 @@
 # Sources and credits
 
-[MIT](LICENSE) covers the SDK, compiler, original art and documentation, and the contributors' rights in the generated packs. It does not change third-party rights or remove source credits. Use the [source list](docs/sources.md), the per-object `sources.json` files and the visible credits together. The cities and agencies do not endorse this project.
+[MIT](LICENSE) covers the SDK, compiler, original art and documentation, and the contributors' rights in the generated packs. It does not change third-party rights or remove source credits. Use the [source list](docs/sources.md), the per-object `source.json` files and the visible credits together. The cities and agencies do not endorse this project.
 
 ## Bundled maps
 
@@ -8,6 +8,7 @@ The example packs use government data and original geometry. Their build does no
 
 * **World overview** · Made with [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain.
 * **Regional context** · [U.S. Census Bureau TIGER/Line 2025](https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html), public data for roads, rail, water and parks.
+* **USGS credit** · Data available from U.S. Geological Survey, National Geospatial Program. See [The National Map terms](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map).
 * **Relief** · [USGS 3D Elevation Program](https://www.usgs.gov/3d-elevation-program/about-3dep-products-services), [1/3 arc-second elevation models](https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3), sampled into a coarser local grid.
 * **Roof estimates and canopy** · [USGS 3DEP public point clouds](https://registry.opendata.aws/usgs-lidar/) sampled from NY_NewYorkCity, MA_CentralEastern_1_2021 and CA_SanFrancisco_1_B23. BoroughKit fits roof shapes to subsets of laser returns and estimates additional Boston canopies. The USGS does not provide these fitted models.
 * **Bridge decks and local terrain** · [2017 NYC Topobathymetric LiDAR via NOAA](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html) in New York ([survey report](https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/supplemental/New_York_City_2017_Topobathymetric_LiDAR_Report_FINAL.pdf)) and the USGS surveys above in Boston and San Francisco. Deck elevations are fitted along mapped roads. The New York survey also supplies ground and lake elevations around Central Park. We also consulted [MassGIS 2025 imagery](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) for visual checks in Boston.

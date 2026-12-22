@@ -20,7 +20,7 @@ The scripts pick up `.venv`, or set `PYTHON` to an existing interpreter. For a b
 Try a temporary floating light over the Hudson. This is an invented object for testing. Leave it out of a geographic contribution.
 
 ```sh
-npm run model -- new new-york harbor-light "Harbor Light" -74.01936 40.73884 --moving
+npm run model -- new new-york harbor-light "Harbor Light" -74.01936 40.73884 --moving --invented
 npm run model -- check new-york harbor-light
 npm run model -- shots new-york harbor-light
 npm run model -- preview new-york harbor-light
@@ -54,16 +54,21 @@ def build(m):
 
 ## Sources and review
 
-A `sources.json` file travels with the recipe. Use `kind: data` for a dataset used to construct geometry, including its actual permission or public-domain designation. Use `kind: reference` for facts and visual checks. Record the source and the use even if no asset is copied. Replace the teaching description. Keep original work and third-party rights separate.
+Every object, including a moving part, has one `source.json` next to its `model.py` or `model.json`. Use the [Flatiron record](../cities/new-york/landmarks/flatiron/source.json) as an example. New real-world objects start as drafts.
 
-```json
-{
-  "license": "MIT",
-  "description": "I drew this demonstration object from primitives. Its proportions are invented.",
-  "sources": []
-}
+1. Find the publisher and permissions in `cities/CITY/source.json`. New York's pack includes Jersey City, Williamsburg and Downtown Brooklyn. Use public records for placement, measurements, masks and tracks. Check each grant at its source, including modification, commercial use and redistribution. If the input is missing from the city register, submit evidence for a separate data review before using it.
+2. Add each dataset with the `cite` command. Give a record key such as a BIN or survey sheet and a specific purpose. The command reads the dataset URL and terms from the reviewed city file. It leaves the review decision to you.
+3. Add every factual or visual check as a reference. Record `kind` as `reference`, `terms` as `reference-only`, the direct HTTPS `url` and the specific `use`. Never move a data input into this category to bypass the rights check. Keep protected artwork, logos, textures and plans out of contributions.
+4. Set `origin` to `survey`, explain what you measured, designed and estimated in `description`, and set `checked` to the review date in YYYY-MM-DD. MIT covers your own work. Keep all upstream rights and credits separate. For a wholly invented object with no outside inputs, use `origin` of `invented` and an empty sources array.
+5. When revisiting earlier work, replace any derived coordinates, outlines, heights, tracks or identifiers with independently measured data if the original input lacks suitable rights. Leave unresolved models outside release folders. See [source policy](../NOTICE.md).
+
+For example, after creating a model on the Flatiron site you can attach the footprint record and run the source checks.
+
+```sh
+npm run model -- cite new-york my-id nyc-footprints "BIN 1016278" "Site and outline"
+npm run model -- sources
 ```
 
-For a real record see [200 Clarendon](../cities/boston/landmarks/200-clarendon/sources.json). Add only original work or material cleared for inclusion under the project's [source policy](../NOTICE.md). The validation command checks structure. A human still needs to check permissions, alignment and appearance. Before executing a contributed Python recipe, read its code and helper imports. Review untrusted work in an isolated environment without credentials.
+The source check reads JSON without executing recipes. It verifies the record and its match to the city register. Human review establishes what the contributor actually used. Inspect Python recipes and their imports in an isolated environment before running them.
 
-Commit your object folder alone. For a batch integration, maintainers rebuild the city with `python compiler/landmarks.py CITY` and refresh the place catalog. A developer can invoke `$boroughkit-model` in a compatible agent or share [the skill instructions](../.agents/skills/boroughkit-model/SKILL.md).
+Commit your object folder alone. For a batch integration, maintainers rebuild the city with `python compiler/landmarks.py CITY` and refresh the place catalog. The compiler writes a copy of each record and the recipe and binary hashes to `tiles/CITY/landmarks/ID/source.json`. Run `npm run model -- sources --release` to check full and overview files against those receipts. These records stay off the rendering path. A developer can invoke `$boroughkit-model` in a compatible agent or share [the skill instructions](../.agents/skills/boroughkit-model/SKILL.md).

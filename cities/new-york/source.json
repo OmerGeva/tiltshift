@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "city": "new-york",
+  "checked": "2026-12-22",
+  "scope": "Geographic inputs only. BoroughKit releases its own work under MIT. Source rights remain separate. Hashes identify the local inputs, including filtered tables, tile indices and metadata for streamed sources.",
+  "datasets": {
+    "nyc-footprints": {
+      "name": "BUILDING",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Plan polygons, roof height, year and building identifier (BIN).",
+      "metadata": "https://data.cityofnewyork.us/api/views/5zhs-2jue",
+      "sha256": {
+        "nyc-buildings-000.csv": "66555081f29fe7e252a5b0103589e086f8f9bc68543e3c3a71c7d2349002794b",
+        "nyc-buildings-001.csv": "682050b2c7365ad10a765172b8f4b4a6cb1b9d379fce30f5aac09985f4e972ad",
+        "nyc-buildings-002.csv": "f7dbd093dbbfb5e17a3deb3b87164d16d0e0d83af2eb24ae268e0fb27ed9d0d4",
+        "nyc-buildings-003.csv": "4dd16089b724c2dd65ad4f20e2bc5a23f2bf4c5ac171ba17be8071133ef6967c",
+        "nyc-buildings-004.csv": "003228e76faea82c683c7e3317af4618043dd212dfe25777b9489200b6d126cb",
+        "nyc-buildings-005.csv": "2fe3ba898178c03b7cb8c68b9785605d31e8fda9c125128b1a476d7cd670db8d",
+        "nyc-buildings-006.csv": "7720d0267ea8ce6c396557d4629c6e07add4dbc208a6c97c717a4cb272bcb83a",
+        "nyc-buildings-007.csv": "56a7414ca023fe2194da9d7fa9a523026e6e3021f92fd37fa89a6c4d67248a6f",
+        "nyc-buildings-008.csv": "4cb47c8e88b0b252ed02f1f19665319afb69d1fb2b858ea0682e260fcaee7768",
+        "nyc-buildings-009.csv": "d1b9987d93a00e2c2d7986b5a1c1014802426648dc5427901d33321d3b0741f1",
+        "nyc-buildings-010.csv": "d4cb3e436f66e9dbbf4151105cb63d24015f030dc83875090982cd96caf28b8b",
+        "nyc-buildings-011.csv": "e9a6e4a2530cc7529558736c3cdd33c895fdd819937408fa1509a02bdf915fbd",
+        "nyc-buildings-012.csv": "395c26bc28f0e3ea61eb584509a9207135ff824dce87b9b34f13b5b9c9e49e36",
+        "nyc-buildings-013.csv": "fe8dbd6789ac8e4a7f09de243d7393ae943cce35a05e1b8d948e331a1c459574",
+        "nyc-buildings-014.csv": "8b396c21ffa38355c9d3017b88a5e4adb2320a7fa119845acf19669b84f57cc4",
+        "nyc-buildings-015.csv": "33b7417105de95ad9db756f2a121d40bbd000199efed9927e6c2cd3a7ad7316b",
+        "nyc-buildings-016.csv": "f2cc73e90b3776714cfffc5056884e928f5140ff302fe03dbe557050c28942d7",
+        "nyc-buildings-017.csv": "c5aacd8f10bf4775daeade0d596e96741575997c7e01826f841d14a673b051e9",
+        "nyc-buildings-018.csv": "17defb9054cb94019edb45827ac8d204b9aa3a67d65bc711d8f1cb2ac837443f",
+        "nyc-buildings-019.csv": "9db74cc9d1d494b415f8cc7daf690b681815b72a07a39af76de675be6e80c7a3",
+        "nyc-buildings-020.csv": "88bf09412c4d0ef129c50e213f2071d325702b08132d0847d8d95efd8f7a89d2",
+        "nyc-buildings-021.csv": "f15e8c1b9e8608380f237b81ee94086b62f1bfd835db746cbd60051fa0c370d2"
+      }
+    },
+    "nyc-model": {
+      "name": "3-D Building Model",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "CityGML survey roof planes joined on DOITT ID.",
+      "metadata": "https://data.cityofnewyork.us/api/views/tnru-abg2",
+      "sha256": {
+        "nyc.zip": "5df2790e32b9f95fa8d8ed09b726bd37c3b378f246fdef9d481d20622b5d3365"
+      }
+    },
+    "nyc-pluto": {
+      "name": "Primary Land Use Tax Lot Output (PLUTO)",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Manhattan lot age, floor count and building class.",
+      "metadata": "https://data.cityofnewyork.us/api/views/64uk-42ks",
+      "sha256": {
+        "nyc-lots-000.csv": "3203f4178da5fb8cc5da69d045783cd44d7836082c347c1b803a2a9bcb7f5dc2"
+      }
+    },
+    "nyc-trees": {
+      "name": "Forestry Tree Points",
+      "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Trunk position, diameter and species.",
+      "metadata": "https://data.cityofnewyork.us/api/views/hn5i-inap",
+      "sha256": {
+        "nyc-trees-000.csv": "faf08e27478f60cbbc671b1299b9b9368d3ee0f135120785a99a917318b3a066",
+        "nyc-trees-001.csv": "b5d624f8a90b0c0821efb28c7da3f2ed606518b8d4679ff79024f63b2906db5d",
+        "nyc-trees-002.csv": "39bd14819d213d0c498cebe7b543de380f1b168b0549018ad65e92eace74e935",
+        "nyc-trees-003.csv": "0996aeab49b25023e2a7ff52ce07dc07a7dd4bac68f70bd8f9d760b121a50076",
+        "nyc-trees-004.csv": "687ade2c180b4864a2ef1944dde05189aac473a9c5f8929cc8ccca1c8d378a90",
+        "nyc-trees-005.csv": "56926886d7a6d5f65dfccc3153f019422d7a2cd436a2cc15c03d18162d4135fe",
+        "nyc-trees-006.csv": "3ec3a624cc188da16ed2cf20526b29e1657571e71ee0e9e5d4d9b746944af4bf",
+        "nyc-trees-007.csv": "f532987f6a7390247b85df713318d2960647f0f8474aabe026a10100096ab73c",
+        "nyc-trees-008.csv": "d72458ab8bd652ed8f751cce4227f7f1d841e76fab8729ab5ed52fa39ec8a8cd",
+        "nyc-trees-009.csv": "24c5a18c7b9cfde4920f333c354e02ffd365f152ba699106c66ac873640b0ba0",
+        "nyc-trees-010.csv": "8bb33ddadde679ca2d853c01bddaceb0a1be02ba80da3dcc048f7186d6365c94",
+        "nyc-trees-011.csv": "d1ef34d951ac6440b09e555080f5e2cde2bcf352e375957527278e172175b30d",
+        "nyc-trees-012.csv": "db09f839226e4c0914a6b0617a08b3c09bc2ca87b372966e53ab1f3f96bad993",
+        "nyc-trees-013.csv": "045a7ab3855db68eb2250203ac236c29a6b1caa3fd554de9f6043b7a474821db",
+        "nyc-trees-014.csv": "316243f708b29030516d6599ce2a5287b03a26986740ad1fa1c4c61632b4e7dc",
+        "nyc-trees-015.csv": "2ca355b4f6add9a7fee036696ec4956bd42592398907eddb7e2a3a1da886000b",
+        "nyc-trees-016.csv": "01ee05023a74080759a910d9f001ad56ade587e1fd5f136057cf5d312bd1ef2e",
+        "nyc-trees-017.csv": "17e90653ab122d699b7e06d91f902b26f509bb9dabda6fecc7b991978d60ed12"
+      }
+    },
+    "nyc-landcover": {
+      "name": "Land Cover Raster Data (2017) – 6in Resolution",
+      "url": "https://data.cityofnewyork.us/d/he6d-2qns",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "2017 canopy and lawn classes.",
+      "metadata": "https://data.cityofnewyork.us/api/views/he6d-2qns",
+      "sha256": {
+        "nyc-landcover.zip": "c8f9e9a8b7172ce850ae80d9f74859e94eca4565a215bf05c7daba87035aac1b"
+      }
+    },
+    "nyc-sidewalk": {
+      "name": "NYC Planimetric Database: Sidewalk",
+      "url": "https://data.cityofnewyork.us/d/52n9-sdep",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Sidewalk and park paving.",
+      "metadata": "https://data.cityofnewyork.us/api/views/52n9-sdep",
+      "sha256": {
+        "nyc-sidewalk-000.csv": "871d664f3de3761f056b1700b8efe6e7add9a16abc637a1d42721a9a65a2f9aa",
+        "nyc-sidewalk-001.csv": "a43e30e5a8ee59093889d0287f1ef5da91839bf65b475e9a04ae7ac12bd495fe"
+      }
+    },
+    "nyc-roadbed": {
+      "name": "NYC Planimetric Database: Roadbed",
+      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Roadbed outlines.",
+      "metadata": "https://data.cityofnewyork.us/api/views/i36f-5ih7",
+      "sha256": {
+        "nyc-roads-000.csv": "906971949471da9f71080be5fe3059462f1e0b7c35135a94bef5b6ff08d0a52f",
+        "nyc-roads-001.csv": "2403a8d3df3cf2f35ff3470fc0efaf7222e77e2be8f64c2f06966aaad934328b",
+        "nyc-roads-002.csv": "c66657bb5d888ddeaef8b26aeb09561b67bbf76e601127d22778cf1414b8edf1"
+      }
+    },
+    "nyc-median": {
+      "name": "NYC Planimetric Database: Median",
+      "url": "https://data.cityofnewyork.us/d/ees7-4ufv",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Traffic island geometry.",
+      "metadata": "https://data.cityofnewyork.us/api/views/ees7-4ufv",
+      "sha256": {
+        "nyc-medians-000.csv": "8f1a2cff0af9fa9854dc9786e30af9e6596fedb27adc36208cacd4827d4ef518"
+      }
+    },
+    "nyc-cooling": {
+      "name": "NYC Planimetric Database: Cooling Towers",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Rooftop equipment positions.",
+      "metadata": "https://data.cityofnewyork.us/api/views/x748-37q7",
+      "sha256": {
+        "nyc-cooling-000.csv": "51503181ca53eb6626d7e57c7f7529346fc1236ee3c5716027c6bd9382fa3a87",
+        "nyc-cooling-001.csv": "637adb3ca956bec32a5c261204a068add5542ed1f86a1b27046a619630c9c88f"
+      }
+    },
+    "nyc-tanks": {
+      "name": "Self-Reported Drinking Water Tank Inspection Results",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "2025 tank counts by building.",
+      "metadata": "https://data.cityofnewyork.us/api/views/gjm4-k24g",
+      "sha256": {
+        "nyc-tanks-000.csv": "faa4cd137f56ef1242082cb51909d125d83ee5dd2cf88955e76dde27fb4e9b25"
+      }
+    },
+    "nyc-centerline": {
+      "name": "Centerline",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Centerline records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/inkn-q76z",
+      "sha256": {
+        "nyc-centerline-000.csv": "73d518057ce1d1741c7d5dceb2ffccb8fca9b6106d1fa67e3e3637790120f337",
+        "nyc-centerline-001.csv": "3f053e2c68469e209f628c6507206408c99120b0f97a9342d2518c8a8721346d",
+        "nyc-centerline-002.csv": "f50e207b056dd12ea6cc2fecc1acd66524be236564db6907f2759b183b6379a3"
+      }
+    },
+    "nyc-water": {
+      "name": "NYC Planimetric Database: Hydrography",
+      "url": "https://data.cityofnewyork.us/d/pjs3-c3z5",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Water records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/pjs3-c3z5",
+      "sha256": {
+        "nyc-water-000.csv": "488308db386be29c6d7c27520681a77db841c2896a2b65fac2f21169b4b40008"
+      }
+    },
+    "nyc-shore": {
+      "name": "NYC Planimetric Database: Shoreline",
+      "url": "https://data.cityofnewyork.us/d/59xk-wagz",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Shore records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/59xk-wagz",
+      "sha256": {
+        "nyc-shore-000.csv": "d6a0e3c26ab30ac46195dfa994dc4cdda6bd031c92ea0f0351ecdeeb0fd3764d"
+      }
+    },
+    "nyc-park": {
+      "name": "Parks Properties",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Park records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/enfh-gkve",
+      "sha256": {
+        "nyc-park-000.csv": "dca8b3e4830d41d3d62c3c92c812d7f0c84f1284e544bf6ef90451188cf9d95d"
+      }
+    },
+    "nyc-play": {
+      "name": "Playgrounds with Dedicated Children's Areas (DCAs)",
+      "url": "https://data.cityofnewyork.us/d/j55h-3upk",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Play records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/j55h-3upk",
+      "sha256": {
+        "nyc-play-000.csv": "e848172c10bced1879fcc6fd589f2dc7162b8350738a913b33a7db3d0f5ef2ae"
+      }
+    },
+    "nyc-fields": {
+      "name": "Synthetic Turf Fields",
+      "url": "https://data.cityofnewyork.us/d/weh8-3ujf",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Fields records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/weh8-3ujf",
+      "sha256": {
+        "nyc-fields-000.csv": "677f13b25b3de4d00db49d21ea8f62a4e554d9b360759e09aaa0c50fdd6006b3"
+      }
+    },
+    "nyc-green": {
+      "name": "Greenstreets",
+      "url": "https://data.cityofnewyork.us/d/mk9u-qu7i",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Green records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/mk9u-qu7i",
+      "sha256": {
+        "nyc-green-000.csv": "d432989aaf6f6ce23375ce145d9da3f5a695951d6f7b75cab0165030ecb4d5e4"
+      }
+    },
+    "nyc-trail": {
+      "name": "Parks Trails",
+      "url": "https://data.cityofnewyork.us/d/vjbm-hsyr",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Trail records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/vjbm-hsyr",
+      "sha256": {
+        "nyc-trail-000.csv": "5b30816a72744393a1ce359f573fd4495e86b085512c8dd1e0db8bd20a3f01a4"
+      }
+    },
+    "nyc-boro": {
+      "name": "Borough Boundaries",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Boro records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/gthc-hcne",
+      "sha256": {
+        "nyc-boro-000.csv": "df3c8ca2e2db74486c3d6e68b16ccee5d33e0cce5108177a10673deef431acfa"
+      }
+    },
+    "nyc-pier": {
+      "name": "NYC Planimetric Database: Hydrography Structures",
+      "url": "https://data.cityofnewyork.us/d/6hbv-tek4",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Pier records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/6hbv-tek4",
+      "sha256": {
+        "nyc-pier-000.csv": "18aa951791c5b354021bbde2a7e42b06ad7d58f3971f9b37d5e6e17b82c9d01a"
+      }
+    },
+    "nyc-bike": {
+      "name": "New York City Bike Routes",
+      "url": "https://data.cityofnewyork.us/d/mzxg-pwib",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Bike records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/mzxg-pwib",
+      "sha256": {
+        "nyc-bike-000.csv": "6bfdc0927ebe08c516b7140e705bacd70172ac80f5886fe6fc38458d97604d88"
+      }
+    },
+    "nyc-seat": {
+      "name": "Seating Locations",
+      "url": "https://data.cityofnewyork.us/d/esmy-s8q5",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Seat records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/esmy-s8q5",
+      "sha256": {
+        "nyc-seat-000.csv": "16a7c8b7290765c20181f9c573f0a8c17abf1b3518e626dc0c15f3315c004a08"
+      }
+    },
+    "nyc-pool": {
+      "name": "NYC Planimetric Database: Swimming Pools",
+      "url": "https://data.cityofnewyork.us/d/6uj9-35vn",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Pool records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/6uj9-35vn",
+      "sha256": {
+        "nyc-pool-000.csv": "06188ef66fdf4e35fc7063de61e8a3c19ee767dfeb645e8a62d77c446f6c3244"
+      }
+    },
+    "nyc-plaza": {
+      "name": "NYC DOT Pedestrian Plazas - Polygon",
+      "url": "https://data.cityofnewyork.us/d/k5k6-6jex",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Plaza records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/k5k6-6jex",
+      "sha256": {
+        "nyc-plaza-000.csv": "41d8a1423ed21677f7a63b04005839add042a002bd8c834b93a0f4a5c0906d99"
+      }
+    },
+    "nyc-rail": {
+      "name": "NYC Planimetric Database: Railroad Line",
+      "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Rail records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/anc7-97cy",
+      "sha256": {
+        "nyc-rail-000.csv": "ab12c1ae1dea3ecb7418b76e4c7cb180a495fa20947c6ef57cbc317d09f7bcb4"
+      }
+    },
+    "nyc-station": {
+      "name": "NYC Planimetric Database: Railroad Structure",
+      "url": "https://data.cityofnewyork.us/d/dwer-xbgx",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Station records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/dwer-xbgx",
+      "sha256": {
+        "nyc-station-000.csv": "6ddfd3aa552a1f3156aa11855ea824d35dd924eab6c87375f08097f59237aab4"
+      }
+    },
+    "nyc-signal": {
+      "name": "Accessible Pedestrian Signal Locations",
+      "url": "https://data.cityofnewyork.us/d/de3m-c5p4",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs",
+      "use": "Signal records selected by compiler/sources.py.",
+      "metadata": "https://data.cityofnewyork.us/api/views/de3m-c5p4",
+      "sha256": {
+        "nyc-signal-000.csv": "ebf2d56dc239843af2c0e6ba11d6b9aed3d8f5aeccc23335ce3c01be65ded782"
+      }
+    },
+    "nyc-lidar": {
+      "name": "NYC 2017 topobathymetric lidar via NOAA Digital Coast",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728",
+      "use": "Bridge deck and local terrain samples. Check survey dates before use. Unsuitable for critical applications.",
+      "sha256": {
+        "noaa-9306.gpkg": "9ede36fc91931580a251c6fa3be9b36226d82e7b76d342797b2672fee5c59021"
+      }
+    },
+    "hudson": {
+      "name": "USGS 3DEP NJ_NE6County_B23 / NJ_NE6Co_2_B23",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Class 6 roofs relative to class 2 ground. First returns of multi-echo pulses suggest crowns. NAD83(2011) New Jersey US survey feet. See compiler/hudson.py.",
+      "index": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/NJ_NE6Co_2_B23.vpc",
+      "sha256": {
+        "nj2.vpc": "838367186fbe4333debdedb9f57b294b83663f4e4e6096e8a87ceff99e6eb8ff",
+        "USGS_LPC_NJ_NE6County_B23_K6D10.laz": "1f9d0dde894e4f16da01bcbebae7344c310b42b275792c1ab7cff10eea5c9406",
+        "USGS_LPC_NJ_NE6County_B23_K6D11.laz": "5157ffa2d1a8d2c641c6bfb1f67eb0cb27f4971973024912ccb02a0e0e44067a",
+        "USGS_LPC_NJ_NE6County_B23_K6D12.laz": "7b465933c6bacdf16f8cbd2523d63fcfc229daa992c46d1bbe4307de87d5c177",
+        "USGS_LPC_NJ_NE6County_B23_K6D14.laz": "69ed0789559cdeae5aaf1bd6ec36e9dd222c2dc2c0d8be861b62a72147fc060a",
+        "USGS_LPC_NJ_NE6County_B23_K6D15.laz": "0130919a1126581a64326024b8af2c50cb27a407f17374901065e35db3e0d53e",
+        "USGS_LPC_NJ_NE6County_B23_K6D16.laz": "4b4fe38f1d8e6b3fe4013754b5719894faf5e584d9c2a36294ecb1093c6d9359",
+        "USGS_LPC_NJ_NE6County_B23_K6D3.laz": "7cc85c5aff28302bc863f12e51422a351dda1eb1e4bd367dc43a0e03ef2b8b5e",
+        "USGS_LPC_NJ_NE6County_B23_K6D4.laz": "fd85fc75ee1661eca2e0f9e3b712ed65d279e55bce2f99720f2673b6500457b8",
+        "USGS_LPC_NJ_NE6County_B23_K6D7.laz": "851d7f021a69e99eddebf28d72c5529bfa2244169a1869c4d5d8335a07b4e7fe",
+        "USGS_LPC_NJ_NE6County_B23_K6D8.laz": "ad2510dc7c21f5fcb65814dd654c9360fd0660f92002692e7da5e03ebafaaaaa",
+        "USGS_LPC_NJ_NE6County_B23_K7B2.laz": "e4f92b1bea361939aa08a0a3ce7f5518a37a28b2388a729d6a684fda72c8c386",
+        "USGS_LPC_NJ_NE6County_B23_K7B3.laz": "09dcd631728a4f682cecccb7a394ed36fa1b7724461b146c111776794b1afd6f",
+        "USGS_LPC_NJ_NE6County_B23_K7B4.laz": "5d59c12cdffdebde133c769b5c58f9846f9a4ab4ee2ca27a56d0b57e5df22e37",
+        "USGS_LPC_NJ_NE6County_B23_K7B6.laz": "d493cc7307a59226911d068a5e11265c0c08614241f5fd9a0e16c07422eedf2b",
+        "USGS_LPC_NJ_NE6County_B23_K7B7.laz": "0ebdf9ff104fde73dc75e16ac7437bde60e589566fd9ab8d285302f20a8b8067"
+      }
+    },
+    "usgs-lidar": {
+      "name": "USGS 3DEP point clouds / NY_NewYorkCity",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Survey roof samples, deck or canopy estimates to octree depth 7.",
+      "sha256": {
+        "ept/NY_NewYorkCity/ept.json": "85caeb216bd063928f4916bdad435df40dd6cad15ece0502ba8c7b05d399c0d2"
+      }
+    },
+    "usgs-dem": {
+      "name": "USGS 3DEP one third arc second DEM",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Local relief and elevation grid.",
+      "sha256": {
+        "n41w074.tif": "76c761bf69ddea7e48805139cc6bc139df1e65e41aa66f4de19c7bb124fa2050",
+        "n41w075.tif": "063663abd5757830910483f23f7f88fa4dc36dc33f9f07dd43180c7c2952eeb6"
+      }
+    },
+    "tiger": {
+      "name": "U.S. Census Bureau TIGER/Line 2025",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+      "use": "County edges, water and state landmarks. File names identify state, county and layer.",
+      "sha256": {
+        "tl_2025_34003_areawater.zip": "6a763a1609d3c59b9513eaa114c978388edb10ecf023177d24e22192229c2a2a",
+        "tl_2025_34003_edges.zip": "5abefef40beb35d27c4d0d8942f94d17ed94c407bcc2244496a821d9741469e0",
+        "tl_2025_34013_areawater.zip": "90c033b2556dbc0cd421bd005f0a19d4185d052a776c440b2be6571fcda0252f",
+        "tl_2025_34013_edges.zip": "46bdc3b5833373b3e9577b49e639d6d022d110c23a3b7d61118ec571c9b3999f",
+        "tl_2025_34017_areawater.zip": "58e3a89b8be16f3c2598f1839774e5661bb4ac405cb2595663ba597e917982ce",
+        "tl_2025_34017_edges.zip": "c9b2513246bce68b99ee9df67b1cd85dc30ccf206298fe745a0170c4db9382cf",
+        "tl_2025_34023_areawater.zip": "af5db4f77562e172a11dc2a163c7fef23215e1951512ce65de0acfe5bc33142b",
+        "tl_2025_34023_edges.zip": "ba5d489a868361747a6a820dc1ba24f6f4865a96f54589895e9de15ac0c273c1",
+        "tl_2025_34025_areawater.zip": "717589e5a438f971944fc75f990b286c12afd9face45906e9a0fc6e0ae26d127",
+        "tl_2025_34025_edges.zip": "d5a2a9c2d9c6942b43a29823b404899ebce2d9b6f188a10553f9a7efe51f8fa8",
+        "tl_2025_34031_areawater.zip": "0c983effea0dd6d456b012671351df156b11fa9de124167a18759d88685508ec",
+        "tl_2025_34031_edges.zip": "f68c90a83ba03aba446d4384e67ad9c4165afb46af6274dee1434ae29663b6d4",
+        "tl_2025_34039_areawater.zip": "6fa87fdf278ec6d7aae68959e91fd26e6f117ec2ebd78f25c4865b23a86f678d",
+        "tl_2025_34039_edges.zip": "fc46b792e91f6f7132a6038994d0f805e9cafc2195f8adf0864bf3d0229598f2",
+        "tl_2025_34_arealm.zip": "1d60e66d1dbae98c958610b4ae29d3e4971b539d0894cc3a7e1c1439ce592c28",
+        "tl_2025_36005_areawater.zip": "d75cf18daf9eb86e72641ed4f40f067e6757cd40d696028b9dc006dd5cc7a99e",
+        "tl_2025_36005_edges.zip": "4d1d8ffa9cc05ed62fd75ae47a5657d522dfe8ba1dcacb102f12f50883c28be9",
+        "tl_2025_36047_areawater.zip": "084b7538bbd196b86d6638790eaad18e14e541503a968b7736c9c3ecad4bd015",
+        "tl_2025_36047_edges.zip": "75c080c36cdd5f91460be31a0de816a0fcc5d490504157e8543a1a3efa78d3c9",
+        "tl_2025_36059_areawater.zip": "be5eef77e52905447fb88a1dd9bddd98e6fdd9cf23f63a4313265768e657ac22",
+        "tl_2025_36059_edges.zip": "b5644ebe1e2d58029b9932e9048fc693e8c90825c2042f6bc7a04aebb58a49bc",
+        "tl_2025_36061_areawater.zip": "84f6cc65a48aac2363b8a5a971bf06044dc866a84a89ce94f09ae466eca12cd8",
+        "tl_2025_36061_edges.zip": "19a39f9206d01fbc354b7cc5c1c3398a68293035d47511d4c9231b47b15ff823",
+        "tl_2025_36081_areawater.zip": "c368ff58f4b1846ecb84d8f2724b5a1c02afe18efdf36a5a72db9b76f3a59978",
+        "tl_2025_36081_edges.zip": "2371a230c8ba0c1236e86fd3535d60518de0a909656869e85c1ed688ac435e9e",
+        "tl_2025_36085_areawater.zip": "3ce61f7f7d9eb5d9ce74d63b94902b806796bef6ae8512eee3e87b42434dd2be",
+        "tl_2025_36085_edges.zip": "95755efa8d1260583d0d420861b7887e4109cf1fef3d51cae83892c84c171859",
+        "tl_2025_36119_areawater.zip": "9ce8a071b5d1cb5f90a9c687cadf8dcaee5de932d5ecee1206b6f9cdcdb3899d",
+        "tl_2025_36119_edges.zip": "94478ca9342f8340b7eb842cbc1800dc9b7ddadaeb1a2721151b9565139acf81",
+        "tl_2025_36_arealm.zip": "2c40daa05cec76eafb0bc1f5dc4e15f6077aa94031453a876638107e116912d8"
+      }
+    }
+  }
+}

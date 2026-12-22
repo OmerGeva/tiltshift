@@ -1,6 +1,6 @@
 ---
 name: boroughkit-model
-description: Add or refine a building, landmark, park, bridge, sculpture, vehicle or animated map object in a BoroughKit city. Use for original model geometry, placement, lighting, source records, detail levels and visual checks. For edits to the streaming engine or worldwide style, use the SDK code directly.
+description: Add or refine a building, landmark, park, bridge, sculpture, vehicle or animated map object in a BoroughKit city. Use for original geometry, placement, lighting, animation, source.json provenance review, detail levels and visual checks. For edits to the streaming engine or worldwide style, use the SDK code directly.
 ---
 
 # Build a BoroughKit object
@@ -9,7 +9,7 @@ Work from the root of a BoroughKit checkout. A contribution lives in **one folde
 
 ## Establish the site
 
-Identify the city, longitude, latitude, street-facing direction and defining silhouette. For an actual structure, use reliable public records for dimensions and compare several angles. Separate measurements from estimates. Draw new geometry. Photos can inform the design without being included as textures or copied as assets. See [the object guide](../../../docs/objects.md) in the repo for materials, masks and the source format.
+Find the matching map pack and check its `cities/CITY/source.json` register before measuring. Jersey City, Williamsburg and Downtown Brooklyn share the New York metro pack (`new-york`). Identify longitude, latitude, frontage, height and silhouette. Compare several angles and separate measured dimensions from estimates. For existing work, trace the actual inputs including locations, parts, masks and movement paths. An old model with unknown sources needs fresh measurements or must stay out of the release.
 
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
@@ -17,7 +17,13 @@ For a new object, run the following from the checkout. Use `--moving` only for a
 npm run model -- new CITY ID "Display name" LONGITUDE LATITUDE
 ```
 
-This creates a small example. Replace its geometry and describe what you actually used in `sources.json`. The MIT grant covers original work. Identify external terms separately. Keep proprietary, share-alike or uncertain geometry outside the first-party packs. Record the URL and purpose of each visual reference. Use only trusted model scripts. They execute Python locally.
+This creates a draft recipe and **one singular `source.json` beside it**. Use `--invented` solely for an entirely invented object with no external inputs. A moving part in another folder needs its own record.
+
+## Record rights and evidence
+
+- For every dataset actually used, open the publisher's terms. Check modification, commercial use, redistribution and source-specific exceptions. Use the register's dataset key and the exact record, survey sheet, or reproducible selection. Run `npm run model -- cite CITY ID KEY "Record" "Specific use"` once for each. This copies the source URL, grant and evidence link. Verify the result. A dataset missing from the register needs separate data review.
+- For every factual or visual reference record the URL, the specific facts checked, `kind: reference` and `terms: reference-only`. Draw original geometry. Do not import or trace protected plans, photos, textures, logos, meshes or artwork. Keep proprietary, share-alike, noncommercial and uncertain data out of these packs, including copied map coordinates and way IDs. Independent verification does not clear geometry derived from a restricted input. Rebuild it from permitted measurements.
+- Complete `origin`, `checked` and `description` with the real basis, date and estimates. Use `survey` for a real site. MIT covers the original contribution. Preserve the actual upstream terms. Read [the object guide](../../../docs/objects.md) for examples, masks and materials. A passing check verifies the record, leaving rights review to a person. Read contributed Python and imports before executing them.
 
 ## Model in metres
 
@@ -30,6 +36,7 @@ This creates a small example. Replace its geometry and describe what you actuall
 ## Validate in isolation
 
 ```sh
+npm run model -- sources
 npm run model -- check CITY ID
 npm run model -- shots CITY ID
 npm run model -- preview CITY ID
@@ -37,4 +44,4 @@ npm run model -- preview CITY ID
 
 `check` reports compressed bytes and triangles. `shots` uses the installed Playwright browser. Inspect the four PNGs in `.cache/models/CITY/ID/shots/`. The preview runs on its own loopback port. Rerun `check` and reload after changes. Check lit windows, nearby occlusion, placement, detail transitions and any motion. Stop the temporary server after use unless the user wants it left up.
 
-On a task branch, run `npm run work -- check` before handoff. Deliver the object folder, source terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, generated previews and downloaded references stay out of an object-only change. Integration rebuilds shared outputs separately. If the skill was installed globally, use `docs/objects.md` in the active checkout.
+On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, generated previews and downloaded references stay out of an object-only change. Integration rebuilds shared outputs separately. If the skill was installed globally, use `docs/objects.md` in the active checkout.

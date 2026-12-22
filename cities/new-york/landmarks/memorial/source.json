@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/memorial",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The public laser survey locates each pool independently by fitting the four sides of its return gap. The city survey gives the museum pavilion. Coping, cascade and angular cladding are simplified. No inscriptions or artwork are reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BINs 1088469 and 1088798",
+      "use": "One WTC centroid and site axes. The second footprint provides the pavilion corners and its height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 1088798, three roof planes",
+      "use": "Compare pavilion elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity, depth 7, within 270 m of BIN 1088469, local axes rotated -29.4 degrees",
+      "use": "Fit the rims at local (47.89, -85.67) and (114.71, -187.91) m. Estimated from returns above 3.52 m in 41 parallel transects per axis.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.911memorial.org/visit/memorial/about-memorial",
+      "terms": "reference-only",
+      "use": "Pool layout, water drop, plaza trees and bronze edging."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/National_September_11_Memorial_%26_Museum",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
