@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/280-kent",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The municipal polygon combines both buildings. An original construction snapshot places the taller north frame above the glazed base and leaves the south frame low. Height, slab count, crane position and partially installed balconies are December 2026 estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3425051",
+      "use": "Public lot envelope, orientation and removal of the single combined construction volume.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3024140003",
+      "use": "Brooklyn lot identity check. Address, reported floor count or construction year where available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2026/12/280-kent-avenues-north-tower-climbs-higher-over-williamsburg-brooklyn.html",
+      "terms": "reference-only",
+      "use": "North frame above One South First, lower glazing and incomplete south structure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2026/10/20/construction-update-280-kent-avenue-rex",
+      "terms": "reference-only",
+      "use": "Visual check of construction sequence, podium glass, crane color and staggered balcony openings."
+    }
+  ]
+}

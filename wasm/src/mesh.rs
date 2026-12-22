@@ -45,6 +45,9 @@ pub enum Layer {
     Shell = 32,
     Overpass = 64,
     Outline = 128,
+    Rail = 256,
+    Water = 512,
+    Pier = 1024,
 }
 
 /// x y z normal, then material u v dims. A compact vertex is x y z material.
@@ -476,8 +479,11 @@ impl<'a> Mesh<'a> {
             let kind = mat & 255;
             let affected = match layer {
                 Layer::Road => matches!(kind, 14 | 15 | 19..=30),
-                Layer::Outline => matches!(kind, 14 | 15 | 25..=29),
+                Layer::Outline => matches!(kind, 14 | 15 | 25..=30),
                 Layer::Overpass => kind == 15 || (matches!(kind, 19 | 22) && mat & 0x100_0000 != 0),
+                Layer::Rail => kind == 23,
+                Layer::Water => matches!(kind, 2 | 31),
+                Layer::Pier => kind == 8,
                 Layer::Shell => (32..64).contains(&kind),
                 _ => kind < 32,
             };

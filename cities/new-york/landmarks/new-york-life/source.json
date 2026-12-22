@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/new-york-life",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Georeferenced footprint, shoulder height and upper offsets from the municipal records. Gold roof, lighted lantern, tracery and windows are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016880",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 1016880, 14 roof planes",
+      "use": "Compare the elevations and offsets of the main roof and setbacks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2067.pdf",
+      "terms": "reference-only",
+      "use": "Roof form, limestone facade and golden finish."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/New_York_Life_Building",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

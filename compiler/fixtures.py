@@ -221,6 +221,7 @@ def build(city, jobs=4, laser=False):
     survey=Index(city,'survey')
     groups=defaultdict(list)
     for raw,geom in survey.cx.execute("SELECT data,shape FROM features WHERE kind='building'"):
+        # BIN leads both the old string and the new [BIN, DOITT ID, lot] key.
         bin=raw.split('"',2)[1]
         if bin not in wanted:continue
         props=json.loads(raw)

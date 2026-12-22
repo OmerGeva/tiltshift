@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/williamsburg-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original suspension span with open steelwork, elevated cycle and foot paths, a central track pair and illustrated train. Public street centerlines set out the split paths. Deck grades and cable curves interpolate between measured points.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "Williamsburg Bridge elevated segments, 136 pieces listed in model.py using ten times the CSCL PhysicalID plus the zero-based geometry part.",
+      "use": "Check approaches and selectively suppress the surveyed deck. Keep crossing roads and partial segments outside the model.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_992197.copc.laz, 20170504_990197.copc.laz, class 17 along the crossing and returns over the supports",
+      "use": "Position both tower crowns from the upper returns, estimate deck grade, and check the main span.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3400004",
+      "use": "Position and clear the Brooklyn anchor block.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-rail",
+      "record": "Elevated rail segments on the Williamsburg Bridge above the East River",
+      "use": "Compare the center track corridor to the road decks.",
+      "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/html/dot/html/infrastructure/williamsburg-bridge.shtml",
+      "terms": "reference-only",
+      "use": "Main span of 1,600 feet, center clearance and tower facts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/williamsburg-bridge",
+      "terms": "reference-only",
+      "use": "Steel towers, viaducts and suspension structure history."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Williamsburg_Bridge",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

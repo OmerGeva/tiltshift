@@ -21,11 +21,14 @@ export function server({tiles=resolve('tiles'),overlay}={}) { return http.create
       if(candidate.startsWith(resolve(overlay)+sep) && (await stat(candidate).catch(()=>null))?.isFile())file=candidate;
     }
     if((await stat(file)).isDirectory())file+='/index.html';
-    const {size,mtimeMs}=await stat(file);
-    const ext=extname(file),etag='"'+size+'-'+Math.round(mtimeMs)+'"';
+    const {size,ino,mtimeMs}=await stat(file);
+    const ext=extname(file),etag='"'+ino+'-'+size+'-'+mtimeMs+'"';
     res.setHeader('Content-Type',mime[ext]||'application/octet-stream');
     res.setHeader('ETag',etag);
-    res.setHeader('Cache-Control',loose&&!overlay?'private, max-age=60':'no-cache');
+    // A recipe can change without changing the asset URL. Revalidate the
+    // model and its manifest together, leaving the regional tile cache alone.
+    const model=layer&&(ext==='.json'||ext==='.bkm');
+    res.setHeader('Cache-Control',loose&&!overlay&&!model?'private, max-age=60':'no-cache');
     res.setHeader('Accept-Ranges','bytes');
     if(req.headers['if-none-match']===etag){res.writeHead(304).end();return;}
     const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');

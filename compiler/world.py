@@ -14,7 +14,7 @@ from rasterio.features import rasterize
 from scipy.ndimage import distance_transform_edt
 import shapely as sh
 
-from common import City, OUTPUT, ROOT
+from common import City, OUTPUT, ROOT, compact_json, place_links
 from fetch import download
 from streets import land
 
@@ -37,7 +37,7 @@ def features(layer):
 
 def save(filename,data):
     path=OUTPUT/filename
-    content=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
+    content=compact_json(data)
     path.write_bytes(content+b'\n')
     print(path.name,len(content),len(gzip.compress(content)),'gzip')
 
@@ -90,8 +90,7 @@ def catalog():
         item['coverage']=territory(city)
         for k in ['overview','terrain']:
             if k in doc:item[k]=doc[k]
-        item['places']=[{k:p[k]for k in ('id','name','center','zoom','pitch','bearing','altitude','group','frame','order')}
-                        for p in doc['landmarks'] if p['group']!='detail']
+        item['places']=place_links(doc['landmarks'])
         result.append(item)
     save('catalog.json',dict(version=1,cities=result))
 

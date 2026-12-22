@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/belvedere-castle",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original castle, terrace, two shelters and Vista Rock. Municipal roof planes and laser elevations describe the masonry. The timber lookout and the rock surface are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1083837",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 1083837, 42 roof planes",
+      "use": "Compare the elevations and offsets of the main roof and setbacks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-park",
+      "record": "M010",
+      "use": "Setting within Central Park.",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_992222.copc.laz, near BIN 1083837",
+      "use": "Roof and ground levels, rock outcrop and terrace.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.centralparknyc.org/restoration/belvedere-castle",
+      "terms": "reference-only",
+      "use": "The restored lookout and wood roofs postdate the laser survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the site in relation to neighboring paths, planting and buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Belvedere_Castle",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

@@ -553,10 +553,10 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
     }
 
     let mut gone = 0;
-    for layer in [Layer::Cut, Layer::Road, Layer::Shell, Layer::Overpass, Layer::Outline] {
+    for layer in [Layer::Cut, Layer::Road, Layer::Shell, Layer::Overpass, Layer::Outline, Layer::Rail, Layer::Water, Layer::Pier] {
         for mask in masks.iter().filter(|m| m.layers & layer as u32 != 0) {
             m.cut(arena, mask.ring, layer);
-            if !matches!(layer, Layer::Cut | Layer::Shell) { gone |= layer as u32; }
+            if matches!(layer, Layer::Road | Layer::Overpass | Layer::Outline) { gone |= layer as u32; }
         }
     }
     let labels = labels.finish();

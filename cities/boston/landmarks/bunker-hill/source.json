@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/bunker-hill",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original taper and four-sided granite cap, with a separate lodge and hilltop setting. The crest is located from high returns above the hill. The mortar, benches and pedestal figures are schematic.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-UY9IF-PE6Z4-44IFT and Boston 3D ground plan sidewalks within Open Space 150",
+      "use": "Use the survey lodge corners for orientation and dimensions. Position the obelisk south of the lodge. Shape ten lawns from the inside of the perimeter path, with space for the crosswalks and lodge.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Bunker Hill Monument, points over 55 m elevation within 8 m of shaft center",
+      "use": "Estimate the apex center and verify four-sided taper independent of map outlines.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-park",
+      "record": "OBJECTID 150, Bunker Hill Monument",
+      "use": "Confirm extent of the hillside and surrounding public square.",
+      "url": "https://data.boston.gov/dataset/66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=66a3324e-066f-4caf-897b-a2b4dcb8bc42"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nps.gov/articles/000/bhm-by-the-numbers.htm",
+      "terms": "reference-only",
+      "use": "NPS obelisk dimensions, granite construction and distinction between the shaft and apex."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bunker_Hill_Monument",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

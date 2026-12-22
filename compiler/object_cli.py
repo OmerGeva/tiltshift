@@ -4,7 +4,8 @@ import json
 import math
 import re
 from pathlib import Path
-from urllib.parse import urlparse
+from datetime import date
+from provenance import audit, data_source, register
 
 from common import City, ROOT
 
@@ -21,7 +22,7 @@ def write(path, value):
     path.write_text(json.dumps(value,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
 
 
-def start(city, obj, name, lon, lat, moving):
+def start(city, obj, name, lon, lat, moving, invented=False):
     if not city.contains(*city.xy(lon,lat)):
         raise ValueError("Outside this city's local coordinate frame")
     path=city.path/"landmarks"/obj
@@ -46,26 +47,23 @@ def build(m):
             m.box(x,0,z+1.4+i*2.8,8.12,8.12,.18,metal("c7e1eb"),top=False,bottom=False)
 '''
     (path/"model.py").write_text(text)
-    write(path/"sources.json",dict(license="MIT",description="Original teaching model. No external geometry.",
-                                    sources=[]))
+    write(path/"source.json",dict(version=1,id=f"{city.id}/{obj}",license="MIT",
+        origin="invented" if invented else "draft",checked=date.today().isoformat(),
+        description="Original teaching object with invented proportions." if invented else "",
+        sources=[]))
     print(path.relative_to(ROOT))
+    if not invented:
+        print("Complete source.json with the actual inputs before checking this model.")
 
 
-def provenance(folder):
-    doc=json.loads((folder/"sources.json").read_text())
-    if doc.get("license")!="MIT" or not doc.get("description","").strip():
-        raise ValueError("Record the MIT contribution and the origin of the geometry in sources.json")
-    if not isinstance(doc.get("sources"),list):
-        raise ValueError("sources must be a list")
-    for s in doc["sources"]:
-        url=urlparse(s["url"])
-        if url.scheme not in ("https","http") or not url.hostname or not s["use"].strip():
-            raise ValueError("Each source needs a full URL and a specific use")
-        if s["kind"] not in ("data","reference") or not s["terms"].strip():
-            raise ValueError("Declare kind (reference or data) and upstream terms")
-        if s["kind"]=="data" and re.search(r"ODbL|Open Database License|non.?commercial|no.?derivatives",s["terms"],re.I):
-            raise ValueError("Use a separately licensed layer for restricted or share-alike data")
-    return doc
+def cite(city, obj, key, record, use):
+    path=city.path/"landmarks"/obj/"source.json"
+    doc=json.loads(path.read_text())
+    entry=data_source(register(city.path),key,record,use)
+    if entry not in doc["sources"]:
+        doc["sources"].append(entry)
+        write(path,doc)
+    print("Check record, use, origin, description and checked date in",path)
 
 
 def validate_item(item):
@@ -78,7 +76,6 @@ def validate_item(item):
 def compile_one(city,obj,directory):
     from landmarks import one, recipe
     src=city.path/"landmarks"/obj
-    provenance(src)
     path=recipe(src)
     base=city.out/"city.json"
     if not base.is_file():
@@ -100,7 +97,14 @@ def compile_one(city,obj,directory):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(required=True,dest="action")
-    for action in ("new","check"):
+    sources=sub.add_parser("sources")
+    sources.add_argument("--release",action="store_true")
+    sources.add_argument("--preview",metavar="URL",help="Check the release and compare the served model files")
+    lookup_parser = sub.add_parser("lookup", help="Read one generated building's source.json")
+    lookup_parser.add_argument("city", type=slug)
+    for field in ("x","y","ordinal"):
+        lookup_parser.add_argument(field, type=int)
+    for action in ("new","check","cite"):
         cmd=sub.add_parser(action)
         cmd.add_argument("city",type=slug)
         cmd.add_argument("id",type=slug)
@@ -109,13 +113,26 @@ def main():
             cmd.add_argument("longitude",type=float)
             cmd.add_argument("latitude",type=float)
             cmd.add_argument("--moving",action="store_true")
+            cmd.add_argument("--invented",action="store_true")
+        elif action=="cite":
+            cmd.add_argument("dataset",type=slug)
+            cmd.add_argument("record")
+            cmd.add_argument("use")
         else:
             cmd.add_argument("--out",type=Path,required=True)
     arg=parser.parse_args()
     try:
+        if arg.action=="sources":
+            audit(arg.release,preview=arg.preview)
+            return
         city=City(arg.city)
-        if arg.action=="new":
-            start(city,arg.id,arg.name,arg.longitude,arg.latitude,arg.moving)
+        if arg.action=="lookup":
+            from records import lookup
+            print(json.dumps(lookup(city,arg.x,arg.y,arg.ordinal),indent=2,ensure_ascii=False))
+        elif arg.action=="new":
+            start(city,arg.id,arg.name,arg.longitude,arg.latitude,arg.moving,arg.invented)
+        elif arg.action=="cite":
+            cite(city,arg.id,arg.dataset,arg.record,arg.use)
         else:
             compile_one(city,arg.id,arg.out)
     except (KeyError,ValueError,OSError) as exc:

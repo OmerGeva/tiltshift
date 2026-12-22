@@ -14,7 +14,7 @@ interface Exports {
   model(at:number,bytes:number):number;
 }
 /** The bits which lib.rs reads. A new layer has to be added on both sides. */
-const layers:Record<Mask['layers'][number],number>={building:1,tree:2,furniture:4,cut:8,road:16,shell:32,overpass:64,outline:128};
+const layers:Record<Mask['layers'][number],number>={building:1,tree:2,furniture:4,cut:8,road:16,shell:32,overpass:64,outline:128,rail:256,water:512,pier:1024};
 /** Memory never shrinks, so replace an instance which a large tile has grown. */
 const LIMIT=32*1024*1024;
 /** After this many traps in a row, leave some files to TypeScript. */

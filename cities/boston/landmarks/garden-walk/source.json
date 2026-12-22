@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/garden-walk",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The lagoon edge combines the low returns, the federal water polygon and the inset park path. Narrow gaps are rounded and the bridge opening follows the city walkbed. The equestrian silhouette, paired flower strips, shrubs and fountain profiles are original illustrations. The planting scheme is an estimate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-RYGC9-XEOV4-TONW0 and BOS-ZVWS6-JIIM4-HROF4, 156 m² bridge walkbed between two garden paths",
+      "use": "Use the center and bearing of the public 31.72 by 5 m central span. Check the landing, kiosk and pond edge against the ground plan.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-furniture",
+      "record": "OBJECTIDs 45, 309, 598, 802 and 1493",
+      "use": "Place the Ether monument and four fountain basins.",
+      "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "TIGER/Line 2025 AREAWATER, county 25025, Public Garden Pond",
+      "use": "Use the public water polygon to fill gaps among the laser returns.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Public Garden, low ground points inside the 21,459 m² path opening",
+      "use": "Fit a concave outline to returns below 1.105 m. Keep the edge inside the surveyed footpath.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/embed/b/boston-public-garden-study-report.pdf",
+      "terms": "reference-only",
+      "use": "Boston Public Garden study, bridge and promenade history and ornamental arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/parks/public-garden",
+      "terms": "reference-only",
+      "use": "Promenade planting, site and garden history."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Swan_Boats_(Boston)",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://swanboats.com/how-it-works/",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

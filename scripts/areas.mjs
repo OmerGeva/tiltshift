@@ -8,7 +8,7 @@ const areas=[
   ['world','Worldwide style, coverage and blending',/^(src\/((world|signs|catalog)\.ts|gl\/(orbit|composite)\.ts)|site\/world\.html|compiler\/world\.py)/],
   ['navigation','Markers, routes and the drive',/^(src\/(anchors|gl\/surface)\.ts|site\/(navigation\.|replay\.)|tests\/(overlay|drive)\.)/],
   ['codec','Binary format, geometry decoder and worker',/^(src\/(decode|mesh|fixtures|wire|worker|terrain|wasm)\.ts|wasm\/|scripts\/wasm\.mjs$|compiler\/(wire|tile|optimize)\.py|tests\/(terrain|wire|tiles|transport|test_wire)\.)/],
-  ['host','SDK surface, camera, gestures and picking',/^(src\/(index|layer|map|types|camera|gestures|pick|visibility)\.ts|tests\/(selection|motion)\.)/],
+  ['host','SDK surface, camera, gestures and picking',/^(src\/((index|layer|map|types|camera|gestures|pick|visibility)\.ts|camera\/)|tests\/(selection|motion)\.)/],
   ['models','Object compiler, primitives, importers and skill',/^(compiler\/(art|landmarks|object_cli|surfaces|architecture|sculpt|bridges|details|lettering|streetscape|groundplan|skyline|lofts|transit|massing|model-requirements|gltf)\.|scripts\/model\.|\.agents\/skills\/boroughkit-model\/|docs\/objects\.md|tests\/test_(art|surfaces)\.)/],
   ['data','Survey compiler and sources',/^(compiler\/(?!world\.py)|tests\/test_|docs\/(data|sources)\.md)/],
   ['web','Explorer and controls',/^(site\/(index\.html|explore[./]|mark\.svg|portraits\.|detail\.html|ui\/)|tests\/views\.)/],

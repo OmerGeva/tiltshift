@@ -62,9 +62,13 @@ class Packet:
 
 
 def landscape(city,db):
+    from streets import Shoreline
+    shoreline = Shoreline(db)
     land=Packet()
     for layer,material,area in [('wood',4,78000),('park',3,41000),('sea',1,10000),('water',31,17000)]:
         for _,props,p in db.nearby(city.bounds,[layer]):
+            if layer in ('wood','park'):
+                p = shoreline.ground(p)
             if p.area<6200:continue
             d=grid(city,*p.representative_point().coords[0])
             local=d<3700
@@ -111,23 +115,27 @@ def skeleton(city,db):
 
 
 def buildings(city,regions):
-    db=Index(city,'survey')
+    surveys = [Index(city,'survey')]
+    if "hudson" in city.config.get("surveys", []):
+        import hudson
+        surveys.append(hudson.opened(city))
     occupied=sh.STRtree(regions)
     low=Packet()
     tall=[]
     data=np.zeros((len(regions),3))
     query="""SELECT (west+east)*.5,(north+south)*.5,json_extract(data,'$[1]'),id
              FROM boxes JOIN features USING(id) WHERE kind='building'"""
-    cursor=db.cx.execute(query)
-    while rows:=cursor.fetchmany(50000):
-        x,y,h,i=np.asarray(rows,dtype=float).T
-        active=(grid(city,x,y)<3100)&(h>3.9)&(h<66)
-        a,b=occupied.query(sh.points(x[active],y[active]),predicate='within')
-        weights=h[active][a]
-        data[:,0]+=np.bincount(b,minlength=len(data))
-        data[:,1]+=np.bincount(b,weights=weights,minlength=len(data))
-        np.maximum.at(data[:,2],b,weights)
-        tall.extend(i[(h>=66)].astype(int).tolist())
+    for layer,db in enumerate(surveys):
+        cursor=db.cx.execute(query)
+        while rows:=cursor.fetchmany(50000):
+            x,y,h,i=np.asarray(rows,dtype=float).T
+            active=(grid(city,x,y)<3100)&(h>3.9)&(h<66)
+            a,b=occupied.query(sh.points(x[active],y[active]),predicate='within')
+            weights=h[active][a]
+            data[:,0]+=np.bincount(b,minlength=len(data))
+            data[:,1]+=np.bincount(b,weights=weights,minlength=len(data))
+            np.maximum.at(data[:,2],b,weights)
+            tall.extend((layer,int(key)) for key in i[h>=66])
     for p,(count,total,peak) in zip(regions,data):
         if count<1:continue
         height=max(5,round(.24*peak+.76*total/count))
@@ -135,7 +143,8 @@ def buildings(city,regions):
             low.poly(32,piece,height,5.8,1500)
     towers=bytearray()
     seen=set()
-    for i in sorted(tall):
+    for layer,i in sorted(tall):
+        db=surveys[layer]
         wkb,height=db.cx.execute("SELECT shape,json_extract(data,'$[1]') FROM features WHERE id=?",(i,)).fetchone()
         p=sh.from_wkb(wkb)
         if p.area<72 or p.area>14000:continue

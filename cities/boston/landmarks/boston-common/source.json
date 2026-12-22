@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/boston-common",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The Soldiers and Sailors Monument and Brewer Fountain share a local frame. The granite profile, castings and water jets are illustrative. The park boundary and monument locations come from the city.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-park",
+      "record": "OBJECTID 205, Boston Common",
+      "use": "Use the public perimeter of the Common for the site polygon and orientation.",
+      "url": "https://data.boston.gov/dataset/66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=66a3324e-066f-4caf-897b-a2b4dcb8bc42"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-U6WPS-FE5U4-HTWWF",
+      "use": "Anchor the local grid 43 m east and 55 m south of the column. Compare the 24.33 m survey height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-furniture",
+      "record": "OBJECTID 789, Brewer Fountain",
+      "use": "Locate the fountain and the narrow clearing around its basin.",
+      "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Boston relief grid at the Soldiers and Sailors Monument, center of the park and Brewer Fountain",
+      "use": "Determine grade offsets between the two features.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/parks/boston-common",
+      "terms": "reference-only",
+      "use": "Location and historic uses of the park."
+    },
+    {
+      "kind": "reference",
+      "url": "https://friendsofthepublicgarden.org/what-we-do/capital-projects/brewer-fountain/",
+      "terms": "reference-only",
+      "use": "Material, form and tiers of Brewer Fountain."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Boston_Common",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

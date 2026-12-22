@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/statue-of-liberty",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original Liberty figure and stone base. A simplified city polygon traces the perimeter of Fort Wood. Laser sections and public monument dimensions guide the silhouette. Facial features, folds, crown, small ornament and lighting are interpretations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1000002",
+      "use": "Fort Wood outline, orientation, pedestal and building clearance.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 1000002, 38 roof planes",
+      "use": "Compare the elevations and offsets of the main roof and setbacks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_970190.copc.laz near BIN 1000002",
+      "use": "Upper and lower levels of the structure, tablet, torch, crown and figure profiles.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity depth 7, Liberty Island, BIN 1000002",
+      "use": "Compare peak elevations around the base and torch.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+      "terms": "reference-only",
+      "use": "Public measurements of the figure and base, tablet inscription, crown and torch."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nps.gov/stli/learn/historyculture/index.htm",
+      "terms": "reference-only",
+      "use": "History and identity of the nineteenth-century original."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Liberty_Island",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the site and its setting. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

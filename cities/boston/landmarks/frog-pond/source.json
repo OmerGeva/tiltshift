@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "boston/frog-pond",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Reconstructed the irregular basin from the interior edge of the municipal path. A level surface meets the surrounding grade with a low rim. The jets, kiosks and window details are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-I88T9-TPECG-Y6CEP and BOS-9FRNI-NP76R-1WMMS, 3,670 m² interior sidewalk ring north of the bathhouse in Open Space 205",
+      "use": "Set the local origin three metres east and 24 north of the large bathhouse. Inset the footpath opening 32 cm to leave room for coping.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-furniture",
+      "record": "OBJECTIDs 12 and 651, spray play and restroom",
+      "use": "Check the summer use, spray area and location of the service building.",
+      "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Boston Common relief at the basin and rim",
+      "use": "Compare the surrounding footpath elevations to the level water.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://bostonfrogpond.com/",
+      "terms": "reference-only",
+      "use": "Summer spray pool, coping and rink-side building."
+    }
+  ]
+}

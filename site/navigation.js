@@ -1,4 +1,4 @@
-import {LngLat,Marker} from 'maplibre-gl';
+import {RouteCamera,ground,routeProjector} from './drive-route.js'
 
 // Sample trace along the municipal centerlines. Replace with the geometry
 // from any routing provider and supply its live location and instructions.
@@ -19,49 +19,118 @@ for(let i=0;i<=16;i++){
   coordinates.push(mix(mix(entry,turn,t),mix(turn,exit,t),t))
 }
 coordinates.push(...road.slice(8))
-const distance=[0]
-for(let i=1;i<coordinates.length;i++)
-  distance.push(distance[i-1]+LngLat.convert(coordinates[i-1]).distanceTo(LngLat.convert(coordinates[i])))
-export const junction=distance[15]
-export const length=distance.at(-1)
+export const camera=new RouteCamera(coordinates)
+export const junction=camera.distanceAt(15)
+export const length=camera.length
 export const route={type:'Feature',properties:{name:'Fifth Avenue'},geometry:{type:'LineString',coordinates}}
-export function at(metres) {
-  if(metres>=length)return coordinates.at(-1)
-  if(metres<=0)return coordinates[0]
-  const i=distance.findIndex(d=>d>metres)
-  return mix(coordinates[i-1],coordinates[i],(metres-distance[i-1])/(distance[i]-distance[i-1]))
-}
-export function direction(metres,span=6) {
-  const [x,y]=delta(at(metres-span),at(metres+span))
-  return Math.atan2(x,y)*180/Math.PI
-}
+export const at=metres=>camera.pointAt(metres)
+export const direction=metres=>camera.bearingAt(metres,8)
 
 export function routeLayers(map) {
   map.addSource('trip',{type:'geojson',data:route,lineMetrics:true,tolerance:0})
   const ids=[]
-  for(const [id,color,width] of [['rim','#103485',1.46],['edge','#f6ffff',1.31],['path','#177eff',1]]){
+  const tone=(day,night)=>['case',['global-state','bk-night'],night,day]
+  const lines=[['rim',tone('#14388a','#081f43'),1.59],['edge',tone('#f7fbff','#c4ebff'),1.31],
+    ['path',tone('#116cfa','#2ea8ff'),1]]
+  for(const [id,color,width] of lines){
     ids.push(id)
     map.addLayer({id,type:'line',source:'trip',layout:{'line-join':'round','line-cap':'round'},
       paint:{'line-color':color,'line-width':['interpolate',['exponential',1.55],['zoom'],
-        10,3*width,15,5*width,17,10*width,19,21*width,21,42*width]}})
+        10,2*width,15,3.5*width,17,5.45*width,19,11.3*width,21,22*width]}})
   }
   map.borough.drape(ids)
 }
 
-// Use a real marker. Position, bearing, accessibility and interactions stay
-// with the standard library. The additional call accounts for local terrain.
-export function cursor(map,point) {
+// The road width is an upper limit. Local sidewalk geometry can reduce
+// it, with the follower preparing the change before the crossing arrives.
+export function cursor(map,driver,Marker) {
   const el=document.createElement('div')
   el.className='vehicle'
   el.role='img'
   el.setAttribute('aria-label','Simulated position')
-  el.innerHTML=`<svg width="52" height="56" viewBox="0 0 52 56">
-  <path d="M24 7 Q26 2 28 7 L46 47 Q47 51 43 49 L26 41 L9 49 Q5 51 6 47Z" fill="#143887" stroke="#143887" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M24 4 Q26 0 28 4 L46 44 Q47 48 43 46 L26 38 L9 46 Q5 48 6 44Z" fill="#207aff" stroke="white" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M26 5 L26 35 10 42Z" fill="#67bcff"/>
-  </svg>`
   const marker=new Marker({element:el,anchor:'center',subpixelPositioning:true,
-    pitchAlignment:'viewport',rotationAlignment:'map'}).setLngLat(point).addTo(map)
-  map.borough.anchor(marker)
-  return marker
+    pitchAlignment:'viewport',rotationAlignment:'map'}).setLngLat(at(driver.position)).addTo(map)
+  return map.borough.positionMarker(marker,{follow:driver,maxWidth:6.1})
+}
+
+// Paint the same centreline and camera before the map library, workers and
+// WebGL pipelines arrive. One draw per layout, with no animation loop.
+export function drawPlan(canvas,position,frame,view,night,overview){
+  const ratio=Math.min(2,devicePixelRatio),ctx=canvas.getContext('2d')
+  const {width,height}=frame
+  canvas.width=Math.round(width*ratio)
+  canvas.height=Math.round(height*ratio)
+  ctx.scale(ratio,ratio)
+  const project=routeProjector(frame,view),pixels=coordinates.map(project)
+  ctx.fillStyle=night?'#24334d':'#e2e3e2'
+  ctx.fillRect(0,0,width,height)
+  if(ground){
+    const {origin,scale,layers,names}=ground
+    const local=(x,y)=>project([origin[0]+x/scale[0],origin[1]+y/scale[1]])
+    const palette=night?['#2d4162','#1c514c','#354156','#4a607e']:['#ccced2','#acd69d','#f2ebdc','#fff']
+    for(const [i,layer] of layers.entries()){
+      ctx.fillStyle=palette[i]
+      ctx.beginPath()
+      for(let k=0;k<layer.length;k+=2){
+        const [x,y]=local(layer[k],layer[k+1])
+        if(k%6===0)ctx.moveTo(x,y)
+        else ctx.lineTo(x,y)
+      }
+      ctx.fill()
+    }
+    // Keep the route and text clear of one another, including near a bend.
+    const occupied=[]
+    ctx.font='600 12px -apple-system, system-ui, sans-serif'
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
+    ctx.fillStyle=night?'#d8e7f8':'#545c6b'
+    ctx.strokeStyle=night?'#2b3b56':'#ffffff'
+    ctx.lineWidth=3
+    for(const [e,n,angle,text] of names){
+      const [x,y]=local(e,n)
+      if(x<55||x>width-55||y<100||y>height-80)continue
+      if(occupied.some(([u,v,name])=>name===text||Math.hypot(x-u,y-v)<90))continue
+      const r=ctx.measureText(text).width/2+13
+      if(pixels.some(([u,v],i)=>{
+        const [a,b]=pixels[i+1]??[u,v],dx=a-u,dy=b-v
+        const t=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy||1)))
+        return Math.hypot(x-u-t*dx,y-v-t*dy)<r
+      }))continue
+      const [a,b]=local(e+Math.cos(angle/100)*3,n+Math.sin(angle/100)*3)
+      ctx.save()
+      ctx.translate(x,y);ctx.rotate(Math.atan((b-y)/(a-x)))
+      ctx.strokeText(text,0,0);ctx.fillText(text,0,0)
+      ctx.restore()
+      occupied.push([x,y,text])
+    }
+  }
+  const point=project(at(position))
+  const split=coordinates.findIndex((_,i)=>camera.distanceAt(i)>position)
+  const along=split<0?pixels.length:split
+  const widthPx=Math.max(3,Math.min(12,5.5*1.46**(view.zoom-17)))
+  ctx.lineJoin=ctx.lineCap='round'
+  const line=(path,color,w)=>{
+    ctx.beginPath()
+    for(const [x,y] of path)ctx.lineTo(x,y)
+    ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()
+  }
+  const blue=night?'#2ea8ff':'#116cfa'
+  line(pixels,night?'#081f43':'#194395',widthPx*1.6)
+  line(pixels,night?'#c4ebff':'#f7fbff',widthPx*1.31)
+  line(pixels,blue,widthPx)
+  line([...pixels.slice(0,along),point],night?'#456b95':'#8fa8ce',widthPx)
+  ctx.translate(...point)
+  ctx.beginPath()
+  if(overview)ctx.arc(0,0,7,0,Math.PI*2)
+  else{
+    ctx.rotate((direction(position)-view.bearing)*Math.PI/180)
+    ctx.moveTo(-1.7,-8)
+    ctx.quadraticCurveTo(0,-11,1.7,-8)
+    ctx.lineTo(8,4)
+    ctx.quadraticCurveTo(9,7,6,6)
+    ctx.quadraticCurveTo(0,3,-6,6)
+    ctx.quadraticCurveTo(-9,7,-8,4)
+    ctx.closePath()
+  }
+  ctx.fillStyle=blue;ctx.strokeStyle='#fff';ctx.lineWidth=1.8
+  ctx.fill();ctx.stroke()
 }

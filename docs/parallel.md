@@ -26,7 +26,7 @@ The command starts from local `kit` without fetching or switching the current ch
 | `world` | `src/world.ts`, `src/catalog.ts`, signs, coverage shader, globe projection and `compiler/world.py` | Pan across a survey edge and out to the globe |
 | `navigation` | `src/anchors.ts`, `src/gl/surface.ts`, navigation and replay demos | `npm run test:drive` |
 | `codec` | Worker, decoder, mesh, terrain, wire format and matching compiler encoders | `npm run test:tiles` |
-| `host` | Public API, MapLibre lifecycle, standalone camera, gestures, visibility and picking | `npm run test:browser`, `npm run test:drive` |
+| `host` | Public API, MapLibre lifecycle, camera paths and route framing in `src/camera/`, gestures, visibility and picking | `npm run test:browser`, `npm run test:drive` |
 | `web` | Explorer, controls, gallery and deep links | `npm run test:views` |
 | `ios` | `ios/`, `Package.swift`, `Sources/` and `Tests/` for native work | Build and test the targets you add |
 | `models` | Shared primitives, compilers, importers and the modeling skill | Check existing fixtures and object sizes |
