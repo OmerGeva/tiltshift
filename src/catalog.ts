@@ -74,7 +74,7 @@ export function coverageAt(r:Region,x:number,y:number) {
 
 /** A very small directory lets us reject a city before requesting any of it.
  * Check the whole frustum, so the opposite bank can enter first during a pan. */
-export function survey(map:Host,cities:Region[]) {
+export function survey(map:Host,cities:Region[],inset=0) {
   const zoom=map.getZoom();
   if(zoom<=9.85||Math.abs(map.getRoll())>.001)return;
   const ll=map.getCenter().toArray();
@@ -87,7 +87,8 @@ export function survey(map:Host,cities:Region[]) {
     if(x<l-reach||y<b-reach||x>u+reach||y>t+reach)continue;
     if(!probes){
       probes=[];
-      for(const j of [0,.5,1])for(const i of [0,.5,1])probes.push(map.unproject([i*w,j*h]).toArray());
+      const stops=[inset,.5,1-inset];
+      for(const j of stops)for(const i of stops)probes.push(map.unproject([i*w,j*h]).toArray());
     }
     let min=1,max=0;
     for(const p of probes){
