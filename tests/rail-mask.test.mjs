@@ -26,3 +26,13 @@ test('replacing the footprint of an elevated deck also removes sidewalk edges',(
   assert.equal(indices.length,9);
   assert.deepEqual([0,3,6].map(i=>materials[8*indices[i]+4]&255),[2,19,23]);
 });
+
+test('inland water replacement preserves the sea, lawn and pedestrian path',()=>{
+  const mesh=new Mesh();
+  for(const type of [1,2,3,26,31])mesh.face([1,1,0],[4,1,0],[1,4,0],pack(type));
+  mesh.cut([[[0,0],[5,0],[5,5],[0,5]]],'water');
+  const {vertices,indices}=mesh.finish();
+  const materials=new Uint32Array(vertices);
+  assert.equal(indices.length,9);
+  assert.deepEqual([0,3,6].map(i=>materials[8*indices[i]+4]&255),[1,3,26]);
+});

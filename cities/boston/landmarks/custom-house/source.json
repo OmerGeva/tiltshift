@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "boston/custom-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original granite porticoes, raised tower, clock stages on four sides and pyramidal peak. The hands, ornament and night lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-MFQR8-QVJIQ-WA52G",
+      "use": "Locate the lower building and tower using the center and rotation of the 30.7 by 44.1 m envelope. Check the roof steps against 33 planes.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Custom House roof, 28 m across the crest",
+      "use": "Check the uppermost point and clock tower position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/embed/file/2019-07/custom_house_clock_hands_presentation.pdf",
+      "terms": "reference-only",
+      "use": "City presentation on the clock hands, face proportions and arrangement on the tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Custom_House_Tower",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostoncentral.com/customs-house-boston-observation-deck-views",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

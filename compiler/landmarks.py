@@ -176,7 +176,7 @@ def one(city, path):
             shape=rectangle(*shape)
         if len(shape)<3:
             raise ValueError("A replacement mask needs at least three corners")
-        if set(layers) & {"cut", "road", "shell", "overpass", "outline", "rail"}:
+        if set(layers) & {"cut", "road", "shell", "overpass", "outline", "rail", "water"}:
             # The decoder clips triangles against these half planes. This
             # lets us cut one wing out of a much larger survey mesh.
             pts=list(shape)
@@ -194,6 +194,7 @@ def one(city, path):
     masks += [mask(p,["tree","furniture"]) for p in meta.get("clear",[])]
     masks += [mask(p,["cut"]) for p in meta.get("cut",[])]
     masks += [mask(p,["road"]) for p in meta.get("roadCut",[])]
+    masks += [mask(p,["water"]) for p in meta.get("waterCut",[])]
     masks += [mask(p,["rail"]) for p in meta.get("railCut",[])]
     masks += [mask(p,["shell"]) for p in meta.get("buildingCut",[])]
     masks += [mask(p,["overpass"]) for p in meta.get("overpassCut",[])]

@@ -1,6 +1,6 @@
 import {heights,type HeightField} from './visibility';
 import {cellStep,groundAt,type Relief} from './terrain';
-import type { Point, Vec3 } from './types';
+import type { CutLayer, Point, Vec3 } from './types';
 
 export interface Label {
   x: number; y: number; role: number; angle: number; rank: number; text: string;
@@ -224,7 +224,7 @@ export class Mesh {
   }
   /** Subtract convex loops after triangulation. Used by the decoder on
    * tiles touching a basin, plaza or a partially replaced building. */
-  cut(rings:Point[][],layer:'cut'|'road'|'shell'|'overpass'|'outline'|'rail') {
+  cut(rings:Point[][],layer:CutLayer) {
     for(const ring of rings) {
       const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
       const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -233,7 +233,8 @@ export class Mesh {
       for(let k=0;k<count;k+=3){
         const a=old[k],b=old[k+1],c=old[k+2], mat=this.i[8*a+4];
         const type=mat&255;
-        if ((layer==='rail' && type!==23) ||
+        if ((layer==='water' && type!==2 && type!==31) ||
+            (layer==='rail' && type!==23) ||
             (layer==='road' && type!==14 && type!==15 && (type<19||type>30)) ||
             // The municipal pavement survey may have a second copy of an
             // elevated deck at grade. Include the curb faces (30) as well as

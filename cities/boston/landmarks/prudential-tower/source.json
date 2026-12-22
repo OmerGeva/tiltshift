@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "boston/prudential-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original curtain wall, glazed observation floors and radio mast. The top floor glazing, nighttime lights and antenna fittings are illustrative. The name uses plain lettering drawn with the same strokes as the other street signs.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-KBIA4-2XA04-WNETP",
+      "use": "Prudential Center component centered at 71.0825274 W, 42.3471586 N. Use the 211 m occupied shaft, 225.9 m crown and smaller 230.59 m rooftop section.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Prudential Center, 28 m across the mast",
+      "use": "Check mast location and identify the highest returns above the mechanical floor.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://viewboston.com/",
+      "terms": "reference-only",
+      "use": "Observation levels and outdoor terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Prudential_Tower",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

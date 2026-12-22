@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "boston/old-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original church and stepped white spire. The nave and apse replace only part of a larger connected block. Sash divisions, steeple details and trim colors are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-E9LMV-HNBSR-HE90Q",
+      "use": "Use the southern wing of the connected survey block and its 57.8 m high point. Align the bearing and apse cuts to the wall sections.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Old North Church, 50 by 24 m about the nave",
+      "use": "Compare the steeple position with the connected survey block.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://oldnorth.com/steeple-bell-chamber/",
+      "terms": "reference-only",
+      "use": "Steeple, bell chamber and changes over time."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Old_North_Church",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
