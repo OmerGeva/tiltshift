@@ -44,6 +44,7 @@
     "test:transport": "node tests/transport.mjs",
     "test:continuity": "node tests/continuity.mjs",
     "test:views": "node tests/views.mjs",
+    "test:webgpu": "RENDERER=webgpu node tests/webgpu.mjs && RENDERER=webgpu node tests/overlay.mjs",
     "test:drive": "node tests/drive.mjs && node tests/overlay.mjs"
   },
   "engines": {

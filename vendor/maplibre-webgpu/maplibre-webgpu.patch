@@ -1,7 +1,7 @@
 From b3a77987816a2bb4883a91b9da695baae6ce5376 Mon Sep 17 00:00:00 2001
 From: sridvijay <sridvijay@gmail.com>
 Date: Tue, 22 Dec 2026 13:07:10 -0500
-Subject: [PATCH 1/2] Add an experimental WebGPU backend behind the
+Subject: [PATCH 1/3] Add an experimental WebGPU backend behind the
  webgpuDevice option
 
 Draws background, fill, line, raster, circle, symbol, fill-extrusion, sky and
@@ -3372,7 +3372,7 @@ index 000000000..4507b8a62
 From c78e1153bd4bc05cc8339d1bf5200c7145021d2d Mon Sep 17 00:00:00 2001
 From: sridvijay <sridvijay@gmail.com>
 Date: Tue, 22 Dec 2026 13:32:09 -0500
-Subject: [PATCH 2/2] Draw line gradients with the WebGPU backend
+Subject: [PATCH 2/3] Draw line gradients with the WebGPU backend
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
@@ -3440,6 +3440,148 @@ index 8f8e460a3..c8004c449 100644
 +    atmosphere, background, circle, clippingMask, depth, fill, fillExtrusion, fillOutline, fog, line, lineGradient, lineSDF, raster,
      sky, symbolIcon, symbolSDF, symbolTextAndIcon
  };
+-- 
+2.51.0
+
+
+From 185870c087437cf881884ba0d56706b80d3918c7 Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 14:23:18 -0500
+Subject: [PATCH 3/3] Fill WebGPU vertex and index buffers in place
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/buffers.test.ts | 16 ++++++++++
+ src/webgpu/buffers.ts      | 64 +++++++++++++++++++++++---------------
+ 2 files changed, 55 insertions(+), 25 deletions(-)
+ create mode 100644 src/webgpu/buffers.test.ts
+
+diff --git a/src/webgpu/buffers.test.ts b/src/webgpu/buffers.test.ts
+new file mode 100644
+index 000000000..dfbdc8c2e
+--- /dev/null
++++ b/src/webgpu/buffers.test.ts
+@@ -0,0 +1,16 @@
++import {describe, expect, test} from 'vitest';
++import {padVertices} from './buffers.ts';
++
++describe('padVertices', () => {
++    test('spaces 16 bit vertices out to whole words', () => {
++        const target = new Uint16Array(8);
++        padVertices(new Uint16Array([1, 2, 3, 4, 5, 6, 99]).buffer, target.buffer, 2, 6, 8);
++        expect([...target]).toEqual([1, 2, 3, 0, 4, 5, 6, 0]);
++    });
++
++    test('spaces vertices with an odd number of bytes', () => {
++        const target = new Uint8Array(8);
++        padVertices(new Uint8Array([1, 2, 3, 4, 5, 6]).buffer, target.buffer, 2, 3, 4);
++        expect([...target]).toEqual([1, 2, 3, 0, 4, 5, 6, 0]);
++    });
++});
+diff --git a/src/webgpu/buffers.ts b/src/webgpu/buffers.ts
+index 4a8b9a95e..2a3da49a2 100644
+--- a/src/webgpu/buffers.ts
++++ b/src/webgpu/buffers.ts
+@@ -17,20 +17,31 @@ function getLayoutId(attributes: readonly StructArrayMember[], stride: number):
+ }
+ 
+ /** Spaces vertices out to a stride WebGPU accepts, which is a multiple of 4 bytes. */
+-function padVertices(source: Uint8Array, itemSize: number, stride: number): Uint8Array {
+-    const count = Math.floor(source.length / itemSize);
+-    const padded = new Uint8Array(count * stride);
+-    for (let i = 0; i < count; i++) {
+-        for (let j = 0; j < itemSize; j++) padded[i * stride + j] = source[i * itemSize + j];
++export function padVertices(source: ArrayBuffer, target: ArrayBuffer, count: number, itemSize: number, stride: number): void {
++    // Most layouts are made of 16 bit numbers, which halves the work.
++    const Unit = itemSize % 2 ? Uint8Array : Uint16Array;
++    const units = itemSize / Unit.BYTES_PER_ELEMENT;
++    const gap = stride / Unit.BYTES_PER_ELEMENT - units;
++    const from = new Unit(source, 0, count * units);
++    const to = new Unit(target, 0, count * (units + gap));
++    for (let i = 0, read = 0, write = 0; i < count; i++, write += gap) {
++        for (let j = 0; j < units; j++) to[write++] = from[read++];
+     }
+-    return padded;
+ }
+ 
+ /** Spreads bytes to a word each. Symbol opacities are one byte per vertex, written four at a time. */
+-function bytesToWords(source: Uint8Array): Uint32Array {
+-    const words = new Uint32Array(source.length);
++function bytesToWords(source: Uint8Array, words: Uint32Array): void {
+     for (let i = 0; i < source.length; i++) words[i] = source[i];
+-    return words;
++}
++
++/** Creates a buffer and fills it in place, which saves the copies that a queue write makes. */
++function createFilledBuffer(device: GPUDevice, size: number, usage: number, fill: (target: ArrayBuffer) => void): GPUBuffer {
++    const buffer = device.createBuffer({size: Math.max(4, size), usage: usage | BufferUsage.COPY_DST, mappedAtCreation: size > 0});
++    if (size) {
++        fill(buffer.getMappedRange());
++        buffer.unmap();
++    }
++    return buffer;
+ }
+ 
+ /** Buffer writes cover whole words. Struct arrays allocate in steps far larger than one, so the words past the end exist. */
+@@ -67,19 +78,19 @@ export class WebGPUVertexBuffer {
+         this.stride = this.hasByteVertices ? 4 : Math.ceil(array.bytesPerElement / 4) * 4;
+         this.layoutId = getLayoutId(this.attributes, this.stride);
+         this.dynamicDraw = Boolean(dynamicDraw);
+-        const data = this.getVertices(array);
+-        this.buffer = context.device.createBuffer({
+-            size: Math.max(4, data.byteLength),
+-            usage: BufferUsage.VERTEX | BufferUsage.COPY_DST
+-        });
+-        if (data.byteLength) context.device.queue.writeBuffer(this.buffer, 0, data);
++        this.buffer = createFilledBuffer(context.device, array.length * this.stride, BufferUsage.VERTEX, target => this.writeVertices(array, target));
+         if (!this.dynamicDraw) array.freeBufferAfterUpload();
+     }
+ 
+-    private getVertices(array: StructArray): Uint8Array | Uint32Array {
+-        if (!this.hasByteVertices && array.bytesPerElement === this.stride) return wholeWords(array);
+-        const bytes = new Uint8Array(array.arrayBuffer, 0, array.length * array.bytesPerElement);
+-        return this.hasByteVertices ? bytesToWords(bytes) : padVertices(bytes, array.bytesPerElement, this.stride);
++    private writeVertices(array: StructArray, target: ArrayBuffer): void {
++        const {length, bytesPerElement, arrayBuffer} = array;
++        if (this.hasByteVertices) {
++            bytesToWords(new Uint8Array(arrayBuffer, 0, length), new Uint32Array(target));
++        } else if (bytesPerElement === this.stride) {
++            new Uint8Array(target).set(new Uint8Array(arrayBuffer, 0, length * bytesPerElement));
++        } else {
++            padVertices(arrayBuffer, target, length, bytesPerElement, this.stride);
++        }
+     }
+ 
+     bind(): void {}
+@@ -93,7 +104,14 @@ export class WebGPUVertexBuffer {
+         if (array.length !== this.length) throw new Error(`Length of new data is ${array.length}, which doesn't match current length of ${this.length}`);
+         if (!this.buffer || !array.length) return;
+         this.buffer = this.context.getWritableBuffer(this.buffer, this.lastDrawnFrame);
+-        this.context.device.queue.writeBuffer(this.buffer, 0, this.getVertices(array));
++        let data: Uint8Array | ArrayBuffer;
++        if (!this.hasByteVertices && array.bytesPerElement === this.stride) {
++            data = wholeWords(array);
++        } else {
++            data = new ArrayBuffer(array.length * this.stride);
++            this.writeVertices(array, data);
++        }
++        this.context.device.queue.writeBuffer(this.buffer, 0, data);
+     }
+ 
+     destroy(): void {
+@@ -114,11 +132,7 @@ export class WebGPUIndexBuffer {
+         this.context = context;
+         this.dynamicDraw = Boolean(dynamicDraw);
+         const data = wholeWords(array);
+-        this.buffer = context.device.createBuffer({
+-            size: Math.max(4, data.byteLength),
+-            usage: BufferUsage.INDEX | BufferUsage.COPY_DST
+-        });
+-        if (data.byteLength) context.device.queue.writeBuffer(this.buffer, 0, data);
++        this.buffer = createFilledBuffer(context.device, data.byteLength, BufferUsage.INDEX, target => new Uint8Array(target).set(data));
+         if (!this.dynamicDraw) array.freeBufferAfterUpload();
+     }
+ 
 -- 
 2.51.0
 
