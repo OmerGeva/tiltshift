@@ -68,7 +68,7 @@ export interface Landmark extends View {
 }
 export interface Mask {
   ring: Point[];
-  layers: ('building' | 'tree' | 'furniture' | 'cut' | 'road' | 'shell' | 'overpass' | 'outline')[];
+  layers: ('building' | 'tree' | 'furniture' | 'cut' | 'road' | 'shell' | 'overpass' | 'outline' | 'rail')[];
 }
 export interface CityManifest {
   version: number;

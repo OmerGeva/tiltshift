@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "new-york/manhattan-bridge-arch",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original arched gateway with curved wings and an entablature. Surveyed block and roof returns fix the pier spacing and approximate crest height. The planting, stone ornament, furniture and lamps are schematic.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1087221",
+      "use": "Fit the outer ends, street-facing side of the arch and clearance mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_985197.copc.laz and 20170504_985200.copc.laz, crest at Canal Street",
+      "use": "Check the central arch top near 41.7 m and its centerline against grade.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/0899.pdf",
+      "terms": "reference-only",
+      "use": "LPC designation LP-0899. Triumphal arch, curved colonnades and location at the bridge approach."
+    }
+  ]
+}

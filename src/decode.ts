@@ -405,7 +405,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
       default: throw Error('Unknown tile command');
     }
   }
-  for (const layer of ['cut','road','shell','overpass','outline'] as const) {
+  for (const layer of ['cut','road','shell','overpass','outline','rail'] as const) {
     const cuts=masks.filter(mask=>mask.layers.includes(layer));
     if(!cuts.length)continue;
     m.cut(cuts.map(mask=>mask.ring),layer);

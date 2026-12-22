@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/queensboro-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original five-span double cantilever. Lidar stations set the pier positions, with upper approaches drawn to the municipal survey at Queens Plaza. The market vaults, lattice spacing and road transitions are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "Ed Koch Queensboro Bridge elevated segments, 166 pieces listed in model.py using ten times the CSCL PhysicalID plus the zero-based geometry part.",
+      "use": "Check approaches and selectively suppress the surveyed deck. Keep crossing roads and partial segments outside the model.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_997212.copc.laz, 20170504_995212.copc.laz, 20170504_995215.copc.laz, class 17 along the crossing and returns over the supports",
+      "use": "Fit the line through four pairs of high steel returns and estimate chord profiles.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1045270",
+      "use": "Position and clear the market on the Manhattan end.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Terrain cell at the Queensboro Bridge datum on the New York grid",
+      "use": "Correct local mesh origin to the coastal survey elevations.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/html/dot/html/infrastructure/queensboro-bridge.shtml",
+      "terms": "reference-only",
+      "use": "Five spans, total bridge length, approaches and structural type."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/queensboro-bridge",
+      "terms": "reference-only",
+      "use": "Cantilever configuration and relationship of the two road decks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Queensboro_Bridge",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
