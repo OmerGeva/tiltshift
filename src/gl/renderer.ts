@@ -1,6 +1,10 @@
 import { Camera, clamp, dot, rad, displacement } from '../camera';
+import {Ranges,clipPlanes} from './ranges';
+import {DetailHistory} from './history';
+import {compactView} from '../quality';
 import { Mesh, STRIDE, UP } from '../mesh';
 import type { Geometry, Label } from '../mesh';
+import type { PageMask } from '../tiles/pages';
 import type { Quality, Vec3, Sun, MotionKey } from '../types';
 import { objectMesh } from '../objects';
 import { reflection } from './reflection';
@@ -42,8 +46,11 @@ export class Batch {
   readonly count: number;
   readonly paneIndices: number;
   readonly bytes:number;
+  readonly element:number;
+  readonly width:number;
+  readonly clusters?:Geometry['clusters'];
   readonly groundIndices?:number;
-  cover?:Uint8Array<ArrayBuffer>;
+  cover?:PageMask;
   readonly instances:Float32Array[];
   readonly labels:Label[];
   readonly water:Geometry['water'];
@@ -76,9 +83,12 @@ export class Batch {
     this.ibo=gl.createBuffer()!;
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.ibo);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
+    this.width=mesh.indices.BYTES_PER_ELEMENT;
+    this.element=this.width===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT;
+    this.clusters=mesh.clusters;
     this.paneIndices=mesh.paneIndices??0;
     this.count=mesh.indices.length-this.paneIndices;
-    this.bytes=mesh.indices.byteLength+mesh.vertices.byteLength;
+    this.bytes=mesh.indices.byteLength+mesh.vertices.byteLength+(mesh.clusters?.byteLength??0);
     this.labels=mesh.labels;
     this.water=mesh.water;
     this.bytes+=mesh.water?.byteLength??0;
@@ -109,6 +119,21 @@ export function texture(gl:GL, sizeX:number,sizeY:number, format:number, filter:
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   return id;
+}
+
+/** A colour-only target for handing the resolved image to a host. */
+export class ImageTarget {
+  readonly color:WebGLTexture;
+  readonly draw:WebGLFramebuffer;
+  constructor(private gl:GL,readonly w:number,readonly h:number) {
+    this.color=texture(gl,w,h,gl.RGBA8,gl.LINEAR);
+    this.draw=gl.createFramebuffer()!;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,this.draw);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.color,0);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)
+      throw Error('City framebuffer unavailable');
+  }
+  destroy(){this.gl.deleteTexture(this.color);this.gl.deleteFramebuffer(this.draw);}
 }
 
 export class Target {
@@ -189,7 +214,7 @@ export interface Frame {
   sun?:Sun;
   aperture:number;
   focus:number;
-  output?:Target;
+  output?:ImageTarget;
 }
 export class Renderer {
   gl:GL;
@@ -220,11 +245,21 @@ export class Renderer {
   private calls=0;
   private triangles=0;
   private sun:Vec3=[-.517,.403,.755];
-  constructor(public canvas:HTMLCanvasElement,public quality:Quality,context?:GL) {
-    const gl=context??canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,
+  private ranges=new Ranges();
+  private multi:WEBGL_multi_draw|null;
+  private history:DetailHistory;
+  private settled?:{
+    camera:Camera;time:number;night:number;azimuth:number;altitude:number;
+    near:WebGLTexture;far:WebGLTexture;pages?:Uint8Array;ids:number[];
+  };
+  get refining(){return this.history.active;}
+  constructor(public canvas:HTMLCanvasElement,public quality:Quality,context?:GL,fade?:number) {
+    const gl=context??canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,
       powerPreference:'high-performance',preserveDrawingBuffer:false});
     if (!gl) throw Error('BoroughKit requires WebGL 2.');
     this.gl=gl;
+    this.multi=gl.getExtension('WEBGL_multi_draw');
+    this.history=new DetailHistory(gl,clamp(fade??(quality==='high'?0:190),0,1000));
     this.empty=texture(gl,1,1,gl.RGBA8,gl.NEAREST);
     this.main=new Program(gl,vertex,fragment);
     this.cast=new Program(gl,vertex,depth);
@@ -264,7 +299,9 @@ export class Renderer {
   upload(g:Geometry){return new Batch(this.gl,g);}
   private draw(items:Batch[], loc:Record<string,WebGLUniformLocation>, camera:Camera, shadow?:{pivot:Vec3;radius:number},skipGround=false) {
     const gl=this.gl;
+    const planes=shadow?clipPlanes(this.light):camera.planes;
     gl.uniform1i(loc.instanced,0);
+    gl.uniform1i(loc.pageLevel,-1);
     if (!shadow&&!skipGround) {
       gl.disable(gl.DEPTH_TEST);
       gl.bindVertexArray(this.ground.vao);
@@ -274,16 +311,28 @@ export class Renderer {
     }
     for(const batch of items) {
       if (!batch.count) continue;
-      if(batch.cover) {
+      if(batch.groundIndices!==undefined) {
         if(shadow||skipGround)continue;
-        this.overview(batch,loc,camera);
+        this.overview(batch,loc);
         continue;
       }
+      const ranges=batch.clusters?this.ranges:undefined;
+      if(ranges){
+        ranges.select(batch.clusters!,planes,batch.width,this.multi?0:1800);
+        if(!ranges.length)continue;
+      }
+      if(batch.cover)gl.uniform1i(loc.pageLevel,batch.cover.level);
       if(batch.offset)gl.uniform3fv(loc.offset,batch.offset);
       gl.bindVertexArray(batch.vao);
-      gl.drawElements(gl.TRIANGLES,batch.count,gl.UNSIGNED_INT,0);
+      if(ranges){
+        this.calls+=ranges.draw(gl,this.multi,batch.element);
+        this.triangles+=ranges.indices/3;
+      }else {
+        gl.drawElements(gl.TRIANGLES,batch.count,batch.element,0);
+        this.calls++;this.triangles+=batch.count/3;
+      }
+      if(batch.cover)gl.uniform1i(loc.pageLevel,-1);
       if(batch.offset)gl.uniform3f(loc.offset,0,0,0);
-      this.calls++;this.triangles+=batch.count/3;
     }
     gl.uniform1i(loc.instanced,1);
     if(!shadow){
@@ -307,7 +356,7 @@ export class Renderer {
       for(const batch of items)if(batch.paneIndices){
         if(batch.offset)gl.uniform3fv(loc.offset,batch.offset);
         gl.bindVertexArray(batch.vao);
-        gl.drawElements(gl.TRIANGLES,batch.paneIndices,gl.UNSIGNED_INT,batch.count*4);
+        gl.drawElements(gl.TRIANGLES,batch.paneIndices,batch.element,batch.count*batch.width);
         if(batch.offset)gl.uniform3f(loc.offset,0,0,0);
         this.calls++;this.triangles+=batch.paneIndices/3;
       }
@@ -373,21 +422,33 @@ export class Renderer {
     // A tap changes the camera, never the lighting pipeline. Use the same
     // target for an entire gesture, including the first resting frame.
     this.triangles=this.calls=0;
+    const azimuth=(frame.sun?.[0]??-52)*rad;
+    const altitude=clamp(frame.sun?.[1]??51,9,89)*rad;
+    // Keep colour, depth and lights resident while late detail blends in.
+    // Don't resubmit the city for every step of the same transition.
+    const cache=this.settled;
+    if(cache?.camera===c&&this.target?.w===w&&this.target.h===h&&
+       cache.night===night&&cache.time===frame.time&&cache.azimuth===azimuth&&cache.altitude===altitude&&
+       cache.ids.length===batches.length&&batches.every((b,i)=>cache.ids[i]===b.id)&&
+       cache.pages===batches.find(b=>b.cover)?.cover?.data) {
+      this.present(frame,this.target,cache.near,cache.far);
+      return {drawCalls:this.calls,triangles:0};
+    }
+    this.settled=undefined;
     let pose='';
     for(const batch of batches)if(batch.motion){
       batch.offset=displacement(batch.motion,frame.time);
       pose+=':'+batch.offset.join(',');
     }
     gl.enable(gl.DEPTH_TEST);
-    const azimuth=(frame.sun?.[0]??-52)*rad;
-    const altitude=clamp(frame.sun?.[1]??51,9,89)*rad;
     this.sun=[Math.sin(azimuth)*Math.cos(altitude),Math.cos(azimuth)*Math.cos(altitude),Math.sin(altitude)];
-    const useShadow=c.mpp<5;
+    this.bindPages(batches,c);
+    const useShadow=c.mpp<5&&night<1;
     if(useShadow) {
       const width=Math.max(256,2**(Math.ceil(Math.log2(c.mpp*Math.max(c.width,c.height)*1.74)*2)/2));
       const grid=width/8;
       const pivot:Vec3=[Math.round(c.target[0]/grid)*grid,Math.round(c.target[1]/grid)*grid,Math.round(c.target[2]/grid)*grid];
-      const key=[azimuth,altitude,width,...pivot,+(c.mpp>.67),...batches.map(b=>b.id)].join(':')+pose;
+      const key=[azimuth,altitude,width,...pivot,+(c.mpp>.55),...batches.map(b=>b.id)].join(':')+pose;
       if (key!==this.lastShadow) {
         this.light=lightMatrix(pivot,this.sun,width,this.resolution);this.shadowSpan=width;
         this.lastShadow=key;
@@ -397,7 +458,12 @@ export class Renderer {
         gl.enable(gl.POLYGON_OFFSET_FILL);
         gl.polygonOffset(1.65,2.2);
         const l=this.cast.use();
+        gl.uniform4fv(l.bounds,c.city.bounds);
+        gl.uniform1i(l.pages,4);
         gl.uniformMatrix4fv(l.transform,false,this.light);
+        const k=width*.5;
+        gl.uniform3f(l.viewRight,k*this.light[0],k*this.light[4],k*this.light[8]);
+        gl.uniform3f(l.viewUp,k*this.light[1],k*this.light[5],k*this.light[9]);
         this.draw(batches,l,c,{pivot,radius:width*.87});
         gl.disable(gl.POLYGON_OFFSET_FILL);
       }
@@ -462,12 +528,14 @@ export class Renderer {
     gl.bindTexture(gl.TEXTURE_2D,this.empty);
     gl.uniform1i(l.mirrorImage,2);
     gl.uniform1f(l.reflectance,0);
-    const mirror=post&&quality!=='low'&&reflection(c,batches,quality==='high');
+    // On small screens use the sky and ripple model directly. The extra
+    // reflected view otherwise compiles a second pipeline during a pan.
+    const mirror=post&&!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
     if(mirror){
       const scale=Math.min(quality==='high'?.8:.5,2048/Math.max(w,h));
       const a=Math.max(1,Math.round(w*scale)),b=Math.max(1,Math.round(h*scale));
       if(!this.mirror||this.mirror.w!==a||this.mirror.h!==b){
-        this.mirror?.destroy();this.mirror=new Target(gl,a,b,false);
+        this.mirror?.destroy();this.mirror=new Target(gl,a,b,post.draw!==post.read);
       }
       const layer=this.mirror;
       gl.bindTexture(gl.TEXTURE_2D,this.empty);
@@ -490,6 +558,7 @@ export class Renderer {
           this.drawWires(batches,mirror.camera,night,sky,a,b);
           this.main.use();
         }
+        layer.resolve();
         if(night>.015){
           this.lightPass(mirror.camera,layer,night);
           this.main.use();
@@ -519,36 +588,49 @@ export class Renderer {
         gl.viewport(0,0,w,h);
         this.calls+=5;
       }
-      gl.bindFramebuffer(gl.FRAMEBUFFER,output);
-      gl.disable(gl.DEPTH_TEST);
-      const o=this.post.use();
-      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,near);
-      gl.uniform1i(o.halo,2);
-      gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,far);
-      gl.uniform1i(o.aura,4);
-      gl.uniform1i(o.keepSurface,+!!frame.output);
-      gl.uniform1i(o.taps,quality==='high'?24:quality==='low'?6:12);
-      gl.uniform2f(o.clip,c.near,c.far);
-      gl.uniform2f(o.pixel,1/w,1/h);
-      gl.uniform1f(o.radius,clamp(c.mpp*24,2.1,27));
-      gl.uniform1f(o.focal,c.focal*h/c.height);
-      gl.uniform1f(o.night,night);
-      gl.uniform1f(o.orbit,c.distance);
-      gl.uniform1f(o.focus,c.distance*frame.focus);
-      gl.uniform1f(o.aperture,frame.aperture*h/1080);
-      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,post.color);
-      gl.uniform1i(o.image,0);
-      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,post.z);
-      gl.uniform1i(o.zbuf,1);
-      gl.drawArrays(gl.TRIANGLES,0,3);this.calls++;
+      this.settled={camera:c,time:frame.time,night,azimuth,altitude,near,far,
+        pages:batches.find(b=>b.cover)?.cover?.data,ids:batches.map(b=>b.id)};
+      this.present(frame,post,near,far);
     }
     return {drawCalls:this.calls,triangles:this.triangles};
   }
-  private overview(batch:Batch,loc:Record<string,WebGLUniformLocation>,c:Camera) {
+  private present(frame:Frame,post:Target,near:WebGLTexture,far:WebGLTexture) {
+    const {gl,quality}=this,{camera:c,night}=frame,{w,h}=post;
+    const output=frame.output?.draw??null;
+    gl.viewport(0,0,w,h);
+    gl.bindVertexArray(null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,output);
+    gl.disable(gl.DEPTH_TEST);
+    const o=this.post.use();
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,near);
+    gl.uniform1i(o.halo,2);
+    gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,far);
+    gl.uniform1i(o.aura,4);
+    gl.uniform1i(o.keepSurface,+!!frame.output);
+    this.history.bind(o,frame,w,h,this.empty);
+    gl.uniform1i(o.taps,quality==='high'?24:quality==='low'?6:12);
+    gl.uniform2f(o.clip,c.near,c.far);
+    gl.uniform2f(o.pixel,1/w,1/h);
+    gl.uniform1f(o.radius,clamp(c.mpp*24,2.1,27));
+    gl.uniform1f(o.focal,c.focal*h/c.height);
+    gl.uniform1f(o.night,night);
+    gl.uniform1f(o.orbit,c.distance);
+    gl.uniform1f(o.focus,c.distance*frame.focus);
+    gl.uniform1f(o.aperture,frame.aperture*h/1080);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,post.color);
+    gl.uniform1i(o.image,0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,post.z);
+    gl.uniform1i(o.zbuf,1);
+    gl.drawArrays(gl.TRIANGLES,0,3);this.calls++;
+    this.history.presented();
+  }
+  private bindPages(batches:Batch[],c:Camera) {
     const gl=this.gl;
     const [w,s,e,n]=c.city.bounds;
-    if(!this.pages||batch.cover!==this.lastCover){
-      gl.activeTexture(gl.TEXTURE4);
+    const data=batches.find(b=>b.cover)?.cover?.data;
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D,this.pages??this.empty);
+    if(data&&(!this.pages||data!==this.lastCover)){
       if(!this.pages){
         this.pages=gl.createTexture()!;
         gl.bindTexture(gl.TEXTURE_2D,this.pages);
@@ -558,26 +640,29 @@ export class Renderer {
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
       } else gl.bindTexture(gl.TEXTURE_2D,this.pages);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,(e-w)/512,(n-s)/512,0,gl.RED,gl.UNSIGNED_BYTE,batch.cover!);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,(e-w)/512,(n-s)/512,0,gl.RED,gl.UNSIGNED_BYTE,data);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
-      gl.activeTexture(gl.TEXTURE2);
-      this.lastCover=batch.cover;
+      this.lastCover=data;
     }
-    gl.uniform1i(loc.preview,1);
-    gl.uniform1i(loc.pages,4);
+    // Creating the screen target can allocate a texture on the active unit.
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  private overview(batch:Batch,loc:Record<string,WebGLUniformLocation>) {
+    const gl=this.gl;
+    gl.uniform1i(loc.pageLevel,0);
     gl.bindVertexArray(batch.vao);
     const ground=batch.groundIndices!;
     gl.disable(gl.DEPTH_TEST);
-    gl.drawElements(gl.TRIANGLES,ground,gl.UNSIGNED_INT,0);
+    gl.drawElements(gl.TRIANGLES,ground,batch.element,0);
     gl.enable(gl.DEPTH_TEST);
-    gl.drawElements(gl.TRIANGLES,batch.count-ground,gl.UNSIGNED_INT,ground*4);
-    gl.uniform1i(loc.preview,0);
+    gl.drawElements(gl.TRIANGLES,batch.count-ground,batch.element,ground*batch.width);
+    gl.uniform1i(loc.pageLevel,-1);
     this.calls+=2;this.triangles+=batch.count/3;
   }
   destroy(){
     const gl=this.gl;
     if(this.pages)gl.deleteTexture(this.pages);
-    this.ground.destroy();this.instances.destroy();
+    this.history.destroy();this.ground.destroy();this.instances.destroy();
     for (const set of this.objects) for(const batch of set) batch.destroy();
     this.main.destroy();this.cast.destroy();this.post.destroy();this.target?.destroy();
     this.bloomProgram.destroy();this.halos?.destroy();

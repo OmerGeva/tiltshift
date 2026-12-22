@@ -1,3 +1,4 @@
+import {narrow} from './tiles/clusters';
 import { decodeModel, decodeTile, decodeOverview } from './decode';
 import type { Mask, Vec3 } from './types';
 import type {Relief} from './terrain';
@@ -14,7 +15,9 @@ self.onmessage = async ({data:{id,data,masks,position,grid,ways,overview}}:Messa
       raw=await new Response(stream).arrayBuffer();
     }
     const mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
+    narrow(mesh);
     const transfer=[mesh.vertices,mesh.indices.buffer,...mesh.instances.map(a=>a.buffer)];
+    if(mesh.clusters)transfer.push(mesh.clusters.buffer);
     if(mesh.field)transfer.push(mesh.field.values.buffer);
     if(mesh.water)transfer.push(mesh.water.buffer);
     if(mesh.wires)transfer.push(mesh.wires.buffer);

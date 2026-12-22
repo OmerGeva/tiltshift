@@ -107,6 +107,9 @@ export interface MapOptions extends Destination {
   tiles?: string;
   theme?: Theme;
   quality?: Quality;
+  /** Time for a newly arrived tile to resolve in milliseconds. Default 190.
+   * Set 0 for deterministic captures. Disabled with reduced motion and by default on high. */
+  detailFade?:number;
   sun?: Sun;
   labels?: boolean;
   terrain?: boolean;
@@ -132,7 +135,15 @@ export interface Stats {
   refining:number;
   triangles: number;
   drawCalls: number;
+  /** Binary payloads read for this city, including any served by HTTP
+   * cache. Excludes the SDK, manifests and the host's own map sources. */
   bytes: number;
+  modelBytes:number;
+  tileBytes:number;
+  terrainBytes:number;
+  /** Bytes retained for re-decoding on a return pan. */
+  cacheBytes:number;
+  cacheHits:number;
   pending: number;
   errors: number;
   residentBytes: number;

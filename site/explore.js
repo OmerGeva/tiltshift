@@ -11,7 +11,7 @@ const readView=()=>{
   return {center:[lon,lat],zoom,pitch,bearing,altitude}
 }
 let viewpoint=readView()
-let night=query.get('theme')==='night', labels=query.get('labels')==='1'
+let night=query.get('theme')==='night', labels=query.get('labels')!=='0'
 const colors=()=>{
   document.body.classList.toggle('night',night)
   $('light').title=night?'Day':'Night'
@@ -26,7 +26,7 @@ const updateURL=()=>{
     search.set('view',[...center.map(n=>n.toFixed(6)),zoom.toFixed(3),pitch.toFixed(2),bearing.toFixed(2),altitude.toFixed(1)].join(','))
   }
   if(night)search.set('theme','night')
-  if(labels)search.set('labels','1')
+  if(!labels)search.set('labels','0')
   history.replaceState(null,'','?'+search)
   document.title=place.selectedOptions[0]?.text+' · BoroughKit'
 }

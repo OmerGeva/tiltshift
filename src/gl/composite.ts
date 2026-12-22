@@ -1,7 +1,7 @@
 import type {Camera} from '../camera';
-import {field,type Region} from '../catalog';
+import {field,solid,type Region} from '../catalog';
 import {fullScreen} from './shaders';
-import {Program,Target,texture} from './renderer';
+import {Program,ImageTarget,texture} from './renderer';
 
 /** Reconstruct the ray of a CSS pixel on the ground. Cross-fade at the edge
  * of surveyed land, independent of HTTP tile boundaries and camera bearing. */
@@ -21,7 +21,7 @@ float weight(vec2 xy){
   vec2 uv=(xy-limits.xy)/(limits.zw-limits.xy);
   float mask=texture(coverage,clamp(uv,0.,1.)).r;
   vec2 edge=min(uv,1.-uv)*vec2(textureSize(coverage,0));
-  return smoothstep(.04,.65,mask)*smoothstep(0.,1.,min(edge.x,edge.y));
+  return smoothstep(.04,${solid},mask)*smoothstep(0.,1.,min(edge.x,edge.y));
 }
 void main(){
   vec2 p=(st-.5)*span-shift;
@@ -61,7 +61,8 @@ type GL=WebGL2RenderingContext;
 export class Composite {
   private program:Program;
   private coverage:WebGLTexture;
-  private frame?:Target;
+  private frame?:ImageTarget;
+  private previous?:ImageTarget;
   constructor(private gl:GL,region:Region){
     this.program=new Program(gl,fullScreen,combine);
     const {width:w,height:h}=region.coverage;
@@ -71,10 +72,12 @@ export class Composite {
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
   }
   target(w:number,h:number) {
-    if(!this.frame||this.frame.w!==w||this.frame.h!==h){
-      this.frame?.destroy();this.frame=new Target(this.gl,w,h,false);
-      if(!this.frame.valid)throw Error('City framebuffer unavailable');
-    }
+    const back=this.previous;
+    this.previous=this.frame;
+    if(!back||back.w!==w||back.h!==h){
+      back?.destroy();
+      this.frame=new ImageTarget(this.gl,w,h);
+    }else this.frame=back;
     return this.frame;
   }
   draw(c:Camera,opacity:number,ink?:WebGLTexture,zbuf?:WebGLTexture){
@@ -112,7 +115,7 @@ export class Composite {
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   destroy(){
-    this.frame?.destroy();
+    this.frame?.destroy();this.previous?.destroy();
     this.program.destroy();
     this.gl.deleteTexture(this.coverage);
   }

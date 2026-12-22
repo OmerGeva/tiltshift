@@ -59,6 +59,7 @@ export class Instances {
       if(!glow && type>=3 && c.mpp>1.1)continue;
       for(let i=0;i<src.length;i+=7) {
         const x=src[i],y=src[i+1],z=src[i+(glow?2:6)],h=Math.abs(src[i+(glow?3:2)]);
+        if(batch.cover?.replaced(x,y))continue;
         let px=0;
         if(shadow){
           if(Math.abs(x-shadow.pivot[0])>shadow.radius+h ||
@@ -74,8 +75,16 @@ export class Instances {
           px=h*focal/Math.max(depth,c.near);
           if(px<1.4 || (type===3&&px<4))continue;
         }
+        // Shadow detail follows the light's footprint. It remains fixed
+        // within a cached shadow cell through any pan or zoom.
+        if(shadow&&type<3){
+          const radius=shadow.radius;
+          const full=h*(this.quality==='high'?42:16)>radius;
+          groups[full?type:type===0?12:type+8].push(src,i);
+          continue;
+        }
         const group=type>=3 || px>=threshold ? type : type ? type+8 :
-          shadow&&px<17?12:!shadow&&px<(this.quality==='high'?6.2:13.3)?13:px<11?11:8;
+          px<(this.quality==='high'?6.2:13.3)?13:px<11?11:8;
         groups[group].push(src,i);
       }
     }

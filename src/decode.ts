@@ -5,10 +5,13 @@ import { fixture } from './fixtures';
 import { Mesh, norm, pack, UP } from './mesh';
 import type { Geometry } from './mesh';
 import {inside} from './visibility';
+import {track} from './labels/track';
+import {cluster} from './tiles/clusters';
 export {inside} from './visibility';
 import type { Mask, Vec3 } from './types';
 
-export const SIZES = [8192,2048,1024,512] as const;
+import {SIZES,pageId} from './tiles/grid';
+export {SIZES};
 const scale = [1,1/4,1/8,1/16];
 // A few centimetres of separation make surfaces order-independent across tiles.
 const grade = [0,.018,.084,.038,.050,.054,.060,.069,.103,.055,.080,.076,.077,.092,.13,.23,.089,.089,.052,
@@ -314,6 +317,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
   else if (d===1&&terrain?.detail)terrain={...terrain,detail:undefined};
   const m=new Mesh(terrain,d<=1);
   const ox=(r.i16()+.5)*size, oy=(r.i16()+.5)*size;
+  let street:number[]|undefined;
   if(!overlay)m.ground(ox-size/2,oy-size/2,size);
   const hidden=(x:number,y:number,layer:Mask['layers'][number])=>
     masks.some(mask=>mask.layers.includes(layer) && inside(x,y,mask.ring));
@@ -329,6 +333,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
         const w=r.u8()*.2,lanes=r.u8(),flags=r.u8();
         const way=command===9?r.u32():0,measured=command===9&&Boolean(flags&32);
         const n=r.u16(),line:number[]=[],rise:number[]=[];
+        street=undefined;
         if(way&&replaced?.has(way)){
           r.offset+=n*(measured?6:4);
           if(r.offset>buffer.byteLength)throw Error('Truncated road');
@@ -338,6 +343,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
           line.push(ox+r.i16()*q,oy+r.i16()*q);
           if(measured)rise.push(r.i16()*.1);
         }
+        if(command===2)street=line;
         if(measured)deck(m,line,rise,type,w,lanes,flags,d);
         else path(m,line,type,w,lanes,flags,d);
         break;
@@ -348,7 +354,8 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
         if (hidden(x,y,'building')) {skipFaces(r,count);break;}
         m.buildings++;
         m.anchor=groundAt(terrain,x,y);
-        const wall=pack(32+type,seed,levels,d), roof=pack(40+type,seed,levels,d);
+        const page=pageId(x,y);
+        const wall=pack(32+type,seed,levels,page), roof=pack(40+type,seed,levels,page);
         const storey=Math.max(2.4,Math.min(5,h/(levels||1)));
         for (let i=0;i<count;i++) face(m,r,ox,oy,q,r.u16()*.1,roof,wall,storey);
         break;
@@ -364,7 +371,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
       case 5: {
         const x=ox+r.i16()*q,y=oy+r.i16()*q;
         const angle=r.u8()*Math.PI/128,rank=r.u8(),text=r.string(r.u8());
-        m.labels.push({x,y,role:type,angle,rank,text});
+        m.labels.push({x,y,role:type,angle,rank,text,run:type===0?track(street,x,y,angle):undefined});
         break;
       }
       case 6:
@@ -406,7 +413,9 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
     if(layer==='overpass')m.labels=m.labels.filter(a=>a.role!==0||!hidden(a.x,a.y,'overpass'));
     if(layer==='outline')m.labels=m.labels.filter(a=>a.role!==0||!hidden(a.x,a.y,'outline'));
   }
-  return m.finish(d>1&&!overlay?'building':undefined);
+  const mesh=m.finish(d>1&&!overlay?'building':undefined);
+  cluster(mesh,ox-size/2,oy-size/2,size);
+  return mesh;
 }
 
 // Index and swatch streams are independent of the basemap. Axis deltas

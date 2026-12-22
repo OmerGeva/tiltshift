@@ -1,3 +1,4 @@
+import { historyShader } from './history';
 import { facades } from './facades';
 
 // WebGL 2. Surfaces, walls, small objects and independently contributed models
@@ -32,6 +33,15 @@ void main(){
     vec3 p=position;
     M.y=mod(instance.w,256.);
     M.z=floor(instance.w/256.);
+    if(M.x==50.&&M.w==254.){
+      float spread=.854+.218*fract(M.y*.382344);
+      if(M.z==1.||M.z==6.)spread*=1.136;
+      if(M.z==3.||M.z==5.)spread*=.852;
+      P=vec3(instance.xy,orientation.z+.635*instance.z+.14);
+      P+=instance.z*(viewRight*p.x*spread+viewUp*p.y*spread+cross(viewRight,viewUp)*p.z);
+      gl_Position=transform*vec4(P,1.);
+      return;
+    }
     if(M.x==50.&&M.w>254.){
       float seed=fract(M.y*.382344);
       float spread=.851+.218*seed;
@@ -71,9 +81,31 @@ void main(){
   if(M.x<.5)gl_Position.z+=.0000017*gl_Position.w;
 }`;
 
+// Match the owner of a complete building, not the page under each
+// fragment. A tower may straddle a page boundary. Terrain and street
+// polygons, in contrast, are continuous through their neighbours.
+const residency=`
+uniform int pageLevel;
+uniform highp sampler2D pages;
+uniform vec4 bounds;
+bool replaced() {
+  if(pageLevel<0)return false;
+  vec2 cell=floor(P.xy/512.);
+  if(pageLevel>0 && M.z>0. && ((M.x>=32.&&M.x<48.) || M.x>=96.)){
+    vec2 local=vec2(mod(M.w,16.),floor(M.w/16.));
+    cell=local+16.*round((cell-local)/16.);
+  }
+  vec2 uv=((cell+.5)*512.-bounds.xy)/(bounds.zw-bounds.xy);
+  return texture(pages,uv).r*255.>float(pageLevel)+.5;
+}
+`;
+
 export const depth = `#version 300 es
 precision highp float;
-void main(){}`;
+in vec3 P;
+flat in vec4 M;
+${residency}
+void main(){if(replaced())discard;}`;
 
 // One continuous gradient for the opening above the skyline and for
 // distant silhouettes, in world space so it follows a moving lens.
@@ -119,9 +151,7 @@ uniform float detail;
 uniform vec2 haze;
 uniform float farEnd;
 uniform vec3 horizon;
-uniform vec4 bounds;
-uniform bool preview;
-uniform highp sampler2D pages;
+${residency}
 uniform vec3 viewRight;
 uniform vec3 viewUp;
 uniform float reflectance;
@@ -237,7 +267,7 @@ void main() {
   vec3 dx=dFdx(P),dy=dFdy(P);
   vec2 uvWidths=fwidth(UV.xy);
   float metres=1./(cssFocal*gl_FragCoord.w);
-  if(preview&&texture(pages,(P.xy-bounds.xy)/(bounds.zw-bounds.xy)).r>.5)discard;
+  if(replaced())discard;
   float side=dot(vec3(P.xy,1.),plane);
   int k=int(M.x+.5);
   bool pane=k==111;
@@ -580,7 +610,7 @@ void main() {
     }
   }
   float shadow=0.;
-  if(shadows && lit>0.) shadow=coverage(n,lit)*(1.-smoothstep(3.4,5.,mpp));
+  if(shadows && lit>0.) shadow=coverage(n,lit)*(1.-smoothstep(3.4,5.,mpp))*(1.-smoothstep(.8,1.,night));
   float ao=ambient*(1.-shadow*.059);
   float dusk=night*(1.-night)*4.;
   float lowSun=1.-smoothstep(.22,.69,sun.z);
@@ -689,6 +719,7 @@ uniform sampler2D halo;
 uniform sampler2D aura;
 uniform int taps;
 uniform bool keepSurface;
+${historyShader}
 float at(vec2 p) {
   float d=texture(zbuf,p).r;
   return clip.x*clip.y / (clip.y-d*(clip.y-clip.x));
@@ -742,7 +773,7 @@ void main(){
   }
   float vignette=dot(st-.5,st-.5);
   raw*=1.017-.115*vignette;
-  color=vec4(raw,keepSurface?texelColor.a:1.);
+  color=vec4(refine(raw,z),keepSurface?texelColor.a:1.);
 }`;
 
 // Each light covers only its projected screen rectangle. Reconstructing the

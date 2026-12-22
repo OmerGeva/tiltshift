@@ -1,10 +1,12 @@
 import type {Point,Vec3} from './types';
+import type {PageMask} from './tiles/pages';
 
 /** A small top-down height field for label visibility and picking. Built
  * once in the decoder. Does not read pixels back from the GPU during pan. */
 export interface HeightField {
   x:number; y:number; width:number; height:number; step:number; top:number;
   values:Uint16Array<ArrayBuffer>;
+  cover?:PageMask;
 }
 
 export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolean):HeightField|undefined {
@@ -64,7 +66,7 @@ export function hit(g:HeightField,eye:Vec3,end:Vec3,tolerance=.5,offset?:Vec3):n
     const u=Math.floor((x+t*dx)/g.step),v=Math.floor((y+t*dy)/g.step);
     if(u<0||u>=g.width||v<0||v>=g.height)continue;
     const h=g.values[u+v*g.width];
-    if(h && h*.1>eye[2]+dz*t+tolerance)return t;
+    if(h && h*.1>eye[2]+dz*t+tolerance && !g.cover?.replaced(eye[0]+dx*t,eye[1]+dy*t))return t;
   }
   return Infinity;
 }

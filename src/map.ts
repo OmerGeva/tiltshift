@@ -1,5 +1,6 @@
 import {Map as LibreMap,type MapOptions} from 'maplibre-gl';
 import {BoroughLayer,type LayerOptions} from './layer';
+import {compactView} from './quality';
 import {loadCatalog,pose,streetView} from './catalog';
 import {orbitLayer} from './gl/orbit';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
@@ -24,7 +25,7 @@ export type Map=LibreMap&{readonly borough:BoroughLayer};
 
 /** Resolve when callers can safely add regular MapLibre sources and layers. */
 export async function createMap(options:Options):Promise<Map>{
-  const {tiles,workerURL,quality,sun,terrain,streetDetail,labels,theme='day',catalog,id,onError,
+  const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme='day',catalog,id,onError,
     world=OPENFREEMAP,city,place,beforeId,style,...host}=options;
   const directory=catalog??await loadCatalog(tiles);
   const region=city?directory.cities.find(r=>r.id===city):place?
@@ -41,10 +42,11 @@ export async function createMap(options:Options):Promise<Map>{
   const {altitude=0,...start}=view??{center:[0,20] as [number,number],zoom:1.2,altitude:0};
   const map=new LibreMap({
     maxPitch:70,maxZoom:21.5,centerClampedToGround:false,
-    pixelRatio:Math.min(devicePixelRatio||1,2),canvasContextAttributes:{powerPreference:'high-performance'},
+    pixelRatio:Math.min(devicePixelRatio||1,compactView(quality??'auto',el.clientWidth,el.clientHeight)?1.5:2),
+    canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
   }) as Map;
-  const layer=new BoroughLayer({tiles,workerURL,quality,sun,terrain,streetDetail,labels,theme,
+  const layer=new BoroughLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,
     id,catalog:directory,onError});
   Object.defineProperty(map,'borough',{value:layer});
   const lens=()=>{

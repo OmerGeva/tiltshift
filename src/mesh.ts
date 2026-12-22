@@ -4,10 +4,12 @@ import type { Point, Vec3 } from './types';
 
 export interface Label {
   x: number; y: number; role: number; angle: number; rank: number; text: string;
+  run?: [number,number];
 }
 export interface Geometry {
   vertices: ArrayBuffer;
-  indices: Uint32Array<ArrayBuffer>;
+  indices: Uint32Array<ArrayBuffer>|Uint16Array<ArrayBuffer>;
+  clusters?:Float32Array<ArrayBuffer>;
   instances: Float32Array<ArrayBuffer>[];
   labels: Label[];
   buildings: number;

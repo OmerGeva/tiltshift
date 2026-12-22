@@ -80,12 +80,12 @@ function broadleaf(m:Mesh,lod:number) {
     return;
   }
   if(lod===3){
-    const top=m.vertex(0,0,.97,UP,pack(50));
-    for(let i=0;i<6;i++){
-      const x=Math.cos(i*tau/6),y=Math.sin(i*tau/6);
-      m.vertex(x*.421,y*.421,.39,norm(x,y,.075),pack(50));
-    }
-    for(let i=0;i<6;i++)m.tri(top,top+1+i,top+1+(i+1)%6);
+    // Seen by the sun alone. The cap follows the light plane and has
+    // a raised centre for a closer approximation to leaf contact depth.
+    const material=pack(50,0,0,254);
+    const top=m.vertex(0,0,.329,UP,material);
+    for(let i=0;i<10;i++)m.vertex(Math.cos(i*tau/10)*.368,Math.sin(i*tau/10)*.351,0,UP,material);
+    for(let i=0;i<10;i++)m.tri(top,top+1+i,top+1+(i+1)%10);
     return;
   }
   if(lod===2){

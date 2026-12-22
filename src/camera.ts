@@ -1,3 +1,4 @@
+import {clipPlanes} from './gl/ranges';
 import { groundAt } from './terrain';
 import type { CityManifest, LngLat, Point, Shot, Vec3, View, MotionKey } from './types';
 
@@ -149,10 +150,7 @@ export class Camera {
         matrix[i+1]-=2*framing.offset[1]/height*matrix[i+3];
       }
     }
-    this.planes = [];
-    for (let i=0; i<3; i++) for (const sign of [-1,1]) {
-      this.planes.push([0,4,8,12].map(j=>matrix[j+3]+sign*matrix[j+i]));
-    }
+    this.planes=clipPlanes(matrix);
   }
 
   intersects(x:number,y:number,half:number,top:number): boolean {

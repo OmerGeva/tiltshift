@@ -144,12 +144,6 @@ function planetLayers():LayerSpecification[] {
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
       paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':water,'text-halo-width':1}},
-    {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:12.75,
-      filter:['all',['has','name'],['!',types('path','service','transit','rail','ferry','track')]],
-      layout:{'text-field':['get','name'],'text-font':typeface,
-        'text-size':['interpolate',['linear'],['zoom'],13,10.8,17,12.2,21,14.2],
-        'text-max-angle':27,'symbol-placement':'line','symbol-spacing':400,'text-padding':11},
-      paint:{...textPaint,'text-color':tone('#5a616b','#e5e5ef'),'text-halo-width':1.35}},
     {id:'bk-poi',type:'symbol',...base('poi'),minzoom:13.4,
       filter:['all',['has','name'],['step',['zoom'],types(...art,...places,...rail,...play),
         15,types(...art,...places,...rail,...play,...trees,'hospital'),17,types(...art,...places,...rail,...play,...trees,'hospital',...food)]],
@@ -160,6 +154,19 @@ function planetLayers():LayerSpecification[] {
       paint:{...textPaint,'text-halo-width':1.85,'text-color':['match',['get','class'],
         trees,tone('#246445','#77e0ae'),art,tone('#63418f','#e0ceff'),food,tone('#87401d','#ffd0a3'),
         rail,tone('#124885','#b5deff'),tone('#65365b','#ffe0ee')]}},
+    {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:12.07,
+      filter:['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
+        14,types('motorway','trunk','primary','secondary','tertiary'),
+        15,['!',types('path','service','transit','rail','ferry','track')]]],
+      layout:{'text-field':['get','name'],'text-font':bold,
+        'text-size':['interpolate',['linear'],['zoom'],12,10.8,14,11.6,16,13.1,18,15.5,20,17.1],
+        'text-letter-spacing':.012,'text-keep-upright':true,'text-pitch-alignment':'viewport',
+        'text-max-angle':22,'symbol-placement':'line',
+        'symbol-sort-key':['match',['get','class'],['motorway','trunk'],0,['primary','secondary'],1,'tertiary',2,3],
+        'symbol-spacing':['interpolate',['linear'],['zoom'],12,445,16,301,19,284],'text-padding':7},
+      paint:{...textPaint,'text-color':tone('#495669','#edf3ff'),'text-halo-width':1.4,
+        'text-opacity':['interpolate',['linear'],['zoom'],12,0,13.2,.93,
+          14,['case',types('tertiary'),0,.94],15,['case',types('motorway','trunk','primary','secondary','tertiary'),.96,0],16.05,1]}},
     {id:'bk-district-names',type:'symbol',...base('place'),minzoom:9,maxzoom:16,
       filter:types('suburb','neighbourhood','quarter','island'),
       layout:{'text-field':['upcase',key],'text-font':typeface,'text-letter-spacing':.095,'text-size':11.5,
@@ -182,6 +189,7 @@ function planetLayers():LayerSpecification[] {
 export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=true,tiles?:string) {
   const layers=planetLayers();
   let live=false,scheduled=false,started=false;
+  let retireTimer=0;
   const show=(id:string,visible:boolean)=>{
     if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
   };
@@ -189,7 +197,20 @@ export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=
     scheduled=false;
     if(!map.getLayer(layer.id))return;
     const need=!!source&&!layer.covered&&map.getZoom()>=4.55;
+    if(need&&retireTimer){clearTimeout(retireTimer);retireTimer=0;}
     if(need===live)return;
+    // Keep the same style and decoded vectors on a brief reversal.
+    // Restyle at rest, after the local city completely covers the host.
+    if(!need){
+      if(!retireTimer)retireTimer=window.setTimeout(()=>{
+        retireTimer=0;
+        if(!map.getLayer(layer.id)||(!layer.covered&&map.getZoom()>=4.55))return;
+        if(map.isMoving()){queue();return;}
+        live=false;
+        for(const entry of layers)show(entry.id,false);
+      },800);
+      return;
+    }
     live=need;
     if(need&&!map.getSource(planet)){
       addSigns(map);
@@ -222,6 +243,7 @@ export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=
   layer.addEventListener('theme',recolor);
   map.on('move',queue);
   map.on('remove',()=>{
+    clearTimeout(retireTimer);
     map.off('move',queue);
     layer.removeEventListener('coverage',queue);
     layer.removeEventListener('labels',names);

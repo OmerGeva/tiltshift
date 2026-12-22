@@ -60,6 +60,18 @@ export function local(r:Region,p:LngLat):Point {
   return [spin(p[0]-r.origin[0])*r.scale[0],(p[1]-r.origin[1])*r.scale[1]];
 }
 
+// The host and the composite shader must agree on the opaque edge. The
+// extra margin starts the world source before the first exposed pixel.
+export const solid=.32;
+export function coverageAt(r:Region,x:number,y:number) {
+  const [w,s,e,n]=r.bounds,{width,height}=r.coverage;
+  const u=(x-w)/(e-w)*width-.5,v=(y-s)/(n-s)*height-.5;
+  if(u<.5||u>width-1.5||v<.5||v>height-1.5)return 0;
+  const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;
+  const bytes=field(r),k=i+j*width;
+  return ((bytes[k]*(1-a)+bytes[k+1]*a)*(1-b)+(bytes[k+width]*(1-a)+bytes[k+width+1]*a)*b)/255;
+}
+
 /** A very small directory lets us reject a city before requesting any of it.
  * Check the whole frustum, so the opposite bank can enter first during a pan. */
 export function survey(map:Host,cities:Region[]) {
@@ -77,12 +89,12 @@ export function survey(map:Host,cities:Region[]) {
       probes=[];
       for(const j of [0,.5,1])for(const i of [0,.5,1])probes.push(map.unproject([i*w,j*h]).toArray());
     }
-    let min=255,max=0;
+    let min=1,max=0;
     for(const p of probes){
-      const v=sample(r,...local(r,p));
+      const v=coverageAt(r,...local(r,p));
       min=Math.min(v,min);max=Math.max(v,max);
     }
-    if(max>0)return {region:r,full:min===255&&zoom>=11.7};
+    if(max>0)return {region:r,full:min>=solid+.033&&zoom>=11.7};
   }
 }
 

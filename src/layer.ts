@@ -1,3 +1,4 @@
+import {sceneScale} from './quality';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface} from './gl/surface';
 import type {CustomLayerInterface,Map as Host,Marker} from 'maplibre-gl';
@@ -7,12 +8,12 @@ import {begin,end,Composite} from './gl/composite';
 import {Renderer,type Batch} from './gl/renderer';
 import {Labels} from './labels';
 import {pick} from './pick';
-import {Stream} from './stream';
+import {Stream,traffic} from './stream';
 import {groundAt} from './terrain';
 import type {Animation,Landmark,LngLat,MapOptions,Point,Stats,Theme,View} from './types';
 
 export interface LayerOptions extends Pick<MapOptions,
-  'tiles'|'workerURL'|'quality'|'sun'|'terrain'|'streetDetail'|'labels'|'theme'> {
+  'tiles'|'workerURL'|'quality'|'detailFade'|'sun'|'terrain'|'streetDetail'|'labels'|'theme'> {
   id?:string;
   catalog?:Catalog;
   onError?:(error:Error)=>void;
@@ -101,8 +102,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     const s=this.stream;
     return {city:s?.city.id??'',frames:this.frames,activeTiles:this.visible.length,groundTiles:s?.groundTiles??0,
       overview:s?.overview??false,refining:s?.refining??0,triangles:this.triangles,drawCalls:this.calls,
-      bytes:s?.bytes??0,pending:s?.pending??+(!!this.request||!!this.data||!this.directory),
-      errors:this.errors,renderScale:this.scale,residentBytes:s?.gpuBytes??0};
+      ...traffic(s),pending:s?.pending??+(!!this.request||!!this.data||!this.directory),
+      errors:this.errors,renderScale:this.scale};
   }
   private host(){if(!this.map)throw Error('Add the layer to a map first');return this.map;}
   private report=(error:Error)=>{
@@ -255,8 +256,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     if(this.asleep)return Promise.resolve(this.getStats());
     return new Promise((resolve,reject)=>this.waiters.add({resolve,reject}));
   }
-  private settle() {
-    if(this.asleep||this.dirty||this.request||this.data||this.stream?.pending||
+  private settle=()=>{
+    if(this.asleep||this.labels.fading||this.dirty||this.request||this.data||this.stream?.pending||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
     const stats=this.getStats();
@@ -291,10 +292,10 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     if(this.data) {
       const {city,root,overview,bytes}=this.data;
       this.data=undefined;
-      this.renderer??=new Renderer(map.getCanvas(),this.options.quality??'auto',gl);
+      this.renderer??=new Renderer(map.getCanvas(),this.options.quality??'auto',gl,this.options.detailFade);
       this.pass=new Composite(gl,this.region!);
       this.stream=new Stream(this.renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
-      this.stream.bytes+=bytes;
+      this.stream.terrainBytes=bytes;
       this.dispatchEvent(new Event('region'));
     }
     const s=this.stream!;
@@ -314,19 +315,21 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     }
     this.moving=moving;
     const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
-    const budget=this.options.quality==='low'?700000:2000000;
-    const scale=this.options.quality==='high'?1:Math.min(1,Math.sqrt(budget/(w*h)));
+    const scale=sceneScale(this.options.quality??'auto',c.width,c.height,w/c.width)*c.width/w;
     const output=this.pass!.target(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
     this.scale=output.w/c.width;
     const result=this.renderer!.render({camera:c,batches,output,night:this.night,
       time:this.time,aperture:0,focus:1,sun:this.options.sun});
+    if(this.renderer!.refining)this.invalidate();
     this.triangles=result.triangles+1;this.calls=result.drawCalls+1;
     this.frames++;
     this.alpha=ease(clamp((c.view.zoom-9.85)/1.75,0,1));
     if(this.showLabels&&this.alpha>.75) {
-      if(this.overlay.width!==w)this.overlay.width=w;
-      if(this.overlay.height!==h)this.overlay.height=h;
-      this.labels.draw(c,batches,this.night);
+      const ratio=Math.min(2,Math.max(w/c.width,window.devicePixelRatio||1));
+      const labelWidth=Math.round(c.width*ratio),labelHeight=Math.round(c.height*ratio);
+      if(this.overlay.width!==labelWidth)this.overlay.width=labelWidth;
+      if(this.overlay.height!==labelHeight)this.overlay.height=labelHeight;
+      this.labels.draw(c,batches,this.night,this.alpha,this.settle);
     } else this.labels.clear();
   }
   render(_gl:GL) {

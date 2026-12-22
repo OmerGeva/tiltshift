@@ -1,17 +1,15 @@
-import {Camera, mix, sanitized, spin, toGeo} from './camera';
-import { groundAt } from './terrain';
+import type {Camera} from './camera';
 import type { Geometry } from './mesh';
-import { SIZES } from './decode';
 import type { CityManifest, Landmark, Mask, Vec3 } from './types';
 import type { Batch, Renderer } from './gl/renderer';
+import { type Cell, coverage, limits, mobile, visibleCells, shownModels } from './tiles/spatial';
+import {compactView} from './quality';
+import {CompressedCache} from './tiles/cache';
+import { Predictor } from './tiles/predictor';
+import { PageTable, selectResidents } from './tiles/pages';
+export { shownModels } from './tiles/spatial';
 
 declare const __WORKER__: string;
-interface Cell {
-  key:string;
-  children:Cell[];
-  x:number; y:number; size:number;
-  priority:number;
-}
 export interface Job {
   key:string;
   url:string;
@@ -23,106 +21,6 @@ export interface Job {
 interface Resident { batch:Batch; frame:number }
 interface Pending {job:Job; controller:AbortController; id:number; sent:number}
 interface Decoded {id:number;mesh?:Geometry;error?:string}
-// At high altitudes keep a broad skyline visible. Refinements are selected
-// by projected pixel size, with a cap on detail behind the camera.
-const limits=[6.7,2.53,.92,0];
-const mobile=[4.92,1.72,.73,0];
-type Extents={top:number,pad:number};
-const cache=new WeakMap<CityManifest,(d:number,i:number,j:number)=>Extents>();
-function coverage(city:CityManifest) {
-  const cached=cache.get(city);
-  if(cached)return cached;
-  const bytes=city.ceilings?atob(city.ceilings):'';
-  const [w,s,e,n]=city.bounds.map(v=>v/512);
-  if(bytes && bytes.length!==2*(e-w)*(n-s))throw Error('Invalid block index');
-  const memo=new Map<number,Extents>();
-  const fallback={top:780,pad:90};
-  function bounds(d:number,i:number,j:number):Extents {
-    if (!bytes)return fallback;
-    const id=d*1e9+i*1e4+j;
-    const r=memo.get(id);
-    if (r)return r;
-    let top=0,pad=0;
-    const l=SIZES[d]/512;
-    for(let y=Math.max(s,j*l);y<Math.min(n,(j+1)*l);y++) {
-      for(let x=Math.max(w,i*l);x<Math.min(e,(i+1)*l);x++) {
-        const idx=2*((y-s)*(e-w)+x-w);
-        top=Math.max(top,bytes.charCodeAt(idx)*4);
-        pad=Math.max(pad,bytes.charCodeAt(idx+1)*8);
-      }
-    }
-    const out={top,pad};
-    memo.set(id,out);
-    return out;
-  }
-  cache.set(city,bounds);
-  return bounds;
-}
-
-export function visibleCells(c:Camera,budget=limits):Cell[] {
-  const extent=coverage(c.city);
-  const bounds=c.city.bounds;
-  const cells:Cell[]=[];
-  const visit=(list:Cell[],d:number,i:number,j:number)=>{
-    const size=SIZES[d],r=size/2,x=(i+.5)*size,y=(j+.5)*size;
-    if (x-r>=bounds[2]||x+r<=bounds[0]||y-r>=bounds[3]||y+r<=bounds[1]) return;
-    const {top,pad}=extent(d,i,j);
-    if (!c.intersects(x,y,r+pad,top)) return;
-    const distance=Math.max(c.mpp*(d===0?.87:d===1?.77:.68),(c.depth(x,y)-r*.65)/c.focal);
-    const priority=Math.hypot(c.target[0]-x,c.target[1]-y)/size;
-    const cell:Cell={key:d+'/'+i+'_'+j,children:[],x,y,size,priority};
-    if (d<3 && distance<budget[d]) {
-      const width=SIZES[d+1];
-      const n=size/width;
-      for(let k=0;k<n;k++) for(let l=0;l<n;l++) visit(cell.children,d+1,n*i+k,n*j+l);
-      if (!cell.children.length) return;
-    }
-    list.push(cell);
-  };
-  const root=SIZES[0];
-  for(let i=Math.floor(bounds[0]/root); i<Math.ceil(bounds[2]/root);i++)
-    for(let j=Math.floor(bounds[1]/root); j<Math.ceil(bounds[3]/root);j++) visit(cells,0,i,j);
-  return cells;
-}
-
-export function shownModels(c:Camera):Landmark[] {
-  return c.city.landmarks.filter(m=>{
-    const [x,y,z]=m.position;
-    const top=groundAt(c.city.relief,x,y)+z+m.height;
-    return c.intersects(x,y,m.radius,top) &&
-      Math.max(m.radius,m.height*.5)/Math.max(.001,c.depth(x,y,top*.55)/c.focal) > .7;
-  });
-}
-
-/** Anticipate the patch a finger will expose in roughly one connection
- * round trip. The current camera always decides what is drawn. This
- * camera only changes what we ask the network for. A programmatic flight
- * can supply its real destination instead of extrapolating the gesture.
- */
-export class Predictor {
-  private last?:Camera;
-  private stamp=0;
-  private velocity=[0,0,0,0,0];
-  speed=0;
-  public lead(c:Camera,moving:boolean,now:number) {
-    const previous=this.last,dt=now-this.stamp;
-    this.last=c;this.stamp=now;
-    if(!moving||!previous||previous.city!==c.city||dt>170||dt<=0) {
-      this.velocity.fill(0);this.speed=0;return;
-    }
-    const v=c.view,p=previous.view;
-    const next=[c.target[0]-previous.target[0],c.target[1]-previous.target[1],
-      v.zoom-p.zoom,spin(v.bearing-p.bearing),v.pitch-p.pitch];
-    const t=1-Math.exp(-dt/42);
-    const [dx,dy,dz,da,dp]=this.velocity.map((value,i)=>this.velocity[i]=mix(value,next[i]/Math.max(5,dt),t));
-    this.speed=Math.hypot(dx/c.mpp,dy/c.mpp,dz*410,da*5,dp*4);
-    if(this.speed<.17)return;
-    const horizon=Math.min(185,Math.max(154,Math.min(c.width,c.height)*.85)/this.speed);
-    const target=toGeo(c.city,[c.target[0]+dx*horizon,c.target[1]+dy*horizon]);
-    const view=sanitized(c.city,{...v,center:target,zoom:v.zoom+dz*horizon,pitch:v.pitch+dp*horizon,bearing:v.bearing+da*horizon});
-    return new Camera(c.city,view,c.width,c.height,undefined,undefined,c.framing);
-  }
-}
 
 export class Stream {
   private predictor=new Predictor();
@@ -141,8 +39,7 @@ export class Stream {
   groundTiles=0;
   refining=0;
   overview=false;
-  private cover?:Uint8Array<ArrayBuffer>;
-  private outline='';
+  private table:PageTable;
   private dead=false;
   private workerFault=false;
   private cells:Cell[]=[];
@@ -152,12 +49,18 @@ export class Stream {
   private overlays=new Map<string,string>();
   private maskBounds:{mask:Mask;bounds:number[]}[];
   private pinned=new Set<string>();
-  bytes=0;
+  private budget=112*1024*1024;
+  readonly cache=new CompressedCache(3*1024*1024);
+  modelBytes=0;
+  terrainBytes=0;
+  tileBytes=0;
+  get bytes(){return this.modelBytes+this.terrainBytes+this.tileBytes;}
   gpuBytes=0;
   get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
   get errors(){return this.failed.size;}
   constructor(readonly renderer:Renderer, readonly city:CityManifest, private root:string,
     private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer) {
+    this.table=new PageTable(city.bounds);
     this.pavement=city.pavement?atob(city.pavement):'';
     const [w,s,e,n]=city.bounds;
     if(this.pavement && this.pavement.length!==(e-w)*(n-s)/(512*512))
@@ -197,7 +100,7 @@ export class Stream {
       const key='overview',id=++this.id;
       const job={key,url:root+city.overview,priority:-101};
       const pending={id,job,sent:performance.now(),controller:new AbortController()};
-      this.bytes+=overview.byteLength;
+      this.tileBytes+=overview.byteLength;
       this.messages.set(id,pending);
       this.busy.set(key,pending);
       this.worker.postMessage({id,data:overview,overview:true},[overview]);
@@ -210,11 +113,16 @@ export class Stream {
   private async fetch(req:Pending) {
     const {job,controller,id}=req;
     try {
-      const response=await fetch(job.url,{signal:controller.signal});
-      if(!response.ok) throw Error('HTTP '+response.status);
-      const data=await response.arrayBuffer();
-      if (this.dead||controller.signal.aborted) return;
-      this.bytes+=data.byteLength;
+      let data=this.cache.copy(job.key);
+      if(!data){
+        const response=await fetch(job.url,{signal:controller.signal});
+        if(!response.ok)throw Error('HTTP '+response.status);
+        data=await response.arrayBuffer();
+        if(this.dead||controller.signal.aborted)return;
+        if(job.landmark)this.modelBytes+=data.byteLength;
+        else this.tileBytes+=data.byteLength;
+        this.cache.remember(job.key,data);
+      }
       this.messages.set(id,req);
       this.worker.postMessage({id,data,masks:job.masks,position:job.position},[data]);
     } catch(e) {
@@ -286,8 +194,9 @@ export class Stream {
     this.version++;
     const now=performance.now();
     const lead=this.predictor.lead(c,moving,now);
-    const small=this.renderer.quality==='low'||(this.renderer.quality==='auto'&&c.width*c.height<940000);
+    const small=compactView(this.renderer.quality,c.width,c.height);
     const budget=small?mobile:limits;
+    this.budget=(small?44:this.renderer.quality==='high'?310:112)*1024*1024;
     this.cells=visibleCells(c,budget);
     this.wanted.clear();this.queue=[];
     this.models=shownModels(c).map(m=>this.model(m,c));
@@ -324,51 +233,6 @@ export class Stream {
     const item=this.resident.get(key);
     if(item){item.frame=this.version;return item.batch;}
   }
-  private resolve(cell:Cell, active:Cell[]):boolean {
-    if (!cell.children.length) {
-      if (this.resident.has(cell.key)){
-        active.push(cell);
-        return true;
-      }
-      // A zoom-out should not blank the centre of the map in the time it
-      // takes to load a parent. Retain only finer cells within this leaf.
-      const r=cell.size/2;
-      for(const old of this.lastCells) {
-        if(old.size<cell.size&&Math.abs(old.x-cell.x)<r&&Math.abs(old.y-cell.y)<r&&this.resident.has(old.key))
-          active.push(old);
-      }
-      return false;
-    }
-    const start=active.length;
-    let complete=true;
-    for (const child of cell.children) if (!this.resolve(child,active)) complete=false;
-    if (!complete) {
-      if (this.resident.has(cell.key)) {
-        active.length=start;
-        active.push(cell);
-        return true;
-      }
-    }
-    return complete;
-  }
-  private mask(selected:Cell[]) {
-    const [w,s,e,n]=this.city.bounds,width=(e-w)/512;
-    const outline=selected.map(c=>c.key).join(';');
-    if(this.cover&&outline===this.outline)return this.cover;
-    this.outline=outline;
-    // One byte per 512 m page. Avoid a draw call or a mesh rebuild per
-    // hole as groups of differently sized tiles finish out of order.
-    const data=this.cover=new Uint8Array(width*((n-s)/512));
-    for(const {x,y,size} of selected) {
-      const r=size*.5;
-      const a=(Math.max(w,x-r)-w)/512,b=(Math.min(e,x+r)-w)/512;
-      for(let j=Math.max(s,y-r);j<Math.min(n,y+r);j+=512) {
-        const offset=(j-s)/512*width;
-        data.fill(255,offset+a,offset+b);
-      }
-    }
-    return data;
-  }
   draw():Batch[] {
     const start=performance.now();
     while(this.uploads.length) {
@@ -382,15 +246,20 @@ export class Stream {
     }
     this.pump();
     if(this.uploads.length)this.invalidate();
-    const selected:Cell[]=[];
-    this.refining=0;
-    for(const cell of this.cells)if(!this.resolve(cell,selected))this.refining++;
+    const {active:selected,partial,missing}=selectResidents(this.cells,this.lastCells,key=>this.resident.has(key));
+    this.refining=missing;
     this.lastCells=selected;this.groundTiles=selected.length;
-    const active=selected.map(cell=>this.uploaded(cell.key)!);
-    const overview=this.refining?this.uploaded('overview'):undefined;
+    const overview=missing?this.uploaded('overview'):undefined;
     this.overview=!!overview;
+    const masks=overview||partial.size?this.table.forCells(selected):undefined;
+    const active=selected.map(cell=>{
+      const batch=this.uploaded(cell.key)!;
+      batch.cover=partial.has(cell)?masks![cell.level+1]:undefined;
+      if(batch.field)batch.field.cover=batch.cover;
+      return batch;
+    });
     if(overview){
-      overview.cover=this.mask(selected);
+      overview.cover=masks![0];
       active.unshift(overview);
     }
     for(const cell of selected){
@@ -403,7 +272,7 @@ export class Stream {
       const batch=this.uploaded(key)||this.uploaded(alt);
       if (batch) active.push(batch);
     }
-    const target=(this.renderer.quality==='high'?310:112)*1024*1024;
+    const target=this.budget;
     if (this.gpuBytes>target) {
       const entries=[...this.resident.entries()].sort((a,b)=>a[1].frame-b[1].frame);
       for(const [key,{frame,batch}] of entries) {
@@ -417,10 +286,18 @@ export class Stream {
     return active;
   }
   destroy(){
-    this.dead=true;
+    this.dead=true;this.cache.clear();
     this.worker.terminate();
     for (const request of this.busy.values()) request.controller.abort();
     for (const {batch} of this.resident.values()) batch.destroy();
     this.resident.clear();this.busy.clear();this.messages.clear();this.uploads=[];this.queue=[];
   }
+}
+
+export function traffic(s?:Stream) {
+  return {
+    bytes:s?.bytes??0,modelBytes:s?.modelBytes??0,tileBytes:s?.tileBytes??0,
+    terrainBytes:s?.terrainBytes??0,residentBytes:s?.gpuBytes??0,
+    cacheBytes:s?.cache.bytes??0,cacheHits:s?.cache.hits??0
+  };
 }

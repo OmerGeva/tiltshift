@@ -5,7 +5,8 @@ import { Camera, clamp, ease, interpolate, mix, sanitized, toGeo, toLocal, displ
 import { Renderer } from './gl/renderer';
 import { Labels } from './labels';
 import { gestures } from './gestures';
-import { Stream } from './stream';
+import {sceneScale} from './quality';
+import { Stream,traffic } from './stream';
 import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, MapOptions, Point, Stats, Theme, View, Sun, Lighting, Shot } from './types';
 export type * from './types';
 
@@ -72,7 +73,7 @@ export class BoroughMap {
     this.credit.style.cssText='position:absolute;bottom:max(0px,env(safe-area-inset-bottom));right:0;padding:2px 5px;font:10px/1.45 system-ui,sans-serif;background:#ffffffbf;color:#34454d;border-radius:5px 0 0 0;max-width:100%;text-align:right;';
     this.surface.append(this.canvas,this.overlay,this.credit);
     this.ready=this.setCity(options.city??'new-york',options);
-    this.renderer=new Renderer(this.canvas,options.quality??'auto');
+    this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(node);
@@ -151,7 +152,7 @@ export class BoroughMap {
       const stream=new Stream(this.renderer,city,root,this.invalidate,e=>this.emit('error',e),this.options.workerURL,atlas);
       this.stop();
       this.stream?.destroy();
-      this.stream=stream;this.visible=[];stream.bytes+=extra;
+      this.stream=stream;this.visible=[];stream.terrainBytes=extra;
       this.camera=new Camera(city,start,this.width,this.height);
       this.dirty=true;this.moving=false;
       this.credits(city);
@@ -180,7 +181,7 @@ export class BoroughMap {
   getStats():Stats {
     return {city:this.city||'',frames:this.rendered,activeTiles:this.active,groundTiles:this.stream?.groundTiles??0,...this.calls,
       overview:this.stream?.overview??false,refining:this.stream?.refining??0,
-      residentBytes:this.stream?.gpuBytes??0,bytes:this.stream?.bytes??0,pending:this.stream?.pending??0,
+      ...traffic(this.stream),pending:this.stream?.pending??0,
       errors:this.stream?.errors??0,renderScale:this.scale};
   }
   project(ll:LngLat, altitude=0):Point {const c=this.current();return c.project(...toLocal(c.city,ll),altitude);}
@@ -291,10 +292,13 @@ export class BoroughMap {
   resize(){
     this.width=Math.max(1,this.container.clientWidth);this.height=Math.max(1,this.container.clientHeight);
     const max=this.options.quality==='high'?16384:4096;
-    this.scale=Math.min(this.options.pixelRatio??Math.min(window.devicePixelRatio||1,2),
+    const pixelRatio=Math.min(this.options.pixelRatio??Math.min(window.devicePixelRatio||1,2),
                         max/Math.max(this.width,this.height));
+    this.scale=this.options.pixelRatio?pixelRatio:sceneScale(this.options.quality??'auto',this.width,this.height,pixelRatio);
     for (const canvas of [this.canvas,this.overlay]) {
-      const w=Math.round(this.width*this.scale),h=Math.round(this.height*this.scale);
+      // Text keeps its full display density even on a budgeted 3D surface.
+      const ratio=canvas===this.overlay?pixelRatio:this.scale;
+      const w=Math.max(1,Math.round(this.width*ratio)),h=Math.max(1,Math.round(this.height*ratio));
       if(w!==canvas.width) canvas.width=w;
       if(h!==canvas.height) canvas.height=h;
     }
@@ -347,10 +351,14 @@ export class BoroughMap {
     this.active=batches.length;
     this.calls=this.renderer.render({camera:this.camera,batches,night:this.dark,
       time:this.time,aperture:this.aperture,focus:this.focus,sun:this.sun});
+    if(this.renderer.refining)this.invalidate();
     this.rendered++;
-    if(this.enabled)this.labels.draw(this.camera,batches,this.dark);
+    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle);
     else this.labels.clear();
-    if(!this.stream.pending&&!this.moving&&!this.lighting&&!this.raf){
+    this.settle();
+  };
+  private settle=()=>{
+    if(this.stream&&!this.closed&&!this.idle&&!this.stream.pending&&!this.moving&&!this.lighting&&!this.raf&&!this.labels.fading){
       this.idle=true;this.emit('idle',this.getStats());
     }
   };
@@ -361,7 +369,7 @@ export class BoroughMap {
     this.resizeObserver.disconnect();
     this.controls?.destroy();
     cancelAnimationFrame(this.raf);
-    this.stream?.destroy();this.renderer.destroy();
+    this.labels.clear();this.stream?.destroy();this.renderer.destroy();
     this.surface.remove();this.visible=[];
     for(const cancel of this.waiters)cancel();
     this.waiters.clear();this.listeners.clear();
