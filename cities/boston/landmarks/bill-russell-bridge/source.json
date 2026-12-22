@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "boston/bill-russell-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Independent model of the completed North Washington Street crossing. New deck and V piers replace the historic swing span. Trellis rhythm, planting, light fixtures and road profile are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-centerline",
+      "record": "Street segments 22679, 16469 and 19521, North Washington Street",
+      "use": "Fit to the center of the new crossing and the split at the northern approach.",
+      "url": "https://data.boston.gov/dataset/b9b8b634-f28a-410f-9727-b53d0d006308",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=b9b8b634-f28a-410f-9727-b53d0d006308"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Ground plan docks in the channel at the old Charlestown Bridge, H_3",
+      "use": "Extent of the obsolete fender outline removed beneath the replacement span.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-lamps",
+      "record": "Streetlight 14426 at the retired swing span",
+      "use": "Position of a stray fixture in the reopened channel.",
+      "url": "https://data.boston.gov/dataset/52b0fdad-4037-460c-9c92-290f5774ab2b",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=52b0fdad-4037-460c-9c92-290f5774ab2b"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.benesch.com/project/william-felton-bill-russell-bridge/",
+      "terms": "reference-only",
+      "use": "Visual check of the channel, open piers and lane groups."
+    },
+    {
+      "kind": "reference",
+      "url": "https://rosalespartners.com/portfolio/russell-bridge/",
+      "terms": "reference-only",
+      "use": "Visual check of the paired arches, cycle paths and sidewalks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Visual check of approach, adjoining roads and roof colors. No imagery is bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bill_Russell_Bridge",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

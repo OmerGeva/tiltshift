@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from common import OUTPUT, ROOT
+from common import OUTPUT, ROOT, place_links
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # These grants were checked for the named publishers. Add a new publisher
@@ -183,13 +183,22 @@ def write_receipt(path, doc, out, item):
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(json.dumps(receipt(path,doc,out,item),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
-def audit(release=False, root=ROOT, output=OUTPUT):
+
+def audit(release=False, root=ROOT, output=OUTPUT, preview=None):
     from pathlib import PurePosixPath
     found = set()
     surveyed = 0
     cities = sorted(p.parent for p in (root/'cities').glob('*/city.json'))
     require(cities, "Missing city definitions")
+    release = release or preview is not None
+    if release:
+        entries = read(output/'catalog.json')['cities']
+        catalog = {entry['id']:entry for entry in entries}
+        require(len(entries)==len(catalog) and set(catalog)=={p.name for p in cities},
+                "Unexpected, missing or duplicate cities in release catalog")
+        files = [output/'catalog.json']
     for city in cities:
+        require(SLUG.fullmatch(city.name), f"Invalid city folder {city.name}")
         datasets = register(city)
         base = city/'landmarks'
         folders = {p.name:p for p in base.glob('*') if p.is_dir() and not p.name.startswith(('_','.'))}
@@ -209,10 +218,14 @@ def audit(release=False, root=ROOT, output=OUTPUT):
         if (out/'3').is_dir() or (city/'coverage.json').is_file():
             from records import audit_archives
             surveyed += audit_archives(city, out, root/'sources'/city.name)
-        manifest = json.loads((out/'city.json').read_text())
+        files.extend([out/'city.json',out/'source.json'])
+        manifest = read(out/'city.json')
+        require(manifest.get('id')==city.name, f"Wrong release manifest for {city.name}")
         items = manifest['landmarks']
         require(len(items)==len(folders) and {i['id'] for i in items}==set(folders),
                 f"Unexpected or missing models in {city.name} release")
+        require(catalog[city.name].get('places')==place_links(items),
+                f"Stale place links in {city.name} catalog")
         expected = set()
         for item in items:
             name = item['id']
@@ -230,6 +243,7 @@ def audit(release=False, root=ROOT, output=OUTPUT):
             expected.add(record.relative_to(out).as_posix())
         actual = {f.relative_to(out).as_posix() for pattern in ('*.bkm','source.json')
                   for f in (out/'landmarks').rglob(pattern)}
+        files.extend(out/f for f in sorted(expected))
         require(expected==actual,f"Unexpected or missing artifacts in {city.name}: {sorted(expected^actual)[:4]}")
     known = {f.relative_to(root/'cities').as_posix() for f in (root/'cities').rglob('source.json')}
     expected = {f'{p.name}/source.json' for p in cities}
@@ -244,4 +258,7 @@ def audit(release=False, root=ROOT, output=OUTPUT):
                 "Out-of-pack model binary")
     print(f"Source checks passed · {len(cities)} cities · {len(found)} models" +
           (f" · {len(all_binaries)} artifacts · {surveyed:,} mapped buildings" if release else ""))
+    if preview is not None:
+        from preview_check import verify
+        verify(preview,output,files)
     return len(found)

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/public-garden",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original footbridge fitted to the measured walkway, together with a landing and small pedal boats. The chain catenaries, approach widths, colors, willows and boat positions are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-park",
+      "record": "OBJECTID 207, Public Garden",
+      "use": "Replace the site outline with the municipal park exterior.",
+      "url": "https://data.boston.gov/dataset/66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=66a3324e-066f-4caf-897b-a2b4dcb8bc42"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-RYGC9-XEOV4-TONW0 and BOS-ZVWS6-JIIM4-HROF4, 156 m² bridge walkbed between two garden paths",
+      "use": "Use the center and bearing of the public 31.72 by 5 m central span. Check the landing, kiosk and pond edge against the ground plan.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/embed/b/boston-public-garden-study-report.pdf",
+      "terms": "reference-only",
+      "use": "Boston Public Garden study, bridge and promenade history and ornamental arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://swanboats.com/how-it-works/",
+      "terms": "reference-only",
+      "use": "Pontoon construction, paddle enclosure, seats and swan arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/parks/public-garden",
+      "terms": "reference-only",
+      "use": "Status, use and planting of the Public Garden."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Boston_Public_Garden",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

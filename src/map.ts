@@ -12,12 +12,12 @@ import {orbitLayer} from './gl/orbit';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
 export {BoroughLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
-export type {PositionBinding} from './layer';
+export type {PositionBinding,MarkerOptions as PositionMarkerOptions} from './layer';
 export type {WorldSource};
 export {RouteCamera,type RouteFrame,type FollowFrame} from './camera/route';
 export {RouteFollower,type FollowOptions,type FollowMode} from './camera/follower';
 export type {AnchorOptions} from './anchors';
-export type {PositionMarkerOptions} from './gl/pointer';
+export type {RouteFix} from './camera/motion';
 export type {Catalog,Region,Place} from './catalog';
 export type {Landmark,View,Theme,Stats,LngLat,Point,Quality,Sun} from './types';
 

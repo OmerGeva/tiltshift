@@ -1,3 +1,4 @@
+import './host/tracking.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {source} from './modules.mjs'
@@ -6,7 +7,7 @@ const {Camera,rad,spin}=await source('src/camera.ts')
 const {profile,Perspective,placeFlight}=await source('src/camera/perspective.ts')
 const {scenePivot,landmarkAnchor,northing,shifted}=await source('src/camera/anchor.ts')
 const {twoFingers}=await source('src/gestures.ts')
-const {RouteCamera,routeTransition}=await source('src/camera/route.ts')
+const {RouteCamera,routeTransition,routeProjector}=await source('src/camera/route.ts')
 
 const phone={width:390,height:844},desktop={width:1410,height:872}
 const city={origin:[-74,40.75],scale:[84300,111040],bounds:[-25000,-25000,25000,25000]}
@@ -142,6 +143,16 @@ test('look ahead on straight roads, see both exits on a turn, settle on arrival'
   }
 })
 
+test('flat route projection matches the follow camera and keeps distant rear points offscreen',()=>{
+  for(const frame of [phone,{width:874,height:292},desktop]){
+    const view=route.viewAt(0,frame),point=route.pointAt(0)
+    const project=routeProjector(frame,view)
+    const [x,y]=project(point),[a,b]=screen(point,view,frame)
+    near(x,a);near(y,b)
+    assert.ok(project([point[0],point[1]-.03])[1]>frame.height)
+  }
+})
+
 test('route overview fits narrow, wide and asymmetric frames, including the date line',()=>{
   for(const line of [points,[[179.99,12],[-179.99,12.004],[-179.997,12.01]],
       [city.origin,shifted(city.origin,18,240,0)],[city.origin,shifted(city.origin,15,0,940)]]){
@@ -190,6 +201,11 @@ test('a route switch keeps the fix on a direct screen path and takes the same pa
 test('invalid routes and empty safe areas reject before changing a host',()=>{
   for(const bad of [[],[[0,0]],[[0,0],[0,0]],[[0,0],[0,89]],[[0,0],[NaN,0]]])
     assert.throws(()=>new RouteCamera(bad),RangeError)
+  const view=route.viewAt(0,phone),project=routeProjector(phone,view)
+  const point=route.pointAt(0),before=project(point)
+  view.center[0]+=1
+  assert.deepEqual(project(point),before)
+  for(const bad of [[],[NaN,0],[0,89]])assert.throws(()=>project(bad),RangeError)
   assert.throws(()=>route.pointAt(NaN),RangeError)
   assert.throws(()=>route.bearingAt(34,0),RangeError)
   assert.throws(()=>route.distanceAt(22),RangeError)

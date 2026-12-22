@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "boston/copley-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The plaza, market canopy, stepped fountain, revised planting and ticket kiosk are original geometry fitted to the public park polygon. Lawn edges, café seating, individual trees and market fixtures are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-park",
+      "record": "OBJECTID 211, Copley Square Park I",
+      "use": "Reconstruct the 7,354 m² plaza outline, including the indentation at the church.",
+      "url": "https://data.boston.gov/dataset/66a3324e-066f-4caf-897b-a2b4dcb8bc42",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=66a3324e-066f-4caf-897b-a2b4dcb8bc42"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-7EST7-BX5IA-OMDH0 and BOS-SVW9N-993CZ-MQI3K",
+      "use": "Position the plaza relative to the corner kiosk and the facing porch of Trinity Church.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-furniture",
+      "record": "OBJECTID 347, Copley Square ornamental fountain",
+      "use": "Check the location of the fountain along the north edge of the plaza.",
+      "url": "https://data.boston.gov/dataset/0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=0ab7eb75-f3f3-4aea-8bf1-ae11dbfe1e32"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sasaki.com/projects/copley-square-park/",
+      "terms": "reference-only",
+      "use": "Renovated fountain, diagonal path, lawn and grove design as visual reference only."
+    }
+  ]
+}

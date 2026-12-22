@@ -9,14 +9,15 @@ const sha=file=>createHash('sha256').update(readFileSync(path(file))).digest('he
 const folders=dir=>readdirSync(path(dir),{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort();
 const catalog=json('tiles/catalog.json').cities;
 
-test('each city publishes its reviewed models and every public place opens the correct view',()=>{
+test('each city publishes its reviewed models and every place link opens the correct view',()=>{
   assert.deepEqual(catalog.map(c=>c.id).sort(),folders('cities'));
   for(const city of catalog){
     const base='tiles/'+city.id+'/',src='cities/'+city.id+'/';
     const {landmarks}=json(base+'city.json');
     const ids=landmarks.map(m=>m.id).sort();
     assert.deepEqual(ids,landmarks.length?folders(src+'landmarks'):[],city.id);
-    assert.deepEqual(city.places,landmarks.filter(m=>m.group!=='detail').map(m=>
+    assert.deepEqual(city.places,[...landmarks.filter(m=>m.group!=='detail'),
+                                  ...landmarks.filter(m=>m.group==='detail')].map(m=>
       Object.fromEntries(['id','name','center','zoom','pitch','bearing','altitude','group','frame','order']
         .map(key=>[key,m[key]]))),city.id);
     for(const item of landmarks){

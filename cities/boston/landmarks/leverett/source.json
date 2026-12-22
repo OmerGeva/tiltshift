@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/leverett",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original paired viaducts and merging ramp. Municipal and federal centerlines are fitted to deck measurements. Spans, foundations, merge tapers and junctions beyond the main river crossing are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-centerline",
+      "record": "Boston segment_id 23477,21389,20871,19881,20870,23186,23187,19615,22664,26497,21510",
+      "use": "Alignment, splits and joins along the approach roads. Also used to suppress duplicated road surfaces.",
+      "url": "https://data.boston.gov/dataset/b9b8b634-f28a-410f-9727-b53d0d006308",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=b9b8b634-f28a-410f-9727-b53d0d006308"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 EDGES, TLID 85739583,642705486,642705487,636816471,636816468,636816469,636816472,87177856,87163794,640145808,87163792,642579931,640145767,87163668,640151974,637985788,637985789",
+      "use": "River and northern approaches. The two-way corridor transitions between the municipal and federal lane groups.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "H_3 ground rail plan at North Station and Model_ID BOS-2E9SM-83L3W-UVT08",
+      "use": "Orientation, track clearance at the platform end and deck widths near the rail crossing.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Leverett Connector, class 17",
+      "use": "Grade samples along the river crossing and ramps.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Leverett Circle, North Station and Charlestown at the approach endpoints",
+      "use": "Surface heights at the road joins and vertical datum.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/the-big-dig-tunnels-and-bridges",
+      "terms": "reference-only",
+      "use": "Function of the river crossing and its relationship to the adjacent cable-stayed bridge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Visual check of approach, adjoining roads and roof colors. No imagery is bundled."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "boston/state-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original State House massing. The gold dome, portico, side wings and rear annex use simplified geometry. The lantern, ribs, planting and forecourt ornaments are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-1WKHX-X382F-V5VL1",
+      "use": "Compare the outline and 240 roof planes of the front and adjoining wings. Retain the hill-facing setbacks and clear only the duplicate civic block.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Massachusetts State House, 50 by 124 m section on Beacon Hill",
+      "use": "Locate the dome crest relative to the surveyed wings and check elevation near 76 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/doc/italy-under-the-golden-dome/download",
+      "terms": "reference-only",
+      "use": "Commonwealth historical context for the State House and finish of the dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Massachusetts_State_House",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}
