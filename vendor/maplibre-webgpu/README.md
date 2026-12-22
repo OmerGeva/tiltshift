@@ -3,7 +3,7 @@
 An experimental build of [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js). `npm run build` copies `bundle` to `dist/maplibre-webgpu`. Only pages that ask for WebGPU load it. The default map keeps using the `maplibre-gl` package from npm.
 
 * **Base** · upstream `main` at `09dcd1c14` (6.23.0, 18 December 2026).
-* **Changes** · `maplibre-webgpu.patch`, a `git format-patch` series on that commit.
+* **Changes** · `maplibre-webgpu.patch`, a `git format-patch` series on that commit. It is in `vendor/maplibre-webgpu` of the [BoroughKit repository](https://github.com/sridvijay/boroughkit).
 * **License** · BSD-3-Clause, see `LICENSE.txt`. The notices in the bundles are intact.
 
 Rebuild the three files from a clean checkout:

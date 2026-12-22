@@ -66,6 +66,113 @@ await session(async(browser,origin,family)=>{
     assert.ok(blue>40,'No arrow');
     await a.page.close();await b.page.close();
   }
+  // Away from the 3D cities the names come from the host map.
+  const names=[];
+  for(const setup of [hide,undefined]){
+    const page=await browser.newPage({viewport:{width:700,height:600}}),errors=watch(page);
+    if(setup)await page.addInitScript(setup);
+    await page.goto(origin+'/world.html?theme=day&view=-75.163,39.952,14.5,50,10');
+    await page.waitForFunction(()=>window.map?.getSource('bk-planet')&&map.areTilesLoaded());
+    await page.evaluate(()=>new Promise(r=>{map.once('idle',r);map.triggerRepaint();}));
+    names.push(await pixels(page));
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+  const gap=names[0].reduce((sum,v,i)=>sum+Math.abs(v-names[1][i]),0)/names[0].length;
+  console.log(family,'host labels',{mean:+gap.toFixed(3)});
+  assert.ok(gap<.3,'The host labels disagree');
+  // A covered street needs nothing from the world map while shaders compile.
+  {
+    const page=await browser.newPage({viewport:{width:700,height:600}}),remote=[];
+    page.on('request',r=>{if(!r.url().startsWith(origin)&&/^http/.test(r.url()))remote.push(r.url());});
+    await page.goto(origin+'/world.html?view='+views[1][1]);
+    await idle(page);
+    assert.equal(await page.evaluate(()=>map.borough.backend),'webgpu');
+    assert.deepEqual(remote,[]);
+    await page.close();
+  }
+  // A line with more data than a GPU has vertex buffers leaves the rest alone.
+  {
+    const {page,errors}=await open(views[0][1],'day'),before=await pixels(page);
+    await page.evaluate(()=>{
+      const n=['get','a'],c=map.getCenter();
+      map.addSource('s',{type:'geojson',lineMetrics:true,data:{type:'Feature',properties:{a:3,c:'#f00'},
+        geometry:{type:'LineString',coordinates:[[c.lng-.004,c.lat],[c.lng+.004,c.lat]]}}});
+      map.addLayer({id:'s',type:'line',source:'s',paint:{'line-width':['*',n,2],'line-color':['get','c'],
+        'line-opacity':['/',n,4],'line-blur':n,'line-gap-width':n,'line-offset':n,'line-dasharray':[2,1]}});
+      return new Promise(r=>map.once('idle',r));
+    });
+    const after=await pixels(page);
+    assert.ok(before.reduce((sum,v,i)=>sum+Math.abs(v-after[i]),0)/before.length<1,'The city is gone');
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+  // Straight from one city to the next, whose tile masks differ in size.
+  {
+    const {page,errors}=await open(views[3][1],'day');
+    for(const [city,center] of [['new-york',[-73.98966,40.74132]],['san-francisco',[-122.4,37.79]]]){
+      await page.evaluate(center=>map.jumpTo({center}),center);
+      await page.waitForFunction(city=>map.borough.city===city,city);
+      await idle(page);
+      const {mask,size}=await page.evaluate(()=>{
+        const {pages}=map.borough.renderer,[w,s,e,n]=map.borough.stream.city.bounds;
+        return {mask:[pages.width,pages.height],size:[(e-w)/512,(n-s)/512]};
+      });
+      assert.deepEqual(mask,size,'The tile mask belongs to another city');
+    }
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+  // A GPU that cannot build the shaders leaves the map to WebGL.
+  {
+    const {page}=await open(views[0][1],'day',()=>{
+      GPUDevice.prototype.createComputePipelineAsync=()=>Promise.reject(Error('simulated compiler failure'));
+    });
+    assert.deepEqual(await page.evaluate(()=>[map.borough.backend,map.borough.getStats().errors]),['webgl2',0]);
+    await page.close();
+    // On a device of the host's own, the layer reports it and settles.
+    const own=await browser.newPage({viewport:{width:700,height:600}});
+    await own.addInitScript(()=>{GPUDevice.prototype.createComputePipelineAsync=()=>Promise.reject(Error('simulated compiler failure'));});
+    await own.goto(origin+'/world.html?local&hide&view=-30,30,3,0,0');
+    const stats=await own.evaluate(async()=>{
+      const [{BoroughLayer},{Map,requestWebGPUDevice}]=await Promise.all([import('./map.js'),import('maplibre-gl')]);
+      const el=document.body.appendChild(document.createElement('div'));
+      el.style.cssText='position:fixed;inset:0';
+      const host=new Map({container:el,webgpuDevice:await requestWebGPUDevice(),center:[-73.98966,40.74132],zoom:16,
+        style:{version:8,sources:{},layers:[]}});
+      await host.once('style.load');
+      const layer=new BoroughLayer({tiles:'/tiles/'});
+      host.addLayer(layer);
+      const {errors}=await layer.whenIdle();
+      return {errors,backend:layer.backend,covered:layer.covered};
+    });
+    assert.deepEqual(stats,{errors:1,backend:'webgpu',covered:false});
+    await own.close();
+  }
+  // A crash of the GPU process also clears the canvas with the city's names.
+  if(family==='chromium'){
+    const {page}=await visit('/world.html?local&view='+views[1][1]);
+    const ink=()=>page.evaluate(()=>{
+      const cv=document.querySelector('.borough-labels'),copy=document.createElement('canvas');
+      copy.width=cv.width;copy.height=cv.height;
+      const c=copy.getContext('2d');c.drawImage(cv,0,0);
+      return c.getImageData(0,0,copy.width,copy.height).data.filter((v,i)=>i%4===3&&v>20).length;
+    });
+    const before=await ink();
+    assert.ok(before>500,'No street names');
+    await page.evaluate(()=>{window.wiped=0;document.querySelector('.borough-labels').addEventListener('contextrestored',()=>wiped++);});
+    const cdp=await browser.newBrowserCDPSession();
+    const {processInfo}=await cdp.send('SystemInfo.getProcessInfo');
+    process.kill(processInfo.find(x=>x.type==='GPU').id,'SIGKILL');
+    await page.waitForFunction(()=>map.borough.backend==='webgl2');
+    await page.waitForFunction(()=>wiped);
+    await page.waitForTimeout(300);
+    await idle(page);
+    const after=await ink();
+    console.log(family,'names after a GPU crash',{before,after});
+    assert.ok(Math.abs(after/before-1)<.2,'The names did not come back');
+    await page.close();
+  }
   const grab=()=>{
     const request=GPUAdapter.prototype.requestDevice;
     GPUAdapter.prototype.requestDevice=async function(...args){return window.device=await request.apply(this,args);};

@@ -68,6 +68,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   /** Loaded on first use, so a WebGL page never downloads it. */
   private gpu?:typeof import('./gpu');
   private kit?:Kit;
+  private broken=false;
   private surface?:Surface;
   private draped?:{ids:string[];before?:string};
   private anchors?:Anchors;
@@ -109,6 +110,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     this.ready.then(catalog=>{this.directory=catalog;this.move();},this.report);
     this.overlay.setAttribute('aria-hidden','true');
     this.overlay.className='borough-labels';
+    // A GPU crash clears this canvas too, possibly after the map is back.
+    this.overlay.addEventListener('contextrestored',this.invalidate);
     this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
   }
   get catalog(){return this.directory;}
@@ -193,7 +196,14 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       if(this.device!==device||this.kit){kit.destroy();return;}
       this.kit=kit;
       this.invalidate();
-    } catch(error) {if(this.device===device)this.report(error as Error);}
+    } catch(error) {
+      if(this.device!==device)return;
+      // The owner of the device can answer by giving it up for WebGL.
+      if(!this.dispatchEvent(new CustomEvent('gpuerror',{detail:error,cancelable:true})))return;
+      this.broken=true;
+      this.report(error as Error);
+      this.move();
+    }
   }
   private device?:GPUDevice;
   onAdd(map:Host,_gl?:GL|null,...rest:unknown[]) {
@@ -225,7 +235,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     this.surface?.destroy();this.surface=undefined;
     this.release();
     this.renderer?.destroy();this.renderer=undefined;
-    this.kit?.destroy();this.kit=this.gpu=this.device=undefined;
+    this.kit?.destroy();this.kit=this.gpu=this.device=undefined;this.broken=false;
     this.overlay.remove();
     // On context loss retain the CPU bindings, DOM anchors and outstanding
     // idle requests, but no GL handles. Recreate them with the next style.
@@ -376,7 +386,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   private settle=()=>{
     if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.stream?.pending||
-      (this.device&&!this.kit)||
+      (this.device&&!this.kit&&!this.broken)||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
     const stats=this.getStats();
@@ -386,7 +396,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   prerender(gl:GL,args?:unknown) {
     const host=webgpu(args);
-    if(!host||this.kit)this.prepare(gl,host);
+    this.prepare(gl,host);
     this.steer(gl,host);
     this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full,host,this.gpu?.Capture);
   }
@@ -431,6 +441,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   private prepare(gl:GL,host?:HostFrame){
     if(!this.dirty||!this.map||!this.directory)return;
+    if(this.broken){this.dirty=false;this.release();this.cover(false);return;}
     const map=this.map,moving=map.isMoving();
     this.dirty=false;
     if(this.changed) {
@@ -439,6 +450,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       this.cover(!!s?.full&&!!(this.request||this.stream||this.data));
     }
     if(!this.data&&!this.stream)return;
+    // The files of the city can arrive before its shaders are compiled.
+    if(host&&!this.kit)return;
     if(!host)begin(gl);
     try {
       this.paint(gl,map,moving,host);

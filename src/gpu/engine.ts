@@ -385,7 +385,9 @@ export class Renderer implements Engine {
   private residency(data:Uint8Array<ArrayBuffer>|undefined,c:Camera) {
     if(!data||data===this.lastCover)return;
     const [w,s,e,n]=c.city.bounds,size=[(e-w)/512,(n-s)/512];
-    if(!this.pages){
+    if(this.pages?.width!==size[0]||this.pages.height!==size[1]){
+      // The map can go straight from one city to another of a different size.
+      this.pages?.destroy();
       this.pages=this.device.createTexture({size,format:'r8unorm',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
       this.groups.clear();
     }

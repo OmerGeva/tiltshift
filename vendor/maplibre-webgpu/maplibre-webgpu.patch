@@ -1,7 +1,7 @@
 From b3a77987816a2bb4883a91b9da695baae6ce5376 Mon Sep 17 00:00:00 2001
 From: sridvijay <sridvijay@gmail.com>
 Date: Tue, 22 Dec 2026 13:07:10 -0500
-Subject: [PATCH 1/3] Add an experimental WebGPU backend behind the
+Subject: [PATCH 1/6] Add an experimental WebGPU backend behind the
  webgpuDevice option
 
 Draws background, fill, line, raster, circle, symbol, fill-extrusion, sky and
@@ -3372,7 +3372,7 @@ index 000000000..4507b8a62
 From c78e1153bd4bc05cc8339d1bf5200c7145021d2d Mon Sep 17 00:00:00 2001
 From: sridvijay <sridvijay@gmail.com>
 Date: Tue, 22 Dec 2026 13:32:09 -0500
-Subject: [PATCH 2/3] Draw line gradients with the WebGPU backend
+Subject: [PATCH 2/6] Draw line gradients with the WebGPU backend
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
@@ -3447,7 +3447,7 @@ index 8f8e460a3..c8004c449 100644
 From 185870c087437cf881884ba0d56706b80d3918c7 Mon Sep 17 00:00:00 2001
 From: sridvijay <sridvijay@gmail.com>
 Date: Tue, 22 Dec 2026 14:23:18 -0500
-Subject: [PATCH 3/3] Fill WebGPU vertex and index buffers in place
+Subject: [PATCH 3/6] Fill WebGPU vertex and index buffers in place
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
@@ -3582,6 +3582,326 @@ index 4a8b9a95e..2a3da49a2 100644
          if (!this.dynamicDraw) array.freeBufferAfterUpload();
      }
  
+-- 
+2.51.0
+
+
+From 6185bb08d010f76f63a040599b2e40f1ef12d5ed Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 17:50:24 -0500
+Subject: [PATCH 4/6] Upload every vertex of the symbol opacities with WebGPU
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/buffers.test.ts | 25 ++++++++++++++++++++++++-
+ src/webgpu/buffers.ts      | 11 ++++++++---
+ 2 files changed, 32 insertions(+), 4 deletions(-)
+
+diff --git a/src/webgpu/buffers.test.ts b/src/webgpu/buffers.test.ts
+index dfbdc8c2e..30c8ab1cc 100644
+--- a/src/webgpu/buffers.test.ts
++++ b/src/webgpu/buffers.test.ts
+@@ -1,5 +1,8 @@
+ import {describe, expect, test} from 'vitest';
+-import {padVertices} from './buffers.ts';
++import {SymbolOpacityArray} from '../data/array_types.g.ts';
++import {padVertices, WebGPUVertexBuffer} from './buffers.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
+ 
+ describe('padVertices', () => {
+     test('spaces 16 bit vertices out to whole words', () => {
+@@ -14,3 +17,23 @@ describe('padVertices', () => {
+         expect([...target]).toEqual([1, 2, 3, 0, 4, 5, 6, 0]);
+     });
+ });
++
++describe('WebGPUVertexBuffer', () => {
++    test('gives each of the four vertices in a symbol opacity element a word', () => {
++        const writes: ArrayBuffer[] = [];
++        const device = {
++            createBuffer: ({size}: GPUBufferDescriptor) => ({size, getMappedRange: () => (writes.push(new ArrayBuffer(size)), writes.at(-1)), unmap() {}}),
++            queue: {writeBuffer: (_buffer: GPUBuffer, _offset: number, data: ArrayBuffer) => writes.push(data)}
++        };
++        const context = {device, frame: 0, getWritableBuffer: (buffer: GPUBuffer) => buffer} as unknown as WebGPUContext;
++        const opacities = new SymbolOpacityArray();
++        opacities.emplaceBack(0x04030201);
++        opacities.emplaceBack(0x08070605);
++        const buffer = new WebGPUVertexBuffer(context, opacities, [{name: 'a_fade_opacity', type: 'Uint8', components: 1, offset: 0}], true);
++        expect(buffer.stride).toBe(4);
++        expect([...new Uint32Array(writes[0])]).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
++        opacities.emplace(1, 0x0c0b0a09);
++        buffer.updateData(opacities);
++        expect([...new Uint32Array(writes[1])]).toEqual([1, 2, 3, 4, 9, 10, 11, 12]);
++    });
++});
+diff --git a/src/webgpu/buffers.ts b/src/webgpu/buffers.ts
+index 2a3da49a2..3eb8af821 100644
+--- a/src/webgpu/buffers.ts
++++ b/src/webgpu/buffers.ts
+@@ -34,6 +34,11 @@ function bytesToWords(source: Uint8Array, words: Uint32Array): void {
+     for (let i = 0; i < source.length; i++) words[i] = source[i];
+ }
+ 
++/** An element of a struct array of single bytes holds several vertices, for example the opacities of a glyph's corners. */
++function countVertices(array: StructArray, hasByteVertices: boolean): number {
++    return hasByteVertices ? array.length * array.bytesPerElement : array.length;
++}
++
+ /** Creates a buffer and fills it in place, which saves the copies that a queue write makes. */
+ function createFilledBuffer(device: GPUDevice, size: number, usage: number, fill: (target: ArrayBuffer) => void): GPUBuffer {
+     const buffer = device.createBuffer({size: Math.max(4, size), usage: usage | BufferUsage.COPY_DST, mappedAtCreation: size > 0});
+@@ -78,14 +83,14 @@ export class WebGPUVertexBuffer {
+         this.stride = this.hasByteVertices ? 4 : Math.ceil(array.bytesPerElement / 4) * 4;
+         this.layoutId = getLayoutId(this.attributes, this.stride);
+         this.dynamicDraw = Boolean(dynamicDraw);
+-        this.buffer = createFilledBuffer(context.device, array.length * this.stride, BufferUsage.VERTEX, target => this.writeVertices(array, target));
++        this.buffer = createFilledBuffer(context.device, countVertices(array, this.hasByteVertices) * this.stride, BufferUsage.VERTEX, target => this.writeVertices(array, target));
+         if (!this.dynamicDraw) array.freeBufferAfterUpload();
+     }
+ 
+     private writeVertices(array: StructArray, target: ArrayBuffer): void {
+         const {length, bytesPerElement, arrayBuffer} = array;
+         if (this.hasByteVertices) {
+-            bytesToWords(new Uint8Array(arrayBuffer, 0, length), new Uint32Array(target));
++            bytesToWords(new Uint8Array(arrayBuffer, 0, countVertices(array, true)), new Uint32Array(target));
+         } else if (bytesPerElement === this.stride) {
+             new Uint8Array(target).set(new Uint8Array(arrayBuffer, 0, length * bytesPerElement));
+         } else {
+@@ -108,7 +113,7 @@ export class WebGPUVertexBuffer {
+         if (!this.hasByteVertices && array.bytesPerElement === this.stride) {
+             data = wholeWords(array);
+         } else {
+-            data = new ArrayBuffer(array.length * this.stride);
++            data = new ArrayBuffer(countVertices(array, this.hasByteVertices) * this.stride);
+             this.writeVertices(array, data);
+         }
+         this.context.device.queue.writeBuffer(this.buffer, 0, data);
+-- 
+2.51.0
+
+
+From 61d3e72bb80e6047218447239a6844158721e8f5 Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 17:50:24 -0500
+Subject: [PATCH 5/6] Keep WebGPU layers within the vertex buffer limit
+
+Buffers that a shader does not read take no slot. A layer that still needs
+too many is skipped with a warning. Its pipeline made the frame invalid.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/shader_module.ts       | 18 ++++++---
+ src/webgpu/webgpu_program.test.ts | 62 +++++++++++++++++++++++++++++++
+ src/webgpu/webgpu_program.ts      | 17 ++++++---
+ 3 files changed, 87 insertions(+), 10 deletions(-)
+ create mode 100644 src/webgpu/webgpu_program.test.ts
+
+diff --git a/src/webgpu/shader_module.ts b/src/webgpu/shader_module.ts
+index e379d9ef7..731db1d02 100644
+--- a/src/webgpu/shader_module.ts
++++ b/src/webgpu/shader_module.ts
+@@ -34,7 +34,10 @@ function decodePaintAttribute(name: string, type: PaintType, components: number)
+ 
+ export type ShaderModuleSource = {
+     code: string;
+-    buffers: Array<GPUVertexBufferLayout | null>;
++    /** The layouts of the vertex buffers that the shader reads. */
++    buffers: GPUVertexBufferLayout[];
++    /** The index of each of them among all vertex buffers of the draw. */
++    sources: number[];
+ };
+ 
+ /**
+@@ -60,7 +63,9 @@ export function assembleShaderModule(
+     for (const [name, type] of Object.entries(source.varyings ?? {})) variables.push(`var<private> ${name}: ${type};`);
+ 
+     let location = 0;
+-    const buffers = vertexBuffers.map((buffer): GPUVertexBufferLayout | null => {
++    const buffers: GPUVertexBufferLayout[] = [];
++    const sources: number[] = [];
++    for (const [index, buffer] of vertexBuffers.entries()) {
+         const attributes: GPUVertexAttribute[] = [];
+         for (const member of buffer.attributes) {
+             const paintName = member.name.replace(/^a_/, '');
+@@ -74,8 +79,11 @@ export function assembleShaderModule(
+                 `    ${paintName} = ${decodePaintAttribute(paintName, paintType, member.components)};`);
+             location++;
+         }
+-        return attributes.length ? {arrayStride: buffer.stride, attributes} : null;
+-    });
++        // An empty slot would count towards the few that a pipeline can have.
++        if (!attributes.length) continue;
++        buffers.push({arrayStride: buffer.stride, attributes});
++        sources.push(index);
++    }
+ 
+     const constantSetup: string[] = [];
+     for (const name of constantPaint) {
+@@ -139,5 +147,5 @@ ${[...varyingInputs, ...constantSetup].join('\n')}
+     return fragment();
+ }
+ `;
+-    return {code, buffers};
++    return {code, buffers, sources};
+ }
+diff --git a/src/webgpu/webgpu_program.test.ts b/src/webgpu/webgpu_program.test.ts
+new file mode 100644
+index 000000000..27faf4514
+--- /dev/null
++++ b/src/webgpu/webgpu_program.test.ts
+@@ -0,0 +1,62 @@
++import {afterEach, describe, expect, test, vi} from 'vitest';
++import {WebGPUProgram} from './webgpu_program.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
++import type {WebGPUVertexBuffer} from './buffers.ts';
++
++const paint = ['color', 'blur', 'opacity', 'gapwidth', 'offset', 'width', 'floorwidth', 'dasharray_from', 'dasharray_to'];
++let layoutId = 0;
++
++function createBuffer(name: string, components: number = 1): WebGPUVertexBuffer {
++    return {
++        attributes: [{name, type: 'Float32', components, offset: 0}],
++        stride: components * 4,
++        layoutId: layoutId++,
++        bindForDraw: () => name
++    } as unknown as WebGPUVertexBuffer;
++}
++
++/** Draws with the given program and paint attributes. Returns the vertex buffers by slot. */
++function draw(name: string, properties: string[]) {
++    const vertexBuffers: string[] = [];
++    const createRenderPipeline = vi.fn();
++    const drawIndexed = vi.fn();
++    const encoder = {setVertexBuffer: (slot: number, buffer: string) => { vertexBuffers[slot] = buffer; }, drawIndexed,
++        setPipeline() {}, setUniforms() {}, setTextures() {}, setStencilReference() {}, setDepthRange() {}, setIndexBuffer() {}};
++    const context = {
++        device: {limits: {maxVertexBuffers: 8}, createShaderModule() {}, createRenderPipeline}, format: 'bgra8unorm', depthFormat: 'depth24plus-stencil8',
++        program: {set() {}}, getEncoderForDraw: () => encoder, pushProjection() {}, pushUniforms() {}, getTextureBindGroup() {}
++    } as unknown as WebGPUContext;
++    const configuration = {
++        getBinderUniforms: () => [],
++        getUniforms: () => [],
++        setUniforms() {},
++        getPaintVertexBuffers: () => properties.map(property => createBuffer(`a_${property}`, property === 'color' ? 2 : 1))
++    } as any;
++    const program = new WebGPUProgram(context, name, configuration, false);
++    const segments = {get: () => [{primitiveLength: 1, primitiveOffset: 0, vertexOffset: 0}]};
++    program.draw(null, 4, {mask: false, func: 519, range: [0, 1]} as any, {test: {func: 519, mask: 0}, ref: 0, mask: 0, fail: 7680, depthFail: 7680, pass: 7680} as any,
++        {blendFunction: [1, 0], blendColor: {}, mask: [true, true, true, true]} as any, {enable: false, mode: 1029, frontFace: 2305} as any,
++        {}, null, null, 'roads', createBuffer('a_pos_normal', 2) as any, {bindForDraw() {}} as any, segments as any, {}, 0, configuration);
++    return {vertexBuffers, createRenderPipeline, drawIndexed};
++}
++
++describe('WebGPUProgram', () => {
++    afterEach(() => { vi.restoreAllMocks(); });
++
++    test('leaves no slots for vertex buffers that the shader does not read', () => {
++        // Only dashed lines read the floor width.
++        const {vertexBuffers, createRenderPipeline, drawIndexed} = draw('line', ['floorwidth', 'color', 'width']);
++        expect(vertexBuffers).toEqual(['a_pos_normal', 'a_color', 'a_width']);
++        expect(createRenderPipeline.mock.calls[0][0].vertex.buffers).toHaveLength(3);
++        expect(drawIndexed).toHaveBeenCalledTimes(1);
++    });
++
++    test('skips a layer that needs more vertex buffers than the device allows', () => {
++        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
++        const {createRenderPipeline, drawIndexed} = draw('lineSDF', paint);
++        expect(createRenderPipeline).not.toHaveBeenCalled();
++        expect(drawIndexed).not.toHaveBeenCalled();
++        expect(warn.mock.calls[0][0]).toContain('roads');
++    });
++});
+diff --git a/src/webgpu/webgpu_program.ts b/src/webgpu/webgpu_program.ts
+index 8f73c5b42..877830f8b 100644
+--- a/src/webgpu/webgpu_program.ts
++++ b/src/webgpu/webgpu_program.ts
+@@ -20,7 +20,8 @@ import type {VertexBuffer} from '../webgl/vertex_buffer.ts';
+ 
+ type Layout = {
+     module: GPUShaderModule;
+-    buffers: Array<GPUVertexBufferLayout | null>;
++    buffers: GPUVertexBufferLayout[];
++    sources: number[];
+     pipelines: Map<number, GPURenderPipeline>;
+ };
+ 
+@@ -105,14 +106,20 @@ export class WebGPUProgram {
+         if (configuration) configuration.setUniforms(this.binderUniforms, currentProperties, {zoom});
+ 
+         const layout = this.getLayout();
++        const {maxVertexBuffers} = gpu.device.limits;
++        if (layout.buffers.length > maxVertexBuffers) {
++            // The pipeline would be invalid, and with it the commands of the whole frame.
++            warnOnce(`The WebGPU backend cannot draw layer "${layerID}", because it has too many data-driven paint properties. It needs ${layout.buffers.length} vertex buffers and the device allows ${maxVertexBuffers}.`);
++            return;
++        }
+         const encoder = gpu.getEncoderForDraw();
+         encoder.setPipeline(this.getPipeline(layout, drawMode, depthMode, stencilMode, colorMode, cullFaceMode));
+         encoder.setUniforms(gpu.pushProjection(projectionData), gpu.pushUniforms(this.uniforms.data));
+         encoder.setTextures(gpu.getTextureBindGroup(source.textures, uniformValues));
+         encoder.setStencilReference(stencilMode.ref);
+         encoder.setDepthRange(depthMode.range[0], depthMode.range[1]);
+-        for (let i = 0; i < vertexBuffers.length; i++) {
+-            if (layout.buffers[i]) encoder.setVertexBuffer(i, vertexBuffers[i].bindForDraw());
++        for (let i = 0; i < layout.sources.length; i++) {
++            encoder.setVertexBuffer(i, vertexBuffers[layout.sources[i]].bindForDraw());
+         }
+         encoder.setIndexBuffer((indexBuffer as unknown as WebGPUIndexBuffer).bindForDraw());
+ 
+@@ -131,9 +138,9 @@ export class WebGPUProgram {
+         for (const {layoutId} of this.vertexBuffers) key = key * MAX_LAYOUTS + layoutId + 1;
+         let layout = this.layouts.get(key);
+         if (!layout) {
+-            const {code, buffers} = assembleShaderModule(this.source, this.uniforms, this.constantPaint, this.vertexBuffers, this.globe);
++            const {code, buffers, sources} = assembleShaderModule(this.source, this.uniforms, this.constantPaint, this.vertexBuffers, this.globe);
+             const module = this.context.device.createShaderModule({label: this.name, code});
+-            layout = {module, buffers, pipelines: new Map()};
++            layout = {module, buffers, sources, pipelines: new Map()};
+             this.layouts.set(key, layout);
+         }
+         return layout;
+-- 
+2.51.0
+
+
+From 78225892a5154e80d4029ddd1418cc53acc053cb Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 17:50:24 -0500
+Subject: [PATCH 6/6] Offer requestWebGPUDevice on the Map class too
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/ui/map.ts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/ui/map.ts b/src/ui/map.ts
+index b8d510dff..a89a31a1a 100644
+--- a/src/ui/map.ts
++++ b/src/ui/map.ts
+@@ -14,6 +14,7 @@ import {EvaluationParameters} from '../style/evaluation_parameters.ts';
+ import {Painter} from '../render/painter.ts';
+ import {GPUInitializationError} from '../util/gpu_initialization_error.ts';
+ import {WebGPUContext} from '../webgpu/webgpu_context.ts';
++import {requestWebGPUDevice} from '../webgpu/request_device.ts';
+ import {Hash} from './hash.ts';
+ import {HandlerManager} from './handler_manager.ts';
+ import {MapEventFactory} from './map_event_factory.ts';
+@@ -635,6 +636,13 @@ const defaultOptions: Readonly<Partial<MapOptions>> = {
+  * @see [Display a map](https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/)
+  */
+ export class Map extends Evented<MapEventType> {
++    /**
++     * @experimental
++     * The same as {@link requestWebGPUDevice}. Libraries that also work with builds without it can look for it here,
++     * where a bundler does not report a missing export.
++     */
++    static readonly requestWebGPUDevice: typeof requestWebGPUDevice = requestWebGPUDevice;
++
+     terrain: Terrain;
+     style: Style;
+     painter: Painter;
 -- 
 2.51.0
 

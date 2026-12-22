@@ -35,6 +35,6 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
 }
 await cp('node_modules/maplibre-gl/LICENSE.txt','dist/maplibre-license.txt');
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
-await cp('vendor/maplibre-webgpu/LICENSE.txt','dist/maplibre-webgpu/LICENSE.txt');
+for(const file of ['LICENSE.txt','README.md'])await cp('vendor/maplibre-webgpu/'+file,'dist/maplibre-webgpu/'+file);
 const bytes=await readFile('dist/boroughkit.js');
 console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (decoder included)`);

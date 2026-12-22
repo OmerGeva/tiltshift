@@ -1,8 +1,7 @@
 /// <reference types="geojson" preserve="true" />
 // The host's declarations use the GeoJSON namespace even when an app
 // opts out of automatic ambient types. The standalone scene stays separate.
-import * as maplibre from 'maplibre-gl';
-import {LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
+import {Map as HostMap,LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
 import {BoroughLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {bindCamera} from './camera/host';
@@ -39,7 +38,8 @@ export interface Options extends MapOptions, LayerOptions {
   adaptivePitch?:boolean;
 }
 
-/** The part of the MapLibre fork that upstream does not have yet. */
+/** The part of the MapLibre fork that upstream does not have yet. It hangs
+ * on the class because bundlers reject a name the npm package lacks. */
 type DeviceSource={requestWebGPUDevice?:(features?:GPUFeatureName[])=>Promise<GPUDevice|null>};
 export type Map=LibreMap&{readonly borough:BoroughLayer};
 
@@ -48,7 +48,7 @@ export async function createMap(options:Options):Promise<Map>{
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme='day',catalog,id,onError,
     world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const [directory,device]=await Promise.all([catalog??loadCatalog(tiles),
-    renderer==='webgpu'?(maplibre as DeviceSource).requestWebGPUDevice?.():undefined]);
+    renderer==='webgpu'?(HostMap as DeviceSource).requestWebGPUDevice?.():undefined]);
   const region=city?directory.cities.find(r=>r.id===city):place?
     directory.cities.find(r=>r.places.some(p=>p.id===place)):undefined;
   if(city&&!region)throw Error('Unknown city '+city);
@@ -72,12 +72,18 @@ export async function createMap(options:Options):Promise<Map>{
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
   };
-  const map=new maplibre.Map(settings) as Map;
+  const map=new HostMap(settings) as Map;
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
   const layer=new BoroughLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,
     id,catalog:directory,onError});
   Object.defineProperty(map,'borough',{value:layer});
+  // Without its shaders the city goes back to WebGL, as after a lost device.
+  if(device)layer.addEventListener('gpuerror',e=>{
+    e.preventDefault();
+    console.warn('BoroughKit continues with WebGL 2.',(e as CustomEvent).detail);
+    device.destroy();
+  });
   const lens=()=>{
     const h=Math.max(1,el.clientHeight),w=el.clientWidth;
     const fov=2*Math.atan(h/(2*Math.max(1.58*h,.82*w)))*180/Math.PI;
