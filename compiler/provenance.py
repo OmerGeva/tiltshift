@@ -32,6 +32,7 @@ GRANTS = {
     },
     "NYC-Open-Data": {"data.cityofnewyork.us": "https://www.nyc.gov/opendata/get-started/FAQs"},
     "MassGIS-Open": {"www.mass.gov": "https://www.mass.gov/info-details/learn-about-massgis-data"},
+    "NOAA-4921": {"noaa-nos-coastal-lidar-pds.s3.amazonaws.com": "https://www.fisheries.noaa.gov/inport/item/49867"},
     "NOAA-9306": {"noaa-nos-coastal-lidar-pds.s3.amazonaws.com": "https://www.fisheries.noaa.gov/inport/item/64728"},
 }
 
@@ -185,6 +186,7 @@ def write_receipt(path, doc, out, item):
 def audit(release=False, root=ROOT, output=OUTPUT):
     from pathlib import PurePosixPath
     found = set()
+    surveyed = 0
     cities = sorted(p.parent for p in (root/'cities').glob('*/city.json'))
     require(cities, "Missing city definitions")
     for city in cities:
@@ -204,6 +206,9 @@ def audit(release=False, root=ROOT, output=OUTPUT):
         out = output/city.name
         require((out/'source.json').read_bytes()==(city/'source.json').read_bytes(),
                 f"Outdated city source.json for {city.name}")
+        if (out/'3').is_dir() or (city/'coverage.json').is_file():
+            from records import audit_archives
+            surveyed += audit_archives(city, out, root/'sources'/city.name)
         manifest = json.loads((out/'city.json').read_text())
         items = manifest['landmarks']
         require(len(items)==len(folders) and {i['id'] for i in items}==set(folders),
@@ -238,5 +243,5 @@ def audit(release=False, root=ROOT, output=OUTPUT):
                     and p.parent.parent.name in {c.name for c in cities} for p in all_binaries),
                 "Out-of-pack model binary")
     print(f"Source checks passed · {len(cities)} cities · {len(found)} models" +
-          (f" · {len(all_binaries)} artifacts" if release else ""))
+          (f" · {len(all_binaries)} artifacts · {surveyed:,} mapped buildings" if release else ""))
     return len(found)

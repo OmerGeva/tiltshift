@@ -11,6 +11,8 @@ Work from the root of a BoroughKit checkout. A contribution lives in **one folde
 
 Find the matching map pack and check its `cities/CITY/source.json` register before measuring. Jersey City, Williamsburg and Downtown Brooklyn share the New York metro pack (`new-york`). Identify longitude, latitude, frontage, height and silhouette. Compare several angles and separate measured dimensions from estimates. For existing work, trace the actual inputs including locations, parts, masks and movement paths. An old model with unknown sources needs fresh measurements or must stay out of the release.
 
+When replacing a generated building, look up its existing evidence with `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. Use the full-detail tile and its zero-based building command number. Confirm the footprint in the original dataset and cite each input in the new object's own record. A generated building can span several records. For Jersey City, distinguish classified USGS returns from 2014 estimates and check for newer construction. See [survey records](../../../docs/sources.md#generated-buildings). Do not edit the archives for an object-only change.
+
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
 ```sh

@@ -15,6 +15,36 @@ npm run model -- sources --release
 
 The first command reads the register and source records without executing model code. The second also checks the local catalog of models, recipe hashes and published files. See [how to add a model](objects.md#sources-and-review).
 
+## Generated buildings
+
+Source records also cover the buildings generated from regional surveys. To look up the first building command in Boston tile `3/0_0.bkt`, run this from the repository root.
+
+```sh
+npm run model -- lookup boston 0 0 0
+```
+
+The last three values are tile X, tile Y and a zero-based building number. Count only building commands in the decoded full-detail tile. A multi-tier site can have several entries. These numbers belong to one pack version and can change on rebuild.
+
+Each entry is a `3/X_Y/NUMBER/source.json` file inside a compressed district archive under `sources/CITY/`. The city's index binds the archives to the source register, exact tile bytes and building counts. The compiler writes a record only when it reconstructs the same building command byte for byte. The map has no dependency on these archives at runtime.
+
+## Jersey City and nearby Hudson County
+
+The [New York register](../cities/new-york/source.json) identifies the [USGS northeast New Jersey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/) survey files and a separate set of [2014 Post-Sandy sheets](https://www.fisheries.noaa.gov/inport/item/49867). See [USGS terms](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map). Each grid square selects one survey. The compiler uses classified building returns where available and estimates planar roofs from the older survey elsewhere. References starting with `3DEP/2014:` include an older sheet. A plus sign identifies adjoining sheets in one volume. The result represents visible roof shapes. It can split a building or join neighboring roofs and may miss more recent construction.
+
+## Rebuild the records
+
+For a New York survey rebuild, prepare the standard municipal, street, elevation and laser inputs first. Rebuild the municipal building index with the current compiler to retain DOITT, BIN and lot identifiers. Run `python compiler/hudson.py new-york --fetch` after the streets index is available and before packing. Omit `--fetch` if the registered files are in the raw cache. This is a large, offline operation.
+
+After finalizing the full-detail tiles, coverage counts and compression, rebuild and check the records against the same survey cache. Use the same `--with-lidar` setting used when packing the city.
+
+```sh
+python compiler/records.py new-york --with-lidar --jobs 3
+python compiler/records.py new-york --verify
+npm run model -- sources --release
+```
+
+The deep check decodes all building commands and validates every archive entry. The regular release check verifies archive, tile and source hashes and reconciles totals. A change to the register requires refreshing the affected city's index. An object-only contribution leaves the regional pack alone.
+
 ## NYC Open Data
 
 [City terms](https://www.nyc.gov/home/terms-of-use.page) and [open data FAQ](https://www.nyc.gov/opendata/get-started/FAQs).

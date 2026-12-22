@@ -131,7 +131,12 @@ def nyc(city, jobs):
                     faces = []
                 else:
                     n += 1
-            db.add("building", poly, [row["bin"], height, year, levels, role, faces])
+            # A BIN can identify several survey footprints or be a borough
+            # placeholder. Retain the actual geometry key and any lot match
+            # for the offline source record. None of these IDs go on the wire.
+            lot = row["mappluto_bbl"]
+            ref = [row["bin"], row["doitt_id"], lot if lot in lots else ""]
+            db.add("building", poly, [ref, height, year, levels, role, faces])
     print(n, "buildings with matching roof surveys")
     db.close()
 

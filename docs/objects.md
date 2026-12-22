@@ -54,6 +54,8 @@ def build(m):
 
 ## Sources and review
 
+To find the evidence behind a generated building, use `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. The number counts building commands from zero in a level-3 tile. See [the archive guide](sources.md#generated-buildings). When a new landmark replaces it, check every source and keep a dedicated record in the new folder.
+
 Every object, including a moving part, has one `source.json` next to its `model.py` or `model.json`. Use the [Flatiron record](../cities/new-york/landmarks/flatiron/source.json) as an example. New real-world objects start as drafts.
 
 1. Find the publisher and permissions in `cities/CITY/source.json`. New York's pack includes Jersey City, Williamsburg and Downtown Brooklyn. Use public records for placement, measurements, masks and tracks. Check each grant at its source, including modification, commercial use and redistribution. If the input is missing from the city register, submit evidence for a separate data review before using it.

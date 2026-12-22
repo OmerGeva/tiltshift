@@ -20,7 +20,10 @@ def summarize(city):
                 if not name.startswith('3/'):
                     continue
                 size, surfaces, paths, n, objects, labels, faces, municipal, survey, parts, lidar, alt = (fields + [0,0])[:12]
-                counts.update(footprints=n, municipal=municipal, infill=n-municipal, survey=survey,
+                hudson = fields[12] if len(fields)>12 else 0
+                if hudson:
+                    counts.update(hudson_volumes=hudson)
+                counts.update(footprints=n, municipal=municipal, infill=n-municipal-hudson, survey=survey,
                               parts=parts, lidar_shapes=lidar, single_height=n-survey-parts-lidar,
                               lidar_height_only=alt, fine_tiles=1)
     if counts["fine_tiles"] != (east-west)*(north-south)*16:

@@ -34,8 +34,12 @@ def encode(data):
     return data[:3] + b"2" + data[4:9] + pack("<10I",len(data),*ends) + b"".join(columns)
 
 
-def decode(data):
+def decode(data, *, building_commands=None):
     if data[:4] not in (b"BK02", b"BP02"):
+        if building_commands is not None:
+            if data[:4] != b"BK01" or not 9 <= len(data) <= MAX_BYTES:
+                raise ValueError("Expected a city tile")
+            _walk(data, [bytearray() for _ in STRIDES], True, building_commands)
         return data
     _, _, _, _, size, *ends = HEADER.unpack_from(data)
     if not 9 <= size <= MAX_BYTES or ends[-1] != len(data):
@@ -54,11 +58,11 @@ def decode(data):
             columns[k][i::STRIDES[k]] = col[i*rows:(i+1)*rows]
     out = bytearray(size)
     out[:9] = data[:3]+b"1"+data[4:9]
-    _walk(out, columns, False)
+    _walk(out, columns, False, building_commands)
     return bytes(out)
 
 
-def _walk(raw, columns, writing):
+def _walk(raw, columns, writing, building_commands=None):
     """One command traversal in both directions. Only coordinates need history."""
     i = 9
     cursor = [0]*len(columns)
@@ -158,6 +162,7 @@ def _walk(raw, columns, writing):
                 move(EXTRA,4)
             ring(profile)
         elif cmd == 3:
+            start = i-2
             move(META,8)
             anchor = PAIR.unpack_from(raw,i-4)
             seen = {}
@@ -167,6 +172,8 @@ def _walk(raw, columns, writing):
                 varying = U16.unpack_from(raw,i-2)[0] == 0
                 for _ in range(count()):
                     ring(varying)
+            if building_commands is not None:
+                building_commands.append(bytes(raw[start:i]))
         elif cmd == 4:
             move(EXTRA,7)
         elif cmd == 5:

@@ -18,7 +18,7 @@ def read(city, i, j, buildings):
     result=[]
     for b in buildings:
         p,ctr,h,style,variant,levels,faces,source,municipal=b
-        if faces or source=='newer':
+        if faces or source in ('newer','hudson'):
             result.append(b)
             continue
         record=changes.get(key(b))

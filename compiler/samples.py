@@ -136,7 +136,7 @@ def refine(x,y):
     raw=[]
     for item in items:
         p,ctr,h,style,variant,levels,faces,source,municipal=item
-        if faces or source=='newer' or not pack.point_in(ctr,x,y,S) or p.area<23 or p.area>23500:continue
+        if faces or source in ('newer','hudson') or not pack.point_in(ctr,x,y,S) or p.area<23 or p.area>23500:continue
         west,south,east,north=p.bounds
         if west<x-BORDER or south<y-BORDER or east>=x+S+BORDER or north>=y+S+BORDER:continue
         raw.append(item)
