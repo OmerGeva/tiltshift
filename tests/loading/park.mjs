@@ -88,10 +88,11 @@ await session(async(browser,origin,family)=>{
   await pan(.69,.21,36);
   await pinch(.063,.39,45);
   await page.waitForFunction(()=>!map.isMoving());
-  const {frames,settle,after,gl}=await page.evaluate(async()=>{
+  const {frames,settle,after,backend,gl}=await page.evaluate(async()=>{
     const start=performance.now(),after=await map.borough.whenIdle();
-    return {frames:window.framesSeen,settle:Math.round(performance.now()-start),after,
-      gl:map.borough.renderer.gl.getError()};
+    const backend=map.borough.backend??'webgl2';
+    return {frames:window.framesSeen,settle:Math.round(performance.now()-start),after,backend,
+      gl:backend==='webgpu'?null:map.borough.renderer.gl.getError()};
   });
   const moving=frames.filter(f=>f.moving);
   const input=moving.filter(f=>f.input!==null);
@@ -103,7 +104,7 @@ await session(async(browser,origin,family)=>{
   const jobs=[...requests.values()];
   const sum=list=>list.reduce((n,j)=>n+j.bytes,0);
   const canceled=jobs.filter(j=>j.canceled);
-  const summary={theme:THEME,bps:+BPS,latency:+RTT,initialPending:initial.pending,
+  const summary={theme:THEME,backend,bps:+BPS,latency:+RTT,initialPending:initial.pending,
     frames:moving.length,inputFrames:input.length,p95:pct(gaps,.95),p99:pct(gaps,.99),worst:pct(gaps,1),
     inputToRenderP95:pct(input.map(f=>f.input),.95),missing:frames.filter(f=>!f.ground).length,
     centerDetail:moving.filter(f=>f.level>=0).length,centerDistrictOrBetter:moving.filter(f=>f.level>=1).length,
@@ -118,7 +119,8 @@ await session(async(browser,origin,family)=>{
   assert.equal(after.errors,0);
   assert.equal(after.pending,0);
   assert.equal(after.overview,false);
-  assert.equal(gl,0);
+  assert.equal(backend,process.env.RENDERER==='webgpu'?'webgpu':'webgl2');
+  if(backend==='webgl2')assert.equal(gl,0);
   assert.deepEqual(errors,[]);
   await page.close();
 });
