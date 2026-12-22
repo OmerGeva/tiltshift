@@ -10,7 +10,7 @@ test('object and city ownership is precise, including untracked sources and outp
   const area='object/new-york/flatiron'
   assert.equal(branchArea('bk/'+area+'/cornice'),area)
   assert.equal(owner('cities/new-york/city.json'),'city/new-york')
-  assert.equal(owner('cities/new-york/landmarks/flatiron/sources.json'),area)
+  assert.equal(owner('cities/new-york/landmarks/flatiron/source.json'),area)
   assert.equal(violations(area,[
     'cities/new-york/landmarks/flatiron/model.py',
     'cities/new-york/landmarks/flatiron-west/model.py',

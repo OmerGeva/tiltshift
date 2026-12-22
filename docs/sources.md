@@ -2,6 +2,19 @@
 
 The compiler reads the following public sources. The [credits and terms](../NOTICE.md) cover survey files, elevation, Natural Earth, external maps and rendering libraries. Only the named fields needed by the build are selected. Individual original models document additional references in their own folders.
 
+## Model records
+
+Each city has a machine-readable register with links to the publisher, permission evidence, uses and SHA-256 fingerprints of the retained inputs. Open [New York](../cities/new-york/source.json), [Boston](../cities/boston/source.json) or [San Francisco](../cities/san-francisco/source.json). Table fingerprints identify the filtered exports used in this build. Where a compiler streams selected point returns the fingerprint covers the index or metadata indicated by its file name. It does not cover every remote point.
+
+Each named model has `cities/CITY/landmarks/ID/source.json`. A record distinguishes geographic data from factual checks and original design. The companion `tiles/CITY/landmarks/ID/source.json` binds those details to the recipe and both available levels of detail. A hash confirms a match to recorded bytes. Check the cited publisher terms separately. The map loads no source records while rendering.
+
+```sh
+npm run model -- sources
+npm run model -- sources --release
+```
+
+The first command reads the register and source records without executing model code. The second also checks the local catalog of models, recipe hashes and published files. See [how to add a model](objects.md#sources-and-review).
+
 ## NYC Open Data
 
 [City terms](https://www.nyc.gov/home/terms-of-use.page) and [open data FAQ](https://www.nyc.gov/opendata/get-started/FAQs).

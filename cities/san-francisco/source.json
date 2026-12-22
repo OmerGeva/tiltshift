@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "city": "san-francisco",
+  "checked": "2026-12-22",
+  "scope": "Geographic inputs only. BoroughKit releases its own work under MIT. Source rights remain separate. Hashes identify the local inputs, including filtered tables, tile indices and metadata for streamed sources.",
+  "datasets": {
+    "sf-centerline": {
+      "name": "Streets – Active and Retired",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h",
+      "use": "Centerline records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/3psu-pn9h",
+      "sha256": {
+        "sf-centerline-000.csv": "72098cd14872024b58b16521bdfec26b2b2811b85e39415b2425f0d50efc83fe"
+      }
+    },
+    "sf-curb": {
+      "name": "Curbs and Islands",
+      "url": "https://data.sf.gov/d/emxt-b6yg",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/emxt-b6yg",
+      "use": "Curb records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/emxt-b6yg",
+      "sha256": {
+        "sf-curb-000.csv": "cda89dd826d303aeeb71ea4355829477fbb979dc5f0576bad16434e8d6fdbe0c"
+      }
+    },
+    "sf-park": {
+      "name": "RPD Parks",
+      "url": "https://data.sf.gov/d/3nje-yn2u",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3nje-yn2u",
+      "use": "Park records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/3nje-yn2u",
+      "sha256": {
+        "sf-park-000.csv": "9a01a65c251ad81a191bcfea41a20092d8886a5d1c6176cc4df526bd6ae9eaae"
+      }
+    },
+    "sf-fields": {
+      "name": "Functional Areas maintained by Recreation and Parks Department",
+      "url": "https://data.sf.gov/d/38b7-6db3",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/38b7-6db3",
+      "use": "Fields records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/38b7-6db3",
+      "sha256": {
+        "sf-fields-000.csv": "37a86614dea7c12eefe1a5358777ad9b45f048fbe262c301e01530a36e64773f"
+      }
+    },
+    "sf-trail": {
+      "name": "Linear Assets Maintained by the Recreation and Parks Department",
+      "url": "https://data.sf.gov/d/rny7-88gk",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/rny7-88gk",
+      "use": "Trail records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/rny7-88gk",
+      "sha256": {
+        "sf-trail-000.csv": "9ec8b9aedb16fa8726d24b607acf0d7634b408e3abfc8189c367dd3417418485"
+      }
+    },
+    "sf-signal": {
+      "name": "Traffic Signals",
+      "url": "https://data.sf.gov/d/ybh5-27n2",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ybh5-27n2",
+      "use": "Signal records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/ybh5-27n2",
+      "sha256": {
+        "sf-signal-000.csv": "d83c1d6aae31298853ade187e29a4a1ba6a0b8ea1e5fd3cb4518a080f8ea34ee"
+      }
+    },
+    "sf-land": {
+      "name": "SF Shoreline and Islands",
+      "url": "https://data.sf.gov/d/txuc-3kzm",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/txuc-3kzm",
+      "use": "Land records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/txuc-3kzm",
+      "sha256": {
+        "sf-land-000.csv": "592c7c1c78976af9f526cdec7b88467b072f2d42935a3ca666218a3946e263a1"
+      }
+    },
+    "sf-water": {
+      "name": "Water Bodies",
+      "url": "https://data.sf.gov/d/xgse-mjer",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/xgse-mjer",
+      "use": "Water records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/xgse-mjer",
+      "sha256": {
+        "sf-water-000.csv": "d74b79bbf49aa437cf963b147b59c107a363b2863a534947dc4089369790ae8e"
+      }
+    },
+    "sf-row": {
+      "name": "Right of Way Polygons",
+      "url": "https://data.sf.gov/d/h8n7-e4ns",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/h8n7-e4ns",
+      "use": "Row records selected by compiler/sources.py.",
+      "metadata": "https://data.sf.gov/api/views/h8n7-e4ns",
+      "sha256": {
+        "sf-row-000.csv": "e439c132c53c480c5d3488e9435ceaec255eeed3f100f3a536698c77fc72334e"
+      }
+    },
+    "sf-footprints": {
+      "name": "Building Footprints",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni",
+      "use": "Footprints and median heights, peak and ground elevations as fallback.",
+      "metadata": "https://data.sf.gov/api/views/ynuv-fyni",
+      "sha256": {
+        "sf-buildings-000.csv": "d383d4d803cd93621b5a159bd97b2078ca50931322b96171e5c07e9e3200882d",
+        "sf-buildings-001.csv": "70355e6338589cea9944582d81ac26583fb44dd68ddecbc3bd30edd40cd1ec21",
+        "sf-buildings-002.csv": "59202ee3419950a4eacc7837d14c83e37f2adf4defc98bb6216d6befa5c9b03a",
+        "sf-buildings-003.csv": "2c0fd48a636baf1bd587c0f61f2e3bf09bafe94b858dd614b91b16e5378d54a4"
+      }
+    },
+    "sf-trees": {
+      "name": "San Francisco Street Tree Inventory",
+      "url": "https://data.sf.gov/d/tkzw-k3nq",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/tkzw-k3nq",
+      "use": "Coordinates, species and stem diameter.",
+      "metadata": "https://data.sf.gov/api/views/tkzw-k3nq",
+      "sha256": {
+        "sf-trees-000.csv": "291d4de7fa9c2c5fcc8efe7c0c714444022af8cdd731ed61a58d30601aa66bbd",
+        "sf-trees-001.csv": "a32edb62993af5c33016a3fc885507753cadbb39024f60a1564f00b96fe88f80",
+        "sf-trees-002.csv": "be07ca94b899a8d6962f5b89e674dd17799e09ea12945dbfa284fb00f3145d20"
+      }
+    },
+    "usgs-lidar": {
+      "name": "USGS 3DEP point clouds / CA_SanFrancisco_1_B23",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Survey roof samples, deck or canopy estimates to octree depth 7.",
+      "sha256": {
+        "ept/CA_SanFrancisco_1_B23/ept.json": "85c7c5879cef7ef65155776c41c583acd1c6d3bb450041732dbf00877c6a5c29"
+      }
+    },
+    "usgs-dem": {
+      "name": "USGS 3DEP one third arc second DEM",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Local relief and elevation grid.",
+      "sha256": {
+        "n38w123.tif": "73c9935d3b750c01f19b292760547b8c2db0a1c8beb3ee0aaea375425b713538"
+      }
+    },
+    "tiger": {
+      "name": "U.S. Census Bureau TIGER/Line 2025",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+      "use": "County edges, water and state landmarks. File names identify state, county and layer.",
+      "sha256": {
+        "tl_2025_06001_areawater.zip": "8a92c74c2132e7de6fe8160673300b503571528dfe03a980a11a0003158f22b9",
+        "tl_2025_06001_edges.zip": "a4c08d14bf27d98b3f9296399fcb17b433aaabd8ffa557eba9376fbaab963f2a",
+        "tl_2025_06013_areawater.zip": "7e4375b22fd1274fb90206cde618f25d593487c8b390aad29101b7250f40b842",
+        "tl_2025_06013_edges.zip": "939d0a551153c6f45fbd8c83af08680fda63dfa09a342bb18d6721ce156b0ef0",
+        "tl_2025_06041_areawater.zip": "d3aa5b25f1e3f235bccdf5e521f26ea768132767b240cebfac80a9a084a06e8d",
+        "tl_2025_06041_edges.zip": "ab114bd9cbb55a362de428013812fdb3ec4c2d15ab1e4d6335668fbb5a41efc5",
+        "tl_2025_06075_areawater.zip": "792fea61ada9e5f67493278b4fec005dd443656e1a573280b20bbabff6031601",
+        "tl_2025_06075_edges.zip": "528a767bd0107b5086a9a22bcb2f0e07ee9d67794b208aa2c2d7e1c3cd72d1d4",
+        "tl_2025_06081_areawater.zip": "6f9cdcebedb058050ce24855dbc34a70b18bb2c511a46e2bed4c8e1716a8b5f5",
+        "tl_2025_06081_edges.zip": "3a2de30423ed41899b0acbfd18eec997712a5967c4b2b5fe54b1836cda3125b4",
+        "tl_2025_06_arealm.zip": "57bacfb6540a779d6814cbc2299c84a815ea863162f309b5d857b8a2229c9172"
+      }
+    }
+  }
+}
