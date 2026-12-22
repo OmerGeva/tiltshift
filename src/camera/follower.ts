@@ -127,6 +127,11 @@ export class RouteFollower extends EventTarget {
   private target(){
     if(this.removed||this.state==='free'||!this.screen.width||!this.screen.height)return;
     const frame={...this.options,...this.screen,speed:this.pace??this.options.speed};
+    // Rotation can notify the map before an app has measured its new
+    // controls. Wait for usable insets instead of painting a broken frame.
+    const insets=this.state==='overview'?frame.overviewPadding??frame.padding:frame.padding;
+    if(insets&&((insets.left??0)+(insets.right??0)>=frame.width||
+                (insets.top??0)+(insets.bottom??0)>=frame.height))return;
     return this.state==='overview'?
       this.route.overview({...frame,padding:frame.overviewPadding??frame.padding}):this.route.viewAt(this.metres,frame);
   }
