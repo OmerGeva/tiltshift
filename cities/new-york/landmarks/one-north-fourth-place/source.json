@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/one-north-fourth-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original stepped residential tower, metal fins, split rooftop service volumes and riverside deck. The rhythms of the windows, pool, plantings and individual lights are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3398150",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 3398150, 17 roof planes",
+      "use": "Compare the elevations and offsets of the main roof and setbacks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3023400004",
+      "use": "Address cross-check and reported floors when available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fxcollaborative.com/projects/138/1-north-4th-place/",
+      "terms": "reference-only",
+      "use": "Architect's description of the storeys, vertical metal panels, pool and terrace. Visual review of bay proportions and colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the relationship of the three Northside buildings to the esplanade."
+    }
+  ]
+}

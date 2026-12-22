@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "new-york/barclays-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Independently drawn arena with a grassy curved roof, layered weathering-steel exterior and open canopy. The three ribbons, screen colors and service volumes simplify the built structure. No advertising, team artwork or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3398156",
+      "use": "Placement, plan dimensions, removal of the survey duplicate and comparison with its roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 3398156, 52 roof planes",
+      "use": "Compare the elevations and offsets of the main roof and setbacks.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "Physical IDs 605240, 605260, 1642890 and 396640",
+      "use": "Orientation relative to Flatbush Avenue, Atlantic Avenue and Dean Street.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3418421, 3398591 and 3426300",
+      "use": "Check the service spaces against the three neighboring towers.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-roadbed",
+      "record": "Flatbush Avenue by BIN 3398156, 40.68261403 N 73.97524423 W",
+      "use": "Check the plaza against the roadway edge.",
+      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-sidewalk",
+      "record": "Flatbush Avenue by BIN 3398156, 40.68261403 N 73.97524423 W",
+      "use": "Check the pedestrian approach to the entrance.",
+      "url": "https://data.cityofnewyork.us/d/52n9-sdep",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/barclays-center",
+      "terms": "reference-only",
+      "use": "Material, structural span and 85-foot cantilever."
+    },
+    {
+      "kind": "reference",
+      "url": "https://siny.org/wp-content/uploads/2015/12/MetalsInConstruction_Winter13_BarclaysFacade.pdf",
+      "terms": "reference-only",
+      "use": "Oculus dimensions of 110 by 60 feet and the inner screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ominy.org/wp-content/uploads/2016/05/MetalsInConstruction_Spring16_Web_Barclays_Center_Green_Roof.pdf",
+      "terms": "reference-only",
+      "use": "Planted roof and placement of mechanical equipment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.barclayscenter.com/events/tours",
+      "terms": "reference-only",
+      "use": "Visual check of facade colors, entrance and planted roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://unclemikesmusings.blogspot.com/2021/10/how-to-go-to-brooklyn-nets-game-2021-22.html",
+      "terms": "reference-only",
+      "use": "Visual comparison of the older roof and canopy projection."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the current roof, openings and plaza."
+    }
+  ]
+}
