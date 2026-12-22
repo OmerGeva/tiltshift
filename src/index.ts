@@ -1,5 +1,5 @@
 import {pick} from './pick';
-import type {Batch} from './gl/renderer';
+import type {Batch} from './gl/scene';
 import {groundAt,parseRelief} from './terrain';
 import { Camera, clamp, ease, interpolate, mix, sanitized, toGeo, toLocal, displacement } from './camera';
 import { Renderer } from './gl/renderer';

@@ -1,0 +1,3907 @@
+From b3a77987816a2bb4883a91b9da695baae6ce5376 Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 13:07:10 -0500
+Subject: [PATCH 1/6] Add an experimental WebGPU backend behind the
+ webgpuDevice option
+
+Draws background, fill, line, raster, circle, symbol, fill-extrusion, sky and
+custom layers in mercator and globe with WGSL ports of the GLSL programs.
+A lost device falls back to WebGL2 on a new canvas.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ CHANGELOG.md                                |   1 +
+ src/index.ts                                |   4 +
+ src/render/painter.ts                       |   9 +-
+ src/style/style_layer/custom_style_layer.ts |  21 +-
+ src/ui/handler/scroll_zoom.ts               |   8 +
+ src/ui/handler_manager.ts                   |   5 +
+ src/ui/map.ts                               |  66 ++-
+ src/webgl/context.ts                        |  34 ++
+ src/webgl/draw/draw_custom.test.ts          |   2 +
+ src/webgl/draw/draw_custom.ts               |   7 +-
+ src/webgl/program_cache.ts                  |   7 +-
+ src/webgl/projection_uniform_buffer.ts      |   2 +-
+ src/webgpu/buffers.ts                       | 205 ++++++++++
+ src/webgpu/constants.ts                     |  26 ++
+ src/webgpu/custom_layer_frame.ts            |  36 ++
+ src/webgpu/draw_encoder.ts                  |  92 +++++
+ src/webgpu/gl_state.ts                      |  90 +++++
+ src/webgpu/mipmaps.ts                       |  62 +++
+ src/webgpu/pipeline_state.ts                |  99 +++++
+ src/webgpu/request_device.test.ts           |  29 ++
+ src/webgpu/request_device.ts                |  24 ++
+ src/webgpu/shader_module.ts                 | 143 +++++++
+ src/webgpu/shaders/basic.ts                 | 186 +++++++++
+ src/webgpu/shaders/fill_extrusion.ts        |  51 +++
+ src/webgpu/shaders/line.ts                  |  87 ++++
+ src/webgpu/shaders/prelude.ts               | 273 +++++++++++++
+ src/webgpu/shaders/program_source.ts        |  26 ++
+ src/webgpu/shaders/programs.ts              |  13 +
+ src/webgpu/shaders/sky.ts                   | 190 +++++++++
+ src/webgpu/shaders/symbol.ts                | 185 +++++++++
+ src/webgpu/test_util.ts                     |  35 ++
+ src/webgpu/uniform_block.test.ts            |  19 +
+ src/webgpu/uniform_block.ts                 |  71 ++++
+ src/webgpu/webgpu_context.ts                | 422 ++++++++++++++++++++
+ src/webgpu/webgpu_map.test.ts               |  65 +++
+ src/webgpu/webgpu_program.ts                | 160 ++++++++
+ src/webgpu/webgpu_texture.ts                |  93 +++++
+ 37 files changed, 2829 insertions(+), 19 deletions(-)
+ create mode 100644 src/webgpu/buffers.ts
+ create mode 100644 src/webgpu/constants.ts
+ create mode 100644 src/webgpu/custom_layer_frame.ts
+ create mode 100644 src/webgpu/draw_encoder.ts
+ create mode 100644 src/webgpu/gl_state.ts
+ create mode 100644 src/webgpu/mipmaps.ts
+ create mode 100644 src/webgpu/pipeline_state.ts
+ create mode 100644 src/webgpu/request_device.test.ts
+ create mode 100644 src/webgpu/request_device.ts
+ create mode 100644 src/webgpu/shader_module.ts
+ create mode 100644 src/webgpu/shaders/basic.ts
+ create mode 100644 src/webgpu/shaders/fill_extrusion.ts
+ create mode 100644 src/webgpu/shaders/line.ts
+ create mode 100644 src/webgpu/shaders/prelude.ts
+ create mode 100644 src/webgpu/shaders/program_source.ts
+ create mode 100644 src/webgpu/shaders/programs.ts
+ create mode 100644 src/webgpu/shaders/sky.ts
+ create mode 100644 src/webgpu/shaders/symbol.ts
+ create mode 100644 src/webgpu/test_util.ts
+ create mode 100644 src/webgpu/uniform_block.test.ts
+ create mode 100644 src/webgpu/uniform_block.ts
+ create mode 100644 src/webgpu/webgpu_context.ts
+ create mode 100644 src/webgpu/webgpu_map.test.ts
+ create mode 100644 src/webgpu/webgpu_program.ts
+ create mode 100644 src/webgpu/webgpu_texture.ts
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index af5260b2b..4be1d5a4b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,6 @@
+ ## main
+ ### ✨ Features and improvements
++- Add an experimental WebGPU backend, chosen with the `webgpuDevice` map option, and pass its device to custom layers
+ - _...Add new stuff here..._
+ 
+ ### 🐞 Bug fixes
+diff --git a/src/index.ts b/src/index.ts
+index 6fd58f3f0..d4ae34ad3 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -48,11 +48,13 @@ import {KeyboardHandler} from './ui/handler/keyboard.ts';
+ import {TwoFingersTouchPitchHandler, TwoFingersTouchRotateHandler, TwoFingersTouchZoomHandler, type AroundCenterOptions} from './ui/handler/two_fingers_touch.ts';
+ import {createTileMesh, type CreateTileMeshOptions, type IndicesType, type TileMesh} from './util/create_tile_mesh.ts';
+ import {GPUInitializationError} from './util/gpu_initialization_error.ts';
++import {requestWebGPUDevice} from './webgpu/request_device.ts';
+ import {EXTENT} from './data/extent.ts';
+ 
+ import type {Dispatcher} from './util/dispatcher.ts';
+ import type {MessageType, ActorMessage, RequestResponseMessageMap} from './util/actor_messages.ts';
+ import type {ControlPosition, IControl} from './ui/control/control.ts';
++import type {WebGPUCustomLayerFrame} from './webgpu/custom_layer_frame.ts';
+ import type {CustomRenderMethod, CustomLayerInterface, CustomRenderMethodInput, CustomLayerProjectionDataParams, CustomTerrainRenderInput, UnwrappedTileIDLiteral} from './style/style_layer/custom_style_layer.ts';
+ import type {AnchoredCameraOptions, AnimationOptions, CameraUpdateTransformFunction, EaseToOptions, FitBoundsOptions, FlyToOptions, JumpToOptions} from './ui/camera.ts';
+ import type {DistributiveKeys, DistributiveOmit, GeoJSONFeature, MapGeoJSONFeature} from './util/vectortile_to_geojson.ts';
+@@ -246,6 +248,7 @@ export {
+     Event,
+     AJAXError,
+     GPUInitializationError,
++    requestWebGPUDevice,
+     config,
+     CanvasSource,
+     GeoJSONSource,
+@@ -356,6 +359,7 @@ export {
+     type BoxZoomHandlerOptions,
+     type HandlerResult,
+     type CustomRenderMethodInput,
++    type WebGPUCustomLayerFrame,
+     type CustomTerrainRenderInput,
+     type ExpiryData,
+     type PositionAnchor,
+diff --git a/src/render/painter.ts b/src/render/painter.ts
+index 834e1076d..ef970fdf0 100644
+--- a/src/render/painter.ts
++++ b/src/render/painter.ts
+@@ -122,10 +122,11 @@ export class Painter {
+     /**
+      * @param store - the map's store, whose terrain DEM revision marks the terrain depth dirty, see
+      * {@link Painter.markTerrainDepthDirty}
++     * @param context - what draws, when it is not a WebGL context
+      */
+-    constructor(gl: WebGL2RenderingContext, store: MapStore) {
++    constructor(gl: WebGL2RenderingContext, store: MapStore, context: Context = new Context(gl)) {
+         this.drawFunctions = webglDrawFunctions;
+-        this.context = new Context(gl);
++        this.context = context;
+         this.programCache = new ProgramCache(this.context);
+         this.layerCompositeFbo = null;
+         this._tileTextures = {};
+@@ -247,6 +248,7 @@ export class Painter {
+ 
+     render(style: Style, projectedCamera: ProjectedCamera, worldCoordinateHelper: WorldCoordinateHelper, data: FrameRenderData): void {
+         if (this.context.gl.isContextLost()) return;
++        this.context.beginFrame();
+ 
+         const frameRenderContext = new FrameRenderContext({
+             projectedCamera,
+@@ -412,6 +414,7 @@ export class Painter {
+         // Set defaults for most GL values so that anyone using the state after the render
+         // encounters more expected values.
+         this.context.setDefault();
++        this.context.endFrame();
+     }
+ 
+     /**
+@@ -452,6 +455,8 @@ export class Painter {
+         if (layer.isHidden(frameRenderContext.projectedCamera.zoom)) return;
+         if (layer.type !== 'background' && layer.type !== 'custom' && !(coords || []).length) return;
+ 
++        if (!this.context.supportsLayer(layer)) return;
++
+         const draw = this.drawFunctions;
+         if (isSymbolStyleLayer(layer)) {
+             draw.symbol(painter, tileManager, layer, coords, frameRenderContext);
+diff --git a/src/style/style_layer/custom_style_layer.ts b/src/style/style_layer/custom_style_layer.ts
+index 415cca6f7..11f67bc75 100644
+--- a/src/style/style_layer/custom_style_layer.ts
++++ b/src/style/style_layer/custom_style_layer.ts
+@@ -6,6 +6,7 @@ import type {mat4} from 'gl-matrix';
+ import type {LayerSpecification} from '@maplibre/maplibre-gl-style-spec';
+ import type {CustomLayerProjectionData, RendererProjectionData} from '../../geo/projection/projection_data.ts';
+ import type {TerrainHeightMapTarget} from '../../render/terrain.ts';
++import type {WebGPUCustomLayerFrame} from '../../webgpu/custom_layer_frame.ts';
+ 
+ /**
+  * Type for an object literal that specifies a map tile.
+@@ -55,6 +56,10 @@ export type CustomLayerProjectionDataParams = {
+ * Input arguments exposed by custom render function.
+ */
+ export type CustomRenderMethodInput = {
++    /**
++     * What to draw with when the map draws with WebGPU, in which case the `gl` argument is null.
++     */
++    webgpu?: WebGPUCustomLayerFrame;
+     /**
+      * This value represents the distance from the camera to the far clipping plane.
+      * It is used in the calculation of the projection matrix to determine which objects are visible.
+@@ -325,17 +330,19 @@ export interface CustomLayerInterface {
+      * gives the layer a chance to initialize gl resources and register event listeners.
+      *
+      * @param map - The Map this custom layer was just added to.
+-     * @param gl - The gl context for the map.
++     * @param gl - The gl context for the map. Null when the map draws with WebGPU.
++     * @param webgpu - The device and formats when the map draws with WebGPU.
+      */
+-    onAdd?(map: Map, gl: WebGL2RenderingContext): void;
++    onAdd?(map: Map, gl: WebGL2RenderingContext, webgpu?: WebGPUCustomLayerFrame): void;
+     /**
+      * Optional method called when the layer has been removed from the Map with {@link Map.removeLayer}. This
+      * gives the layer a chance to clean up gl resources and event listeners.
+      *
+      * @param map - The Map this custom layer was just added to.
+-     * @param gl - The gl context for the map.
++     * @param gl - The gl context for the map. Null when the map draws with WebGPU.
++     * @param webgpu - The device and formats when the map draws with WebGPU.
+      */
+-    onRemove?(map: Map, gl: WebGL2RenderingContext): void;
++    onRemove?(map: Map, gl: WebGL2RenderingContext, webgpu?: WebGPUCustomLayerFrame): void;
+ }
+ 
+ export function validateCustomStyleLayer(layerObject: CustomLayerInterface): ValidationError[] {
+@@ -388,13 +395,15 @@ export class CustomStyleLayer extends StyleLayer {
+ 
+     onAdd: (map: Map) => void = (map: Map) => {
+         if (this.implementation.onAdd) {
+-            this.implementation.onAdd(map, map.painter.context.gl);
++            const webgpu = map.painter.context.getCustomLayerFrame();
++            this.implementation.onAdd(map, webgpu ? null : map.painter.context.gl, webgpu);
+         }
+     };
+ 
+     onRemove: (map: Map) => void = (map: Map) => {
+         if (this.implementation.onRemove) {
+-            this.implementation.onRemove(map, map.painter.context.gl);
++            const webgpu = map.painter.context.getCustomLayerFrame();
++            this.implementation.onRemove(map, webgpu ? null : map.painter.context.gl, webgpu);
+         }
+     };
+ }
+diff --git a/src/ui/handler/scroll_zoom.ts b/src/ui/handler/scroll_zoom.ts
+index 979df5ca3..9794e1a50 100644
+--- a/src/ui/handler/scroll_zoom.ts
++++ b/src/ui/handler/scroll_zoom.ts
+@@ -87,6 +87,14 @@ export class ScrollZoomHandler implements Handler {
+         this._wheelZoomRate = wheelZoomRate;
+     }
+ 
++    /**
++     * @internal
++     * Replaces the canvas that pointer positions are measured from.
++     */
++    setCanvas(canvas: HTMLElement): void {
++        this._canvas = canvas;
++    }
++
+     /**
+      * Set the zoom rate of a trackpad
+      * @param zoomRate - 1/100 The rate used to scale trackpad movement to a zoom value.
+diff --git a/src/ui/handler_manager.ts b/src/ui/handler_manager.ts
+index 65887b885..b222a8c38 100644
+--- a/src/ui/handler_manager.ts
++++ b/src/ui/handler_manager.ts
+@@ -333,6 +333,11 @@ export class HandlerManager extends Evented<MapEventType> {
+         }
+     }
+ 
++    /** Replaces the canvas that pointer positions are measured from. */
++    setCanvas(canvas: HTMLCanvasElement): void {
++        this._canvas = canvas;
++    }
++
+     destroy(): void {
+         if (this._frameId !== undefined) this._renderLoop.cancelRenderFrame(this._frameId);
+         for (const timeout of this._timeouts) clearTimeout(timeout);
+diff --git a/src/ui/map.ts b/src/ui/map.ts
+index 166f40477..b8d510dff 100644
+--- a/src/ui/map.ts
++++ b/src/ui/map.ts
+@@ -13,6 +13,7 @@ import {validateStyle, validateAndEmit} from '../style/validate_style.ts';
+ import {EvaluationParameters} from '../style/evaluation_parameters.ts';
+ import {Painter} from '../render/painter.ts';
+ import {GPUInitializationError} from '../util/gpu_initialization_error.ts';
++import {WebGPUContext} from '../webgpu/webgpu_context.ts';
+ import {Hash} from './hash.ts';
+ import {HandlerManager} from './handler_manager.ts';
+ import {MapEventFactory} from './map_event_factory.ts';
+@@ -161,6 +162,15 @@ export type MapOptions = {
+      * @defaultValue antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: false, desynchronized: false, contextType: 'webgl2'
+      */
+     canvasContextAttributes?: WebGLContextAttributesWithType;
++    /**
++     * @experimental
++     * A device to draw the map with WebGPU instead of WebGL, see {@link requestWebGPUDevice}. The map does not destroy it.
++     *
++     * Layers that the WebGPU backend cannot draw yet are left out: heatmap, hillshade and color-relief layers, patterns,
++     * line gradients, and layer opacity and blend modes. Terrain is not supported either. If the device is lost, the map
++     * continues with WebGL on a new canvas and fires `webglcontextlost` and `webglcontextrestored`.
++     */
++    webgpuDevice?: GPUDevice | null;
+     /**
+      * If `false`, the map won't attempt to re-request tiles once they expire per their HTTP `cacheControl`/`expires` headers.
+      * @defaultValue true
+@@ -663,6 +673,7 @@ export class Map extends Evented<MapEventType> {
+     _trackResize: boolean;
+     _resizeObserver: ResizeObserver;
+     _canvasContextAttributes: WebGLContextAttributesWithType;
++    _webgpuDevice: GPUDevice | null;
+     _refreshExpiredTiles: boolean;
+     _hash: Hash;
+     _delegatedListeners: Record<keyof MapEventType, DelegatedListener[]>;
+@@ -823,6 +834,7 @@ export class Map extends Evented<MapEventType> {
+         this._maxTileCacheSize = resolvedOptions.maxTileCacheSize;
+         this._maxTileCacheZoomLevels = resolvedOptions.maxTileCacheZoomLevels;
+         this._canvasContextAttributes = {...resolvedOptions.canvasContextAttributes};
++        this._webgpuDevice = resolvedOptions.webgpuDevice ?? null;
+         this._trackResize = resolvedOptions.trackResize === true;
+         this._terrainSkirtLength = resolvedOptions.terrainSkirtLength;
+         this._refreshExpiredTiles = resolvedOptions.refreshExpiredTiles === true;
+@@ -3083,6 +3095,8 @@ export class Map extends Evented<MapEventType> {
+     setTerrain(options: TerrainSpecification | null, styleOptions: StyleSetterOptions = {}): this {
+         this.style._checkLoaded();
+ 
++        if (options && !this.painter.context.supportsTerrain()) return this;
++
+         if (options && validateAndEmit(this, validateStyle.terrain, {value: options}, styleOptions)) {
+             return this;
+         }
+@@ -4271,12 +4285,8 @@ export class Map extends Evented<MapEventType> {
+             canvasContainer.classList.add('maplibregl-interactive');
+         }
+ 
+-        this._canvas = DOM.create('canvas', 'maplibregl-canvas', canvasContainer);
+-        this._canvas.addEventListener('webglcontextlost', this._contextLost, false);
+-        this._canvas.addEventListener('webglcontextrestored', this._contextRestored, false);
+-        this._canvas.setAttribute('tabindex', this._interactive ? '0' : '-1');
+-        this._canvas.setAttribute('aria-label', this._getUIString('Map.Title'));
+-        this._canvas.setAttribute('role', 'region');
++        this._canvas = this._createCanvas();
++        canvasContainer.appendChild(this._canvas);
+ 
+         this._resizeCanvas(dimensions[0], dimensions[1], clampedPixelRatio);
+ 
+@@ -4289,6 +4299,16 @@ export class Map extends Evented<MapEventType> {
+         this._container.addEventListener('scroll', this._onMapScroll, false);
+     }
+ 
++    private _createCanvas(): HTMLCanvasElement {
++        const canvas = DOM.create('canvas', 'maplibregl-canvas');
++        canvas.addEventListener('webglcontextlost', this._contextLost, false);
++        canvas.addEventListener('webglcontextrestored', this._contextRestored, false);
++        canvas.setAttribute('tabindex', this._interactive ? '0' : '-1');
++        canvas.setAttribute('aria-label', this._getUIString('Map.Title'));
++        canvas.setAttribute('role', 'region');
++        return canvas;
++    }
++
+     /**
+      * @internal
+      * Reverses the DOM mutations of {@link Map._setupContainer}, returning the container element to its pre-construction state.
+@@ -4321,9 +4341,13 @@ export class Map extends Evented<MapEventType> {
+ 
+     /**
+      * @internal
+-     * Creates the WebGL2 context and the painter. Throws {@link GPUInitializationError} when the context cannot be created.
++     * Creates the painter for the WebGPU device, or for a new WebGL2 context without one. Throws {@link GPUInitializationError} when the context cannot be created.
+      */
+     _setupPainter(): void {
++        if (this._webgpuDevice) {
++            this._setupWebGPUPainter(this._webgpuDevice);
++            return;
++        }
+ 
+         // Maplibre WebGL context requires alpha, depth and stencil buffers. It also forces premultipliedAlpha: true.
+         // We use the values provided in the map constructor for the rest of context attributes
+@@ -4349,6 +4373,34 @@ export class Map extends Evented<MapEventType> {
+         this.painter = new Painter(gl, this._store);
+     }
+ 
++    private _setupWebGPUPainter(device: GPUDevice): void {
++        const context = new WebGPUContext(this._canvas, device);
++        this.painter = new Painter(context.gl, this._store, context);
++        void device.lost.then(({message}) => {
++            if (this._removed || this.painter.context !== context) return;
++            context.setLost();
++            console.warn(`The WebGPU device was lost, so the map continues with WebGL. ${message}`);
++            this._replaceLostWebGPUCanvas();
++        });
++    }
++
++    /** Continues with WebGL on a new canvas, since a canvas keeps the type of its first context. */
++    private _replaceLostWebGPUCanvas(): void {
++        this._contextLost(new globalThis.Event('webglcontextlost') as WebGLContextEvent);
++        this._webgpuDevice = null;
++
++        const lostCanvas = this._canvas;
++        const canvas = this._canvas = this._createCanvas();
++        canvas.style.cssText = lostCanvas.style.cssText;
++        const hadFocus = lostCanvas.ownerDocument.activeElement === lostCanvas;
++        lostCanvas.replaceWith(canvas);
++        if (hadFocus) canvas.focus({preventScroll: true});
++        this._handlerManager.setCanvas(canvas);
++        this.scrollZoom.setCanvas(canvas);
++
++        this._contextRestored(new globalThis.Event('webglcontextrestored') as WebGLContextEvent);
++    }
++
+     /**
+      * @internal
+      * Moves the camera onto a new projection, keeping its state (center, pitch, etc.) constrained to it, and fires
+diff --git a/src/webgl/context.ts b/src/webgl/context.ts
+index 94faf669d..51684c959 100644
+--- a/src/webgl/context.ts
++++ b/src/webgl/context.ts
+@@ -9,6 +9,11 @@ import {ColorMode} from './color_mode.ts';
+ import {deepEqual} from '../util/util.ts';
+ import {ClearColor, ClearDepth, ClearStencil, ColorMask, DepthMask, StencilMask, StencilFunc, StencilOp, StencilTest, DepthRange, DepthTest, DepthFunc, Blend, BlendFunc, BlendColor, BlendEquation, CullFace, CullFaceSide, FrontFace, ProgramValue, ActiveTextureUnit, Viewport, BindFramebuffer, BindRenderbuffer, BindTexture, BindVertexBuffer, BindElementBuffer, BindVertexArray, PixelStoreUnpack, PixelStoreUnpackPremultiplyAlpha, PixelStoreUnpackFlipY} from './value.ts';
+ 
++import type {WebGPUCustomLayerFrame} from '../webgpu/custom_layer_frame.ts';
++import type {ProgramConfiguration} from '../data/program_configuration.ts';
++import type {Program} from './program.ts';
++import type {StyleLayer} from '../style/style_layer.ts';
++import type {UniformBindings} from './uniform_binding.ts';
+ import type {ViewportType} from './types.ts';
+ import type {DepthMode} from './depth_mode.ts';
+ import type {RenderTextureFormat, TextureFilter, TextureFormat} from '../render/texture_settings.ts';
+@@ -229,6 +234,35 @@ export class Context {
+         this.pixelStoreUnpackFlipY.setDefault();
+     }
+ 
++    /** Called before anything of a frame is drawn. */
++    beginFrame(): void {}
++
++    /** Called after everything of a frame is drawn. */
++    endFrame(): void {}
++
++    /** What custom layers draw with on WebGPU, where they get no WebGL context. */
++    getCustomLayerFrame(): WebGPUCustomLayerFrame | undefined {
++        return undefined;
++    }
++
++    /** Whether the backend can draw a layer with its current paint properties. */
++    supportsLayer(_layer: StyleLayer): boolean {
++        return true;
++    }
++
++    supportsTerrain(): boolean {
++        return true;
++    }
++
++    drawCustomLayer(render: () => void): void {
++        render();
++    }
++
++    /** Lets a backend replace the program for a shader. */
++    createProgram(_name: string, _configuration: ProgramConfiguration | null | undefined, _globe: boolean): Program<UniformBindings> | undefined {
++        return undefined;
++    }
++
+     createIndexBuffer(array: TriangleIndexArray | LineIndexArray | LineStripIndexArray, dynamicDraw?: boolean): IndexBuffer {
+         return new IndexBuffer(this, array, dynamicDraw);
+     }
+diff --git a/src/webgl/draw/draw_custom.test.ts b/src/webgl/draw/draw_custom.test.ts
+index ad8f7314c..b5851de16 100644
+--- a/src/webgl/draw/draw_custom.test.ts
++++ b/src/webgl/draw/draw_custom.test.ts
+@@ -34,6 +34,8 @@ describe('drawCustom', () => {
+         mockPainter.context = {
+             gl: {},
+             setCustomLayerDefaults: () => {},
++            getCustomLayerFrame: () => undefined,
++            drawCustomLayer: (render: () => void) => render(),
+             setColorMode: () => {},
+             setStencilMode: () => {},
+             setDepthMode: () => {},
+diff --git a/src/webgl/draw/draw_custom.ts b/src/webgl/draw/draw_custom.ts
+index c36a19da2..ffcfb8216 100644
+--- a/src/webgl/draw/draw_custom.ts
++++ b/src/webgl/draw/draw_custom.ts
+@@ -24,7 +24,10 @@ export function drawCustom(painter: Painter, tileManager: TileManager, layer: Cu
+ 
+     const projectionData = getCameraMath(projectedCamera).getProjectionDataForCustomLayer(projectedCamera, isRenderingGlobe);
+ 
++    const webgpu = context.getCustomLayerFrame();
++    const gl = webgpu ? null : context.gl;
+     const customLayerArgs: CustomRenderMethodInput = {
++        webgpu,
+         farZ: projectedCamera.farZ,
+         nearZ: projectedCamera.nearZ,
+         fov: projectedCamera.fov * Math.PI / 180, // fov converted to radians
+@@ -61,7 +64,7 @@ export function drawCustom(painter: Painter, tileManager: TileManager, layer: Cu
+             context.setCustomLayerDefaults();
+             context.setColorMode(frameRenderContext.colorModeForRenderPass());
+ 
+-            prerender.call(implementation, context.gl, customLayerArgs);
++            context.drawCustomLayer(() => prerender.call(implementation, gl, customLayerArgs));
+ 
+             context.setDirty();
+             painter.setBaseState();
+@@ -79,7 +82,7 @@ export function drawCustom(painter: Painter, tileManager: TileManager, layer: Cu
+ 
+         context.setDepthMode(depthMode);
+ 
+-        implementation.render(context.gl, customLayerArgs);
++        context.drawCustomLayer(() => implementation.render(gl, customLayerArgs));
+ 
+         context.setDirty();
+         painter.setBaseState();
+diff --git a/src/webgl/program_cache.ts b/src/webgl/program_cache.ts
+index 3c8232bcb..ee657dd23 100644
+--- a/src/webgl/program_cache.ts
++++ b/src/webgl/program_cache.ts
+@@ -1,6 +1,7 @@
+ import {shaders} from '../shaders/shaders.ts';
+ import {Program} from './program.ts';
+ import {programUniforms} from './program/program_uniforms.ts';
++import {VerticalPerspectiveShaderVariantKey} from '../geo/projection/vertical_perspective_projection.ts';
+ 
+ import type {Context} from './context.ts';
+ import type {ProgramConfiguration} from '../data/program_configuration.ts';
+@@ -56,7 +57,11 @@ export class ProgramCache {
+         const flags = variantFlags(variant);
+         let program = byFlags[flags];
+         if (!program) {
+-            program = new Program(
++            program = this.context.createProgram(
++                variant.name,
++                variant.programConfiguration,
++                variant.projectionShaderVariant.name === VerticalPerspectiveShaderVariantKey
++            ) ?? new Program(
+                 this.context,
+                 shaders[variant.name],
+                 variant.programConfiguration,
+diff --git a/src/webgl/projection_uniform_buffer.ts b/src/webgl/projection_uniform_buffer.ts
+index fac4bcea4..90002bb69 100644
+--- a/src/webgl/projection_uniform_buffer.ts
++++ b/src/webgl/projection_uniform_buffer.ts
+@@ -24,7 +24,7 @@ export function createProjectionUniformBuffer(context: Context): UniformBuffer {
+     return new UniformBuffer(context, UBO_BINDINGS.ProjectionUBO, layout);
+ }
+ 
+-function updateProjectionUniformBuffer(buffer: UniformBuffer, projectionData: ProjectionData): void {
++export function updateProjectionUniformBuffer(buffer: UniformBuffer, projectionData: ProjectionData): void {
+     const f32 = buffer.pending;
+     f32.set(projectionData.mainMatrix, offsets.u_projection_matrix);
+     f32.set(projectionData.fallbackMatrix, offsets.u_projection_fallback_matrix);
+diff --git a/src/webgpu/buffers.ts b/src/webgpu/buffers.ts
+new file mode 100644
+index 000000000..4a8b9a95e
+--- /dev/null
++++ b/src/webgpu/buffers.ts
+@@ -0,0 +1,205 @@
++import {BufferUsage} from './constants.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
++import type {StructArray, StructArrayMember} from '../util/struct_array.ts';
++
++const layoutIds: Map<string, number> = new Map();
++
++/** Numbers each distinct attribute layout, so that pipelines can be looked up without comparing layouts. */
++function getLayoutId(attributes: readonly StructArrayMember[], stride: number): number {
++    const key = `${stride}/${attributes.map(({name, type, components, offset}) => `${name}:${type}${components}@${offset}`).join()}`;
++    let id = layoutIds.get(key);
++    if (id === undefined) {
++        id = layoutIds.size;
++        layoutIds.set(key, id);
++    }
++    return id;
++}
++
++/** Spaces vertices out to a stride WebGPU accepts, which is a multiple of 4 bytes. */
++function padVertices(source: Uint8Array, itemSize: number, stride: number): Uint8Array {
++    const count = Math.floor(source.length / itemSize);
++    const padded = new Uint8Array(count * stride);
++    for (let i = 0; i < count; i++) {
++        for (let j = 0; j < itemSize; j++) padded[i * stride + j] = source[i * itemSize + j];
++    }
++    return padded;
++}
++
++/** Spreads bytes to a word each. Symbol opacities are one byte per vertex, written four at a time. */
++function bytesToWords(source: Uint8Array): Uint32Array {
++    const words = new Uint32Array(source.length);
++    for (let i = 0; i < source.length; i++) words[i] = source[i];
++    return words;
++}
++
++/** Buffer writes cover whole words. Struct arrays allocate in steps far larger than one, so the words past the end exist. */
++function wholeWords(array: StructArray): Uint8Array {
++    const length = array.length * array.bytesPerElement;
++    const words = Math.ceil(length / 4) * 4;
++    if (array.arrayBuffer.byteLength >= words) return new Uint8Array(array.arrayBuffer, 0, words);
++    const bytes = new Uint8Array(words);
++    bytes.set(new Uint8Array(array.arrayBuffer, 0, length));
++    return bytes;
++}
++
++/** @internal The WebGPU counterpart of `VertexBuffer`. */
++export class WebGPUVertexBuffer {
++    readonly length: number;
++    readonly attributes: readonly StructArrayMember[];
++    /** The bytes between vertices on the GPU. */
++    readonly stride: number;
++    /** Set by `SymbolBuffers` for the opacities, see {@link bytesToWords}. */
++    itemSize: number;
++    readonly layoutId: number;
++    readonly dynamicDraw: boolean;
++    buffer: GPUBuffer | undefined;
++    private readonly context: WebGPUContext;
++    private readonly hasByteVertices: boolean;
++    private lastDrawnFrame: number = -1;
++
++    constructor(context: WebGPUContext, array: StructArray, attributes: readonly StructArrayMember[], dynamicDraw?: boolean) {
++        this.context = context;
++        this.length = array.length;
++        this.hasByteVertices = attributes.length === 1 && attributes[0].type === 'Uint8' && attributes[0].components === 1;
++        this.attributes = this.hasByteVertices ? [{...attributes[0], type: 'Uint32'}] : attributes;
++        this.itemSize = array.bytesPerElement;
++        this.stride = this.hasByteVertices ? 4 : Math.ceil(array.bytesPerElement / 4) * 4;
++        this.layoutId = getLayoutId(this.attributes, this.stride);
++        this.dynamicDraw = Boolean(dynamicDraw);
++        const data = this.getVertices(array);
++        this.buffer = context.device.createBuffer({
++            size: Math.max(4, data.byteLength),
++            usage: BufferUsage.VERTEX | BufferUsage.COPY_DST
++        });
++        if (data.byteLength) context.device.queue.writeBuffer(this.buffer, 0, data);
++        if (!this.dynamicDraw) array.freeBufferAfterUpload();
++    }
++
++    private getVertices(array: StructArray): Uint8Array | Uint32Array {
++        if (!this.hasByteVertices && array.bytesPerElement === this.stride) return wholeWords(array);
++        const bytes = new Uint8Array(array.arrayBuffer, 0, array.length * array.bytesPerElement);
++        return this.hasByteVertices ? bytesToWords(bytes) : padVertices(bytes, array.bytesPerElement, this.stride);
++    }
++
++    bind(): void {}
++
++    bindForDraw(): GPUBuffer {
++        this.lastDrawnFrame = this.context.frame;
++        return this.buffer;
++    }
++
++    updateData(array: StructArray): void {
++        if (array.length !== this.length) throw new Error(`Length of new data is ${array.length}, which doesn't match current length of ${this.length}`);
++        if (!this.buffer || !array.length) return;
++        this.buffer = this.context.getWritableBuffer(this.buffer, this.lastDrawnFrame);
++        this.context.device.queue.writeBuffer(this.buffer, 0, this.getVertices(array));
++    }
++
++    destroy(): void {
++        if (!this.buffer) return;
++        this.context.release(this.buffer);
++        this.buffer = undefined;
++    }
++}
++
++/** @internal The WebGPU counterpart of `IndexBuffer`. */
++export class WebGPUIndexBuffer {
++    readonly dynamicDraw: boolean;
++    buffer: GPUBuffer | undefined;
++    private readonly context: WebGPUContext;
++    private lastDrawnFrame: number = -1;
++
++    constructor(context: WebGPUContext, array: StructArray, dynamicDraw?: boolean) {
++        this.context = context;
++        this.dynamicDraw = Boolean(dynamicDraw);
++        const data = wholeWords(array);
++        this.buffer = context.device.createBuffer({
++            size: Math.max(4, data.byteLength),
++            usage: BufferUsage.INDEX | BufferUsage.COPY_DST
++        });
++        if (data.byteLength) context.device.queue.writeBuffer(this.buffer, 0, data);
++        if (!this.dynamicDraw) array.freeBufferAfterUpload();
++    }
++
++    bind(): void {}
++
++    bindForDraw(): GPUBuffer {
++        this.lastDrawnFrame = this.context.frame;
++        return this.buffer;
++    }
++
++    updateData(array: StructArray): void {
++        if (!this.dynamicDraw) throw new Error('Attempted to update data while not in dynamic mode.');
++        const data = wholeWords(array);
++        if (!this.buffer || !data.byteLength) return;
++        this.buffer = this.context.getWritableBuffer(this.buffer, this.lastDrawnFrame);
++        this.context.device.queue.writeBuffer(this.buffer, 0, data);
++    }
++
++    destroy(): void {
++        if (!this.buffer) return;
++        this.context.release(this.buffer);
++        this.buffer = undefined;
++    }
++}
++
++/**
++ * @internal
++ * Collects the uniforms of a whole frame, which reach the GPU in one write before the frame is submitted.
++ */
++export class UniformArena {
++    static readonly ALIGNMENT = 256;
++    /** The bytes past an offset that a binding can see. */
++    static readonly WINDOW = 512;
++
++    buffer: GPUBuffer;
++    bindGroup: GPUBindGroup;
++    private bytes: Uint8Array;
++    private floats: Float32Array;
++    private used: number = 0;
++    /** Buffers the frame outgrew. The draws recorded with them read the same offsets, so they get the same bytes. */
++    private outgrown: GPUBuffer[] = [];
++
++    constructor(private readonly device: GPUDevice, private readonly createBindGroup: (buffer: GPUBuffer) => GPUBindGroup, size: number = 1 << 17) {
++        this.allocate(size);
++    }
++
++    private allocate(size: number): void {
++        const bytes = new Uint8Array(size);
++        if (this.bytes) bytes.set(this.bytes);
++        this.bytes = bytes;
++        this.floats = new Float32Array(bytes.buffer);
++        this.buffer = this.device.createBuffer({size, usage: BufferUsage.UNIFORM | BufferUsage.COPY_DST});
++        this.bindGroup = this.createBindGroup(this.buffer);
++    }
++
++    /** Copies one block in and returns its offset in bytes. */
++    push(block: Float32Array): number {
++        const offset = this.used;
++        if (offset + Math.max(block.byteLength, UniformArena.WINDOW) > this.bytes.length) {
++            this.outgrown.push(this.buffer);
++            this.allocate(this.bytes.length * 2);
++        }
++        this.floats.set(block, offset / 4);
++        this.used += Math.ceil(block.byteLength / UniformArena.ALIGNMENT) * UniformArena.ALIGNMENT;
++        return offset;
++    }
++
++    /** Writes the frame's uniforms. Returns the buffers that can be destroyed once the frame is submitted. */
++    flush(): GPUBuffer[] {
++        const {outgrown} = this;
++        for (const buffer of outgrown) {
++            this.device.queue.writeBuffer(buffer, 0, this.bytes, 0, buffer.size);
++        }
++        if (this.used) this.device.queue.writeBuffer(this.buffer, 0, this.bytes, 0, this.used);
++        this.used = 0;
++        this.outgrown = [];
++        return outgrown;
++    }
++
++    destroy(): void {
++        this.buffer.destroy();
++        for (const buffer of this.outgrown) buffer.destroy();
++    }
++}
+diff --git a/src/webgpu/constants.ts b/src/webgpu/constants.ts
+new file mode 100644
+index 000000000..1486b269b
+--- /dev/null
++++ b/src/webgpu/constants.ts
+@@ -0,0 +1,26 @@
++/** The `GPUBufferUsage` flags, which exist as globals only where WebGPU does. */
++export const BufferUsage = {
++    COPY_SRC: 0x0004,
++    COPY_DST: 0x0008,
++    INDEX: 0x0010,
++    VERTEX: 0x0020,
++    UNIFORM: 0x0040,
++    STORAGE: 0x0080,
++    INDIRECT: 0x0100
++} as const;
++
++/** The `GPUTextureUsage` flags. */
++export const TextureUsage = {
++    COPY_SRC: 0x01,
++    COPY_DST: 0x02,
++    TEXTURE_BINDING: 0x04,
++    STORAGE_BINDING: 0x08,
++    RENDER_ATTACHMENT: 0x10
++} as const;
++
++/** The `GPUShaderStage` flags. */
++export const ShaderStage = {
++    VERTEX: 0x1,
++    FRAGMENT: 0x2,
++    COMPUTE: 0x4
++} as const;
+diff --git a/src/webgpu/custom_layer_frame.ts b/src/webgpu/custom_layer_frame.ts
+new file mode 100644
+index 000000000..a9a18d9e7
+--- /dev/null
++++ b/src/webgpu/custom_layer_frame.ts
+@@ -0,0 +1,36 @@
++/**
++ * What a custom layer needs to draw with the map's WebGPU device. It is passed as `webgpu` in the arguments of
++ * {@link CustomLayerInterface.prerender} and {@link CustomLayerInterface.render}, and to `onAdd` and `onRemove`,
++ * when the map draws with WebGPU. The `gl` argument is null then.
++ *
++ * @group Styles
++ */
++export interface WebGPUCustomLayerFrame {
++    readonly device: GPUDevice;
++    /** The format of the canvas, and of every texture passed to `redirect`. */
++    readonly format: GPUTextureFormat;
++    /** The format of the depth and stencil buffer in the pass. */
++    readonly depthFormat: GPUTextureFormat;
++    /** The size of the canvas in device pixels. */
++    readonly width: number;
++    readonly height: number;
++    /**
++     * The encoder of the frame, for passes and copies of the layer's own. Reading it ends the map's pass, so it is best
++     * used in `prerender`, before the map has begun one. The map submits it after the last layer.
++     */
++    readonly encoder: GPUCommandEncoder;
++    /**
++     * The map's render pass, for `render`. The viewport is the whole canvas, and depth is written the WebGPU way,
++     * from 0 to 1. The layer sets the pipeline, bind groups and buffers it needs and does not need to restore any.
++     */
++    readonly pass: GPURenderPassEncoder;
++    /** Keeps depth and stencil from one of the map's passes to the next. Call it in `prerender` in each frame that ends a pass early. */
++    keepDepth(): void;
++    /**
++     * Makes the layers that follow draw into a texture of the canvas's size, cleared first, instead of the canvas.
++     * They keep the depth and stencil of the canvas. Pass null to return to the canvas.
++     */
++    redirect(texture: GPUTexture | null): void;
++    /** Destroys a buffer or texture once the frames that may use it have been submitted. */
++    release(resource: {destroy(): void}): void;
++}
+diff --git a/src/webgpu/draw_encoder.ts b/src/webgpu/draw_encoder.ts
+new file mode 100644
+index 000000000..bfa1cd0ad
+--- /dev/null
++++ b/src/webgpu/draw_encoder.ts
+@@ -0,0 +1,92 @@
++/**
++ * @internal
++ * Records the draws of one render pass and leaves out the state that is already set.
++ */
++export class DrawEncoder {
++    private pipeline: GPURenderPipeline | null = null;
++    private uniformBindGroup: GPUBindGroup | null = null;
++    private uniformOffsets: Uint32Array = new Uint32Array(3);
++    private textureBindGroup: GPUBindGroup | null = null;
++    private stencilReference: number = 0;
++    private minDepth: number = 0;
++    private maxDepth: number = 1;
++    private readonly vertexBuffers: GPUBuffer[] = [];
++    private indexBuffer: GPUBuffer | null = null;
++
++    constructor(
++        readonly pass: GPURenderPassEncoder,
++        private readonly width: number,
++        private readonly height: number,
++        private readonly getUniformBindGroup: () => GPUBindGroup,
++        private frameOffset: number
++    ) {}
++
++    /** Forgets the state, after a custom layer has recorded into the same pass. */
++    reset(): void {
++        this.pipeline = this.uniformBindGroup = this.textureBindGroup = this.indexBuffer = null;
++        this.vertexBuffers.length = 0;
++        this.stencilReference = this.minDepth = this.maxDepth = NaN;
++    }
++
++    /** Gives a custom layer the state that a new pass has. */
++    prepareForCustomLayer(): void {
++        this.pass.setViewport(0, 0, this.width, this.height, 0, 1);
++        this.pass.setStencilReference(0);
++    }
++
++    setFrameOffset(offset: number): void {
++        this.frameOffset = offset;
++    }
++
++    setPipeline(pipeline: GPURenderPipeline): void {
++        if (this.pipeline === pipeline) return;
++        this.pipeline = pipeline;
++        this.pass.setPipeline(pipeline);
++    }
++
++    setUniforms(projectionOffset: number, uniformOffset: number): void {
++        const bindGroup = this.getUniformBindGroup();
++        const offsets = this.uniformOffsets;
++        if (this.uniformBindGroup === bindGroup && offsets[0] === projectionOffset && offsets[1] === this.frameOffset && offsets[2] === uniformOffset) return;
++        this.uniformBindGroup = bindGroup;
++        offsets[0] = projectionOffset;
++        offsets[1] = this.frameOffset;
++        offsets[2] = uniformOffset;
++        this.pass.setBindGroup(0, bindGroup, offsets, 0, 3);
++    }
++
++    setTextures(bindGroup: GPUBindGroup): void {
++        if (this.textureBindGroup === bindGroup) return;
++        this.textureBindGroup = bindGroup;
++        this.pass.setBindGroup(1, bindGroup);
++    }
++
++    setStencilReference(reference: number): void {
++        if (this.stencilReference === reference) return;
++        this.stencilReference = reference;
++        this.pass.setStencilReference(reference);
++    }
++
++    setDepthRange(minDepth: number, maxDepth: number): void {
++        if (this.minDepth === minDepth && this.maxDepth === maxDepth) return;
++        this.minDepth = minDepth;
++        this.maxDepth = maxDepth;
++        this.pass.setViewport(0, 0, this.width, this.height, minDepth, maxDepth);
++    }
++
++    setVertexBuffer(slot: number, buffer: GPUBuffer): void {
++        if (this.vertexBuffers[slot] === buffer) return;
++        this.vertexBuffers[slot] = buffer;
++        this.pass.setVertexBuffer(slot, buffer);
++    }
++
++    setIndexBuffer(buffer: GPUBuffer): void {
++        if (this.indexBuffer === buffer) return;
++        this.indexBuffer = buffer;
++        this.pass.setIndexBuffer(buffer, 'uint16');
++    }
++
++    drawIndexed(indexCount: number, firstIndex: number, baseVertex: number): void {
++        this.pass.drawIndexed(indexCount, 1, firstIndex, baseVertex);
++    }
++}
+diff --git a/src/webgpu/gl_state.ts b/src/webgpu/gl_state.ts
+new file mode 100644
+index 000000000..0e3a8de3a
+--- /dev/null
++++ b/src/webgpu/gl_state.ts
+@@ -0,0 +1,90 @@
++/**
++ * @internal
++ * Stands in for the WebGL context in code that is shared by both backends. The layer drawing code names its state with
++ * GL constants and writes it through the values of `Context`, which remember what was set. Here the GL calls behind
++ * those values do nothing: a draw reads the remembered values and builds its pipeline from them.
++ */
++export class GLState {
++    readonly NEVER = 0x0200;
++    readonly LESS = 0x0201;
++    readonly EQUAL = 0x0202;
++    readonly LEQUAL = 0x0203;
++    readonly GREATER = 0x0204;
++    readonly NOTEQUAL = 0x0205;
++    readonly GEQUAL = 0x0206;
++    readonly ALWAYS = 0x0207;
++    readonly ZERO = 0;
++    readonly ONE = 1;
++    readonly SRC_ALPHA = 0x0302;
++    readonly ONE_MINUS_SRC_ALPHA = 0x0303;
++    readonly CONSTANT_COLOR = 0x8001;
++    readonly FUNC_ADD = 0x8006;
++    readonly KEEP = 0x1E00;
++    readonly REPLACE = 0x1E01;
++    readonly FRONT = 0x0404;
++    readonly BACK = 0x0405;
++    readonly CW = 0x0900;
++    readonly CCW = 0x0901;
++    readonly LINES = 1;
++    readonly LINE_STRIP = 3;
++    readonly TRIANGLES = 4;
++    readonly TEXTURE_2D = 0x0DE1;
++    readonly TEXTURE0 = 0x84C0;
++    readonly TEXTURE1 = 0x84C1;
++    readonly TEXTURE2 = 0x84C2;
++    readonly TEXTURE3 = 0x84C3;
++    readonly TEXTURE4 = 0x84C4;
++    readonly RGBA = 0x1908;
++    readonly ALPHA = 0x1906;
++    readonly UNSIGNED_BYTE = 0x1401;
++    readonly MAX_TEXTURE_SIZE = 0x0D33;
++    readonly UNIFORM_BUFFER = 0x8A11;
++    readonly DYNAMIC_DRAW = 0x88E8;
++
++    /** Set when the device is lost, after which nothing can be drawn. */
++    lost: boolean = false;
++
++    constructor(private readonly canvas: HTMLCanvasElement, private readonly maxTextureSize: number) {}
++
++    get drawingBufferWidth(): number { return this.canvas.width; }
++    get drawingBufferHeight(): number { return this.canvas.height; }
++
++    isContextLost(): boolean { return this.lost; }
++    getExtension(): null { return null; }
++    getParameter(): number { return this.maxTextureSize; }
++
++    createBuffer(): object { return {}; }
++    createVertexArray(): null { return null; }
++    deleteBuffer(): void {}
++    deleteProgram(): void {}
++    deleteTexture(): void {}
++    deleteVertexArray(): void {}
++    bufferData(): void {}
++    bindBuffer(): void {}
++    bindBufferBase(): void {}
++    bindFramebuffer(): void {}
++    bindRenderbuffer(): void {}
++    bindTexture(): void {}
++    bindVertexArray(): void {}
++    activeTexture(): void {}
++    blendColor(): void {}
++    blendEquation(): void {}
++    blendFunc(): void {}
++    clearColor(): void {}
++    clearDepth(): void {}
++    clearStencil(): void {}
++    colorMask(): void {}
++    cullFace(): void {}
++    depthFunc(): void {}
++    depthMask(): void {}
++    depthRange(): void {}
++    disable(): void {}
++    enable(): void {}
++    frontFace(): void {}
++    pixelStorei(): void {}
++    stencilFunc(): void {}
++    stencilMask(): void {}
++    stencilOp(): void {}
++    useProgram(): void {}
++    viewport(): void {}
++}
+diff --git a/src/webgpu/mipmaps.ts b/src/webgpu/mipmaps.ts
+new file mode 100644
+index 000000000..c0dba119c
+--- /dev/null
++++ b/src/webgpu/mipmaps.ts
+@@ -0,0 +1,62 @@
++const code = /* wgsl */`
++@group(0) @binding(0) var source: texture_2d<f32>;
++@group(0) @binding(1) var linear: sampler;
++
++struct Varyings {
++    @builtin(position) position: vec4f,
++    @location(0) uv: vec2f,
++}
++
++@vertex fn vertex_main(@builtin(vertex_index) index: u32) -> Varyings {
++    let uv = vec2f(f32((index << 1u) & 2u), f32(index & 2u));
++    return Varyings(vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 0.0, 1.0), uv);
++}
++
++@fragment fn fragment_main(input: Varyings) -> @location(0) vec4f {
++    return textureSampleLevel(source, linear, input.uv, 0.0);
++}`;
++
++/** @internal Fills the smaller levels of a texture, each from the one before it. */
++export class MipmapGenerator {
++    private pipelines: Map<GPUTextureFormat, GPURenderPipeline> = new Map();
++    private sampler: GPUSampler;
++
++    constructor(private readonly device: GPUDevice, private readonly getEncoder: () => GPUCommandEncoder) {
++        this.sampler = device.createSampler({magFilter: 'linear', minFilter: 'linear'});
++    }
++
++    private getPipeline(format: GPUTextureFormat): GPURenderPipeline {
++        let pipeline = this.pipelines.get(format);
++        if (!pipeline) {
++            const module = this.device.createShaderModule({label: 'mipmap', code});
++            pipeline = this.device.createRenderPipeline({
++                label: 'mipmap',
++                layout: 'auto',
++                vertex: {module},
++                fragment: {module, targets: [{format}]}
++            });
++            this.pipelines.set(format, pipeline);
++        }
++        return pipeline;
++    }
++
++    generate(texture: GPUTexture): void {
++        const pipeline = this.getPipeline(texture.format);
++        const encoder = this.getEncoder();
++        for (let level = 1; level < texture.mipLevelCount; level++) {
++            const pass = encoder.beginRenderPass({
++                colorAttachments: [{view: texture.createView({baseMipLevel: level, mipLevelCount: 1}), loadOp: 'clear', storeOp: 'store'}]
++            });
++            pass.setPipeline(pipeline);
++            pass.setBindGroup(0, this.device.createBindGroup({
++                layout: pipeline.getBindGroupLayout(0),
++                entries: [
++                    {binding: 0, resource: texture.createView({baseMipLevel: level - 1, mipLevelCount: 1})},
++                    {binding: 1, resource: this.sampler}
++                ]
++            }));
++            pass.draw(3);
++            pass.end();
++        }
++    }
++}
+diff --git a/src/webgpu/pipeline_state.ts b/src/webgpu/pipeline_state.ts
+new file mode 100644
+index 000000000..84311167f
+--- /dev/null
++++ b/src/webgpu/pipeline_state.ts
+@@ -0,0 +1,99 @@
++import type {ColorMode} from '../webgl/color_mode.ts';
++import type {CullFaceMode} from '../webgl/cull_face_mode.ts';
++import type {DepthMode} from '../webgl/depth_mode.ts';
++import type {StencilMode} from '../webgl/stencil_mode.ts';
++
++const GL_NEVER = 0x0200;
++const GL_ALWAYS = 0x0207;
++const GL_REPLACE = 0x1E01;
++const GL_FRONT = 0x0404;
++const GL_CCW = 0x0901;
++
++/** In the order of the GL constants, which count up from `GL_NEVER`. */
++const COMPARE_FUNCTIONS: GPUCompareFunction[] = ['never', 'less', 'equal', 'less-equal', 'greater', 'not-equal', 'greater-equal', 'always'];
++
++const BLEND_FACTORS: Record<number, GPUBlendFactor> = {
++    0x0000: 'zero',
++    0x0001: 'one',
++    0x0300: 'src',
++    0x0301: 'one-minus-src',
++    0x0302: 'src-alpha',
++    0x0303: 'one-minus-src-alpha',
++    0x0304: 'dst-alpha',
++    0x0305: 'one-minus-dst-alpha',
++    0x0306: 'dst',
++    0x0307: 'one-minus-dst',
++    0x8001: 'constant'
++};
++
++/** GL draw modes: 1 is `LINES`, 3 is `LINE_STRIP` and 4 is `TRIANGLES`. */
++const TOPOLOGIES: Record<number, GPUPrimitiveTopology> = {1: 'line-list', 3: 'line-strip', 4: 'triangle-list'};
++
++const blendIds: number[] = [];
++
++function getBlendId(source: number, destination: number): number {
++    const key = source * 0x10000 + destination;
++    const id = blendIds.indexOf(key);
++    return id < 0 ? blendIds.push(key) - 1 : id;
++}
++
++/**
++ * Packs the state that a WebGPU pipeline fixes and GL sets per draw into one number.
++ * The stencil reference and the depth range stay out of it, since WebGPU sets those per draw too.
++ */
++export function getPipelineStateKey(drawMode: number, depth: Readonly<DepthMode>, stencil: Readonly<StencilMode>, color: Readonly<ColorMode>, cull: Readonly<CullFaceMode>): number {
++    const {mask} = color;
++    let key = getBlendId(color.blendFunction[0], color.blendFunction[1]);
++    key = key * 16 + (mask[0] ? 1 : 0) + (mask[1] ? 2 : 0) + (mask[2] ? 4 : 0) + (mask[3] ? 8 : 0);
++    key = key * 16 + (depth.func - GL_NEVER) * 2 + (depth.mask ? 1 : 0);
++    key = key * 32 + (stencil.test.func - GL_NEVER) * 4 + (stencil.test.mask ? 2 : 0) + (stencil.mask ? 1 : 0);
++    key = key * 8 + (stencil.fail === GL_REPLACE ? 4 : 0) + (stencil.depthFail === GL_REPLACE ? 2 : 0) + (stencil.pass === GL_REPLACE ? 1 : 0);
++    key = key * 8 + (cull.enable ? 4 : 0) + (cull.mode === GL_FRONT ? 2 : 0) + (cull.frontFace === GL_CCW ? 1 : 0);
++    return key * 8 + drawMode;
++}
++
++export type PipelineState = Required<Pick<GPURenderPipelineDescriptor, 'primitive' | 'depthStencil'>> & {target: GPUColorTargetState};
++
++export function createPipelineState(
++    drawMode: number,
++    depth: Readonly<DepthMode>,
++    stencil: Readonly<StencilMode>,
++    color: Readonly<ColorMode>,
++    cull: Readonly<CullFaceMode>,
++    format: GPUTextureFormat,
++    depthFormat: GPUTextureFormat
++): PipelineState {
++    const stencilFace: GPUStencilFaceState = {
++        compare: COMPARE_FUNCTIONS[stencil.test.func - GL_NEVER],
++        failOp: stencil.fail === GL_REPLACE ? 'replace' : 'keep',
++        depthFailOp: stencil.depthFail === GL_REPLACE ? 'replace' : 'keep',
++        passOp: stencil.pass === GL_REPLACE ? 'replace' : 'keep'
++    };
++    const [source, destination] = color.blendFunction;
++    const blend: GPUBlendComponent = {srcFactor: BLEND_FACTORS[source], dstFactor: BLEND_FACTORS[destination]};
++    const {mask} = color;
++    const topology = TOPOLOGIES[drawMode];
++    return {
++        primitive: {
++            topology,
++            stripIndexFormat: topology === 'line-strip' ? 'uint16' : undefined,
++            cullMode: !cull.enable ? 'none' : cull.mode === GL_FRONT ? 'front' : 'back',
++            frontFace: cull.frontFace === GL_CCW ? 'ccw' : 'cw'
++        },
++        depthStencil: {
++            format: depthFormat,
++            depthCompare: COMPARE_FUNCTIONS[depth.func - GL_NEVER],
++            // GL writes no depth while the depth test is off, which is how `Context` sets a mode that always passes and has no mask.
++            depthWriteEnabled: depth.mask,
++            stencilFront: stencilFace,
++            stencilBack: stencilFace,
++            stencilReadMask: stencil.test.func === GL_ALWAYS ? 0 : stencil.test.mask,
++            stencilWriteMask: stencil.mask
++        },
++        target: {
++            format,
++            blend: source === 1 && destination === 0 ? undefined : {color: blend, alpha: blend},
++            writeMask: (mask[0] ? 1 : 0) + (mask[1] ? 2 : 0) + (mask[2] ? 4 : 0) + (mask[3] ? 8 : 0)
++        }
++    };
++}
+diff --git a/src/webgpu/request_device.test.ts b/src/webgpu/request_device.test.ts
+new file mode 100644
+index 000000000..d9bada620
+--- /dev/null
++++ b/src/webgpu/request_device.test.ts
+@@ -0,0 +1,29 @@
++import {afterEach, describe, expect, test, vi} from 'vitest';
++import {requestWebGPUDevice} from './request_device.ts';
++
++function stubAdapter(requestAdapter: () => Promise<unknown>) {
++    Object.defineProperty(navigator, 'gpu', {configurable: true, value: {requestAdapter}});
++}
++
++describe('requestWebGPUDevice', () => {
++    afterEach(() => {
++        delete (navigator as any).gpu;
++    });
++
++    test('resolves to null without WebGPU, an adapter or a hardware adapter', async () => {
++        await expect(requestWebGPUDevice()).resolves.toBeNull();
++        stubAdapter(async () => null);
++        await expect(requestWebGPUDevice()).resolves.toBeNull();
++        stubAdapter(async () => ({info: {isFallbackAdapter: true}}));
++        await expect(requestWebGPUDevice()).resolves.toBeNull();
++        stubAdapter(async () => { throw new Error('no'); });
++        await expect(requestWebGPUDevice()).resolves.toBeNull();
++    });
++
++    test('asks for the optional features that the adapter has', async () => {
++        const requestDevice = vi.fn(async (_descriptor: GPUDeviceDescriptor) => 'device');
++        stubAdapter(async () => ({features: new Set(['timestamp-query']), limits: {maxTextureDimension2D: 16384}, requestDevice}));
++        await expect(requestWebGPUDevice(['timestamp-query', 'shader-f16'])).resolves.toBe('device');
++        expect(requestDevice.mock.calls[0][0].requiredFeatures).toEqual(['timestamp-query']);
++    });
++});
+diff --git a/src/webgpu/request_device.ts b/src/webgpu/request_device.ts
+new file mode 100644
+index 000000000..ef38b0b20
+--- /dev/null
++++ b/src/webgpu/request_device.ts
+@@ -0,0 +1,24 @@
++/**
++ * @experimental
++ * Requests a device for the `webgpuDevice` option of {@link Map}. Resolves to null where WebGPU is missing, where it
++ * fails to start, and where it would run in software, so that the map can be created with WebGL then.
++ *
++ * @param optionalFeatures - features to turn on if the adapter has them
++ * @example
++ * ```ts
++ * const map = new Map({container, style, webgpuDevice: await requestWebGPUDevice()});
++ * ```
++ */
++export async function requestWebGPUDevice(optionalFeatures: GPUFeatureName[] = []): Promise<GPUDevice | null> {
++    if (typeof navigator === 'undefined' || !navigator.gpu) return null;
++    try {
++        const adapter = await navigator.gpu.requestAdapter({powerPreference: 'high-performance'});
++        if (!adapter || adapter.info?.isFallbackAdapter) return null;
++        return await adapter.requestDevice({
++            requiredFeatures: optionalFeatures.filter(feature => adapter.features.has(feature)),
++            requiredLimits: {maxTextureDimension2D: adapter.limits.maxTextureDimension2D}
++        });
++    } catch {
++        return null;
++    }
++}
+diff --git a/src/webgpu/shader_module.ts b/src/webgpu/shader_module.ts
+new file mode 100644
+index 000000000..e379d9ef7
+--- /dev/null
++++ b/src/webgpu/shader_module.ts
+@@ -0,0 +1,143 @@
++import {globePrelude, mercatorPrelude, prelude} from './shaders/prelude.ts';
++
++import type {PaintType, ProgramSource, VariableType} from './shaders/program_source.ts';
++import type {UniformBlock} from './uniform_block.ts';
++import type {WebGPUVertexBuffer} from './buffers.ts';
++import type {StructArrayMember} from '../util/struct_array.ts';
++
++/** The WGSL type a vertex format is read as, and the format's name before its component count. */
++const VERTEX_TYPES: Record<string, {scalar: 'f32' | 'i32' | 'u32'; format: string}> = {
++    Int8: {scalar: 'i32', format: 'sint8'},
++    Uint8: {scalar: 'u32', format: 'uint8'},
++    Int16: {scalar: 'i32', format: 'sint16'},
++    Uint16: {scalar: 'u32', format: 'uint16'},
++    Int32: {scalar: 'i32', format: 'sint32'},
++    Uint32: {scalar: 'u32', format: 'uint32'},
++    Float32: {scalar: 'f32', format: 'float32'}
++};
++
++function vectorType(scalar: string, components: number): string {
++    return components === 1 ? scalar : `vec${components}<${scalar}>`;
++}
++
++function getVertexFormat({type, components}: StructArrayMember): GPUVertexFormat {
++    return `${VERTEX_TYPES[type].format}${components === 1 ? '' : `x${components}`}` as GPUVertexFormat;
++}
++
++/** Turns the stored form of a paint attribute into the property's value, as `encode_attribute.ts` does for GLSL. */
++function decodePaintAttribute(name: string, type: PaintType, components: number): string {
++    const value = `input.a_${name}`;
++    if (type === 'f32') return components === 1 ? value : `mix(${value}.x, ${value}.y, uniforms.${name}_t)`;
++    if (name.startsWith('dasharray')) return `vec4f(${value})`;
++    return components === 2 ? `decode_color(${value})` : `unpack_mix_color(${value}, uniforms.${name}_t)`;
++}
++
++export type ShaderModuleSource = {
++    code: string;
++    buffers: Array<GPUVertexBufferLayout | null>;
++};
++
++/**
++ * Assembles the WGSL for a program and the vertex buffers it is drawn with.
++ * @param constantPaint - the paint properties that are uniforms
++ */
++export function assembleShaderModule(
++    source: ProgramSource,
++    uniforms: UniformBlock,
++    constantPaint: ReadonlySet<string>,
++    vertexBuffers: readonly WebGPUVertexBuffer[],
++    globe: boolean
++): ShaderModuleSource {
++    const paint = source.paint ?? {};
++    const attributeInputs: string[] = [];
++    const vertexSetup: string[] = [];
++    const variables: string[] = [];
++    const varyings: Record<string, VariableType> = {...source.varyings};
++    if (globe) varyings.v_projection_tile_x = 'f32';
++
++    for (const [name, type] of Object.entries(source.attributes)) variables.push(`var<private> ${name}: ${type};`);
++    for (const [name, type] of Object.entries(paint)) variables.push(`var<private> ${name}: ${type};`);
++    for (const [name, type] of Object.entries(source.varyings ?? {})) variables.push(`var<private> ${name}: ${type};`);
++
++    let location = 0;
++    const buffers = vertexBuffers.map((buffer): GPUVertexBufferLayout | null => {
++        const attributes: GPUVertexAttribute[] = [];
++        for (const member of buffer.attributes) {
++            const paintName = member.name.replace(/^a_/, '');
++            const staticType = source.attributes[member.name];
++            const paintType = paint[paintName];
++            if (!staticType && (!paintType || constantPaint.has(paintName))) continue;
++            attributes.push({shaderLocation: location, offset: member.offset, format: getVertexFormat(member)});
++            attributeInputs.push(`    @location(${location}) ${member.name}: ${vectorType(VERTEX_TYPES[member.type].scalar, member.components)},`);
++            vertexSetup.push(staticType ?
++                `    ${member.name} = ${staticType}(input.${member.name});` :
++                `    ${paintName} = ${decodePaintAttribute(paintName, paintType, member.components)};`);
++            location++;
++        }
++        return attributes.length ? {arrayStride: buffer.stride, attributes} : null;
++    });
++
++    const constantSetup: string[] = [];
++    for (const name of constantPaint) {
++        if (paint[name]) constantSetup.push(`    ${name} = uniforms.${name};`);
++    }
++
++    const varyingMembers: string[] = [];
++    const varyingOutputs: string[] = [];
++    const varyingInputs: string[] = [];
++    const addVarying = (name: string, type: string, interpolation: string) => {
++        varyingMembers.push(`    @location(${varyingMembers.length}) ${interpolation}${name}: ${type},`);
++        varyingOutputs.push(`    output.${name} = ${name};`);
++        varyingInputs.push(`    ${name} = input.${name};`);
++    };
++    for (const [name, type] of Object.entries(varyings)) addVarying(name, type, '');
++    // All vertices of a feature have the same paint, so there is nothing to interpolate.
++    for (const name of source.fragmentPaint ?? []) {
++        if (!constantPaint.has(name)) addVarying(name, paint[name], '@interpolate(flat, either) ');
++    }
++
++    const vertex = typeof source.vertex === 'string' ? source.vertex : source.vertex(globe);
++    const fragment = typeof source.fragment === 'string' ? source.fragment : source.fragment(globe);
++    const code = `${prelude}${globe ? globePrelude : mercatorPrelude}
++struct Uniforms {
++${uniforms.wgsl}
++}
++@group(0) @binding(2) var<uniform> uniforms: Uniforms;
++@group(1) @binding(0) var texture0: texture_2d<f32>;
++@group(1) @binding(1) var sampler0: sampler;
++@group(1) @binding(2) var texture1: texture_2d<f32>;
++@group(1) @binding(3) var sampler1: sampler;
++
++var<private> frag_coord: vec2f;
++${variables.join('\n')}
++
++struct VertexInput {
++    @builtin(vertex_index) index: u32,
++${attributeInputs.join('\n')}
++}
++
++struct Varyings {
++    @invariant @builtin(position) position: vec4f,
++${varyingMembers.join('\n')}
++}
++${vertex}
++${fragment}
++
++@vertex fn vertex_main(input: VertexInput) -> Varyings {
++${[...vertexSetup, ...constantSetup].join('\n')}
++    let position = vertex();
++    var output: Varyings;
++    output.position = vec4f(position.xy, (position.z + position.w) * 0.5, position.w);
++${varyingOutputs.join('\n')}
++    return output;
++}
++
++@fragment fn fragment_main(input: Varyings) -> @location(0) vec4f {
++    // Counted from the bottom, as in GL.
++    frag_coord = vec2f(input.position.x, frame.world_size.y - input.position.y);
++${[...varyingInputs, ...constantSetup].join('\n')}
++    return fragment();
++}
++`;
++    return {code, buffers};
++}
+diff --git a/src/webgpu/shaders/basic.ts b/src/webgpu/shaders/basic.ts
+new file mode 100644
+index 000000000..3f46e36ce
+--- /dev/null
++++ b/src/webgpu/shaders/basic.ts
+@@ -0,0 +1,186 @@
++import type {ProgramSource} from './program_source.ts';
++
++const flatFragment = /* wgsl */`
++fn fragment() -> vec4f {
++    return vec4f(1.0);
++}`;
++
++export const background: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {u_color: 'color', u_opacity: 'f32'},
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    return project_tile_raw(a_pos, a_pos);
++}`,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    return uniforms.color * uniforms.opacity;
++}`
++};
++
++export const clippingMask: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    vertex: background.vertex,
++    fragment: flatFragment
++};
++
++export const depth: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    return project_tile_for_3d(a_pos, 0.0);
++}`,
++    fragment: flatFragment
++};
++
++export const fill: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {u_fill_translate: 'vec2f'},
++    paint: {color: 'vec4f', opacity: 'f32'},
++    fragmentPaint: ['color', 'opacity'],
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    if (opacity < 0.01) {
++        return HIDDEN;
++    }
++    return project_tile_raw(a_pos + uniforms.fill_translate, a_pos);
++}`,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    return color * opacity;
++}`
++};
++
++export const fillOutline: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {u_fill_translate: 'vec2f'},
++    paint: {outline_color: 'vec4f', opacity: 'f32'},
++    fragmentPaint: ['outline_color', 'opacity'],
++    varyings: {v_pos: 'vec2f', v_depth: 'f32'},
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    if (opacity < 0.01) {
++        return HIDDEN;
++    }
++    let position = project_tile_raw(a_pos + uniforms.fill_translate, a_pos);
++    v_pos = (position.xy / position.w + 1.0) / 2.0 * frame.world_size;
++    v_depth = position.z / position.w;
++    return position;
++}`,
++    fragment: globe => /* wgsl */`
++fn fragment() -> vec4f {
++    ${globe ? 'if (v_depth > 1.0) { discard; }' : ''}
++    return outline_color * ((1.0 - ramp(0.0, 1.0, length(v_pos - frag_coord))) * opacity);
++}`
++};
++
++export const raster: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {
++        u_tl_parent: 'vec2f', u_scale_parent: 'f32', u_buffer_scale: 'f32', u_image_warp: 'vec3f', u_fade_t: 'f32',
++        u_opacity: 'f32', u_brightness_low: 'f32', u_brightness_high: 'f32', u_saturation_factor: 'f32',
++        u_contrast_factor: 'f32', u_spin_weights: 'vec3f', u_coords_top: 'vec4f', u_coords_bottom: 'vec4f'
++    },
++    textures: ['u_image0', 'u_image1'],
++    varyings: {v_pos0: 'vec3f', v_pos1: 'vec3f'},
++    vertex: globe => /* wgsl */`
++fn vertex() -> vec4f {
++    let fraction = a_pos / 8192.0;
++    let top_left = uniforms.coords_top.xy;
++    let top_right = uniforms.coords_top.zw;
++    let bottom_left = uniforms.coords_bottom.xy;
++    let bottom_right = uniforms.coords_bottom.zw;
++    let bilinear = mix(mix(top_left, top_right, fraction.x), mix(bottom_left, bottom_right, fraction.x), fraction.y);
++
++    let warp = uniforms.image_warp;
++    let denominator = dot(warp.xy, fraction) + 1.0;
++    let across_top = top_right - top_left + warp.x * top_right;
++    let down_left = bottom_left - top_left + warp.y * bottom_left;
++    let projective = (across_top * fraction.x + down_left * fraction.y + top_left) / denominator;
++    let position = mix(projective, bilinear, warp.z);
++
++    var texture_pos = (fraction - 0.5) / uniforms.buffer_scale + 0.5;
++    ${globe ? `
++    if (a_pos.y < -32767.5) { texture_pos.y = 0.0; }
++    if (a_pos.y > 32766.5) { texture_pos.y = 1.0; }` : ''}
++
++    let ratio = mix(1.0 / denominator, 1.0, warp.z);
++    v_pos0 = vec3f(texture_pos * ratio, ratio);
++    v_pos1 = vec3f((texture_pos * uniforms.scale_parent + uniforms.tl_parent) * ratio, ratio);
++    return project_tile_raw(position, position);
++}`,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    var color0 = textureSample(texture0, sampler0, v_pos0.xy / v_pos0.z);
++    var color1 = textureSample(texture1, sampler1, v_pos1.xy / v_pos1.z);
++    if (color0.a > 0.0) {
++        color0 = vec4f(color0.rgb / color0.a, color0.a);
++    }
++    if (color1.a > 0.0) {
++        color1 = vec4f(color1.rgb / color1.a, color1.a);
++    }
++    let color = mix(color0, color1, uniforms.fade_t);
++    let alpha = color.a * uniforms.opacity;
++    let spin = uniforms.spin_weights;
++    var rgb = vec3f(dot(color.rgb, spin.xyz), dot(color.rgb, spin.zxy), dot(color.rgb, spin.yzx));
++    let average = (color.r + color.g + color.b) / 3.0;
++    rgb += (average - rgb) * uniforms.saturation_factor;
++    rgb = (rgb - 0.5) * uniforms.contrast_factor + 0.5;
++    return vec4f(mix(vec3f(uniforms.brightness_low), vec3f(uniforms.brightness_high), rgb) * alpha, alpha);
++}`
++};
++
++export const circle: ProgramSource = {
++    attributes: {a_pos: 'vec2i'},
++    uniforms: {
++        u_scale_with_map: 'u32', u_pitch_with_map: 'u32', u_extrude_scale: 'vec2f', u_globe_extrude_scale: 'f32', u_translate: 'vec2f'
++    },
++    paint: {
++        color: 'vec4f', radius: 'f32', blur: 'f32', opacity: 'f32', stroke_color: 'vec4f', stroke_width: 'f32', stroke_opacity: 'f32'
++    },
++    fragmentPaint: ['color', 'radius', 'opacity', 'stroke_color', 'stroke_width', 'stroke_opacity'],
++    varyings: {v_data: 'vec3f'},
++    vertex: globe => /* wgsl */`
++fn vertex() -> vec4f {
++    let raw = a_pos + 32768;
++    let extrude = vec2f(raw & vec2i(7)) / 7.0 * 2.0 - 1.0;
++    let center = vec2f(raw >> vec2u(3)) + uniforms.translate;
++    let extent = radius + stroke_width;
++
++    // A minimum blur of about one pixel antialiases the circle.
++    v_data = vec3f(extrude, -max(1.0 / frame.device_pixel_ratio / extent, blur));
++
++    let projected_center = project_tile_with_elevation(center, 0.0);
++    if (uniforms.pitch_with_map != 0u) {
++        let perspective = select(projected_center.w / frame.camera_to_center_distance, 1.0, uniforms.scale_with_map != 0u);
++        let corner = center + extrude * uniforms.extrude_scale * extent * perspective;
++        ${globe ? `
++        let sphere = project_to_sphere_offset(center, vec2f(0.0));
++        let angles = extrude * uniforms.globe_extrude_scale * extent * perspective;
++        return interpolate_projection(corner, globe_rotate_vector_offset(center, sphere, angles), 0.0);` : `
++        return project_tile_with_elevation(corner, 0.0);`}
++    }
++
++    var position = projected_center;
++    if (position.z / position.w > 1.0) {
++        position = vec4f(10000.0, 10000.0, position.zw);
++    }
++    let scale = select(position.w, frame.camera_to_center_distance, uniforms.scale_with_map != 0u);
++    return vec4f(position.xy + extrude * extent * uniforms.extrude_scale * scale, position.zw);
++}`,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    let extrude_length = length(v_data.xy);
++    let antialiased_blur = v_data.z;
++    let opacity_t = ramp(0.0, antialiased_blur, extrude_length - 1.0);
++    var color_t = 0.0;
++    if (stroke_width >= 0.01) {
++        color_t = ramp(antialiased_blur, 0.0, extrude_length - radius / (radius + stroke_width));
++    }
++    let result = opacity_t * mix(color * opacity, stroke_color * stroke_opacity, color_t);
++    if (all(result < vec4f(0.5 / 255.0))) {
++        discard;
++    }
++    return result;
++}`
++};
+diff --git a/src/webgpu/shaders/fill_extrusion.ts b/src/webgpu/shaders/fill_extrusion.ts
+new file mode 100644
+index 000000000..bd4ac0137
+--- /dev/null
++++ b/src/webgpu/shaders/fill_extrusion.ts
+@@ -0,0 +1,51 @@
++import type {ProgramSource} from './program_source.ts';
++
++/** Ambient occlusion on walls and terrain are left out. The lighting is explained in `fill_extrusion.vertex.glsl`. */
++export const fillExtrusion: ProgramSource = {
++    attributes: {a_pos: 'vec2f', a_normal_ed: 'vec4i'},
++    uniforms: {
++        u_lightcolor: 'vec3f', u_lightpos: 'vec3f', u_lightpos_globe: 'vec3f', u_lightintensity: 'f32', u_lightambient: 'vec3f',
++        u_lightmincolor: 'vec3f', u_vertical_gradient: 'f32', u_fill_translate: 'vec2f'
++    },
++    paint: {base: 'f32', height: 'f32', color: 'vec4f', opacity: 'f32'},
++    varyings: {v_color: 'vec4f'},
++    vertex: globe => /* wgsl */`
++fn vertex() -> vec4f {
++    let alpha = clamp(opacity, 0.0, 1.0);
++    if (alpha <= 0.0) {
++        return HIDDEN;
++    }
++    let normal = vec3f(a_normal_ed.xyz);
++    let bottom = max(0.0, base);
++    let top = max(0.0, height);
++    let is_top = (a_normal_ed.x & 1) != 0;
++    let elevation = select(bottom, top, is_top);
++    let position_in_tile = a_pos + uniforms.fill_translate;
++
++    let intensity = uniforms.lightintensity;
++    let luminance = dot(color.rgb, vec3f(0.2126, 0.7152, 0.0722));
++    let unit_normal = normal / 16384.0;
++    var directional = clamp(dot(unit_normal, uniforms.lightpos), 0.0, 1.0);
++    ${globe ? /* wgsl */`
++    let sphere = project_to_sphere_offset(position_in_tile, a_pos);
++    let position = interpolate_projection_for_3d(position_in_tile, sphere, elevation);
++    let globe_normal = globe_rotation_matrix(globe_tile_origin() + sphere) * unit_normal;
++    directional = mix(directional, clamp(dot(globe_normal, uniforms.lightpos_globe), 0.0, 1.0), projection.transition);` : /* wgsl */`
++    let position = projection.matrix * vec4f(position_in_tile, elevation, 1.0);`}
++
++    let direct = (max(1.0 - luminance + intensity, 1.0) - (1.0 - intensity)) * directional;
++    var gradient = 1.0;
++    if (normal.z == 0.0) {
++        let shade = (select(0.0, 1.0, is_top) + bottom) * sqrt(top / 150.0);
++        gradient = (1.0 - uniforms.vertical_gradient) +
++            uniforms.vertical_gradient * clamp(shade, mix(0.7, 0.98, 1.0 - intensity), 1.0);
++    }
++    let lighting = uniforms.lightambient * gradient + direct * uniforms.lightcolor * gradient;
++    v_color = vec4f(clamp((color.rgb + 0.03) * lighting, uniforms.lightmincolor, vec3f(1.0)), 1.0) * alpha;
++    return position;
++}`,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    return v_color;
++}`
++};
+diff --git a/src/webgpu/shaders/line.ts b/src/webgpu/shaders/line.ts
+new file mode 100644
+index 000000000..2c6131efb
+--- /dev/null
++++ b/src/webgpu/shaders/line.ts
+@@ -0,0 +1,87 @@
++import type {PaintType, ProgramSource, UniformType} from './program_source.ts';
++
++/** The part that plain and dashed lines share. Offsets and extrusions are explained in `line.vertex.glsl`. */
++const lineVertex = (dash: string): string => /* wgsl */`
++// floor(127 / 2) is 63, the length that normals of plain vertices are stored with.
++const SCALE = 0.015873016;
++
++fn vertex() -> vec4f {
++    if (opacity < 0.01) {
++        return HIDDEN;
++    }
++    let antialiasing = 1.0 / frame.device_pixel_ratio / 2.0;
++    let extrude = vec2f(vec2i(a_data.xy) - 128);
++    let position = vec2f(a_pos_normal >> vec2u(1));
++    var normal = vec2f(a_pos_normal & vec2i(1));
++    normal.y = normal.y * 2.0 - 1.0;
++    v_normal = normal;
++
++    let gap = gapwidth / 2.0;
++    let half_width = width / 2.0;
++    let line_offset = -offset;
++    let has_gap = gap > 0.0;
++    let inset = gap + select(0.0, antialiasing, has_gap);
++    let outset = gap + half_width * select(1.0, 2.0, has_gap) + select(antialiasing, 0.0, half_width == 0.0);
++    let dist = outset * extrude * SCALE;
++    let offset2 = line_offset * a_offset_normal * SCALE * normal.y;
++
++    let thickness = project_line_thickness(position.y);
++    let center = position + offset2 / uniforms.ratio * thickness + uniforms.translation;
++    let without_extrude = project_tile(center);
++    let result = project_tile(center + dist / uniforms.ratio * thickness);
++    v_depth = result.z / result.w;
++    v_gamma_scale = length(dist) / length((result.xy - without_extrude.xy) / result.w * frame.units_to_pixels);
++    v_width2 = vec2f(outset, inset);
++${dash}
++    return result;
++}`;
++
++const lineFragment = (globe: boolean, dash: string): string => /* wgsl */`
++fn fragment() -> vec4f {
++    clip_antimeridian();
++    ${globe ? 'if (v_depth > 1.0) { discard; }' : ''}
++    let dist = length(v_normal) * v_width2.x;
++    let blur2 = (blur + 1.0 / frame.device_pixel_ratio) * v_gamma_scale;
++    var alpha = clamp(min(dist - (v_width2.y - blur2), v_width2.x - dist) / blur2, 0.0, 1.0);
++${dash}
++    return color * (alpha * opacity);
++}`;
++
++const attributes = {a_pos_normal: 'vec2i', a_data: 'vec4u', a_offset_normal: 'vec2f'} as const;
++const uniforms: Record<string, UniformType> = {u_translation: 'vec2f', u_ratio: 'f32'};
++const paint: Record<string, PaintType> = {color: 'vec4f', blur: 'f32', opacity: 'f32', gapwidth: 'f32', offset: 'f32', width: 'f32'};
++const varyings = {v_normal: 'vec2f', v_width2: 'vec2f', v_gamma_scale: 'f32', v_depth: 'f32'} as const;
++
++export const line: ProgramSource = {
++    attributes,
++    uniforms,
++    paint,
++    fragmentPaint: ['color', 'blur', 'opacity'],
++    varyings,
++    vertex: lineVertex(''),
++    fragment: globe => lineFragment(globe, '')
++};
++
++export const lineSDF: ProgramSource = {
++    attributes: {...attributes, a_offset_distance: 'f32'},
++    uniforms: {
++        ...uniforms, u_tileratio: 'f32', u_crossfade_from: 'f32', u_crossfade_to: 'f32', u_mix: 'f32',
++        u_lineatlas_width: 'f32', u_lineatlas_height: 'f32'
++    },
++    paint: {...paint, floorwidth: 'f32', dasharray_from: 'vec4f', dasharray_to: 'vec4f'},
++    fragmentPaint: ['color', 'blur', 'opacity', 'floorwidth', 'dasharray_from', 'dasharray_to'],
++    textures: ['u_image'],
++    varyings: {...varyings, v_tex_a: 'vec2f', v_tex_b: 'vec2f'},
++    vertex: lineVertex(/* wgsl */`
++    let line_distance = f32((a_data.z >> 2u) + a_data.w * 64u) * 2.0;
++    let so_far = line_distance - line_offset / uniforms.ratio * thickness * a_offset_distance;
++    let scale_a = vec2f(uniforms.tileratio / dasharray_from.w / uniforms.crossfade_from, -dasharray_from.z / 2.0 / uniforms.lineatlas_height);
++    let scale_b = vec2f(uniforms.tileratio / dasharray_to.w / uniforms.crossfade_to, -dasharray_to.z / 2.0 / uniforms.lineatlas_height);
++    v_tex_a = vec2f(so_far * scale_a.x / floorwidth, normal.y * scale_a.y + (dasharray_from.y + 0.5) / uniforms.lineatlas_height);
++    v_tex_b = vec2f(so_far * scale_b.x / floorwidth, normal.y * scale_b.y + (dasharray_to.y + 0.5) / uniforms.lineatlas_height);`),
++    fragment: globe => lineFragment(globe, /* wgsl */`
++    let distance_a = textureSampleLevel(texture0, sampler0, v_tex_a, 0.0).r;
++    let distance_b = textureSampleLevel(texture0, sampler0, v_tex_b, 0.0).r;
++    let gamma = uniforms.lineatlas_width / 256.0 / frame.device_pixel_ratio / min(dasharray_from.w, dasharray_to.w) / floorwidth;
++    alpha *= ramp(0.5 - gamma, 0.5 + gamma, mix(distance_a, distance_b, uniforms.mix));`)
++};
+diff --git a/src/webgpu/shaders/prelude.ts b/src/webgpu/shaders/prelude.ts
+new file mode 100644
+index 000000000..b985aee3b
+--- /dev/null
++++ b/src/webgpu/shaders/prelude.ts
+@@ -0,0 +1,273 @@
++/** Declarations and helpers that every program can use. The structs match the std140 blocks the WebGL backend fills. */
++export const prelude: string = /* wgsl */`
++const PI = 3.141592653589793;
++const HIDDEN = vec4f(-2.0, -2.0, -2.0, 1.0);
++
++struct Projection {
++    matrix: mat4x4f,
++    fallback_matrix: mat4x4f,
++    tile_mercator_coords: vec4f,
++    clipping_plane: vec4f,
++    tile_origin: vec4f,
++    tile_origin_position: vec2f,
++    transition: f32,
++    clip_antimeridian: i32,
++}
++
++struct Frame {
++    units_to_pixels: vec2f,
++    world_size: vec2f,
++    camera_to_center_distance: f32,
++    symbol_fade_change: f32,
++    aspect_ratio: f32,
++    device_pixel_ratio: f32,
++    viewport_size: vec2f,
++    pixel_extrude_scale: vec2f,
++    pitch: f32,
++}
++
++@group(0) @binding(0) var<uniform> projection: Projection;
++@group(0) @binding(1) var<uniform> frame: Frame;
++
++fn unpack_float(packed: f32) -> vec2f {
++    let value = i32(packed);
++    let high = value / 256;
++    return vec2f(f32(high), f32(value - high * 256));
++}
++
++fn unpack_opacity(packed: u32) -> vec2f {
++    return vec2f(f32(packed >> 1u) / 127.0, f32(packed & 1u));
++}
++
++fn decode_color(encoded: vec2f) -> vec4f {
++    return vec4f(unpack_float(encoded.x), unpack_float(encoded.y)) / 255.0;
++}
++
++fn unpack_mix_color(encoded: vec4f, t: f32) -> vec4f {
++    return mix(decode_color(encoded.xy), decode_color(encoded.zw), t);
++}
++
++// The builtin is only defined for rising edges.
++fn ramp(edge0: f32, edge1: f32, x: f32) -> f32 {
++    let t = clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
++    return t * t * (3.0 - 2.0 * t);
++}
++`;
++
++export const mercatorPrelude: string = /* wgsl */`
++fn project_line_thickness(tile_y: f32) -> f32 {
++    return 1.0;
++}
++
++fn project_tile(position: vec2f) -> vec4f {
++    return projection.matrix * vec4f(position, 0.0, 1.0);
++}
++
++// Pole vertices are placed so far away in depth that their whole triangle is clipped.
++fn project_tile_raw(position: vec2f, raw: vec2f) -> vec4f {
++    var result = projection.matrix * vec4f(position, 0.0, 1.0);
++    if (raw.y < -32767.5 || raw.y > 32766.5) {
++        result.z = -10000000.0;
++    }
++    return result;
++}
++
++fn project_tile_with_elevation(position: vec2f, elevation: f32) -> vec4f {
++    return projection.matrix * vec4f(position, elevation, 1.0);
++}
++
++fn project_tile_for_3d(position: vec2f, elevation: f32) -> vec4f {
++    return projection.matrix * vec4f(position, elevation, 1.0);
++}
++
++fn clip_antimeridian() {
++}
++`;
++
++/** See `_projection_globe.vertex.glsl` for why each step is written the way it is. */
++export const globePrelude: string = /* wgsl */`
++const GLOBE_RADIUS = 6371008.8;
++
++var<private> v_projection_tile_x: f32;
++
++fn globe_rotate_vector(v: vec3f, angles: vec2f) -> vec3f {
++    let right = vec3f(v.z, 0.0, -v.x);
++    let up = cross(right, v);
++    let t = tan(angles);
++    return normalize(v + normalize(right) * t.x + normalize(up) * t.y);
++}
++
++fn globe_rotation_matrix(sphere: vec3f) -> mat3x3f {
++    let right = vec3f(sphere.z, 0.0, -sphere.x);
++    let down = cross(right, sphere);
++    return mat3x3f(normalize(right), normalize(down), sphere);
++}
++
++fn circumference_ratio_at_tile_y(tile_y: f32) -> f32 {
++    let mercator_y = projection.tile_mercator_coords.y + projection.tile_mercator_coords.w * tile_y;
++    let t = exp(PI - mercator_y * PI * 2.0);
++    return 2.0 * t / (t * t + 1.0);
++}
++
++fn project_line_thickness(tile_y: f32) -> f32 {
++    let thickness = 1.0 / circumference_ratio_at_tile_y(tile_y);
++    if (projection.transition < 0.999) {
++        return mix(1.0, thickness, projection.transition);
++    }
++    return thickness;
++}
++
++fn project_to_sphere(position: vec2f, raw: vec2f) -> vec3f {
++    let mercator = projection.tile_mercator_coords.xy + projection.tile_mercator_coords.zw * position;
++    let spherical_x = mercator.x * PI * 2.0 + PI;
++    let t = exp(PI - mercator.y * PI * 2.0);
++    let t2 = t * t;
++    let denominator = t2 + 1.0;
++    let sin_y = (t2 - 1.0) / denominator;
++    let cos_y = 2.0 * t / denominator;
++    if (raw.y < -32767.5) {
++        return vec3f(0.0, 1.0, 0.0);
++    }
++    if (raw.y > 32766.5) {
++        return vec3f(0.0, -1.0, 0.0);
++    }
++    return vec3f(sin(spherical_x) * cos_y, sin_y, cos(spherical_x) * cos_y);
++}
++
++fn globe_sin_small(x: f32) -> f32 {
++    let x2 = x * x;
++    return x * (1.0 - x2 / 6.0 * (1.0 - x2 / 20.0 * (1.0 - x2 / 42.0 * (1.0 - x2 / 72.0 * (1.0 - x2 / 110.0 * (1.0 - x2 / 156.0))))));
++}
++
++fn globe_tan_small(x: f32) -> f32 {
++    if (abs(x) >= 0.5) {
++        return tan(x);
++    }
++    let s = globe_sin_small(x);
++    return s / sqrt(1.0 - s * s);
++}
++
++fn globe_expm1_small(x: f32) -> f32 {
++    if (abs(x) >= 0.5) {
++        return exp(x) - 1.0;
++    }
++    return x * (1.0 + x / 2.0 * (1.0 + x / 3.0 * (1.0 + x / 4.0 * (1.0 + x / 5.0 * (1.0 + x / 6.0 * (1.0 + x / 7.0 * (1.0 + x / 8.0)))))));
++}
++
++fn globe_tile_origin() -> vec3f {
++    if (projection.tile_origin.w < 0.5) {
++        return vec3f(0.0);
++    }
++    let t = projection.tile_origin.z;
++    let denominator = t * t + 1.0;
++    let cos_y = 2.0 * t / denominator;
++    return vec3f(projection.tile_origin.x * cos_y, (t * t - 1.0) / denominator, projection.tile_origin.y * cos_y);
++}
++
++fn globe_angles_from_tile_origin(position: vec2f) -> vec2f {
++    return projection.tile_mercator_coords.zw * (position - projection.tile_origin_position) * (PI * 2.0);
++}
++
++fn globe_is_near_tile_origin(position: vec2f) -> bool {
++    if (projection.tile_origin.w < 0.5) {
++        return false;
++    }
++    let delta = abs(globe_angles_from_tile_origin(position));
++    return delta.x <= PI * 0.5 && delta.y <= PI * 0.5;
++}
++
++fn project_to_sphere_offset(position: vec2f, raw: vec2f) -> vec3f {
++    if (!globe_is_near_tile_origin(position)) {
++        return project_to_sphere(position, raw) - globe_tile_origin();
++    }
++    if (raw.y < -32767.5) {
++        return vec3f(0.0, 1.0, 0.0) - globe_tile_origin();
++    }
++    if (raw.y > 32766.5) {
++        return vec3f(0.0, -1.0, 0.0) - globe_tile_origin();
++    }
++    let delta = globe_angles_from_tile_origin(position);
++    let sin_x0 = projection.tile_origin.x;
++    let cos_x0 = projection.tile_origin.y;
++    let t0 = projection.tile_origin.z;
++    let t0_2 = t0 * t0;
++    let e = globe_expm1_small(-delta.y);
++    let t = t0 + t0 * e;
++    let denominator = (t * t + 1.0) * (t0_2 + 1.0);
++    let d_sin_y = 2.0 * t0_2 * e * (2.0 + e) / denominator;
++    let d_cos_y = 2.0 * t0 * e * (1.0 - t * t0) / denominator;
++    let cos_y = 2.0 * t0 / (t0_2 + 1.0) + d_cos_y;
++    let sin_dx = globe_sin_small(delta.x);
++    let half_sin_dx = globe_sin_small(delta.x * 0.5);
++    let cos_dx_minus_one = -2.0 * half_sin_dx * half_sin_dx;
++    let d_sin_x = sin_x0 * cos_dx_minus_one + cos_x0 * sin_dx;
++    let d_cos_x = cos_x0 * cos_dx_minus_one - sin_x0 * sin_dx;
++    return vec3f(sin_x0 * d_cos_y + d_sin_x * cos_y, d_sin_y, cos_x0 * d_cos_y + d_cos_x * cos_y);
++}
++
++fn globe_rotate_vector_offset(position: vec2f, offset: vec3f, angles: vec2f) -> vec3f {
++    if (!globe_is_near_tile_origin(position)) {
++        return globe_rotate_vector(project_to_sphere(position, vec2f(0.0)), angles) - globe_tile_origin();
++    }
++    let v = globe_tile_origin() + offset;
++    let axes = globe_rotation_matrix(v);
++    let d = axes[0] * globe_tan_small(angles.x) + axes[1] * globe_tan_small(angles.y);
++    let len = sqrt(1.0 + dot(d, d));
++    return offset + (d - v * (dot(d, d) / (1.0 + len))) / len;
++}
++
++fn globe_elevate(sphere: vec3f, elevation: f32) -> vec3f {
++    return sphere * (1.0 + elevation / GLOBE_RADIUS) + globe_tile_origin() * (elevation / GLOBE_RADIUS);
++}
++
++fn interpolate_projection(position: vec2f, sphere: vec3f, elevation: f32) -> vec4f {
++    v_projection_tile_x = position.x;
++    let elevated = globe_elevate(sphere, elevation);
++    var globe = projection.matrix * vec4f(elevated, 1.0);
++    let clipping_z = 1.0 - min(dot(elevated, projection.clipping_plane.xyz) + projection.clipping_plane.w, 0.5);
++    globe.z = clipping_z * globe.w;
++    if (projection.transition > 0.999) {
++        return globe;
++    }
++    let flat_position = projection.fallback_matrix * vec4f(position, elevation, 1.0);
++    if (position.y < -32767.5 || position.y > 32766.5) {
++        var pole = globe;
++        pole.z = mix(globe.z, 100.0, pow(max((1.0 - projection.transition) / 0.02, 0.0), 8.0));
++        return pole;
++    }
++    var result = mix(flat_position, globe, projection.transition);
++    result.z = mix(0.0, globe.z, clamp((projection.transition - 0.2) / 0.8, 0.0, 1.0));
++    return result;
++}
++
++fn interpolate_projection_for_3d(position: vec2f, sphere: vec3f, elevation: f32) -> vec4f {
++    v_projection_tile_x = position.x;
++    let globe = projection.matrix * vec4f(globe_elevate(sphere, elevation), 1.0);
++    if (projection.transition > 0.999) {
++        return globe;
++    }
++    return mix(projection.fallback_matrix * vec4f(position, elevation, 1.0), globe, projection.transition);
++}
++
++fn project_tile(position: vec2f) -> vec4f {
++    return interpolate_projection(position, project_to_sphere_offset(position, vec2f(0.0)), 0.0);
++}
++
++fn project_tile_raw(position: vec2f, raw: vec2f) -> vec4f {
++    return interpolate_projection(position, project_to_sphere_offset(position, raw), 0.0);
++}
++
++fn project_tile_with_elevation(position: vec2f, elevation: f32) -> vec4f {
++    return interpolate_projection(position, project_to_sphere_offset(position, vec2f(0.0)), elevation);
++}
++
++fn project_tile_for_3d(position: vec2f, elevation: f32) -> vec4f {
++    return interpolate_projection_for_3d(position, project_to_sphere_offset(position, position), elevation);
++}
++
++fn clip_antimeridian() {
++    if (projection.clip_antimeridian != 0 && (v_projection_tile_x < 0.0 || v_projection_tile_x >= 8192.0)) {
++        discard;
++    }
++}
++`;
+diff --git a/src/webgpu/shaders/program_source.ts b/src/webgpu/shaders/program_source.ts
+new file mode 100644
+index 000000000..9dca7741e
+--- /dev/null
++++ b/src/webgpu/shaders/program_source.ts
+@@ -0,0 +1,26 @@
++export type UniformType = 'f32' | 'u32' | 'vec2f' | 'vec3f' | 'vec4f' | 'color' | 'mat4x4f';
++export type PaintType = 'f32' | 'vec4f';
++export type VariableType = 'f32' | 'u32' | 'vec2f' | 'vec2i' | 'vec3f' | 'vec4f' | 'vec4i' | 'vec4u';
++
++type Stage = string | ((globe: boolean) => string);
++
++/**
++ * @internal
++ * What a program's WGSL module is assembled from. `vertex` and `fragment` hold the WGSL functions of those names.
++ * They read attributes, paint properties and varyings as module variables, and uniforms without their `u_` prefix as
++ * members of `uniforms`. `vertex` returns the position with GL's depth range, from -w to w.
++ */
++export type ProgramSource = {
++    /** The static vertex attributes with the type the shader reads them as. */
++    attributes: Record<string, VariableType>;
++    uniforms?: Record<string, UniformType>;
++    /** The paint properties, each of which is a uniform or an attribute depending on the layer. */
++    paint?: Record<string, PaintType>;
++    /** The paint properties that `fragment` reads. */
++    fragmentPaint?: string[];
++    /** The sampler uniforms, in the order of `texture0` and `texture1`. */
++    textures?: string[];
++    varyings?: Record<string, VariableType>;
++    vertex: Stage;
++    fragment: Stage;
++};
+diff --git a/src/webgpu/shaders/programs.ts b/src/webgpu/shaders/programs.ts
+new file mode 100644
+index 000000000..8f8e460a3
+--- /dev/null
++++ b/src/webgpu/shaders/programs.ts
+@@ -0,0 +1,13 @@
++import {background, circle, clippingMask, depth, fill, fillOutline, raster} from './basic.ts';
++import {fillExtrusion} from './fill_extrusion.ts';
++import {line, lineSDF} from './line.ts';
++import {atmosphere, fog, sky} from './sky.ts';
++import {symbolIcon, symbolSDF, symbolTextAndIcon} from './symbol.ts';
++
++import type {ProgramSource} from './program_source.ts';
++
++/** The programs with a WGSL port, by the names `ProgramCache` knows them by. Draws with any other program are skipped. */
++export const programSources: Record<string, ProgramSource> = {
++    atmosphere, background, circle, clippingMask, depth, fill, fillExtrusion, fillOutline, fog, line, lineSDF, raster,
++    sky, symbolIcon, symbolSDF, symbolTextAndIcon
++};
+diff --git a/src/webgpu/shaders/sky.ts b/src/webgpu/shaders/sky.ts
+new file mode 100644
+index 000000000..c23059a45
+--- /dev/null
++++ b/src/webgpu/shaders/sky.ts
+@@ -0,0 +1,190 @@
++import type {ProgramSource} from './program_source.ts';
++
++export const sky: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {
++        u_sky_color: 'color', u_horizon_color: 'color', u_horizon: 'vec2f', u_horizon_normal: 'vec2f', u_sky_horizon_blend: 'f32',
++        u_sky_blend: 'f32', u_inv_proj_matrix: 'mat4x4f', u_globe_position: 'vec3f', u_globe_radius: 'f32', u_atmosphere_blend: 'f32'
++    },
++    varyings: {v_view_direction: 'vec3f'},
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    v_view_direction = (uniforms.inv_proj_matrix * vec4f(a_pos, 0.0, 1.0)).xyz;
++    return vec4f(a_pos, 1.0, 1.0);
++}`,
++    fragment: /* wgsl */`
++const ATMOSPHERE_HEIGHT_TO_GLOBE_RADIUS = 100000.0 / 6371000.0;
++
++fn fragment() -> vec4f {
++    var blend = dot(frag_coord - uniforms.horizon, uniforms.horizon_normal);
++    var opacity = 1.0;
++    if (uniforms.sky_blend > 0.0) {
++        let ray = normalize(v_view_direction);
++        let globe_distance = length(uniforms.globe_position);
++        let along_ray = dot(ray, uniforms.globe_position);
++        let angle_to_center = acos(clamp(along_ray / globe_distance, -1.0, 1.0));
++        let horizon_angle = asin(min(uniforms.globe_radius / globe_distance, 1.0));
++        let pixels_above = ((angle_to_center - horizon_angle) * frame.camera_to_center_distance + 1.0) * frame.device_pixel_ratio;
++        blend = mix(blend, pixels_above, uniforms.sky_blend);
++
++        let closest_approach = max(along_ray, 0.0);
++        let lowest_altitude = sqrt(max(globe_distance * globe_distance - closest_approach * closest_approach, 0.0)) - uniforms.globe_radius;
++        let atmosphere_height = uniforms.globe_radius * ATMOSPHERE_HEIGHT_TO_GLOBE_RADIUS;
++        let inside_atmosphere = 1.0 - ramp(atmosphere_height, 10.0 * atmosphere_height, globe_distance - uniforms.globe_radius);
++        let through_atmosphere = 1.0 - ramp(0.0, atmosphere_height, lowest_altitude);
++        opacity = inside_atmosphere * through_atmosphere * (1.0 - uniforms.atmosphere_blend);
++    }
++    var color = vec4f(0.0);
++    if (blend > 0.0) {
++        color = uniforms.sky_color;
++        if (blend < uniforms.sky_horizon_blend) {
++            let horizon = 1.0 - blend / uniforms.sky_horizon_blend;
++            color = mix(uniforms.sky_color, uniforms.horizon_color, horizon * horizon);
++        }
++    }
++    return color * mix(1.0, opacity, uniforms.sky_blend);
++}`
++};
++
++/** Adapted, as `atmosphere.fragment.glsl` is, from https://github.com/wwwtyro/glsl-atmosphere */
++export const atmosphere: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {
++        u_sun_pos: 'vec3f', u_atmosphere_blend: 'f32', u_globe_position: 'vec3f', u_globe_radius: 'f32', u_inv_proj_matrix: 'mat4x4f'
++    },
++    varyings: {v_view_direction: 'vec3f'},
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    v_view_direction = (uniforms.inv_proj_matrix * vec4f(a_pos, 0.0, 1.0)).xyz;
++    return vec4f(a_pos, 0.0, 1.0);
++}`,
++    fragment: /* wgsl */`
++const PRIMARY_STEPS = 5;
++const SECONDARY_STEPS = 3;
++const EARTH_RADIUS = 6371e3;
++const ATMOSPHERE_RADIUS = 6471e3;
++const SUN_INTENSITY = 22.0;
++const RAYLEIGH = vec3f(5.5e-6, 13.0e-6, 22.4e-6);
++const MIE = 21e-6;
++const RAYLEIGH_HEIGHT = 8e3;
++const MIE_HEIGHT = 1.2e3;
++const MIE_DIRECTION = 0.758;
++
++// The near and far intersection of a ray with a sphere at the origin. There is none when the near one is farther.
++fn intersect_sphere(origin: vec3f, direction: vec3f, radius: f32) -> vec2f {
++    let a = dot(direction, direction);
++    let b = 2.0 * dot(direction, origin);
++    let c = dot(origin, origin) - radius * radius;
++    let d = b * b - 4.0 * a * c;
++    if (d < 0.0) {
++        return vec2f(1e5, -1e5);
++    }
++    return vec2f(-b - sqrt(d), -b + sqrt(d)) / (2.0 * a);
++}
++
++fn scatter(ray: vec3f, origin: vec3f, sun: vec3f) -> vec4f {
++    var range = intersect_sphere(origin, ray, ATMOSPHERE_RADIUS);
++    if (range.x > range.y) {
++        return vec4f(0.0, 0.0, 0.0, 1.0);
++    }
++    range.x = max(range.x, 0.0);
++    let planet = intersect_sphere(origin, ray, EARTH_RADIUS);
++    if (planet.x <= planet.y && planet.x > 0.0) {
++        range.y = min(range.y, planet.x);
++    }
++    let step_size = (range.y - range.x) / f32(PRIMARY_STEPS);
++    var time = range.x + step_size * 0.5;
++    var total_rayleigh = vec3f(0.0);
++    var total_mie = vec3f(0.0);
++    var depth = vec2f(0.0);
++
++    let mu = dot(ray, sun);
++    let mu2 = mu * mu;
++    let g = MIE_DIRECTION;
++    let g2 = g * g;
++    let phase_rayleigh = 3.0 / (16.0 * PI) * (1.0 + mu2);
++    let phase_mie = 3.0 / (8.0 * PI) * ((1.0 - g2) * (mu2 + 1.0)) / (pow(1.0 + g2 - 2.0 * mu * g, 1.5) * (2.0 + g2));
++
++    for (var i = 0; i < PRIMARY_STEPS; i++) {
++        let position = origin + ray * time;
++        let height = length(position) - EARTH_RADIUS;
++        let step_depth = exp(-height / vec2f(RAYLEIGH_HEIGHT, MIE_HEIGHT)) * step_size;
++        depth += step_depth;
++
++        let sun_step = intersect_sphere(position, sun, ATMOSPHERE_RADIUS).y / f32(SECONDARY_STEPS);
++        var sun_time = sun_step * 0.5;
++        var sun_depth = vec2f(0.0);
++        for (var j = 0; j < SECONDARY_STEPS; j++) {
++            let sun_height = length(position + sun * sun_time) - EARTH_RADIUS;
++            sun_depth += exp(-sun_height / vec2f(RAYLEIGH_HEIGHT, MIE_HEIGHT)) * sun_step;
++            sun_time += sun_step;
++        }
++        let attenuation = exp(-(MIE * (depth.y + sun_depth.y) + RAYLEIGH * (depth.x + sun_depth.x)));
++        total_rayleigh += step_depth.x * attenuation;
++        total_mie += step_depth.y * attenuation;
++        time += step_size;
++    }
++    let opacity = exp(-(length(RAYLEIGH) * length(total_rayleigh) + MIE * length(total_mie)));
++    return vec4f(SUN_INTENSITY * (phase_rayleigh * RAYLEIGH * total_rayleigh + phase_mie * MIE * total_mie), opacity);
++}
++
++fn fragment() -> vec4f {
++    let camera = -uniforms.globe_position * EARTH_RADIUS / uniforms.globe_radius;
++    var color = scatter(normalize(v_view_direction), camera, normalize(uniforms.sun_pos));
++    color = pow(vec4f(1.0 - exp(-color.rgb), color.a), vec4f(1.0 / 2.2));
++    let alpha = max(1.0 - color.a, max(color.r, max(color.g, color.b)));
++    return vec4f(color.rgb, alpha) * uniforms.atmosphere_blend;
++}`
++};
++
++export const fog: ProgramSource = {
++    attributes: {a_pos: 'vec2f'},
++    uniforms: {
++        u_fog_matrix: 'mat4x4f', u_fog_color: 'color', u_horizon_color: 'color', u_fog_ground_blend: 'f32',
++        u_fog_ground_blend_opacity: 'f32', u_horizon_fog_blend: 'f32', u_fog_camera_pos: 'vec3f', u_globe_fog_range: 'vec2f',
++        u_sky_color: 'color', u_horizon: 'vec2f', u_horizon_normal: 'vec2f', u_sky_horizon_blend: 'f32'
++    },
++    varyings: {v_fog_pos: 'vec2f', v_globe_fog_pos: 'vec2f'},
++    vertex: globe => /* wgsl */`
++fn vertex() -> vec4f {
++    v_fog_pos = (uniforms.fog_matrix * vec4f(a_pos, 0.0, 1.0)).zw;
++    ${globe ? /* wgsl */`
++    let ratio = distance(project_to_sphere_offset(a_pos, a_pos), uniforms.fog_camera_pos) / uniforms.globe_fog_range.x;
++    v_globe_fog_pos = vec2f(ratio - 1.0, ratio * (1.0 - uniforms.globe_fog_range.x / uniforms.globe_fog_range.y));` : ''}
++    return project_tile_for_3d(a_pos, 0.0);
++}`,
++    fragment: globe => /* wgsl */`
++const GAMMA = vec4f(2.2);
++
++fn fragment() -> vec4f {
++    clip_antimeridian();
++    let mercator_depth = v_fog_pos.x / v_fog_pos.y * 0.5 + 0.5;
++    var fog_depth = mercator_depth;
++    ${globe ? /* wgsl */`
++    fog_depth = v_globe_fog_pos.x / max(v_globe_fog_pos.y, 1e-12);
++    if (projection.transition <= 0.999) {
++        fog_depth = mix(mercator_depth, fog_depth, projection.transition);
++    }` : ''}
++    if (fog_depth <= uniforms.fog_ground_blend) {
++        discard;
++    }
++    var blend = 0.0;
++    if (uniforms.horizon_fog_blend < 1.0) {
++        blend = ramp(uniforms.horizon_fog_blend, 1.0, fog_depth);
++    }
++    var color = pow(mix(pow(uniforms.fog_color, GAMMA), pow(uniforms.horizon_color, GAMMA), blend), 1.0 / GAMMA);
++    ${globe ? /* wgsl */`
++    if (projection.transition <= 0.999 && mercator_depth >= 1.0) {
++        let above = max(dot(frag_coord - uniforms.horizon, uniforms.horizon_normal), 0.0) * (1.0 - projection.transition);
++        if (above > 0.0) {
++            var sky_blend = 0.0;
++            if (uniforms.sky_horizon_blend > 0.0) {
++                sky_blend = pow(max(1.0 - above / uniforms.sky_horizon_blend, 0.0), 2.0);
++            }
++            color = mix(uniforms.sky_color, color, sky_blend);
++        }
++    }` : ''}
++    let factor = clamp((fog_depth - uniforms.fog_ground_blend) / (1.0 - uniforms.fog_ground_blend), 0.0, 1.0);
++    return color * factor * factor * uniforms.fog_ground_blend_opacity;
++}`
++};
+diff --git a/src/webgpu/shaders/symbol.ts b/src/webgpu/shaders/symbol.ts
+new file mode 100644
+index 000000000..0533145fb
+--- /dev/null
++++ b/src/webgpu/shaders/symbol.ts
+@@ -0,0 +1,185 @@
++import type {ProgramSource, UniformType} from './program_source.ts';
++
++const attributes = {
++    a_pos_offset: 'vec4f', a_data: 'vec4u', a_pixeloffset: 'vec4f', a_projected_pos: 'vec3f', a_fade_opacity: 'u32', a_height_offset: 'f32'
++} as const;
++
++const uniforms: Record<string, UniformType> = {
++    u_is_size_zoom_constant: 'u32', u_is_size_feature_constant: 'u32', u_size_t: 'f32', u_size: 'f32', u_rotate_symbol: 'u32',
++    u_label_plane_matrix: 'mat4x4f', u_coord_matrix: 'mat4x4f', u_is_text: 'u32', u_pitch_with_map: 'u32',
++    u_is_along_line: 'u32', u_is_variable_anchor: 'u32', u_texsize: 'vec2f', u_translation: 'vec2f', u_pitched_scale: 'f32', u_is_offset: 'u32'
++};
++
++const textPaint = {fill_color: 'vec4f', halo_color: 'vec4f', opacity: 'f32', halo_width: 'f32', halo_blur: 'f32'} as const;
++const textFragmentPaint = ['fill_color', 'halo_color', 'halo_width', 'halo_blur'];
++
++/** Places a glyph or icon. The steps are explained in `symbol_sdf.vertex.glsl`. */
++const symbolVertex = (globe: boolean, {fontScale, offset, scalesAlongLine, outputs}: {
++    fontScale: string;
++    offset: string;
++    scalesAlongLine: boolean;
++    outputs: string;
++}): string => /* wgsl */`
++fn vertex() -> vec4f {
++    let pitched = uniforms.pitch_with_map != 0u;
++    let anchor = a_pos_offset.xy;
++    let corner = a_pos_offset.zw;
++    let tex = vec2f(a_data.xy);
++    let size_min = f32(a_data.z >> 1u);
++    let elevation = a_height_offset;
++
++    var size = uniforms.size;
++    if (uniforms.is_size_feature_constant == 0u) {
++        size = size_min / 128.0;
++        if (uniforms.is_size_zoom_constant == 0u) {
++            size = mix(size_min, f32(a_data.w), uniforms.size_t) / 128.0;
++        }
++    }
++
++    let translated = anchor + uniforms.translation;
++    let projected = project_tile_with_elevation(translated, elevation);
++    let fade = unpack_opacity(a_fade_opacity);
++    let fade_change = mix(-frame.symbol_fade_change, frame.symbol_fade_change, fade.y);
++    let total_opacity = opacity * max(0.0, min(1.0, fade.x + fade_change));
++    if (total_opacity < 0.1) {
++        return HIDDEN;
++    }
++
++    if (uniforms.is_offset == 0u) {
++        let distance_ratio = select(frame.camera_to_center_distance / projected.w, projected.w / frame.camera_to_center_distance, pitched);
++        size *= clamp(0.5 + 0.5 * distance_ratio, 0.0, 4.0);
++    }
++    let font_scale = ${fontScale};
++
++    var angle = -a_projected_pos.z;
++    if (uniforms.rotate_symbol != 0u) {
++        let beside = project_tile_with_elevation(translated + vec2f(1.0, 0.0), elevation);
++        let direction = beside.xy / beside.w - projected.xy / projected.w;
++        angle += atan2(direction.y / frame.aspect_ratio, direction.x);
++    }
++    let angle_sin = sin(angle);
++    let angle_cos = cos(angle);
++    let rotation = mat2x2f(angle_cos, -angle_sin, angle_sin, angle_cos);
++
++    var label = vec4f(a_projected_pos.xy, elevation, 1.0);
++    if (uniforms.is_along_line == 0u && uniforms.is_variable_anchor == 0u) {
++        let label_pos = a_projected_pos.xy + uniforms.translation;
++        if (pitched) {
++            label = uniforms.label_plane_matrix * vec4f(label_pos, elevation, 1.0);
++        } else {
++            label = uniforms.label_plane_matrix * project_tile_with_elevation(label_pos, elevation);
++        }
++    }
++    let label_plane = label.xy / label.w;
++    let z = select(0.0, label.z / label.w, pitched);
++
++    var projection_scaling = 1.0;
++    ${globe ? /* wgsl */`
++    if (pitched${scalesAlongLine ? '' : ' && uniforms.is_along_line == 0u'}) {
++        let anchor_tile_y = (uniforms.coord_matrix * vec4f(label_plane, z, 1.0)).y;
++        projection_scaling = mix(1.0, 1.0 / circumference_ratio_at_tile_y(anchor_tile_y) * uniforms.pitched_scale, projection.transition);
++    }` : ''}
++
++    var position = uniforms.coord_matrix * vec4f(label_plane + rotation * (${offset}) * projection_scaling, z, 1.0);
++    if (pitched) {
++        position = project_tile_with_elevation(position.xy, position.z);
++    }
++    ${outputs}
++    return position;
++}`;
++
++const pixelOffset = 'corner / 32.0 * max(a_pixeloffset.zw / 256.0, vec2f(font_scale)) + a_pixeloffset.xy / 16.0';
++const fontScale = 'select(size, size / 24.0, uniforms.is_text != 0u)';
++
++export const symbolIcon: ProgramSource = {
++    attributes,
++    uniforms,
++    paint: {opacity: 'f32'},
++    textures: ['u_texture'],
++    varyings: {v_tex: 'vec2f', v_total_opacity: 'f32'},
++    vertex: globe => symbolVertex(globe, {
++        fontScale, offset: pixelOffset, scalesAlongLine: true,
++        outputs: 'v_tex = tex / uniforms.texsize; v_total_opacity = total_opacity;'
++    }),
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    return textureSampleLevel(texture0, sampler0, v_tex, 0.0) * v_total_opacity;
++}`
++};
++
++/** Glyphs are in a single channel atlas and icons in the alpha of a color atlas. */
++export const symbolSDF: ProgramSource = {
++    attributes,
++    uniforms: {...uniforms, u_gamma_scale: 'f32', u_is_halo: 'u32', u_is_plain: 'u32'},
++    paint: textPaint,
++    fragmentPaint: textFragmentPaint,
++    textures: ['u_texture'],
++    varyings: {v_tex: 'vec2f', v_data: 'vec3f'},
++    vertex: globe => symbolVertex(globe, {
++        fontScale, offset: pixelOffset, scalesAlongLine: true,
++        outputs: 'v_tex = tex / uniforms.texsize; v_data = vec3f(position.w, size, total_opacity);'
++    }),
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    let is_text = uniforms.is_text != 0u;
++    let edge_gamma = 0.105 / frame.device_pixel_ratio;
++    let gamma_scale = v_data.x;
++    let font_scale = select(v_data.y, v_data.y / 24.0, is_text);
++    let texel = textureSampleLevel(texture0, sampler0, v_tex, 0.0);
++    let dist = select(texel.a, texel.r, is_text);
++    let inner_edge = 0.75;
++
++    var plain = vec4f(0.0);
++    if (uniforms.is_plain != 0u) {
++        let gamma = edge_gamma / (font_scale * uniforms.gamma_scale) * gamma_scale;
++        plain = v_data.z * ramp(inner_edge - gamma, inner_edge + gamma, dist) * fill_color;
++    }
++    var halo = vec4f(0.0);
++    if (uniforms.is_halo != 0u) {
++        let gamma = (halo_blur * 1.19 / 8.0 + edge_gamma) / (font_scale * uniforms.gamma_scale) * gamma_scale;
++        let inside = ramp(inner_edge, inner_edge + 2.0 * gamma, dist);
++        let halo_edge = (6.0 - halo_width / font_scale) / 8.0;
++        halo = v_data.z * min(ramp(halo_edge - gamma, halo_edge + gamma, dist), 1.0 - inside) * halo_color;
++    }
++    return plain + (1.0 - plain.a) * halo;
++}`
++};
++
++export const symbolTextAndIcon: ProgramSource = {
++    attributes,
++    uniforms: {...uniforms, u_texsize_icon: 'vec2f', u_gamma_scale: 'f32', u_is_halo: 'u32'},
++    paint: textPaint,
++    fragmentPaint: textFragmentPaint,
++    textures: ['u_texture', 'u_texture_icon'],
++    varyings: {v_tex: 'vec4f', v_data: 'vec3f', v_is_sdf: 'f32'},
++    vertex: globe => symbolVertex(globe, {
++        fontScale: 'size / 24.0', offset: 'corner / 32.0 * font_scale', scalesAlongLine: false,
++        outputs: /* wgsl */`
++    v_tex = vec4f(tex / uniforms.texsize, tex / uniforms.texsize_icon);
++    v_data = vec3f(position.w, size, total_opacity);
++    v_is_sdf = f32(a_data.z & 1u);`
++    }),
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    if (v_is_sdf < 0.5) {
++        return textureSampleLevel(texture1, sampler1, v_tex.zw, 0.0) * v_data.z;
++    }
++    let edge_gamma = 0.105 / frame.device_pixel_ratio;
++    let gamma_scale = v_data.x;
++    let font_scale = v_data.y / 24.0;
++    let dist = textureSampleLevel(texture0, sampler0, v_tex.xy, 0.0).r;
++
++    var plain = vec4f(0.0);
++    if (uniforms.is_text != 0u) {
++        let gamma = edge_gamma / (font_scale * uniforms.gamma_scale) * gamma_scale;
++        plain = fill_color * (ramp(0.75 - gamma, 0.75 + gamma, dist) * v_data.z);
++    }
++    var halo = vec4f(0.0);
++    if (uniforms.is_halo != 0u) {
++        let gamma = (halo_blur * 1.19 / 8.0 + edge_gamma) / (font_scale * uniforms.gamma_scale) * gamma_scale;
++        let halo_edge = (6.0 - halo_width / font_scale) / 8.0;
++        halo = halo_color * (ramp(halo_edge - gamma, halo_edge + gamma, dist) * v_data.z);
++    }
++    return plain + (1.0 - plain.a) * halo;
++}`
++};
+diff --git a/src/webgpu/test_util.ts b/src/webgpu/test_util.ts
+new file mode 100644
+index 000000000..d986e9a57
+--- /dev/null
++++ b/src/webgpu/test_util.ts
+@@ -0,0 +1,35 @@
++/** A stand-in for a GPU device that records the calls made on it. Everything it creates accepts any call too. */
++export function createFakeDevice(): {device: GPUDevice; calls: string[]; lose: () => void} {
++    const calls: string[] = [];
++    let lose: () => void;
++    const lost = new Promise<GPUDeviceLostInfo>(resolve => {
++        lose = () => resolve({reason: 'unknown', message: 'test'});
++    });
++    const createObject = (properties: Record<string, unknown> = {}): any => new Proxy(properties, {
++        get(target, name) {
++            if (name in target || typeof name === 'symbol' || name === 'then') return target[name as string];
++            return (...args: any[]) => {
++                calls.push(name);
++                const {size, usage, mappedAtCreation} = args[0] ?? {};
++                const range = mappedAtCreation ? new ArrayBuffer(size) : undefined;
++                return createObject({size, usage, ...range && {getMappedRange: () => range}});
++            };
++        }
++    });
++    const device = createObject({lost, limits: {maxTextureDimension2D: 8192}, features: new Set(), queue: createObject()});
++    return {device, calls, lose: () => lose()};
++}
++
++/** Lets canvases of the test environment give the `webgpu` context. Returns a function that undoes it. */
++export function stubWebGPUCanvas(): () => void {
++    const {getContext} = HTMLCanvasElement.prototype;
++    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, type: string, ...args: any[]) {
++        if (type !== 'webgpu') return getContext.call(this, type, ...args);
++        return {configure() {}, unconfigure() {}, getCurrentTexture: () => ({createView: () => ({})})};
++    } as typeof getContext;
++    Object.defineProperty(navigator, 'gpu', {configurable: true, value: {getPreferredCanvasFormat: () => 'bgra8unorm'}});
++    return () => {
++        HTMLCanvasElement.prototype.getContext = getContext;
++        delete (navigator as any).gpu;
++    };
++}
+diff --git a/src/webgpu/uniform_block.test.ts b/src/webgpu/uniform_block.test.ts
+new file mode 100644
+index 000000000..63c300ba3
+--- /dev/null
++++ b/src/webgpu/uniform_block.test.ts
+@@ -0,0 +1,19 @@
++import {describe, expect, test} from 'vitest';
++import {UniformBlock} from './uniform_block.ts';
++import {Color} from '@maplibre/maplibre-gl-style-spec';
++
++describe('UniformBlock', () => {
++    test('aligns members the way WGSL does', () => {
++        const block = new UniformBlock({u_opacity: 'f32', u_offset: 'vec2f', u_direction: 'vec3f', u_intensity: 'f32', u_color: 'color'});
++        block.setAll({u_opacity: 0.5, u_offset: [1, 2], u_direction: [3, 4, 5], u_intensity: 6, u_color: new Color(1, 0.5, 0.25, 1)});
++        expect([...block.data]).toEqual([0.5, 0, 1, 2, 3, 4, 5, 6, 1, 0.5, 0.25, 1]);
++        expect(block.wgsl).toContain('color: vec4f,');
++    });
++
++    test('keeps the values of members that are not set again', () => {
++        const block = new UniformBlock({u_a: 'f32', u_b: 'f32'});
++        block.setAll({u_a: 1, u_b: 2});
++        block.setAll({u_b: 3});
++        expect([...block.data].slice(0, 2)).toEqual([1, 3]);
++    });
++});
+diff --git a/src/webgpu/uniform_block.ts b/src/webgpu/uniform_block.ts
+new file mode 100644
+index 000000000..4317120e3
+--- /dev/null
++++ b/src/webgpu/uniform_block.ts
+@@ -0,0 +1,71 @@
++import type {UniformType} from './shaders/program_source.ts';
++
++const SIZE_AND_ALIGNMENT_WORDS: Record<UniformType, [number, number]> = {
++    f32: [1, 1], u32: [1, 1], vec2f: [2, 2], vec3f: [3, 4], vec4f: [4, 4], color: [4, 4], mat4x4f: [16, 4]
++};
++
++type Member = {name: string; type: UniformType; offset: number};
++
++/**
++ * @internal
++ * The CPU copy of one WGSL uniform struct. Like GL uniforms, members keep their value until they are set again.
++ */
++export class UniformBlock {
++    readonly data: Float32Array;
++    private readonly words: Uint32Array;
++    private readonly members: Member[] = [];
++
++    constructor(uniforms: Record<string, UniformType>) {
++        let words = 0;
++        for (const [name, type] of Object.entries(uniforms)) {
++            const [size, alignment] = SIZE_AND_ALIGNMENT_WORDS[type];
++            words = Math.ceil(words / alignment) * alignment;
++            this.members.push({name, type, offset: words});
++            words += size;
++        }
++        this.data = new Float32Array(Math.max(4, Math.ceil(words / 4) * 4));
++        this.words = new Uint32Array(this.data.buffer);
++    }
++
++    /** The members as WGSL, without the prefix that uniforms have in GLSL. */
++    get wgsl(): string {
++        const members = this.members.map(({name, type}) => `    ${name.replace(/^u_/, '')}: ${type === 'color' ? 'vec4f' : type},`);
++        return members.length ? members.join('\n') : '    unused: vec4f,';
++    }
++
++    setAll(values: Record<string, any>): void {
++        for (const member of this.members) {
++            const value = values[member.name];
++            if (value !== undefined) this.write(member, value);
++        }
++    }
++
++    set(name: string, value: any): void {
++        const member = this.members.find(member => member.name === name);
++        if (member) this.write(member, value);
++    }
++
++    has(name: string): boolean {
++        return this.members.some(member => member.name === name);
++    }
++
++    private write({type, offset}: Member, value: any): void {
++        const {data} = this;
++        switch (type) {
++            case 'f32':
++                data[offset] = value;
++                break;
++            case 'u32':
++                this.words[offset] = Number(value);
++                break;
++            case 'color':
++                data[offset] = value.r;
++                data[offset + 1] = value.g;
++                data[offset + 2] = value.b;
++                data[offset + 3] = value.a;
++                break;
++            default:
++                data.set(value, offset);
++        }
++    }
++}
+diff --git a/src/webgpu/webgpu_context.ts b/src/webgpu/webgpu_context.ts
+new file mode 100644
+index 000000000..30c720e5e
+--- /dev/null
++++ b/src/webgpu/webgpu_context.ts
+@@ -0,0 +1,422 @@
++import {Context} from '../webgl/context.ts';
++import {warnOnce} from '../util/util.ts';
++import {UniformArena, WebGPUIndexBuffer, WebGPUVertexBuffer} from './buffers.ts';
++import {ShaderStage, TextureUsage} from './constants.ts';
++import {DrawEncoder} from './draw_encoder.ts';
++import {GLState} from './gl_state.ts';
++import {MipmapGenerator} from './mipmaps.ts';
++import {WebGPUProgram} from './webgpu_program.ts';
++import {WebGPUTexture} from './webgpu_texture.ts';
++import {updateProjectionUniformBuffer} from '../webgl/projection_uniform_buffer.ts';
++
++import type {WebGPUCustomLayerFrame} from './custom_layer_frame.ts';
++import type {ProgramConfiguration} from '../data/program_configuration.ts';
++import type {ProjectionData, RendererProjectionData} from '../geo/projection/projection_data.ts';
++import type {TextureFilter, TextureFormat, TextureMipmapFilter, TextureWrap} from '../render/texture_settings.ts';
++import type {StructArray, StructArrayMember} from '../util/struct_array.ts';
++import type {StyleLayer} from '../style/style_layer.ts';
++import type {IndexBuffer} from '../webgl/index_buffer.ts';
++import type {Program} from '../webgl/program.ts';
++import type {UniformBindings} from '../webgl/uniform_binding.ts';
++import type {Texture, TextureImage, TextureOptions} from '../webgl/texture.ts';
++import type {VertexBuffer} from '../webgl/vertex_buffer.ts';
++
++const DEPTH_FORMAT: GPUTextureFormat = 'depth24plus-stencil8';
++
++/** Writes the stencil reference to the whole target. Ending the pass to clear it would store and reload every attachment. */
++const stencilClearCode = /* wgsl */`
++@vertex fn vertex_main(@builtin(vertex_index) index: u32) -> @builtin(position) vec4f {
++    return vec4f(f32((index << 1u) & 2u) * 2.0 - 1.0, f32(index & 2u) * 2.0 - 1.0, 0.0, 1.0);
++}
++@fragment fn fragment_main() -> @location(0) vec4f {
++    return vec4f(0.0);
++}`;
++
++/** Whether a fill, line or raster layer is composited as a whole, see `prepareDrawLayerComposite`. */
++function drawsThroughTexture({paint, type}: StyleLayer): boolean {
++    const properties = paint as {get(name: string): unknown};
++    const opacity = type === 'raster' ? 1 : properties.get(`${type}-layer-opacity`) as number;
++    return opacity < 1 || properties.get(`${type}-layer-blend`) !== 'normal';
++}
++
++type SampledTexture = {texture: WebGPUTexture; sampler: GPUSampler; samplerId: number};
++type ClearArgs = Parameters<Context['clear']>[0];
++
++/**
++ * @internal
++ * Draws with WebGPU behind the interface of the WebGL context. Draw state is remembered by the values it inherits and
++ * goes into pipelines. A frame is one command encoder with, where nothing interrupts it, one render pass on the canvas.
++ */
++export class WebGPUContext extends Context {
++    readonly device: GPUDevice;
++    readonly format: GPUTextureFormat;
++    readonly depthFormat: GPUTextureFormat = DEPTH_FORMAT;
++    readonly pipelineLayout: GPUPipelineLayout;
++    readonly mipmaps: MipmapGenerator;
++    /** Counts the submitted frames. */
++    frame: number = 0;
++
++    private readonly state: GLState;
++    private readonly canvas: HTMLCanvasElement;
++    private readonly canvasContext: GPUCanvasContext;
++    private readonly arena: UniformArena;
++    private readonly textureLayout: GPUBindGroupLayout;
++    private readonly textureBindGroups: Map<string, GPUBindGroup> = new Map();
++    private readonly textureKeys: Map<number, string[]> = new Map();
++    private readonly samplers: Map<string, {sampler: GPUSampler; id: number}> = new Map();
++    private readonly sampledTextures: SampledTexture[] = [];
++    private readonly placeholder: GPUTexture;
++    private readonly placeholderTexture: SampledTexture;
++    private stencilClearPipeline: GPURenderPipeline | null = null;
++    private depthTexture: GPUTexture | null = null;
++
++    private prepareEncoder: GPUCommandEncoder | null = null;
++    private frameEncoder: GPUCommandEncoder | null = null;
++    private drawEncoder: DrawEncoder | null = null;
++    private canvasView: GPUTextureView | null = null;
++    private canvasCleared: boolean = false;
++    private depthCleared: boolean = false;
++    private depthKept: boolean = false;
++    private redirectView: GPUTextureView | null = null;
++    private redirectCleared: boolean = false;
++    private frameOffset: number = -1;
++    private projectionOffsets: Map<string, number> = new Map();
++    private released: Array<{destroy(): void}> = [];
++    private customLayerFrame: WebGPUCustomLayerFrame | null = null;
++
++    constructor(canvas: HTMLCanvasElement, device: GPUDevice) {
++        const state = new GLState(canvas, device.limits.maxTextureDimension2D);
++        super(state as unknown as WebGL2RenderingContext);
++        this.state = state;
++        this.canvas = canvas;
++        this.device = device;
++        this.format = navigator.gpu.getPreferredCanvasFormat();
++        this.canvasContext = canvas.getContext('webgpu') as GPUCanvasContext | null;
++        if (!this.canvasContext) throw new Error('The canvas cannot be used with WebGPU.');
++        this.canvasContext.configure({device, format: this.format, alphaMode: 'premultiplied'});
++
++        const uniformLayout = device.createBindGroupLayout({
++            entries: [0, 1, 2].map(binding => ({
++                binding,
++                visibility: ShaderStage.VERTEX | ShaderStage.FRAGMENT,
++                buffer: {type: 'uniform', hasDynamicOffset: true}
++            }))
++        });
++        this.textureLayout = device.createBindGroupLayout({
++            entries: [
++                {binding: 0, visibility: ShaderStage.FRAGMENT, texture: {}},
++                {binding: 1, visibility: ShaderStage.FRAGMENT, sampler: {}},
++                {binding: 2, visibility: ShaderStage.FRAGMENT, texture: {}},
++                {binding: 3, visibility: ShaderStage.FRAGMENT, sampler: {}}
++            ]
++        });
++        this.pipelineLayout = device.createPipelineLayout({bindGroupLayouts: [uniformLayout, this.textureLayout]});
++        this.arena = new UniformArena(device, buffer => device.createBindGroup({
++            layout: uniformLayout,
++            entries: [0, 1, 2].map(binding => ({binding, resource: {buffer, size: UniformArena.WINDOW}}))
++        }));
++        this.mipmaps = new MipmapGenerator(device, () => this.prepareEncoder ??= device.createCommandEncoder({label: 'prepare'}));
++
++        this.placeholder = device.createTexture({size: [1, 1], format: 'rgba8unorm', usage: TextureUsage.TEXTURE_BINDING});
++        this.placeholderTexture = {
++            texture: {id: -1, view: this.placeholder.createView()} as WebGPUTexture,
++            ...this.getSampler('nearest', 'nearest', 'none', 'clamp-to-edge', false)
++        };
++    }
++
++    /** Makes the painter skip its frames from now on. */
++    setLost(): void {
++        this.state.lost = true;
++    }
++
++    override createIndexBuffer(array: StructArray, dynamicDraw?: boolean): IndexBuffer {
++        return new WebGPUIndexBuffer(this, array, dynamicDraw) as unknown as IndexBuffer;
++    }
++
++    override createVertexBuffer(array: StructArray, attributes: readonly StructArrayMember[], dynamicDraw?: boolean): VertexBuffer {
++        return new WebGPUVertexBuffer(this, array, attributes, dynamicDraw) as unknown as VertexBuffer;
++    }
++
++    override createTexture(image: TextureImage, format: TextureFormat, options?: TextureOptions | null): Texture {
++        return new WebGPUTexture(this, image, format, options) as unknown as Texture;
++    }
++
++    override createProgram(name: string, configuration: ProgramConfiguration | null | undefined, globe: boolean): Program<UniformBindings> {
++        return new WebGPUProgram(this, name, configuration, globe) as unknown as Program<UniformBindings>;
++    }
++
++    override supportsLayer(layer: StyleLayer): boolean {
++        const isComposited = ['fill', 'line', 'raster'].includes(layer.type) && drawsThroughTexture(layer);
++        if (!isComposited && !['heatmap', 'hillshade', 'color-relief'].includes(layer.type)) return true;
++        warnOnce(`The WebGPU backend cannot draw layer "${layer.id}" yet, because ${isComposited ? 'layer opacity and blend modes are' : `the type ${layer.type} is`} not supported.`);
++        return false;
++    }
++
++    override supportsTerrain(): boolean {
++        warnOnce('The WebGPU backend does not support terrain yet.');
++        return false;
++    }
++
++    override setScissor(): void {
++        warnOnce('The WebGPU backend ignores scissor rectangles.');
++    }
++
++    /** Each frame starts from cleared attachments, so this only has work to do for a stencil clear between draws. */
++    override clear({stencil}: ClearArgs): void {
++        if (stencil === undefined || !this.drawEncoder) return;
++        this.stencilClearPipeline ??= this.createStencilClearPipeline();
++        const encoder = this.drawEncoder;
++        encoder.setPipeline(this.stencilClearPipeline);
++        encoder.setStencilReference(stencil);
++        encoder.pass.draw(3);
++    }
++
++    private createStencilClearPipeline(): GPURenderPipeline {
++        const module = this.device.createShaderModule({label: 'stencil clear', code: stencilClearCode});
++        const face: GPUStencilFaceState = {compare: 'always', passOp: 'replace', failOp: 'replace', depthFailOp: 'replace'};
++        return this.device.createRenderPipeline({
++            label: 'stencil clear',
++            layout: this.device.createPipelineLayout({bindGroupLayouts: []}),
++            vertex: {module},
++            fragment: {module, targets: [{format: this.format, writeMask: 0}]},
++            depthStencil: {format: this.depthFormat, depthCompare: 'always', depthWriteEnabled: false, stencilFront: face, stencilBack: face}
++        });
++    }
++
++    private getFrameEncoder(): GPUCommandEncoder {
++        return this.frameEncoder ??= this.device.createCommandEncoder({label: 'map'});
++    }
++
++    /** Returns the encoder of the current pass, beginning one if the last was ended or none has begun. */
++    getEncoderForDraw(): DrawEncoder {
++        return this.drawEncoder ??= this.beginPass();
++    }
++
++    private beginPass(): DrawEncoder {
++        const {width, height} = this.canvas;
++        this.canvasView ||= this.canvasContext.getCurrentTexture().createView();
++        const isDepthSized = this.depthTexture?.width === width && this.depthTexture.height === height;
++        if (!isDepthSized) {
++            this.depthTexture?.destroy();
++            this.depthTexture = this.device.createTexture({size: [width, height], format: this.depthFormat, usage: TextureUsage.RENDER_ATTACHMENT});
++        }
++        if (this.frameOffset < 0) this.frameOffset = this.arena.push(this.frameUniformBuffer.pending);
++
++        const isCleared = this.redirectView ? this.redirectCleared : this.canvasCleared;
++        const depthLoadOp: GPULoadOp = this.depthCleared ? 'load' : 'clear';
++        const depthStoreOp: GPUStoreOp = this.depthKept ? 'store' : 'discard';
++        const pass = this.getFrameEncoder().beginRenderPass({
++            label: 'map',
++            colorAttachments: [{
++                view: this.redirectView ?? this.canvasView,
++                loadOp: isCleared ? 'load' : 'clear',
++                clearValue: [0, 0, 0, 0],
++                storeOp: 'store'
++            }],
++            depthStencilAttachment: {
++                view: this.depthTexture.createView(),
++                depthClearValue: 1,
++                depthLoadOp,
++                depthStoreOp,
++                stencilClearValue: 0,
++                stencilLoadOp: depthLoadOp,
++                stencilStoreOp: depthStoreOp
++            }
++        });
++        if (this.redirectView) this.redirectCleared = true;
++        else this.canvasCleared = true;
++        this.depthCleared = true;
++        return new DrawEncoder(pass, width, height, () => this.arena.bindGroup, this.frameOffset);
++    }
++
++    private endPass(): void {
++        this.drawEncoder?.pass.end();
++        this.drawEncoder = null;
++    }
++
++    pushUniforms(data: Float32Array): number {
++        return this.arena.push(data);
++    }
++
++    pushProjection(projectionData: (ProjectionData & Pick<RendererProjectionData, 'uniformBufferKey'>) | null): number {
++        if (!projectionData) return 0;
++        const key = projectionData.uniformBufferKey;
++        let offset = key === undefined ? undefined : this.projectionOffsets.get(key);
++        if (offset === undefined) {
++            updateProjectionUniformBuffer(this.projectionUniformBuffer, projectionData);
++            offset = this.arena.push(this.projectionUniformBuffer.pending);
++            if (key !== undefined) this.projectionOffsets.set(key, offset);
++        }
++        return offset;
++    }
++
++    private getSampler(magFilter: TextureFilter, minFilter: TextureFilter, mipmapFilter: TextureMipmapFilter, wrap: TextureWrap, anisotropic: boolean): {sampler: GPUSampler; samplerId: number} {
++        const key = `${magFilter}${minFilter}${mipmapFilter}${wrap}${anisotropic}`;
++        let entry = this.samplers.get(key);
++        if (!entry) {
++            const addressMode: GPUAddressMode = wrap === 'mirror-repeat' ? 'mirror-repeat' : wrap;
++            // Anisotropic samplers have to interpolate between levels too.
++            const isAnisotropic = anisotropic && magFilter === 'linear' && minFilter === 'linear' && mipmapFilter !== 'none';
++            const sampler = this.device.createSampler({
++                magFilter,
++                minFilter,
++                mipmapFilter: isAnisotropic || mipmapFilter === 'linear' ? 'linear' : 'nearest',
++                lodMaxClamp: mipmapFilter === 'none' ? 0 : 32,
++                addressModeU: addressMode,
++                addressModeV: addressMode,
++                maxAnisotropy: isAnisotropic ? 16 : 1
++            });
++            entry = {sampler, id: this.samplers.size};
++            this.samplers.set(key, entry);
++        }
++        return {sampler: entry.sampler, samplerId: entry.id};
++    }
++
++    /** Binds a texture to the active texture unit. */
++    bindSampledTexture(texture: WebGPUTexture, magFilter: TextureFilter, minFilter: TextureFilter, mipmapFilter: TextureMipmapFilter, wrap: TextureWrap, anisotropic: boolean): void {
++        const unit = this.activeTexture.get() - this.gl.TEXTURE0;
++        this.sampledTextures[unit] = {texture, ...this.getSampler(magFilter, minFilter, mipmapFilter, wrap, anisotropic)};
++    }
++
++    /** Returns the bind group for the sampler uniforms with the given names, whose values are texture units. */
++    getTextureBindGroup(names: string[] | undefined, uniformValues: Record<string, any> | null): GPUBindGroup {
++        const first = this.getSampledTexture(names?.[0], uniformValues);
++        const second = this.getSampledTexture(names?.[1], uniformValues);
++        const key = `${first.texture.id}/${first.samplerId}/${second.texture.id}/${second.samplerId}`;
++        let bindGroup = this.textureBindGroups.get(key);
++        if (!bindGroup) {
++            bindGroup = this.device.createBindGroup({
++                layout: this.textureLayout,
++                entries: [
++                    {binding: 0, resource: first.texture.view},
++                    {binding: 1, resource: first.sampler},
++                    {binding: 2, resource: second.texture.view},
++                    {binding: 3, resource: second.sampler}
++                ]
++            });
++            this.textureBindGroups.set(key, bindGroup);
++            for (const id of new Set([first.texture.id, second.texture.id])) {
++                const keys = this.textureKeys.get(id);
++                if (keys) keys.push(key);
++                else this.textureKeys.set(id, [key]);
++            }
++        }
++        return bindGroup;
++    }
++
++    private getSampledTexture(name: string | undefined, uniformValues: Record<string, any> | null): SampledTexture {
++        const sampled = name === undefined ? undefined : this.sampledTextures[uniformValues[name]];
++        return sampled?.texture.view ? sampled : this.placeholderTexture;
++    }
++
++    /** Drops the bind groups that refer to a texture that is going away. */
++    forgetTexture(id: number): void {
++        for (const key of this.textureKeys.get(id) ?? []) this.textureBindGroups.delete(key);
++        this.textureKeys.delete(id);
++    }
++
++    /** Destroys a buffer or texture, after the submit if the frame being recorded may refer to it. */
++    release(resource: {destroy(): void}): void {
++        if (this.frameEncoder || this.prepareEncoder) this.released.push(resource);
++        else resource.destroy();
++    }
++
++    /**
++     * Returns a buffer to write new contents to. All writes happen before the frame's draws, so a buffer that this frame
++     * has already drawn is replaced.
++     */
++    getWritableBuffer(buffer: GPUBuffer, lastDrawnFrame: number): GPUBuffer {
++        if (lastDrawnFrame !== this.frame) return buffer;
++        this.release(buffer);
++        return this.device.createBuffer({size: buffer.size, usage: buffer.usage});
++    }
++
++    override getCustomLayerFrame(): WebGPUCustomLayerFrame {
++        if (!this.customLayerFrame) {
++            const context = this;
++            this.customLayerFrame = {
++                device: this.device,
++                format: this.format,
++                depthFormat: this.depthFormat,
++                get width() { return context.canvas.width; },
++                get height() { return context.canvas.height; },
++                get encoder() {
++                    if (context.drawEncoder && !context.depthKept) throw new Error('Call keepDepth() in prerender to interrupt the map\'s pass.');
++                    context.endPass();
++                    return context.getFrameEncoder();
++                },
++                get pass() { return context.getEncoderForDraw().pass; },
++                keepDepth() { context.depthKept = true; },
++                redirect: texture => this.redirect(texture),
++                release: resource => this.release(resource)
++            };
++        }
++        return this.customLayerFrame;
++    }
++
++    private redirect(texture: GPUTexture | null): void {
++        if (!this.depthKept) throw new Error('Call keepDepth() in prerender to redirect the map\'s layers.');
++        // The canvas is cleared by its first pass, which has to come before a return to it.
++        this.getEncoderForDraw();
++        this.endPass();
++        this.redirectView = texture ? texture.createView() : null;
++        this.redirectCleared = false;
++        this.getEncoderForDraw();
++    }
++
++    /** Runs a custom layer's `render`, which may record into the map's pass. */
++    override drawCustomLayer(render: () => void): void {
++        this.drawEncoder?.prepareForCustomLayer();
++        try {
++            render();
++        } finally {
++            this.drawEncoder?.reset();
++        }
++    }
++
++    /** Discards what is left of a frame that an error cut short. */
++    override beginFrame(): void {
++        if (this.canvasView) this.resetFrame();
++    }
++
++    /** Submits what the frame has recorded. */
++    override endFrame(): void {
++        this.redirectView = null;
++        // A frame without any draws still has to replace the canvas's contents.
++        if (!this.canvasCleared && this.canvas.width && this.canvas.height) this.getEncoderForDraw();
++        this.endPass();
++        const outgrown = this.arena.flush();
++        const commands: GPUCommandBuffer[] = [];
++        if (this.prepareEncoder) commands.push(this.prepareEncoder.finish());
++        if (this.frameEncoder) commands.push(this.frameEncoder.finish());
++        if (commands.length) this.device.queue.submit(commands);
++        for (const resource of outgrown) resource.destroy();
++        this.resetFrame();
++    }
++
++    private resetFrame(): void {
++        for (const resource of this.released) resource.destroy();
++        this.released = [];
++        this.drawEncoder = null;
++        this.redirectView = null;
++        this.prepareEncoder = this.frameEncoder = null;
++        this.canvasView = null;
++        this.canvasCleared = this.depthCleared = this.depthKept = false;
++        this.frameOffset = -1;
++        this.projectionOffsets.clear();
++        this.frame++;
++    }
++
++    override destroy(): void {
++        super.destroy();
++        this.endPass();
++        this.frameEncoder = this.prepareEncoder = null;
++        for (const resource of this.released) resource.destroy();
++        this.released = [];
++        this.arena.destroy();
++        this.depthTexture?.destroy();
++        this.depthTexture = null;
++        this.placeholder.destroy();
++        this.canvasContext.unconfigure();
++    }
++}
+diff --git a/src/webgpu/webgpu_map.test.ts b/src/webgpu/webgpu_map.test.ts
+new file mode 100644
+index 000000000..6c7e86186
+--- /dev/null
++++ b/src/webgpu/webgpu_map.test.ts
+@@ -0,0 +1,65 @@
++import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
++import {beforeMapTest, createMap} from '../util/test/util.ts';
++import {createFakeDevice, stubWebGPUCanvas} from './test_util.ts';
++import {WebGPUContext} from './webgpu_context.ts';
++
++import type {CustomRenderMethodInput} from '../style/style_layer/custom_style_layer.ts';
++
++describe('Map with a WebGPU device', () => {
++    let restoreCanvas: () => void;
++    beforeEach(() => {
++        beforeMapTest();
++        restoreCanvas = stubWebGPUCanvas();
++    });
++    afterEach(() => restoreCanvas());
++
++    const createWebGPUMap = async (device: GPUDevice) => {
++        const map = createMap({webgpuDevice: device, style: {version: 8, sources: {}, layers: [{id: 'background', type: 'background'}]}});
++        await map.once('load');
++        return map;
++    };
++
++    test('draws and submits a frame', async () => {
++        const {device, calls} = createFakeDevice();
++        const map = await createWebGPUMap(device);
++        expect(map.painter.context).toBeInstanceOf(WebGPUContext);
++        calls.length = 0;
++        map.redraw();
++        expect(calls).toContain('drawIndexed');
++        expect(calls.filter(call => call === 'beginRenderPass')).toHaveLength(1);
++        expect(calls.at(-1)).toBe('submit');
++        map.remove();
++    });
++
++    test('passes the frame to custom layers instead of a WebGL context', async () => {
++        const {device} = createFakeDevice();
++        const map = await createWebGPUMap(device);
++        const render = vi.fn((_gl: unknown, _args: CustomRenderMethodInput) => {});
++        const onAdd = vi.fn();
++        map.addLayer({id: 'custom', type: 'custom', render, onAdd});
++        map.redraw();
++        expect(onAdd.mock.calls[0][1]).toBeNull();
++        expect(onAdd.mock.calls[0][2].device).toBe(device);
++        expect(render.mock.calls[0][0]).toBeNull();
++        expect(render.mock.calls[0][1].webgpu.device).toBe(device);
++        map.remove();
++    });
++
++    test('continues with WebGL on a new canvas when the device is lost', async () => {
++        const {device, lose} = createFakeDevice();
++        const map = await createWebGPUMap(device);
++        vi.spyOn(console, 'warn').mockImplementation(() => {});
++        const canvas = map.getCanvas();
++        const onLost = vi.fn();
++        map.on('webglcontextlost', onLost);
++        const restored = map.once('webglcontextrestored');
++        lose();
++        await restored;
++        expect(onLost).toHaveBeenCalledTimes(1);
++        expect(map.getCanvas()).not.toBe(canvas);
++        expect(canvas.isConnected).toBe(false);
++        expect(map.getCanvas().parentElement).toBe(map.getCanvasContainer());
++        expect(map.painter.context).not.toBeInstanceOf(WebGPUContext);
++        map.remove();
++    });
++});
+diff --git a/src/webgpu/webgpu_program.ts b/src/webgpu/webgpu_program.ts
+new file mode 100644
+index 000000000..8f73c5b42
+--- /dev/null
++++ b/src/webgpu/webgpu_program.ts
+@@ -0,0 +1,160 @@
++import {warnOnce} from '../util/util.ts';
++import {assembleShaderModule} from './shader_module.ts';
++import {createPipelineState, getPipelineStateKey} from './pipeline_state.ts';
++import {programSources} from './shaders/programs.ts';
++import {UniformBlock} from './uniform_block.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
++import type {WebGPUIndexBuffer, WebGPUVertexBuffer} from './buffers.ts';
++import type {ProgramSource, UniformType} from './shaders/program_source.ts';
++import type {BinderUniform, ProgramConfiguration} from '../data/program_configuration.ts';
++import type {SegmentVector} from '../data/segment.ts';
++import type {ProjectionData} from '../geo/projection/projection_data.ts';
++import type {TerrainData} from '../render/terrain.ts';
++import type {ColorMode} from '../webgl/color_mode.ts';
++import type {CullFaceMode} from '../webgl/cull_face_mode.ts';
++import type {DepthMode} from '../webgl/depth_mode.ts';
++import type {IndexBuffer} from '../webgl/index_buffer.ts';
++import type {StencilMode} from '../webgl/stencil_mode.ts';
++import type {VertexBuffer} from '../webgl/vertex_buffer.ts';
++
++type Layout = {
++    module: GPUShaderModule;
++    buffers: Array<GPUVertexBufferLayout | null>;
++    pipelines: Map<number, GPURenderPipeline>;
++};
++
++/** More vertex layouts than the style layers have, so that a list of them packs into one number. */
++const MAX_LAYOUTS = 128;
++
++/** Indices per primitive, by GL draw mode. */
++const PRIMITIVE_SIZES: Record<number, number> = {1: 2, 3: 1, 4: 3};
++
++/**
++ * @internal
++ * The WebGPU counterpart of `Program`, drawing the same buffers and uniforms with a WGSL port of the shader.
++ * Modules are assembled once the vertex buffers are known and pipelines once the draw state is.
++ */
++export class WebGPUProgram {
++    /** Identifies the program where the drawing code compares programs. */
++    readonly program: object = {};
++    readonly failedToCreate: boolean = false;
++    private readonly source: ProgramSource | undefined;
++    private readonly uniforms: UniformBlock;
++    private readonly binderUniforms: BinderUniform[];
++    private readonly constantPaint: Set<string> = new Set();
++    private readonly layouts: Map<number, Layout> = new Map();
++    private readonly vertexBuffers: WebGPUVertexBuffer[] = [];
++
++    constructor(private readonly context: WebGPUContext, private readonly name: string, configuration: ProgramConfiguration | null | undefined, private readonly globe: boolean) {
++        this.source = programSources[name];
++        const types: Record<string, UniformType> = {...this.source?.uniforms};
++        const paint = this.source?.paint ?? {};
++        for (const uniform of configuration?.getBinderUniforms() ?? []) {
++            const property = uniform.replace(/^u_/, '');
++            if (paint[property]) {
++                this.constantPaint.add(property);
++                types[uniform] = paint[property] === 'f32' ? 'f32' : property.startsWith('dasharray') ? 'vec4f' : 'color';
++            } else if (paint[property.replace(/_t$/, '')]) {
++                types[uniform] = 'f32';
++            }
++        }
++        const uniforms = this.uniforms = new UniformBlock(types);
++        this.binderUniforms = configuration?.getUniforms((_, name) =>
++            uniforms.has(name) ? {set: (value: unknown) => uniforms.set(name, value)} : null) ?? [];
++    }
++
++    draw(context: unknown,
++        drawMode: number,
++        depthMode: Readonly<DepthMode>,
++        stencilMode: Readonly<StencilMode>,
++        colorMode: Readonly<ColorMode>,
++        cullFaceMode: Readonly<CullFaceMode>,
++        uniformValues: Record<string, any> | null,
++        terrain: TerrainData | null,
++        projectionData: ProjectionData | null,
++        layerID: string,
++        layoutVertexBuffer: VertexBuffer,
++        indexBuffer: IndexBuffer,
++        segments: SegmentVector,
++        currentProperties?: any,
++        zoom?: number | null,
++        configuration?: ProgramConfiguration | null,
++        dynamicLayoutBuffer?: VertexBuffer | null,
++        dynamicLayoutBuffer2?: VertexBuffer | null,
++        dynamicLayoutBuffer3?: VertexBuffer | null): void {
++        const gpu = this.context;
++        const {source} = this;
++        if (!source) {
++            warnOnce(`The WebGPU backend cannot draw ${this.name} yet, so layer "${layerID}" is incomplete.`);
++            return;
++        }
++        gpu.program.set(this.program);
++
++        const vertexBuffers = this.vertexBuffers;
++        vertexBuffers.length = 0;
++        this.addVertexBuffer(layoutVertexBuffer);
++        if (configuration) {
++            for (const buffer of configuration.getPaintVertexBuffers()) this.addVertexBuffer(buffer);
++        }
++        this.addVertexBuffer(dynamicLayoutBuffer);
++        this.addVertexBuffer(dynamicLayoutBuffer2);
++        this.addVertexBuffer(dynamicLayoutBuffer3);
++
++        if (uniformValues) this.uniforms.setAll(uniformValues);
++        if (configuration) configuration.setUniforms(this.binderUniforms, currentProperties, {zoom});
++
++        const layout = this.getLayout();
++        const encoder = gpu.getEncoderForDraw();
++        encoder.setPipeline(this.getPipeline(layout, drawMode, depthMode, stencilMode, colorMode, cullFaceMode));
++        encoder.setUniforms(gpu.pushProjection(projectionData), gpu.pushUniforms(this.uniforms.data));
++        encoder.setTextures(gpu.getTextureBindGroup(source.textures, uniformValues));
++        encoder.setStencilReference(stencilMode.ref);
++        encoder.setDepthRange(depthMode.range[0], depthMode.range[1]);
++        for (let i = 0; i < vertexBuffers.length; i++) {
++            if (layout.buffers[i]) encoder.setVertexBuffer(i, vertexBuffers[i].bindForDraw());
++        }
++        encoder.setIndexBuffer((indexBuffer as unknown as WebGPUIndexBuffer).bindForDraw());
++
++        const primitiveSize = PRIMITIVE_SIZES[drawMode];
++        for (const {primitiveLength, primitiveOffset, vertexOffset} of segments.get()) {
++            if (primitiveLength) encoder.drawIndexed(primitiveLength * primitiveSize, primitiveOffset * primitiveSize, vertexOffset);
++        }
++    }
++
++    private addVertexBuffer(buffer: VertexBuffer | null | undefined): void {
++        if (buffer) this.vertexBuffers.push(buffer as unknown as WebGPUVertexBuffer);
++    }
++
++    private getLayout(): Layout {
++        let key = 0;
++        for (const {layoutId} of this.vertexBuffers) key = key * MAX_LAYOUTS + layoutId + 1;
++        let layout = this.layouts.get(key);
++        if (!layout) {
++            const {code, buffers} = assembleShaderModule(this.source, this.uniforms, this.constantPaint, this.vertexBuffers, this.globe);
++            const module = this.context.device.createShaderModule({label: this.name, code});
++            layout = {module, buffers, pipelines: new Map()};
++            this.layouts.set(key, layout);
++        }
++        return layout;
++    }
++
++    private getPipeline(layout: Layout, drawMode: number, depthMode: Readonly<DepthMode>, stencilMode: Readonly<StencilMode>, colorMode: Readonly<ColorMode>, cullFaceMode: Readonly<CullFaceMode>): GPURenderPipeline {
++        const key = getPipelineStateKey(drawMode, depthMode, stencilMode, colorMode, cullFaceMode);
++        let pipeline = layout.pipelines.get(key);
++        if (!pipeline) {
++            const {device, pipelineLayout, format, depthFormat} = this.context;
++            const {primitive, depthStencil, target} = createPipelineState(drawMode, depthMode, stencilMode, colorMode, cullFaceMode, format, depthFormat);
++            pipeline = device.createRenderPipeline({
++                label: this.name,
++                layout: pipelineLayout,
++                vertex: {module: layout.module, buffers: layout.buffers},
++                fragment: {module: layout.module, targets: [target]},
++                primitive,
++                depthStencil
++            });
++            layout.pipelines.set(key, pipeline);
++        }
++        return pipeline;
++    }
++}
+diff --git a/src/webgpu/webgpu_texture.ts b/src/webgpu/webgpu_texture.ts
+new file mode 100644
+index 000000000..4507b8a62
+--- /dev/null
++++ b/src/webgpu/webgpu_texture.ts
+@@ -0,0 +1,93 @@
++import {premultiplyAlpha} from '../util/image.ts';
++import {TextureUsage} from './constants.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
++import type {TextureImage, TextureOptions} from '../webgl/texture.ts';
++import type {TextureFilter, TextureFormat, TextureMinification, TextureWrap} from '../render/texture_settings.ts';
++
++function getSize(image: TextureImage): [number, number] {
++    if ('videoWidth' in image) return [image.videoWidth, image.videoHeight];
++    if ('displayWidth' in image) return [image.displayWidth, image.displayHeight];
++    return [image.width, image.height];
++}
++
++let nextId = 0;
++
++/** @internal The WebGPU counterpart of `Texture`. */
++export class WebGPUTexture {
++    readonly context: WebGPUContext;
++    readonly format: GPUTextureFormat;
++    size: [number, number];
++    texture: GPUTexture | null = null;
++    view: GPUTextureView | null = null;
++    /** Changes with the texture behind this object, which bind groups refer to. */
++    id: number = -1;
++    useMipmap: boolean = false;
++    private anisotropic: boolean = false;
++
++    constructor(context: WebGPUContext, image: TextureImage, format: TextureFormat, options?: TextureOptions | null) {
++        this.context = context;
++        this.format = format === 'rgba' ? 'rgba8unorm' : 'r8unorm';
++        this.update(image, options);
++    }
++
++    update(image: TextureImage, options?: TextureOptions | null, position?: {x: number; y: number}): void {
++        const [width, height] = getSize(image);
++        this.useMipmap = Boolean(options?.useMipmap);
++        if (!position && (this.size?.[0] !== width || this.size[1] !== height)) this.allocate(width, height);
++        if (!this.texture || !width || !height) return;
++
++        const {queue} = this.context.device;
++        const {x, y} = position ?? {x: 0, y: 0};
++        const isColor = this.format === 'rgba8unorm';
++        const premultiply = isColor && options?.premultiply !== false;
++        if ('data' in image) {
++            if (!image.data) return;
++            const data = premultiply ? premultiplyAlpha(image.data as Uint8Array) : image.data;
++            queue.writeTexture({texture: this.texture, origin: [x, y]}, data, {bytesPerRow: width * (isColor ? 4 : 1)}, [width, height]);
++        } else {
++            queue.copyExternalImageToTexture({source: image}, {texture: this.texture, origin: [x, y], premultipliedAlpha: premultiply}, [width, height]);
++        }
++        if (this.useMipmap) this.generateMipmap();
++    }
++
++    private allocate(width: number, height: number): void {
++        this.releaseTexture();
++        this.size = [width, height];
++        if (!width || !height) return;
++        this.texture = this.context.device.createTexture({
++            size: [width, height],
++            format: this.format,
++            mipLevelCount: this.useMipmap ? Math.floor(Math.log2(Math.max(width, height))) + 1 : 1,
++            usage: TextureUsage.TEXTURE_BINDING | TextureUsage.COPY_DST | TextureUsage.RENDER_ATTACHMENT
++        });
++        this.view = this.texture.createView();
++        this.id = nextId++;
++    }
++
++    bind(magFilter: TextureFilter, wrap: TextureWrap, minification?: TextureMinification): void {
++        const minFilter = minification?.minFilter ?? magFilter;
++        const mipmapFilter = this.useMipmap ? minification?.mipmapFilter ?? 'none' : 'none';
++        this.context.bindSampledTexture(this, magFilter, minFilter, mipmapFilter, wrap, this.anisotropic);
++    }
++
++    enableAnisotropicFiltering(): void {
++        this.anisotropic = true;
++    }
++
++    generateMipmap(): void {
++        if (this.useMipmap && this.texture) this.context.mipmaps.generate(this.texture);
++    }
++
++    private releaseTexture(): void {
++        if (this.texture) this.context.release(this.texture);
++        this.context.forgetTexture(this.id);
++        this.texture = null;
++        this.view = null;
++    }
++
++    destroy(): void {
++        this.releaseTexture();
++        this.size = undefined;
++    }
++}
+-- 
+2.51.0
+
+
+From c78e1153bd4bc05cc8339d1bf5200c7145021d2d Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 13:32:09 -0500
+Subject: [PATCH 2/6] Draw line gradients with the WebGPU backend
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/shaders/line.ts     | 15 +++++++++++++--
+ src/webgpu/shaders/programs.ts |  4 ++--
+ 2 files changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/src/webgpu/shaders/line.ts b/src/webgpu/shaders/line.ts
+index 2c6131efb..081c17c6b 100644
+--- a/src/webgpu/shaders/line.ts
++++ b/src/webgpu/shaders/line.ts
+@@ -36,7 +36,7 @@ ${dash}
+     return result;
+ }`;
+ 
+-const lineFragment = (globe: boolean, dash: string): string => /* wgsl */`
++const lineFragment = (globe: boolean, dash: string, paintColor: string = 'color'): string => /* wgsl */`
+ fn fragment() -> vec4f {
+     clip_antimeridian();
+     ${globe ? 'if (v_depth > 1.0) { discard; }' : ''}
+@@ -44,7 +44,7 @@ fn fragment() -> vec4f {
+     let blur2 = (blur + 1.0 / frame.device_pixel_ratio) * v_gamma_scale;
+     var alpha = clamp(min(dist - (v_width2.y - blur2), v_width2.x - dist) / blur2, 0.0, 1.0);
+ ${dash}
+-    return color * (alpha * opacity);
++    return ${paintColor} * (alpha * opacity);
+ }`;
+ 
+ const attributes = {a_pos_normal: 'vec2i', a_data: 'vec4u', a_offset_normal: 'vec2f'} as const;
+@@ -62,6 +62,17 @@ export const line: ProgramSource = {
+     fragment: globe => lineFragment(globe, '')
+ };
+ 
++export const lineGradient: ProgramSource = {
++    attributes: {...attributes, a_uv_x: 'f32', a_split_index: 'f32'},
++    uniforms: {...uniforms, u_image_height: 'f32'},
++    paint: {blur: 'f32', opacity: 'f32', gapwidth: 'f32', offset: 'f32', width: 'f32'},
++    fragmentPaint: ['blur', 'opacity'],
++    textures: ['u_image'],
++    varyings: {...varyings, v_uv: 'vec2f'},
++    vertex: lineVertex('    v_uv = vec2f(a_uv_x, (a_split_index - 0.5) / uniforms.image_height);'),
++    fragment: globe => lineFragment(globe, '', 'textureSampleLevel(texture0, sampler0, v_uv, 0.0)')
++};
++
+ export const lineSDF: ProgramSource = {
+     attributes: {...attributes, a_offset_distance: 'f32'},
+     uniforms: {
+diff --git a/src/webgpu/shaders/programs.ts b/src/webgpu/shaders/programs.ts
+index 8f8e460a3..c8004c449 100644
+--- a/src/webgpu/shaders/programs.ts
++++ b/src/webgpu/shaders/programs.ts
+@@ -1,6 +1,6 @@
+ import {background, circle, clippingMask, depth, fill, fillOutline, raster} from './basic.ts';
+ import {fillExtrusion} from './fill_extrusion.ts';
+-import {line, lineSDF} from './line.ts';
++import {line, lineGradient, lineSDF} from './line.ts';
+ import {atmosphere, fog, sky} from './sky.ts';
+ import {symbolIcon, symbolSDF, symbolTextAndIcon} from './symbol.ts';
+ 
+@@ -8,6 +8,6 @@ import type {ProgramSource} from './program_source.ts';
+ 
+ /** The programs with a WGSL port, by the names `ProgramCache` knows them by. Draws with any other program are skipped. */
+ export const programSources: Record<string, ProgramSource> = {
+-    atmosphere, background, circle, clippingMask, depth, fill, fillExtrusion, fillOutline, fog, line, lineSDF, raster,
++    atmosphere, background, circle, clippingMask, depth, fill, fillExtrusion, fillOutline, fog, line, lineGradient, lineSDF, raster,
+     sky, symbolIcon, symbolSDF, symbolTextAndIcon
+ };
+-- 
+2.51.0
+
+
+From 185870c087437cf881884ba0d56706b80d3918c7 Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 14:23:18 -0500
+Subject: [PATCH 3/6] Fill WebGPU vertex and index buffers in place
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/buffers.test.ts | 16 ++++++++++
+ src/webgpu/buffers.ts      | 64 +++++++++++++++++++++++---------------
+ 2 files changed, 55 insertions(+), 25 deletions(-)
+ create mode 100644 src/webgpu/buffers.test.ts
+
+diff --git a/src/webgpu/buffers.test.ts b/src/webgpu/buffers.test.ts
+new file mode 100644
+index 000000000..dfbdc8c2e
+--- /dev/null
++++ b/src/webgpu/buffers.test.ts
+@@ -0,0 +1,16 @@
++import {describe, expect, test} from 'vitest';
++import {padVertices} from './buffers.ts';
++
++describe('padVertices', () => {
++    test('spaces 16 bit vertices out to whole words', () => {
++        const target = new Uint16Array(8);
++        padVertices(new Uint16Array([1, 2, 3, 4, 5, 6, 99]).buffer, target.buffer, 2, 6, 8);
++        expect([...target]).toEqual([1, 2, 3, 0, 4, 5, 6, 0]);
++    });
++
++    test('spaces vertices with an odd number of bytes', () => {
++        const target = new Uint8Array(8);
++        padVertices(new Uint8Array([1, 2, 3, 4, 5, 6]).buffer, target.buffer, 2, 3, 4);
++        expect([...target]).toEqual([1, 2, 3, 0, 4, 5, 6, 0]);
++    });
++});
+diff --git a/src/webgpu/buffers.ts b/src/webgpu/buffers.ts
+index 4a8b9a95e..2a3da49a2 100644
+--- a/src/webgpu/buffers.ts
++++ b/src/webgpu/buffers.ts
+@@ -17,20 +17,31 @@ function getLayoutId(attributes: readonly StructArrayMember[], stride: number):
+ }
+ 
+ /** Spaces vertices out to a stride WebGPU accepts, which is a multiple of 4 bytes. */
+-function padVertices(source: Uint8Array, itemSize: number, stride: number): Uint8Array {
+-    const count = Math.floor(source.length / itemSize);
+-    const padded = new Uint8Array(count * stride);
+-    for (let i = 0; i < count; i++) {
+-        for (let j = 0; j < itemSize; j++) padded[i * stride + j] = source[i * itemSize + j];
++export function padVertices(source: ArrayBuffer, target: ArrayBuffer, count: number, itemSize: number, stride: number): void {
++    // Most layouts are made of 16 bit numbers, which halves the work.
++    const Unit = itemSize % 2 ? Uint8Array : Uint16Array;
++    const units = itemSize / Unit.BYTES_PER_ELEMENT;
++    const gap = stride / Unit.BYTES_PER_ELEMENT - units;
++    const from = new Unit(source, 0, count * units);
++    const to = new Unit(target, 0, count * (units + gap));
++    for (let i = 0, read = 0, write = 0; i < count; i++, write += gap) {
++        for (let j = 0; j < units; j++) to[write++] = from[read++];
+     }
+-    return padded;
+ }
+ 
+ /** Spreads bytes to a word each. Symbol opacities are one byte per vertex, written four at a time. */
+-function bytesToWords(source: Uint8Array): Uint32Array {
+-    const words = new Uint32Array(source.length);
++function bytesToWords(source: Uint8Array, words: Uint32Array): void {
+     for (let i = 0; i < source.length; i++) words[i] = source[i];
+-    return words;
++}
++
++/** Creates a buffer and fills it in place, which saves the copies that a queue write makes. */
++function createFilledBuffer(device: GPUDevice, size: number, usage: number, fill: (target: ArrayBuffer) => void): GPUBuffer {
++    const buffer = device.createBuffer({size: Math.max(4, size), usage: usage | BufferUsage.COPY_DST, mappedAtCreation: size > 0});
++    if (size) {
++        fill(buffer.getMappedRange());
++        buffer.unmap();
++    }
++    return buffer;
+ }
+ 
+ /** Buffer writes cover whole words. Struct arrays allocate in steps far larger than one, so the words past the end exist. */
+@@ -67,19 +78,19 @@ export class WebGPUVertexBuffer {
+         this.stride = this.hasByteVertices ? 4 : Math.ceil(array.bytesPerElement / 4) * 4;
+         this.layoutId = getLayoutId(this.attributes, this.stride);
+         this.dynamicDraw = Boolean(dynamicDraw);
+-        const data = this.getVertices(array);
+-        this.buffer = context.device.createBuffer({
+-            size: Math.max(4, data.byteLength),
+-            usage: BufferUsage.VERTEX | BufferUsage.COPY_DST
+-        });
+-        if (data.byteLength) context.device.queue.writeBuffer(this.buffer, 0, data);
++        this.buffer = createFilledBuffer(context.device, array.length * this.stride, BufferUsage.VERTEX, target => this.writeVertices(array, target));
+         if (!this.dynamicDraw) array.freeBufferAfterUpload();
+     }
+ 
+-    private getVertices(array: StructArray): Uint8Array | Uint32Array {
+-        if (!this.hasByteVertices && array.bytesPerElement === this.stride) return wholeWords(array);
+-        const bytes = new Uint8Array(array.arrayBuffer, 0, array.length * array.bytesPerElement);
+-        return this.hasByteVertices ? bytesToWords(bytes) : padVertices(bytes, array.bytesPerElement, this.stride);
++    private writeVertices(array: StructArray, target: ArrayBuffer): void {
++        const {length, bytesPerElement, arrayBuffer} = array;
++        if (this.hasByteVertices) {
++            bytesToWords(new Uint8Array(arrayBuffer, 0, length), new Uint32Array(target));
++        } else if (bytesPerElement === this.stride) {
++            new Uint8Array(target).set(new Uint8Array(arrayBuffer, 0, length * bytesPerElement));
++        } else {
++            padVertices(arrayBuffer, target, length, bytesPerElement, this.stride);
++        }
+     }
+ 
+     bind(): void {}
+@@ -93,7 +104,14 @@ export class WebGPUVertexBuffer {
+         if (array.length !== this.length) throw new Error(`Length of new data is ${array.length}, which doesn't match current length of ${this.length}`);
+         if (!this.buffer || !array.length) return;
+         this.buffer = this.context.getWritableBuffer(this.buffer, this.lastDrawnFrame);
+-        this.context.device.queue.writeBuffer(this.buffer, 0, this.getVertices(array));
++        let data: Uint8Array | ArrayBuffer;
++        if (!this.hasByteVertices && array.bytesPerElement === this.stride) {
++            data = wholeWords(array);
++        } else {
++            data = new ArrayBuffer(array.length * this.stride);
++            this.writeVertices(array, data);
++        }
++        this.context.device.queue.writeBuffer(this.buffer, 0, data);
+     }
+ 
+     destroy(): void {
+@@ -114,11 +132,7 @@ export class WebGPUIndexBuffer {
+         this.context = context;
+         this.dynamicDraw = Boolean(dynamicDraw);
+         const data = wholeWords(array);
+-        this.buffer = context.device.createBuffer({
+-            size: Math.max(4, data.byteLength),
+-            usage: BufferUsage.INDEX | BufferUsage.COPY_DST
+-        });
+-        if (data.byteLength) context.device.queue.writeBuffer(this.buffer, 0, data);
++        this.buffer = createFilledBuffer(context.device, data.byteLength, BufferUsage.INDEX, target => new Uint8Array(target).set(data));
+         if (!this.dynamicDraw) array.freeBufferAfterUpload();
+     }
+ 
+-- 
+2.51.0
+
+
+From 6185bb08d010f76f63a040599b2e40f1ef12d5ed Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 17:50:24 -0500
+Subject: [PATCH 4/6] Upload every vertex of the symbol opacities with WebGPU
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/buffers.test.ts | 25 ++++++++++++++++++++++++-
+ src/webgpu/buffers.ts      | 11 ++++++++---
+ 2 files changed, 32 insertions(+), 4 deletions(-)
+
+diff --git a/src/webgpu/buffers.test.ts b/src/webgpu/buffers.test.ts
+index dfbdc8c2e..30c8ab1cc 100644
+--- a/src/webgpu/buffers.test.ts
++++ b/src/webgpu/buffers.test.ts
+@@ -1,5 +1,8 @@
+ import {describe, expect, test} from 'vitest';
+-import {padVertices} from './buffers.ts';
++import {SymbolOpacityArray} from '../data/array_types.g.ts';
++import {padVertices, WebGPUVertexBuffer} from './buffers.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
+ 
+ describe('padVertices', () => {
+     test('spaces 16 bit vertices out to whole words', () => {
+@@ -14,3 +17,23 @@ describe('padVertices', () => {
+         expect([...target]).toEqual([1, 2, 3, 0, 4, 5, 6, 0]);
+     });
+ });
++
++describe('WebGPUVertexBuffer', () => {
++    test('gives each of the four vertices in a symbol opacity element a word', () => {
++        const writes: ArrayBuffer[] = [];
++        const device = {
++            createBuffer: ({size}: GPUBufferDescriptor) => ({size, getMappedRange: () => (writes.push(new ArrayBuffer(size)), writes.at(-1)), unmap() {}}),
++            queue: {writeBuffer: (_buffer: GPUBuffer, _offset: number, data: ArrayBuffer) => writes.push(data)}
++        };
++        const context = {device, frame: 0, getWritableBuffer: (buffer: GPUBuffer) => buffer} as unknown as WebGPUContext;
++        const opacities = new SymbolOpacityArray();
++        opacities.emplaceBack(0x04030201);
++        opacities.emplaceBack(0x08070605);
++        const buffer = new WebGPUVertexBuffer(context, opacities, [{name: 'a_fade_opacity', type: 'Uint8', components: 1, offset: 0}], true);
++        expect(buffer.stride).toBe(4);
++        expect([...new Uint32Array(writes[0])]).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
++        opacities.emplace(1, 0x0c0b0a09);
++        buffer.updateData(opacities);
++        expect([...new Uint32Array(writes[1])]).toEqual([1, 2, 3, 4, 9, 10, 11, 12]);
++    });
++});
+diff --git a/src/webgpu/buffers.ts b/src/webgpu/buffers.ts
+index 2a3da49a2..3eb8af821 100644
+--- a/src/webgpu/buffers.ts
++++ b/src/webgpu/buffers.ts
+@@ -34,6 +34,11 @@ function bytesToWords(source: Uint8Array, words: Uint32Array): void {
+     for (let i = 0; i < source.length; i++) words[i] = source[i];
+ }
+ 
++/** An element of a struct array of single bytes holds several vertices, for example the opacities of a glyph's corners. */
++function countVertices(array: StructArray, hasByteVertices: boolean): number {
++    return hasByteVertices ? array.length * array.bytesPerElement : array.length;
++}
++
+ /** Creates a buffer and fills it in place, which saves the copies that a queue write makes. */
+ function createFilledBuffer(device: GPUDevice, size: number, usage: number, fill: (target: ArrayBuffer) => void): GPUBuffer {
+     const buffer = device.createBuffer({size: Math.max(4, size), usage: usage | BufferUsage.COPY_DST, mappedAtCreation: size > 0});
+@@ -78,14 +83,14 @@ export class WebGPUVertexBuffer {
+         this.stride = this.hasByteVertices ? 4 : Math.ceil(array.bytesPerElement / 4) * 4;
+         this.layoutId = getLayoutId(this.attributes, this.stride);
+         this.dynamicDraw = Boolean(dynamicDraw);
+-        this.buffer = createFilledBuffer(context.device, array.length * this.stride, BufferUsage.VERTEX, target => this.writeVertices(array, target));
++        this.buffer = createFilledBuffer(context.device, countVertices(array, this.hasByteVertices) * this.stride, BufferUsage.VERTEX, target => this.writeVertices(array, target));
+         if (!this.dynamicDraw) array.freeBufferAfterUpload();
+     }
+ 
+     private writeVertices(array: StructArray, target: ArrayBuffer): void {
+         const {length, bytesPerElement, arrayBuffer} = array;
+         if (this.hasByteVertices) {
+-            bytesToWords(new Uint8Array(arrayBuffer, 0, length), new Uint32Array(target));
++            bytesToWords(new Uint8Array(arrayBuffer, 0, countVertices(array, true)), new Uint32Array(target));
+         } else if (bytesPerElement === this.stride) {
+             new Uint8Array(target).set(new Uint8Array(arrayBuffer, 0, length * bytesPerElement));
+         } else {
+@@ -108,7 +113,7 @@ export class WebGPUVertexBuffer {
+         if (!this.hasByteVertices && array.bytesPerElement === this.stride) {
+             data = wholeWords(array);
+         } else {
+-            data = new ArrayBuffer(array.length * this.stride);
++            data = new ArrayBuffer(countVertices(array, this.hasByteVertices) * this.stride);
+             this.writeVertices(array, data);
+         }
+         this.context.device.queue.writeBuffer(this.buffer, 0, data);
+-- 
+2.51.0
+
+
+From 61d3e72bb80e6047218447239a6844158721e8f5 Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 17:50:24 -0500
+Subject: [PATCH 5/6] Keep WebGPU layers within the vertex buffer limit
+
+Buffers that a shader does not read take no slot. A layer that still needs
+too many is skipped with a warning. Its pipeline made the frame invalid.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/webgpu/shader_module.ts       | 18 ++++++---
+ src/webgpu/webgpu_program.test.ts | 62 +++++++++++++++++++++++++++++++
+ src/webgpu/webgpu_program.ts      | 17 ++++++---
+ 3 files changed, 87 insertions(+), 10 deletions(-)
+ create mode 100644 src/webgpu/webgpu_program.test.ts
+
+diff --git a/src/webgpu/shader_module.ts b/src/webgpu/shader_module.ts
+index e379d9ef7..731db1d02 100644
+--- a/src/webgpu/shader_module.ts
++++ b/src/webgpu/shader_module.ts
+@@ -34,7 +34,10 @@ function decodePaintAttribute(name: string, type: PaintType, components: number)
+ 
+ export type ShaderModuleSource = {
+     code: string;
+-    buffers: Array<GPUVertexBufferLayout | null>;
++    /** The layouts of the vertex buffers that the shader reads. */
++    buffers: GPUVertexBufferLayout[];
++    /** The index of each of them among all vertex buffers of the draw. */
++    sources: number[];
+ };
+ 
+ /**
+@@ -60,7 +63,9 @@ export function assembleShaderModule(
+     for (const [name, type] of Object.entries(source.varyings ?? {})) variables.push(`var<private> ${name}: ${type};`);
+ 
+     let location = 0;
+-    const buffers = vertexBuffers.map((buffer): GPUVertexBufferLayout | null => {
++    const buffers: GPUVertexBufferLayout[] = [];
++    const sources: number[] = [];
++    for (const [index, buffer] of vertexBuffers.entries()) {
+         const attributes: GPUVertexAttribute[] = [];
+         for (const member of buffer.attributes) {
+             const paintName = member.name.replace(/^a_/, '');
+@@ -74,8 +79,11 @@ export function assembleShaderModule(
+                 `    ${paintName} = ${decodePaintAttribute(paintName, paintType, member.components)};`);
+             location++;
+         }
+-        return attributes.length ? {arrayStride: buffer.stride, attributes} : null;
+-    });
++        // An empty slot would count towards the few that a pipeline can have.
++        if (!attributes.length) continue;
++        buffers.push({arrayStride: buffer.stride, attributes});
++        sources.push(index);
++    }
+ 
+     const constantSetup: string[] = [];
+     for (const name of constantPaint) {
+@@ -139,5 +147,5 @@ ${[...varyingInputs, ...constantSetup].join('\n')}
+     return fragment();
+ }
+ `;
+-    return {code, buffers};
++    return {code, buffers, sources};
+ }
+diff --git a/src/webgpu/webgpu_program.test.ts b/src/webgpu/webgpu_program.test.ts
+new file mode 100644
+index 000000000..27faf4514
+--- /dev/null
++++ b/src/webgpu/webgpu_program.test.ts
+@@ -0,0 +1,62 @@
++import {afterEach, describe, expect, test, vi} from 'vitest';
++import {WebGPUProgram} from './webgpu_program.ts';
++
++import type {WebGPUContext} from './webgpu_context.ts';
++import type {WebGPUVertexBuffer} from './buffers.ts';
++
++const paint = ['color', 'blur', 'opacity', 'gapwidth', 'offset', 'width', 'floorwidth', 'dasharray_from', 'dasharray_to'];
++let layoutId = 0;
++
++function createBuffer(name: string, components: number = 1): WebGPUVertexBuffer {
++    return {
++        attributes: [{name, type: 'Float32', components, offset: 0}],
++        stride: components * 4,
++        layoutId: layoutId++,
++        bindForDraw: () => name
++    } as unknown as WebGPUVertexBuffer;
++}
++
++/** Draws with the given program and paint attributes. Returns the vertex buffers by slot. */
++function draw(name: string, properties: string[]) {
++    const vertexBuffers: string[] = [];
++    const createRenderPipeline = vi.fn();
++    const drawIndexed = vi.fn();
++    const encoder = {setVertexBuffer: (slot: number, buffer: string) => { vertexBuffers[slot] = buffer; }, drawIndexed,
++        setPipeline() {}, setUniforms() {}, setTextures() {}, setStencilReference() {}, setDepthRange() {}, setIndexBuffer() {}};
++    const context = {
++        device: {limits: {maxVertexBuffers: 8}, createShaderModule() {}, createRenderPipeline}, format: 'bgra8unorm', depthFormat: 'depth24plus-stencil8',
++        program: {set() {}}, getEncoderForDraw: () => encoder, pushProjection() {}, pushUniforms() {}, getTextureBindGroup() {}
++    } as unknown as WebGPUContext;
++    const configuration = {
++        getBinderUniforms: () => [],
++        getUniforms: () => [],
++        setUniforms() {},
++        getPaintVertexBuffers: () => properties.map(property => createBuffer(`a_${property}`, property === 'color' ? 2 : 1))
++    } as any;
++    const program = new WebGPUProgram(context, name, configuration, false);
++    const segments = {get: () => [{primitiveLength: 1, primitiveOffset: 0, vertexOffset: 0}]};
++    program.draw(null, 4, {mask: false, func: 519, range: [0, 1]} as any, {test: {func: 519, mask: 0}, ref: 0, mask: 0, fail: 7680, depthFail: 7680, pass: 7680} as any,
++        {blendFunction: [1, 0], blendColor: {}, mask: [true, true, true, true]} as any, {enable: false, mode: 1029, frontFace: 2305} as any,
++        {}, null, null, 'roads', createBuffer('a_pos_normal', 2) as any, {bindForDraw() {}} as any, segments as any, {}, 0, configuration);
++    return {vertexBuffers, createRenderPipeline, drawIndexed};
++}
++
++describe('WebGPUProgram', () => {
++    afterEach(() => { vi.restoreAllMocks(); });
++
++    test('leaves no slots for vertex buffers that the shader does not read', () => {
++        // Only dashed lines read the floor width.
++        const {vertexBuffers, createRenderPipeline, drawIndexed} = draw('line', ['floorwidth', 'color', 'width']);
++        expect(vertexBuffers).toEqual(['a_pos_normal', 'a_color', 'a_width']);
++        expect(createRenderPipeline.mock.calls[0][0].vertex.buffers).toHaveLength(3);
++        expect(drawIndexed).toHaveBeenCalledTimes(1);
++    });
++
++    test('skips a layer that needs more vertex buffers than the device allows', () => {
++        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
++        const {createRenderPipeline, drawIndexed} = draw('lineSDF', paint);
++        expect(createRenderPipeline).not.toHaveBeenCalled();
++        expect(drawIndexed).not.toHaveBeenCalled();
++        expect(warn.mock.calls[0][0]).toContain('roads');
++    });
++});
+diff --git a/src/webgpu/webgpu_program.ts b/src/webgpu/webgpu_program.ts
+index 8f73c5b42..877830f8b 100644
+--- a/src/webgpu/webgpu_program.ts
++++ b/src/webgpu/webgpu_program.ts
+@@ -20,7 +20,8 @@ import type {VertexBuffer} from '../webgl/vertex_buffer.ts';
+ 
+ type Layout = {
+     module: GPUShaderModule;
+-    buffers: Array<GPUVertexBufferLayout | null>;
++    buffers: GPUVertexBufferLayout[];
++    sources: number[];
+     pipelines: Map<number, GPURenderPipeline>;
+ };
+ 
+@@ -105,14 +106,20 @@ export class WebGPUProgram {
+         if (configuration) configuration.setUniforms(this.binderUniforms, currentProperties, {zoom});
+ 
+         const layout = this.getLayout();
++        const {maxVertexBuffers} = gpu.device.limits;
++        if (layout.buffers.length > maxVertexBuffers) {
++            // The pipeline would be invalid, and with it the commands of the whole frame.
++            warnOnce(`The WebGPU backend cannot draw layer "${layerID}", because it has too many data-driven paint properties. It needs ${layout.buffers.length} vertex buffers and the device allows ${maxVertexBuffers}.`);
++            return;
++        }
+         const encoder = gpu.getEncoderForDraw();
+         encoder.setPipeline(this.getPipeline(layout, drawMode, depthMode, stencilMode, colorMode, cullFaceMode));
+         encoder.setUniforms(gpu.pushProjection(projectionData), gpu.pushUniforms(this.uniforms.data));
+         encoder.setTextures(gpu.getTextureBindGroup(source.textures, uniformValues));
+         encoder.setStencilReference(stencilMode.ref);
+         encoder.setDepthRange(depthMode.range[0], depthMode.range[1]);
+-        for (let i = 0; i < vertexBuffers.length; i++) {
+-            if (layout.buffers[i]) encoder.setVertexBuffer(i, vertexBuffers[i].bindForDraw());
++        for (let i = 0; i < layout.sources.length; i++) {
++            encoder.setVertexBuffer(i, vertexBuffers[layout.sources[i]].bindForDraw());
+         }
+         encoder.setIndexBuffer((indexBuffer as unknown as WebGPUIndexBuffer).bindForDraw());
+ 
+@@ -131,9 +138,9 @@ export class WebGPUProgram {
+         for (const {layoutId} of this.vertexBuffers) key = key * MAX_LAYOUTS + layoutId + 1;
+         let layout = this.layouts.get(key);
+         if (!layout) {
+-            const {code, buffers} = assembleShaderModule(this.source, this.uniforms, this.constantPaint, this.vertexBuffers, this.globe);
++            const {code, buffers, sources} = assembleShaderModule(this.source, this.uniforms, this.constantPaint, this.vertexBuffers, this.globe);
+             const module = this.context.device.createShaderModule({label: this.name, code});
+-            layout = {module, buffers, pipelines: new Map()};
++            layout = {module, buffers, sources, pipelines: new Map()};
+             this.layouts.set(key, layout);
+         }
+         return layout;
+-- 
+2.51.0
+
+
+From 78225892a5154e80d4029ddd1418cc53acc053cb Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Tue, 22 Dec 2026 17:50:24 -0500
+Subject: [PATCH 6/6] Offer requestWebGPUDevice on the Map class too
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ src/ui/map.ts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/ui/map.ts b/src/ui/map.ts
+index b8d510dff..a89a31a1a 100644
+--- a/src/ui/map.ts
++++ b/src/ui/map.ts
+@@ -14,6 +14,7 @@ import {EvaluationParameters} from '../style/evaluation_parameters.ts';
+ import {Painter} from '../render/painter.ts';
+ import {GPUInitializationError} from '../util/gpu_initialization_error.ts';
+ import {WebGPUContext} from '../webgpu/webgpu_context.ts';
++import {requestWebGPUDevice} from '../webgpu/request_device.ts';
+ import {Hash} from './hash.ts';
+ import {HandlerManager} from './handler_manager.ts';
+ import {MapEventFactory} from './map_event_factory.ts';
+@@ -635,6 +636,13 @@ const defaultOptions: Readonly<Partial<MapOptions>> = {
+  * @see [Display a map](https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/)
+  */
+ export class Map extends Evented<MapEventType> {
++    /**
++     * @experimental
++     * The same as {@link requestWebGPUDevice}. Libraries that also work with builds without it can look for it here,
++     * where a bundler does not report a missing export.
++     */
++    static readonly requestWebGPUDevice: typeof requestWebGPUDevice = requestWebGPUDevice;
++
+     terrain: Terrain;
+     style: Style;
+     painter: Painter;
+-- 
+2.51.0
+

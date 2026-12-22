@@ -1,28 +1,16 @@
-import {clamp,ease,rad,toLocal,type Camera} from '../../camera';
-import {groundAt} from '../../terrain';
-import type {LngLat,Point,Vec3} from '../../types';
-import {Program,Target,texture,type Renderer} from '../renderer';
+import {Program,Target,texture} from '../renderer';
+import type {PositionModel} from '../scene';
 import {pointerMesh} from './mesh';
+import {place,tileSide,type Pose,type PositionMarkerOptions,type Scene} from './pose';
 import {vertex,fragment,blitVS,blitFS} from './shaders';
 
+export type {PositionMarkerOptions};
 type GL=WebGL2RenderingContext;
-type Pose={ll:LngLat;pixel:Point;heading:number;bearing:number;pitch:number;night:number;mpp:number};
-export interface PositionMarkerOptions {
-  /** A round position fix, or a road-sized driving arrow. */
-  kind?:'location'|'navigation';
-  /** Upper bound in CSS pixels. */
-  size?:number;
-  /** Maximum driving arrow width in metres. Default 4.4. */
-  maxWidth?:number;
-  /** Show a directional fan on a location fix with a known heading. */
-  showHeading?:boolean;
-}
-type Scene={camera:Camera;renderer:Renderer};
 
 /** A single small, antialiased tile, independent of the map's render scale.
  * The city, including its shadow and depth buffers, can stay entirely still
  * while the marker moves. No readback or city-sized copy. */
-export class Pointer {
+export class Pointer implements PositionModel {
   private model:Program;
   private blit:Program;
   private tile:Target;
@@ -41,7 +29,7 @@ export class Pointer {
   constructor(private gl:GL,private options:Required<PositionMarkerOptions>){
     this.model=new Program(gl,vertex,fragment);
     this.blit=new Program(gl,blitVS,blitFS);
-    const side=Math.min(256,Math.max(160,Math.ceil(options.size*5.5)));
+    const side=tileSide(options.size);
     this.tile=new Target(gl,side,side);
     if(!this.tile.valid){
       this.tile.destroy();
@@ -68,71 +56,33 @@ export class Pointer {
   }
 
   prepare(width:number,height:number,pose:Pose,scene?:Scene){
-    const {gl,tile,options,crop}=this;
-    const {ll,pixel,heading,pitch,bearing,night}=pose;
-    const c=scene?.camera;
-    const [x,y]=c?toLocal(c.city,ll):[0,0];
-    const [px,py]=c?c.project(x,y,.18):pixel;
-    const z=c?groundAt(c.city.relief,x,y)+.18:0,m=c?.matrix;
-    const mpp=c&&m?(m[3]*x+m[7]*y+m[11]*z+m[15])/c.focal:pose.mpp;
-    const drive=options.kind==='navigation';
-    // Perspective at the marker matters more than zoom at the view centre.
-    // Constrain both its real footprint and its size on a phone. When a
-    // lane becomes too narrow for a legible arrow use a whole position fix.
-    const road=options.maxWidth/mpp;
-    const bead=drive?1-ease(clamp((road-8)/5,0,1)):1;
-    this.onRoad=drive&&bead<.5;
-    const diameter=drive?Math.min(options.size,15):options.size;
-    const round=drive?ease(clamp((12-road)/4,0,1)):1;
-    const size=(1-round)*Math.min(options.size,road)+round*diameter;
-    const w=Math.max(2.46*options.size,4.4*diameter);
-    this.visible=px>-w&&py>-w&&px<width+w&&py<height+w;
-    if(!this.visible)return;
-    crop.set([2*px/width-1,1-2*py/height,w/width,w/height]);
-    const p=pitch*rad,vertical=Math.sin(p);
-    const light=scene?.renderer.sceneLight,depth=scene?.renderer.sceneDepth;
+    const {gl,tile}=this;
+    const {onRoad,uniforms:v,crop,depth,shade}=place(this.options,width,height,pose,scene);
+    this.onRoad=onRoad;
+    this.visible=!!v;
+    if(!v)return;
+    this.crop.set(crop);
     const u=this.model.use();
-    gl.uniform4fv(u.crop,crop);
+    gl.uniform4fv(u.crop,this.crop);
     gl.uniform1f(u.side,tile.w);
-    gl.uniform1f(u.night,night);
-    gl.uniform1f(u.bead,bead);
-    gl.uniform1i(u.direction,+options.showHeading);
-    // Contact follows the street as the shape rounds into a position dot.
-    // The host handles visibility of the solid at its geographic anchor.
-    gl.uniform1f(u.footprint,(1-bead)*Math.min(1,3.8/(size*mpp)));
-    gl.uniform1i(u.local,+(!!depth&&this.onRoad));
-    gl.uniform1i(u.shadow,+(!!light&&!!c&&c.mpp<5&&night<1&&bead<1));
-    gl.uniform3fv(u.sun,light?.sun??[-.496,.387,.777]);
-    if(light)gl.uniformMatrix4fv(u.light,false,light.matrix);
-    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,light?.shadow??this.clear);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,depth??this.empty);
+    gl.uniform1f(u.night,v.night);
+    gl.uniform1f(u.bead,v.bead);
+    gl.uniform1i(u.direction,+v.direction);
+    gl.uniform1f(u.footprint,v.footprint);
+    gl.uniform1i(u.local,+v.local);
+    gl.uniform1i(u.shadow,+v.shadow);
+    gl.uniform3fv(u.sun,v.sun);
+    if(v.light)gl.uniformMatrix4fv(u.light,false,v.light);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,(shade as WebGLTexture|undefined)??this.clear);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,(depth as WebGLTexture|undefined)??this.empty);
     gl.uniform1i(u.shade,1);gl.uniform1i(u.depth,0);
-    const yaw=bearing*rad,r=Math.cos(yaw),s=Math.sin(yaw);
-    gl.uniform3f(u.tilt,s,r,.57*p);
-    const a=heading*rad,cos=Math.cos(a),sin=Math.sin(a);
-    gl.uniformMatrix2fv(u.heading,false,[cos,-sin,sin,cos]);
-    const lift=1+.17*vertical*vertical;
-    if(c){
-      gl.uniform3f(u.base,x,y,z);
-      const mat=c.matrix;
-      gl.uniform1f(u.baseDepth,.5+.5*(mat[2]*x+mat[6]*y+mat[10]*z+mat[14])/(c.focal*mpp));
-      gl.uniform3fv(u.eye,c.eye);
-      gl.uniformMatrix4fv(u.camera,false,c.matrix);
-      gl.uniform2f(u.scale,size*mpp,lift);
-    }else{
-      // Beyond a surveyed region the host supplies a screen point. Orient
-      // the same solid in an orthographic frame with its bearing and pitch.
-      const v=Math.cos(p);
-      const eye:Vec3=[-s*vertical,-r*vertical,v];
-      gl.uniform3f(u.base,0,0,0);
-      gl.uniform3f(u.eye,eye[0]*20,eye[1]*20,eye[2]*20);
-      const k=2*size/width,h=2*size/height;
-      gl.uniformMatrix4fv(u.camera,false,[
-        r*k,s*v*h,-eye[0]*.5,0, -s*k,r*v*h,-eye[1]*.5,0,
-        0,vertical*h,-eye[2]*.5,0, crop[0],crop[1],0,1
-      ]);
-      gl.uniform2f(u.scale,1,lift);
-    }
+    gl.uniform3fv(u.tilt,v.tilt);
+    gl.uniformMatrix2fv(u.heading,false,v.heading);
+    gl.uniform3fv(u.base,v.base);
+    gl.uniform1f(u.baseDepth,v.baseDepth);
+    gl.uniform3fv(u.eye,v.eye as Float32List);
+    gl.uniformMatrix4fv(u.camera,false,v.camera as Float32List);
+    gl.uniform2fv(u.scale,v.scale);
     gl.bindFramebuffer(gl.FRAMEBUFFER,tile.draw);
     gl.viewport(0,0,tile.w,tile.h);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);

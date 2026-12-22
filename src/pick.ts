@@ -1,5 +1,5 @@
 import {hit,inside} from './visibility';
-import type {Batch} from './gl/renderer';
+import type {Batch} from './gl/scene';
 import type {Labels} from './labels';
 import {groundAt} from './terrain';
 import type {Camera} from './camera';

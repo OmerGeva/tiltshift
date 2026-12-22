@@ -28,7 +28,7 @@ void main(){
   vec3 roundNormal=vec3(disk.xy*sqrt(max(0.,1.-normal.z*normal.z)),normal.z);
   vec3 ball=vec3(heading*(disk.xy*disk.z*.5),position.z);
   if(material<0.){
-    ball.xy*=3.08;
+    ball.xy*=vec2(3.08);
     p.xy-=sun.xy*(1.-night)*.13/max(sun.z,.36);
   }else{
     ball=lean(ball);

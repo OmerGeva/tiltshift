@@ -15,7 +15,9 @@
     history.replaceState(null,'',url)
   }
   const version=retry?'?retry='+Date.now():''
-  const imports={boroughkit:'./map.js'+version,'maplibre-gl':'./maplibre-gl.mjs'+version}
+  // ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
+  const host=url.searchParams.get('renderer')==='webgpu'?'./maplibre-webgpu/':'./'
+  const imports={boroughkit:'./map.js'+version,'maplibre-gl':host+'maplibre-gl.mjs'+version}
   const loader=document.createElement('script')
   loader.type='importmap'
   loader.textContent=JSON.stringify({imports})

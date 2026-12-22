@@ -1,7 +1,7 @@
 import type {Camera} from './camera';
 import type { Geometry } from './mesh';
 import type { CityManifest, Landmark, Mask, Vec3 } from './types';
-import type { Batch, Renderer } from './gl/renderer';
+import type { Batch, Engine } from './gl/scene';
 import { type Cell, coverage, limits, mobile, visibleCells, shownModels } from './tiles/spatial';
 import {compactView} from './quality';
 import {CompressedCache} from './tiles/cache';
@@ -64,7 +64,7 @@ export class Stream {
   gpuBytes=0;
   get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
   get errors(){return this.failed.size;}
-  constructor(readonly renderer:Renderer, readonly city:CityManifest, private root:string,
+  constructor(readonly renderer:Engine, readonly city:CityManifest, private root:string,
     private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer) {
     this.table=new PageTable(city.bounds);
     this.pavement=city.pavement?atob(city.pavement):'';

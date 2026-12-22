@@ -96,7 +96,7 @@ if(!film){
 }
 async function start(){
   const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('boroughkit'),import('maplibre-gl')])
-  const map=window.map=await createMap({container:'map',tiles:'/tiles/',quality:film?'high':'auto',
+  const map=window.map=await createMap({container:'map',renderer:p.get('renderer')||undefined,tiles:'/tiles/',quality:film?'high':'auto',
     theme:night?'night':'day',labels:false,world:film||p.has('local')?false:undefined,interactive:!film,
     ...camera.viewAt(position,{...options,width:innerWidth,height:innerHeight}),
     attributionControl:{customAttribution:'<a href="https://data.cityofnewyork.us/">NYC Open Data</a>'}})

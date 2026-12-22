@@ -1,5 +1,5 @@
 import {Camera,clamp,mix} from './camera';
-import type {Batch} from './gl/renderer';
+import type {Batch} from './gl/scene';
 import type {Label} from './mesh';
 import {groundAt} from './terrain';
 import {hit} from './visibility';

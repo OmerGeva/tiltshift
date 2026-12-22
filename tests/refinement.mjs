@@ -1,11 +1,11 @@
 // Simulate a late landmark. Compare its temporal response with a hard
 // swap at the same camera, for the standalone and MapLibre render paths.
 import {strict as assert} from 'node:assert';
-import {session,watch} from './engine.mjs';
+import {session,watch,webgpu} from './engine.mjs';
 
 const env=process.env;
 await session(async(browser,origin,family)=>{
-  for(const host of [false,true]){
+  for(const host of webgpu?[true]:[false,true]){
     const page=await browser.newPage({viewport:{width:390,height:760},deviceScaleFactor:2});
     const errors=watch(page);
     let allow;
@@ -19,7 +19,7 @@ await session(async(browser,origin,family)=>{
     });
     await page.evaluate(async()=>{
       const b=map.borough||map;
-      const cv=b.renderer.gl.canvas;
+      const cv=map.borough?map.getCanvas():b.renderer.gl.canvas;
       const canvas=document.createElement('canvas');
       const w=canvas.width=104,h=canvas.height=192;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -51,7 +51,7 @@ await session(async(browser,origin,family)=>{
       const denom=l1(start,end);
       const path=trace.map(({y})=>l1(start,y)/denom);
       const jumps=trace.slice(1).map(({y},i)=>l1(y,trace[i].y)/denom);
-      const gl=b.renderer.gl.getError();
+      const gl=b.renderer.gl?.getError()??0;
       return {gl,pixels:roi.length,path:path.map(v=>+v.toFixed(3)),
         maxJump:Math.max(...jumps),frames:trace.filter(f=>f.anim).length,ms:Math.round(trace.at(-1).t-trace[0].t)};
     });
