@@ -112,7 +112,7 @@ pub fn finish<'a>(
             for (i, slot) in used.iter_mut().enumerate() {
                 if *slot == 0 { continue; }
                 *slot = to as u32;
-                if i != to { verts.copy_within(i * wide..(i + 1) * wide, to * wide); }
+                for k in 0..wide { verts[to * wide + k] = verts[i * wide + k]; }
                 to += 1;
             }
             kept = n;

@@ -7,7 +7,7 @@ use crate::earcut::earcut;
 use crate::fixtures::{Unit, fixture};
 use crate::heights::{Field, heights};
 use crate::math::{floor, hypot, length, max, min, round};
-use crate::mesh::{Layer, Mesh, Point, UP, dims, norm, pack};
+use crate::mesh::{Layer, Mesh, Point, UP, dims, norm, norm_wall, pack};
 use crate::unpack::unpack;
 
 const SIZES: [f64; 4] = [8192.0, 2048.0, 1024.0, 512.0];
@@ -223,6 +223,7 @@ struct Outline<'a> {
     xy: Buf<'a, Point>,
     zs: Buf<'a, f64>,
     holes: Buf<'a, u32>,
+    feet: Buf<'a, f64>,
 }
 /// The frame of a tile.
 #[derive(Clone, Copy)]
@@ -286,14 +287,25 @@ fn face(m: &mut Mesh, arena: &Arena, r: &mut Reader, o: &mut Outline, at: Frame,
         let floors = min(255.0, max(1.0, round((eave - 0.22) / storey)));
         let interval = max(2.36, min(5.6, (eave - 0.22) / floors));
         let skin = wall & 0xff00_ffff | (floors as u32) << 16;
+        // A type past 223 wraps around to the ground materials.
+        let quick = (32..48).contains(&(wall & 255));
+        o.feet.clear();
+        if quick {
+            for p in xy { o.feet.push(m.foot(*p)); }
+        }
         for i in 0..n {
             let j = next(i);
             let ([ax, ay], [bx, by]) = (xy[i], xy[j]);
             let w = hypot([bx - ax, by - ay]);
             if w < 0.03 { continue; }
-            let normal = norm((by - ay) * order, (ax - bx) * order, 0.0);
+            let normal = norm_wall((by - ay) * order, (ax - bx) * order, w);
             let (za, zb) = if varying { (zs[i], zs[j]) } else { (z, z) };
             let size = dims(w, interval);
+            if quick {
+                m.wall(xy[i], xy[j], [o.feet[i], o.feet[j]], [za, zb], normal, skin, w, size);
+                continue;
+            }
+            // A type no survey uses.
             let v = m.vertex(ax, ay, 0.0, normal, skin, 0.0, 0.0, size);
             m.vertex(bx, by, 0.0, normal, skin, w, 0.0, size);
             m.vertex(bx, by, zb, normal, skin, w, zb, size);
@@ -411,6 +423,7 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
         xy: Buf::with_capacity(arena, 256),
         zs: Buf::with_capacity(arena, 256),
         holes: Buf::with_capacity(arena, 16),
+        feet: Buf::with_capacity(arena, 256),
     };
     let mut m = Mesh::new(arena, terrain, d <= 1, bytes.len());
     if !overlay { m.floor(ox - size / 2.0, oy - size / 2.0, size); }
