@@ -1,0 +1,64 @@
+# Camera and navigation
+
+[Explore the map](http://localhost:4827/) or [take the Fifth Avenue drive](http://localhost:4827/navigation.html?play) after `npm start`. Switch to night, drag away from the car, then tap **Recenter**. Tap the route icon to see the whole trip or [open directly in overview](http://localhost:4827/navigation.html?overview).
+
+## Zoom
+
+Look at a region and the camera levels out so north and the street grid are easy to read. As blocks come into view, it tilts to show the skyline. Close to a doorway, it rises again to show the pavement. A narrow phone gets a slightly flatter view. The curve depends on geographic scale, latitude and viewport size. Network activity, render resolution and the time between wheel events never set the pitch.
+
+A pinch follows the midpoint of the two fingers. When they land on a modeled landmark, the host uses the same height field that checks label visibility. It solves for the ground target behind the visible point on the building. This happens once per new pivot and needs no GPU readback. Ordinary street gestures use the map's ground plane. A two-finger tilt sets a new preference. Reverse a zoom to retrace the curve.
+
+`createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.borough.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `boroughkit/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
+
+## Follow a route
+
+Supply a longitude/latitude polyline from your router. Each update takes distance along that polyline in metres and speed in metres per second. Map matching, rerouting and instructions stay with the provider.
+
+```js
+import {Marker} from 'maplibre-gl'
+import {RouteCamera, RouteFollower} from 'boroughkit'
+
+function guide(map, coordinates) {
+  const route = new RouteCamera(coordinates)
+  const driver = new RouteFollower(map, route, {
+    padding: {top: 112, left: 24, right: 24, bottom: 116}
+  })
+  const marker = new Marker({anchor: 'center', subpixelPositioning: true})
+    .setLngLat(route.pointAt(0)).addTo(map)
+  const shape = map.borough.positionMarker(marker, {kind: 'navigation'})
+  return {
+    update(metres, speed, maxWidth = 4.4) {
+      marker.setLngLat(route.pointAt(metres)).setRotation(route.bearingAt(metres))
+      shape.update({maxWidth})
+      driver.update(metres, {speed})
+    },
+    overview() { driver.overview() },
+    recenter() { driver.follow() },
+    destroy() {
+      driver.destroy()
+      shape.remove()
+      marker.remove()
+    }
+  }
+}
+```
+
+- `RouteCamera` is the geometry only. Use `distanceAt(index)` for an original vertex, `pointAt` and `bearingAt` for the arrow, and `viewAt` or `overview` for a camera pose. Input coordinates should trace the road. Consecutive duplicate points are fine.
+- `RouteFollower` looks further ahead at speed. It opens up a bend before the car turns and leaves space for the exit. At arrival the car moves towards the centre. It emits `modechange` on entry into `follow`, `free` or `overview`. A drag or scroll releases the camera. Keep sending progress in every mode. Recentring tracks the moving car during the transition. When the car is on screen, the camera levels out before rotating and keeps the car on a direct screen path. `overview({duration: 0})` skips the flight. Read `transitioning` while a flight is in progress.
+- Add the usual GeoJSON source and line layers to MapLibre. Pass their IDs in paint order to `map.borough.drape(['rim', 'edge', 'path'])` to place them below buildings. See [the replay](../../site/navigation.js) for line progress, themes and a complete example.
+
+## Position and width
+
+A map supports one active position model and any number of regular `map.borough.anchor(marker)` pins. The 3D arrow borrows the city's light and depth. Its short rounded outline fits both a maximum width in metres and a maximum size in CSS pixels (31 by default). The metre value is an upper limit for the model, not the full width of a street. Leave clearance for the curb and any offset between the route and lane centre. The demo eases between limits measured against its own pavement tiles. Supply limits for other routes with `shape.update({maxWidth})`. No tile scans run during playback.
+
+When the street gets too small for an arrow, its mesh rounds into a 15 px position dot. The whole dot stays readable even if a roof would cover part of its circle. The street-level model and route still respect depth. The dot is a screen symbol and no longer represents a physical vehicle width.
+
+For a current fix, use `positionMarker(marker, {kind: 'location'})`. Pass `showHeading: true` only for known headings and set rotation in degrees clockwise from north. Call `update({showHeading: false})` when heading is unavailable. The [explorer](../../site/ui/location.js) requests location on a button press, draws the reported accuracy radius in metres and keeps the fix out of shared links.
+
+## Checks
+
+Run `npm test`, `npm run test:camera` and `npm run test:drive`. Set `BROWSER=webkit` to repeat browser checks in WebKit. Coverage includes moving pinch centres, roof projection, a curb sweep at 25 cm intervals, rendered marker silhouettes in both themes, route interruption, WebGL context restoration, mock location permissions and phone layouts. Browser emulation does not establish a device frame rate.
+
+## Reading
+
+The host uses MapLibre's [camera transform hook](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/CameraUpdateTransformFunction/). The distance and visible span calculation for a flight draws on van Wijk and Nuij's [Smooth and efficient zooming and panning](https://vanwijk.win.tue.nl/zptvcg.pdf). The marker is original procedural geometry and adds no external model files.

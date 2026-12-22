@@ -1,15 +1,17 @@
 import {sceneScale} from './quality';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface} from './gl/surface';
-import type {CustomLayerInterface,Map as Host,Marker} from 'maplibre-gl';
+import {Pointer,type PositionMarkerOptions} from './gl/pointer';
+import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mix,rad,toGeo,toLocal} from './camera';
 import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer,type Batch} from './gl/renderer';
 import {Labels} from './labels';
-import {pick} from './pick';
+import {pick,zoomAnchor} from './pick';
 import {Stream,traffic} from './stream';
 import {groundAt} from './terrain';
+import {metresPerPixel} from './camera/anchor';
 import type {Animation,Landmark,LngLat,MapOptions,Point,Stats,Theme,View} from './types';
 
 export interface LayerOptions extends Pick<MapOptions,
@@ -17,6 +19,12 @@ export interface LayerOptions extends Pick<MapOptions,
   id?:string;
   catalog?:Catalog;
   onError?:(error:Error)=>void;
+}
+export interface PositionBinding {
+  /** Update a lane limit or heading availability without rebuilding the mesh. */
+  update(options:Pick<PositionMarkerOptions,'maxWidth'|'showHeading'>):void;
+  /** Release the 3D artwork, leaving the original host marker in place. */
+  remove():void;
 }
 type GL=WebGL2RenderingContext;
 type Loaded=Awaited<ReturnType<typeof loadRegion>>;
@@ -50,7 +58,9 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   private renderer?:Renderer;
   private pass?:Composite;
   private surface?:Surface;
+  private draped?:{ids:string[];before?:string};
   private anchors?:Anchors;
+  private pointer?:{marker:Marker;style:Required<PositionMarkerOptions>;model?:Pointer;binding:AnchorOptions;remove:()=>void};
   private stream?:Stream;
   private region?:Region;
   private request?:AbortController;
@@ -155,26 +165,47 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       });
   }
   onAdd(map:Host) {
+    // A worker restart may replace the host style without a GL loss.
+    if(this.map===map)this.detach(map,true);
     if(this.map)throw Error('A BoroughLayer belongs to one map');
+    map.off('remove',this.dispose);
+    map.on('remove',this.dispose);
     this.map=map;
     const canvas=map.getCanvas();
     canvas.after(this.overlay);
     map.on('move',this.move);map.on('resize',this.move);map.on('moveend',this.finish);
     window.addEventListener('online',this.retry);
+    if(this.draped)this.drape(this.draped.ids,this.draped.before);
     this.move();
   }
-  onRemove(map:Host) {
+  onRemove(map:Host,gl:GL) {
+    this.detach(map,gl.isContextLost());
+  }
+  private detach(map:Host,recovering:boolean){
     map.off('move',this.move);map.off('resize',this.move);map.off('moveend',this.finish);
     window.removeEventListener('online',this.retry);
     this.map=undefined;
+    this.pointer?.model?.destroy();
+    if(this.pointer)this.pointer.model=undefined;
     this.surface?.destroy();this.surface=undefined;
-    this.anchors?.destroy();this.anchors=undefined;
     this.release();
     this.renderer?.destroy();this.renderer=undefined;
     this.overlay.remove();
+    // On context loss retain the CPU bindings, DOM anchors and outstanding
+    // idle requests, but no GL handles. Recreate them with the next style.
+    if(!recovering){
+      map.off('remove',this.dispose);
+      this.dispose();
+    }
+  }
+  private dispose=()=>{
+    if(this.map){this.detach(this.map,false);return;}
+    this.draped=undefined;
+    this.pointer?.remove();
+    this.anchors?.destroy();this.anchors=undefined;
     for(const w of this.waiters)w.reject(Error('City layer removed'));
     this.waiters.clear();
-  }
+  };
   setTheme(theme:Theme,animation:Animation={}) {
     this.theme=theme;
     const duration=!animation.essential&&matchMedia('(prefers-reduced-motion: reduce)').matches?
@@ -215,13 +246,16 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     const map=this.host();
     const view=this.viewFor(id,options.city);
     const {altitude,...camera}=view;
-    const [x,y]=this.getView().center;
-    const far=Math.hypot((x-camera.center[0])*Math.cos(y*rad),y-camera.center[1])>.135;
-    const duration=options.duration??(far?2200:1200);
+    const from=this.getView(),canvas=map.getCanvas();
+    const span=Math.max(1,canvas.clientWidth,canvas.clientHeight)*metresPerPixel(from.center[1],from.zoom);
+    const distance=map.getCenter().distanceTo(new Position(...camera.center));
+    const spans=distance/span;
+    const far=distance>15000;
+    const duration=options.duration??clamp(560+290*Math.log2(1+spans)+95*Math.abs(view.zoom-from.zoom),600,2450);
     const settings={...camera,elevation:altitude,duration,essential:options.essential};
     if(!duration)map.jumpTo(settings);
     else {
-      if(far)map.flyTo(settings);
+      if(spans>.6||far)map.flyTo({...settings,curve:1.2,easing:ease},{boroughDestination:view});
       else map.easeTo(settings);
       if(map.isMoving()&&!far)this.destination=view;
     }
@@ -231,7 +265,9 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   drape(ids:string|string[],before?:string) {
     const map=this.host();
     this.surface??=new Surface(map,this.id);
-    this.surface.set(typeof ids==='string'?[ids]:ids,before??(map.getLayer('bk-houses')?'bk-houses':this.id));
+    const layers=typeof ids==='string'?[ids]:[...ids];
+    this.surface.set(layers,before??(map.getLayer('bk-houses')?'bk-houses':this.id));
+    this.draped=layers.length?{ids:layers,before}:undefined;
     this.invalidate();return this;
   }
   /** Keep a normal MapLibre Marker synchronized with terrain and visibility.
@@ -239,6 +275,43 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   anchor(marker:Marker,options?:AnchorOptions) {
     this.anchors??=new Anchors(this.host());
     return this.anchors.add(marker,options);
+  }
+  /** Replace one attached MapLibre marker's artwork with a rounded solid.
+   * setLngLat and setRotation remain the source of position and heading.
+   * Use the returned binding to change width or restore the original marker. */
+  positionMarker(marker:Marker,options:PositionMarkerOptions={}):PositionBinding {
+    const {kind='location',size=kind==='navigation'?31:19,maxWidth=4.4,showHeading=kind==='navigation'}=options;
+    if(!Number.isFinite(maxWidth)||maxWidth<=0)throw RangeError('Maximum road width must be positive');
+    if(!Number.isFinite(size)||size<16||size>96)throw RangeError('Marker size must be 16..96 CSS pixels');
+    const map=this.host(),el=marker.getElement();
+    if(!map.getContainer().contains(el))throw Error('Add the marker to this map first');
+    this.pointer?.remove();
+    const binding={occlude:kind==='navigation'};
+    // The host rewrites opacity as it tracks the globe's far side. Leave
+    // that signal intact and suppress only the marker's original artwork.
+    const unanchor=this.anchor(marker,binding),filter=el.style.filter;
+    el.style.filter='opacity(0)';
+    const remove=()=>{
+      if(this.pointer?.remove!==remove)return;
+      this.pointer.model?.destroy();
+      this.pointer=undefined;
+      unanchor();el.style.filter=filter;
+      this.map?.triggerRepaint();
+    };
+    const style={kind,size,maxWidth,showHeading};
+    this.pointer={marker,binding,style,remove};
+    map.triggerRepaint();
+    return {remove,update:({maxWidth=style.maxWidth,showHeading=style.showHeading})=>{
+      if(this.pointer?.remove!==remove||maxWidth===style.maxWidth&&showHeading===style.showHeading)return;
+      if(!Number.isFinite(maxWidth)||maxWidth<=0)throw RangeError('Maximum road width must be positive');
+      style.maxWidth=maxWidth;
+      style.showHeading=showHeading;
+      this.map?.triggerRepaint();
+    }};
+  }
+  /** Resolve an elevated zoom anchor once, from the currently visible model. */
+  zoomAnchor(point:Point) {
+    if(this.camera&&this.alpha>.9)return zoomAnchor(point,this.camera,this.visible);
   }
   landmarkAt(point:Point) {
     if(this.camera&&this.alpha>.45)return pick(point,this.camera,this.labels,this.visible);
@@ -267,6 +340,26 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   prerender(gl:GL) {
     this.prepare(gl);
+    const pointer=this.pointer,map=this.map;
+    if(pointer&&map){
+      const {marker}=pointer;
+      if(!marker.getElement().isConnected)pointer.remove();
+      else {
+        const point=marker.getLngLat(),ll=point.wrap().toArray();
+        const {x,y}=map.project(point),canvas=map.getCanvas();
+        const scene=this.camera&&this.renderer&&this.inside(ll)?
+          {camera:this.camera,renderer:this.renderer}:undefined;
+        begin(gl);
+        try {
+          pointer.model??=new Pointer(gl,pointer.style);
+          pointer.model.prepare(canvas.clientWidth,canvas.clientHeight,{
+            ll,pixel:[x,y],heading:marker.getRotation(),pitch:map.getPitch(),
+            bearing:map.getBearing(),mpp:metresPerPixel(ll[1],map.getZoom()),night:scene?this.night:+(this.theme==='night')
+          },scene);
+          pointer.binding.occlude=pointer.model.onRoad;
+        }finally{end(gl);}
+      }
+    }
     this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full);
   }
   private prepare(gl:GL){
@@ -332,10 +425,14 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       this.labels.draw(c,batches,this.night,this.alpha,this.settle);
     } else this.labels.clear();
   }
+  private inside=(p:LngLat)=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95;
   render(_gl:GL) {
     if(this.alpha&&this.pass&&this.camera)this.pass.draw(this.camera,this.alpha,
       this.surface?.result,this.renderer?.sceneDepth);
-    this.anchors?.draw(this.camera,this.visible,p=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95);
+    this.anchors?.draw(this.camera,this.visible,this.inside);
+    const pointer=this.pointer;
+    const el=pointer?.marker.getElement();
+    if(el&&el.style.visibility!=='hidden'&&!el.classList.contains('maplibregl-marker-covered'))pointer?.model?.draw();
     this.settle();
   }
 }
