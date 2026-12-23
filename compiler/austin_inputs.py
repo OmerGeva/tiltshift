@@ -73,6 +73,20 @@ def tasks():
                 boxes.append((d+(0.015 if kind==WALKS else 0), (int(bool(kind)),i,j,box,kind)))
     return [p for _,p in sorted(boxes)]
 
+# Smaller objects whose survey categories are too broad to draw citywide.
+# Include the two open canopies, their courts, a service drive and a covered deck.
+SITE_IDS = [395660, 685371, 725366, 564580, 755170, 807471]
+
+
+def landmark_details():
+    params = dict(where='OBJECTID IN (' + ','.join(map(str, SITE_IDS)) + ')',
+                  outSR=4326, outFields='OBJECTID,FEATURE', orderByFields='OBJECTID',
+                  geometryPrecision=8, f='geojson')
+    data = page('details-00', ROOT+'1/query', params)
+    if sorted(r['properties']['OBJECTID'] for r in data['features']) != sorted(SITE_IDS):
+        raise ValueError('Missing Austin surface records')
+
+
 def fetch():
     DIR.mkdir(exist_ok=True)
     queries=[("addresses","9s7j-tygf","objectid,full_street_name,the_geom","objectid","the_geom"),
@@ -82,6 +96,7 @@ def fetch():
         futures=[hub_pool.submit(hub,t) for t in queries]
         futures += [pool.submit(block,t) for t in tasks()]
         for f in concurrent.futures.as_completed(futures): f.result()
+    landmark_details()
     lidar_index()
     for code,layer in (("48453","edges"),("48453","areawater"),("48","arealm")):
         download(*tiger(code, layer))
@@ -89,7 +104,7 @@ def fetch():
 
 
 
-# Evidence for selected hand-built objects. These sheets never supply a
+# Evidence for selected hand-built objects and vegetation. These sheets never supply a
 # building height or a coordinate for the citywide background extrusions.
 LAS_ROOT = ('https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/'
             'USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/')
@@ -97,7 +112,7 @@ SHEETS = ('3097424d1 3097424d2 3097424d3 3097424d4 3097433a1 3097433a2 3097433a3
           '3097433a4 3097433c1 3097433c2 3097433c3 3097433c4 3097511a1 '
           '3097422a3 3097422a4 3097514d3 3097514d4 3097502b2 3097502a2 '
           '3097422d3 3097424b1 3097424b4 3097511b1 3097433b1 3097502b4 '
-          '3097503a1 3097512c4').split()
+          '3097503a1 3097512c4 3097433d3 3097433b3').split()
 
 
 def sheet_name(key):

@@ -32,3 +32,34 @@ class Austin(unittest.TestCase):
         for official, ref in [(False,17), (True,0), (True,None)]:
             with self.assertRaisesRegex(ValueError,'OBJECTID'):
                 describe('austin','flat',official,ref,'0_0')
+
+    def test_canopy_ground_avoids_mapped_features(self):
+        import numpy as np
+        import shapely as sh
+        from austin_canopy import Cloud, undergrowth
+
+        x, y = np.mgrid[-30:130, -30:130]
+        data = np.column_stack((x.ravel()*100, y.ravel()*100,
+                                np.zeros(x.size), np.full(x.size, 5))).astype('int32')
+        house = sh.box(70, 60, 100, 80)
+        lake = sh.box(40, 20, 60, 50)
+        features = [('water', [], lake)]
+        cover = sh.union_all(list(undergrowth(Cloud(data, 0, 0), [house], features)))
+        self.assertTrue(cover.contains(sh.Point(20, 70)))
+        self.assertEqual(cover.intersection(lake.union(house)).area, 0)
+        self.assertGreaterEqual(min(cover.bounds), 0)
+        data[:, 3] = 2
+        self.assertEqual(list(undergrowth(Cloud(data, 0, 0), [], [])), [])
+
+    def test_airport_apron_does_not_overlap_green_infield(self):
+        import shapely as sh
+        from austin import airport_lawns
+
+        field = sh.box(-200, -220, 300, 150)
+        apron = sh.box(-120, -30, 76, 30)
+        taxiway = sh.box(-10, -230, 10, -29)
+        [(key, grass)] = airport_lawns([(341, field)], [apron, taxiway])
+        self.assertEqual(key, 341)
+        self.assertTrue(grass.contains(sh.Point(100, -10)))
+        self.assertFalse(grass.intersects(taxiway.union(apron)))
+        self.assertTrue(field.covers(grass))

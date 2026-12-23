@@ -32,6 +32,9 @@ PRIMARY = re.compile(r'\b(Congress Ave|Lamar Blvd|Guadalupe St|Lavaca St|Cesar C
 def verify_inputs(city):
     for group in register(city.path).values():
         for filename, expected in group['sha256'].items():
+            if filename.startswith('laser/'):
+                # Optional sheets are checked before use in austin_canopy.
+                continue
             path = RAW/filename
             require(path.is_file() and digest(path) == expected,
                     f'Input snapshot changed: {filename}. Review before updating the source register.')
@@ -67,14 +70,28 @@ def buildings(city):
 
 def trees(city):
     db = Index(city, 'trees', write=True)
+    # Two public surveys use different shorelines. Preserve overhanging trees
+    # along the bank, removing trunks well inside the water polygon.
+    wet = sh.STRtree([p.buffer(-1.6, quad_segs=2)
+                      for _, _, p in Index(city, 'streets').nearby(city.bounds, ['water'])
+                      if p.area > 42])
     seen = set()
     for r in records('trees'):
         p = project(city, shape(r['geometry']))
         key = round(p.x),round(p.y)
-        if key not in seen:
+        if key not in seen and not wet.query(p, predicate='within').size:
             db.add('tree',p,[float(r.get('diameter') or 0),r.get('species') or ''])
             seen.add(key)
     db.close()
+
+
+def airport_lawns(airports, runways):
+    # Only tint unpaved ground. Two large polygons at the same depth can
+    # otherwise flicker across the apron where the terrain changes grade.
+    if airports:
+        paved = sh.union_all(runways, grid_size=.03).buffer(.32, quad_segs=2)
+        for key, field in airports:
+            yield key, field.difference(paved)
 
 
 def ground(city):
@@ -99,11 +116,15 @@ def ground(city):
         area(db,'wood' if wooded else 'park',p,r['location_name'],identifier=r['objectid'],tol=.28)
 
     # Municipal park inventories omit state land and university grounds.
+    airports = []
     for g,r in shape_file(city,tiger('48','arealm')[1],['MTFCC','AREAID']):
-        if r['MTFCC'] in ('K2165','K2540','K2457'):
+        if r['MTFCC'] == 'K2457':
+            airports.append((r['AREAID'], g.intersection(frame)))
+        elif r['MTFCC'] in ('K2165', 'K2540'):
             area(db,'lawn',g.intersection(frame),identifier=r['AREAID'],tol=.3)
 
     bridges=[]
+    runways=[]
     for key in ['surfaces','paths']:
         for r in records(key):
             a=r['properties']
@@ -112,10 +133,14 @@ def ground(city):
             if feature=='Bridge':
                 bridges.append(p)
                 continue
+            if feature == 'Airport Runway/Taxiway':
+                runways.append(p)
             if feature in SURFACES:
                 if feature=='In Ground Pool' and p.area<95:
                     continue
                 area(db,SURFACES[feature],p,identifier=a['OBJECTID'],tol=.13)
+    for key, field in airport_lawns(airports, runways):
+        area(db, 'lawn', field, identifier=key, tol=.18)
     decks=sh.STRtree(bridges)
     for g,r in shape_file(city,tiger('48453','edges')[1],['MTFCC','FULLNAME','TLID','DECKEDROAD']):
         code=r['MTFCC']
@@ -156,8 +181,8 @@ def prepare(city):
         (city.out/folder).mkdir(exist_ok=True)
     (city.temp/'far').mkdir(exist_ok=True)
     buildings(city)
-    trees(city)
     ground(city)
+    trees(city)
 
 
 if __name__=='__main__':
