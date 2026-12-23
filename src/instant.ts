@@ -1,17 +1,31 @@
 import {BoroughMap} from './index';
 import {Camera,mercator,spin} from './camera';
-import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,type Catalog,type Loaded,type Region} from './catalog';
+import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
 import {opening} from './opening';
-import {mobile,visibleCells,type Cell} from './tiles/spatial';
+import {limits,mobile,modelAsset,openingCells,shownModels} from './tiles/spatial';
 import type {Head} from './stream';
-import type {CityManifest,LngLat,Point,View} from './types';
+import {compactView} from './quality';
+import {staging,type HeightWindow} from './tiles/elevations';
+import type {CityManifest,LngLat,Point,Theme,View} from './types';
 import type {Map,Options} from './map';
 
 export {loadCatalog};
+/** Live until createMap resolves. Bind the same controls to the final map then. */
+export interface FirstView {
+  getView():View;
+  onMove(fn:(view:View)=>void):()=>void;
+  zoomBy(delta:number):void;
+  resetNorth():void;
+  setTheme(theme:Theme):void;
+  setLabels(on:boolean):void;
+  show(place:string):void;
+}
 export interface InstantOptions extends Options {
-  /** Called once, when there is a city that can be dragged. Without a preview
-   * that is right before the promise resolves. */
-  onFirstView?:()=>void;
+  /** The preview can be dragged. With no preview, runs without an argument
+   * right before the host map is returned. */
+  onFirstView?:(view?:FirstView)=>void;
+  /** Optional matched elevation partitions keyed by survey ID. */
+  terrainWindows?:Record<string,HeightWindow[]>;
 }
 
 // The preview understands these. A map with any other option starts as usual,
@@ -25,48 +39,50 @@ const frame=()=>new Promise<number>(requestAnimationFrame);
 
 /** Like createMap, with a draggable city on screen before MapLibre has been
  * downloaded. The promise resolves once MapLibre has taken over. */
-export async function createMap({onFirstView,...options}:InstantOptions):Promise<Map> {
+export async function createMap({onFirstView,terrainWindows,...options}:InstantOptions):Promise<Map> {
   const catalog=options.catalog??await loadCatalog(options.tiles);
   let preview:Preview|undefined,late=false;
-  // Ask for the library by name as well. Its importer is still on the way.
-  const library=async()=>(await Promise.all([import('./map'),import('maplibre-gl')]))[0];
+  // Two import paths in flight can download MapLibre twice on mobile WebKit.
+  let pending:Promise<typeof import('./map')>|undefined;
+  const library=()=>pending??=import('./map');
   let told=false,fault:{error:unknown}|undefined;
-  const tell=()=>{
+  const tell=(controller?:FirstView)=>{
     if(told)return;
     told=true;
-    try{onFirstView?.();}catch(error){fault={error};}
+    try{onFirstView?.(controller);}catch(error){fault={error};}
   };
   const check=()=>{if(fault)throw fault.error;};
   try {
-    preview=open(options,catalog);
+    preview=open(options,catalog,terrainWindows);
     if(preview){
-      // Tiles that do not arrive must not keep the rest away. MapLibre then
-      // starts next to them and shares the downloads.
-      const {shown,ready}=preview;
-      shown.then(tell,()=>{});
-      late=await Promise.race([shown.then(()=>false),wait(patience).then(library).then(()=>
-        Promise.race([ready.then(()=>true),wait(patience).then(()=>{throw Error('The city is late.');})]))]);
+      const {shown,ready,controls}=preview;
+      shown.then(()=>tell(controls),()=>{});
+      // A stalled preview must not block a working host map. If the
+      // metadata arrived, the host can still share its in-flight tiles.
+      let timer:ReturnType<typeof setTimeout>|undefined;
+      const patienceElapsed=new Promise<void>(resolve=>{timer=setTimeout(resolve,patience);});
+      try{
+        late=await Promise.race([shown.then(()=>false),patienceElapsed.then(library).then(()=>
+          Promise.race([ready.then(()=>true),wait(patience).then(()=>{throw Error('The city is late.');})]))]);
+      }finally{clearTimeout(timer);}
     }
-  }
-  catch(error) {
-    // The regular map reports what is wrong, or does without.
+  }catch(error){
     console.warn('BoroughKit starts without a preview.',error);
     preview?.close();preview=undefined;
   }
   let map:Map|undefined;
   try {
     check();
-    // Finish the visible city first. It is what the bandwidth is for.
     if(!late)await preview?.complete;
     const {createMap}=await library();
     await preview?.quiet();
-    map=await createMap({...options,catalog,...preview&&pose(preview.view)},preview);
-    // Whatever goes wrong from here on, there is a map.
+    const current=preview&&{...preview.display,...pose(preview.controls.getView())};
+    map=await createMap({...options,catalog,...current},preview);
     await preview?.settle(map).catch(error=>console.warn('BoroughKit cuts the handover short.',error));
     tell();check();
     return map;
-  } catch(error) {map?.remove();throw error;}
-  finally {preview?.close();}
+  }catch(error){map?.remove();throw error;}
+  finally{preview?.close();}
 }
 
 const pose=({center,zoom,pitch,bearing,altitude}:View)=>({center,zoom,pitch,bearing,elevation:altitude});
@@ -74,19 +90,22 @@ const near=(a:number,b:number,e=1e-6)=>Math.abs(a-b)<e;
 const same=(a:View,b:View)=>near(a.zoom,b.zoom)&&near(a.pitch,b.pitch)&&near(spin(a.bearing-b.bearing),0)&&
   near(a.altitude,b.altitude,.01)&&near(a.center[0],b.center[0],1e-8)&&near(a.center[1],b.center[1],1e-8);
 
-// Not from the layer. It is off the map while a lost context comes back.
+// The layer may be off the map during a context restoration.
 const current=(host:Map):View=>({center:host.getCenter().wrap().toArray(),zoom:host.getZoom(),pitch:host.getPitch(),
   bearing:host.getBearing(),altitude:host.getCenterElevation()});
 const lens=(city:CityManifest,view:View,width:number,height:number)=>new Camera(city,view,width,height,undefined,undefined,
   {focal:Math.max(1.58*height,.82*width),offset:[0,0],scale:mercator(city,view.center[1])});
 
 /** A view that needs nothing but the city. Near its edge the world shows. */
-function covered(region:Region,view:View,width:number,height:number) {
-  // The preview clamps what lies outside of these.
+function covered(region:Region,view:View,width:number,height:number,landmark:boolean) {
   if(!(view.zoom>=12&&view.zoom<=21.5&&view.pitch<=70&&view.altitude>=0&&view.altitude<=650))return false;
   const flat={...region,relief:undefined,landmarks:[]} as unknown as CityManifest;
   const c=lens(flat,view,width,height);
-  for(const x of [0,.5,1])for(const y of [0,.5,1]){
+  // A high landmark shot can look over a bay. Allow only the distant
+  // strip under the toolbar to wait for world tiles. Keep the full test
+  // for arbitrary cameras and views that show the city boundary up close.
+  const top=landmark&&view.pitch>=60&&view.zoom>=15 ? .1 : 0;
+  for(const x of [0,.5,1])for(const y of [top,.5,1]){
     const p=c.ground([x*width,y*height] as Point);
     if(!p.every(Number.isFinite)||coverageAt(region,p[0],p[1])<solid+.033)return false;
   }
@@ -94,7 +113,7 @@ function covered(region:Region,view:View,width:number,height:number) {
 }
 
 type Preview=NonNullable<ReturnType<typeof open>>;
-function open(options:Options,catalog:Catalog) {
+function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWindows']) {
   if(options.style||Object.entries(options).some(([key,value])=>value!==undefined&&!known.has(key)))return;
   const box=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!box?.clientWidth||!box.clientHeight)return;
@@ -109,7 +128,7 @@ function open(options:Options,catalog:Catalog) {
     const [x,y]=local(r,view.center),[w,s,e,n]=r.bounds;
     return x>w&&x<e&&y>s&&y<n;
   });
-  if(!region||!covered(region,view,box.clientWidth,box.clientHeight))return;
+  if(!region||!covered(region,view,box.clientWidth,box.clientHeight,!center&&!!options.place))return;
 
   const veil=document.createElement('div'),events=new AbortController(),on={signal:events.signal,capture:true};
   veil.style.cssText='position:absolute;inset:0;z-index:3;overflow:hidden';
@@ -117,21 +136,38 @@ function open(options:Options,catalog:Catalog) {
   if(getComputedStyle(box).position==='static')box.style.position='relative';
   box.append(veil);
   const request=new AbortController();
-  const source=openRegion(rootURL(options.tiles),region,request.signal,options.terrain!==false,options.streetDetail!==false);
+  const [x,y]=local(region,view.center);
+  const margin=view.zoom>=16?1024:1536;
+  const part=options.terrain!==false&&region.terrain&&!options.workerURL&&view.zoom>=15&&
+    windows?.[region.id]?.find(({bounds:[w,s,e,n]})=>x>w+margin&&x<e-margin&&y>s+margin&&y<n-margin);
+  const source=openRegion(rootURL(options.tiles),region,request.signal,!part&&options.terrain!==false,options.streetDetail!==false);
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,adaptivePitch}=options;
   // The block in the middle can travel together with the elevations.
   const head:Head=new Map();
+  if(part){
+    const staged=staging(part,source.root+region.terrain,source.city,request.signal,source.asset);
+    source.city=staged.city;
+    head.elevations=staged.elevations;
+  }
   source.manifest.then(city=>{
     if(request.signal.aborted)return;
-    const leaves=(cells:Cell[]):Cell[]=>cells.flatMap(c=>c.children.length?leaves(c.children):[c]);
     const c=lens({...city,relief:undefined},view,box.clientWidth,box.clientHeight);
-    for(const {key} of leaves(visibleCells(c,mobile)).sort((a,b)=>a.priority-b.priority).slice(0,2)){
+    const prime=(key:string,file:string)=>{
       const controller=new AbortController();
       request.signal.addEventListener('abort',()=>controller.abort(),{once:true});
-      const data=fetch(source.root+key+'.bkt',{signal:controller.signal}).then(r=>r.ok?r.arrayBuffer():undefined);
+      const data=source.asset(source.root+file,controller.signal).then(r=>r.arrayBuffer());
       data.catch(()=>{});
       head.set(key,{data,controller});
+    };
+    const models=shownModels(c);
+    const nearest=models.sort((a,b)=>Math.hypot(x-a.position[0],y-a.position[1])-Math.hypot(x-b.position[0],y-b.position[1]))[0];
+    const focus=!center?models.find(m=>m.id===(options.place??region.places[0]?.id)):nearest;
+    if(focus&&(!center||Math.hypot(x-focus.position[0],y-focus.position[1])<Math.max(focus.radius,140))){
+      const {file}=modelAsset(focus,c);
+      prime(head.focus='m/'+file,file);
     }
+    const budget=compactView(quality??'auto',c.width,c.height)?mobile:limits;
+    for(const {key} of openingCells(c,budget))prime(key,key+'.bkt');
   }).catch(()=>{});
   const seed=source.city.then(({city,bytes})=>({city,extra:bytes}));
   seed.catch(()=>{});
@@ -165,12 +201,35 @@ function open(options:Options,catalog:Catalog) {
     while(!closed&&(fingers.size||busy()&&performance.now()<end))await wait(30);
   };
 
+  const display={theme:theme??'day',labels:labels!==false};
+  let next:Map|undefined,live:Map|undefined;
+  const controls:FirstView={
+    getView:()=>live?.borough.getView()??map.getView(),
+    onMove:fn=>map.on('move',fn),
+    zoomBy(delta){if(live)live.zoomTo(live.getZoom()+delta);else map.zoomBy(delta);},
+    resetNorth(){if(live)live.resetNorth();else map.flyTo({bearing:0},{duration:450});},
+    setTheme(value){
+      display.theme=value;
+      map.setTheme(value,{duration:360});next?.borough.setTheme(value,{duration:360});
+    },
+    setLabels(on){
+      display.labels=on;
+      map.setLabels(on);next?.borough.setLabels(on);
+    },
+    show(id){
+      if(live){live.borough.show(id,{city:region.id});return;}
+      const place=region.places.find(m=>m.id===id);
+      if(!place)throw Error('Unknown place '+id);
+      const {clientWidth:w,clientHeight:h}=box;
+      map.flyTo(streetView(framePlace(place,w,h),region,Math.max(1.58*h,.82*w)));
+    }
+  };
   const ready=Promise.race([map.ready,broken]);
   ready.catch(()=>{});
   const blank=()=>!map.getStats().groundTiles;
   const first=async()=>{
     await map.ready;
-    while(!closed&&blank())await new Promise(requestAnimationFrame);
+    while(!closed&&blank())await frame();
   };
   // Every visible tile has arrived. Give up waiting in a very long drag.
   const still=async()=>{
@@ -178,11 +237,13 @@ function open(options:Options,catalog:Catalog) {
     while(!closed&&map.getStats().pending&&performance.now()<end)await wait(16);
   };
   const shown=Promise.race([first(),broken]);
+  const complete=shown.then(still);
+  complete.catch(()=>{});
+  const extend=ready.then(()=>Promise.race([complete,swiped]));
   // Read the fallback for the next long drag once the view is complete, or
   // when somebody already heads elsewhere. The next map starts from it, too.
   const atlas=(async()=>{
-    await shown;
-    await Promise.race([still(),swiped]);
+    await extend;
     const data=await source.overview().catch(()=>undefined);
     if(data&&!closed)map.source?.backdrop(data.slice(0));
     return data;
@@ -192,17 +253,23 @@ function open(options:Options,catalog:Catalog) {
   const data=(async():Promise<Loaded>=>{
     const loaded=await source.city;
     await ready;
+    if(head.elevations){
+      await extend;
+      await head.elevations.finish();
+      // A user may already have panned outside the first grid. Refresh the
+      // lens in place without stopping a drag or starting a new flight.
+      if(!closed&&last)map.resize();
+    }
     return {...loaded,root:source.root,from:map.source,late:atlas,request};
   })();
   data.catch(()=>{});
-  const complete=shown.then(still);
-  complete.catch(()=>{});
   return {
-    shown,ready,complete,quiet,region,data,
-    get view(){return map.getView();},
+    shown,ready,complete,quiet,controls,display,region,data,
     /** MapLibre wants an empty container. Within one task nobody sees this. */
     around:<T>(make:()=>T)=>{
       const focus=veil.contains(document.activeElement);
+      // The host can start before the first block on a stalled connection.
+      left();
       handed=true;
       veil.remove();
       try{return make();}
@@ -215,6 +282,9 @@ function open(options:Options,catalog:Catalog) {
      * keeps swiping never leaves a long pause, so the next touch of a gliding
      * city can also go straight to the map. */
     async settle(host:Map) {
+      next=host;
+      if(host.borough.getTheme()!==display.theme)host.borough.setTheme(display.theme,{duration:0});
+      host.borough.setLabels(display.labels);
       const start=performance.now(),layer=host.borough;
       const follow=()=>host.jumpTo(pose(map.getView()));
       const loaded=()=>{const s=layer.getStats();return s.groundTiles>0&&!s.pending;};
@@ -232,7 +302,6 @@ function open(options:Options,catalog:Catalog) {
         if(free&&(moving?performance.now()-synced>150:!same(view,current(host)))){
           synced=performance.now();follow();await frame();
         }
-        // Nothing to look at here. The map can wait for the tiles as well.
         if(blank()&&free&&!moving&&layer.getStats().city&&same(map.getView(),current(host)))break;
         const able=free&&(loaded()||performance.now()-start>8000);
         veil.style.pointerEvents=able&&moving?'none':'';
@@ -244,6 +313,7 @@ function open(options:Options,catalog:Catalog) {
         }
         await frame();
       }
+      live=host;
       const focus=veil.contains(document.activeElement);
       veil.style.pointerEvents='none';
       if(focus)host.getCanvas().focus({preventScroll:true});

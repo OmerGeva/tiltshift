@@ -2,6 +2,8 @@ import {build} from 'esbuild';
 import {driveGround} from './drive-ground.mjs';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
+import {windows} from './height-parts.mjs';
+import {prepareDelivery} from './delivery.mjs';
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
 await mkdir('dist',{recursive:true});
@@ -46,5 +48,15 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
 await cp('node_modules/maplibre-gl/LICENSE.txt','dist/maplibre-license.txt');
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
 for(const file of ['LICENSE.txt','README.md'])await cp('vendor/maplibre-webgpu/'+file,'dist/maplibre-webgpu/'+file);
+const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
+  define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
+const css=await readFile('site/explore.css','utf8');
+const index=await readFile('site/index.html','utf8');
+const sheet='<link rel="stylesheet" href="/explore.css">';
+const open='<script type="module" src="explore.js"></script>';
+if(!index.includes(sheet)||!index.includes(open)||/<\/style/i.test(css))throw Error('Invalid explorer entry');
+await writeFile('dist/index.html',index.replace(sheet,()=>'<style>'+css+'</style>')
+  .replace(open,()=>'<script>'+explorer.outputFiles[0].text+'</script>'));
+await prepareDelivery();
 const bytes=await readFile('dist/boroughkit.js');
 console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);

@@ -1,8 +1,6 @@
-import {GeolocateControl,Marker} from 'maplibre-gl'
-
 // Browsers ask for location only after the control is pressed. MapLibre
 // owns permission, watch, accuracy fit and the follow/background states.
-export function addLocation(map,slot,notify){
+export function addLocation(map,slot,notify,{GeolocateControl,Marker}){
   const control=new GeolocateControl({
     showUserLocation:false,showAccuracyCircle:false,trackUserLocation:true,
     positionOptions:{enableHighAccuracy:true,maximumAge:5000,timeout:15000},

@@ -1,5 +1,5 @@
-import {createMap,loadCatalog} from './instant/instant.js'
-import {initialCatalog} from './ui/startup.js'
+import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
+import {addLocation} from './ui/location.js'
 
 const $=id=>document.getElementById(id)
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
@@ -11,6 +11,16 @@ const readView=()=>{
   return {center:[lon,lat],zoom,pitch,bearing,altitude}
 }
 let viewpoint=readView()
+const {windows,first}=typeof __TERRAIN__==='undefined'?{}:__TERRAIN__
+const preferred=query.get('city'),placeId=query.get('place')
+const opening=viewpoint.center?undefined:Array.from(city.options).find(o=>o.value===preferred)?.value||
+  (preferred||placeId?undefined:city.value)
+let redirect=startFiles(opening,{
+  view:viewpoint.center&&[...viewpoint.center,viewpoint.zoom],place:placeId,preview:true,windows,first,
+  // Use the same module as the SDK. Requesting the library separately
+  // would make some phones download it twice.
+  world:()=>import('./instant/map.js').catch(()=>{})
+})
 let night=query.get('theme')==='night',labels=query.get('labels')!=='0'
 let noticeTimer
 function notify(text){
@@ -26,9 +36,54 @@ function colors(){
   $('light').setAttribute('aria-label',$('light').title)
 }
 colors()
+$('labels').setAttribute('aria-pressed',labels)
+// Preserve taps even before the catalog arrives. A later destination
+// replaces any camera steps aimed at the previous one.
+const taps=[]
+for(const id of ['plus','minus','north','light','labels','next','prev'])$(id).onclick=()=>taps.push(id)
+let requested,locateRequested=false
+$('locate').onclick=()=>{locateRequested=true}
+function earlyMenu(id,placeId){
+  const home=first?.[id]
+  const known=home&&(!placeId||home.id===placeId)
+  place.closest('nav').hidden=!known
+  if(known)place.replaceChildren(new Option(home.name,home.id))
+  document.title=(known?home.name:city.selectedOptions[0]?.text||'Map')+' · BoroughKit'
+}
+if(opening)city.value=opening
+else{
+  const waiting=new Option(viewpoint.center?'World':'Places','',true,true)
+  waiting.disabled=waiting.hidden=true
+  city.add(waiting,0)
+}
+earlyMenu(opening,placeId)
+city.onchange=()=>{
+  requested=city.value
+  redirect(requested)
+  earlyMenu(requested)
+}
+function replay(){
+  const leaving=requested||taps.some(id=>id==='prev'||id==='next')
+  for(const id of taps.splice(0))if(!leaving||!['plus','minus','north'].includes(id))$(id).click()
+}
+const north=bearing=>{$('north').firstElementChild.style.transform='rotate('+(-bearing)+'deg)'}
+function styleControls(scene){
+  $('labels').onclick=()=>{
+    labels=!labels
+    scene.setLabels(labels)
+    $('labels').setAttribute('aria-pressed',labels)
+    updateURL()
+  }
+  $('light').onclick=()=>{
+    night=!night;scene.setTheme(night?'night':'day')
+    colors();updateURL()
+  }
+}
 function updateURL(){
   ride.hidden=place.value!=='roosevelt-tram'
-  const search=new URLSearchParams({city:city.value,place:place.value})
+  const search=new URLSearchParams()
+  if(city.value)search.set('city',city.value)
+  if(place.value)search.set('place',place.value)
   if(viewpoint.center){
     const {center,zoom,pitch,bearing,altitude}=viewpoint
     search.set('view',[...center.map(n=>n.toFixed(6)),zoom.toFixed(3),pitch.toFixed(2),bearing.toFixed(2),altitude.toFixed(1)].join(','))
@@ -56,49 +111,103 @@ function attribution(cities){
 }
 
 async function start(){
+  const {createMap,loadCatalog}=await import('./instant/instant.js')
+  // Only the host uses this sheet. The first renderer can start compiling
+  // while it downloads, without delaying the entry module on a slow link.
+  const css=document.createElement('link')
+  css.rel='stylesheet'
+  css.href='./maplibre-gl.css'
+  document.head.append(css)
   const catalog=await initialCatalog(loadCatalog)
+  redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
-  const selected=query.get('place')
-  const region=cities.find(c=>c.id===query.get('city'))||
-    cities.find(c=>c.places.some(l=>l.id===selected))||cities.find(c=>c.id==='new-york')||cities[0]
-  city.replaceChildren(...cities.map(c=>new Option(c.name,c.id)))
-  city.value=region.id
+  if(requested)viewpoint={}
+  const at=viewpoint.center&&regionAt(catalog.cities,[...viewpoint.center,viewpoint.zoom])
+  const region=viewpoint.center?at:cities.find(c=>c.id===(requested||preferred))||
+    cities.find(c=>c.places.some(l=>l.id===placeId))||cities.find(c=>c.id==='new-york')||cities[0]
+  let selected=requested?undefined:placeId
+  if(at&&!at.places.some(p=>p.id===selected)){
+    // A shared camera can have a stale city or no associated landmark.
+    let nearest=200
+    for(const p of at.places){
+      const d=Math.hypot(...p.center.map((v,i)=>(v-viewpoint.center[i])*at.scale[i]))
+      if(d<nearest){nearest=d;selected=p.id}
+    }
+  }
+  // A shared camera can be anywhere. Don't imply the selected city
+  // supplied the data when the user opens a worldwide view.
+  const world=new Option('World','')
+  world.disabled=world.hidden=true
+  city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)))
+  city.value=region?.places.length?region.id:''
   function populate(id){
-    const choices=cities.find(r=>r.id===city.value).places.filter(l=>l.group!=='detail'||l.id===id)
+    const choices=cities.find(r=>r.id===city.value)?.places.filter(l=>l.group!=='detail'||l.id===id)??[]
+    place.closest('nav').hidden=!choices.length
     place.replaceChildren(...choices.map(l=>new Option(l.name,l.id)))
-    place.value=choices.find(l=>l.id===id)?.id||choices[0].id
+    place.value=choices.find(l=>l.id===id)?.id||choices[0]?.id||''
   }
   populate(selected)
+  const step=amount=>{
+    if(!place.length)return
+    place.selectedIndex=(place.selectedIndex+amount+place.length)%place.length
+    place.onchange()
+  }
+  let pendingPlace=false
+  place.onchange=()=>{pendingPlace=true}
+  city.onchange=()=>{populate();place.onchange()}
   const {altitude,...view}=viewpoint
   // The city can be dragged before the rest of the page is ready.
   let touched=false
   const drag=new AbortController()
   for(const type of ['pointerdown','wheel','keydown'])
     $('map').addEventListener(type,()=>{touched=true},{capture:true,passive:true,signal:drag.signal})
-  // So can its buttons. Repeat what was pressed once they work.
-  const early=[]
-  for(const type of ['click','change'])document.addEventListener(type,({target})=>{
-    const control=target.closest?.(type==='click'?'#light,#labels,#north,#plus,#minus,#prev,#next,#locate':'#city,#place')
-    if(control)early.push([control,type])
-  },{capture:true,signal:drag.signal})
   const map=await createMap({
     container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,
-    city:city.value,place:place.value,world:query.has('local')?false:undefined,...view,
+    city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
-    attributionControl:false,onFirstView(){status.hidden=true}
+    attributionControl:false,terrainWindows:windows,onFirstView(first){
+      if(!first)return
+      status.hidden=true
+      styleControls(first)
+      north(first.getView().bearing)
+      first.onMove(v=>{touched=true;north(v.bearing)})
+      $('plus').onclick=()=>{if(!pendingPlace)first.zoomBy(1)}
+      $('minus').onclick=()=>{if(!pendingPlace)first.zoomBy(-1)}
+      $('north').onclick=()=>{if(!pendingPlace)first.resetNorth()}
+      place.onchange=()=>{
+        // A preview has just one city. Keep a cross-city destination for the host.
+        pendingPlace=city.value!==region?.id
+        if(pendingPlace){notify('Opening '+city.selectedOptions[0].text+'…');return}
+        notify('')
+        viewpoint={}
+        first.show(place.value)
+      }
+      $('next').onclick=()=>step(1)
+      $('prev').onclick=()=>step(-1)
+      if(pendingPlace)place.onchange()
+      replay()
+    }
   })
-  const [{AttributionControl},{addLocation}]=await Promise.all([import('maplibre-gl'),import('./ui/location.js')])
+  const library=await import('maplibre-gl')
+  drag.abort()
   window.map=map
   const layer=map.borough
   let credits,privateView=false
   function credit(region){
     if(credits)map.removeControl(credits)
-    credits=new AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
+    credits=new library.AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
     map.addControl(credits)
   }
   credit(region)
-  const locating=addLocation(map,$('locate'),notify)
-  const compass=()=>{$('north').firstElementChild.style.transform='rotate('+(-map.getBearing())+'deg)'}
+  $('locate').onclick=null
+  const locating=addLocation(map,$('locate'),notify,library)
+  if(locateRequested)void (async()=>{
+    // Only act on the user's tap. The host checks the permission first.
+    const button=$('locate').querySelector('button')
+    for(let i=0;i<50&&button.disabled;i++)await new Promise(done=>setTimeout(done,100))
+    if(button.isConnected&&!button.disabled&&!locating())button.click()
+  })()
+  const compass=()=>north(map.getBearing())
   let riding,clickTimer
   const stopRide=()=>{
     cancelAnimationFrame(riding)
@@ -134,17 +243,7 @@ async function start(){
   })
   if(touched)viewpoint=layer.getView()
   compass();updateURL()
-  $('labels').setAttribute('aria-pressed',labels)
-  $('labels').onclick=()=>{
-    labels=!labels
-    layer.setLabels(labels)
-    $('labels').setAttribute('aria-pressed',labels)
-    updateURL()
-  }
-  $('light').onclick=()=>{
-    night=!night;layer.setTheme(night?'night':'day')
-    colors();updateURL()
-  }
+  styleControls(layer)
   $('north').onclick=()=>map.resetNorth({duration:450})
   // Continue a burst of taps from its intended zoom. A finger, wheel or
   // named flight ends that movement and starts afresh at the visible view.
@@ -166,7 +265,6 @@ async function start(){
   }
   city.onchange=()=>{populate();go()}
   place.onchange=go
-  const step=amount=>{place.selectedIndex=(place.selectedIndex+amount+place.length)%place.length;go()}
   $('next').onclick=()=>step(1)
   $('prev').onclick=()=>step(-1)
   map.on('click',e=>{
@@ -185,19 +283,20 @@ async function start(){
     }
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
-  drag.abort()
-  // A new destination replaces the view that a camera button referred to.
-  const leaving=early.some(([control])=>control.matches('#city,#place,#prev,#next'))
-  for(const [control,type] of early)if(control.id!=='locate'&&(!leaving||!control.matches('#north,#plus,#minus')))
-    control.dispatchEvent(new Event(type,{bubbles:true}))
-  if(early.some(([control])=>control.id==='locate'))void (async()=>{
-    // MapLibre enables this one after it has looked up the permission.
-    const button=$('locate').querySelector('button')
-    for(let i=0;i<50&&button.disabled;i++)await new Promise(done=>setTimeout(done,100))
-    if(!button.disabled&&button.getAttribute('aria-pressed')!=='true')button.click()
-  })()
-  map.once('render',()=>{status.hidden=true})
-  map.triggerRepaint()
+  if(pendingPlace){notify('');go()}
+  replay()
+  if(!status.hidden){
+    // A style can render its background while the regional files are
+    // still in flight. Keep the loading state until the ground is present.
+    const painted=()=>{
+      const {overview,groundTiles,pending,errors}=layer.getStats()
+      if(region&&!overview&&!groundTiles&&pending&&!errors)return
+      status.hidden=true
+      map.off('render',painted)
+    }
+    map.on('render',painted)
+    map.triggerRepaint()
+  }
 }
 function failed(error){
   console.error(error)
