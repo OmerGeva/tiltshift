@@ -13,7 +13,7 @@ import {lightMatrix,ShadowClock} from './light';
 import { Bloom, bloomShader } from './bloom';
 import { Instances } from './instances';
 import { Cables,cableVertex,cableFragment } from './wires';
-import { vertex, depth, fragment, fullScreen, post, lightVS, lightFS, skyFragment } from './shaders';
+import { vertex, depth, fragment, fullScreen, post, lightVS, lightFS, skyFragment, specialized } from './shaders';
 
 type GL = WebGL2RenderingContext;
 export class Program {
@@ -47,6 +47,10 @@ export class Program {
     }
     // Only a sound program gets here. A broken one throws every time.
     for(const shader of shaders.splice(0))gl.deleteShader(shader);
+  }
+  /** Whether finish() can return without waiting. */
+  done(parallel:KHR_parallel_shader_compile|null) {
+    return !this.shaders.length||!!parallel&&!!this.gl.getProgramParameter(this.id,parallel.COMPLETION_STATUS_KHR);
   }
   use() {this.finish();this.gl.useProgram(this.id);return this.locations;}
   destroy(){for(const s of this.shaders)this.gl.deleteShader(s);this.gl.deleteProgram(this.id);}
@@ -202,6 +206,9 @@ export class Target {
   }
 }
 
+interface Phase {program?:Program; timer?:ReturnType<typeof setTimeout>}
+const paged=(b:Batch)=>!!b.cover||b.groundIndices!==undefined;
+
 export interface Frame extends Scene.Frame {
   batches:Batch[];
   output?:ImageTarget;
@@ -210,6 +217,10 @@ export class Renderer implements Scene.Engine {
   gl:GL;
   private main:Program;
   private cast:Program;
+  private phases:(Phase|undefined)[]=[];
+  private parallel:KHR_parallel_shader_compile|null;
+  /** Off for a renderer that is gone before faster shaders pay for themselves. */
+  specialize=true;
   private post:Program;
   private lamps:Program;
   private wires?:Program;
@@ -249,6 +260,7 @@ export class Renderer implements Scene.Engine {
     if (!gl) throw Error('BoroughKit requires WebGL 2.');
     this.gl=gl;
     this.multi=gl.getExtension('WEBGL_multi_draw');
+    this.parallel=gl.getExtension('KHR_parallel_shader_compile');
     this.history=new DetailHistory(gl,clamp(fade??(quality==='high'?0:190),0,1000));
     this.empty=texture(gl,1,1,gl.RGBA8,gl.NEAREST);
     this.main=new Program(gl,vertex,fragment,true);
@@ -290,9 +302,16 @@ export class Renderer implements Scene.Engine {
    * the city's cached shadow map. */
   get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
   upload(g:Geometry){return new Batch(this.gl,g);}
-  private draw(items:Batch[], loc:Record<string,WebGLUniformLocation>, camera:Camera, shadow?:{pivot:Vec3;radius:number},skipGround=false) {
+  private draw(items:Batch[], loc:Record<string,WebGLUniformLocation>, camera:Camera, shadow?:{pivot:Vec3;radius:number},skipGround=false,
+    programs?:{fast:Program;general?:Program}) {
     const gl=this.gl;
     const planes=shadow?clipPlanes(this.light):camera.planes;
+    const fast=loc;
+    if(programs?.general){
+      const l=programs.general.use();
+      gl.uniform1i(l.instanced,0);gl.uniform1i(l.pageLevel,-1);
+      programs.fast.use();
+    }
     gl.uniform1i(loc.instanced,0);
     gl.uniform1i(loc.pageLevel,-1);
     if (!shadow&&!skipGround) {
@@ -304,6 +323,11 @@ export class Renderer implements Scene.Engine {
     }
     for(const batch of items) {
       if (!batch.count) continue;
+      if(programs?.general) {
+        // Only the general program can leave out replaced pages.
+        const next=paged(batch)?programs.general:programs.fast;
+        if((next===programs.fast)!==(loc===fast))loc=next.use();
+      }
       if(batch.groundIndices!==undefined) {
         if(shadow||skipGround)continue;
         this.overview(batch,loc);
@@ -327,6 +351,7 @@ export class Renderer implements Scene.Engine {
       if(batch.cover)gl.uniform1i(loc.pageLevel,-1);
       if(batch.offset)gl.uniform3f(loc.offset,0,0,0);
     }
+    if(loc!==fast)loc=programs!.fast.use();
     gl.uniform1i(loc.instanced,1);
     if(!shadow){
       gl.uniform3fv(loc.viewRight,camera.right);
@@ -491,40 +516,47 @@ export class Renderer implements Scene.Engine {
       gl.drawArrays(gl.TRIANGLES,0,3);this.calls++;
       gl.enable(gl.DEPTH_TEST);
     }
-    const l=this.main.use();
-    gl.uniformMatrix4fv(l.transform,false,c.matrix);
-    gl.uniformMatrix4fv(l.light,false,this.light);
-    gl.uniform3fv(l.eye,c.eye);
-    gl.uniform3fv(l.sun,this.sun);
-    gl.uniform1f(l.night,night);
-    gl.uniform1f(l.time,frame.time);
-    gl.uniform4fv(l.bounds,c.city.bounds);
-    gl.uniform1f(l.mpp,c.mpp);
-    gl.uniform1f(l.cssFocal,c.focal);
-    gl.uniform1f(l.detail,clamp(1.4-c.mpp*.94,0,1));
-    gl.uniform3fv(l.horizon,sky);
-    gl.uniform2f(l.haze,...c.haze);
-    gl.uniform1f(l.farEnd,c.shot?.visibility?c.far:0);
-    gl.uniform1f(l.texel,1/this.resolution);
-    gl.uniform1i(l.shadows,+useShadow);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shade);
-    gl.uniform1i(l.shade,0);
-    gl.activeTexture(gl.TEXTURE4);
-    gl.bindTexture(gl.TEXTURE_2D,this.pages??this.empty);
-    gl.uniform1i(l.pages,4);
-    gl.activeTexture(gl.TEXTURE3);
-    gl.bindTexture(gl.TEXTURE_2D,this.shade);
-    gl.bindSampler(3,this.rawDepth);
-    gl.uniform1i(l.blockers,3);
-    gl.uniform1f(l.span,this.shadowSpan);
-    gl.uniform1i(l.soft,quality==='high'?2:post?1:0);
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D,this.empty);
-    gl.uniform1i(l.mirrorImage,2);
-    gl.uniform1f(l.reflectance,0);
     // On small screens use the sky and ripple model directly. The extra
     // reflected view otherwise compiles a second pipeline during a pan.
     const mirror=post&&!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
+    const fast=post&&!mirror&&quality!=='high'&&!c.shot&&(night===0||night===1)?this.phase(night):undefined;
+    const general=!fast||batches.some(b=>b.count&&paged(b))?this.main:undefined;
+    const uniforms=(program:Program)=>{
+      const l=program.use();
+      gl.uniformMatrix4fv(l.transform,false,c.matrix);
+      gl.uniformMatrix4fv(l.light,false,this.light);
+      gl.uniform3fv(l.eye,c.eye);
+      gl.uniform3fv(l.sun,this.sun);
+      gl.uniform1f(l.night,night);
+      gl.uniform1f(l.time,frame.time);
+      gl.uniform4fv(l.bounds,c.city.bounds);
+      gl.uniform1f(l.mpp,c.mpp);
+      gl.uniform1f(l.cssFocal,c.focal);
+      gl.uniform1f(l.detail,clamp(1.4-c.mpp*.94,0,1));
+      gl.uniform3fv(l.horizon,sky);
+      gl.uniform2f(l.haze,...c.haze);
+      gl.uniform1f(l.farEnd,c.shot?.visibility?c.far:0);
+      gl.uniform1f(l.texel,1/this.resolution);
+      gl.uniform1i(l.shadows,+useShadow);
+      gl.uniform1i(l.shade,0);
+      gl.uniform1i(l.pages,4);
+      gl.uniform1i(l.blockers,3);
+      gl.uniform1f(l.span,this.shadowSpan);
+      gl.uniform1i(l.soft,quality==='high'?2:post?1:0);
+      gl.uniform1i(l.mirrorImage,2);
+      gl.uniform1f(l.reflectance,0);
+      return l;
+    };
+    const slow=general&&uniforms(general);
+    const l=fast?uniforms(fast):slow!;
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shade);
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D,this.pages??this.empty);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D,this.shade);
+    gl.bindSampler(3,this.rawDepth);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D,this.empty);
     if(mirror){
       const scale=Math.min(quality==='high'?.8:.5,2048/Math.max(w,h));
       const a=Math.max(1,Math.round(w*scale)),b=Math.max(1,Math.round(h*scale));
@@ -570,7 +602,7 @@ export class Renderer implements Scene.Engine {
       gl.viewport(0,0,w,h);
       gl.bindFramebuffer(gl.FRAMEBUFFER,post.draw);
     }
-    this.draw(batches,l,c);
+    this.draw(batches,l,c,undefined,false,fast&&{fast,general});
     this.drawWires(batches,c,night,sky,w,h);
     if(post) {
       post.resolve();
@@ -653,6 +685,27 @@ export class Renderer implements Scene.Engine {
     gl.uniform1i(loc.pageLevel,-1);
     this.calls+=2;this.triangles+=batch.count/3;
   }
+  /** The faster program for full day or full night once it is ready. The first
+   * request only starts a timer, so it never competes with the first view. */
+  private phase(night:0|1) {
+    const {gl,parallel}=this,entry=this.phases[night];
+    if(!entry){
+      if(!this.specialize)return;
+      const next:Phase=this.phases[night]={};
+      next.timer=setTimeout(()=>{
+        next.program=new Program(gl,vertex,specialized(night),true);
+        // Without a way to ask, the driver gets a while to finish.
+        if(!parallel)next.timer=setTimeout(()=>this.adopt(next),1500);
+      },1500);
+      return;
+    }
+    if(entry.program?.done(parallel))this.adopt(entry);
+    return entry.program?.done(null)?entry.program:undefined;
+  }
+  private adopt(entry:Phase) {
+    // The general program can draw everything. A failure costs only speed.
+    try{entry.program?.finish();}catch{entry.program?.destroy();entry.program=undefined;}
+  }
   /** Fail here, before a frame depends on it. */
   check(){for(const p of [this.main,this.cast,this.post,this.bloomProgram,this.lamps])p.finish();}
   destroy(){
@@ -660,6 +713,7 @@ export class Renderer implements Scene.Engine {
     if(this.pages)gl.deleteTexture(this.pages);
     this.history.destroy();this.ground.destroy();this.instances.destroy();
     for (const set of this.objects) for(const batch of set) batch.destroy();
+    for(const phase of this.phases){clearTimeout(phase?.timer);phase?.program?.destroy();}
     this.main.destroy();this.cast.destroy();this.post.destroy();this.target?.destroy();
     this.bloomProgram.destroy();this.halos?.destroy();
     this.wires?.destroy();

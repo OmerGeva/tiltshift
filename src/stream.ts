@@ -26,15 +26,18 @@ export interface Job {
   landmark?:string;
 }
 interface Resident { batch:Batch; frame:number }
-interface Pending {job:Job; controller:AbortController; id:number; sent:number}
+interface Pending {job:Job; controller:AbortController; id:number; sent:number; done?:Promise<void>}
 interface Decoded {id:number;mesh?:Geometry;error?:string}
 interface Transit {moving?:Camera; until:number; timer:number}
-interface Early {done:Promise<void>; controller:AbortController}
+interface Early {done:Promise<void>; controller?:AbortController; patience?:number}
 interface Rest {camera:Camera; budget:number[]; timer:number}
 const motionPauseMs=260; // milliseconds of stillness, including the gap between pinches
 const foregroundCutoff=.15;
 const earlyMs=1000; // longest wait for a nearby tile that is already on its way
 const restMs=240; // milliseconds at rest before fetching beyond the screen
+
+/** Tiles that were requested before there was a stream to ask for them. */
+export type Head=Map<string,{data:Promise<ArrayBuffer|undefined>;controller:AbortController}>;
 
 export class Stream {
   private predictor=new Predictor();
@@ -69,7 +72,11 @@ export class Stream {
   private maskBounds:{mask:Mask;bounds:number[]}[];
   private pinned=new Set<string>();
   private budget=112*1024*1024;
-  readonly cache=new CompressedCache(3*1024*1024);
+  // The stream of a preview and the one that follows share their downloads.
+  private lent=false;
+  private twin?:Stream;
+  private trailing?:AbortController;
+  cache=new CompressedCache(3*1024*1024);
   modelBytes=0;
   terrainBytes=0;
   tileBytes=0;
@@ -78,7 +85,14 @@ export class Stream {
   get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
   get errors(){return this.failed.size;}
   constructor(readonly renderer:Engine, readonly city:CityManifest, private root:string,
-    private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer) {
+    private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer,private preview?:Head) {
+    // A preview is gone before a second decoder would pay for itself.
+    if(preview)this.module=undefined;
+    for(const [key,{data,controller}] of preview??[])this.ahead.set(key,{controller,patience:8000,done:data.then(bytes=>{
+      if(!bytes||this.dead&&!this.lent)return;
+      this.tileBytes+=bytes.byteLength;
+      this.cache.remember(key,bytes);
+    }).catch(()=>{})});
     this.table=new PageTable(city.bounds);
     this.pavement=city.pavement?atob(city.pavement):'';
     const [w,s,e,n]=city.bounds;
@@ -114,18 +128,55 @@ export class Stream {
       const xs=mask.ring.map(p=>p[0]),ys=mask.ring.map(p=>p[1]);
       return {mask,bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
     });
-    if(overview) {
-      // A single worker upload is retained even if the user jumps across
-      // the entire map and the nearest detailed tile is still on the wire.
-      const key='overview',id=++this.id;
-      const job={key,url:root+city.overview,priority:-101};
-      const pending={id,job,sent:performance.now(),controller:new AbortController()};
-      this.tileBytes+=overview.byteLength;
-      this.pace.seed(job.url);
-      this.messages.set(id,pending);
-      this.busy.set(key,pending);
-      this.worker.postMessage({id,data:overview,overview:true},[overview]);
+    if(overview)this.backdrop(overview);
+  }
+  /** A single worker upload is retained even if the user jumps across
+   * the entire map and the nearest detailed tile is still on the wire. */
+  backdrop(overview:ArrayBuffer) {
+    if(this.dead||this.workerFault)return;
+    const key='overview',id=++this.id;
+    const job={key,url:this.root+this.city.overview,priority:-101};
+    const pending={id,job,sent:performance.now(),controller:new AbortController()};
+    this.tileBytes+=overview.byteLength;
+    this.pace.seed(job.url);
+    this.messages.set(id,pending);
+    this.busy.set(key,pending);
+    this.worker.postMessage({id,data:overview,overview:true},[overview]);
+  }
+  /** Continue from a preview of the same city, without a second download. */
+  inherit(other:Stream,late?:Promise<ArrayBuffer|undefined>,request?:AbortController) {
+    this.trailing=request;
+    late?.catch(()=>undefined).then(data=>{
+      // The controller also holds on to everything the preview consists of.
+      this.trailing=undefined;
+      return data?this.backdrop(data):this.fallback();
+    });
+    this.cache=other.cache;other.lent=true;
+    this.twin=other;other.twin=this;
+    this.pace.window=Math.max(this.pace.window,other.pace.window);
+  }
+  /** Read the overview if the preview could not. */
+  private async fallback() {
+    const key='overview';
+    if(this.dead||this.workerFault||!this.city.overview||this.busy.has(key)||this.resident.has(key))return;
+    const url=this.root+this.city.overview,controller=new AbortController();
+    this.failed.delete(key);
+    this.busy.set(key,{job:{key,url,priority:-101},id:++this.id,sent:performance.now(),controller});
+    try {
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      this.backdrop(await response.arrayBuffer());
+    } catch(e) {
+      if(this.dead||controller.signal.aborted)return;
+      this.busy.delete(key);
+      this.fail(key,String(e));
+      this.pump();this.invalidate();
     }
+  }
+  /** The same file on its way for the other stream. */
+  private shared(key:string):Early|undefined {
+    const done=this.twin?.busy.get(key)?.done??this.twin?.ahead.get(key)?.done;
+    return done&&{done,patience:8000};
   }
   private fail(key:string,message:string) {
     this.failed.add(key);
@@ -134,13 +185,13 @@ export class Stream {
   private async fetch(req:Pending) {
     const {job,controller,id}=req;
     try {
-      const early=this.ahead.get(job.key);
+      const early=this.ahead.get(job.key)??(this.cache.has(job.key)?undefined:this.shared(job.key));
       if(early){
         // One that began just before the connection dropped must not hold
         // up a tile that is now on screen.
-        await Promise.race([early.done,new Promise(done=>setTimeout(done,earlyMs))]);
+        await Promise.race([early.done,new Promise(done=>setTimeout(done,early.patience??earlyMs))]);
         if(this.ahead.get(job.key)===early){
-          early.controller.abort();
+          if(!this.cache.has(job.key))early.controller?.abort();
           this.ahead.delete(job.key);
         }
         if(this.dead||controller.signal.aborted)return;
@@ -148,14 +199,28 @@ export class Stream {
       let data=this.cache.copy(job.key);
       if(!data){
         const start=performance.now();
-        const response=await fetch(job.url,{signal:controller.signal});
-        if(!response.ok)throw Error('HTTP '+response.status);
-        data=await response.arrayBuffer();
+        const own=new AbortController();
+        controller.signal.addEventListener('abort',()=>own.abort(),{once:true});
+        let url=job.url;
+        const load=async()=>{
+          const response=await fetch(job.url,{signal:own.signal});
+          if(!response.ok)throw Error('HTTP '+response.status);
+          url=response.url;
+          return response.arrayBuffer();
+        };
+        // The one that this gave up on may still be the first to arrive.
+        const other=early?.done.then(()=>this.cache.copy(job.key)??new Promise<never>(()=>{}));
+        let given=false;
+        data=await (other?Promise.race([load(),other.then(bytes=>{given=true;return bytes;})]):load());
+        if(given)own.abort();
+        if(this.dead&&this.lent)this.cache.remember(job.key,data);
         if(this.dead||controller.signal.aborted)return;
-        this.pace.arrived(performance.now()-start,data.byteLength,response.url);
-        if(job.landmark)this.modelBytes+=data.byteLength;
-        else this.tileBytes+=data.byteLength;
-        this.cache.remember(job.key,data);
+        if(!given){
+          this.pace.arrived(performance.now()-start,data.byteLength,url);
+          if(job.landmark)this.modelBytes+=data.byteLength;
+          else this.tileBytes+=data.byteLength;
+          this.cache.remember(job.key,data);
+        }
       }
       this.messages.set(id,req);
       this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position},[data]);
@@ -220,9 +285,9 @@ export class Stream {
         }
       }
       const job=this.queue.shift()!;
-      const req={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
+      const req:Pending={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
       this.busy.set(job.key,req);
-      void this.fetch(req);
+      req.done=this.fetch(req);
     }
   }
   private add(job:Job) {
@@ -320,7 +385,7 @@ export class Stream {
     this.queue.sort((a,b)=>a.priority-b.priority);
     let stalled=false;
     for (const [key,{controller,id,sent}] of this.busy) {
-      if(this.wanted.has(key)||this.messages.has(id))continue;
+      if(key==='overview'||this.wanted.has(key)||this.messages.has(id))continue;
       // Give small responses a chance to finish. A cancelled transfer
       // consumes bandwidth and cannot serve a reverse pan.
       if(now-sent<(this.transit?1650:1100)&&(moving||now-sent>120))continue;
@@ -335,7 +400,8 @@ export class Stream {
   private wander(camera:Camera|undefined,budget:number[]) {
     clearTimeout(this.rest?.timer);
     this.rest=undefined;
-    if(!camera)return;
+    // A preview leaves the bandwidth to the map that replaces it.
+    if(!camera||this.preview)return;
     const rest:Rest=this.rest={camera,budget,timer:window.setTimeout(()=>void this.collect(rest),restMs)};
   }
   private async collect(rest:Rest) {
@@ -370,7 +436,12 @@ export class Stream {
     };
     await Promise.all([next(),next()]);
   }
-  retry(){if(!this.workerFault)this.failed.clear();}
+  retry(){
+    if(this.workerFault)return;
+    const overview=this.failed.has('overview');
+    this.failed.clear();
+    if(overview)void this.fallback();
+  }
   pin() {for(const key of this.wanted)this.pinned.add(key);}
   unpin(){this.pinned.clear();}
   private uploaded(key:string): Batch|undefined {
@@ -432,16 +503,29 @@ export class Stream {
     }
     return active;
   }
+  private hangUp(){
+    for(const {controller} of [...this.ahead.values(),...this.busy.values()])controller?.abort();
+    this.ahead.clear();this.busy.clear();
+  }
   destroy(){
-    this.dead=true;
-    for(const {controller} of this.ahead.values())controller.abort();
+    this.dead=true;this.trailing?.abort();this.trailing=undefined;
+    const {twin}=this;
+    // Downloads that the other stream may be waiting for run to their end.
+    if(!this.lent||!twin||twin.dead)this.hangUp();
+    else {
+      void Promise.allSettled([...this.busy.values(),...this.ahead.values()].map(r=>r.done)).then(()=>{
+        if(twin.twin===this)twin.twin=undefined;
+        this.busy.clear();this.ahead.clear();
+      });
+    }
+    if(twin?.dead)twin.hangUp();
+    else if(twin&&!this.lent)twin.twin=undefined;
     if(this.transit)clearTimeout(this.transit.timer);
     clearTimeout(this.rest?.timer);this.rest=undefined;
-    this.transit=undefined;this.cache.clear();
+    this.transit=undefined;if(!this.lent)this.cache.clear();
     this.worker.terminate();
-    for (const request of this.busy.values()) request.controller.abort();
     for (const {batch} of this.resident.values()) batch.destroy();
-    this.resident.clear();this.busy.clear();this.messages.clear();this.uploads=[];this.queue=[];
+    this.resident.clear();this.messages.clear();this.uploads=[];this.queue=[];
   }
 }
 

@@ -1,12 +1,14 @@
 // Fetch while the map modules load. Some browsers download a fetch
 // preload again, even for an identical same-origin request.
 let files,ready
-export function startFiles(city,{view,place}={}){
-  files=new Map()
+// With a preview, the overview can wait until the visible city is complete.
+export function startFiles(city,{view,place,preview}={}){
+  // The page may collect these before the catalog has named a city.
+  const early=files=new Map()
   const start=path=>{
     const controller=new AbortController()
     const pending=fetch(path,{signal:controller.signal}).catch(()=>undefined)
-    files.set(path,signal=>{
+    early.set(path,signal=>{
       if(signal?.aborted)controller.abort()
       else signal?.addEventListener('abort',()=>controller.abort(),{once:true})
       return pending
@@ -14,7 +16,7 @@ export function startFiles(city,{view,place}={}){
     return pending
   }
   const region=id=>{
-    for(const file of ['city.json','overview.bka','terrain.bkh'])start('/tiles/'+id+'/'+file)
+    for(const file of ['city.json','terrain.bkh',...preview?[]:['overview.bka']])start('/tiles/'+id+'/'+file)
   }
   const catalog=start('/tiles/catalog.json')
   if(city){

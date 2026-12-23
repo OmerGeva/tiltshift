@@ -18,7 +18,7 @@ const name=id=>renamed[id]??(reserved.test(id)?id+'_':id);
 const assign=/^(=|\+=|-=|\*=|\/=)$/;
 
 function tokenize(source) {
-  const text=source.replace(/\/\/[^\n]*/g,'').replace(/^\s*#.*$/gm,'');
+  const text=source.replace(/\/\/[^\n]*/g,'').replace(/^\s*(#|invariant ).*$/gm,'');
   return text.match(/(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|\w+|<<|>>|\+\+|--|&&|\|\||[-+*/<>=!]=|\S/g)??[];
 }
 /** Index of the bracket that closes the one at i. */

@@ -1,16 +1,19 @@
 import {pick} from './pick';
 import type {Batch} from './gl/scene';
 import {groundAt,parseRelief} from './terrain';
-import { Camera, clamp, ease, interpolate, mix, sanitized, toGeo, toLocal, displacement } from './camera';
+import { Camera, clamp, ease, interpolate, mercator, mix, sanitized, toGeo, toLocal, displacement } from './camera';
 import { Renderer } from './gl/renderer';
 import { Labels } from './labels';
 import { gestures } from './gestures';
 import {Perspective,placeFlight,profile} from './camera/perspective';
 import {scenePivot} from './camera/anchor';
 import {sceneScale} from './quality';
-import { Stream,traffic } from './stream';
+import { Stream,traffic,type Head } from './stream';
 import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, MapOptions, Point, Stats, Theme, View, Sun, Lighting, Shot } from './types';
 export type * from './types';
+
+/** @internal City data that is already on its way. */
+export interface Seed {city:Promise<{city:CityManifest;extra:number}>; head:Head}
 
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const defaults:View={center:[0,0],zoom:17,pitch:52,bearing:0,altitude:0};
@@ -58,7 +61,10 @@ export class BoroughMap {
   private calls={drawCalls:0,triangles:0};
   private container:HTMLElement;
 
-  constructor(private options:MapOptions) {
+  constructor(options:MapOptions);
+  /** @internal */
+  constructor(options:MapOptions,seed?:Seed);
+  constructor(private options:MapOptions,private seed?:Seed) {
     const node=typeof options.container==='string'?document.querySelector<HTMLElement>(options.container):options.container;
     if (!node) throw Error('Map container missing');
     this.container=node;
@@ -76,9 +82,12 @@ export class BoroughMap {
     this.canvas.setAttribute('aria-label',options.ariaLabel??'3D map. Arrow keys pan, Shift and arrows rotate or tilt. Plus and minus zoom.');
     this.credit.style.cssText='position:absolute;bottom:max(0px,env(safe-area-inset-bottom));right:0;padding:2px 5px;font:10px/1.45 system-ui,sans-serif;background:#ffffffbf;color:#34454d;border-radius:5px 0 0 0;max-width:100%;text-align:right;';
     this.surface.append(this.canvas,this.overlay,this.credit);
-    this.ready=this.setCity(options.city??'new-york',options);
     this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
-    this.renderer.check();
+    // The files travel while the shaders compile.
+    this.ready=this.setCity(options.city??'new-york',options);
+    try{this.renderer.check();}
+    catch(error){this.cityAbort?.abort();this.ready.catch(()=>{});this.renderer.destroy();throw error;}
+    if(seed)this.renderer.specialize=false;
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(node);
@@ -110,6 +119,14 @@ export class BoroughMap {
       this.credit.append(link);
     }
   }
+  private frame(city:CityManifest,view:View) {
+    // A preview has to land on the same pixels as the map that follows it.
+    const {width:w,height:h}=this;
+    return new Camera(city,view,w,h,undefined,undefined,this.seed&&
+      {focal:Math.max(1.58*h,.82*w),offset:[0,0],scale:mercator(city,view.center[1])});
+  }
+  /** @internal */
+  get source(){return this.stream;}
   private preset(city:CityManifest,id:string) {
     const model=city.landmarks.find(a=>a.id===id);
     if(!model)throw Error('Unknown landmark '+id);
@@ -124,6 +141,27 @@ export class BoroughMap {
     }
     return view;
   }
+  private async read(id:string,root:string,signal:AbortSignal) {
+    const response=await fetch(root+'city.json',{signal:signal});
+    if(!response.ok) throw Error('City manifest for '+id+' failed with HTTP '+response.status);
+    const city:CityManifest=await response.json();
+    if(city.version!==1||city.id!==id) throw Error('Unsupported city manifest');
+    let extra=0;
+    const overview=city.overview?fetch(root+city.overview,{signal:signal})
+      .then(r=>{if(!r.ok)throw Error('Could not load city overview');return r.arrayBuffer();})
+      .catch(e=>{if(!signal.aborted)this.emit('error',e as Error);return undefined;}):undefined;
+    if(city.terrain&&this.options.terrain!==false) {
+      const response=await fetch(root+city.terrain,{signal:signal});
+      if(!response.ok)throw Error('Could not load elevations');
+      let raw=await response.arrayBuffer();
+      extra=raw.byteLength;
+      if(new Uint8Array(raw)[0]===31)
+        raw=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      city.relief=parseRelief(raw);
+    }
+    const atlas=await overview;
+    return {city,atlas,extra};
+  }
   async setCity(id:string,view:Destination={}):Promise<this> {
     if(this.closed) throw Error('Map was destroyed');
     if(!/^[a-z0-9-]+$/.test(id))throw Error('Invalid city id');
@@ -131,25 +169,7 @@ export class BoroughMap {
     const request=this.cityAbort=new AbortController();
     const root=this.root+id+'/';
     try {
-      const response=await fetch(root+'city.json',{signal:request.signal});
-      if(!response.ok) throw Error('City manifest for '+id+' failed with HTTP '+response.status);
-      const city:CityManifest=await response.json();
-      if(request.signal.aborted)return this;
-      if(city.version!==1||city.id!==id) throw Error('Unsupported city manifest');
-      let extra=0;
-      const overview=city.overview?fetch(root+city.overview,{signal:request.signal})
-        .then(r=>{if(!r.ok)throw Error('Could not load city overview');return r.arrayBuffer();})
-        .catch(e=>{if(!request.signal.aborted)this.emit('error',e as Error);return undefined;}):undefined;
-      if(city.terrain&&this.options.terrain!==false) {
-        const response=await fetch(root+city.terrain,{signal:request.signal});
-        if(!response.ok)throw Error('Could not load elevations');
-        let raw=await response.arrayBuffer();
-        extra=raw.byteLength;
-        if(new Uint8Array(raw)[0]===31)
-          raw=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-        city.relief=parseRelief(raw);
-      }
-      const atlas=await overview;
+      const seed=this.seed,{city,atlas,extra}=seed?{...await seed.city,atlas:undefined}:await this.read(id,root,request.signal);
       if(request.signal.aborted)return this;
       if(this.options.streetDetail===false)city.pavement=undefined;
       const place=view.place??(view.center?undefined:city.landmarks[0]?.id);
@@ -160,12 +180,12 @@ export class BoroughMap {
           base.pitch=profile({width:this.width,height:this.height},view.center[1])(view.zoom??base.zoom);
       }
       const start=sanitized(city,merge(base,view));
-      const stream=new Stream(this.renderer,city,root,this.invalidate,e=>this.emit('error',e),this.options.workerURL,atlas);
+      const stream=new Stream(this.renderer,city,root,this.invalidate,e=>this.emit('error',e),this.options.workerURL,atlas,seed?.head);
       this.stop();
       this.stream?.destroy();
       this.stream=stream;this.visible=[];stream.terrainBytes=extra;
       this.perspective.reset();
-      this.camera=new Camera(city,start,this.width,this.height);
+      this.camera=this.frame(city,start);
       this.dirty=true;this.moving=false;
       this.credits(city);
       if(this.options.interactive!==false&&!this.controls) {
@@ -208,7 +228,7 @@ export class BoroughMap {
   }
   private change(view:View){
     const city=this.current().city;
-    this.camera=new Camera(city,sanitized(city,view),this.width,this.height);
+    this.camera=this.frame(city,sanitized(city,view));
     this.dirty=true;this.invalidate();
     this.emit('move',this.getView());
   }
@@ -359,7 +379,7 @@ export class BoroughMap {
     if(this.camera) {
       const c=this.camera;
       this.camera=c.shot?Camera.fromShot(c.city,c.shot,this.width,this.height):
-        new Camera(c.city,c.view,this.width,this.height);
+        this.frame(c.city,c.view);
       this.dirty=true;this.invalidate();
     }
     return this;
@@ -397,7 +417,7 @@ export class BoroughMap {
     }
     if(this.dirty){
       const destination=this.flight&&!this.flight.subject?
-        new Camera(this.camera.city,this.flight.at(1),this.width,this.height):undefined;
+        this.frame(this.camera.city,this.flight.at(1)):undefined;
       this.stream.update(this.camera,this.moving,destination);
       this.dirty=false;
     }
@@ -407,7 +427,7 @@ export class BoroughMap {
       time:this.time,aperture:this.aperture,focus:this.focus,sun:this.sun});
     if(this.renderer.refining)this.invalidate();
     this.rendered++;
-    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle);
+    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle,this.moving);
     else this.labels.clear();
     this.settle();
   };

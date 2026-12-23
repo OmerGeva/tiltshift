@@ -10,18 +10,20 @@
 // ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
 document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
 </script>
+<script>
+if(new URLSearchParams(location.search).has('instant'))document.write('<link rel="modulepreload" href="./instant/instant.js"><link rel="modulepreload" href="./instant/chunk.js">')
+</script>
 <script type="module">
 import {startFiles} from './ui/startup.js'
 const q=new URLSearchParams(location.search)
 const view=q.get('view')?.split(',').map(Number)
-startFiles(view?undefined:q.get('city'),{view,place:q.get('place')})
+startFiles(view?undefined:q.get('city'),{view,place:q.get('place'),preview:q.has('instant')})
 </script>
 <script type="module">
-import {createMap,loadCatalog} from './map.js'
 import {initialCatalog} from './ui/startup.js'
-import * as library from 'maplibre-gl'
 const params=new URLSearchParams(location.search)
-window.lib=library
+// ?instant shows the city before MapLibre has loaded, see docs/instant.md.
+const {createMap,loadCatalog}=await import(params.has('instant')?'./instant/instant.js':'./map.js')
 const options={container:'map',renderer:params.get('renderer')||undefined,theme:params.get('theme')||'day',city:params.get('city')||undefined,
   place:params.get('place')||undefined,labels:!params.has('hide'),world:params.has('local')?false:undefined,
   onError:e=>console.error(e.message)}
@@ -29,7 +31,9 @@ if(params.has('view')){
   const [x,y,zoom,pitch=0,bearing=0,elevation=0]=params.get('view').split(',').map(Number)
   Object.assign(options,{center:[x,y],zoom,pitch,bearing,elevation})
 }
-const m=window.map=await createMap({...options,catalog:await initialCatalog(loadCatalog)})
+const m=await createMap({...options,...params.has('instant')?{onFirstView:()=>{window.firstView=performance.now()}}:{},catalog:await initialCatalog(loadCatalog)})
+const library=window.lib=await import('maplibre-gl')
+window.map=m
 m.on('error',e=>console.error(e.error?.message||e))
 m.addControl(new library.NavigationControl({visualizePitch:true}))
 </script></html>

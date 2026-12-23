@@ -18,6 +18,12 @@ const gpu={name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:
 for(const [entry,file] of [['index','boroughkit'],['map','map'],['gpu/index','webgpu']])
   await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',plugins:[gpu],
   define:{__WORKER__:JSON.stringify(code)},banner});
+// A draggable city first and MapLibre later. The three parts share one
+// renderer, so the second download holds only what the preview lacked.
+await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',external:['maplibre-gl'],format:'esm',splitting:true,
+  chunkNames:'[name]',plugins:[{name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'../webgpu.js',external:true}))}],
+  define:{__WORKER__:JSON.stringify(code)},banner});
+await cp('dist/mesh.bin','dist/instant/mesh.bin');
 await cp('site','dist',{recursive:true});
 // The small route entry must work without a map library or a worker.
 await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});

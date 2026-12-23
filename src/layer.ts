@@ -3,8 +3,8 @@ import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
 import {Pointer,type PositionMarkerOptions} from './gl/pointer';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
-import {Camera,clamp,displacement,ease,mix,rad,toGeo,toLocal} from './camera';
-import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region} from './catalog';
+import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
+import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer} from './gl/renderer';
 import type {Batch,Compositor,Engine,PositionModel} from './gl/scene';
@@ -41,11 +41,9 @@ function camera(map:Host,city:Loaded['city'],view:View) {
   const canvas=map.getCanvas();
   const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
   const {left=0,right=0,top=0,bottom=0}=map.getPadding();
-  const scale=40075016.68558*Math.cos(city.origin[1]*rad)/360;
   return new Camera(city,view,width,height,undefined,undefined,{
     focal:height*.5/Math.tan(map.getVerticalFieldOfView()*rad*.5),
-    offset:[(left-right)/2,(top-bottom)/2],
-    scale:[scale/city.scale[0],scale/Math.cos(view.center[1]*rad)/city.scale[1]]
+    offset:[(left-right)/2,(top-bottom)/2],scale:mercator(city,view.center[1])
   });
 }
 
@@ -153,6 +151,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     else this.region=undefined;
     this.move();
   };
+  /** @internal What a preview of the first city has read. Used once. */
+  preview?:Handover;
   private cover(full:boolean){
     if(this.full===full)return;
     this.full=full;
@@ -174,7 +174,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     }
     this.region=region;
     const req=this.request=new AbortController();
-    loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false)
+    loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false,
+      this.preview?.region===region?this.preview.data:undefined)
       .then(result=>{
         if(!req.signal.aborted){this.data=result;this.changed=true;}
       }).catch(error=>{
@@ -182,6 +183,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       }).finally(()=>{
         if(!req.signal.aborted){this.request=undefined;this.invalidate();}
       });
+    this.preview=undefined;
   }
   /** Compile shaders while the city's own files are on the way. */
   private async prepareGPU(device:GPUDevice) {
@@ -486,13 +488,14 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   private paint(gl:GL,map:Host,moving:boolean,host?:HostFrame) {
     if(this.data) {
-      const {city,root,overview,bytes}=this.data;
+      const {city,root,overview,bytes,from,late,request}=this.data;
       this.data=undefined;
       const renderer=this.pass&&this.renderer||this.setup(gl,map,this.region!);
       if(renderer instanceof Renderer)renderer.check();
       if(this.pass instanceof Composite)this.pass.check();
       this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
       this.stream.terrainBytes=bytes;
+      if(from)this.stream.inherit(from,late,request);
       this.dispatchEvent(new Event('region'));
     }
     if(host)(this.renderer as WebGPURenderer).host=(this.pass as WebGPUComposite).host=host;
@@ -504,7 +507,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     }
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
-    if(!s.groundTiles&&!s.overview){this.alpha=0;return;}
+    if(!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
     const light=this.lighting;
     if(light) {
       const t=clamp((performance.now()-light.start)/light.duration,0,1);
@@ -527,7 +530,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       const labelWidth=Math.round(c.width*ratio),labelHeight=Math.round(c.height*ratio);
       if(this.overlay.width!==labelWidth)this.overlay.width=labelWidth;
       if(this.overlay.height!==labelHeight)this.overlay.height=labelHeight;
-      this.labels.draw(c,batches,this.night,this.alpha,this.settle);
+      this.labels.draw(c,batches,this.night,this.alpha,this.settle,moving);
     } else this.labels.clear();
   }
   private inside=(p:LngLat)=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95;

@@ -17,6 +17,8 @@ export class LabelAtlas {
     this.rows.length=0;this.cursor=0;this.prints.clear();
   }
 
+  has(key:string){return this.prints.has(key);}
+
   /** Use the original text painter for oversized labels or if a device
    * cannot allocate another surface. All coordinates here are pixels. */
   draw(target:CanvasRenderingContext2D,key:string,advance:number,paint:(ctx:CanvasRenderingContext2D)=>void) {

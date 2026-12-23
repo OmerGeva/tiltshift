@@ -1,7 +1,5 @@
-import {AttributionControl} from 'maplibre-gl'
-import {createMap,loadCatalog} from './map.js'
+import {createMap,loadCatalog} from './instant/instant.js'
 import {initialCatalog} from './ui/startup.js'
-import {addLocation} from './ui/location.js'
 
 const $=id=>document.getElementById(id)
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
@@ -72,12 +70,25 @@ async function start(){
   }
   populate(selected)
   const {altitude,...view}=viewpoint
-  const map=window.map=await createMap({
+  // The city can be dragged before the rest of the page is ready.
+  let touched=false
+  const drag=new AbortController()
+  for(const type of ['pointerdown','wheel','keydown'])
+    $('map').addEventListener(type,()=>{touched=true},{capture:true,passive:true,signal:drag.signal})
+  // So can its buttons. Repeat what was pressed once they work.
+  const early=[]
+  for(const type of ['click','change'])document.addEventListener(type,({target})=>{
+    const control=target.closest?.(type==='click'?'#light,#labels,#north,#plus,#minus,#prev,#next,#locate':'#city,#place')
+    if(control)early.push([control,type])
+  },{capture:true,signal:drag.signal})
+  const map=await createMap({
     container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,
     city:city.value,place:place.value,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
-    attributionControl:false
+    attributionControl:false,onFirstView(){status.hidden=true}
   })
+  const [{AttributionControl},{addLocation}]=await Promise.all([import('maplibre-gl'),import('./ui/location.js')])
+  window.map=map
   const layer=map.borough
   let credits,privateView=false
   function credit(region){
@@ -121,6 +132,7 @@ async function start(){
     viewpoint=layer.getView()
     updateURL()
   })
+  if(touched)viewpoint=layer.getView()
   compass();updateURL()
   $('labels').setAttribute('aria-pressed',labels)
   $('labels').onclick=()=>{
@@ -173,6 +185,17 @@ async function start(){
     }
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
+  drag.abort()
+  // A new destination replaces the view that a camera button referred to.
+  const leaving=early.some(([control])=>control.matches('#city,#place,#prev,#next'))
+  for(const [control,type] of early)if(control.id!=='locate'&&(!leaving||!control.matches('#north,#plus,#minus')))
+    control.dispatchEvent(new Event(type,{bubbles:true}))
+  if(early.some(([control])=>control.id==='locate'))void (async()=>{
+    // MapLibre enables this one after it has looked up the permission.
+    const button=$('locate').querySelector('button')
+    for(let i=0;i<50&&button.disabled;i++)await new Promise(done=>setTimeout(done,100))
+    if(!button.disabled&&button.getAttribute('aria-pressed')!=='true')button.click()
+  })()
   map.once('render',()=>{status.hidden=true})
   map.triggerRepaint()
 }
