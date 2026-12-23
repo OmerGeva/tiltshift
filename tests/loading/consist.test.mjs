@@ -19,3 +19,13 @@ test('cars share a mesh but sample their own grade across the loop boundary',()=
   })
   assert.deepEqual(trailingCars(lead,[99,.01]),[])
 })
+
+test('a long rail corridor does not request train geometry at city scale',async()=>{
+  const {shownModels}=await source('src/tiles/spatial.ts')
+  const bridge={position:[0,0,0],height:100,radius:1000}
+  const train={...bridge,consist:[10,1.5]}
+  const c={city:{landmarks:[bridge,train]},view:{zoom:15.49},focal:800,depth:()=>500,intersects:()=>true}
+  assert.deepEqual(shownModels(c),[bridge])
+  c.view.zoom=15.5
+  assert.deepEqual(shownModels(c),[bridge,train])
+})
