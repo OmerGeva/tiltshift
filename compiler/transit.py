@@ -103,7 +103,7 @@ def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02,moving=False):
     shell=metal("cbd3dc")
     lower=metal("abb7c4")
     front="293443"
-    glasswork=warm("32455d")
+    glasswork=lit("ffe1a6") if moving else warm("32455d")
     for i in range(cars):
         mid=y+(i-(cars-1)/2)*18.345
         end=9.004
@@ -114,6 +114,9 @@ def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02,moving=False):
             girder(m,p(u,v-span*.5,h),p(u,v+span*.5,h),w,d,tint)
         band(0,0,.764,17.994,2.693,.911,front)
         band(0,0,2.212,18.109,width,2.499,shell)
+        if moving and not m.detail:
+            band(0,0,2.568,18.05,width+.04,1.112,glasswork)
+            continue
         band(0,0,1.49,18.151,width+.019,.65,lower)
         band(0,0,2.568,18.05,width+.022,1.112,front)
         band(0,0,3.552,18.011,width-.237,.31,shell)
