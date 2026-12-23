@@ -3,6 +3,7 @@ import {Camera,mercator,spin} from './camera';
 import {coverageAt,loadCatalog,local,openRegion,rootURL,solidAt,solidFootprint,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
 import {tileURL} from './tiles/store';
 import {opening} from './opening';
+import {cityCover,coverRoot} from './cover';
 import {limits,mobile,modelAsset,openingCells,shownModels} from './tiles/spatial';
 import type {Head} from './stream';
 import {compactView} from './quality';
@@ -138,7 +139,9 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   if(!whole&&!(own&&view.pitch>=60&&view.zoom>=15&&covered(region,view,width,height,.28)))return;
 
   const veil=document.createElement('div'),events=new AbortController(),on={signal:events.signal,capture:true};
-  veil.style.cssText='position:absolute;inset:0;z-index:3;overflow:hidden';
+  // An opaque WebGL canvas is black until the first draw. Keep the
+  // controls live but don't present an empty canvas or floating names.
+  veil.style.cssText='position:absolute;inset:0;z-index:3;overflow:hidden;opacity:0';
   const position=box.style.position;
   if(getComputedStyle(box).position==='static')box.style.position='relative';
   box.append(veil);
@@ -151,6 +154,8 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,adaptivePitch}=options;
   // The block in the middle can travel together with the elevations.
   const head:Head=new Map();
+  const root=coverRoot(options.landCover);
+  const cover=root?cityCover(root,region,compactView(quality??'auto',box.clientWidth,box.clientHeight),request.signal):undefined;
   if(part){
     const staged=staging(part,source.root+region.terrain,source.city,request.signal,source.asset);
     source.city=staged.city;
@@ -166,6 +171,8 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
       data.catch(()=>{});
       head.set(key,{data,controller});
     };
+    const budget=compactView(quality??'auto',c.width,c.height)?mobile:limits;
+    for(const {key} of openingCells(c,budget))prime(key,key+'.bkt');
     const models=shownModels(c);
     const nearest=models.sort((a,b)=>Math.hypot(x-a.position[0],y-a.position[1])-Math.hypot(x-b.position[0],y-b.position[1]))[0];
     const focus=!center?models.find(m=>m.id===(options.place??region.places[0]?.id)):nearest;
@@ -173,15 +180,13 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
       const {file}=modelAsset(focus,c);
       prime(head.focus='m/'+file,file);
     }
-    const budget=compactView(quality??'auto',c.width,c.height)?mobile:limits;
-    for(const {key} of openingCells(c,budget))prime(key,key+'.bkt');
   }).catch(()=>{});
   const seed=source.city.then(({city,bytes})=>({city,extra:bytes}));
   seed.catch(()=>{});
   let map:TiltshiftMap;
   try {
     map=new TiltshiftMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,
-      theme,adaptivePitch},{city:seed,head});
+      theme,adaptivePitch},{city:seed,head,cover});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 
   // Fingers and inertia. Nothing heavy may start during either.
@@ -248,6 +253,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   const first=async()=>{
     await map.ready;
     while(!closed&&blank())await frame();
+    if(!closed)veil.style.opacity='';
   };
   // Every visible tile has arrived. Give up waiting in a very long drag.
   const still=async()=>{
@@ -278,7 +284,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
       // lens in place without stopping a drag or starting a new flight.
       if(!closed&&last)map.resize();
     }
-    return {...loaded,root:source.root,from:map.source,late:atlas,request};
+    return {...loaded,root:source.root,from:map.source,late:atlas,request,cover};
   })();
   data.catch(()=>{});
   return {
@@ -338,7 +344,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
       if(focus)host.getCanvas().focus({preventScroll:true});
       // Under a finger the image must follow at once.
       if(caught){await Promise.race([host.once('render'),wait(100)]);return;}
-      await veil.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'}).finished.catch(()=>{});
+      if(!blank())await veil.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'}).finished.catch(()=>{});
     },
     close() {
       if(closed)return;
