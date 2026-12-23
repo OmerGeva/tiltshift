@@ -1,5 +1,5 @@
 import {BoroughMap} from './index';
-import {Camera,mercator} from './camera';
+import {Camera,mercator,spin} from './camera';
 import {coverageAt,handOver,loadCatalog,local,openRegion,rootURL,solid,type Catalog,type Region} from './catalog';
 import {opening} from './opening';
 import {mobile,visibleCells,type Cell} from './tiles/spatial';
@@ -19,6 +19,7 @@ const known=new Set<string>(['container','tiles','workerURL','quality','detailFa
   'catalog','id','onError','world','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
   'attributionControl','onFirstView'] satisfies (keyof InstantOptions)[]);
 const wait=(ms:number)=>new Promise<void>(done=>setTimeout(done,ms));
+const frame=()=>new Promise<number>(requestAnimationFrame);
 
 /** Like createMap, with a draggable city on screen before MapLibre has been
  * downloaded. The promise resolves once MapLibre has taken over. */
@@ -49,9 +50,11 @@ export async function createMap({onFirstView,...options}:InstantOptions):Promise
 }
 
 const pose=({center,zoom,pitch,bearing,altitude}:View)=>({center,zoom,pitch,bearing,elevation:altitude});
-const same=(a:View,b:View)=>a.zoom===b.zoom&&a.pitch===b.pitch&&a.bearing===b.bearing&&a.altitude===b.altitude&&
-  a.center[0]===b.center[0]&&a.center[1]===b.center[1];
+const near=(a:number,b:number,e=1e-6)=>Math.abs(a-b)<e;
+const same=(a:View,b:View)=>near(a.zoom,b.zoom)&&near(a.pitch,b.pitch)&&near(spin(a.bearing-b.bearing),0)&&
+  near(a.altitude,b.altitude,.01)&&near(a.center[0],b.center[0],1e-8)&&near(a.center[1],b.center[1],1e-8);
 
+const current=(host:Map)=>host.borough.getView();
 const lens=(city:CityManifest,view:View,width:number,height:number)=>new Camera(city,view,width,height,undefined,undefined,
   {focal:Math.max(1.58*height,.82*width),offset:[0,0],scale:mercator(city,view.center[1])});
 
@@ -120,14 +123,20 @@ function open(options:Options,catalog:Catalog) {
   for(const type of ['pointerup','pointercancel'] as const)
     window.addEventListener(type,e=>{if(fingers.delete(e.pointerId))touched();},on);
   veil.addEventListener('wheel',touched,{...on,passive:true});
-  map.on('move',()=>{moving=true;touched();});
+  let left=()=>{};
+  const swiped=new Promise<void>(done=>{left=done;});
+  map.on('move',()=>{moving=true;touched();left();});
   map.on('moveend',()=>{moving=false;touched();});
   let failed=(_:Error)=>{};
   const broken=new Promise<never>((_,reject)=>{failed=reject;});
   broken.catch(()=>{});
   map.on('error',e=>failed(e));
   const busy=()=>fingers.size>0||moving||performance.now()-last<150;
-  const quiet=async()=>{while(busy()&&!closed)await wait(50);};
+  // Building a map takes a moment. Wait for a pause, but not for ever.
+  const quiet=async()=>{
+    const end=performance.now()+1200;
+    while(!closed&&(fingers.size||busy()&&performance.now()<end))await wait(30);
+  };
 
   const first=async()=>{
     await map.ready;
@@ -135,15 +144,15 @@ function open(options:Options,catalog:Catalog) {
   };
   // Every visible tile has arrived. Give up waiting in a very long drag.
   const still=async()=>{
-    const end=performance.now()+6000;
+    const end=performance.now()+4000;
     while(!closed&&map.getStats().pending&&performance.now()<end)await wait(16);
   };
   const shown=Promise.race([first(),broken]);
-  // With the view complete, read the fallback for the next long drag. The
-  // map that follows starts from the same data.
+  // Read the fallback for the next long drag once the view is complete, or
+  // when somebody already heads elsewhere. The next map starts from it, too.
   const atlas=(async()=>{
     await shown;
-    await still();
+    await Promise.race([still(),swiped]);
     const data=await source.overview().catch(()=>undefined);
     if(data&&!closed)map.source?.backdrop(data.slice(0));
     return data;
@@ -163,19 +172,42 @@ function open(options:Options,catalog:Catalog) {
     get view(){return map.getView();},
     /** MapLibre wants an empty container. Within one task nobody sees this. */
     around:<T>(make:()=>T)=>{veil.remove();try{return make();}finally{box.append(veil);}},
-    /** Take over once the map shows the same view, between two gestures. */
+    /** Take over once the map has the tiles of the visible view. Somebody who
+     * keeps swiping never leaves a long pause, so the next touch of a gliding
+     * city can also go straight to the map. */
     async settle(host:Map) {
-      const end=performance.now()+8000;
-      do{
-        await quiet();
-        const view=map.getView();
-        host.jumpTo(pose(view));
-        await Promise.race([host.borough.whenIdle(),wait(2500)]);
-        if(!busy()&&same(view,map.getView())&&host.borough.getStats().groundTiles)break;
-      }while(performance.now()<end);
+      const start=performance.now(),layer=host.borough;
+      const follow=()=>host.jumpTo(pose(map.getView()));
+      const ready=()=>{const s=layer.getStats();return s.groundTiles>0&&!s.pending;};
+      let caught=false,synced=0;
+      const land=()=>{
+        if(caught||veil.style.pointerEvents!=='none')return;
+        caught=true;
+        map.stop();follow();
+      };
+      for(const type of ['pointerdown','wheel'] as const)box.addEventListener(type,land,{...on,passive:true});
+      while(!caught&&!closed){
+        const free=!fingers.size,view=map.getView();
+        // The map underneath draws, too. While the city glides, a few updates
+        // a second are enough to keep its tiles close.
+        if(free&&(moving?performance.now()-synced>150:!same(view,current(host)))){
+          synced=performance.now();follow();await frame();
+        }
+        const able=free&&(ready()||performance.now()-start>8000);
+        veil.style.pointerEvents=able&&moving?'none':'';
+        if(able&&!moving&&same(view,current(host))){
+          // Let names and late detail settle if nobody is in a hurry.
+          const at=last;
+          await Promise.race([layer.whenIdle(),wait(2500),(async()=>{while(last===at&&!closed)await frame();})()]);
+          if(last===at)break;
+        }
+        await frame();
+      }
       const focus=veil.contains(document.activeElement);
       veil.style.pointerEvents='none';
       if(focus)host.getCanvas().focus({preventScroll:true});
+      // Under a finger the image must follow at once.
+      if(caught){await Promise.race([host.once('render'),wait(100)]);return;}
       await veil.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'}).finished.catch(()=>{});
     },
     close() {

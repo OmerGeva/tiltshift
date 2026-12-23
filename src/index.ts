@@ -85,6 +85,7 @@ export class BoroughMap {
     this.ready=this.setCity(options.city??'new-york',options);
     this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
     this.renderer.check();
+    if(seed)this.renderer.specialize=false;
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(node);
@@ -424,7 +425,7 @@ export class BoroughMap {
       time:this.time,aperture:this.aperture,focus:this.focus,sun:this.sun});
     if(this.renderer.refining)this.invalidate();
     this.rendered++;
-    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle);
+    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle,this.moving);
     else this.labels.clear();
     this.settle();
   };

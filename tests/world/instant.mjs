@@ -67,6 +67,36 @@ await session(async(browser,_origin,family)=>{
     await page.waitForFunction(x=>Math.abs(map.getCenter().lng-x)>1e-5,before[0]);
     await page.close();
 
+    // Somebody who never stops swiping still gets the map, and the touch
+    // that lands on it moves it.
+    if(family==='chromium'){
+      ({page,errors}=await open(url));
+      const cdp=await page.context().newCDPSession(page);
+      const touch=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y===undefined?[]:[{x:195,y}]});
+      await page.waitForFunction(()=>window.firstView);
+      await page.evaluate(()=>{
+        window.jumps=[];let last;
+        const read=()=>{
+          const v=window.map?.borough?.getView?.();
+          if(v&&last)jumps.push(Math.hypot((v.center[0]-last[0])*84000,(v.center[1]-last[1])*111000));
+          last=v?.center;requestAnimationFrame(read);
+        };
+        read();
+      });
+      const start=Date.now();
+      let swipes=0;
+      while(!await page.evaluate(()=>!!window.map?.borough)){
+        assert.ok(Date.now()-start<12000,'constant swiping keeps the map away');
+        const d=swipes++%2?1:-1;
+        await touch('touchStart',420);
+        for(let i=1;i<=20;i++){await touch('touchMove',420+d*i*9);await page.waitForTimeout(12);}
+        await touch('touchEnd');await page.waitForTimeout(400);
+      }
+      assert.ok(await page.evaluate(()=>Math.max(0,...jumps))<120,'the camera never leaps');
+      assert.deepEqual(errors,[]);
+      await page.close();
+    }
+
     // Views with nothing to preview start as they always did.
     for(const path of ['/world.html?instant=1&view=2.35,48.85,12,0,0','/world.html?instant=1&view=-73.98,40.75,9,0,0']){
       ({page,errors}=await open(path));
@@ -94,6 +124,16 @@ await session(async(browser,_origin,family)=>{
     await page.locator('#next').click();
     await page.waitForFunction(()=>new URLSearchParams(location.search).get('place')!==null&&!map.isMoving());
     assert.equal(await page.locator('#status').isHidden(),true);
+    await page.close();
+    // Buttons pressed during the preview take effect once, afterwards.
+    hold=true;
+    ({page,errors}=await open('/?city=boston'));
+    await page.locator('#status').waitFor({state:'hidden'});
+    const first=await page.locator('#place').inputValue();
+    await page.locator('#next').click();await page.locator('#light').click();
+    release();
+    await page.waitForFunction(()=>window.map?.borough&&document.body.classList.contains('night'));
+    assert.equal(await page.evaluate(first=>{const p=document.getElementById('place');return p.options[p.selectedIndex-1]?.value===first;},first),true);
     assert.deepEqual(errors,[]);
     await page.close();
     console.log(family,'preview, drag, held finger, handover, fallback and explorer passed');

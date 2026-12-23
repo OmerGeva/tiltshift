@@ -75,6 +75,12 @@ async function start(){
   const drag=new AbortController()
   for(const type of ['pointerdown','wheel','keydown'])
     $('map').addEventListener(type,()=>{touched=true},{capture:true,passive:true,signal:drag.signal})
+  // So can its buttons. Repeat what was pressed once they work.
+  const early=[]
+  for(const type of ['click','change'])document.addEventListener(type,({target})=>{
+    const control=target.closest?.(type==='click'?'#light,#labels,#north,#plus,#minus,#prev,#next':'#city,#place')
+    if(control)early.push([control,type])
+  },{capture:true,signal:drag.signal})
   const map=await createMap({
     container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,
     city:city.value,place:place.value,world:query.has('local')?false:undefined,...view,
@@ -82,7 +88,6 @@ async function start(){
     attributionControl:false,onFirstView(){status.hidden=true}
   })
   const [{AttributionControl},{addLocation}]=await Promise.all([import('maplibre-gl'),import('./ui/location.js')])
-  drag.abort()
   window.map=map
   const layer=map.borough
   let credits,privateView=false
@@ -180,6 +185,8 @@ async function start(){
     }
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
+  drag.abort()
+  for(const [control,type] of early)control.dispatchEvent(new Event(type,{bubbles:true}))
   map.once('render',()=>{status.hidden=true})
   map.triggerRepaint()
 }

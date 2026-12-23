@@ -1,6 +1,7 @@
 import {Camera,clamp,mix} from './camera';
 import type {Batch} from './gl/scene';
 import type {Label} from './mesh';
+import type {Landmark} from './types';
 import {groundAt} from './terrain';
 import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
@@ -30,6 +31,13 @@ function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
   return false;
 }
 
+function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
+  const [x,y,z]=m.anchor??[m.position[0],m.position[1],m.height];
+  const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
+  const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
+  return {id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:300+Math.min(260,m.height),text:m.name};
+}
+
 export class Labels {
   private ctx:CanvasRenderingContext2D;
   private active=new Map<string,Placement>();
@@ -38,7 +46,15 @@ export class Labels {
   private city='';
   private last=0;
   private animation=0;
-  get fading(){return !!this.animation;}
+  // While the map moves, a search for names spreads over several frames. The
+  // names it chose last follow the camera in every one of them.
+  private held:Placement[]=[];
+  private work?:Generator<void,Placement[]>;
+  private begun=0;
+  private laid=0;
+  private slice=0;
+  private catchUp?:ReturnType<typeof setTimeout>;
+  get fading(){return !!this.animation||this.catchUp!==undefined;}
   private reduce=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   constructor(private canvas:HTMLCanvasElement) {
     this.ctx=canvas.getContext('2d')!;
@@ -52,8 +68,13 @@ export class Labels {
     this.ctx.resetTransform();
     this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
   }
-  clear(){
+  private forget(){this.work=undefined;this.held=[];this.laid=0;}
+  private halt(){
     cancelAnimationFrame(this.animation);this.animation=0;
+    clearTimeout(this.catchUp);this.catchUp=undefined;
+  }
+  clear(){
+    this.halt();this.forget();
     if(this.active.size)this.erase();
     this.active.clear();
     this.atlas.clear();
@@ -118,20 +139,16 @@ export class Labels {
     list.push({text,inkWidth,key,anchor:a,x,y,w:w+(road?13:9),h:h+(road?11:8),c:cos,s:sin,size,opacity,
       angle,repeat,alpha:last?.alpha??0,score});
   }
-  private layout(c:Camera,batches:Batch[]){
+  private *plan(c:Camera,batches:Batch[]):Generator<void,Placement[]>{
     const candidates:Placement[]=[];
-    for(const m of shownModels(c)) {
-      if(m.group==='detail')continue;
-      const [x,y,z]=m.anchor??[m.position[0],m.position[1],m.height];
-      const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
-      const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
-      this.candidate(c,{id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,
-        rank:300+Math.min(260,m.height),text:m.name},candidates);
-    }
+    for(const m of shownModels(c))
+      if(m.group!=='detail')this.candidate(c,caption(c,m,batches),candidates);
     // Even the closest point on the ground has a limited zoom boost.
     // Reject whole classes of minor roads before sampling the terrain.
     const maxZoom=c.view.zoom+Math.log2(maxPerspective);
+    let n=0;
     for(const b of batches)for(const a of b.labels) {
+      if(!(++n&15)&&performance.now()>this.slice)yield;
       if(a.role===0&&maxZoom<=roadStart(a.rank))continue;
       if(b.cover?.replaced(a.x,a.y))continue;
       this.candidate(c,a,candidates);
@@ -147,6 +164,7 @@ export class Labels {
     const cap=labelLimit(c);
     for(const p of candidates){
       if(used.length>=cap)break;
+      if(performance.now()>this.slice)yield;
       if(used.some(q=>overlaps(p,q)||(p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<p.repeat)))continue;
       const a=p.anchor;
       if(a.role!==2 && c.view.pitch>7&&blocked(c,batches,a))continue;
@@ -165,14 +183,37 @@ export class Labels {
     }
     return used;
   }
+  private layout(c:Camera,batches:Batch[]){
+    this.work=undefined;this.slice=Infinity;
+    this.held=this.plan(c,batches).next().value as Placement[];
+    this.laid=performance.now();
+    return this.held;
+  }
+  /** The current names in their current place, and a share of the search. */
+  private track(c:Camera,batches:Batch[]){
+    const now=performance.now();
+    if(!this.work&&now-this.laid>80){this.work=this.plan(c,batches);this.begun=now;}
+    if(this.work){
+      this.slice=now-this.begun>200?Infinity:now+.25;
+      const step=this.work.next();
+      if(step.done){this.work=undefined;this.held=step.value;this.laid=now;}
+    }
+    const used:Placement[]=[];
+    for(const {anchor} of this.held){
+      const m=anchor.id?c.city.landmarks.find(l=>l.id===anchor.id):undefined;
+      this.candidate(c,m?.motion?caption(c,m,batches):anchor,used);
+    }
+    return used;
+  }
   /** Settle text on its own canvas, without touching WebGL, the map host
    * or tile selection. Each map render supersedes the pending layout. */
-  draw(c:Camera,batches:Batch[],night:number,opacity:number,settle:()=>void){
-    cancelAnimationFrame(this.animation);this.animation=0;
+  draw(c:Camera,batches:Batch[],night:number,opacity:number,settle:()=>void,moving=false){
+    this.halt();
     if(this.city!==c.city.id){
-      this.active.clear();this.metrics.clear();this.atlas.clear();this.city=c.city.id;
+      this.active.clear();this.metrics.clear();this.atlas.clear();this.city=c.city.id;this.forget();
     }
-    const used=this.layout(c,batches);
+    const track=moving&&this.laid>0;
+    let used=track?this.track(c,batches):this.layout(c,batches);
     const advance=()=>{
       this.animation=0;
       if(this.fade(c,used,night,opacity))this.animation=requestAnimationFrame(advance);
@@ -183,6 +224,12 @@ export class Labels {
     if(this.fade(c,used,night,opacity))this.animation=requestAnimationFrame(()=>{
       this.animation=requestAnimationFrame(advance);
     });
+    // A finger can rest on the map without lifting. Finish the search then.
+    if(track)this.catchUp=setTimeout(()=>{
+      this.catchUp=undefined;
+      cancelAnimationFrame(this.animation);
+      used=this.layout(c,batches);advance();
+    },100);
   }
   private fade(c:Camera,used:Placement[],night:number,opacity:number){
     const now=performance.now();
@@ -216,7 +263,14 @@ export class Labels {
     // A wide screen shows more names than the smallest atlas can hold and
     // would evict its own text every frame. 2 MiB on a phone, up to 6 MiB.
     this.atlas.limit=Math.max(this.atlas.limit,clamp(Math.ceil(labelLimit(c)*.28),8,24));
-    for(const p of next.values())this.paint(p,night,opacity);
+    // Drawing the ink of a new name is slow. Bring in a few per frame.
+    const tone=night>.53?'d':'l',until=performance.now()+1.2;
+    let fresh=0;
+    for(const p of next.values()){
+      if(p.alpha<=step&&Number.isFinite(p.inkWidth)&&!this.atlas.has(tone+p.anchor.role+p.text)&&
+         fresh++&&performance.now()>until){p.alpha=0;changing=true;continue;}
+      this.paint(p,night,opacity);
+    }
     return changing;
   }
   private paint(p:Placement,night:number,opacity:number){

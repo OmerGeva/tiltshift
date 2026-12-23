@@ -526,7 +526,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       const labelWidth=Math.round(c.width*ratio),labelHeight=Math.round(c.height*ratio);
       if(this.overlay.width!==labelWidth)this.overlay.width=labelWidth;
       if(this.overlay.height!==labelHeight)this.overlay.height=labelHeight;
-      this.labels.draw(c,batches,this.night,this.alpha,this.settle);
+      this.labels.draw(c,batches,this.night,this.alpha,this.settle,moving);
     } else this.labels.clear();
   }
   private inside=(p:LngLat)=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95;
