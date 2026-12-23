@@ -5,32 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
 {
-  const url=new URL(location.href)
-  if(url.searchParams.get('theme')==='night')document.documentElement.classList.add('dusk')
-  // A retry needs a fresh module graph. WebKit may reuse the original
-  // module even after its evaluation failed and the page was reloaded.
-  const retry=url.searchParams.has('retry3d')
-  if(retry){
-    url.searchParams.delete('retry3d')
-    history.replaceState(null,'',url)
-  }
-  const version=retry?'?retry='+Date.now():''
-  // ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
-  const host=url.searchParams.get('renderer')==='webgpu'?'./maplibre-webgpu/':'./'
-  const imports={tiltshift:'./map.js'+version,'maplibre-gl':host+'maplibre-gl.mjs'+version}
-  const loader=document.createElement('script')
-  loader.type='importmap'
-  loader.textContent=JSON.stringify({imports})
-  document.head.append(loader)
-  if(!retry)for(const href of Object.values(imports)){
-    const link=document.createElement('link')
-    link.rel='modulepreload'
-    link.href=href
-    link.fetchPriority='low'
-    document.head.append(link)
-  }
+  if(new URLSearchParams(location.search).get('theme')==='night')document.documentElement.classList.add('dusk')
 }
 </script>
+<script src="./ui/host.js" data-preload></script>
 <style>html.dusk{background:#12203a}</style>
 <link rel="icon" href="/mark.svg">
 <link rel="preload" as="style" href="./maplibre-gl.css" onload="this.onload=null;this.rel='stylesheet'">
