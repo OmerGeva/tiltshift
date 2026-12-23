@@ -182,6 +182,7 @@ async function generate() {
     export {cableVertex,cableFragment} from './src/gl/wires';
     export {vertex as pointerVertex,fragment as pointerFragment} from './src/gl/pointer/shaders';
     export {combine} from './src/gl/composite';
+    export {rippleShader} from './src/gl/ripples';
     export {orbit} from './src/gl/orbit';`,resolveDir:process.cwd()},
     bundle:true,write:false,format:'esm',platform:'neutral',external:['maplibre-gl','*/gpu'],logLevel:'error'});
   const glsl=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
@@ -204,6 +205,7 @@ async function generate() {
   add('cables',glsl.cableVertex,glsl.cableFragment);
   add('pointer',glsl.pointerVertex,glsl.pointerFragment);
   add('combine',glsl.combine);
+  add('ripple',glsl.rippleShader);
   add('orbit',glsl.orbit);
   return out;
 }

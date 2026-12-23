@@ -1,6 +1,8 @@
 import type {Camera} from '../camera';
 import {coverageBand,field,type Region} from '../catalog';
 import type {Compositor} from './scene';
+import {waterMark} from './water';
+import {rippleShader} from './ripples';
 import {fullScreen} from './shaders';
 import {Program,ImageTarget,texture} from './renderer';
 
@@ -31,7 +33,7 @@ void main(){
   float alpha=weight(origin.xy+range*ray.xy);
   vec4 scene=texture(image,st);
   float z=range;
-  bool paint=drape&&scene.a<1.;
+  bool paint=drape&&scene.a<1.&&abs(scene.a-${waterMark})>.00195;
   if(hasDepth && (paint || alpha<1.)){
     float d=texture(zbuf,st).r;
     z=clip.x*clip.y/(clip.y-d*(clip.y-clip.x));
@@ -61,6 +63,7 @@ void main(){
 type GL=WebGL2RenderingContext;
 export class Composite implements Compositor {
   private program:Program;
+  private waves?:Program;
   private coverage:WebGLTexture;
   private frame?:ImageTarget;
   private previous?:ImageTarget;
@@ -117,7 +120,41 @@ export class Composite implements Compositor {
     gl.uniform1f(u.opacity,opacity);
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
   }
-  destroy(){
+  // Present the cached image directly between host frames. No depth,
+  // geometry or second context. Restore the shared WebGL state afterwards.
+  ripple(canvas:HTMLCanvasElement,seconds:number,dx:number,dy:number,night:number) {
+    const {gl,frame}=this;
+    if(!frame||gl.isContextLost())return;
+    const program=this.waves??=new Program(gl,fullScreen,rippleShader);
+    const before=gl.getParameter(gl.CURRENT_PROGRAM),target=gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
+    const viewport=gl.getParameter(gl.VIEWPORT),vao=gl.getParameter(gl.VERTEX_ARRAY_BINDING);
+    const old=gl.getParameter(gl.TEXTURE_BINDING_2D),sampler=gl.getParameter(gl.SAMPLER_BINDING);
+    const unit=gl.getParameter(gl.ACTIVE_TEXTURE)-gl.TEXTURE0;
+    const mask=gl.getParameter(gl.COLOR_WRITEMASK);
+    const enabled=[gl.DEPTH_TEST,gl.STENCIL_TEST,gl.CULL_FACE,gl.SCISSOR_TEST,gl.BLEND,gl.RASTERIZER_DISCARD].filter(t=>gl.isEnabled(t));
+    try{
+      for(const cap of enabled)gl.disable(cap);
+      gl.colorMask(true,true,true,true);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
+      gl.bindVertexArray(null);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.bindSampler(unit,null);
+      gl.bindTexture(gl.TEXTURE_2D,frame.color);
+      const u=program.use();
+      gl.uniform1i(u.image,unit);
+      gl.uniform4f(u.motion,seconds,dx,dy,night);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }finally{
+      gl.bindTexture(gl.TEXTURE_2D,old);gl.bindSampler(unit,sampler);
+      gl.viewport(viewport[0],viewport[1],viewport[2],viewport[3]);
+      gl.bindVertexArray(vao);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,target);
+      gl.useProgram(before);
+      gl.colorMask(mask[0],mask[1],mask[2],mask[3]);
+      for(const cap of enabled)gl.enable(cap);
+    }
+  }
+  destroy() {
+    this.waves?.destroy();
     this.frame?.destroy();this.previous?.destroy();
     this.program.destroy();
     this.gl.deleteTexture(this.coverage);

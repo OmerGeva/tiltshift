@@ -1,3 +1,4 @@
+import {Ripples} from './gl/ripples';
 import {Ambient} from './camera/ambient';
 import {compactView,sceneScale} from './quality';
 import {cityCover,coverCredit,coverRoot} from './cover';
@@ -110,6 +111,12 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private theme:Theme;
   private night:number;
   private time=0;
+  private water?:Ripples=new Ripples(seconds=>{
+    const c=this.camera,map=this.map;
+    if(!map||!c||!this.pass||this.dirty||!this.asleep||map.isMoving())return;
+    const scale=1/clamp(c.mpp,.075,.28);
+    this.pass.ripple(map.getCanvas(),seconds,scale/c.width,scale/c.height,this.night);
+  });
   private ambient=new Ambient(()=>{
     // Repaint without restarting the map's loading/idle cycle.
     this.dirty=true;
@@ -180,6 +187,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   };
   private move=()=>{
     if(!this.map)return;
+    this.water?.stop();
     this.changed=true;this.invalidate();
   };
   private finish=()=>{this.destination=undefined;this.move();};
@@ -196,6 +204,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.dispatchEvent(new Event('coverage'));
   }
   private release() {
+    this.water?.stop();
     this.ambient.pause();
     this.request?.abort();this.request=undefined;
     this.landRequest?.abort();this.landRequest=undefined;
@@ -256,6 +265,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     map.on('remove',this.dispose);
     this.map=map;
     this.ambient.attach();
+    this.water?.attach(map.getCanvas());
+    map.on('styledata',this.refreshWater);
     this.device=(rest[0] as HostFrame|undefined)?.device;
     if(this.device)void this.prepareGPU(this.device);
     const canvas=map.getCanvas();
@@ -272,6 +283,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   private detach(map:Host,recovering:boolean){
     this.ambient.detach();
+    this.water?.detach();
+    map.off('styledata',this.refreshWater);
     map.off('move',this.move);map.off('resize',this.move);map.off('moveend',this.finish);
     window.removeEventListener('online',this.retry);
     this.map=undefined;
@@ -322,6 +335,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   setTime(seconds:number) {
     if(!Number.isFinite(seconds))throw RangeError('Invalid scene time');
+    // Scripted scenes own their clock, including an explicit setTime(0).
+    this.water?.detach();this.water=undefined;
     this.time=seconds;this.invalidate();return this;
   }
   viewFor(id:string,city?:string):View{
@@ -469,9 +484,11 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       this.pointer.model?.destroy();
       this.pointer=undefined;
       unanchor();el.style.filter=filter;
+      this.refreshWater();
       this.map?.triggerRepaint();
     };
     const pointer:NonNullable<typeof this.pointer>={marker,binding,style,remove,follow,limit:maxWidth};
+    this.water?.stop();
     this.pointer=pointer;
     follow?.addEventListener('progress',move);
     follow?.addEventListener('destroy',remove);
@@ -511,12 +528,25 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     if(this.asleep)return Promise.resolve(this.getStats());
     return new Promise((resolve,reject)=>this.waiters.add({resolve,reject}));
   }
+  // Only an opaque, topmost city can present its cached colour alone.
+  // Leave the canvas to MapLibre for routes, markers and mixed coverage.
+  private refreshWater=()=>{
+    const {map,camera:c,water}=this;
+    if(!water)return;
+    if(!map||!c||!this.asleep||!this.full||this.alpha!==1||this.pointer||this.surface?.result||
+       map.getLayersOrder().at(-1)!==this.id||map.getLayoutProperty(this.id,'visibility')==='none'){
+      water.stop();
+      return;
+    }
+    water.show(c,this.visible,this.options.quality==='low'||compactView('auto',c.width,c.height));
+  };
   private settle=()=>{
     if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.stream?.pending||
       (!this.full&&this.worldGround==='loading')||
       (this.device&&!this.kit&&!this.broken)||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
+    this.refreshWater();
     const stats=this.getStats();
     for(const w of this.waiters)w.resolve(stats);
     this.waiters.clear();

@@ -22,7 +22,7 @@ export function waterRegion(city:CityManifest) {
 }
 
 // The city target is RGBA8. Mark flat water one step below an obstacle
-// and restore its full route mask before handing the image to the host.
+// so the compositor can move its surface and still mask native routes.
 export const waterMark='254./255.';
 
 export const waterShader=`

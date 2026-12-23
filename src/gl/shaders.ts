@@ -818,7 +818,7 @@ void main(){
   }
   float vignette=dot(st-.5,st-.5);
   raw*=1.017-.115*vignette;
-  color=vec4(refine(raw,z),keepSurface&&!water?texelColor.a:1.);
+  color=vec4(refine(raw,z),keepSurface?texelColor.a:1.);
 }`;
 
 // Each light covers only its projected screen rectangle. Reconstructing the
