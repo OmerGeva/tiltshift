@@ -3,6 +3,8 @@
 Every model is rebuilt from its recipe in a fresh interpreter that has no
 network and logs each file it opens. The result must equal the shipped bytes.
 --live also asks the publishers for the current license and building records.
+--changed keeps earlier results for models whose recipe, record and files are
+the same. A different kind of computer can round a few coordinates differently.
 
     PYTHON=.venv/bin/python; $PYTHON tests/website/audit.py --live
 """
@@ -58,11 +60,16 @@ def get(url):
             time.sleep(wait)
 
 
-def model(record):
+def model(record, old=None):
     doc = json.loads(record.read_text())
     city, id = doc["id"].split("/")
     receipt = json.loads((ROOT/"tiles"/city/"landmarks"/id/"source.json").read_text())
     shipped = receipt["build"]["sha256"]
+    if (old and old["rebuilt"] and old["files"] == shipped
+            and old["recipeSha256"] == receipt["build"]["recipeSha256"] == sha(record.with_name(receipt["build"]["recipe"]))
+            and all(old[k] == doc[k] for k in ("description", "checked", "license", "sources"))
+            and all(sha(ROOT/"tiles"/city/k) == v for k, v in shipped.items())):
+        return old
     with tempfile.TemporaryDirectory() as tmp:
         run = subprocess.run([sys.executable, __file__, "--rebuild", city, id, tmp], capture_output=True, text=True)
         if run.returncode:
@@ -73,7 +80,7 @@ def model(record):
     assert any(f.endswith((f"{id}/model.py", f"{id}/model.json")) for f in opened), doc["id"]
     allowed = re.compile(rf"compiler/[a-z_]+\.py|cities/{city}/city\.json|cities/{city}/source\.json|cities/{city}/landmarks/{id}/(model\.(py|json)|source\.json)")
     names = {m["id"]: m["name"] for m in json.loads((ROOT/"tiles"/city/"city.json").read_text())["landmarks"]}
-    return dict(id=doc["id"], name=names[id], description=doc["description"], checked=doc["checked"], license=doc["license"],
+    return dict(id=doc["id"], audited=date.today().isoformat(), name=names[id], description=doc["description"], checked=doc["checked"], license=doc["license"],
                 sources=doc["sources"], recipe=str(record.with_name(receipt["build"]["recipe"]).relative_to(ROOT)),
                 recipeSha256=sha(record.with_name(receipt["build"]["recipe"])), files=shipped,
                 onDisk=all(sha(ROOT/"tiles"/city/k) == v for k, v in shipped.items()),
@@ -103,10 +110,11 @@ def live(models, cities):
 
 def main():
     records = sorted((ROOT/"cities").glob("*/landmarks/*/source.json"))
-    with ThreadPoolExecutor(6) as pool:
-        models = list(pool.map(model, records))
-    cities = {p.parent.name: json.loads(p.read_text())["datasets"] for p in sorted((ROOT/"cities").glob("*/source.json"))}
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    known = {m["id"]: {"audited": old["date"], **m} for m in old.get("models", [])} if "--changed" in sys.argv else {}
+    with ThreadPoolExecutor(6) as pool:
+        models = list(pool.map(lambda r: model(r, known.get(f"{r.parents[2].name}/{r.parent.name}")), records))
+    cities = {p.parent.name: json.loads(p.read_text())["datasets"] for p in sorted((ROOT/"cities").glob("*/source.json"))}
     doc = dict(date=date.today().isoformat(), models=models, cities=cities,
                live=live(models, cities) if "--live" in sys.argv else old.get("live"))
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False)+"\n")

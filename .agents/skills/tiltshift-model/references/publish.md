@@ -1,67 +1,81 @@
 # Publish a model
 
-A model is live for everyone when three things agree: its folder is on `main`, its tiles are in public storage, and `tiles.json` on `main` names that release. The site then needs one deploy.
+Merging the model's pull request into `main` publishes it. A workflow, `.github/workflows/models.yml`, then uploads the tiles, updates the buildings page and deploys tiltshiftmaps.com. You need permission to merge on GitHub and no other key.
 
-## How a release works
+## 1. Open the pull request
 
-Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.com/p/ID/`, not in Git. A release never changes after it is published. A new one holds only the files that changed and a small set that every map opens first. Its `city.json` says which older release has each of the others. Old releases must stay, because newer ones read from them. Never delete or overwrite anything under `p/`.
-
-## 1. Merge the model
-
-Open a pull request with the object folder alone and get it merged. Read a contributed recipe before running it.
-
-## 2. Upload
-
-You need the AWS CLI and a key for the bucket in the AWS profile `tiltshift-r2`. If it is missing, ask the user to add it themselves. Never ask for a key in chat or print one.
+Commit the object folder alone.
 
 ```sh
-npm run work -- start integration publish-ID --install   # from the base checkout, on current main
-npm run tiles                                            # start from the pinned release
-npm run model -- add CITY ID                             # once for each model
-npm run tiles -- publish --dry-run
+npm run work -- check            # add object/CITY/ID if the branch has another name
+git add cities/CITY/landmarks/ID
+git commit -m "Add NAME"
+git push -u origin HEAD
+gh pr create --fill
 ```
 
-`add` compiles the model into the local tiles and updates that city's manifest, the catalog and the receipt. The dry run checks every source record, then lists what changed. For one model expect `catalog.json`, `CITY/city.json`, one or two `.bkm` files and a `source.json`. If ordinary tiles or other models are listed, stop and find out why.
+Without `gh`, use the GitHub tools the sandbox gives you. Put the four screenshots, compressed sizes, sources and known estimates in the description, or in your reply if you cannot attach images.
 
-After the user agrees, publish.
+The check builds the model on a clean machine, tests every source record and makes the page's portraits. It uses no keys and publishes nothing. To run the same steps yourself, use `npm run release` in a scratch clone, since it also changes shared files that stay out of this pull request.
+
+## 2. Merge
+
+Read the whole diff first. A contributed recipe is code, so never merge one you have not read. Then wait for the check and merge the commit you reviewed.
 
 ```sh
-npm run tiles -- publish
+gh pr checks --watch
+gh pr merge --merge --match-head-commit "$(git rev-parse HEAD)"
 ```
 
-This uploads the files, reads them back from the public address, and updates `tiles.json` last. After an error, run it again. Uploading alone changes nothing for visitors.
+If a check fails, fix the cause in the object folder and push again. Never merge around it.
 
-If someone else published in the meantime, update your branch to `main` and take its `tiles.json`. Then repeat from `npm run tiles`.
+## 3. Watch the release
 
-## 3. Put it in the code
+```sh
+gh run list --workflow models.yml --branch main --limit 1
+gh run watch RUN --exit-status
+```
 
-Commit `tiles.json` alone and open a second pull request. After it merges, everyone gets the model with `npm run tiles`. An app can also read the release directly.
+The run adds one commit to `main` with `tiles.json`, the license record and the portraits, then deploys. It deploys the whole site, so other changes already on `main` go out too. If it fails, read the log, fix the cause and start it again with `gh workflow run models.yml`. It picks up every model that is not yet released, and repeating it is safe. If a key is missing or expired, tell the user which secret below to replace.
+
+## 4. Confirm
+
+Open `https://tiltshiftmaps.com/map?city=CITY&place=ID` in day and night, and find the model on [the buildings page](https://tiltshiftmaps.com/home/license/). A release can take a minute to appear. Report the live link, the pull request and the release ID from `tiles.json`.
+
+Everyone using the code gets the model with `npm run tiles`. An app can also read the release directly, and stays on it until the address changes.
 
 ```js
 createMap({ container: 'map', place: 'ID', tiles: 'https://tiles.tiltshiftmaps.com/p/RELEASE/' })
 ```
 
-An app stays on the release it names until that address changes.
+## How a release works
 
-## 4. Put it on the site
+Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.com/p/ID/`, not in Git. A release never changes after it is published. A new one holds only the files that changed and a small set that every map opens first. Its `city.json` says which older release has each of the others. Old releases must stay, because newer ones read from them. Never delete or overwrite anything under `p/`.
 
-Work from a clean checkout of current `main` with its tiles downloaded.
+## The keys
+
+Three GitHub Actions secrets, set by a maintainer. The build job, which runs recipes, never sees them.
+
+| Secret | Allows |
+|---|---|
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Read and write objects in the `tiltshift-tiles` bucket only |
+| `CLOUDFLARE_API_TOKEN` | Edit Workers in the tiltshift Cloudflare account |
+
+Never ask for a key in chat, print one, or copy one into a sandbox.
+
+## By hand
+
+If GitHub Actions is down, a maintainer with the AWS profile `tiltshift-r2` and the Wrangler profile `tiltshift` can do the same from an up to date integration checkout.
 
 ```sh
 npm run tiles
-npm run site -- serve
+npm run release
+npm run tiles -- publish --dry-run   # expect only this model, its city.json and catalog.json
+npm run tiles -- publish
 ```
 
-Open the printed address at `/map?city=CITY&place=ID`. Check day and night, then a neighboring place and another city. After the user agrees, deploy.
-
-```sh
-npm run site -- deploy
-```
-
-The deploy needs a Wrangler login in the profile `tiltshift`, and refuses to run unless the checkout matches `main` on GitHub. It replaces the whole site, so mention any other changes on `main` that go out with it. Then open the same link on tiltshiftmaps.com. A new release can take a minute to appear.
-
-The [buildings page](https://tiltshiftmaps.com/home/license/) has a portrait and license record for each model. Those files belong to the `website` area. Update them in their own change with `tests/website/audit.py --live`, `tests/website/portraits.mjs ID` and `tests/website/license.mjs`, in that order.
+Merge the changed `tiles.json`, `site/home/license/` and `tests/website/audit.json`, then run `npm run site -- deploy` from a clean, current `main`.
 
 ## Undo
 
-Restore the earlier `tiles.json` through a pull request and deploy again. The old release is still there.
+Removing a model is by hand too. Revert the model's pull request and the release commit together, merge that, and deploy. The old release is still in storage.

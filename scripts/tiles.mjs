@@ -178,9 +178,9 @@ const include=names=>{
   return list.flatMap(n=>['--include',n])
 }
 function aws(args){
-  // The key stays in the AWS profile. This script never reads it.
+  // The key stays in the AWS profile, or in the environment of a workflow.
   const {status,error}=spawnSync('aws',['s3',...args,'--endpoint-url',endpoint,'--only-show-errors'],{stdio:'inherit',
-    env:{AWS_PROFILE:'tiltshift-r2',AWS_EC2_METADATA_DISABLED:'true',...process.env,AWS_REGION:'auto',
+    env:{...process.env.AWS_ACCESS_KEY_ID?{}:{AWS_PROFILE:'tiltshift-r2'},AWS_EC2_METADATA_DISABLED:'true',...process.env,AWS_REGION:'auto',
       AWS_REQUEST_CHECKSUM_CALCULATION:'when_required',AWS_RESPONSE_CHECKSUM_VALIDATION:'when_required'}})
   if(error?.code==='ENOENT')throw Error('Install the AWS CLI to upload. R2 uses the same protocol')
   if(status)throw Error('The upload stopped. Run the command again')
