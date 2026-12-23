@@ -55,6 +55,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       const {server}=await import('./serve.mjs')
       const site=server({site:out}).listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+site.address().port+'/'))
     }
-    if(action==='deploy')run('npx',['wrangler@4.176.0','deploy','--config','hosting/wrangler.jsonc','--profile','tiltshift'])
+    if(action==='deploy')run('npx',['wrangler@4.176.0','deploy','--config','hosting/wrangler.jsonc',
+      // Automation has a token instead of a person's login.
+      ...process.env.CLOUDFLARE_API_TOKEN?[]:['--profile','tiltshift']])
   }catch(error){console.error(error.message);process.exitCode=1}
 }

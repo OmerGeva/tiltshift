@@ -73,4 +73,4 @@ npm run model -- sources
 
 The source check reads JSON without executing recipes. It verifies the record and its match to the city register. Human review establishes what the contributor actually used. Inspect Python recipes and their imports in an isolated environment before running them.
 
-Commit your object folder alone. After it merges, a maintainer puts it in the shared tiles with `npm run model -- add CITY ID` and follows [the publishing steps](../.agents/skills/tiltshift-model/references/publish.md). The compiler writes a copy of each record and the recipe and binary hashes to `tiles/CITY/landmarks/ID/source.json`. Run `npm run model -- sources --release` to check full and overview files against those receipts. These records stay off the rendering path. A developer can invoke `$tiltshift-model` in a compatible agent or share [the skill instructions](../.agents/skills/tiltshift-model/SKILL.md).
+Commit your object folder alone and open a pull request. Its check builds the model on a clean machine. Merging publishes it to tiltshiftmaps.com, as described in [the publishing steps](../.agents/skills/tiltshift-model/references/publish.md).

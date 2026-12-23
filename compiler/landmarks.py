@@ -241,8 +241,19 @@ def one(city, path):
         entry["overview"]=f"landmarks/{id}-small.bkm"
         entry["detail"]=meta.get("detail",65)
     print(f"{id:27} {struct.unpack_from("<I",gzip.decompress(blob),10)[0]:6} tris  {len(blob):7} bytes · far {len(preview):6}")
+    for line in oversize(blob, preview):
+        print(f"Warning: {id} has {line}. Reduce it or say why in source.json's description.")
     write_receipt(path, sources, city.out, entry)
     return entry
+
+
+def oversize(blob, preview):
+    """About nine in ten models shipped in December 2026 were under these."""
+    near, far = (struct.unpack_from("<I", gzip.decompress(data), 10)[0] for data in (blob, preview))
+    sizes = (("triangles up close", near, 20_000),
+             ("triangles at a distance", far, 4_000),
+             ("compressed bytes", len(blob), 17_000))
+    return [f"{n:,} {what}, over {limit:,}" for what, n, limit in sizes if n > limit]
 
 
 def run(city):

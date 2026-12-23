@@ -56,7 +56,7 @@ for(const m of models){
   await mkdir(out+'records/'+city,{recursive:true});
   await writeFile(`${out}records/${city}/${id}.json`,JSON.stringify({
     name,city,height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
-    file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/tiltshift-maps/tiltshift/blob/main/'+m.recipe,checked:audit.date,
+    file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/tiltshift-maps/tiltshift/blob/main/'+m.recipe,checked:m.audited||audit.date,
     data:data.map(s=>{
       const bins=s.dataset==='nyc-footprints'?(s.record.match(bin)||[]):[];
       const d=datasets.find(x=>x.key===s.dataset&&x.city===city);

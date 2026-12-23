@@ -17,6 +17,7 @@ const args=process.argv.slice(3),bucket=process.env.FAKE_BUCKET
 const at=p=>p.startsWith('s3://')?join(bucket,p.replace(/^s3:..[^/]+/,'')):p
 const [from,to]=[at(args[1]),at(args[2])]
 appendFileSync(join(bucket,'log'),JSON.stringify(args)+'\\n')
+appendFileSync(join(bucket,'profiles'),(process.env.AWS_PROFILE||'none')+'\\n')
 if(!args.includes('--recursive'))cpSync(from,to,{recursive:true})
 else for(const e of readdirSync(from,{recursive:true})){
   if(!statSync(join(from,e)).isFile())continue
@@ -145,6 +146,15 @@ test('a failed upload leaves the pinned release alone and can run again',async t
   const log=(await readFile(join(bucket,'log'),'utf8')).trim().split('\n').map(JSON.parse)
   assert.match(log.at(-1)[2],/p\/[a-f0-9]{16}\.json$/,'the list is last and marks a complete release')
   assert.ok(log.filter(a=>!a[1].startsWith('s3://')).every(a=>a.includes('--cache-control')))
+})
+
+test('a key in the environment is used instead of a saved profile',async t=>{
+  const {bucket,call,source}=await setup(t),keys=['AWS_PROFILE','AWS_ACCESS_KEY_ID'],old=keys.map(k=>process.env[k])
+  t.after(()=>keys.forEach((k,i)=>old[i]===undefined?delete process.env[k]:process.env[k]=old[i]))
+  delete process.env.AWS_PROFILE
+  process.env.AWS_ACCESS_KEY_ID='example'
+  await call(source,'publish')
+  assert.deepEqual(new Set((await readFile(join(bucket,'profiles'),'utf8')).trim().split('\n')),new Set(['none']))
 })
 
 test('the site reads whole files from the folder that has them',()=>{

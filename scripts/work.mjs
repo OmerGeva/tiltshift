@@ -25,7 +25,12 @@ const folder=resolve(dirname(main),basename(main)+'-work')
 const opt=process.argv.slice(2)
 const install=opt.includes('--install')
 const [command='list',...args]=opt.filter(v=>v!=='--install')
-const base=()=>rev(process.env.TILTSHIFT_BASE||'main')
+// A sandbox often has only its own branch and the remote's main.
+const base=()=>{
+  if(process.env.TILTSHIFT_BASE)return rev(process.env.TILTSHIFT_BASE)
+  const local=spawnSync('git',['show-ref','--verify','--quiet','refs/heads/main']).status===0
+  return rev(local?'refs/heads/main':'refs/remotes/origin/main')
+}
 
 function changed(from,to,local=false){
   // Treat a rename as edits to both source and destination.
@@ -38,8 +43,8 @@ function changed(from,to,local=false){
   return [...new Set(files)].sort()
 }
 
-function check(branch,local=false){
-  const area=branchArea(branch)
+function check(branch,local=false,area=branchArea(branch)){
+  describe(area)
   const ref='refs/heads/'+branch
   const start=git('merge-base',base(),ref).trim()
   const files=changed(start,ref,local)
@@ -115,12 +120,12 @@ function mainCommand(){
       for(const {branch,path} of trees())if(branch?.startsWith('ts/'))console.log(branch+'  '+path)
       break
     case 'start':return start()
-    case 'check':return check(current,true)
+    case 'check':return check(current,true,args[0])
     case 'combine':return combine()
     case 'owner':
       for(const file of args)console.log(owner(file)+'  '+file)
       break
-    default:throw Error('Use list, status, owner FILE, start AREA TASK, check, or combine NAME BRANCH BRANCH')
+    default:throw Error('Use list, status, owner FILE, start AREA TASK, check [AREA], or combine NAME BRANCH BRANCH')
   }
 }
 try{mainCommand()}catch(error){console.error(error.message);process.exitCode=1}
