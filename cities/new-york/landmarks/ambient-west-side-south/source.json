@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/ambient-west-side-south",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT six-car commuter train based on the West Side Yard miniature. Track center from NYC Railroad Line. Livery, windows, dimensions, depth, motion and stop times are illustrative. Timings are independent of real service.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-rail",
+      "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+      "use": "Local street axis and storage track center at y = 12.6 m from the yard datum.",
+      "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hydc.org/mta-rail-yards",
+      "terms": "reference-only",
+      "use": "Site limits and LIRR storage use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+      "terms": "reference-only",
+      "use": "General layout and open track beds."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+      "terms": "reference-only",
+      "use": "Appearance of parked trains and roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+      "use": "Eleventh Avenue bridge dividing the western and eastern yards."
+    }
+  ]
+}
