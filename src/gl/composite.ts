@@ -1,5 +1,5 @@
 import type {Camera} from '../camera';
-import {field,solid,type Region} from '../catalog';
+import {coverageBand,field,type Region} from '../catalog';
 import type {Compositor} from './scene';
 import {fullScreen} from './shaders';
 import {Program,ImageTarget,texture} from './renderer';
@@ -12,7 +12,7 @@ in vec2 st;
 out vec4 color;
 uniform highp sampler2D image,coverage,ink,zbuf;
 uniform bool drape,hasDepth;
-uniform vec2 clip;
+uniform vec2 clip,band;
 uniform vec3 vertical;
 uniform vec2 span,shift;
 uniform vec4 limits;
@@ -22,7 +22,7 @@ float weight(vec2 xy){
   vec2 uv=(xy-limits.xy)/(limits.zw-limits.xy);
   float mask=texture(coverage,clamp(uv,vec2(0.),vec2(1.))).r;
   vec2 edge=min(uv,1.-uv)*vec2(textureSize(coverage,0));
-  return smoothstep(.04,${solid},mask)*smoothstep(0.,1.,min(edge.x,edge.y));
+  return smoothstep(band.x,band.y,mask)*smoothstep(0.,1.,min(edge.x,edge.y));
 }
 void main(){
   vec2 p=(st-.5)*span-shift;
@@ -113,6 +113,7 @@ export class Composite implements Compositor {
     for(const key of ['right','up','forward'] as const){
       const v=c[key];gl.uniform3f(u[key],v[0]/scale[0],v[1]/scale[1],v[2]);
     }
+    gl.uniform2fv(u.band,coverageBand(c.view.zoom));
     gl.uniform1f(u.opacity,opacity);
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
   }

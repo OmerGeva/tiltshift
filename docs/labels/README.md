@@ -16,7 +16,7 @@ map.tiltshift.setLabels(false)
 map.tiltshift.setLabels(true) // Keeps the policy.
 ```
 
-Use the same options with `tiltshift/instant`, `TiltshiftLayer` or `TiltshiftMap` from `tiltshift/scene`. Changes to the preview's `setLabelOptions` carry over to the host map. Calling `setLabelOptions(options)` replaces the policy. Omit the argument to restore defaults. This controls Tiltshift's 3D captions. MapLibre symbol layers, including the world basemap, retain their own styling and collision rules.
+Use the same options with `tiltshift/instant`, `TiltshiftLayer` or `TiltshiftMap` from `tiltshift/scene`. Changes to the preview's `setLabelOptions` carry over to the host map. Calling `setLabelOptions(options)` replaces the policy. Omit the argument to restore defaults. This controls Tiltshift's 3D captions. The stock map draws world names above the blended ground and reserves space for the city captions in MapLibre's collision layout. A custom style retains its own symbol layers and placement rules.
 
 ## Leave room for a sheet
 

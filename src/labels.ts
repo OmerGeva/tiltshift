@@ -4,7 +4,7 @@ import type {Landmark,Point} from './types';
 import {groundAt} from './terrain';
 import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
-import {face,ramp,roadStart,roadType,street,upright} from './labels/type';
+import {darkLabels,face,labelInk,ramp,roadStart,roadType,street,upright} from './labels/type';
 import {LabelAtlas} from './labels/atlas';
 import {LabelHistory} from './labels/continuity';
 import {offset,RouteLabels} from './labels/route';
@@ -60,6 +60,8 @@ export class Labels {
   // While the map moves, a search for names spreads over several frames. The
   // names it chose last follow the camera in every one of them.
   private held:Placement[]=[];
+  /** The last complete layout, before individual labels fade in. */
+  get placements():readonly Pick<Placement,'key'|'text'|'x'|'y'|'size'|'angle'|'opacity'>[]{return this.held;}
   private work?:Generator<void,Placement[]>;
   private options:LabelOptions={};
   private preferred=new Set<string>();
@@ -177,7 +179,7 @@ export class Labels {
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
     const key=keyFor(a),last=this.active.get(key);
-    let opacity=1,size=14,angle=0,repeat=Infinity;
+    let strength=1,size=14,angle=0,repeat=Infinity;
     if(road){
       const type=roadType(a.rank,zoom);
       if(!type.opacity)return;
@@ -185,27 +187,30 @@ export class Labels {
       if(!Number.isFinite(next[0]))return;
       angle=upright(Math.atan2(next[1]-y,next[0]-x),last?.angle);
       size=type.size;repeat=type.repeat;
-      opacity=type.opacity*(1-ramp(1.16,1.88,depth/c.distance));
+      strength=type.opacity*(1-ramp(1.16,1.88,depth/c.distance));
     }else if(park){
       size=mix(a.rank>=120?14:12,16,ramp(13,18,zoom));
       const start=parkStart(a.rank);
-      opacity=ramp(start,start+1.05,zoom);
+      strength=ramp(start,start+1.05,zoom);
     }else if(district){
       size=mix(11,14,ramp(11,15,zoom));
       const start=a.rank<100?12.35:a.rank<150?11.8:10.25;
-      opacity=(1-ramp(14.25,15.35,zoom))*ramp(start,start+1,zoom);
+      strength=(1-ramp(14.25,15.35,zoom))*ramp(start,start+1,zoom);
     }else{
       size=mix(12,16.2,ramp(12,19.5,zoom));
       const start=modelStart(a,kind);
-      opacity=pinned?1:ramp(start,start+1.2,zoom)*(1-ramp(1.2,2.34,depth/c.distance));
+      strength=pinned?1:ramp(start,start+1.2,zoom)*(1-ramp(1.2,2.34,depth/c.distance));
     }
-    if(opacity<.006)return;
+    // Zoom and perspective choose which names belong in the layout.
+    // Let fade() animate whole labels to the same contrast at rest.
+    // Keep a small hysteresis band during slow pinches.
+    if(strength<(this.incumbents.has(key)?.2:.3))return;
     const {text,width,inkWidth}=this.measure(a);
     const w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
     const padX=Math.abs(w*cos)+Math.abs(h*sin),padY=Math.abs(w*sin)+Math.abs(h*cos);
     const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?20:padY));
-    opacity*=ramp(2,22,edge);
+    const opacity=ramp(2,22,edge);
     if(opacity<.006)return;
     const p:Placement={text,inkWidth,key,anchor:a,x,y,w:w+(road?13:9),h:dot?21:h+(road?11:8),
       c:cos,s:sin,size,opacity,angle,repeat,alpha:last?.alpha??0,
@@ -214,7 +219,7 @@ export class Labels {
     if(p.opacity<.006)return;
     const distance=Math.hypot((x/c.width-.5),y/c.height-.5);
     const base=pinned?0:priority(a,kind,zoom)*clamp(weight,0,2);
-    p.score=base-distance*56+p.opacity*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0)-(a.facade?35:0);
+    p.score=base-distance*56+p.opacity*strength*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0)-(a.facade?35:0);
     list.push(p);
   }
   private *plan(c:Camera,batches:Batch[]):Generator<void,Placement[]>{
@@ -409,7 +414,7 @@ export class Labels {
     // would evict its own text every frame. 2 MiB on a phone, up to 6 MiB.
     this.atlas.limit=Math.max(this.atlas.limit,clamp(Math.ceil(labelLimit(c)*.28),8,24));
     // Drawing the ink of a new name is slow. Bring in a few per frame.
-    const tone=night>.53?'d':'l',until=performance.now()+1.2;
+    const tone=darkLabels(night)?'d':'l',until=performance.now()+1.2;
     let fresh=0;
     for(const p of next.values()){
       if(!p.alpha)continue;
@@ -420,7 +425,7 @@ export class Labels {
     return changing;
   }
   private paint(p:Placement,night:number,opacity:number){
-    const ctx=this.ctx,role=p.anchor.role,road=role===0,dark=night>.53;
+    const ctx=this.ctx,role=p.anchor.role,road=role===0,dark=darkLabels(night);
     ctx.save();
     ctx.globalAlpha=p.alpha*opacity*(road?.96:role===2?.85:1);
     ctx.translate(p.x,p.y);ctx.rotate(p.angle);
@@ -452,10 +457,9 @@ export class Labels {
   private text(ctx:CanvasRenderingContext2D,p:Placement,dark:boolean){
     const role=p.anchor.role,road=role===0,park=role===1;
     ctx.font=face(role);ctx.letterSpacing=spacing(role);
-    ctx.strokeStyle=road?(dark?'#101c37ea':'#445268cb'):dark?'#101b37eb':'#fffffff3';
+    ctx.strokeStyle=(road?labelInk.roadHalo:labelInk.halo)[+dark];
     ctx.lineWidth=road?2.4:3.4;
-    ctx.fillStyle=road?(dark?'#eef3ff':'#fff'):park?(dark?'#acf5cf':'#1b693e'):
-      dark?'#fff5e6':role===2?'#445371':'#23344b';
+    ctx.fillStyle=(road?labelInk.road:park?labelInk.park:role===2?labelInk.district:labelInk.landmark)[+dark];
     ctx.strokeText(p.text,0,0);
     ctx.fillText(p.text,0,0);
   }
