@@ -18836,8 +18836,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/penn-1",
    "audited": "2026-12-23",
+   "id": "new-york/penn-1",
    "name": "Penn 1",
    "description": "Survey geometry establishes the site, setbacks, 12th-13th plant band, two glazed upper floors and separate west/east crown levels. The recessed east well, four-fan bank, west cooling unit and raised penthouse follow city records; minor ducts, dunnage bracing, rails, terrace planting and the coral/ice approximation of color-changing lights are estimated from current views. An original block-letter 1 marks the signs on the east and west ends and near opposite corners of the north and south sides, added at the maintainer's request. No obsolete tall antenna.",
    "checked": "2026-12-23",
@@ -19973,6 +19973,59 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/tavern-on-the-green",
+   "audited": "2026-12-23",
+   "name": "Tavern on the Green",
+   "description": "Original miniature of the former Sheepfold. Simplified the NYC footprint into a pair of angled galleries, round bay and central block, using the reported roof height for the main ridge. Individual slopes and heights, glazing, chimneys, terrace, garden, seating and festoon layout are illustrative estimates.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 996078, BIN 1085773, building 49 in 3/2_7",
+     "use": "Anchor, rotated wing outlines, round bay and 34.86 ft roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.centralparknyc.org/locations/tavern-on-the-green",
+     "terms": "reference-only",
+     "use": "Identity, former Sheepfold and West 67th Street location."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.usmodernist.org/TB/TB-2015-02.pdf#page=24",
+     "terms": "reference-only",
+     "use": "Red brick, steep slate gables, patterned stone trim and chimneys."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.focuslighting.com/tavern-on-the-green",
+     "terms": "reference-only",
+     "use": "Warm radial strings of courtyard lamps and architectural lighting."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.rklastudio.com/projects/tavern-on-the-green.html",
+     "terms": "reference-only",
+     "use": "Courtyard planting, paving, dining tables and glass enclosure."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/tavern-on-the-green/model.py",
+   "recipeSha256": "725956e5a5b29f1d919ca5b01c81d07c396bab2aebe3a9d7c1d5ec636e555196",
+   "files": {
+    "landmarks/tavern-on-the-green.bkm": "20258c047094886229924ec0afe94989a6fb040a7b7b9cad5711a767018bf136",
+    "landmarks/tavern-on-the-green-small.bkm": "5a66109eae26af1d2e536e6bafcd2fe664931b2fdea707f78f3f3dbb55750f78"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/the-ashland",
    "name": "The Ashland",
@@ -20317,6 +20370,59 @@
    "files": {
     "landmarks/the-everly.bkm": "9089bc0a9a82a82693b675a2f7f30a095e150588e1d270fb2d1c2fc007e7b310",
     "landmarks/the-everly-small.bkm": "85c3a35bc6912d1cb6bd4f3e02a8cd179a1361664315556992dad9eb7059aa40"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "new-york/the-met",
+   "name": "The Metropolitan Museum of Art",
+   "description": "Original miniature of The Met Fifth Avenue. Rotated and simplified the NYC footprint including the park projection and end pavilions, using the reported roof height for the main block. Wing heights, galleries, glazing, terrace levels, planting and lighting are artistic estimates. The campus spans 307 metres. Repeated skylights, portico relief and fountain courts add detail beyond the usual single-building size budget.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 120474, BIN 1083810 (tile 3/4_8 building 59)",
+     "use": "Site, orientation, perimeter and 87.77 ft roof datum.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press-releases/the-great-hall-of-the-metropolitan-museum-of-art-2010-general-information",
+     "use": "Limestone and three arches flanked by paired columns."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press",
+     "use": "Facade photograph for the steps and twin fountain arrangement."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/zh/perspectives/opening-of-the-mets-new-david-h-koch-plaza",
+     "use": "Granite, tree allees and shaded seating."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250422/1000-Fifth-Avenue-and-Central-Park.pdf#page=104",
+     "use": "Presence of roof lights, terraces and varied roof volumes only."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/the-met/model.py",
+   "recipeSha256": "6a64a44de1e05dc0539afd71fca7c9ca3fccee55e210db6ae358b8e7dce651d9",
+   "files": {
+    "landmarks/the-met.bkm": "1dca6f79aa26abc5eaf5d5bfe295cdc8fef71a7df479c520e7de581af233105d",
+    "landmarks/the-met-small.bkm": "13df70290e67a036fb48682fe421747afb1c4edd79481bb0c956c88a51731529"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -21527,6 +21633,68 @@
    "files": {
     "landmarks/washington-street.bkm": "b45767770e57769d98986338daa771cfe3119cc2894b48f84d7acd4dbc6b1ded",
     "landmarks/washington-street-small.bkm": "0e3739046679dcdb817f0f593a8f709079b40315f2269aef7bf280c31bae7bb2"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "new-york/west-side-yard",
+   "name": "West Side Yard",
+   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Track centers and termini, orientation and rail mask.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1084717 and 1084715",
+     "use": "Clearance for existing service buildings.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+     "use": "Eleventh Avenue bridge dividing the western and eastern yards."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/west-side-yard/model.py",
+   "recipeSha256": "4adfa6d25ebea1083d4b7afac4a69717d49374cfaf094ad27bcc232e7b5544f6",
+   "files": {
+    "landmarks/west-side-yard.bkm": "53b43538111a5bd7b2282bbf0af3d8850ab4e1791d661a40b4fbc182bfec70f2",
+    "landmarks/west-side-yard-small.bkm": "a598abef399d111e9931867462f5c8ae06b30a3c9583e515da0aba8487057cea"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32593,7 +32761,7 @@
    "audited": "2026-12-23",
    "id": "washington-dc/supreme-court",
    "name": "Supreme Court of the United States",
-   "description": "Supreme Court with a broad west stair and four light courts. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified Corinthian capitals. Judicial figures, pediment sculpture and lettering omitted. Original interpretation with approximate details, colors and lighting.",
+   "description": "Supreme Court with a broad west stair and four light courts. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified Corinthian capitals. Judicial figures, pediment sculpture and lettering omitted. Original interpretation with approximate details, colors and lighting. Roof seams, skylight frames, window divisions, stair returns and bronze detailing are illustrative.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -32622,13 +32790,19 @@
      "url": "https://en.wikipedia.org/wiki/United_States_Supreme_Court_Building",
      "use": "Marble classical temple front, west entrance and the rear facade.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.supremecourt.gov/about/buildingfeatures.aspx",
+     "use": "Sixteen marble columns at the west entrance, two paneled bronze doors, corresponding east pediment and paired bronze flagpole bases.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/supreme-court/model.py",
-   "recipeSha256": "2d4441876aac67b1ad3b623acfc0693971495290e6cf33ea317c69d84e892074",
+   "recipeSha256": "f2332b9427ddde7e82e058825f276dfc6d170aff78333472302080762e6839ab",
    "files": {
-    "landmarks/supreme-court.bkm": "4424416261ae63d7785429dd21798da947e214637b0ca7b25e2aa000bbbdcc95",
-    "landmarks/supreme-court-small.bkm": "3126cef2d92b03b0f0a0bbfca8f6b45beafe4d4c719dc9daebe31dd8ac8f894d"
+    "landmarks/supreme-court.bkm": "4228149dd5c080dc1d4cedfb3c792e6a600aece37ffb2fcef5491fd6e13c1c72",
+    "landmarks/supreme-court-small.bkm": "d527883b07577d2ea1f5e362399534920afb740e8f54dc44095ff2f7e50af3a6"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32636,8 +32810,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/supreme-court.zip",
-    "bytes": 11527,
-    "sha256": "2202a6a94c47169629d025a101673a06ead79302a6c7c8859c84d3fb703fca98"
+    "bytes": 15684,
+    "sha256": "d63a827494bd8077596e20348d29f12ebf8f1a67c08fe0ce3abf05d146997b1f"
    }
   },
   {
@@ -33038,7 +33212,7 @@
    "audited": "2026-12-23",
    "id": "washington-dc/us-capitol",
    "name": "United States Capitol",
-   "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting.",
+   "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting. Close detail exceeds the usual budget to retain the 36-bay drum, stone screens, west terrace arcades and glazed roofs across both wings. Roof divisions, lanterns and masonry spacing are illustrative.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -33133,13 +33307,31 @@
      "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building",
      "use": "751-foot length, 288-foot height from the east front and tiered windows of the dome.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/what-we-do/projects/dome-restoration-project/by-the-numbers",
+     "use": "Cast iron, 36 peristyle windows and columns, gallery and lantern.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-grounds/olmsted-terrace",
+     "use": "Marble terrace walls and four west lanterns.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/history",
+     "use": "Copper roofing on the wings and connecting corridors.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/us-capitol/model.py",
-   "recipeSha256": "a81fa04000f0b09ffaac53026c6ce22e35d1097e56e85538a2eed9b6d62f8cab",
+   "recipeSha256": "eb222e813be2a800d3c829fa7cd6a3bf27d04f32c3b3bf8a9ea463ad461b4d8e",
    "files": {
-    "landmarks/us-capitol.bkm": "483c6eeb05f0c8936754dd047d0194bd8092100907556e791bdb61859d4b8b52",
-    "landmarks/us-capitol-small.bkm": "f90e0c7f14ee64dd23c272fd1c5b6e7e8be27b1e39cbc797374123250ca05869"
+    "landmarks/us-capitol.bkm": "9a78b9d5cfbe8eee43f9390e760a6bc210150654c98032309cb6b0e2d9853cb3",
+    "landmarks/us-capitol-small.bkm": "4c3369ee2df1aa40d28219f7851a77eabecdf519255046bc49357592ee12f0d2"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -33147,8 +33339,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/us-capitol.zip",
-    "bytes": 30456,
-    "sha256": "7f26b501f62c270410d5db4d9dd0b37a13657ac424cb3a40bf2e5e14946af0a9"
+    "bytes": 38323,
+    "sha256": "e891ac412da1ebd6546bfe88a0344763d22630064e413f350c75c257f7a308fd"
    }
   },
   {
@@ -35815,7 +36007,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 212,
+  "cited": 216,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36201,6 +36393,11 @@
     "construction_year": "1973",
     "height_roof": "711"
    },
+   "1083810": {
+    "bin": "1083810",
+    "name": "The Metropolitan Museum",
+    "height_roof": "87.77"
+   },
    "1083837": {
     "bin": "1083837",
     "name": "Belvedere Castle Visitor Center",
@@ -36223,6 +36420,14 @@
     "bin": "1084455",
     "construction_year": "1988",
     "height_roof": "753.42"
+   },
+   "1084715": {
+    "bin": "1084715",
+    "height_roof": "23"
+   },
+   "1084717": {
+    "bin": "1084717",
+    "height_roof": "23"
    },
    "1084771": {
     "bin": "1084771",
@@ -36249,6 +36454,12 @@
     "bin": "1085730",
     "construction_year": "1919",
     "height_roof": "12"
+   },
+   "1085773": {
+    "bin": "1085773",
+    "name": "Tavern on the Green",
+    "construction_year": "1870",
+    "height_roof": "34.86"
    },
    "1085962": {
     "bin": "1085962",

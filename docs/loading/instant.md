@@ -24,8 +24,10 @@ zoomIn.onclick=()=>map.zoomIn()
   next to the preview and shares its downloads.
 - **No preview** below zoom 12, for a custom `style`, or any host
   option the preview does not know. The view must fit inside the survey.
-  A steep named shot can let the farthest tenth of the screen wait for
-  world tiles. Other views near the boundary start with `tiltshift`.
+  A steep named shot with its own camera can let the houses in the top
+  quarter of the screen wait for world tiles. It then hands over once they
+  arrive, or after 2.5 seconds. Other views near the boundary start with
+  `tiltshift`.
   So does a preview that fails.
   `onFirstView` then runs without a controller right before the promise resolves.
 - **Cost.** There are two graphics contexts until the handover, and the complete

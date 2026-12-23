@@ -100,14 +100,10 @@ const lens=(city:CityManifest,view:View,width:number,height:number)=>new Camera(
   {focal:Math.max(1.58*height,.82*width),offset:[0,0],scale:mercator(city,view.center[1])});
 
 /** A view that needs nothing but the city. Near its edge the world shows. */
-function covered(region:Region,view:View,width:number,height:number,landmark:boolean) {
+function covered(region:Region,view:View,width:number,height:number,top=0) {
   if(!(view.zoom>=12&&view.zoom<=21.5&&view.pitch<=70&&view.altitude>=0&&view.altitude<=650))return false;
   const flat={...region,relief:undefined,landmarks:[]} as unknown as CityManifest;
   const c=lens(flat,view,width,height);
-  // A high landmark shot can look over a bay. Allow only the distant
-  // strip under the toolbar to wait for world tiles. Keep the full test
-  // for arbitrary cameras and views that show the city boundary up close.
-  const top=landmark&&view.pitch>=60&&view.zoom>=15 ? .1 : 0;
   const probes:Point[]=[],limit=solidAt(view.zoom);
   for(const x of [0,.5,1])for(const y of [top,.5,1]){
     const p=c.ground([x*width,y*height] as Point);
@@ -133,7 +129,14 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
     const [x,y]=local(r,view.center),[w,s,e,n]=r.bounds;
     return x>w&&x<e&&y>s&&y<n;
   });
-  if(!region||!covered(region,view,box.clientWidth,box.clientHeight,!center&&!!options.place))return;
+  if(!region)return;
+  // A high landmark shot can look over a bay. The city draws the water and
+  // the streets of the far shore. Allow only its houses, in the top quarter
+  // of the picture, to wait for world tiles. Keep the full test for
+  // arbitrary cameras and views that show the city boundary up close.
+  const own=!center&&!!options.place&&[zoom,pitch,options.bearing,options.elevation].every(v=>v===undefined);
+  const {clientWidth:width,clientHeight:height}=box,whole=covered(region,view,width,height);
+  if(!whole&&!(own&&view.pitch>=60&&view.zoom>=15&&covered(region,view,width,height,.28)))return;
 
   const veil=document.createElement('div'),events=new AbortController(),on={signal:events.signal,capture:true};
   // An opaque WebGL canvas is black until the first draw. Keep the
@@ -208,6 +211,13 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   const quiet=async()=>{
     const end=performance.now()+1200;
     while(!closed&&(fingers.size||busy()&&performance.now()<end))await wait(30);
+  };
+
+  // The map leaves the far shore to the world. Keep the preview until it is
+  // there, too. settle() limits the wait.
+  const shore=async(host:Map)=>{
+    if(whole||options.world===false)return;
+    while(!closed&&!(host.getSource('bk-planet')&&host.isSourceLoaded('bk-planet')))await wait(30);
   };
 
   const display={theme:theme??'day',labels:labels!==false,labelOptions};
@@ -323,7 +333,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
         if(able&&!moving&&same(view,current(host))){
           // Let names and late detail settle if nobody is in a hurry.
           const at=last;
-          await Promise.race([(async()=>layer.whenIdle())().catch(()=>wait(2500)),wait(2500),(async()=>{while(last===at&&!closed)await frame();})()]);
+          await Promise.race([(async()=>{await Promise.all([layer.whenIdle(),shore(host)]);})().catch(()=>wait(2500)),wait(2500),(async()=>{while(last===at&&!closed)await frame();})()]);
           if(last===at)break;
         }
         await frame();

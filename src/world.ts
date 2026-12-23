@@ -271,10 +271,10 @@ const buildingZoom:CalculateTileZoomFunction=(zoom,along,height,center)=>{
 /** Only the stock style is managed. Nothing mutates a caller's style. */
 export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string,cover?:string) {
   const layers=planetLayers();
-  // The bundled GPU renderer can tint shaded walls separately. Balance
-  // cool ambient light with the sun so upward-facing roofs stay neutral.
-  // The WebGL host uses one light for both, set in worldStyle.
-  if(layer.backend==='webgpu')map.setLight({
+  // Balance cool ambient light with the sun so upward-facing roofs stay
+  // neutral. Hosts before 6.23 have one light for both, set in worldStyle.
+  const [major,minor]=map.version.split('.').map(Number);
+  if(major>6||major===6&&minor>=23)map.setLight({
     anchor:'map',position:[1.3,308,39],color:'#ffe6ad',intensity:.38,
     'ambient-color':'#d6e3ff','ambient-intensity':.74
   });
