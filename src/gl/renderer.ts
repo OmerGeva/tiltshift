@@ -10,6 +10,7 @@ import type { PageMask } from '../tiles/pages';
 import type { Quality, Vec3, MotionKey } from '../types';
 import { objectMesh } from '../objects';
 import { mirrorPlanes, reflection, type Reflection } from './reflection';
+import { waterRegion } from './water';
 import {lightMatrix,ShadowClock} from './light';
 import { Bloom, bloomShader } from './bloom';
 import { Instances } from './instances';
@@ -584,6 +585,7 @@ export class Renderer implements Scene.Engine {
       gl.uniform3fv(l.sun,this.sun);
       gl.uniform1f(l.night,night);
       gl.uniform1f(l.time,frame.time);
+      gl.uniform4fv(l.waterRegion,waterRegion(c.city));
       gl.uniform4fv(l.bounds,c.city.bounds);
       gl.uniform1f(l.mpp,c.mpp);
       gl.uniform1f(l.cssFocal,c.focal);
