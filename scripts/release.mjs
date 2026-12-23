@@ -1,20 +1,34 @@
 #!/usr/bin/env node
-// Put every new or changed model into the local tiles and the license page.
-// Nothing here is public. The workflow in .github/workflows/models.yml runs
-// this on a pull request, and publishes the result once it is on main.
-// Contributed recipes run here, so never give this script a key.
-import {spawnSync} from 'node:child_process'
+// Take the finished models on this branch live. One command compiles them,
+// uploads the changed tiles, adds them to the license page, merges the pull
+// request, deploys tiltshiftmaps.com and checks the result.
+//   npm run release                 needs the keys in scripts/r2.mjs
+//   npm run release -- --dry-run    stop before anything leaves this computer
+import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
-import {readFile,readdir} from 'node:fs/promises'
+import {readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual} from 'node:util'
 
-const run=(command,...args)=>{
-  const {status,error}=spawnSync(command,args,{stdio:'inherit'})
-  if(error||status)throw error??Error(command+' '+args[0]+' failed')
+const started=Date.now(),dry=process.argv.includes('--dry-run')
+const say=text=>console.log(`\n${String(Math.round((Date.now()-started)/1000)).padStart(3)} s · ${text}`)
+// A recipe is code. It never runs with a key in its environment.
+const bare=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(AWS_|CLOUDFLARE_|GH_|GITHUB_)/.test(k)))
+const run=(env,command,...args)=>new Promise((done,fail)=>{
+  spawn(command,args,{stdio:'inherit',env}).on('error',fail)
+    .on('close',code=>code?fail(Error(`${command} ${args.slice(0,2).join(' ')} failed`)):done())
+})
+const node=(...args)=>run(bare,process.execPath,...args)
+const read=(command,...args)=>{
+  const {status,stdout,stderr,error}=spawnSync(command,args,{encoding:'utf8'})
+  if(error||status)throw error??Error(`${command} ${args.slice(0,2).join(' ')} failed\n${stderr.trim()}`)
+  return stdout.trim()
 }
-const node=(...args)=>run(process.execPath,...args)
+const git=(...args)=>read('git',...args)
 const list=path=>readdir(path).catch(()=>[])
+// What a release changes besides the model folders.
+const shared=['tiles.json','site/home/license','tests/website/audit.json']
+
 /** Published models stay byte for byte as they are. Another computer can round
  * a few coordinates differently, and that is no reason to replace them. */
 async function pending(){
@@ -34,23 +48,107 @@ async function pending(){
   }
   return found
 }
-try{
-  // Start from the pinned release. Everything else counts as a change.
-  node('scripts/tiles.mjs')
-  // Records first, since they need no contributed code.
-  node('scripts/model.mjs','sources')
-  const models=await pending()
-  if(!models.length)console.log('Every model is already in this release')
-  else{
-    console.log('To release: '+models.map(m=>m.join('/')).join(', '))
-    for(const [city,id] of models)node('scripts/model.mjs','add',city,id)
-    node('scripts/model.mjs','sources','--release')
-    run('npm','run','--silent','build')
-    const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
-    run(process.env.PYTHON||(existsSync(venv)?venv:'python3'),'tests/website/audit.py','--live','--changed')
-    node('tests/website/portraits.mjs',...models.map(m=>m[1]))
-    node('tests/website/license.mjs')
-    node('tests/website/proof.mjs')
-    console.log('Ready to publish. The license page and its portraits are part of the change')
+/** Compiled files of a model from another branch would count as part of this
+ * release. They can always be compiled again. */
+async function leftovers(){
+  for(const city of await list('cities'))for(const id of await list(`tiles/${city}/landmarks`)){
+    const at=`tiles/${city}/landmarks/${id}`
+    if(existsSync(at+'/source.json')&&!existsSync(`cities/${city}/landmarks/${id}`))
+      for(const file of [at,at+'.bkm',at+'-small.bkm'])await rm(file,{recursive:true,force:true})
   }
-}catch(error){console.error(error.message);process.exitCode=1}
+}
+/** Bring the branch up to date and make sure it holds model folders only. */
+async function prepare(){
+  const branch=git('branch','--show-current')
+  if(!branch||branch==='main')throw Error('Commit the model on its own branch first')
+  if(git('status','--porcelain'))throw Error('Commit or remove local changes first')
+  read('gh','auth','status')
+  await (await import('./r2.mjs')).ready()
+  git('fetch','--quiet','origin','main')
+  // An earlier try may have left its release here. This one starts over.
+  const base=git('merge-base','HEAD','origin/main')
+  git('restore','--source',base,'--staged','--worktree','--',...shared)
+  if(git('status','--porcelain'))git('commit','--quiet','-m','Start the release again')
+  git('merge','--quiet','--no-edit','origin/main')
+  const other=git('diff','--name-only','origin/main','HEAD').split('\n').filter(f=>f&&!/^cities\/[^/]+\/landmarks\/[^/]+\//.test(f))
+  if(other.length)throw Error('A release holds model folders only. Move these to another pull request:\n'+other.join('\n'))
+  return branch
+}
+async function page(models){
+  await run(bare,'npm','run','--silent','build')
+  const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
+  await Promise.all([
+    run(bare,process.env.PYTHON||(existsSync(venv)?venv:'python3'),'tests/website/audit.py','--live','--changed'),
+    node('tests/website/portraits.mjs',...models.map(m=>m[1]))
+  ])
+  await node('tests/website/license.mjs')
+  await node('tests/website/proof.mjs')
+}
+async function merge(branch,names){
+  git('add','--',...shared)
+  if(git('diff','--cached','--name-only'))git('commit','--quiet','-m','Release '+names)
+  const head=git('rev-parse','HEAD')
+  git('push','--quiet','--set-upstream','origin','HEAD:refs/heads/'+branch)
+  if(!Number(read('gh','pr','list','--head',branch,'--json','number','--jq','length')))
+    read('gh','pr','create','--head',branch,'--base','main','--title','Add '+names,
+      '--body',`Adds ${names}. The model, its sources and all checks were completed before this release.`)
+  // GitHub needs a moment to see a new commit.
+  for(let tries=1;;tries++){
+    try{read('gh','pr','merge',branch,'--merge','--match-head-commit',head);break}
+    catch(error){
+      if(tries===6)throw Error(error.message+'\nIf someone else published first, run this again')
+      await new Promise(done=>setTimeout(done,2000))
+    }
+  }
+}
+async function live(models){
+  const site=(process.env.TILTSHIFT_SITE_URL||'https://tiltshiftmaps.com').replace(/\/$/,''),{id}=JSON.parse(await readFile('tiles.json','utf8'))
+  // The built site has the full tile addresses, so compare with that.
+  const text=path=>fetch(site+path,{cache:'no-store'}).then(r=>r.ok?r.text():'',()=>'')
+  for(let tries=1;;tries++){
+    const [map,...records]=await Promise.all([text('/map'),...models.map(m=>text(`/home/license/records/${m.join('/')}.json`))])
+    const want=await Promise.all(models.map(m=>readFile(`.cache/site/home/license/records/${m.join('/')}.json`,'utf8')))
+    if(map.includes(id)&&records.every((r,i)=>r===want[i]))break
+    if(tries===30)throw Error('The deploy finished, but the site does not show this release yet. Check it by hand')
+    await new Promise(done=>setTimeout(done,2000))
+  }
+  for(const [city,model] of models)console.log(`${site}/map?city=${city}&place=${model}\n${site}/home/license/#${city}/${model}`)
+}
+let prepared=false
+try{
+  const branch=dry?undefined:await prepare()
+  prepared=!dry
+  // Start from the pinned release. Everything else counts as a change.
+  await node('scripts/tiles.mjs')
+  await node('scripts/model.mjs','sources')
+  await leftovers()
+  const models=await pending(),names=models.map(m=>m[1]).join(', ')
+  if(!models.length)throw Error('Every model here is already live')
+  say('Building '+names)
+  for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
+  say(dry?'Making the license page':'Uploading the tiles and making the license page')
+  // The upload is not visible to anyone until tiles.json is on main.
+  const work=await Promise.allSettled([page(models),run(dry?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...dry?['--dry-run']:[])])
+  const failed=work.find(w=>w.status==='rejected')
+  if(failed)throw failed.reason
+  if(dry)say('Ready. Nothing left this computer')
+  else{
+    say('Merging')
+    await merge(branch,names)
+    say('Deploying')
+    git('fetch','--quiet','origin','main')
+    git('checkout','--quiet','--detach','origin/main')
+    try{
+      await run(process.env,process.execPath,'scripts/site.mjs','deploy')
+      await live(models)
+    }finally{git('checkout','--quiet',branch)}
+    say('Live')
+  }
+}catch(error){
+  // Keep what was made so far in a commit. The next try replaces it.
+  if(prepared){
+    git('add','--',...shared)
+    if(git('diff','--cached','--name-only'))git('commit','--quiet','-m','Unfinished release')
+  }
+  console.error('\n'+error.message);process.exitCode=1
+}

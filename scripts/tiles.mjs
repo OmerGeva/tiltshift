@@ -11,6 +11,7 @@ import {existsSync} from 'node:fs'
 import {glob,mkdir,readFile,rename,stat,writeFile} from 'node:fs/promises'
 import {dirname,extname,join,resolve,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {copy,put,ready} from './r2.mjs'
 
 const root=resolve(process.env.TILTSHIFT_OUT||'tiles'),lock='tiles.json'
 const sha=data=>createHash('sha256').update(data).digest('hex')
@@ -150,41 +151,23 @@ async function publish(...flags){
   const pin=JSON.stringify({version:1,id,index:sha(index),files:names.length,
     bytes:names.reduce((sum,n)=>sum+have[n][1],0),url:old?.pin.url??'https://tiles.tiltshiftmaps.com/'},null,2)+'\n'
   if(dry){console.log('Prepared in '+stage+'. Nothing was uploaded');return}
-  const target=`s3://${bucket}/p/`
-  if(same.length)await aws(['cp',target+old.pin.id+'/',target+id+'/','--recursive',
-    '--exclude','*',...include(same)])
-  for(const [type,group] of Map.groupBy(send,kind))
-    await aws(['cp',stage+'/',target+id+'/','--recursive','--exclude','*',...include(group),'--content-type',type,'--cache-control',forever])
+  await ready()
+  const to='p/'+id
+  await pool(same,24,n=>copy(`p/${old.pin.id}/${n}`,to+'/'+n))
+  await pool(send,24,async n=>put(to+'/'+n,await readFile(join(stage,n)),kind(n),forever))
   // Read it all back as a visitor would. The list goes last and marks a
   // complete release, and tiles.json never names an incomplete one.
   const base=(process.env.TILTSHIFT_TILES_URL||JSON.parse(pin).url).replace(/\/?$/,'/')+'p/'
   await pool(own,24,async n=>{
     if(!(await fetched(base+id+'/'+n)).equals(await readFile(join(stage,n))))throw Error('The public copy differs for '+n)
   })
-  await aws(['cp',stage+'.json',target+id+'.json','--content-type','application/json','--cache-control',forever])
+  await put(to+'.json',index,'application/json',forever)
   if(sha(await fetched(base+id+'.json'))!==sha(index))throw Error('The public file list differs')
   await writeFile(lock,pin)
   console.log(`Published and verified ${base}${id}/\nCommit ${lock} with the model. The site shows it after the next deploy`)
 }
 const kind=name=>types[extname(name)]??'application/octet-stream'
 const forever='public, max-age=31536000, immutable'
-const bucket=process.env.TILTSHIFT_BUCKET||'tiltshift-tiles'
-const endpoint=process.env.TILTSHIFT_S3||'https://bdc13f4444d49354abf4a8e14a6b9060.r2.cloudflarestorage.com'
-/** Name whole folders where possible. City names never hold a wildcard. */
-const include=names=>{
-  let list=[...new Set(names.map(n=>n.startsWith('earth/')?'earth/*':n))]
-  // A rebuilt city would not fit on a command line. Its kinds of files do.
-  if(list.length>500)list=[...new Set(list.map(n=>'*'+extname(n)))]
-  return list.flatMap(n=>['--include',n])
-}
-function aws(args){
-  // The key stays in the AWS profile, or in the environment of a workflow.
-  const {status,error}=spawnSync('aws',['s3',...args,'--endpoint-url',endpoint,'--only-show-errors'],{stdio:'inherit',
-    env:{...process.env.AWS_ACCESS_KEY_ID?{}:{AWS_PROFILE:'tiltshift-r2'},AWS_EC2_METADATA_DISABLED:'true',...process.env,AWS_REGION:'auto',
-      AWS_REQUEST_CHECKSUM_CALCULATION:'when_required',AWS_RESPONSE_CHECKSUM_VALIDATION:'when_required'}})
-  if(error?.code==='ENOENT')throw Error('Install the AWS CLI to upload. R2 uses the same protocol')
-  if(status)throw Error('The upload stopped. Run the command again')
-}
 if(import.meta.main??process.argv[1]===fileURLToPath(import.meta.url)){
   const [command='pull',...args]=process.argv.slice(2),run={pull,check,publish}[command]
   try{

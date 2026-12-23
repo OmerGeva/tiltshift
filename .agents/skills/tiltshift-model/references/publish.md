@@ -1,46 +1,31 @@
 # Publish a model
 
-Merging the model's pull request into `main` publishes it. A workflow, `.github/workflows/models.yml`, then uploads the tiles, updates the buildings page and deploys tiltshiftmaps.com. You need permission to merge on GitHub and no other key.
-
-## 1. Open the pull request
-
-Commit the object folder alone.
-
 ```sh
-npm run work -- check            # add object/CITY/ID if the branch has another name
+npm run work -- check                        # add object/CITY/ID if the branch has another name
 git add cities/CITY/landmarks/ID
 git commit -m "Add NAME"
-git push -u origin HEAD
-gh pr create --fill
+npm run release
 ```
 
-Without `gh`, use the GitHub tools the sandbox gives you. Put the four screenshots, compressed sizes, sources and known estimates in the description, or in your reply if you cannot attach images.
+`npm run release` finds every model on the branch that is not live and takes it live. A contributed recipe is code, so read it before you run this.
 
-The check builds the model on a clean machine, tests every source record and makes the page's portraits. It uses no keys and publishes nothing. To run the same steps yourself, use `npm run release` in a scratch clone, since it also changes shared files that stay out of this pull request.
+1. Brings the branch up to date with `main` and refuses anything besides model folders.
+2. Compiles only the new or changed models.
+3. Uploads the changed files while it makes the portraits and license record. Nobody sees an upload until `main` names it.
+4. Pushes, opens a pull request if there is none, and merges it.
+5. Deploys tiltshiftmaps.com, then waits until the live site shows the release. The deploy includes anything else already on `main`.
 
-## 2. Merge
+Afterwards open the printed link and look at the model in day and night. Report the link and the pull request.
 
-Read the whole diff first. A contributed recipe is code, so never merge one you have not read. Then wait for the check and merge the commit you reviewed.
+To try everything without publishing, use `npm run release -- --dry-run` in a scratch clone, since it also changes the shared files.
 
-```sh
-gh pr checks --watch
-gh pr merge --merge --match-head-commit "$(git rev-parse HEAD)"
-```
+## If it stops
 
-If a check fails, fix the cause in the object folder and push again. Never merge around it.
+Fix the cause and run it again. Repeating it is safe.
 
-## 3. Watch the release
-
-```sh
-gh run list --workflow models.yml --branch main --limit 1
-gh run watch RUN --exit-status
-```
-
-The run adds one commit to `main` with `tiles.json`, the license record and the portraits, then deploys. It deploys the whole site, so other changes already on `main` go out too. If it fails, read the log, fix the cause and start it again with `gh workflow run models.yml`. It picks up every model that is not yet released, and repeating it is safe. If a key is missing or expired, tell the user which secret below to replace.
-
-## 4. Confirm
-
-Open `https://tiltshiftmaps.com/map?city=CITY&place=ID` in day and night, and find the model on [the buildings page](https://tiltshiftmaps.com/home/license/). A release can take a minute to appear. Report the live link, the pull request and the release ID from `tiles.json`.
+- **Before "Merging"**, nothing is public.
+- **The merge is refused**: someone else published first. Running it again starts from their release.
+- **The deploy fails after the merge**: the model is on `main` but the site is old. Run `npm run site -- deploy` from a clean, current `main`.
 
 Everyone using the code gets the model with `npm run tiles`. An app can also read the release directly, and stays on it until the address changes.
 
@@ -54,28 +39,18 @@ Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.
 
 ## The keys
 
-Three GitHub Actions secrets, set by a maintainer. The build job, which runs recipes, never sees them.
+**In a sandbox**, one Cloudflare token covers both the upload and the deploy. Set it as `CLOUDFLARE_API_TOKEN`. It is an account API token for the tiltshift account with these permissions:
 
-| Secret | Allows |
+| Permission | For |
 |---|---|
-| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Read and write objects in the `tiltshift-tiles` bucket only |
-| `CLOUDFLARE_API_TOKEN` | Edit Workers in the tiltshift Cloudflare account |
+| Workers R2 Storage Bucket Item Write, on `tiltshift-tiles` only | Uploading tiles |
+| Workers Scripts Write, Account Settings Read | Deploying the site |
+| Workers Routes Write, on tiltshiftmaps.com | Deploying the site |
 
-Never ask for a key in chat, print one, or copy one into a sandbox.
+**On a maintainer's computer**, the AWS profile `tiltshift-r2` and the Wrangler profile `tiltshift` are used instead.
 
-## By hand
-
-If GitHub Actions is down, a maintainer with the AWS profile `tiltshift-r2` and the Wrangler profile `tiltshift` can do the same from an up to date integration checkout.
-
-```sh
-npm run tiles
-npm run release
-npm run tiles -- publish --dry-run   # expect only this model, its city.json and catalog.json
-npm run tiles -- publish
-```
-
-Merge the changed `tiles.json`, `site/home/license/` and `tests/website/audit.json`, then run `npm run site -- deploy` from a clean, current `main`.
+Recipes run without these keys in their environment. Never ask for a key in chat, print one or write one to a file.
 
 ## Undo
 
-Removing a model is by hand too. Revert the model's pull request and the release commit together, merge that, and deploy. The old release is still in storage.
+Removing a model is by hand. Revert the model's pull request, merge that, and run `npm run site -- deploy`. The old release is still in storage.
