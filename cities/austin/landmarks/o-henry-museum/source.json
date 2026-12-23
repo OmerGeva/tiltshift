@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/o-henry-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "A cottage at the East Fifth Street walk in Brush Square. The roof and porch step within the city envelope. The cross gable, spindle profiles, individual windows, colour trim and garden beds are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 568924 (3/0_-1/23)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 203675 · 409 E 5TH ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · local centre -97.73911536, 30.26568098",
+      "use": "The roof is mostly below six metres. The few much higher returns over the east side disagree with the municipal survey and were not used for the ridge.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-trees",
+      "record": "Public tree points within 20 m of the cottage, west of the East Fifth walk and at the east wall",
+      "use": "Check the sightline to the porch and thin the overlapping crowns immediately beside it.",
+      "url": "https://datahub.austintexas.gov/d/wrik-xasw",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 walkway OBJECTID 489808",
+      "use": "Front walk to East Fifth and the north edge of the cottage.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://limbacher-godfrey.com/project/o-henry-house-museum-restoration/",
+      "terms": "reference-only",
+      "use": "The 1886 frame cottage was moved to Brush Square. The Eastlake porch includes turned posts, brackets and cutout balustrades."
+    },
+    {
+      "kind": "reference",
+      "url": "https://travelthruhistory.com/texas-exploring-o-henrys-austin/",
+      "terms": "reference-only",
+      "use": "Cream siding on the cottage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brushsquaremuseums.org/the-museums",
+      "terms": "reference-only",
+      "use": "Mature oaks in Brush Square."
+    }
+  ]
+}
