@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id)
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
-const places={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco'}
+const places={us:'United States','new-york':'New York',boston:'Boston','san-francisco':'San Francisco','washington-dc':'Washington, DC'}
 const name=city=>places[city]||city.replace(/(^|-)(.)/g,(_,a,b)=>(a&&' ')+b.toUpperCase())
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const portrait=b=>`/home/license/portraits/${b.city}/${b.id}-${theme()}.webp`
@@ -29,7 +29,9 @@ for(const d of datasets)d.text=plain([d.name,d.by,d.use,d.license,name(d.city)].
 
 const query=new URLSearchParams(location.search)
 const views=['buildings','data','software']
-let view=views.includes(query.get('view'))?query.get('view'):'buildings',city=query.get('city')||'',found=[],drawn=0
+// The growing gallery would push a direct link to the credit off screen.
+const initialView=location.hash==='#land-cover'?'software':'buildings'
+let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('city')||'',found=[],drawn=0
 $('search').value=query.get('q')||''
 
 const card=b=>`<button type="button" class="card" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></button>`
@@ -50,7 +52,7 @@ function update(){
   const known=[...new Set(all.map(x=>x.city))]
   if(city&&!known.includes(city))city=''
   $('cities').innerHTML=view==='software'?'':['',...known].map(c=>`<button type="button" data-city="${esc(c)}" aria-pressed="${c===city}">${c?esc(name(c)):'All cities'}</button>`).join('')
-  found=city?matched.filter(x=>x.city===city):matched
+  found=city?matched.filter(x=>x.city===city||x.city==='us'):matched
   // An exact start of the name belongs at the top.
   if(words.length)found.sort((a,b)=>plain(b.name).startsWith(words[0])-plain(a.name).startsWith(words[0]))
   drawn=0
@@ -85,17 +87,21 @@ async function open(key){
   const r=await load(`/home/license/records/${key}.json`)
   const map='/map?'+new URLSearchParams({city:b.city,place:b.id,...theme()==='night'?{theme:'night'}:{}})
   const about=[name(b.city),r.built&&'Built '+r.built,r.height+' m tall'].filter(Boolean).join(' · ')
+  const download=r.bundle||r
+  const include=r.bundle?'MIT notice and survey credits':'MIT notice'
   $('record').innerHTML=`<div class="shot"><img src="${esc(portrait(b))}" alt="${esc(b.name)}" width="800" height="960"></div>
   <div class="facts">
     <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <h2 id="sheet-name">${esc(b.name)}</h2><p>${esc(about)}</p>
-    <dl class="grant"><div><dt>License</dt><dd>MIT</dd></div><div><dt>Commercial use</dt><dd>Allowed</dd></div><div><dt>Changes and resale</dt><dd>Allowed</dd></div><div><dt>You include</dt><dd>The MIT notice</dd></div></dl>
-    <div class="actions"><a class="button" href="${esc(map)}">Open in the map</a><a class="button quiet" href="${esc(r.file)}" download>Download, ${size(r.bytes)}</a></div>
+    <dl class="grant"><div><dt>Tiltshift’s work</dt><dd>MIT</dd></div><div><dt>Commercial use</dt><dd>Allowed under MIT</dd></div><div><dt>Include</dt><dd>${include}</dd></div></dl>
+    <p>Data licenses apply separately. Tiltshift cannot grant rights in third-party designs, artwork or trademarks.</p>
+    <div class="actions"><a class="button" href="${esc(map)}">Open in the map</a><a class="button quiet" href="${esc(download.file)}" download>Download${r.bundle?" ZIP":""}, ${size(download.bytes)}</a></div>
+    ${r.bundle?`<p>The ZIP includes both levels of detail, the source record and credits for data adapted from <a class="text" href="https://opendata.dc.gov/">Open Data DC</a> under <a class="text" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Keep the credits and indicate any changes.</p><h3>Model notes</h3><p>${esc(r.description)}</p>`:''}
     <h3>Public records behind it</h3>
-    <ul>${r.data.map(d=>`<li><a href="${esc(d.url)}">${esc(d.name)}</a>, ${esc(d.by)}<small>${esc(d.use)}. <a href="${esc(d.terms)}">${esc(d.license)}</a>.${d.records.map(([t,u])=>` <a href="${esc(u)}">${esc(t)}</a>`).join('')}</small></li>`).join('')}</ul>
+    <ul>${r.data.map(d=>`<li><a href="${esc(d.url)}">${esc(d.name)}</a>, ${esc(d.by)}<small>${esc(d.use.replace(/\.$/,""))}. <a href="${esc(d.terms)}">${esc(d.license)}</a>.${d.records.map(([t,u])=>` <a href="${esc(u)}">${esc(t)}</a>`).join('')}</small></li>`).join('')}</ul>
     ${r.reading.length?`<h3>Research</h3><ul class="reading">${r.reading.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>`:''}
     <h3>Verified build</h3>
-    <ul><li>Rebuilt from its <a href="${esc(r.recipe)}">source code</a> on ${new Date(r.checked+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. The result was identical to this download.<code>SHA-256 ${esc(r.sha256)}</code></li></ul>
+    <ul><li>Rebuilt from its <a href="${esc(r.recipe)}">source code</a> on ${new Date(r.checked+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. The result was identical to the published model.<code>SHA-256 ${esc(r.sha256)}</code>${r.bundle?`<code>ZIP SHA-256 ${esc(r.bundle.sha256)}</code>`:''}</li></ul>
   </div>`
   if(!sheet.open)sheet.showModal()
   history.replaceState(null,'','#'+key)
@@ -107,4 +113,9 @@ sheet.onclose=()=>history.replaceState(null,'',location.pathname+location.search
 addEventListener('hashchange',()=>attempt(location.hash.slice(1)))
 const start=location.hash.slice(1)
 update()
-if(start)attempt(start)
+if(start==='land-cover'){
+  // The web font can reflow the table after the browser follows the fragment.
+  await new Promise(requestAnimationFrame)
+  await document.fonts.ready
+  if(location.hash==='#land-cover')$(start).scrollIntoView({behavior:'instant'})
+}else if(start)attempt(start)

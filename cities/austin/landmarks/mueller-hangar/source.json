@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "austin/mueller-hangar",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The former aircraft hangar is shown open at both ends. The city rectangle determines the bay spacing and the profile follows the older laser sweep. The roof seams, braces, lighting, market tables and footing shapes are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 613860 (3/6_6/33)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 414111 · 4209 AIRPORT BLVD",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433b3 · local centre -97.70724569, 30.29659894",
+      "use": "Classified returns across the curved roof show a ridge about 11.6 m above grade, with slopes steepening near each footing.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 · samples across the 40 m hangar span",
+      "use": "Level the open floor just above the apron.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://ascelibrary.org/doi/book/10.1061/9780784411308",
+      "terms": "reference-only",
+      "use": "Five parallel laminated pine arches, a clear span of 130 feet, hinged construction and buttressed foundations."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=105611#page=40",
+      "terms": "reference-only",
+      "use": "Curved roof and large end openings on the preserved Mueller structure."
+    }
+  ]
+}

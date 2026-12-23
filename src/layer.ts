@@ -1,7 +1,11 @@
-import {sceneScale} from './quality';
+import {compactView,sceneScale} from './quality';
+import {cityCover,coverCredit,coverRoot} from './cover';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
+import {GroundOverlays,range,type PolylineOptions,type Polyline,type AreaOptions,type Area,type Path,type Boundary} from './overlays/ground';
 import {Pointer,type PositionMarkerOptions} from './gl/pointer';
+import type {MarkerStyle} from './gl/pointer/pose';
+import {navigationMesh,type NavigationModel} from './gl/pointer/vehicle';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
 import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
@@ -10,7 +14,9 @@ import {Renderer} from './gl/renderer';
 import type {Batch,Compositor,Engine,PositionModel} from './gl/scene';
 import type {HostFrame,Kit,Composite as WebGPUComposite,Pointer as WebGPUPointer,Renderer as WebGPURenderer} from './gpu';
 import {Labels} from './labels';
-import {pick,zoomAnchor} from './pick';
+import {Card,type Popover,type PopoverOptions,type PopoverTarget} from './overlays/popover';
+import {BuildingPaint,type Building,type BuildingTarget,type Highlight,type HighlightOptions} from './overlays/buildings';
+import {building,pick,zoomAnchor} from './pick';
 import {Stream,traffic} from './stream';
 import {groundAt} from './terrain';
 import {metresPerPixel} from './camera/anchor';
@@ -22,15 +28,20 @@ export interface LayerOptions extends Pick<MapOptions,
   'tiles'|'workerURL'|'quality'|'detailFade'|'sun'|'terrain'|'streetDetail'|'labels'|'labelOptions'|'theme'> {
   id?:string;
   catalog?:Catalog;
+  /** Optional US land color. Pass true for the public Tiltshift release
+   * or a directory URL for your own copy. Omitted by default. */
+  landCover?:boolean|string;
   onError?:(error:Error)=>void;
 }
 export interface MarkerOptions extends PositionMarkerOptions {
   /** Bind a navigation marker to the follower's progress and route heading. */
   follow?:RouteFollower;
+  /** Road-scale artwork. Supplying a model implies kind: 'navigation'. */
+  model?:NavigationModel;
 }
 export interface PositionBinding {
-  /** Update a lane limit or heading availability without rebuilding the mesh. */
-  update(options:Pick<PositionMarkerOptions,'maxWidth'|'showHeading'>):void;
+  /** Swap models in place. Width and heading changes reuse the current mesh. */
+  update(options:Pick<MarkerOptions,'maxWidth'|'showHeading'|'model'>):void;
   /** Release the 3D artwork, leaving the original host marker in place. */
   remove():void;
 }
@@ -68,15 +79,22 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private kit?:Kit;
   private broken=false;
   private surface?:Surface;
+  private ground?:GroundOverlays;
+  private card?:Card;
+  private stopInspect?:()=>void;
+  private buildings=new BuildingPaint(()=>this.invalidate());
   private draped?:{ids:string[];before?:string};
   private anchors?:Anchors;
   private streets=new StreetClearance();
-  private pointer?:{marker:Marker;style:Required<PositionMarkerOptions>;model?:PositionModel;binding:AnchorOptions;
+  private pointer?:{marker:Marker;style:MarkerStyle;model?:PositionModel;binding:AnchorOptions;
     follow?:RouteFollower;limit:number;widening?:boolean;remove:()=>void};
   private stream?:Stream;
   private region?:Region;
   private request?:AbortController;
   private data?:Loaded;
+  private landRoot?:string;
+  private landRequest?:AbortController;
+  private landImage?:ImageBitmap|null;
   private visible:Batch[]=[];
   private camera?:Camera;
   private destination?:View;
@@ -101,6 +119,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     super();
     this.id=options.id??'tiltshift';
     this.root=rootURL(options.tiles);
+    this.landRoot=coverRoot(options.landCover);
     this.theme=options.theme??'day';
     this.night=+(this.theme==='night');
     this.showLabels=options.labels!==false;
@@ -115,6 +134,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   get catalog(){return this.directory;}
   get city(){return this.stream?.city.id;}
+  /** Include this HTML credit if you manage your own attribution control. */
+  get landCoverAttribution(){return this.landRoot&&coverCredit(this.landRoot);}
   /** The graphics API of the host map, once the layer is on it. */
   get backend():'webgl2'|'webgpu'|undefined{return this.map&&(this.device?'webgpu':'webgl2');}
   get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
@@ -161,6 +182,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   private release() {
     this.request?.abort();this.request=undefined;
+    this.landRequest?.abort();this.landRequest=undefined;
+    this.landImage?.close();this.landImage=this.landRoot?null:undefined;
     this.stream?.destroy();this.stream=undefined;
     this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
@@ -222,7 +245,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     canvas.after(this.overlay);
     map.on('move',this.move);map.on('resize',this.move);map.on('moveend',this.finish);
     window.addEventListener('online',this.retry);
-    if(this.draped)this.drape(this.draped.ids,this.draped.before);
+    this.ground?.restore();
+    if(this.draped||this.ground)this.orderGround();
     this.move();
   }
   onRemove(map:Host,gl:GL|null) {
@@ -235,6 +259,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.map=undefined;
     this.pointer?.model?.destroy();
     if(this.pointer)this.pointer.model=undefined;
+    if(!recovering&&map.style)this.surface?.set([],this.id);
     this.surface?.destroy();this.surface=undefined;
     this.release();
     this.renderer?.destroy();this.renderer=undefined;
@@ -249,6 +274,9 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   private dispose=()=>{
     if(this.map){this.detach(this.map,false);return;}
+    this.stopInspect?.();this.closePopover();
+    this.buildings.clear();
+    this.ground?.destroy();this.ground=undefined;
     this.draped=undefined;
     this.pointer?.remove();
     this.anchors?.destroy();this.anchors=undefined;
@@ -314,14 +342,80 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     }
     return this;
   }
-  /** Drape native line, symbol and circle layers in this order. Pass [] to clear. */
-  drape(ids:string|string[],before?:string) {
+  private orderGround=(manual=this.draped)=>{
     const map=this.host();
     this.surface??=new Surface(map,this.id);
+    this.surface.set([...(this.ground?.ids??[]),...(manual?.ids??[])],manual?.before??(map.getLayer('bk-houses')?'bk-houses':this.id));
+    this.invalidate();
+  };
+  /** Drape native layers above SDK areas and routes, in paint order.
+   * Pass [] to clear only the manually draped set. */
+  drape(ids:string|string[],before?:string) {
     const layers=typeof ids==='string'?[ids]:[...ids];
-    this.surface.set(layers,before??(map.getLayer('bk-houses')?'bk-houses':this.id));
+    this.orderGround({ids:layers,before:layers.length?before:undefined});
     this.draped=layers.length?{ids:layers,before}:undefined;
-    this.invalidate();return this;
+    return this;
+  }
+  private drawings(){return this.ground??=new GroundOverlays(this.host(),this.id,this.orderGround,this.buildings);}
+  /** Trace longitude/latitude points on streets, below buildings and trees. */
+  addPolyline(coordinates:Path,options:PolylineOptions={}):Polyline {
+    return this.drawings().polyline(coordinates,options);
+  }
+  /** Drape a translucent polygon on the map. Open rings close automatically. */
+  highlightArea(coordinates:Boundary,options:AreaOptions={}):Area {
+    return this.drawings().area(coordinates,options);
+  }
+  /** Resolve a visible roof or facade at a MapLibre event point or [x,y]. */
+  buildingAt(point:Point|{x:number;y:number}):Building|undefined {
+    if(this.camera&&this.alpha>.45)
+      return building(Array.isArray(point)?point:[point.x,point.y],this.camera,this.labels,this.visible);
+  }
+  /** Tint one building without changing the source data or covering nearby streets. */
+  highlightBuilding(target:BuildingTarget,options:HighlightOptions={}):Highlight {
+    if(Array.isArray(target))throw RangeError('Select a landmark ID or a building from buildingAt');
+    this.checkTarget(target);
+    return this.buildings.select(target,options);
+  }
+  private checkTarget(target:PopoverTarget){
+    const map=this.host();
+    if(typeof target==='string'){
+      if(!target||this.directory&&!this.directory.cities.some(c=>c.places.some(p=>p.id===target)))
+        throw RangeError('Unknown landmark '+target);
+    }else if(!Array.isArray(target)){
+      if(!target||!target.city||!Number.isFinite(target.height)||!Array.isArray(target.center))
+        throw RangeError('Expected a building from buildingAt');
+      range(target.center[0],-180,180,'Longitude');range(target.center[1],-85.051129,85.051129,'Latitude');
+    }
+    return map;
+  }
+  /** Show one card at a time. Replacing or closing it also releases its tint. */
+  popover(target:PopoverTarget,options:PopoverOptions={}):Popover {
+    const map=this.checkTarget(target);
+    const card=new Card(map.getContainer(),target,options,this.buildings,this.invalidate,()=>{
+      if(this.card===card)this.card=undefined;
+    });
+    this.closePopover();
+    return this.card=card;
+  }
+  closePopover(){this.card?.remove();}
+  /** Click or tap to inspect a building, or select empty space to dismiss.
+   * The returned function stops this mode and closes its last card. */
+  inspectBuildings(options:PopoverOptions|((building:Building)=>PopoverOptions|false)={}){
+    const map=this.host();
+    this.stopInspect?.();
+    let card:Popover|undefined;
+    const handler=({point}:{point:{x:number;y:number}})=>{
+      const hit=this.buildingAt(point);
+      if(!hit)return this.closePopover();
+      const style=typeof options==='function'?options(hit):options;
+      if(style)card=this.popover(hit,style);
+    };
+    map.on('click',handler);
+    const stop=()=>{
+      map.off('click',handler);card?.remove();
+      if(this.stopInspect===stop)this.stopInspect=undefined;
+    };
+    return this.stopInspect=stop;
   }
   /** Keep a normal MapLibre Marker synchronized with terrain and visibility.
    * The returned function removes the adjustment and leaves the pin in place. */
@@ -329,16 +423,18 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.anchors??=new Anchors(this.host());
     return this.anchors.add(marker,options);
   }
-  /** Replace one attached MapLibre marker's artwork with a rounded solid.
+  /** Replace one attached MapLibre marker's artwork with a 3D model.
    * Supply a follower or drive the marker via setLngLat and setRotation.
    * Use the returned binding to change width or restore the original marker. */
   positionMarker(marker:Marker,options:MarkerOptions={}):PositionBinding {
-    const {follow,kind=follow?'navigation':'location',size=kind==='navigation'?31:19,maxWidth=4.4,showHeading=kind==='navigation'}=options;
+    const {follow,model,kind=follow||model?'navigation':'location',size=kind==='navigation'?31:19,maxWidth=4.4,showHeading=kind==='navigation'}=options;
     if(follow&&kind!=='navigation')throw RangeError('A route follower needs a navigation marker');
     if(!Number.isFinite(maxWidth)||maxWidth<=0)throw RangeError('Maximum road width must be positive');
     if(!Number.isFinite(size)||size<16||size>96)throw RangeError('Marker size must be 16..96 CSS pixels');
     const map=this.host(),el=marker.getElement();
     if(!map.getContainer().contains(el))throw Error('Add the marker to this map first');
+    if(model!==undefined&&kind!=='navigation')throw RangeError('A model needs a navigation marker');
+    const style:MarkerStyle={kind,size,maxWidth,showHeading,art:navigationMesh(model??'arrow')};
     this.pointer?.remove();
     const binding={occlude:kind==='navigation'};
     // The host rewrites opacity as it tracks the globe's far side. Leave
@@ -357,15 +453,21 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       unanchor();el.style.filter=filter;
       this.map?.triggerRepaint();
     };
-    const style={kind,size,maxWidth,showHeading};
-    const pointer=this.pointer={marker,binding,style,remove,follow,limit:maxWidth};
+    const pointer:NonNullable<typeof this.pointer>={marker,binding,style,remove,follow,limit:maxWidth};
+    this.pointer=pointer;
     follow?.addEventListener('progress',move);
     follow?.addEventListener('destroy',remove);
     move();
     map.triggerRepaint();
-    return {remove,update:({maxWidth=pointer.limit,showHeading=style.showHeading})=>{
-      if(this.pointer!==pointer||maxWidth===pointer.limit&&showHeading===style.showHeading)return;
+    return {remove,update:({maxWidth=pointer.limit,showHeading=style.showHeading,model})=>{
+      if(this.pointer!==pointer||model===undefined&&maxWidth===pointer.limit&&showHeading===style.showHeading)return;
       if(!Number.isFinite(maxWidth)||maxWidth<=0)throw RangeError('Maximum road width must be positive');
+      if(model!==undefined){
+        if(kind!=='navigation')throw RangeError('A model needs a navigation marker');
+        style.art=navigationMesh(model);
+        pointer.model?.destroy();
+        pointer.model=undefined;
+      }
       pointer.limit=maxWidth;
       style.showHeading=showHeading;
       this.map?.triggerRepaint();
@@ -522,6 +624,18 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
     if(!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
+    // Leave the opening requests to the city. The optional texture can
+    // arrive later and never blocks the first frame or map interaction.
+    if(this.landRoot&&!this.landRequest){
+      const {signal}=this.landRequest=new AbortController();
+      const compact=compactView(this.options.quality??'auto',c.width,c.height);
+      cityCover(this.landRoot,this.region!,compact,signal).then(image=>{
+        if(!image)return;
+        if(signal.aborted){image.close();return;}
+        this.landImage=image;
+        this.invalidate();
+      }).catch(error=>{if(!signal.aborted)console.warn('Land cover unavailable',error);});
+    }
     const light=this.lighting;
     if(light) {
       const t=clamp((performance.now()-light.start)/light.duration,0,1);
@@ -533,8 +647,14 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const scale=sceneScale(this.options.quality??'auto',c.width,c.height,w/c.width)*c.width/w;
     const output=this.pass!.target(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
     this.scale=output.w/c.width;
-    const result=this.renderer!.render({camera:c,batches,output,night:this.night,
-      time:this.time,aperture:0,focus:1,sun:this.options.sun});
+    const paintRevision=this.buildings.apply(s,batches);
+    const landCover=this.landImage;
+    this.landImage=undefined;
+    let result;
+    try{
+      result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,night:this.night,
+        time:this.time,aperture:0,focus:1,sun:this.options.sun});
+    }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();
     this.triangles=result.triangles+1;this.calls=result.drawCalls+1;
     this.frames++;
@@ -551,6 +671,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     if(this.alpha&&this.pass&&this.camera)this.pass.draw(this.camera,this.alpha,
       this.surface?.result,this.renderer?.sceneDepth);
     this.anchors?.draw(this.camera,this.visible,this.inside);
+    this.card?.draw(this.alpha>.45?this.camera:undefined,this.visible,this.night>.5);
     const pointer=this.pointer;
     const el=pointer?.marker.getElement();
     if(el&&el.style.visibility!=='hidden'&&!el.classList.contains('maplibregl-marker-covered'))pointer?.model?.draw();

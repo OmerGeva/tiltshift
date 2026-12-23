@@ -1,3 +1,4 @@
+import {playground} from '/home/sdk/playground.js'
 import {TiltshiftMap} from '/tiltshift.js'
 import {aim,createPlanet,locate} from '/home/planet.js'
 
@@ -19,7 +20,7 @@ function paintTheme(){
     a.href=url.href
   })
   document.querySelector('[data-drive]').href='/navigation.html'+(night?'?theme=night':'')
-  if(night)for(const day of document.querySelectorAll('.gallery img:only-of-type')){
+  if(night&&!root.classList.contains('early'))for(const day of document.querySelectorAll('.gallery img:only-of-type')){
     const dark=day.cloneNode()
     dark.className='dark'
     dark.src=day.getAttribute('src').replace('-day','-night')
@@ -38,7 +39,14 @@ paintTheme()
 $('theme').onpointerenter=()=>planet?.load(theme()==='night'?'day':'night').catch(()=>{})
 $('theme').onclick=()=>setTheme(theme()==='night'?'day':'night')
 
-const scrolled=()=>root.classList.toggle('scrolled',scrollY>12)
+// The pictures below wait until the map has opened or somebody scrolls, since
+// browsers fetch them early and they would hold up the opening.
+function showStills(){
+  if(!root.classList.contains('early'))return
+  root.classList.remove('early')
+  paintTheme()
+}
+const scrolled=()=>{if(root.classList.toggle('scrolled',scrollY>12))showStills()}
 addEventListener('scroll',scrolled,{passive:true})
 scrolled()
 
@@ -77,7 +85,9 @@ function embed(node,options,hint){
 const cities={
   'new-york':{name:'New York',at:[-73.99,40.74]},
   boston:{name:'Boston',at:[-71.1,42.35]},
-  'san-francisco':{name:'San Francisco',at:[-122.4,37.79]}
+  'san-francisco':{name:'San Francisco',at:[-122.4,37.79]},
+  austin:{name:'Austin',at:[-97.74035,30.27467]},
+  'washington-dc':{name:'Washington, DC',at:[-77.01,38.89]}
 }
 const tour=[
   ['new-york','flatiron','Flatiron Building'],
@@ -85,15 +95,23 @@ const tour=[
   ['new-york','oculus','The Oculus'],
   ['boston','fenway-park','Fenway Park'],
   ['san-francisco',null,'Financial District'],
+  ['austin','texas-state-capitol','Texas State Capitol'],
+  ['washington-dc','us-capitol','United States Capitol'],
   ['new-york','empire-state','Empire State Building']
 ]
-// San Francisco has streets and buildings, without an authored landmark yet.
+// The Financial District stop is a neighborhood view.
 const downtown={center:[-122.4009,37.7937],zoom:16.05,pitch:58,bearing:-32,altitude:20}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const heroNode=$('hero'),stage=$('stage')
 let stop=0,turn=0
 const hero=embed($('hero-map'),{city:'new-york',place:'flatiron',labels:true,
   ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
+
+// The credit line wraps as the city or viewport changes.
+const credits=$('hero-map').querySelector(':scope > div > div:last-child')
+if(credits)new ResizeObserver(()=>{
+  stage.style.setProperty('--credit-height',credits.offsetHeight+'px')
+}).observe(credits)
 
 const spot=city=>{
   const [lon,lat]=cities[city].at
@@ -123,7 +141,7 @@ $('prev').onclick=()=>visit(-1)
 
 // Opening shot. The globe approaches, a beacon lights New York and the box
 // opens on the ground there. Later city changes turn the globe.
-const planet=createPlanet($('planet'),{theme:theme()})
+const planet=createPlanet($('planet'),{theme:theme()},()=>wake())
 const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2
 const settle=t=>1-(1-t)**4
 const blend=(a,b,t)=>a+(b-a)*t
@@ -172,6 +190,7 @@ function land(){
   opened=true
   root.classList.remove('wait')
   if(!still&&turn===0)hero.ready.then(()=>{if(turn===0)hero.show('flatiron',{duration:3600})}).catch(()=>{})
+  hero.ready.then(()=>hero.whenIdle()).then(showStills,showStills)
 }
 function render(now){
   frame=0
@@ -234,65 +253,7 @@ setTimeout(()=>{begin();if(!opened)setTimeout(land,2600)},3500)
 if(still)land()
 wake()
 
-// Every sample runs the call it shows.
-const other=()=>theme()==='night'?'day':'night'
-const samples={
-  start:{
-    code:()=>`<i>import</i> { TiltshiftMap } <i>from</i> <s>'tiltshift/scene'</s>\n\n<i>const</i> map = <i>new</i> <u>TiltshiftMap</u>({\n  container: <s>'#map'</s>,\n  city: <s>'new-york'</s>,\n  place: <s>'one-world-trade-center'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\n<i>await</i> map.ready`,
-    note:'The city files are static. Any web server can send them.',
-    run:async map=>{
-      if(map.city!=='new-york')await map.setCity('new-york',{place:'one-world-trade-center'})
-      else map.show('one-world-trade-center')
-    }
-  },
-  fly:{
-    code:()=>`map.<u>show</u>(<s>'edge'</s>, { duration: 3000 })`,
-    note:'The camera frames a landmark to fit its container.',
-    run:async map=>{
-      if(map.city!=='new-york')await map.setCity('new-york')
-      map.show('edge',{duration:3000})
-    }
-  },
-  night:{
-    code:next=>`map.<u>setTheme</u>(<s>'${next}'</s>)`,
-    note:'Your interface can change with the map.',
-    run:async(map,next)=>setTheme(next)
-  },
-  libre:{
-    code:()=>`<i>import</i> { createMap } <i>from</i> <s>'tiltshift'</s>\n<i>import</i> <s>'maplibre-gl/dist/maplibre-gl.css'</s>\n\n<i>const</i> map = <i>await</i> <u>createMap</u>({\n  container: <s>'map'</s>,\n  place: <s>'flatiron'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\nmap.tiltshift.<u>setTheme</u>(<s>'night'</s>)`,
-    note:'Use this one for a world map, your own layers and markers. <a href="/world.html?place=flatiron">Open the world map</a>'
-  }
-}
-let sample
-const tabs=[...document.querySelectorAll('[role=tab]')]
-function choose(tab,run=true){
-  const {code,note,run:action}=samples[tab.dataset.run],next=other()
-  for(const t of tabs){t.setAttribute('aria-selected',t===tab);t.tabIndex=t===tab?0:-1}
-  $('snippet').setAttribute('aria-labelledby',tab.id)
-  $('snippet').firstElementChild.innerHTML=code(next)
-  $('note').innerHTML=note
-  if(run&&action)startSample().ready.then(()=>action(sample,next)).catch(error=>console.error(error))
-}
-function startSample(){
-  sample??=embed($('code-map'),{city:'new-york',place:'one-world-trade-center'})
-  return sample
-}
-tabs.forEach((tab,i)=>{
-  tab.onclick=()=>choose(tab)
-  tab.onkeydown=e=>{
-    const to=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:NaN
-    if(Number.isNaN(to))return
-    e.preventDefault()
-    const next=tabs[(to+tabs.length)%tabs.length]
-    next.focus();choose(next)
-  }
-})
-choose(tabs[0],false)
-// The second scene waits until someone is about to see it.
-new IntersectionObserver((entries,watch)=>{
-  if(!entries.some(e=>e.isIntersecting))return
-  watch.disconnect();startSample()
-},{rootMargin:'250px'}).observe($('code-map'))
+playground({theme,setTheme,onReady:layer=>maps.push(layer)})
 
 // The recipe on the page is the file that made the pictures. Each step shows
 // what the build tool drew with the lines up to that point.
@@ -334,6 +295,7 @@ fetch('/home/make/model.py').then(r=>r.ok?r.text():Promise.reject(Error('recipe'
     watch.disconnect();pick(0)
     timer=setInterval(()=>{
       if(touched||chosen===parts.length-1)return clearInterval(timer)
+      if(document.hidden)return
       pick(++chosen)
     },1300)
   },{threshold:.35}).observe(build)

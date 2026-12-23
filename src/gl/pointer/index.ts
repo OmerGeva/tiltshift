@@ -1,7 +1,7 @@
 import {Program,Target,texture} from '../renderer';
 import type {PositionModel} from '../scene';
 import {pointerMesh} from './mesh';
-import {place,tileSide,type Pose,type PositionMarkerOptions,type Scene} from './pose';
+import {drawRange,place,tileSide,type MarkerStyle,type Pose,type PositionMarkerOptions,type Scene} from './pose';
 import {vertex,fragment,blitVS,blitFS} from './shaders';
 
 export type {PositionMarkerOptions};
@@ -26,7 +26,7 @@ export class Pointer implements PositionModel {
    * At overview scale the whole position symbol stays readable. */
   onRoad=false;
 
-  constructor(private gl:GL,private options:Required<PositionMarkerOptions>){
+  constructor(private gl:GL,private options:MarkerStyle){
     this.model=new Program(gl,vertex,fragment);
     this.blit=new Program(gl,blitVS,blitFS);
     const side=tileSide(options.size);
@@ -38,7 +38,7 @@ export class Pointer implements PositionModel {
     this.empty=texture(gl,1,1,gl.R8,gl.NEAREST);
     this.clear=texture(gl,1,1,gl.DEPTH_COMPONENT24,gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
-    const {vertices,indices}=pointerMesh();
+    const {vertices,indices}=options.art??pointerMesh();
     this.count=indices.length;
     this.vao=gl.createVertexArray()!;
     this.vbo=gl.createBuffer()!;
@@ -88,7 +88,8 @@ export class Pointer implements PositionModel {
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.bindVertexArray(this.vao);
-    gl.drawElements(gl.TRIANGLES,this.count,gl.UNSIGNED_SHORT,0);
+    const {first,count}=drawRange(this.options,this.count,onRoad);
+    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,first*2);
     tile.resolve();
   }
 

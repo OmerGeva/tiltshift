@@ -28,6 +28,12 @@ await session(async(browser,_origin,family)=>{
     rules.set(id,rule);
     const page=await browser.newPage({viewport:{width:700,height:700},extraHTTPHeaders:{'x-case':id},...options});
     const errors=watch(page);
+    // Keep the device of a map on WebGPU, so that a test can take it away.
+    await page.addInitScript(()=>{
+      if(!navigator.gpu)return;
+      const request=GPUAdapter.prototype.requestDevice;
+      GPUAdapter.prototype.requestDevice=async function(...args){return window.device=await request.apply(this,args);};
+    });
     if(path)await page.goto(site+path);
     return {page,errors,rule};
   }
@@ -196,7 +202,9 @@ await session(async(browser,_origin,family)=>{
       const lost=await page.evaluate(async()=>{
         const find=()=>document.querySelector('.maplibregl-canvas');
         while(!find())await new Promise(requestAnimationFrame);
-        const early=!window.map?.tiltshift,ext=find().getContext('webgl2').getExtension('WEBGL_lose_context');
+        const early=!window.map?.tiltshift;
+        if(window.device){device.destroy();return early;}
+        const ext=find().getContext('webgl2').getExtension('WEBGL_lose_context');
         ext.loseContext();
         await new Promise(done=>setTimeout(done,300));
         ext.restoreContext();
@@ -205,6 +213,7 @@ await session(async(browser,_origin,family)=>{
       assert.ok(lost,'lost before the handover');
       await taken(page,20000);
       await page.waitForFunction(()=>map.tiltshift.getStats().groundTiles>0);
+      assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgl2');
       assert.equal(await page.locator('.maplibregl-canvas').count(),1);
       await page.close();
     },

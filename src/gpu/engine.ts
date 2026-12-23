@@ -91,6 +91,7 @@ export class Renderer implements Engine {
   private mirror?:Target;
   private empty:GPUTexture;
   private pages?:GPUTexture;
+  private land?:GPUTexture;
   private lastCover?:Uint8Array;
   private shade:GPUTexture;
   private compare:GPUSampler;
@@ -111,7 +112,7 @@ export class Renderer implements Engine {
   private sun:Vec3=[-.517,.403,.755];
   private calls=0;
   private triangles=0;
-  private settled?:{camera:Camera;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
+  private settled?:{camera:Camera;paintRevision?:number;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
   get refining(){return this.history.active||this.shadowClock.late;}
   get sceneDepth(){return this.target?.depth;}
   get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
@@ -167,7 +168,8 @@ export class Renderer implements Engine {
         {binding:0,resource:{buffer:this.views[view].surface.buffer}},{binding:1,resource:{buffer:this.drawBuffer!}},
         {binding:2,resource:(this.pages??this.empty).createView()},{binding:3,resource:shade.createView()},
         {binding:4,resource:this.compare},
-        {binding:5,resource:(mirrored?this.mirror!.color:this.empty).createView()},{binding:6,resource:kit.linear}]});
+        {binding:5,resource:(mirrored?this.mirror!.color:this.empty).createView()},{binding:6,resource:kit.linear},
+        {binding:7,resource:(this.land??this.empty).createView()}]});
       this.groups.set(key,group);
     }
     return group;
@@ -196,6 +198,7 @@ export class Renderer implements Engine {
   private bindMesh(pass:GPURenderPassEncoder,batch:MeshBatch,pipeline:GPURenderPipeline) {
     pass.setPipeline(pipeline);
     pass.setVertexBuffer(0,batch.vertices);
+    if(batch.colors)pass.setVertexBuffer(1,batch.colors);
     pass.setIndexBuffer(batch.indices,batch.format);
   }
   private scene(pass:GPURenderPassEncoder,view:Viewpoint,group:GPUBindGroup,batches:MeshBatch[],c:Camera,
@@ -255,13 +258,26 @@ export class Renderer implements Engine {
   render(frame:Frame) {
     const {camera:c,night}=frame,batches=frame.batches as MeshBatch[];
     const output=frame.output as ImageTarget,{w,h}=output,{encoder}=this.host,{quality}=this;
+    if(frame.landCover!==undefined){
+      this.settled=undefined;
+      this.groups.clear();
+      this.land?.destroy();
+      this.land=undefined;
+      const source=frame.landCover;
+      if(source){
+        const size=[source.width,source.height];
+        this.land=this.device.createTexture({size,format:sceneFormat,
+          usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT});
+        this.device.queue.copyExternalImageToTexture({source},{texture:this.land,premultipliedAlpha:true},size);
+      }
+    }
     this.triangles=this.calls=0;
     const azimuth=(frame.sun?.[0]??-52)*rad,altitude=clamp(frame.sun?.[1]??51,9,89)*rad;
     const cover=batches.find(b=>b.cover)?.cover?.data;
     // Keep colour, depth and lights resident while late detail blends in.
     // Don't resubmit the city for every step of the same transition.
     const cache=this.settled;
-    if(cache?.camera===c&&this.target?.w===w&&this.target.h===h&&
+    if(cache?.camera===c&&cache.paintRevision===frame.paintRevision&&this.target?.w===w&&this.target.h===h&&
       cache.night===night&&cache.time===frame.time&&cache.azimuth===azimuth&&cache.altitude===altitude&&
       cache.ids.length===batches.length&&batches.every((b,i)=>cache.ids[i]===b.id)&&cache.pages===cover){
       this.show(encoder,frame,this.target,output);
@@ -295,7 +311,7 @@ export class Renderer implements Engine {
     const mirror=!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
     const shared={light:this.light,sun:this.sun,night,time:frame.time,bounds:c.city.bounds,mpp:c.mpp,cssFocal:c.focal,
       detail:clamp(1.4-c.mpp*.94,0,1),horizon:sky,haze:c.haze,farEnd:c.shot?.visibility?c.far:0,
-      texel:1/this.resolution,shadows:useShadow,span:this.shadowSpan};
+      texel:1/this.resolution,shadows:useShadow,span:this.shadowSpan,hasCover:!!this.land};
     const phase=night===0?1 as const:night===1&&!useShadow?2 as const:undefined;
     if(mirror){
       const scale=Math.min(quality==='high'?.8:.5,2048/Math.max(w,h));
@@ -329,7 +345,7 @@ export class Renderer implements Engine {
       this.bloom.render(encoder,target.color);
       this.calls+=5;
     }
-    if(!this.shadowClock.late)this.settled={camera:c,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
+    if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
     this.show(encoder,frame,target,output);
     return {drawCalls:this.calls,triangles:this.triangles};
   }
@@ -396,7 +412,7 @@ export class Renderer implements Engine {
   }
   destroy() {
     for(const view of Object.values(this.views))view.destroy();
-    for(const texture of [this.empty,this.pages,this.shade,this.unshaded])texture?.destroy();
+    for(const texture of [this.empty,this.pages,this.land,this.shade,this.unshaded])texture?.destroy();
     this.target?.destroy();this.mirror?.destroy();this.bloom?.destroy();this.ground.destroy();
     this.present.destroy();this.skyUniforms?.destroy();this.drawBuffer?.destroy();
   }

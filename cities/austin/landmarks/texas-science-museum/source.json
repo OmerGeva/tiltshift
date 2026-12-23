@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/texas-science-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The exterior uses the surveyed asymmetric plan and the two measured roof planes. The tall reveals, stepped portal, bronze glazing divisions, stair lengths and planting are interpreted. The animal sculpture, lettering, carved images and exhibitions are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 612504 (3/1_4/36)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 378247 · 2400 TRINITY ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a4 · local centre -97.73233778, 30.28698811",
+      "use": "The main rectangle rises to a 20.4 m roof. The wing facing Trinity Street steps down to approximately 15.2 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLIDs 63945806, 64094761",
+      "use": "Define the rear wing facing the bend in Trinity Street.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sciencemuseum.utexas.edu/about/museum-history/",
+      "terms": "reference-only",
+      "use": "Texas Memorial Museum identity, construction period and Art Deco character."
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.texasarchitects.org/wp-content/uploads/2018/06/Sept-1959.pdf#page=7",
+      "terms": "reference-only",
+      "use": "Symmetric approach to the west, wide steps and three tall frontal window banks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://narmassociation.org/wp-content/uploads/2023/12/NARM-Quarterly-Winter-2023.pdf#page=12",
+      "terms": "reference-only",
+      "use": "Light stone entrance and broad stair."
+    }
+  ]
+}

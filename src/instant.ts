@@ -1,6 +1,6 @@
 import {TiltshiftMap} from './index';
 import {Camera,mercator,spin} from './camera';
-import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
+import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,solidFootprint,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
 import {tileURL} from './tiles/store';
 import {opening} from './opening';
 import {limits,mobile,modelAsset,openingCells,shownModels} from './tiles/spatial';
@@ -33,8 +33,8 @@ export interface InstantOptions extends Options {
 // The preview understands these. A map with any other option starts as usual,
 // so that it never shows a camera or a style the real one would not.
 const known=new Set<string>(['container','tiles','workerURL','quality','detailFade','sun','terrain','streetDetail','labels','labelOptions','theme',
-  'catalog','id','onError','world','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
-  'attributionControl','onFirstView'] satisfies (keyof InstantOptions)[]);
+  'catalog','id','onError','world','landCover','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
+  'attributionControl','renderer','onFirstView'] satisfies (keyof InstantOptions)[]);
 const patience=5000; // milliseconds before MapLibre loads next to a slow preview
 const wait=(ms:number)=>new Promise<void>(done=>setTimeout(done,ms));
 const frame=()=>new Promise<number>(requestAnimationFrame);
@@ -107,11 +107,13 @@ function covered(region:Region,view:View,width:number,height:number,landmark:boo
   // strip under the toolbar to wait for world tiles. Keep the full test
   // for arbitrary cameras and views that show the city boundary up close.
   const top=landmark&&view.pitch>=60&&view.zoom>=15 ? .1 : 0;
+  const probes:Point[]=[],limit=solid+.033;
   for(const x of [0,.5,1])for(const y of [top,.5,1]){
     const p=c.ground([x*width,y*height] as Point);
-    if(!p.every(Number.isFinite)||coverageAt(region,p[0],p[1])<solid+.033)return false;
+    if(!p.every(Number.isFinite)||coverageAt(region,p[0],p[1])<limit)return false;
+    probes.push(p);
   }
-  return true;
+  return solidFootprint(region,[0,2,8,6].map(i=>probes[i]),limit);
 }
 
 type Preview=NonNullable<ReturnType<typeof open>>;

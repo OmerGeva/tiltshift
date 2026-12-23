@@ -9,6 +9,9 @@ export interface Batch extends Pick<Geometry,'clusters'|'groundIndices'|'labels'
   readonly id:number;
   readonly bytes:number;
   readonly count:number;
+  readonly vertexCount:number;
+  /** Optional RGBA8 stream. Unselected tiles never allocate it. */
+  tint(data?:Uint8Array<ArrayBuffer>):void;
   cover?:PageMask;
   landmark?:string;
   motion?:MotionKey[];
@@ -19,6 +22,11 @@ export interface Output {readonly w:number;readonly h:number}
 export interface Frame {
   camera:Camera;
   batches:Batch[];
+  /** Invalidate a settled image when its material overrides change. */
+  paintRevision?:number;
+  /** Replace the projected land texture once, or clear it when changing city.
+   * The caller closes the bitmap after render returns. */
+  landCover?:ImageBitmap|null;
   night:number;
   time:number;
   sun?:Sun;

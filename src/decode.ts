@@ -318,6 +318,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
   const m=new Mesh(terrain,d<=1);
   const ox=(r.i16()+.5)*size, oy=(r.i16()+.5)*size;
   let street:number[]|undefined;
+  const spans:number[]=[];
   if(!overlay)m.ground(ox-size/2,oy-size/2,size);
   const hidden=(x:number,y:number,layer:Mask['layers'][number])=>
     masks.some(mask=>mask.layers.includes(layer) && inside(x,y,mask.ring));
@@ -356,8 +357,10 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
         m.anchor=groundAt(terrain,x,y);
         const page=pageId(x,y);
         const wall=pack(32+type,seed,levels,page), roof=pack(40+type,seed,levels,page);
+        const first=m.vertexCount;
         const storey=Math.max(2.4,Math.min(5,h/(levels||1)));
         for (let i=0;i<count;i++) face(m,r,ox,oy,q,r.u16()*.1,roof,wall,storey);
+        if(d>1&&!overlay&&m.vertexCount>first)spans.push(x,y,seed,m.highest(first),first,m.vertexCount);
         break;
       }
       case 4: {
@@ -413,7 +416,8 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
     if(layer==='overpass')m.labels=m.labels.filter(a=>a.role!==0||!hidden(a.x,a.y,'overpass'));
     if(layer==='outline')m.labels=m.labels.filter(a=>a.role!==0||!hidden(a.x,a.y,'outline'));
   }
-  const mesh=m.finish(d>1&&!overlay?'building':undefined);
+  const mesh=m.finish(d>1&&!overlay?'building':undefined,
+    spans.length&&spans.length<=65535*6?new Float32Array(spans):undefined);
   cluster(mesh,ox-size/2,oy-size/2,size);
   return mesh;
 }
@@ -477,14 +481,14 @@ export function decodeModel(buffer:ArrayBuffer, position:Vec3, terrain?:Relief):
     }
     else if (points[a][2]===points[b][2] && points[b][2]===points[c][2]) {
       m.drape=true;
-      m.face(points[a],points[b],points[c],s&~128);
+      m.face(points[a],points[b],points[c],s);
       m.drape=false;
     } else {
       const at=(i:number):Vec3=>{
         const [x,y,z]=points[i];
         return [x,y,groundAt(terrain,x,y)+z];
       };
-      m.face(at(a),at(b),at(c),s&~128);
+      m.face(at(a),at(b),at(c),s);
     }
   }
   const lights=r.u16();

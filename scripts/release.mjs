@@ -105,10 +105,12 @@ async function live(models){
   const site=(process.env.TILTSHIFT_SITE_URL||'https://tiltshiftmaps.com').replace(/\/$/,''),{id}=JSON.parse(await readFile('tiles.json','utf8'))
   // The built site has the full tile addresses, so compare with that.
   const text=path=>fetch(site+path,{cache:'no-store'}).then(r=>r.ok?r.text():'',()=>'')
+  const code=await readFile('.cache/site/instant/chunk.js','utf8')
   for(let tries=1;;tries++){
-    const [map,...records]=await Promise.all([text('/map'),...models.map(m=>text(`/home/license/records/${m.join('/')}.json`))])
+    // A script comes through hosting/worker.js, unlike the pages.
+    const [map,script,...records]=await Promise.all([text('/map'),text('/instant/chunk.js'),...models.map(m=>text(`/home/license/records/${m.join('/')}.json`))])
     const want=await Promise.all(models.map(m=>readFile(`.cache/site/home/license/records/${m.join('/')}.json`,'utf8')))
-    if(map.includes(id)&&records.every((r,i)=>r===want[i]))break
+    if(map.includes(id)&&script===code&&records.every((r,i)=>r===want[i]))break
     if(tries===30)throw Error('The deploy finished, but the site does not show this release yet. Check it by hand')
     await new Promise(done=>setTimeout(done,2000))
   }

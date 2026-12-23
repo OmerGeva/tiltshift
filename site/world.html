@@ -6,10 +6,7 @@
 <link rel="icon" href="/mark.svg">
 <style>html,body,#map{height:100%;margin:0}body{background:#c8e9f6}</style>
 <div id="map"></div>
-<script>
-// ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
-document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
-</script>
+<script src="./ui/host.js"></script>
 <script>
 if(new URLSearchParams(location.search).has('instant'))document.write('<link rel="modulepreload" href="./instant/instant.js"><link rel="modulepreload" href="./instant/chunk.js">')
 </script>
@@ -26,6 +23,7 @@ const params=new URLSearchParams(location.search)
 const {createMap,loadCatalog}=await import(params.has('instant')?'./instant/instant.js':'./map.js')
 const options={container:'map',renderer:params.get('renderer')||undefined,theme:params.get('theme')||'day',city:params.get('city')||undefined,
   place:params.get('place')||undefined,labels:!params.has('hide'),world:params.has('local')?false:undefined,
+  landCover:params.has('cover')&&!params.has('local'),
   onError:e=>console.error(e.message)}
 if(params.has('view')){
   const [x,y,zoom,pitch=0,bearing=0,elevation=0]=params.get('view').split(',').map(Number)

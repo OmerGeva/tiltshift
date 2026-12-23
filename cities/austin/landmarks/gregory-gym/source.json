@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "austin/gregory-gym",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "An interpretation of the gym and additions within one municipal footprint, including the adjacent outdoor lap lanes over the surveyed water. The two pitches, ridge and main volumes use the laser profile. Entrance ornament, arch spacing, lane dividers, deck and canopy details are estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 656127 (3/1_3/13)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 409060 · 2101 SPEEDWAY",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.73627881, 30.2839823",
+      "use": "The west portal is centred on y 25 m. The gable rises at a 0.4 slope to a narrow raised ridge at about 25 m. Flat south wing about 17 m and a lower pool wing to the east.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 pool 474131",
+      "use": "Position and dimensions of the rectangular outdoor lap pool southeast of the main gym.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLID 63946325",
+      "use": "Identify East 21st Street along the south extension.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/GRE/",
+      "terms": "reference-only",
+      "use": "University building name, Speedway address and date."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/d16a6237-f0ad-43d0-bc4c-6f7626359156/#page=26",
+      "terms": "reference-only",
+      "use": "Warm brick, raised central gable, arched details and monumental approach steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://schooldesigns.com/Projects/university-of-texas-at-austin-gregory-gymnasium/",
+      "terms": "reference-only",
+      "use": "Historic arched windows, gym extension and tall central concourse."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.utrecsports.org/facilities/facility/gregory-gym-aquatic-complex",
+      "terms": "reference-only",
+      "use": "Twelve lanes and 25-yard course length of the outdoor pool."
+    }
+  ]
+}

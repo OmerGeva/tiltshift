@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/atx-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The 2023 site envelope gives the lower decks and the street angle. The completed vertical stack is estimated around the published height. The width of the sloping supports, taper, pool dimensions, balcony placement and upper lounge are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 617589 (3/-1_0/7)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 421911 · 325 W 6TH ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 · TLIDs 63943409 and 63943410",
+      "use": "West and north retail frontages on Guadalupe and Sixth.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://handelarchitects.com/project/atx-tower?pagi=residential-for-sale",
+      "terms": "reference-only",
+      "use": "58 storeys with residential floors above commercial offices."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.handelarchitects.com/project/atx-tower?pagi=residential",
+      "terms": "reference-only",
+      "use": "Terracotta slats at both entrances, perforated parking screen, eleven parking levels and lounge high in the tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://goingup.city/austin/atx-tower/",
+      "terms": "reference-only",
+      "use": "Sloping transfer columns spanning the pool deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/atx-tower-topped-out-a-while-back-whats-atx-tower-were-glad-you-asked/",
+      "terms": "reference-only",
+      "use": "Tapering residential section over the glass offices."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/explore-data?city_id=1510&country_id=&filter_company=&height=&max_year=&min_year=&output=list&region_id=&statuses%5B%5D=COM&statuses%5B%5D=STO&statuses%5B%5D=UC&statuses%5B%5D=UCT&types%5B%5D=building",
+      "terms": "reference-only",
+      "use": "Published tower height of 205.7 m and 58 floors."
+    }
+  ]
+}

@@ -111,6 +111,9 @@ def road(db,line,kind,way,name='',width=0,lanes=0,bridge=False,level=0,one='no',
 
 
 def land(city):
+    if city.id=='austin':
+        # Inland survey. Lakes and the Colorado River follow local terrain.
+        return sh.box(*city.bounds)
     if city.key=='bos':
         coast=[p for p,_ in shape_file(city,'bos-land.geojson',[])]
     else:

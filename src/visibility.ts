@@ -6,6 +6,10 @@ import type {PageMask} from './tiles/pages';
 export interface HeightField {
   x:number; y:number; width:number; height:number; step:number; top:number;
   values:Uint16Array<ArrayBuffer>;
+  /** Detailed survey only. A nonzero cell owns a 1-based record in spans.
+   * Each record holds anchor x/y, seed, highest z and [first,end) vertices. */
+  owners?:Uint16Array<ArrayBuffer>;
+  spans?:Float32Array<ArrayBuffer>;
   cover?:PageMask;
 }
 
@@ -26,7 +30,7 @@ function peaks(g:HeightField) {
   return p;
 }
 
-export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolean):HeightField|undefined {
+export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolean,spans?:Float32Array<ArrayBuffer>):HeightField|undefined {
   const f=new Float32Array(vertices);
   const props=new Uint32Array(vertices);
   let x=Infinity,y=Infinity,r=-Infinity,t=-Infinity,top=-Infinity;
@@ -40,6 +44,11 @@ export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolea
   const step=Math.max(landmark?.55:3.5,Math.max(r-x,t-y)/196);
   const width=1+Math.floor((r-x)/step),height=1+Math.floor((t-y)/step);
   const values=new Uint16Array(width*height);
+  const owners=spans?new Uint16Array(width*height):undefined;
+  // Before spatial sorting, each building occupies a run of vertices.
+  // Wall triangles have zero projected area. Each sampled roof cell
+  // identifies its entire building, including setbacks and courtyards.
+  let record=0;
   for(let k=0;k<indices.length;k+=3) {
     const a=indices[k]*8,b=indices[k+1]*8,c=indices[k+2]*8;
     if((props[a+4]&255)<32)continue;
@@ -48,6 +57,11 @@ export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolea
     const cx=(f[c]-x)/step-.5,cy=(f[c+1]-y)/step-.5;
     const u=bx-ax,v=by-ay,p=cx-ax,q=cy-ay,area=u*q-v*p;
     if(Math.abs(area)<1e-5)continue;
+    let owner=0;
+    if(spans){
+      while(record<spans.length&&indices[k]>=spans[record+5])record+=6;
+      if(record<spans.length&&indices[k]>=spans[record+4])owner=1+record/6;
+    }
     const x0=Math.ceil(Math.min(ax,bx,cx)),x1=Math.floor(Math.max(ax,bx,cx));
     const y0=Math.ceil(Math.min(ay,by,cy)),y1=Math.floor(Math.max(ay,by,cy));
     for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
@@ -56,18 +70,22 @@ export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolea
       if(s<0||t<0||s+t>1)continue;
       const z=f[a+2]+s*(f[b+2]-f[a+2])+t*(f[c+2]-f[a+2]);
       const at=j*width+i;
-      values[at]=Math.max(values[at],Math.round(z*10));
+      const level=Math.round(z*10);
+      if(level>values[at]){
+        values[at]=level;
+        if(owners)owners[at]=owner;
+      }
     }
   }
-  return {x,y,width,height,step,top,values};
+  return {x,y,width,height,step,top,values,owners,spans};
 }
 
 /** Parametric distance of the first non-empty cell on the line of sight.
  * Infinity means no obstruction. Heights are absolute metres. */
-export function hit(g:HeightField,eye:Vec3,end:Vec3,tolerance=.5,offset?:Vec3):number {
+export function hit(g:HeightField,eye:Vec3,end:Vec3,tolerance=.5,offset?:Vec3,cell?:{index:number}):number {
   if(offset){
     const [x,y,z]=offset;
-    return hit(g,[eye[0]-x,eye[1]-y,eye[2]-z],[end[0]-x,end[1]-y,end[2]-z],tolerance);
+    return hit(g,[eye[0]-x,eye[1]-y,eye[2]-z],[end[0]-x,end[1]-y,end[2]-z],tolerance,undefined,cell);
   }
   const dx=end[0]-eye[0],dy=end[1]-eye[1],dz=end[2]-eye[2];
   const x=eye[0]-g.x,y=eye[1]-g.y;
@@ -98,7 +116,10 @@ export function hit(g:HeightField,eye:Vec3,end:Vec3,tolerance=.5,offset?:Vec3):n
       }
     }
     const h=g.values[u+v*g.width];
-    if(h && h*.1>eye[2]+dz*t+tolerance && !g.cover?.replaced(eye[0]+dx*t,eye[1]+dy*t))return t;
+    if(h && h*.1>eye[2]+dz*t+tolerance && !g.cover?.replaced(eye[0]+dx*t,eye[1]+dy*t)){
+      if(cell)cell.index=u+v*g.width;
+      return t;
+    }
   }
   return Infinity;
 }

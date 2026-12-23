@@ -64,11 +64,21 @@ def describe(city, height_source, authority, ref, tile):
                 surveys.append(("nyc-pluto", "BBL "+lot, "Lot class, floors and age where available."))
             if height_source == "survey":
                 surveys.append(("nyc-model", "DOITT "+key, "Matched CityGML roof faces."))
+    elif city == "austin":
+        require(authority and isinstance(ref, int) and ref > 0 and height_source in ("flat", "assumed"),
+                "Expected an Austin Watershed Protection building OBJECTID")
+        surveys.append(("atx-buildings", f"2023 OBJECTID {ref}",
+                        "Municipal outline and MAX_HEIGHT where available, converted from US survey feet."))
     elif city == "boston":
         if authority:
             surveys.append(("bos-3d", "Model_ID "+ref, "Building outline and vertical measurements."))
         else:
             surveys.append(("mass-buildings", "STRUCT_ID "+ref, "Regional outline, excluding archived and restricted rows."))
+    elif city == "washington-dc":
+        require(authority and height_source in ("flat", "assumed"), "Unexpected District building")
+        surveys.append(("dc-footprints", f"OBJECTID {ref}", "2023 roof outline and structure class."))
+        if height_source == "flat":
+            surveys.append(("dc-heights", f"OID_ORIG {ref}", "Median normalized roof elevation in metres."))
     elif city == "san-francisco":
         surveys.append(("sf-footprints", "Filtered row "+ref, "Outline and survey height. Zero-based CSV row in sf16_bldgid order."))
     else:

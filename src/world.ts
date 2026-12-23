@@ -1,6 +1,7 @@
 import type {ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {addSigns} from './signs';
+import {coverCredit,coverIndex,hasCover} from './cover';
 import {rootURL,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
 import type {Theme} from './types';
@@ -9,7 +10,7 @@ import type {Theme} from './types';
  * The default service is external. Set false to use only bundled data. */
 export type WorldSource=string|VectorSourceSpecification|false;
 export const OPENFREEMAP='https://tiles.openfreemap.org/planet';
-const earth='bk-earth',planet='bk-planet',relief='bk-relief';
+const earth='bk-earth',planet='bk-planet',relief='bk-relief',blocks='bk-blocks';
 const reliefURL=(tiles:string|undefined,theme:Theme)=>new URL(rootURL(tiles),document.baseURI).href+'earth/'+theme+'/{z}/{x}/{y}.webp';
 const tone=(day:string,night:string):Expr=>['case',['==',['global-state','bk-night'],true],night,day];
 const land=tone('#f4f1ed','#20283c'),water=tone('#74c6ed','#102842');
@@ -131,15 +132,16 @@ function planetLayers():LayerSpecification[] {
   return [...ground,...edges,...streets,
     {id:'bk-ferry',type:'line',...base('transportation'),minzoom:10,filter:types('ferry'),
       paint:{'line-dasharray':[3,3],'line-width':1.65,'line-opacity':.76,'line-color':tone('#218bb9','#4c94cc')}},
-    {id:'bk-shadow',type:'fill',...base('building'),minzoom:13,
+    {id:'bk-shadow',type:'fill',...base('building'),minzoom:12,
+      filter:['!=',['get','hide_3d'],true],
       paint:{'fill-color':tone('#a09ca7','#070e21'),'fill-translate-anchor':'map',
-        'fill-translate':['interpolate',['exponential',1.85],['zoom'],13,['literal',[.24,.38]],16,['literal',[2,2.7]],20,['literal',[21,25]]],
+        'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2,2.7]],20,['literal',[21,25]]],
         'fill-opacity':.36}},
-    {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:13.25,
+    {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
       filter:['!=',['get','hide_3d'],true],
       paint:{'fill-extrusion-color':['step',floor,tone('#d9d4d0','#2c364f'),11,tone('#e7dbd0','#35405b'),
         18,tone('#e9e3da','#334465'),27,tone('#dbd6d8','#3e4969'),45,tone('#c9d6dd','#394969'),100,tone('#acc7d9','#395276')],
-        'fill-extrusion-height':['interpolate',['linear'],['zoom'],13.25,0,14.7,floor],
+        'fill-extrusion-height':floor,
         'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
         'fill-extrusion-vertical-gradient':true}},
     {id:'bk-waters',type:'symbol',...base('water_name'),minzoom:6,
@@ -187,22 +189,88 @@ function planetLayers():LayerSpecification[] {
   ];
 }
 
+// A coarse test avoids downloading the index elsewhere. The exact sparse
+// rows decide which XYZ tiles can be requested, including wrapped worlds.
+function nearUS(map:Host){
+  const b=map.getBounds();
+  const west=b.getWest(),east=b.getEast()+(b.getEast()<west?360:0);
+  const turn=Math.floor((east+190)/360);
+  return b.getNorth()>=18&&b.getSouth()<=72&&west<=-66+360*turn;
+}
+
+const coverId='bk-land-cover';
 /** Only the stock style is managed. Nothing mutates a caller's style. */
-export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string) {
+export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string,cover?:string) {
   const layers=planetLayers();
-  let live=false,scheduled=false,started=false;
+  let live=false,scheduled=false,started=false,earlyBlocks=false;
   let retireTimer=0,edgeTimer=0,deadline=0;
   const show=(id:string,visible:boolean)=>{
     if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
+  };
+  // OpenFreeMap's first building footprints are in z13. At 12.5 we
+  // can get them with the streets by rounding to the nearest tile zoom.
+  // Keep z14's individual roofs on their normal street-level schedule.
+  const detail=()=>{
+    if(source!==OPENFREEMAP)return;
+    const vectors=map.getSource(planet),zoom=map.getZoom();
+    if(!vectors)return;
+    vectors.roundZoom=zoom>=12.5&&zoom<13;
+    // At 12–12.5 only the buildings need a finer grid. Isolate the
+    // half-size tiles so they can't change line widths or label spacing.
+    const early=live&&zoom>=12&&zoom<12.5;
+    if(earlyBlocks===early)return;
+    earlyBlocks=early;
+    if(early&&!map.getSource(blocks)){
+      map.addSource(blocks,{type:'vector',url:source,minzoom:13,maxzoom:13});
+      map.getSource(blocks)!.tileSize=256;
+    }
+    for(const entry of layers){
+      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building')continue;
+      const id=entry.id+'-blocks';
+      if(early&&!map.getLayer(id))map.addLayer({...entry,id,source:blocks},entry.id);
+      else show(id,early);
+    }
+  };
+  let request:AbortController|undefined;
+  let retryAt=0;
+  const startCover=()=>{
+    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt||!nearUS(map))return;
+    const {signal}=request=new AbortController();
+    coverIndex(cover,signal).then(index=>{
+      if(signal.aborted||!map.getLayer(layer.id))return;
+      if(!map.getSource(coverId))map.addSource(coverId,{
+        type:'raster',tiles:[cover+'{z}/{x}/{y}.png'],tileSize:index.tileSize,
+        minzoom:index.minzoom,maxzoom:index.maxzoom,attribution:coverCredit(cover)
+      });
+      map.getSource<RasterTileSource>(coverId)!.hasTile=tile=>hasCover(index,tile.canonical);
+      // National parks include deserts and bare rock. Their green boundary
+      // fill stays underneath real cover, with water and roads on top.
+      const before=['bk-river',layer.id+'-ink-start',layer.id].find(id=>map.getLayer(id));
+      const night:Expr=['==',['global-state','bk-night'],true];
+      map.addLayer({id:coverId,type:'raster',source:coverId,minzoom:5,
+        layout:{visibility:live?'visible':'none'},
+        paint:{
+          'raster-fade-duration':180,
+          'raster-opacity':['interpolate',['linear'],['zoom'],5,0,6.5,.78,10,.92],
+          'raster-brightness-max':['case',night,.34,1],
+          'raster-hue-rotate':['case',night,44,0]
+        }},before);
+    }).catch(error=>{
+      retryAt=performance.now()+30000;
+      if(!signal.aborted)console.warn('Land cover unavailable',error);
+    }).finally(()=>{request=undefined;});
   };
   const sync=(settled=false)=>{
     scheduled=false;
     if(edgeTimer){clearTimeout(edgeTimer);edgeTimer=0;}
     if(!map.getLayer(layer.id))return;
-    const need=!!source&&!layer.covered&&map.getZoom()>=4.55;
+    const need=!!(source||cover)&&!layer.covered&&map.getZoom()>=4.55;
     if(need&&retireTimer){clearTimeout(retireTimer);retireTimer=0;}
     if(!need)deadline=0;
-    if(need===live)return;
+    if(need===live){
+      if(live)startCover();
+      return;
+    }
     // At steep pitches a few pixels along the horizon can pass in and
     // out of coverage in a single swipe. Keep the bundled map underneath.
     // Start vectors immediately if the opening reaches the inner viewport,
@@ -234,12 +302,14 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
           if(!groundTiles&&!overview){if(pending)queue();return;}
         }else if(map.isMoving()){queue();return;}
         live=false;
+        detail();
         for(const entry of layers)show(entry.id,false);
+        show(coverId,false);
       },800);
       return;
     }
     live=need;
-    if(need&&!map.getSource(planet)){
+    if(need&&source&&!map.getSource(planet)){
       addSigns(map);
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
       const start=layer.id+'-ink-start';
@@ -252,6 +322,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     } else {
       for(const entry of layers)show(entry.id,live&&(entry.type!=='symbol'||labels));
     }
+    detail();
+    if(map.getLayer(coverId))show(coverId,true);
+    else startCover();
   };
   const queue=()=>{if(started&&!scheduled){scheduled=true;queueMicrotask(sync);}};
   const names=(event?:Event)=>{
@@ -268,11 +341,14 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   layer.addEventListener('coverage',queue);
   layer.addEventListener('labels',names);
   layer.addEventListener('theme',recolor);
+  map.on('zoom',detail);
   map.on('move',queue);
   map.on('remove',()=>{
+    request?.abort();
     clearTimeout(edgeTimer);
     clearTimeout(retireTimer);
     map.off('move',queue);
+    map.off('zoom',detail);
     layer.removeEventListener('coverage',queue);
     layer.removeEventListener('labels',names);
     layer.removeEventListener('theme',recolor);

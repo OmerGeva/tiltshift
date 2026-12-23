@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "austin/fairmont-austin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The survey was taken during construction. It supports the relative position of the tower on the base and most of the roof elevations. The finished spire, terrace, facade divisions, pool, ballroom screen and porte cochère are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 718540 (3/0_-2/21)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 261199 · 101 RED RIVER ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3 · local centre -97.73821112, 30.262175",
+      "use": "Elevation profile of the hotel above the north half of the block. Separate the pool deck and ballroom at the south, high machine enclosure and thin spire near the northern edge.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fmsp.com/projects/fairmont-austin/",
+      "terms": "reference-only",
+      "use": "Hotel tower, exterior lighting and public spaces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fairmont-austin.com/content/uploads/2026/08/Fairmont-Austin-Digital-Brochure-2026.pdf#page=15",
+      "terms": "reference-only",
+      "use": "Blue-green skin, rectilinear stepped roof and gold-toned spire."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/explore-data?city_id=1510&country_id=&filter_company=&height=&max_year=&min_year=&output=list&region_id=&statuses%5B%5D=COM&statuses%5B%5D=STO&statuses%5B%5D=UC&statuses%5B%5D=UCT&types%5B%5D=building",
+      "terms": "reference-only",
+      "use": "180 m total height with the spire, which is taller than the municipal roof measurement."
+    }
+  ]
+}

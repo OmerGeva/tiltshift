@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/the-bowie",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The river-facing bar and shorter return are taken from the roof survey. Plant rises above the nominal height as indicated by the laser returns. Pool position, deck furniture, garage screens, cladding and loggia divisions are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 187309 (3/-2_0/8)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 323421 · 311 BOWIE ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.75293483, 30.26915764",
+      "use": "Seven-deck western mass topped around 27 m and an east terrace around 36 m. An L-shaped wing drops to about 105 m at the north. The main roof has a narrow low strip about 121 m high and plant enclosures between 124 and 132 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 · TLID 64010036",
+      "use": "Bowie Street lies along the western facade.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.harveycleary.com/projects/the-bowie/",
+      "terms": "reference-only",
+      "use": "Terraces on 10 and 31, pool on 36, brick, composite panels and street-level fins."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hksinc.com/what-we-do/projects/311-bowie/",
+      "terms": "reference-only",
+      "use": "36-storey tower with seven screened above-ground parking levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/explore-data?city_id=1510&country_id=&filter_company=&height=&max_year=&min_year=&output=list&region_id=&statuses%5B%5D=COM&statuses%5B%5D=STO&statuses%5B%5D=UC&statuses%5B%5D=UCT&types%5B%5D=building",
+      "terms": "reference-only",
+      "use": "128.9 m nominal height and 37 listed floors. The team describes 36 occupied levels."
+    }
+  ]
+}

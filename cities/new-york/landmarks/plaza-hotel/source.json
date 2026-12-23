@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/plaza-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of the Plaza at 768 Fifth Avenue. NYC footprint rotated to the street grid and simplified at the corners. The 279 ft survey height sets the upper envelope including poles. Main roof, courtyard, annex, recessed bays, gables, dormers, trim and lighting are estimates. Eighteen visible stories following the architectural account, with the penthouse simplified into the roof.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 519428, BIN 1035253",
+      "use": "NYC OTI outline, bearing, replacement and 279 ft roof envelope.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012747504",
+      "use": "NYC DCP address and lot check, 19 reported floors including upper levels.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 519428, tile 3/2_5 building 60",
+      "use": "NYC OTI matched roof provenance of the replaced survey building only. No mesh imported.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Plaza_Hotel",
+      "use": "Architectural account of story arrangement, white brick, marble base, domed corners, green tile, porch columns and upper arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_-_Manhattan_-_Plaza_Hotel.jpg",
+      "use": "Twin east gables, projecting cornices and central arches."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_Hotel_May_2010.JPG",
+      "use": "Park elevation roof rhythm and pale masonry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_Hotel_NYC.jpg",
+      "use": "Historical oblique view of turrets, poles and roof returns."
+    }
+  ]
+}

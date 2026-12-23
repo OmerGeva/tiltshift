@@ -29,7 +29,11 @@ await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',exte
 await cp('dist/mesh.bin','dist/instant/mesh.bin');
 await cp('site','dist',{recursive:true});
 // The landing page is the front page. The map is at /map.
-await cp('site/home/index.html','dist/index.html');
+// Its styles travel with it, so the first words need no second request.
+const home=await readFile('site/home/index.html','utf8'),look=await readFile('site/home/home.css','utf8');
+const link='<link rel="stylesheet" href="/home/home.css">';
+if(!home.includes(link)||/<\/style/i.test(look))throw Error('Invalid landing page');
+await writeFile('dist/index.html',home.replace(link,()=>'<style>'+look+'</style>'));
 // The small route entry must work without a map library or a worker.
 await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
 // Only the demo includes the Fifth Avenue sample geography.
@@ -49,6 +53,16 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
 }
 await writeFile('dist/maplibre-license.txt',await mapNotices());
+// The downloadable examples carry their own code and notices. A file://
+// document needs an absolute URL for the same tile release as this build.
+const pin=JSON.parse(await readFile('tiles.json','utf8'));
+const {name,version}=JSON.parse(await readFile('package.json','utf8'));
+const license=(await Promise.all(['LICENSE','NOTICE.md'].map(file=>readFile(file,'utf8')))).join('\n');
+// Fill the code samples before fragment navigation. Inserting a long URL
+// after layout would move the selected topic on narrow screens.
+const release={tiles:new URL('p/'+pin.id+'/',pin.url).href,package:name+'-'+version+'.tgz'};
+await writeFile('dist/home/sdk/release.js','export const release='+JSON.stringify(release)+';\n');
+await writeFile('dist/home/sdk/license.txt',license);
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
 await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
 // The WebGPU build bundles the same packages under the same license texts.
@@ -62,6 +76,15 @@ const open='<script type="module" src="explore.js"></script>';
 if(!page.includes(sheet)||!page.includes(open)||/<\/style/i.test(css))throw Error('Invalid explorer entry');
 await writeFile('dist/map.html',page.replace(sheet,()=>'<style>'+css+'</style>')
   .replace(open,()=>'<script>'+explorer.outputFiles[0].text+'</script>'));
+// Each page picks its MapLibre build before the modules load. Inline, so
+// that a slow link does not wait for one more file.
+const host=await build({...common,entryPoints:['site/ui/host.js'],write:false,supported:{'inline-script':true}});
+for(const name of ['map','navigation','speed','world']){
+  const file='dist/'+name+'.html',html=await readFile(file,'utf8');
+  const tag=/<script src="\.\/ui\/host\.js"( data-preload)?><\/script>/;
+  if(!tag.test(html))throw Error('Missing host choice in '+name);
+  await writeFile(file,html.replace(tag,(_,preload='')=>'<script'+preload+'>'+host.outputFiles[0].text+'</script>'));
+}
 await prepareDelivery();
 const bytes=await readFile('dist/tiltshift.js');
 console.log(`Tiltshift ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);

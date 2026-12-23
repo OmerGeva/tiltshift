@@ -7,8 +7,11 @@ let terrain:Relief|undefined;
 let replaced=new Set<number>();
 interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3 }
 
-const gunzip=(data:BlobPart)=>
-  new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+/** BK03 or BP03, which decode.ts can't read. A model can be a BM03. */
+const packed=(data:ArrayBuffer)=>/^B[KP]03/.test(String.fromCharCode(...new Uint8Array(data.slice(0,4))));
+// Blob.stream() opens a blob:null URL in local-file WebKit workers.
+const gunzip=(data:ArrayBuffer)=>
+  new Response(new Response(data).body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 // TypeScript builds every mesh until the module has loaded. It carries on in
 // an old browser, under a CSP without 'wasm-unsafe-eval' or if the file can't
 // be fetched. The stream says when a download won't hold up the map.
@@ -22,6 +25,7 @@ async function load(url:string) {
   });
   next?.city(terrain,replaced);
   kernel=next;
+  if(next)self.postMessage({ready:true});
 }
 
 // A building or a road can project well beyond the edge of its home tile.
@@ -40,6 +44,12 @@ async function decode(job:Work) {
     let raw=data;
     if (new Uint8Array(raw)[0]===31)raw=await gunzip(raw);
     let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
+    if(!mesh&&!overview&&!position&&packed(raw)){
+      // Damaged on the way, or more than the module can take. The plain copy
+      // of the same tile suits both decoders.
+      self.postMessage({id,plain:true});
+      return;
+    }
     if(!mesh){
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);
@@ -47,6 +57,8 @@ async function decode(job:Work) {
     const transfer=[mesh.vertices,mesh.indices.buffer,...mesh.instances.map(a=>a.buffer)];
     if(mesh.clusters)transfer.push(mesh.clusters.buffer);
     if(mesh.field)transfer.push(mesh.field.values.buffer);
+    if(mesh.field?.owners)transfer.push(mesh.field.owners.buffer);
+    if(mesh.field?.spans)transfer.push(mesh.field.spans.buffer);
     if(mesh.water)transfer.push(mesh.water.buffer);
     if(mesh.wires)transfer.push(mesh.wires.buffer);
     self.postMessage({id,mesh},{transfer});

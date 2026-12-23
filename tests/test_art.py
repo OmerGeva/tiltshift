@@ -80,3 +80,57 @@ class Facades(unittest.TestCase):
             facade(Model(), p, 6, 4, "7799aa", "889999")
         with self.assertRaises(ValueError):
             arcade(Model(), p, 6, "7799aa", "889999", bay=0)
+
+
+class Architecture(unittest.TestCase):
+    def test_stairs_and_dormers_keep_the_main_silhouette(self):
+        from art import Model, rectangle, glass
+        from architecture import bays, mansard, portico
+        from landmarks import encode
+        sizes = []
+        for detail in (False, True):
+            m = Model(detail)
+            wall, trim, panes = "cca477", "ffeecc", glass("505366")
+            plan = rectangle(0, 0, 30, 20)
+            bays(m, plan, 2, 14, wall, trim, [panes,"484852"], floors=3, arch=True, piers=True)
+            portico(m.walls(plan)[0], 15, 2, 16, 6, 8, 6, wall, trim, rise=2, run=4, double=True)
+            mansard(m, 0, 0, 14, 30, 20, 6, "69676b", trim, panes)
+            data, radius, height = encode(m, (1, 0))
+            self.assertAlmostEqual(height, 20)
+            self.assertAlmostEqual(radius, 21.9, delta=.45)
+            sizes.append(len(data))
+        self.assertLess(sizes[0], sizes[1])
+
+    def test_stage_and_stadium_lights(self):
+        from art import Model, lit
+        from architecture import floodlights, marquee, stand
+        from landmarks import encode
+        sizes = []
+        for detail in (False, True):
+            m = Model(detail)
+            front = [(-12,0), (0,3), (12,0)]
+            back = [(-15,8), (0,12), (15,8)]
+            stand(m, front, back, 1, 6, 9, "1f436b")
+            floodlights(m, 0, 12, 6, 10, 9, .3)
+            marquee(m.wall(front[0], front[1]), 6, 3, 8, 2, 1, "dcab9f", lit("fffaaa"), bulbs=7)
+            self.assertEqual(len(m.lights), 9 if detail else 2)
+            data, _, height = encode(m, (1, 0))
+            self.assertAlmostEqual(height, 16.78, delta=.04)
+            sizes.append(len(data))
+        self.assertLess(sizes[0], sizes[1])
+
+    def test_invalid_geometry(self):
+        from art import Model
+        from architecture import bays, mansard, portico, steps, stand
+        m = Model()
+        w = m.wall((0,0),(8,0))
+        with self.assertRaises(ValueError):
+            steps(w, 4, 2, 3, 5, 3, "888888", base=-1)
+        with self.assertRaises(ValueError):
+            portico(w, 4, 2, 8, 2, 6, 1, "454545", "aabbcc")
+        with self.assertRaises(ValueError):
+            bays(m, (0,0,5,5), 4, 4, "eeeedd", "aaa999", "313232")
+        with self.assertRaises(ValueError):
+            mansard(m, 0, 0, 4, 8, 6, 5, "888888", "aaaacc", "331133", inset=3)
+        with self.assertRaises(ValueError):
+            stand(m, [(0,0), (2,0)], [(0,3)], 1, 4, 7, "484848")

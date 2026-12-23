@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/apple-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original glass pavilion and plaza. Estimated centre 16 m out from the GM entrance on the surveyed block axis. Nominal 10 m cube. Recessed upper stair flight, lift, door hardware, fins, seating, tree spacing, fountain sections and lens profiles are schematic. The shallow stepped plaza exaggerates relief to show the stair opening above continuous map terrain. The underground store, branding and artwork are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-roadbed",
+      "record": "source_id 12350000217.0, east curb intersection with line from (-73.972806,40.763774) to (-73.973400,40.764025)",
+      "use": "Constrain plaza depth and estimate setback within the 34.5 m between the GM entrance and Fifth Avenue curb.",
+      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 385142, BIN 1036082, west projection vertices (-73.972892105255,40.763656114675) and (-73.972720112515,40.763891691954)",
+      "use": "Neighboring GM tower only. Its entrance defines the perpendicular plaza axis and setback datum. Its construction year does not apply to the glass pavilion.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.apple.com/newsroom/2019/09/apple-fifth-avenue-the-cube-is-back/",
+      "use": "Circular lift, steel spiral, linear fountains, 28 honey locusts, 18 raised mirrored lenses and 62 flush skylights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bcj.com/projects/retail/apple-store-fifth-avenue-new-york/",
+      "use": "Original 32 foot cube scale and relationship to plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fieldcondition.com/blog/2019/9/8/construction-update-apple-fifth-avenue",
+      "use": "Three full-height glass panels per facade and flanking reflecting pools."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archdaily.com/925305/apple-store-fifth-avenue-foster-plus-partners",
+      "use": "Foster + Partners account of curved reflective seating, stone benches and linear fountains along the two side streets."
+    }
+  ]
+}
