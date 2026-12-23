@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "austin/pfluger-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The length and bends come from the bridge survey, including the north extension. The steel fascia follows the deck around the descending ramp. The two-turn profile, junction widths, support stations, planters and lanterns are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d4, 3097424d2 · local centre -97.75579101, 30.26560667",
+      "use": "2017 profiles at the forks, at 15 m intervals across the water and at eight points on the descending ring confirm deck rise and overlapping paths.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 Bridge OBJECTID 9608",
+      "use": "Outline of the two southern access paths, central deck the street crossing and ring ramp on the north shore.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098, 13 m steps along the bridge from −130 to 130 m",
+      "use": "Bank transition and water level for pier bases.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 · HYDROID 110486153696 and TLID 64016773",
+      "use": "Bank edges and Cesar Chavez Street crossing.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/james-d-pfluger-pedestrian-bridge/",
+      "terms": "reference-only",
+      "use": "The two curves cross on weathering steel girders, with a double helix around a planted core on the north shore."
+    }
+  ]
+}
