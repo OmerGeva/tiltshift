@@ -1,17 +1,24 @@
 """Texas Governor’s Mansion · Austin, Texas."""
-from art import lit_stone, metal, rectangle, standing_seam, warm, window
-from details import hip, sash
+from art import lit_stone, metal, pavers, rectangle, standing_seam, turf, warm, window
+from details import hip, sash, shrub
 
 PLACE = {'name': 'Texas Governor’s Mansion',
  'at': [-97.7431987, 30.2727991],
  'angle': -18.58,
  'group': 'building',
  'order': 17,
- 'view': [5, 0, 5.4, 19.318, 58, -54.42],
+ 'view': [5, 0, 5.4, 19.32, 58, -54.42],
  'detail': 67,
  'replace': [[4.37, 0.61, 3, 3]],
  'anchor': [10, 0, 13.5],
  'clear': [[10, 0, 32, 19]]}
+
+
+def corners(x,y,w,d,k):
+    """Bevel the four corners of a rectangular floor plate."""
+    a,b=w/2,d/2
+    return [(x+u,y+v) for u,v in [(-a+k,-b),(a-k,-b),(a,-b+k),(a,b-k),
+                                   (a-k,b),(-a+k,b),(-a,b-k),(-a,-b+k)]]
 
 
 def build(m):
@@ -21,6 +28,16 @@ def build(m):
     sash=window("374c51")
     shutter=metal("2a463c")
     roof=standing_seam("7f827b")
+    with m.drape():
+        m.cap(corners(6,0,65,36.9,6.1),.093,turf("8fb872"))
+        m.cap(rectangle(30.9,0,17.16,3.71),.178,pavers("d7d2bc"))
+        for s in (-1,1):
+            m.cap(rectangle(8,s*11.53,46.2,1.97),.17,pavers("d6cbb8"))
+            m.cap(rectangle(27.8,s*6.03,1.89,12.07),.18,pavers("d6cbb8"))
+            for i in range(7):
+                if m.detail:
+                    shrub(m,23.17,s*(3.67+i*.93),.14,.84,"4c7144",6)
+            m.tree(32,s*12.68,.15,7.81,"oak")
     # East portico and a lower west wing with an enclosed passage.
     for x,y,w,d,h,r in [(7.92,0,22.14,18.62,10.69,1.72),(-10.62,3.41,14.91,11.57,9.17,1.81),
                         (-20.94,2.44,5.8,5.7,4.18,1.3)]:
