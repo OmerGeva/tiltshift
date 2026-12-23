@@ -1,6 +1,9 @@
 // Fetch while the map modules load. Some browsers download a fetch
 // preload again, even for an identical same-origin request.
 let files,ready
+// The deployed site has copies of the opening files at its own address. They
+// share the connection of the page instead of waiting for the tile host's.
+const {files:near={},host}=typeof __NEAR__==='undefined'?{}:__NEAR__
 // With a preview, the overview can wait until the visible city is complete.
 export function startFiles(city,{view,place,preview,windows,first,world}={}){
   // The page may collect these before the catalog has named a city.
@@ -9,7 +12,7 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
   const start=path=>{
     const controller=new AbortController()
     requests.set(path,controller)
-    const pending=fetch(path,{signal:controller.signal}).then(r=>r.ok?r:undefined,()=>undefined)
+    const pending=fetch(near[path]??path,{signal:controller.signal}).then(r=>r.ok?r:undefined,()=>undefined)
     early.set(path,signal=>{
       if(signal?.aborted)controller.abort()
       else signal?.addEventListener('abort',()=>controller.abort(),{once:true})
@@ -28,6 +31,9 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
       for(const file of home.files)start(file)
     }
   }
+  // The next tiles do come from there. Not every browser follows a
+  // preconnect hint, and a request without a body costs about as little.
+  if(host)fetch(host,{method:'HEAD'}).catch(()=>{})
   let redirected=false
   const directory='/tiles/catalog.json',catalog=start(directory)
   if(city){
