@@ -11351,6 +11351,59 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/401-broadway",
+   "audited": "2026-12-23",
+   "name": "401 Broadway",
+   "description": "Original Art Deco loft model. NYC footprint and PLUTO identify the Walker Street corner. Simplified CityGML terraces and 108.5 m peak including the hip above the nominal 347 ft roof. Floor spacing, tower profile, masonry relief, colors and occupied rooms are estimates.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 536382, BIN 1002310",
+     "use": "L-shaped plan, placement and orientation, 347 ft roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1001940042, 60 Walker Street",
+     "use": "Lot identification and 26 occupied floors.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 536382, New York tile 3/-2_-5 building 173",
+     "use": "Survey roof faces for terrace elevations and tower placement.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_LPC_Tribeca_East1.pdf#page=77",
+     "use": "NYC Landmarks Preservation Commission, Tribeca East report pp. 73–74 and plate P4. Alternate address, paired openings, three and nine bays, entrance, masonry, setbacks and hipped tower."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/401-broadway/model.py",
+   "recipeSha256": "82ce9010028a1bf3d49b399b82c4e215f93d0086a27a3c624470958b07619dc1",
+   "files": {
+    "landmarks/401-broadway.bkm": "a68805cddeea33690f8dd428aa139ededf46112e917149f372a6bbcac7784ffa",
+    "landmarks/401-broadway-small.bkm": "7f666b988b282bce51804ed325a76ef9fb60f85bf9131a78c0f194d4c30080b4"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/416-kent",
    "name": "416 Kent Avenue",
@@ -12911,8 +12964,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/ambient-manhattan-express",
    "audited": "2026-12-23",
+   "id": "new-york/ambient-manhattan-express",
    "name": "Manhattan Bridge subway",
    "description": "Original MIT moving subway car repeated 10 times. Shares the coordinate frame and measured deck profile of the Manhattan Bridge model. Center spacing, speed, livery, endpoint screens and timing are illustrative. Each rigid car follows the grade at its midpoint. No real-time service data.",
    "checked": "2026-12-23",
@@ -13061,8 +13114,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/ambient-williamsburg-express",
    "audited": "2026-12-23",
+   "id": "new-york/ambient-williamsburg-express",
    "name": "Williamsburg Bridge subway",
    "description": "Original MIT moving subway car repeated 8 times. Shares the coordinate frame and measured deck profile of the Williamsburg Bridge model. Center spacing, speed, livery, endpoint screens and timing are illustrative. Each rigid car follows the grade at its midpoint. No real-time service data.",
    "checked": "2026-12-23",
@@ -16915,8 +16968,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/manhattan-bridge",
    "audited": "2026-12-23",
+   "id": "new-york/manhattan-bridge",
    "name": "Manhattan Bridge",
    "description": "An original double-deck suspension model with cable saddles, arched latticework, a pair of rail tracks on each side, and simplified approaches. The river axis uses the lower tower steel and the Canal Street portal. The steel heights and roadway crown follow the point cloud. Light details are illustrative. The separately animated train passes behind illustrative approach screens that conceal the loop reset. The full-length viaducts, twin towers, cables and latticework exceed the single-building size guidelines in both detail levels.",
    "checked": "2026-12-23",
@@ -22077,8 +22130,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/williamsburg-bridge",
    "audited": "2026-12-23",
+   "id": "new-york/williamsburg-bridge",
    "name": "Williamsburg Bridge",
    "description": "Original suspension span with open steelwork, elevated cycle and foot paths, a central track pair and central rail corridor. Public street centerlines set out the split paths. Deck grades and cable curves interpolate between measured points. The separately animated train passes behind illustrative approach screens that conceal the loop reset. The full-length viaducts, twin towers, cables and latticework exceed the single-building size guidelines in both detail levels.",
    "checked": "2026-12-23",
@@ -36459,7 +36512,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 235,
+  "cited": 236,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36569,6 +36622,11 @@
     "bin": "1001677",
     "construction_year": "1933",
     "height_roof": "544.33794801"
+   },
+   "1002310": {
+    "bin": "1002310",
+    "construction_year": "1930",
+    "height_roof": "347"
    },
    "1012203": {
     "bin": "1012203",
