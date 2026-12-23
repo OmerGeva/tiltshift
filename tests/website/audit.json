@@ -3886,18 +3886,18 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/4-times-square",
+   "audited": "2026-12-23",
    "name": "4 Times Square",
-   "description": "The roof survey guides the tower shoulders, central core and roof levels. The mast reaches the published tip height. Structural lattice, screen gradients and individual spandrels are illustrative. No logos or commercial artwork.",
-   "checked": "2026-12-22",
+   "description": "CityGML roof planes and municipal footprints establish the cylindrical Broadway-and-43rd corner drum (47.4 m), curved Broadway-and-42nd podium (39.4 m), 43rd Street podium (43.4 m), stepped north and west curtain-wall tiers (76.0, 80.7 and 116.3 m), pale stone southeast shoulder (158.3 m), rounded southwest glass tower shaft (197.5 m), four-drum mechanical crown with cantilevered blank sign armatures (215.2 m), 45-degree portal frame (247.2 m) and tiered broadcast mast to the 340.7 m tip. Mullion spacing, abstract display bands and night lighting are illustrative, with no logos or commercial lettering.",
+   "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
     {
      "kind": "data",
      "dataset": "nyc-footprints",
      "record": "DOITT 895105, BIN 1085682, nyc-buildings-000.csv line 41299",
-     "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 224.64 m.",
+     "use": "Position, bearing, street-level plan with curved northwest and southwest corners, replacement centroid and 224.64 m survey roof height.",
      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -3906,7 +3906,7 @@
      "kind": "data",
      "dataset": "nyc-model",
      "record": "DOITT 895105, 32 matched roof planes",
-     "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+     "use": "Setback elevations (39.4, 43.4, 47.4, 76.0, 80.7, 116.3, 158.3 and 197.5 m), curved southwest shaft corner, crown drums and sign-frame projections (215.2 m), 45-degree portal frame (247.2 m) and mast platforms (259.9, 275.1, 290.6, 305.2 and 328.8 m).",
      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -3915,8 +3915,17 @@
      "kind": "data",
      "dataset": "nyc-pluto",
      "record": "BBL 1009950005",
-     "use": "Check the building identity against the lot address (1472 BROADWAY).",
+     "use": "Confirm 1472 Broadway / 151 West 42nd Street lot dimensions (208.46 by 256.27 ft), 51 total stories and 2016 alteration year.",
      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-cooling",
+     "record": "BIN 1085682, source IDs 1212001312, 1212001314 and 1212001315",
+     "use": "Positions of the three rooftop cooling units flanking the central penthouse on the 215.2 m crown deck.",
+     "url": "https://data.cityofnewyork.us/d/x748-37q7",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
@@ -3924,26 +3933,50 @@
      "kind": "reference",
      "url": "https://en.wikipedia.org/wiki/4_Times_Square",
      "terms": "reference-only",
-     "use": "Broadcast mast, building identity and Times Square frontage."
+     "use": "Dual glass-and-masonry elevations, eight-story cylindrical corner screen with five window rows, three-story retail base, 42nd Street lobby portal, four rooftop sign frames and mast antenna tiers."
     },
     {
      "kind": "reference",
      "url": "https://www.skyscrapercenter.com/building/4-times-square/907",
      "terms": "reference-only",
-     "use": "Antenna tip height of 340.7 m."
+     "use": "48 usable stories, 246.5 m architectural crown height and 340.7 m antenna tip height."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.fxcollaborative.com/projects/39/4-times-square/",
+     "terms": "reference-only",
+     "use": "Architect notes on interlocking setback massing, curtain-wall versus masonry contrast and crown composition."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.durst.org/properties/One-Five-One",
+     "terms": "reference-only",
+     "use": "151 West 42nd Street renovated entrance portal and planted setback terraces."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/Category:4_Times_Square",
+     "terms": "reference-only",
+     "use": "Daytime multi-angle visual check of granite piers, curved southwest glass shaft, ribbed crown corner drums, sign-truss armatures and radome mast; no logos or lettering reproduced."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/Category:4_Times_Square_at_night",
+     "terms": "reference-only",
+     "use": "Nighttime visual check of cylindrical corner display, Broadway sign boards, lit crown gallery, floodlit portal frame and aviation beacons."
     },
     {
      "kind": "reference",
      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
      "terms": "reference-only",
-     "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+     "use": "2024 NYC OTI overhead visual check of the site, east lot line and rooftop layout in its block."
     }
    ],
    "recipe": "cities/new-york/landmarks/4-times-square/model.py",
-   "recipeSha256": "6581460710c9fdaa300d449748924614d543ab8f5a2216014c6b1cd82df2f10c",
+   "recipeSha256": "1938cd6459b13232d46fc37b5338aa8c53c090354b19ba8ff5cf388ce4825674",
    "files": {
-    "landmarks/4-times-square.bkm": "af1fbff21699e8d02a1aa31578bedc4708bb1816662a692ad56c0e04a2247dcc",
-    "landmarks/4-times-square-small.bkm": "09fad99902b1691422840d0eead84db8471ea845b5572492efec465384715fef"
+    "landmarks/4-times-square.bkm": "6374b912952309a6bc260d2dcdc64229f3f6ac4895d1da7ecb2ca80b715d7fab",
+    "landmarks/4-times-square-small.bkm": "a6c6a33f3480e88cca19df617c3fa74fde24e67169b3096432c700440a08bde7"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -13563,8 +13596,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/100-pine-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/100-pine-center",
    "name": "100 Pine Center",
    "description": "100 Pine Center. DataSF footprint and mask. Estimated height reference 145 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13616,8 +13649,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/100-van-ness-avenue",
    "audited": "2026-12-23",
+   "id": "san-francisco/100-van-ness-avenue",
    "name": "100 Van Ness Avenue",
    "description": "100 Van Ness Avenue. DataSF footprint and mask. Estimated height reference 122 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13669,8 +13702,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/101-california-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/101-california-street",
    "name": "101 California Street",
    "description": "101 California Street. DataSF footprint and mask. Estimated height reference 183 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13722,8 +13755,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/101-montgomery-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/101-montgomery-street",
    "name": "101 Montgomery Street",
    "description": "101 Montgomery Street. DataSF footprint and mask. Estimated height reference 123 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13775,8 +13808,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/140-new-montgomery",
    "audited": "2026-12-23",
+   "id": "san-francisco/140-new-montgomery",
    "name": "140 New Montgomery",
    "description": "140 New Montgomery. DataSF footprint and mask. Estimated height reference 133 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13828,8 +13861,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/181-fremont",
    "audited": "2026-12-23",
+   "id": "san-francisco/181-fremont",
    "name": "181 Fremont",
    "description": "181 Fremont. DataSF footprint and mask. Estimated height reference 247 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. The footprint predates completion. The current tower is fitted to later lidar returns.",
    "checked": "2026-12-23",
@@ -13881,8 +13914,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/201-mission-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/201-mission-street",
    "name": "201 Mission Street",
    "description": "201 Mission Street. DataSF footprint and mask. Estimated height reference 127 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13940,8 +13973,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/222-second-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/222-second-street",
    "name": "222 Second Street",
    "description": "222 Second Street. DataSF footprint and mask. Estimated height reference 113 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -13993,8 +14026,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/275-battery-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/275-battery-street",
    "name": "275 Battery Street",
    "description": "275 Battery Street. DataSF footprint and mask. Estimated height reference 123 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14046,8 +14079,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/333-bush-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/333-bush-street",
    "name": "333 Bush Street",
    "description": "333 Bush Street. DataSF footprint and mask. Estimated height reference 151 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14099,8 +14132,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/333-market-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/333-market-street",
    "name": "333 Market Street",
    "description": "333 Market Street. DataSF footprint and mask. Estimated height reference 144 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14152,8 +14185,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/345-california-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/345-california-center",
    "name": "345 California Center",
    "description": "345 California Center. DataSF footprint and mask. Estimated height reference 212 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14205,8 +14238,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/425-market-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/425-market-street",
    "name": "425 Market Street",
    "description": "425 Market Street. DataSF footprint and mask. Estimated height reference 160 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14258,8 +14291,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/44-montgomery-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/44-montgomery-street",
    "name": "44 Montgomery Street",
    "description": "44 Montgomery Street. DataSF footprint and mask. Estimated height reference 172 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14311,8 +14344,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/45-fremont-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/45-fremont-street",
    "name": "45 Fremont Street",
    "description": "45 Fremont Street. DataSF footprint and mask. Estimated height reference 145 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14364,8 +14397,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/450-sutter-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/450-sutter-street",
    "name": "450 Sutter Street",
    "description": "450 Sutter Street. DataSF footprint and mask. Estimated height reference 102 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14411,8 +14444,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/50-california-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/50-california-street",
    "name": "50 California Street",
    "description": "50 California Street. DataSF footprint and mask. Estimated height reference 148 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14464,8 +14497,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/50-united-nations-plaza",
    "audited": "2026-12-23",
+   "id": "san-francisco/50-united-nations-plaza",
    "name": "50 United Nations Plaza",
    "description": "50 United Nations Plaza. DataSF footprint and mask. Estimated height reference 35 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14511,8 +14544,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/535-mission-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/535-mission-street",
    "name": "535 Mission Street",
    "description": "535 Mission Street. DataSF footprint and mask. Estimated height reference 115 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14564,8 +14597,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/555-california-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/555-california-street",
    "name": "555 California Street",
    "description": "555 California Street. DataSF footprint and mask. Estimated height reference 237 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14617,8 +14650,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/555-mission-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/555-mission-street",
    "name": "555 Mission Street",
    "description": "555 Mission Street. DataSF footprint and mask. Estimated height reference 148 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14670,8 +14703,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/575-market-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/575-market-street",
    "name": "575 Market Street",
    "description": "575 Market Street. DataSF footprint and mask. Estimated height reference 175 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14723,8 +14756,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/595-market-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/595-market-street",
    "name": "595 Market Street",
    "description": "595 Market Street. DataSF footprint and mask. Estimated height reference 125 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14776,8 +14809,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/650-california-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/650-california-street",
    "name": "650 California Street",
    "description": "650 California Street. DataSF footprint and mask. Estimated height reference 142 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14829,8 +14862,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/77-beale-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/77-beale-street",
    "name": "77 Beale Street",
    "description": "77 Beale Street. DataSF footprint and mask. Estimated height reference 150 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14882,8 +14915,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/archbishop-s-mansion",
    "audited": "2026-12-23",
+   "id": "san-francisco/archbishop-s-mansion",
    "name": "Archbishop’s Mansion",
    "description": "Archbishop’s Mansion. DataSF footprint and mask. Estimated height reference 23 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14934,8 +14967,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/asian-art-museum",
    "audited": "2026-12-23",
+   "id": "san-francisco/asian-art-museum",
    "name": "Asian Art Museum",
    "description": "Asian Art Museum. DataSF footprint and mask. Estimated height reference 30 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -14987,8 +15020,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/bill-graham-civic-auditorium",
    "audited": "2026-12-23",
+   "id": "san-francisco/bill-graham-civic-auditorium",
    "name": "Bill Graham Civic Auditorium",
    "description": "Bill Graham Civic Auditorium. DataSF footprint and mask. Estimated height reference 32 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15040,8 +15073,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/cable-car-museum",
    "audited": "2026-12-23",
+   "id": "san-francisco/cable-car-museum",
    "name": "Cable Car Museum",
    "description": "Cable Car Museum. DataSF footprint and mask. Estimated height reference 20 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15093,8 +15126,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/california-academy-of-sciences",
    "audited": "2026-12-23",
+   "id": "san-francisco/california-academy-of-sciences",
    "name": "California Academy of Sciences",
    "description": "California Academy of Sciences. DataSF footprint and mask. Estimated height reference 24 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Living roof mounds and skylight placement are illustrative.",
    "checked": "2026-12-23",
@@ -15146,8 +15179,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/castro-theatre",
    "audited": "2026-12-23",
+   "id": "san-francisco/castro-theatre",
    "name": "Castro Theatre",
    "description": "Castro Theatre. DataSF footprint and mask. Estimated height reference 21 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15199,8 +15232,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/cathedral-of-saint-mary-of-the-assumption",
    "audited": "2026-12-23",
+   "id": "san-francisco/cathedral-of-saint-mary-of-the-assumption",
    "name": "Cathedral of Saint Mary of the Assumption",
    "description": "Cathedral of Saint Mary of the Assumption. DataSF footprint and mask. Estimated height reference 77 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. The saddle roof is a bilinear approximation.",
    "checked": "2026-12-23",
@@ -15252,8 +15285,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/chase-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/chase-center",
    "name": "Chase Center",
    "description": "Chase Center. USGS laser survey for placement, scale and form. Estimated height reference 49 m. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Oval envelope and horizontal bands approximate the arena.",
    "checked": "2026-12-23",
@@ -15287,8 +15320,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/coit-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/coit-tower",
    "name": "Coit Tower",
    "description": "Coit Tower. DataSF footprint and mask. Estimated height reference 64 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15340,8 +15373,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/conservatory-of-flowers",
    "audited": "2026-12-23",
+   "id": "san-francisco/conservatory-of-flowers",
    "name": "Conservatory of Flowers",
    "description": "Conservatory of Flowers. DataSF footprint and mask. Estimated height reference 17 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Central dome and glazed wings are approximations.",
    "checked": "2026-12-23",
@@ -15393,8 +15426,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/curran-theatre",
    "audited": "2026-12-23",
+   "id": "san-francisco/curran-theatre",
    "name": "Curran Theatre",
    "description": "Curran Theatre. DataSF footprint and mask. Estimated height reference 28 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15446,8 +15479,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/davies-symphony-hall",
    "audited": "2026-12-23",
+   "id": "san-francisco/davies-symphony-hall",
    "name": "Davies Symphony Hall",
    "description": "Davies Symphony Hall. DataSF footprint and mask. Estimated height reference 31 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15499,8 +15532,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/de-young-museum",
    "audited": "2026-12-23",
+   "id": "san-francisco/de-young-museum",
    "name": "de Young Museum",
    "description": "de Young Museum. DataSF footprint and mask. Estimated height reference 44 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Copper envelope and tower twist are approximate.",
    "checked": "2026-12-23",
@@ -15552,8 +15585,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/emporium-dome",
    "audited": "2026-12-23",
+   "id": "san-francisco/emporium-dome",
    "name": "Emporium Dome",
    "description": "Emporium Dome. DataSF footprint and mask. Estimated height reference 49 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15605,8 +15638,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/exploratorium",
    "audited": "2026-12-23",
+   "id": "san-francisco/exploratorium",
    "name": "Exploratorium",
    "description": "Exploratorium. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Surveyed pier structures with simplified rooflines.",
    "checked": "2026-12-23",
@@ -15658,8 +15691,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/fairmont-san-francisco",
    "audited": "2026-12-23",
+   "id": "san-francisco/fairmont-san-francisco",
    "name": "Fairmont San Francisco",
    "description": "Fairmont San Francisco. DataSF footprint and mask. Estimated height reference 55 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15711,8 +15744,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/ferry-building",
    "audited": "2026-12-23",
+   "id": "san-francisco/ferry-building",
    "name": "Ferry Building",
    "description": "Ferry Building. DataSF footprint and mask. Estimated height reference 75 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Clock, arcades and roof are simplified.",
    "checked": "2026-12-23",
@@ -15763,8 +15796,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/first-market-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/first-market-tower",
    "name": "First Market Tower",
    "description": "First Market Tower. DataSF footprint and mask. Estimated height reference 161 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15816,8 +15849,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/fort-point",
    "audited": "2026-12-23",
+   "id": "san-francisco/fort-point",
    "name": "Fort Point",
    "description": "Fort Point. DataSF footprint and mask. Estimated height reference 17 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15869,8 +15902,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/four-embarcadero-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/four-embarcadero-center",
    "name": "Four Embarcadero Center",
    "description": "Four Embarcadero Center. DataSF footprint and mask. Estimated height reference 174 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15922,8 +15955,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/four-seasons-hotel-san-francisco",
    "audited": "2026-12-23",
+   "id": "san-francisco/four-seasons-hotel-san-francisco",
    "name": "Four Seasons Hotel San Francisco",
    "description": "Four Seasons Hotel San Francisco. DataSF footprint and mask. Estimated height reference 121 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -15975,8 +16008,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/ghirardelli-square",
    "audited": "2026-12-23",
+   "id": "san-francisco/ghirardelli-square",
    "name": "Ghirardelli Square",
    "description": "Ghirardelli Square. DataSF footprint and mask. Estimated height reference 27 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Models the principal brick blocks without lettering.",
    "checked": "2026-12-23",
@@ -16028,8 +16061,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/golden-gate-bridge",
    "audited": "2026-12-23",
+   "id": "san-francisco/golden-gate-bridge",
    "name": "Golden Gate Bridge",
    "description": "Golden Gate Bridge. USGS laser survey for placement, scale and form. Estimated height reference 231 m. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Surveyed tower positions and deck profile. Approach spans, trusses, piers and suspension curve are approximate.",
    "checked": "2026-12-23",
@@ -16063,8 +16096,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/grace-cathedral",
    "audited": "2026-12-23",
+   "id": "san-francisco/grace-cathedral",
    "name": "Grace Cathedral",
    "description": "Grace Cathedral. DataSF footprint and mask. Estimated height reference 53 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Paired towers, rose window and buttresses are approximate.",
    "checked": "2026-12-23",
@@ -16116,8 +16149,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/grand-hyatt-san-francisco",
    "audited": "2026-12-23",
+   "id": "san-francisco/grand-hyatt-san-francisco",
    "name": "Grand Hyatt San Francisco",
    "description": "Grand Hyatt San Francisco. DataSF footprint and mask. Estimated height reference 127 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16163,8 +16196,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/hilton-san-francisco-union-square",
    "audited": "2026-12-23",
+   "id": "san-francisco/hilton-san-francisco-union-square",
    "name": "Hilton San Francisco Union Square",
    "description": "Hilton San Francisco Union Square. DataSF footprint and mask. Estimated height reference 150 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16216,8 +16249,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/intercontinental-mark-hopkins",
    "audited": "2026-12-23",
+   "id": "san-francisco/intercontinental-mark-hopkins",
    "name": "InterContinental Mark Hopkins",
    "description": "InterContinental Mark Hopkins. DataSF footprint and mask. Estimated height reference 94 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16269,8 +16302,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/intercontinental-san-francisco",
    "audited": "2026-12-23",
+   "id": "san-francisco/intercontinental-san-francisco",
    "name": "InterContinental San Francisco",
    "description": "InterContinental San Francisco. DataSF footprint and mask. Estimated height reference 106 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16316,8 +16349,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/legion-of-honor",
    "audited": "2026-12-23",
+   "id": "san-francisco/legion-of-honor",
    "name": "Legion of Honor",
    "description": "Legion of Honor. USGS laser survey for placement, scale and form. Estimated height reference 18 m. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Approximate gallery wings and courtyard colonnade.",
    "checked": "2026-12-23",
@@ -16350,8 +16383,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/mckesson-plaza",
    "audited": "2026-12-23",
+   "id": "san-francisco/mckesson-plaza",
    "name": "McKesson Plaza",
    "description": "McKesson Plaza. DataSF footprint and mask. Estimated height reference 161 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16403,8 +16436,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/millennium-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/millennium-tower",
    "name": "Millennium Tower",
    "description": "Millennium Tower. DataSF footprint and mask. Estimated height reference 197 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16456,8 +16489,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/mission-dolores-basilica",
    "audited": "2026-12-23",
+   "id": "san-francisco/mission-dolores-basilica",
    "name": "Mission Dolores Basilica",
    "description": "Mission Dolores Basilica. DataSF footprint and mask. Estimated height reference 39 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Simplified basilica dome and towers.",
    "checked": "2026-12-23",
@@ -16509,8 +16542,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/mission-high-school",
    "audited": "2026-12-23",
+   "id": "san-francisco/mission-high-school",
    "name": "Mission High School",
    "description": "Mission High School. DataSF footprint and mask. Estimated height reference 41 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16562,8 +16595,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/moscone-south",
    "audited": "2026-12-23",
+   "id": "san-francisco/moscone-south",
    "name": "Moscone South",
    "description": "Moscone South. DataSF footprint and mask. Estimated height reference 31 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16615,8 +16648,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/moscone-west",
    "audited": "2026-12-23",
+   "id": "san-francisco/moscone-west",
    "name": "Moscone West",
    "description": "Moscone West. DataSF footprint and mask. Estimated height reference 37 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16668,8 +16701,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/nema",
    "audited": "2026-12-23",
+   "id": "san-francisco/nema",
    "name": "NEMA",
    "description": "NEMA. DataSF footprint and mask. Estimated height reference 118 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16721,8 +16754,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-california",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-california",
    "name": "One California",
    "description": "One California. DataSF footprint and mask. Estimated height reference 134 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16774,8 +16807,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-embarcadero-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-embarcadero-center",
    "name": "One Embarcadero Center",
    "description": "One Embarcadero Center. DataSF footprint and mask. Estimated height reference 173 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16827,8 +16860,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-front-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-front-street",
    "name": "One Front Street",
    "description": "One Front Street. DataSF footprint and mask. Estimated height reference 164 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16880,8 +16913,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-maritime-plaza",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-maritime-plaza",
    "name": "One Maritime Plaza",
    "description": "One Maritime Plaza. DataSF footprint and mask. Estimated height reference 121 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16933,8 +16966,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-montgomery-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-montgomery-tower",
    "name": "One Montgomery Tower",
    "description": "One Montgomery Tower. DataSF footprint and mask. Estimated height reference 152 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -16986,8 +17019,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-rincon-hill",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-rincon-hill",
    "name": "One Rincon Hill",
    "description": "One Rincon Hill. DataSF footprint and mask. Estimated height reference 184 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17039,8 +17072,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/one-sansome-street",
    "audited": "2026-12-23",
+   "id": "san-francisco/one-sansome-street",
    "name": "One Sansome Street",
    "description": "One Sansome Street. DataSF footprint and mask. Estimated height reference 168 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17092,8 +17125,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/oracle-park",
    "audited": "2026-12-23",
+   "id": "san-francisco/oracle-park",
    "name": "Oracle Park",
    "description": "Oracle Park. DataSF footprint and mask. Estimated height reference 48 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Illustrative infield, seating tiers, lights and perimeter walls.",
    "checked": "2026-12-23",
@@ -17145,8 +17178,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/orpheum-theatre",
    "audited": "2026-12-23",
+   "id": "san-francisco/orpheum-theatre",
    "name": "Orpheum Theatre",
    "description": "Orpheum Theatre. DataSF footprint and mask. Estimated height reference 25 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17192,8 +17225,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/painted-ladies",
    "audited": "2026-12-23",
+   "id": "san-francisco/painted-ladies",
    "name": "Painted Ladies",
    "description": "Painted Ladies. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Seven adjacent homes treated as a single landmark. Roofs and trim are estimates.",
    "checked": "2026-12-23",
@@ -17245,8 +17278,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/palace-hotel",
    "audited": "2026-12-23",
+   "id": "san-francisco/palace-hotel",
    "name": "Palace Hotel",
    "description": "Palace Hotel. DataSF footprint and mask. Estimated height reference 47 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17298,8 +17331,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/palace-of-fine-arts",
    "audited": "2026-12-23",
+   "id": "san-francisco/palace-of-fine-arts",
    "name": "Palace of Fine Arts",
    "description": "Palace of Fine Arts. DataSF footprint and mask. Estimated height reference 49 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Rotunda only. Surrounding complex stays in the survey.",
    "checked": "2026-12-23",
@@ -17350,8 +17383,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/phillip-burton-federal-building",
    "audited": "2026-12-23",
+   "id": "san-francisco/phillip-burton-federal-building",
    "name": "Phillip Burton Federal Building",
    "description": "Phillip Burton Federal Building. DataSF footprint and mask. Estimated height reference 103 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17397,8 +17430,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/pier-39",
    "audited": "2026-12-23",
+   "id": "san-francisco/pier-39",
    "name": "Pier 39",
    "description": "Pier 39. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Northern pier buildings only. The base map retains the other structures.",
    "checked": "2026-12-23",
@@ -17441,8 +17474,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/russ-building",
    "audited": "2026-12-23",
+   "id": "san-francisco/russ-building",
    "name": "Russ Building",
    "description": "Russ Building. DataSF footprint and mask. Estimated height reference 133 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17494,8 +17527,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/saint-ignatius-church",
    "audited": "2026-12-23",
+   "id": "san-francisco/saint-ignatius-church",
    "name": "Saint Ignatius Church",
    "description": "Saint Ignatius Church. DataSF footprint and mask. Estimated height reference 65 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Simplified church roof and twin towers.",
    "checked": "2026-12-23",
@@ -17547,8 +17580,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/saints-peter-and-paul-church",
    "audited": "2026-12-23",
+   "id": "san-francisco/saints-peter-and-paul-church",
    "name": "Saints Peter and Paul Church",
    "description": "Saints Peter and Paul Church. DataSF footprint and mask. Estimated height reference 58 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Simplified twin spires and dome.",
    "checked": "2026-12-23",
@@ -17600,8 +17633,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/salesforce-east",
    "audited": "2026-12-23",
+   "id": "san-francisco/salesforce-east",
    "name": "Salesforce East",
    "description": "Salesforce East. DataSF footprint and mask. Estimated height reference 126 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17653,8 +17686,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/salesforce-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/salesforce-tower",
    "name": "Salesforce Tower",
    "description": "Salesforce Tower. DataSF footprint and mask. Estimated height reference 326 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. The footprint predates completion. The current tower is fitted to later lidar returns.",
    "checked": "2026-12-23",
@@ -17712,8 +17745,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/salesforce-west",
    "audited": "2026-12-23",
+   "id": "san-francisco/salesforce-west",
    "name": "Salesforce West",
    "description": "Salesforce West. DataSF footprint and mask. Estimated height reference 183 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17765,8 +17798,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/san-francisco-city-hall",
    "audited": "2026-12-23",
+   "id": "san-francisco/san-francisco-city-hall",
    "name": "San Francisco City Hall",
    "description": "San Francisco City Hall. DataSF footprint and mask. Estimated height reference 91 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Dome, lantern and porticoes are original approximations.",
    "checked": "2026-12-23",
@@ -17818,8 +17851,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/san-francisco-main-library",
    "audited": "2026-12-23",
+   "id": "san-francisco/san-francisco-main-library",
    "name": "San Francisco Main Library",
    "description": "San Francisco Main Library. DataSF footprint and mask. Estimated height reference 31 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17871,8 +17904,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/san-francisco-maritime-museum",
    "audited": "2026-12-23",
+   "id": "san-francisco/san-francisco-maritime-museum",
    "name": "San Francisco Maritime Museum",
    "description": "San Francisco Maritime Museum. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17924,8 +17957,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/san-francisco-marriott-marquis",
    "audited": "2026-12-23",
+   "id": "san-francisco/san-francisco-marriott-marquis",
    "name": "San Francisco Marriott Marquis",
    "description": "San Francisco Marriott Marquis. DataSF footprint and mask. Estimated height reference 133 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -17977,8 +18010,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/san-francisco-museum-of-modern-art",
    "audited": "2026-12-23",
+   "id": "san-francisco/san-francisco-museum-of-modern-art",
    "name": "San Francisco Museum of Modern Art",
    "description": "San Francisco Museum of Modern Art. DataSF footprint and mask. Estimated height reference 52 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Stepped galleries and striped skylight are illustrative.",
    "checked": "2026-12-23",
@@ -18030,8 +18063,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/spear-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/spear-tower",
    "name": "Spear Tower",
    "description": "Spear Tower. DataSF footprint and mask. Estimated height reference 172 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18083,8 +18116,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/st-regis-museum-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/st-regis-museum-tower",
    "name": "St Regis Museum Tower",
    "description": "St Regis Museum Tower. DataSF footprint and mask. Estimated height reference 148 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18136,8 +18169,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/sutro-tower",
    "audited": "2026-12-23",
+   "id": "san-francisco/sutro-tower",
    "name": "Sutro Tower",
    "description": "Sutro Tower. DataSF footprint and mask. Estimated height reference 298 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Tripod, bracing and antenna lengths are simplified.",
    "checked": "2026-12-23",
@@ -18188,8 +18221,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/the-harrison",
    "audited": "2026-12-23",
+   "id": "san-francisco/the-harrison",
    "name": "The Harrison",
    "description": "The Harrison. DataSF footprint and mask. Estimated height reference 165 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18241,8 +18274,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/the-infinity-ii",
    "audited": "2026-12-23",
+   "id": "san-francisco/the-infinity-ii",
    "name": "The Infinity II",
    "description": "The Infinity II. DataSF footprint and mask. Estimated height reference 128 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18294,8 +18327,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/the-westin-st-francis",
    "audited": "2026-12-23",
+   "id": "san-francisco/the-westin-st-francis",
    "name": "The Westin St Francis",
    "description": "The Westin St Francis. DataSF footprint and mask. Estimated height reference 122 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18353,8 +18386,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/three-embarcadero-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/three-embarcadero-center",
    "name": "Three Embarcadero Center",
    "description": "Three Embarcadero Center. DataSF footprint and mask. Estimated height reference 126 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18406,8 +18439,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/transamerica-pyramid",
    "audited": "2026-12-23",
+   "id": "san-francisco/transamerica-pyramid",
    "name": "Transamerica Pyramid",
    "description": "Transamerica Pyramid. DataSF footprint and mask. Estimated height reference 260 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18465,8 +18498,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/two-embarcadero-center",
    "audited": "2026-12-23",
+   "id": "san-francisco/two-embarcadero-center",
    "name": "Two Embarcadero Center",
    "description": "Two Embarcadero Center. DataSF footprint and mask. Estimated height reference 126 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18518,8 +18551,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/w-san-francisco",
    "audited": "2026-12-23",
+   "id": "san-francisco/w-san-francisco",
    "name": "W San Francisco",
    "description": "W San Francisco. DataSF footprint and mask. Estimated height reference 96 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18571,8 +18604,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/walt-disney-family-museum",
    "audited": "2026-12-23",
+   "id": "san-francisco/walt-disney-family-museum",
    "name": "Walt Disney Family Museum",
    "description": "Walt Disney Family Museum. DataSF footprint and mask. Estimated height reference 16 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18624,8 +18657,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/war-memorial-opera-house",
    "audited": "2026-12-23",
+   "id": "san-francisco/war-memorial-opera-house",
    "name": "War Memorial Opera House",
    "description": "War Memorial Opera House. DataSF footprint and mask. Estimated height reference 46 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18677,8 +18710,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/war-memorial-veterans-building",
    "audited": "2026-12-23",
+   "id": "san-francisco/war-memorial-veterans-building",
    "name": "War Memorial Veterans Building",
    "description": "War Memorial Veterans Building. DataSF footprint and mask. Estimated height reference 38 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
@@ -18730,8 +18763,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/william-westerfeld-house",
    "audited": "2026-12-23",
+   "id": "san-francisco/william-westerfeld-house",
    "name": "William Westerfeld House",
    "description": "William Westerfeld House. DataSF footprint and mask. Estimated height reference 23 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
    "checked": "2026-12-23",
