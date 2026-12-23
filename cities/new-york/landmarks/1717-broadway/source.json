@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/1717-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "A simplified rotated shaft above the surveyed corner parcel. The screened roof goes to the hotel’s 753 ft height. Floor bands, the two hotel sections and the canopy are estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1262648, BIN 1024849, nyc-buildings-000.csv line 12983",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 224.94 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010267501",
+      "use": "Check the building identity against the lot address (1717 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.1717bway.com/home",
+      "terms": "reference-only",
+      "use": "Check overall height and street frontage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/1717_Broadway",
+      "terms": "reference-only",
+      "use": "Shape of the hotel tower, split between hotels and color of its glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

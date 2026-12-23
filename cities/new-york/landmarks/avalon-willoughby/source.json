@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/avalon-willoughby",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original interlocking volumes on the measured L-shaped base. The residential bars, asymmetrical metal frames and planted terraces are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1278837, BIN 3424451, nyc-buildings-009.csv line 26316",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 181.36 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001457502",
+      "use": "Check the building identity against the lot address (100 WILLOUGHBY STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/ava-dobro-100-willoughby-street/review/64392",
+      "terms": "reference-only",
+      "use": "SLCE attribution and irregular facade arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2015/03/construction-update-avalon-willoughby-square-100-willoughby-street-downtown-brooklyn.html",
+      "terms": "reference-only",
+      "use": "Tower position and the intersection of the two wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

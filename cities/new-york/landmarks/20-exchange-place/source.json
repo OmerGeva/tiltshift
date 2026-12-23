@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/20-exchange-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The rotated tower is offset toward the western corner of a triangular city site. Roof levels guide the successive setbacks and lantern. The reported 741 feet sets the top. Stone joints and windows are illustrated, with no sculptural details.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 746993, BIN 1000830, nyc-buildings-000.csv line 89",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 220.50 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 746993, 18 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000277502",
+      "use": "Check the building identity against the lot address (20 EXCHANGE PLACE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://vertical-access.com/projects/20-exchange-place/",
+      "terms": "reference-only",
+      "use": "Material, number of stories and identity of the former bank."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250408/20-Exchange-Place.pdf#page=5",
+      "terms": "reference-only",
+      "use": "Check the individual landmark designation and base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/new-york-city/20-exchange-place/1169/",
+      "terms": "reference-only",
+      "use": "Height of 225.9 m and tower proportions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://de-academic.com/dic.nsf/dewiki/7068",
+      "terms": "reference-only",
+      "use": "Vertical strips of glazing between pale corner piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/deutsche-bank-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Both distinct tower centers and their hips are part of one public building record. The survey roof planes and the architect’s 750 ft height inform the paired silhouettes. The curved mall frontage, offset shoulders and sawtooth crown ribs are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 950631, BIN 1026318, nyc-buildings-000.csv line 13415",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 217.93 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 950631, 60 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010497501",
+      "use": "Check the building identity against the lot address (1 COLUMBUS CIRCLE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/projects/deutsche-bank-center/",
+      "terms": "reference-only",
+      "use": "SOM twin tower height, glass and steel crowns and curved base facing the circle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Deutsche_Bank_Center",
+      "terms": "reference-only",
+      "use": "Check the angled tower profiles and stepped sections above the retail base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

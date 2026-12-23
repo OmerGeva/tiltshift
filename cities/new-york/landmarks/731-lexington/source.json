@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/731-lexington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "City roof planes establish the position of each wing, the office levels and the setback glass top. The crown at about 246 m carries an estimated mast to 286 m. The court is an open passage between two arcaded wings, with an approximate curved glass wall.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 996721, BIN 1086160, nyc-buildings-000.csv line 41625",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 245.67 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 996721, 21 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013137501",
+      "use": "Check the building identity against the lot address (151 EAST 58 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcparch.com/work/731-lexington-avenue",
+      "terms": "reference-only",
+      "use": "Architect account of the glass crown, through-block court and site."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vno.com/office/property/731-lexington-avenue/3311642/landing",
+      "terms": "reference-only",
+      "use": "Photographic check of the tiered shaft, horizontal bands and mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vno.com/portfolio/development",
+      "terms": "reference-only",
+      "use": "Curving glass of the pedestrian court."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architect-atlas.com/buildings/731-lexington-avenue/",
+      "terms": "reference-only",
+      "use": "Roof and antenna height estimates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

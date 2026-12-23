@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/two-manhattan-west",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The occupied roof uses the survey, with an estimated upper perimeter screen. Wide radiused ends and the cutback lobby distinguish this tower from its taller neighbor. Floor positions and plant are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1297393, BIN 1089694, nyc-buildings-000.csv line 43949",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 274.93 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007297505",
+      "use": "Check the building identity against the lot address (2 MANHATTAN WEST).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/news/two-manhattan-west-opens-marking-the-completion-of-manhattan-west/",
+      "terms": "reference-only",
+      "use": "Identity, lobby and relation to the other tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/news/two-manhattan-west-tops-out-in-midtown-manhattan/",
+      "terms": "reference-only",
+      "use": "Curtain wall character and perimeter structure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/two-manhattan-west/8897",
+      "terms": "reference-only",
+      "use": "285 m architectural height and curved profile of the south tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forum.newyorkyimby.com/t/new-york-1-2-manhattan-west-995-935-ft-67-56-floors/193?page=79",
+      "terms": "reference-only",
+      "use": "Relative proportions of the two towers along Ninth Avenue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/hearst-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The older facade and the smaller glazed tower follow two distinct surveyed rectangles. Overall height is the published 182 m. Corner depth and the triangular braces are a simplified original design.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 950026, BIN 1025451, nyc-buildings-000.csv line 13403",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 174.04 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 950026, 72 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010477502",
+      "use": "Check the building identity against the lot address (959 8 AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wsp.com/en-au/projects/hearst-tower-new-york",
+      "terms": "reference-only",
+      "use": "Retained historic base and steel diagrid of the upper tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/wd/2245/",
+      "terms": "reference-only",
+      "use": "Architectural height above street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

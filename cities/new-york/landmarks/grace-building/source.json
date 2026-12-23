@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/grace-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Approximate concave white grid and dark windows inside the municipal extents. The lower curve is sampled more densely near the pavement. Roof fixtures use surveyed positions, with equipment below the parapet.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 53917, BIN 1034196, nyc-buildings-000.csv line 17285",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 191.03 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 53917, 9 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012580009",
+      "use": "Check the building identity against the lot address (1114 AVENUE OF THE AMERICAS).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://swigco.com/properties/new-york/1114-avenue-of-the-americas",
+      "terms": "reference-only",
+      "use": "42nd Street location and curved tower profile."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bisnow.com/new-york/news/office/brookfield-swig-ink-deal-for-the-israel-discount-bank-to-move-to-grace-building-101331",
+      "terms": "reference-only",
+      "use": "Travertine joints and ground floor flare."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.noahre.com/properties/1114-avenue-of-the-americas-34210346771",
+      "terms": "reference-only",
+      "use": "Relative widths of the white piers and dark window bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

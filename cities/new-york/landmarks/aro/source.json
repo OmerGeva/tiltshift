@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/aro",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The podium follows the through-block parcel. The dimensions of the curved high floors and winding metal strips are approximations. A continuous mathematical profile keeps balcony edges attached to the same surface at both detail levels.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 461109, BIN 1090495, nyc-buildings-000.csv line 44483",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 225.86 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010240052",
+      "use": "Check the building identity against the lot address (242 WEST 53 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.enr.com/articles/47555-aro-242-west-53rd-street",
+      "terms": "reference-only",
+      "use": "62 floors, curved plan and interlocking metalwork."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.desimone.com/projects/aro-242-west-53rd-street",
+      "terms": "reference-only",
+      "use": "Structural description and visual check of changing slab edges and balcony rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}
