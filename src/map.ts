@@ -4,6 +4,7 @@
 import {Map as HostMap,LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
+import {coverRoot,coverCredit} from './cover';
 import {bindCamera} from './camera/host';
 import {profile} from './camera/perspective';
 import {loadCatalog,type Handover} from './catalog';
@@ -58,7 +59,7 @@ export async function createMap(options:Options):Promise<Map>;
 export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T;quiet():Promise<void>}):Promise<Map>;
 export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T;quiet():Promise<void>}):Promise<Map>{
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme='day',catalog,id,onError,
-    world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
+    world=OPENFREEMAP,landCover,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const directory=await (catalog??loadCatalog(tiles));
   const el=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!el)throw Error('Map container not found');
@@ -75,6 +76,12 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
   };
+  const cover=coverRoot(landCover);
+  if(cover&&settings.attributionControl!==false){
+    const custom=settings.attributionControl?.customAttribution??'<a href="https://maplibre.org/" target="_blank">MapLibre</a>';
+    settings.attributionControl={...settings.attributionControl,
+      customAttribution:[...(typeof custom==='string'?[custom]:custom),coverCredit(cover)]};
+  }
   const plain=!style&&!host.canvasContextAttributes;
   const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
   settings.webgpuDevice=device;
@@ -87,7 +94,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
   const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,
-    id,catalog:directory,onError});
+    id,catalog:directory,onError,landCover:cover});
   layer.preview=preview;
   Object.defineProperty(map,'tiltshift',{value:layer});
   // Without its shaders the city goes back to WebGL, as after a lost device.
@@ -122,7 +129,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   // event also reports the move to WebGL after the loss of a GPU device.
   map.on('webglcontextrestored',()=>{map.once('style.load',install);});
   if(!style){
-    const sync=bindWorld(map,layer,world,labels,tiles);
+    const sync=bindWorld(map,layer,world,labels,tiles,cover);
     map.once('render',sync);
   }
   return map;

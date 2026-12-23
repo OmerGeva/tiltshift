@@ -165,6 +165,8 @@ uniform float reflectance;
 uniform vec3 plane;
 uniform vec2 resolution;
 uniform highp sampler2D mirrorImage;
+uniform highp sampler2D coverImage;
+uniform bool hasCover;
 uniform float mpp;
 uniform float cssFocal;
 uniform bool shadows;
@@ -361,6 +363,18 @@ void main() {
     base=vec3(.817,.781,.727);
   } else if(k<32) {
     base=ground(k);
+    // Only fill unsurveyed ground. Surveyed parks, pavement, water and
+    // buildings already have their own materials. The PNG is north-up.
+    if(k==0 && hasCover){
+      vec2 local=(P.xy-bounds.xy)/(bounds.zw-bounds.xy);
+      vec2 edge=min(local,1.-local);
+      if(min(edge.x,edge.y)>=0.){
+        vec4 cover=texture(coverImage,vec2(local.x,1.-local.y));
+        base=base*(1.-cover.a)+cover.rgb;
+        float variation=noise2(P.xy*.031)-.48;
+        base+=cover.a*vec3(.072,.052,.031)*variation*(1.-smoothstep(7.,22.,mpp));
+      }
+    }
     if(k==3 || k==5){
       float meadow=noise2(P.xy*.031)-.48;
       base+=vec3(.137,.079,.043)*meadow*(.24+.76*smoothstep(.47,4.,mpp))*(1.-smoothstep(7.,22.,mpp));

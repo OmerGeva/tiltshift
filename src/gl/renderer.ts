@@ -257,6 +257,7 @@ export class Renderer implements Scene.Engine {
   private target?:Target;
   private mirror?:Target;
   private empty:WebGLTexture;
+  private land?:WebGLTexture;
   private pages?:WebGLTexture;
   private lastCover?:Uint8Array<ArrayBuffer>;
   private shadow:WebGLFramebuffer;
@@ -464,6 +465,16 @@ export class Renderer implements Scene.Engine {
     const gl=this.gl,{camera:c,batches,night}=frame;
     const w=frame.output?.w??this.canvas.width,h=frame.output?.h??this.canvas.height;
     const output=frame.output?.draw??null;
+    if(frame.landCover!==undefined){
+      this.settled=undefined;
+      if(this.land)gl.deleteTexture(this.land);
+      this.land=undefined;
+      const image=frame.landCover;
+      if(image){
+        this.land=texture(gl,image.width,image.height,gl.RGBA8,gl.LINEAR);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      }
+    }
     const quality=this.quality;
     // A tap changes the camera, never the lighting pipeline. Use the same
     // target for an entire gesture, including the first resting frame.
@@ -567,6 +578,8 @@ export class Renderer implements Scene.Engine {
       gl.uniform1i(l.shadows,+useShadow);
       gl.uniform1i(l.shade,0);
       gl.uniform1i(l.pages,4);
+      gl.uniform1i(l.coverImage,5);
+      gl.uniform1i(l.hasCover,+!!this.land);
       gl.uniform1i(l.blockers,3);
       gl.uniform1f(l.span,this.shadowSpan);
       gl.uniform1i(l.soft,quality==='high'?2:post?1:0);
@@ -576,6 +589,7 @@ export class Renderer implements Scene.Engine {
     };
     const slow=general&&uniforms(general);
     const l=fast?uniforms(fast):slow!;
+    gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,this.land??this.empty);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shade);
     gl.activeTexture(gl.TEXTURE4);
     gl.bindTexture(gl.TEXTURE_2D,this.pages??this.empty);
@@ -738,6 +752,7 @@ export class Renderer implements Scene.Engine {
   destroy(){
     const gl=this.gl;
     if(this.pages)gl.deleteTexture(this.pages);
+    if(this.land)gl.deleteTexture(this.land);
     this.history.destroy();this.ground.destroy();this.instances.destroy();
     for (const set of this.objects) for(const batch of set) batch.destroy();
     for(const phase of this.phases){clearTimeout(phase?.timer);phase?.program?.destroy();}

@@ -24,6 +24,16 @@ The example packs use government data and original geometry. Their build does no
 
 Some surveys predate redevelopment. Heights, terrain, canopies, colors, lights and facade details are generalized or inferred. This is an illustrated map, unsuitable for surveying or safety decisions.
 
+## US land cover
+
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+
+Zanaga, D. et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221). [ESA’s attribution guidance](https://esa-worldcover.org/en/data-access) applies. The source and Tiltshift’s adapted land cover tiles are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+Tiltshift clipped the data to the 50 states and Washington, DC using the [US Census Bureau 2025 TIGER/Line® state boundaries](https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html). We reprojected, resampled, recolored and tiled the data for the web. Built-up areas, permanent water and missing data are transparent. TIGER/Line is a registered trademark of the U.S. Census Bureau.
+
+When sharing the layer, keep the attribution, source, license link and change notice, and indicate further changes. A visible map credit can link to the [full notice](https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/credits.txt). Keep that notice alongside self-hosted tiles. No endorsement is implied. The data is supplied without warranty.
+
 ## Network layers
 
 The world example can request live [OpenFreeMap](https://openfreemap.org/) tiles, including [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Those tiles are outside this repository. The OSM database is licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution and check database obligations before distributing extracts or changes. See the [attribution guidance](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines). The OpenMapTiles schema and design have [their own attribution terms](https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md). Set `world: false` to disable the default network source or use a provider for which you have rights.
