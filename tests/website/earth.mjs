@@ -15,7 +15,11 @@ await session(async(browser,origin)=>{
       for(let x=0;x<8;x++)for(let y=0;y<8;y++)jobs.push((async()=>{
         const r=await fetch(`/tiles/earth/${theme}/3/${x}/${y}.webp`);
         if(!r.ok)throw Error('Missing relief '+[theme,x,y]);
-        g.drawImage(await createImageBitmap(await r.blob()),x*512-crop.x,y*512-crop.y);
+        // The globe can ship two device pixels per map pixel. Keep the
+        // logical footprint fixed so overlapping tiles cannot race.
+        const image=await createImageBitmap(await r.blob());
+        g.drawImage(image,x*512-crop.x,y*512-crop.y,512,512);
+        image.close();
       })());
       await Promise.all(jobs);
       // The planet starts from half the size in each direction.
