@@ -2,6 +2,8 @@
 
 A 3D map for the web. Start with a world map, then zoom into buildings, gardens and streets in New York, Boston and San Francisco. You can host the city files yourself.
 
+The built city files are not in Git, and there is no public download yet. After cloning, copy a `tiles` folder from an existing checkout into the root. The build and tests need it.
+
 ```sh
 npm ci
 npm start

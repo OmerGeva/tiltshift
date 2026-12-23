@@ -2,7 +2,7 @@
 // One task per linked Git checkout. Every write stays in the new checkout.
 // This tool does not fetch, push, update a base branch or remove a worktree.
 import {execFileSync,spawnSync} from 'node:child_process'
-import {existsSync} from 'node:fs'
+import {constants,cpSync,existsSync} from 'node:fs'
 import {dirname,basename,resolve} from 'node:path'
 import {branchArea,describe,listAreas,owner,slug,violations} from './areas.mjs'
 
@@ -69,6 +69,11 @@ function add(area,name,at){
   if(previous)throw Error('Area already in use by '+previous.branch+' at '+previous.path)
   if(existsSync(path))throw Error('Path exists. Left untouched at '+path)
   run(root,'git','worktree','add','--quiet','--no-track','-b',branch,path,at)
+  // Built tiles are outside Git. Each checkout gets its own copy, which takes
+  // no extra space on file systems with copy on write.
+  const tiles=resolve(main,'tiles')
+  if(existsSync(tiles)&&!existsSync(resolve(path,'tiles')))
+    cpSync(tiles,resolve(path,'tiles'),{recursive:true,mode:constants.COPYFILE_FICLONE})
   console.log(branch+'\n'+path)
   return path
 }

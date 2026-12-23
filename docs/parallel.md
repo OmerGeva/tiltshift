@@ -1,6 +1,6 @@
 # Parallel development
 
-Give each contributor one job and a directory. A Git worktree gives them an independent branch, build, cache and preview. The Git objects are shared. The checked-out files are separate.
+Give each contributor one job and a directory. A Git worktree gives them an independent branch, build, cache and preview. The Git objects are shared. The checked-out files are separate. Git ignores the built `tiles` folder, so `start` and `combine` copy it from the base checkout.
 
 ## Start two jobs
 
