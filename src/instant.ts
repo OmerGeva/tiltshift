@@ -185,7 +185,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   seed.catch(()=>{});
   let map:TiltshiftMap;
   try {
-    map=new TiltshiftMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,
+    map=new TiltshiftMap({container:veil,city:region.id,...view,tiles:region.tiles??tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,
       theme,adaptivePitch},{city:seed,head,cover});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 

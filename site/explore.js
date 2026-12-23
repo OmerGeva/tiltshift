@@ -1,3 +1,4 @@
+import {somerset} from './ui/somerset.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
@@ -122,6 +123,7 @@ async function start(){
   css.href='./maplibre-gl.css'
   document.head.append(css)
   const catalog=await initialCatalog(loadCatalog)
+  if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
   if(requested)viewpoint={}
