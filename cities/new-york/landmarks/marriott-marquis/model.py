@@ -32,12 +32,16 @@ def wing(m, west, east, south, north, side):
     w.panel(w.length/2, 35, span, 113.3, DARK, .08)
     for i in range(36):
         z = 35 + i*3.14
+        # Keep the same occupied rooms at both scales. Merge only dark panes.
+        if not m.detail:
+            w.panel(w.length/2, z+.2, span, 2.24, glass("526273"), .12)
+        for j in range(bays):
+            occupied = (j*17+i*37+j*i*3+side*7) % 23 < 4
+            if occupied or m.detail:
+                w.panel(3.5+(j+.5)*span/bays, z+.27, span/bays-.41, 2.22,
+                        warm("70645c") if occupied else BLUE, .16)
         if m.detail:
-            w.row(bays, z+.27, 2.22, span/bays-.41,
-                  lambda j: warm("70645c") if (j*17+i*37+j*i*3)%23 < 4 else BLUE, 3.5, .16)
             w.box(w.length/2, z+2.64, span+.35, .76, .48, STONE, .28)
-        else:
-            w.panel(w.length/2, z+.2, span, 2.24, window("526273"), .16)
     if m.detail:
         for j in range(bays+1):
             w.panel(3.5+j*span/bays, 35, .23, 113, "a69588", .26)
@@ -102,19 +106,21 @@ def build(m):
     m.box(-39.5, 4.5, 42.6, 8, 12.8, 119.9, curtain("536373"), top=ROOF)
     m.box(-9.5, 4.9, 33, 34, 32.2, 135.3, curtain("5f6e7c"), top=ROOF)
     m.box(12, 4.9, 33, 9, 32.2, 115.1, BLUE, top=ROOF)
-    for z in range(65, 148, 3):
-        m.box(16.65, 4.9, z, .45, 32, .32, metal("797c7e"))
+    if m.detail:
+        for z in range(65, 148, 3):
+            m.box(16.65, 4.9, z, .45, 32, .32, metal("797c7e"))
     # Alternating recessed bridges between the guest wings.
     for x, z, top, count in ((42, 33, 51.4, 4), (36, 51.4, 64, 4),
                               (32, 95, 115, 6), (23, 115, 134, 6)):
-        m.box((x+16.5)/2, 4.9, z, x-16.5, 32.2, top-z, window("475869"), top=ROOF)
+        m.box((x+16.5)/2, 4.9, z, x-16.5, 32.2, top-z, curtain("475869"), top=ROOF)
         for i in range(count):
             m.box(x, 4.9, z+i*(top-z)/count, 1.3, 32.2, .77, DARK)
         if m.detail:
             for i in range(10):
                 m.box(x, -10+i*3.25, z, .25, .16, top-z, EDGE)
-    m.column(44.6, 5, 33, 11, 9.6, curtain("507485"), 32, cap=ROOF)
-    m.column(44.6, 5, 42.6, 11.2, .55, EDGE, 32, cap="867a71")
+    segments = 32 if m.detail else 16
+    m.column(44.6, 5, 33, 11, 9.6, curtain("507485"), segments, cap=ROOF)
+    m.column(44.6, 5, 42.6, 11.2, .55, EDGE, segments, cap="867a71")
     if m.detail:
         for z in (34.2, 38.2, 41.8):
             m.column(44.6, 5, z, 11.1, .22, EDGE, 32, cap=False)
@@ -131,8 +137,8 @@ def build(m):
                 m.box(-25+i*2.6, y, 151, .24, .28, 17.3, EDGE)
     for z in (151, 156.8, 162.6):
         m.box(-9.5, 4.9, z, 34.7, 33.1, .9, EDGE)
-        m.box(-9.5, 4.9, z+.9, 34.25, 32.6, 4.6, warm("71696a"))
-    m.column(-14, 4.5, 168.3, 10.6, 7.6, metal("aaa5a0"), 32, cap=ROOF)
+        m.box(-9.5, 4.9, z+.9, 34.25, 32.6, 4.6, curtain("71696a"))
+    m.column(-14, 4.5, 168.3, 10.6, 7.6, metal("aaa5a0"), segments, cap=ROOF)
     if m.detail:
         for i in range(4):
             m.column(-14, 4.5, 169+i*1.8, 10.75, .32, DARK, 32, cap=False)

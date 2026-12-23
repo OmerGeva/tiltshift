@@ -38,16 +38,15 @@ def office(w, bays, side, detail):
     pitch = 178/39
     for floor in range(39):
         z = 11+floor*pitch
+        # Preserve the occupied bays across the detail transition.
+        for j in range(bays):
+            key = (j*73 + floor*43 + side*19 + j*floor*11) % 101
+            color = glass(("247279", "317d82", "387e83", "2e6b75")[key % 4])
+            if key < 18:
+                color = warm("4c8583") if key < 7 else window("39757e")
+            w.panel(step*(j+.5), z, step-.13, 2.85, color, .12)
         if detail:
-            for j in range(bays):
-                key = (j*73 + floor*43 + side*19 + j*floor*11) % 101
-                color = glass(("247279", "317d82", "387e83", "2e6b75")[key % 4])
-                if key < 18:
-                    color = warm("4c8583") if key < 7 else window("39757e")
-                w.panel(step*(j+.5), z, step-.13, 2.85, color, .12)
             w.panel(w.length/2, z+3.76, w.length, .09, SEAM, .18)
-        else:
-            w.panel(w.length/2, z, w.length, 2.85, window("316f76"), .11)
     for j in range(bays+1):
         w.panel(j*step, 10.65, .15, 180.45, FRAME, .25)
         if detail and j < bays:
