@@ -1,3 +1,4 @@
+import {clipTime} from '../gl/scene';
 import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
 import {Ranges,clipPlanes} from '../gl/ranges';
@@ -112,7 +113,7 @@ export class Renderer implements Engine {
   private sun:Vec3=[-.517,.403,.755];
   private calls=0;
   private triangles=0;
-  private settled?:{camera:Camera;paintRevision?:number;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
+  private settled?:{camera:Camera;paintRevision?:number;ambientTime?:number;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
   get refining(){return this.history.active||this.shadowClock.late;}
   get sceneDepth(){return this.target?.depth;}
   get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
@@ -278,7 +279,7 @@ export class Renderer implements Engine {
     // Don't resubmit the city for every step of the same transition.
     const cache=this.settled;
     if(cache?.camera===c&&cache.paintRevision===frame.paintRevision&&this.target?.w===w&&this.target.h===h&&
-      cache.night===night&&cache.time===frame.time&&cache.azimuth===azimuth&&cache.altitude===altitude&&
+      cache.night===night&&cache.time===frame.time&&cache.ambientTime===frame.ambientTime&&cache.azimuth===azimuth&&cache.altitude===altitude&&
       cache.ids.length===batches.length&&batches.every((b,i)=>cache.ids[i]===b.id)&&cache.pages===cover){
       this.show(encoder,frame,this.target,output);
       return {drawCalls:this.calls,triangles:0};
@@ -286,7 +287,7 @@ export class Renderer implements Engine {
     this.settled=undefined;
     let pose='';
     for(const batch of batches)if(batch.motion){
-      batch.offset=displacement(batch.motion,frame.time);
+      batch.offset=displacement(batch.motion,clipTime(frame,batch,batch.motion));
       pose+=':'+batch.offset.join(',');
     }
     this.sun=[Math.sin(azimuth)*Math.cos(altitude),Math.cos(azimuth)*Math.cos(altitude),Math.sin(altitude)];
@@ -345,7 +346,7 @@ export class Renderer implements Engine {
       this.bloom.render(encoder,target.color);
       this.calls+=5;
     }
-    if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
+    if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
     this.show(encoder,frame,target,output);
     return {drawCalls:this.calls,triangles:this.triangles};
   }
