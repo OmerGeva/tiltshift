@@ -3,7 +3,7 @@ from art import curtain, glass, metal, rectangle, warm
 from architecture import arcade, facade, mechanical
 
 PLACE = dict(name="111 Willoughby Street", at=[-73.98465961, 40.69231327], angle=-2.461,
-             group="tower", order=147, detail=84, view=[0, 0, 68.8, 17.71, 52.0, -45],
+             group="tower", order=147, detail=84, view=[0, 0, 68.8, 17.71, 52.0, -150],
              anchor=[0, 0, 127.4], replace=[[0.0, 0.0, 9, 9]])
 
 SITE = [(12.1, -9.2), (12.1, 9.2), (-12.1, 9.2), (-12.1, -9.2)]
