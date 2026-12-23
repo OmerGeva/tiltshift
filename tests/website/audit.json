@@ -8295,8 +8295,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/hyatt-place-chelsea",
    "audited": "2026-12-23",
+   "id": "new-york/hyatt-place-chelsea",
    "name": "Hyatt Place Chelsea",
    "description": "Footprint, bearing and 127.7 m height come from the city footprint survey; lot depth and the 45 storey count from PLUTO. Storeys and the six street-face bays are spaced evenly. Window size, entrance, rear wing, bulkhead, tanks, railing and colours are simple estimates. Photographs supplied only countable or nameable facts; nothing is measured from their pixels. No image, signage lettering or logo is included.",
    "checked": "2026-12-23",
@@ -11083,6 +11083,68 @@
    "files": {
     "landmarks/penn-1.bkm": "299fafb80f447c8ef15b134675c254f207b82a569957b398e914df11643380ad",
     "landmarks/penn-1-small.bkm": "529ad23c3904f16ea8e4b4c713c29a6e007c3131f583ac7c15a71f52804a3bf3"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/penn-2",
+   "audited": "2026-12-23",
+   "name": "Penn 2",
+   "description": "Slab plan, centroid and roof height follow the municipal footprint and the generated survey building. The survey predates the renovation, so the new facade, colonnade crown, corner loggias, the block over the Seventh Avenue sidewalk (its height, projection and 131 m length from the owner's approximate 430 ft frontage), raking columns, terrace and station entrance are estimated by eye from the owner's published views. No signage or lettering.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "reference",
+     "url": "https://www.vno.com/office/property/penn-2/3311675/landing",
+     "terms": "reference-only",
+     "use": "Renovated curtain wall, corner loggias, roof colonnade, terraces, approximate 430 ft base frontage toward Seventh Avenue and completion in 2023. Appearance judged by eye, nothing traced."
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 859836, BIN 1083026, BBL 1007810002",
+     "use": "Position, bearing, slab plan and replacement centroid. Survey roof height 131.6 m.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 1268565, BIN 1090090",
+     "use": "Replacement mask for the former low entrance in front of the building.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 859836, 7 roof planes",
+     "use": "Measured main roof at 126 m and rooftop plant room to 132 m.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1007810002",
+     "use": "Check the lot identity (392 7 AVENUE).",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/penn-2/model.py",
+   "recipeSha256": "0dc86aca30c36d9d642ee618e8fa6d2b73028eeee624e1643f37fa90d626c136",
+   "files": {
+    "landmarks/penn-2.bkm": "d046124fd5902c92d27ff5288b28604698b23eab790a85ad39af47a9185346f3",
+    "landmarks/penn-2-small.bkm": "eb54ce1477eb7d157bfa66d9594f970aeb72a729fb33330c3359ab158284c92c"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -14799,7 +14861,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 193,
+  "cited": 195,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -15141,6 +15203,11 @@
     "name": "Madison Square Garden",
     "height_roof": "145.64"
    },
+   "1083026": {
+    "bin": "1083026",
+    "name": "Two Penn Plaza",
+    "height_roof": "431.79"
+   },
    "1083346": {
     "bin": "1083346",
     "construction_year": "1973",
@@ -15360,6 +15427,10 @@
     "bin": "1089972",
     "construction_year": "2020",
     "height_roof": "998"
+   },
+   "1090090": {
+    "bin": "1090090",
+    "height_roof": "42.21"
    },
    "1090115": {
     "bin": "1090115",
