@@ -17,13 +17,13 @@ await session(async(browser,origin,family)=>{
     if(r.url().includes('/cover/us-2021-v200/'))files.push(new URL(r.url()).pathname.split('/').slice(4).join('/'));
   });
   const view='view=-122.4785,37.8181,14.2,46,65,0';
-  await page.goto(origin+'/world.html?local&'+view);
+  await page.goto(origin+'/world.html?cover&local&'+view);
   await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles>0);
   await page.evaluate(()=>map.tiltshift.whenIdle());
   assert.deepEqual(files,[],'local mode never contacts the public layer');
 
   const image=page.waitForResponse(r=>r.url().endsWith('/cities/san-francisco-full.png'));
-  await page.goto(origin+'/world.html?'+view);
+  await page.goto(origin+'/world.html?cover&'+view);
   assert.ok((await image).ok());
   await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles>0);
   await page.evaluate(()=>map.tiltshift.whenIdle());
@@ -46,7 +46,7 @@ await session(async(browser,origin,family)=>{
   const abroad=await browser.newPage({viewport:{width:640,height:480}});
   const outside=[];
   abroad.on('request',r=>{if(r.url().includes('/cover/'))outside.push(r.url());});
-  await abroad.goto(origin+'/world.html?view=2.35,48.85,12,0,0');
+  await abroad.goto(origin+'/world.html?cover&view=2.35,48.85,12,0,0');
   await abroad.waitForFunction(()=>window.map?.getSource?.('bk-planet')&&map.areTilesLoaded());
   assert.deepEqual(outside,[]);
   await abroad.close();
