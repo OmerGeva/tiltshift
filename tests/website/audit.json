@@ -18836,8 +18836,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/penn-1",
    "audited": "2026-12-23",
+   "id": "new-york/penn-1",
    "name": "Penn 1",
    "description": "Survey geometry establishes the site, setbacks, 12th-13th plant band, two glazed upper floors and separate west/east crown levels. The recessed east well, four-fan bank, west cooling unit and raised penthouse follow city records; minor ducts, dunnage bracing, rails, terrace planting and the coral/ice approximation of color-changing lights are estimated from current views. An original block-letter 1 marks the signs on the east and west ends and near opposite corners of the north and south sides, added at the maintainer's request. No obsolete tall antenna.",
    "checked": "2026-12-23",
@@ -20317,6 +20317,59 @@
    "files": {
     "landmarks/the-everly.bkm": "9089bc0a9a82a82693b675a2f7f30a095e150588e1d270fb2d1c2fc007e7b310",
     "landmarks/the-everly-small.bkm": "85c3a35bc6912d1cb6bd4f3e02a8cd179a1361664315556992dad9eb7059aa40"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "new-york/the-met",
+   "name": "The Metropolitan Museum of Art",
+   "description": "Original miniature of The Met Fifth Avenue. Rotated and simplified the NYC footprint including the park projection and end pavilions, using the reported roof height for the main block. Wing heights, galleries, glazing, terrace levels, planting and lighting are artistic estimates. The campus spans 307 metres. Repeated skylights, portico relief and fountain courts add detail beyond the usual single-building size budget.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 120474, BIN 1083810 (tile 3/4_8 building 59)",
+     "use": "Site, orientation, perimeter and 87.77 ft roof datum.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press-releases/the-great-hall-of-the-metropolitan-museum-of-art-2010-general-information",
+     "use": "Limestone and three arches flanked by paired columns."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press",
+     "use": "Facade photograph for the steps and twin fountain arrangement."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/zh/perspectives/opening-of-the-mets-new-david-h-koch-plaza",
+     "use": "Granite, tree allees and shaded seating."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250422/1000-Fifth-Avenue-and-Central-Park.pdf#page=104",
+     "use": "Presence of roof lights, terraces and varied roof volumes only."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/the-met/model.py",
+   "recipeSha256": "6a64a44de1e05dc0539afd71fca7c9ca3fccee55e210db6ae358b8e7dce651d9",
+   "files": {
+    "landmarks/the-met.bkm": "1dca6f79aa26abc5eaf5d5bfe295cdc8fef71a7df479c520e7de581af233105d",
+    "landmarks/the-met-small.bkm": "13df70290e67a036fb48682fe421747afb1c4edd79481bb0c956c88a51731529"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -33035,10 +33088,10 @@
    }
   },
   {
-   "audited": "2026-12-23",
    "id": "washington-dc/us-capitol",
+   "audited": "2026-12-23",
    "name": "United States Capitol",
-   "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting.",
+   "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting. Close detail exceeds the usual budget to retain the 36-bay drum, stone screens, west terrace arcades and glazed roofs across both wings. Roof divisions, lanterns and masonry spacing are illustrative.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -33133,13 +33186,31 @@
      "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building",
      "use": "751-foot length, 288-foot height from the east front and tiered windows of the dome.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/what-we-do/projects/dome-restoration-project/by-the-numbers",
+     "use": "Cast iron, 36 peristyle windows and columns, gallery and lantern.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-grounds/olmsted-terrace",
+     "use": "Marble terrace walls and four west lanterns.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/history",
+     "use": "Copper roofing on the wings and connecting corridors.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/us-capitol/model.py",
-   "recipeSha256": "a81fa04000f0b09ffaac53026c6ce22e35d1097e56e85538a2eed9b6d62f8cab",
+   "recipeSha256": "eb222e813be2a800d3c829fa7cd6a3bf27d04f32c3b3bf8a9ea463ad461b4d8e",
    "files": {
-    "landmarks/us-capitol.bkm": "483c6eeb05f0c8936754dd047d0194bd8092100907556e791bdb61859d4b8b52",
-    "landmarks/us-capitol-small.bkm": "f90e0c7f14ee64dd23c272fd1c5b6e7e8be27b1e39cbc797374123250ca05869"
+    "landmarks/us-capitol.bkm": "9a78b9d5cfbe8eee43f9390e760a6bc210150654c98032309cb6b0e2d9853cb3",
+    "landmarks/us-capitol-small.bkm": "4c3369ee2df1aa40d28219f7851a77eabecdf519255046bc49357592ee12f0d2"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -33147,8 +33218,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/us-capitol.zip",
-    "bytes": 30456,
-    "sha256": "7f26b501f62c270410d5db4d9dd0b37a13657ac424cb3a40bf2e5e14946af0a9"
+    "bytes": 38323,
+    "sha256": "e891ac412da1ebd6546bfe88a0344763d22630064e413f350c75c257f7a308fd"
    }
   },
   {
@@ -35815,7 +35886,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 212,
+  "cited": 213,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36200,6 +36271,11 @@
     "bin": "1083346",
     "construction_year": "1973",
     "height_roof": "711"
+   },
+   "1083810": {
+    "bin": "1083810",
+    "name": "The Metropolitan Museum",
+    "height_roof": "87.77"
    },
    "1083837": {
     "bin": "1083837",
