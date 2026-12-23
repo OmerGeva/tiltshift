@@ -32,7 +32,7 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
       // street tiles. Put those streets on the wire first.
       const [model,...streets]=home.files
       for(const file of streets)start(file,'high')
-      start(model,'low')
+      start(model)
     }
   }
   // The next tiles do come from there. Not every browser follows a

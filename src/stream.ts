@@ -77,9 +77,6 @@ export class Stream {
   private presented=false;
   private reveal?:number;
   groundOnly=true;
-  private surfaced=false;
-  private deadline?:number;
-  private waitingForCover=false;
   private land?:ImageBitmap|null;
   private cells:Cell[]=[];
   private models:[string,string][]=[];
@@ -188,14 +185,10 @@ export class Stream {
   }
   cover(load:ReturnType<typeof cityCover>){
     this.land=null;
-    this.waitingForCover=true;
     load().then(image=>{
       if(this.dead)image?.close();
-      else if(image)this.land=image;
-    }).catch(error=>{if(!this.dead)console.warn('Land cover unavailable',error);}).finally(()=>{
-      this.waitingForCover=false;
-      if(!this.dead)this.invalidate();
-    });
+      else if(image){this.land=image;this.invalidate();}
+    }).catch(error=>{if(!this.dead)console.warn('Land cover unavailable',error);});
   }
   takeLand(){
     const image=this.land;
@@ -218,7 +211,7 @@ export class Stream {
   /** Continue from a preview of the same city, without a second download. */
   inherit(other:Stream,late?:Promise<ArrayBuffer|undefined>,request?:AbortController) {
     // The preview has already shown the ground. Do not flatten it again.
-    this.groundOnly=other.groundOnly;
+    this.groundOnly=other.groundOnly&&!other.groundTiles;
     this.trailing=request;
     late?.catch(()=>undefined).then(data=>{
       // The controller also holds on to everything the preview consists of.
@@ -417,7 +410,7 @@ export class Stream {
     if(far&&(!edge||this.transit)||forecast&&!center&&this.transit&&cell.level<=1)return;
     // The rest of the incoming edge queues behind blocks as near on screen.
     const rank=center?(forecast?-46:-100):far?priority+1:forecast?priority-.93:
-      !this.presented&&this.preview?.has(key)?-96:priority;
+      !this.presented&&this.preview?.has(key)?-99:priority;
     this.add({key,url:this.tile(key),priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
@@ -488,12 +481,9 @@ export class Stream {
         return true;
       });
     }
-    // On a cold view, even a central landmark must not displace the
-    // street tiles. Retain the normal predictor priorities during a drag.
-    this.queue.sort((a,b)=>{
-      if(this.groundOnly&&!moving&&!!a.landmark!==!!b.landmark)return a.landmark?1:-1;
-      return a.priority-b.priority;
-    });
+    // Opening streets (-100, -99) come before the featured model (-98).
+    // It can load ahead of distant tiles and pavement markings.
+    this.queue.sort((a,b)=>a.priority-b.priority);
     let stalled=false;
     for (const [key,{controller,id,sent}] of this.busy) {
       if(key==='overview'||this.wanted.has(key)||this.messages.has(id))continue;
@@ -569,19 +559,6 @@ export class Stream {
     this.presented=true;
     return true;
   }
-  // Keep one actual surface frame even on a warm cache. A missing tile
-  // or a stalled optional land texture must not strand the city in 2D.
-  private advanceSurface(complete:boolean){
-    if(!this.groundOnly||!this.groundTiles)return;
-    if(this.surfaced){
-      this.groundOnly=false;
-      clearTimeout(this.deadline);
-    }else{
-      const ready=()=>{this.surfaced=true;this.invalidate();};
-      if(complete&&!this.waitingForCover)ready();
-      else this.deadline??=window.setTimeout(ready,1500);
-    }
-  }
   private uploaded(key:string): Batch|undefined {
     const item=this.resident.get(key);
     if(item){item.frame=this.version;return item.batch;}
@@ -605,8 +582,11 @@ export class Stream {
     const {active:selected,partial,missing}=selectResidents(this.cells,this.lastCells,key=>this.resident.has(key));
     this.refining=missing;
     if(!this.showFirst(selected.length))return [];
+    // Draw streets once, then use all available buildings on the very
+    // next frame, even while surrounding tiles and vegetation are loading.
+    if(this.groundOnly&&this.groundTiles)this.groundOnly=false;
     this.lastCells=selected;this.groundTiles=selected.length;
-    this.advanceSurface(!missing);
+    if(this.groundOnly&&this.groundTiles)this.invalidate();
     const overview=missing?this.uploaded('overview'):undefined;
     this.overview=!!overview;
     const masks=overview||partial.size?this.table.forCells(selected):undefined;
@@ -649,7 +629,6 @@ export class Stream {
   }
   destroy(){
     this.dead=true;this.trailing?.abort();this.trailing=undefined;
-    clearTimeout(this.deadline);
     this.land?.close();
     clearTimeout(this.reveal);
     const {twin}=this;

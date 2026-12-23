@@ -50,9 +50,9 @@ blocks cover the most screen space. Once the first block arrives, the renderer
 gives adjacent streets up to 200 ms to join it. It can draw land, rivers,
 roads and street lighting while the landmark is still downloading. Terrain
 and buildings share a mesh, so the first pass skips the building materials.
-Buildings fade in once the visible blocks and optional vegetation are ready.
-A stalled tile or texture can hold them back for at most 1.5 seconds after
-the first block. The preview and host share the vegetation download.
+On the next frame, available buildings start fading in. Neighbouring tiles,
+pavement markings and vegetation continue loading independently. The
+preview and host share the vegetation download.
 
 Near a survey edge the stock street map stays visible while the city fills in.
 The extra zoom-13 building grid waits for the first streets and rivers. Run

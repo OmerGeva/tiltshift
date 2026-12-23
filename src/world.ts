@@ -95,7 +95,7 @@ export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
   return {version:8,name:'Tiltshift',projection:{type:'globe'},sky,
     light:{anchor:'map',position:[1.3,308,39],color:'#ffffff',intensity:.31},
     state:{'bk-night':{default:theme==='night'},'bk-light':{default:+(theme==='night')},
-      'bk-buildings':{default:1},'bk-streets':{default:true}},transition:{duration:380,delay:0},
+      'bk-streets':{default:true}},transition:{duration:380,delay:0},
     sources:{[relief]:atlas('day'),[nightRelief]:atlas('night'),
       [earth]:{type:'geojson',data:rootURL(tiles)+'earth.geojson',maxzoom:5,tolerance:.24,
       attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
@@ -206,13 +206,15 @@ function planetLayers():LayerSpecification[] {
       filter:['!=',['get','hide_3d'],true],
       paint:{'fill-color':lit('#838699','#14254a'),'fill-translate-anchor':'map',
         'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2.6,3.4]],20,['literal',[21,25]]],
-        'fill-opacity':['*',.36,['number',['global-state','bk-buildings']]]}},
+        'fill-opacity':['case',['global-state','bk-streets'],.36,0],
+        'fill-opacity-transition':{duration:180}}},
     {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
       filter:['!=',['get','hide_3d'],true],
       // MapLibre adds ambient light to this material. Match the resulting
       // roof to the low-rise survey in both themes, independent of height.
       paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
-        'fill-extrusion-opacity':['number',['global-state','bk-buildings']],
+        'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
+        'fill-extrusion-opacity-transition':{duration:180},
         'fill-extrusion-height':floor,
         'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
         'fill-extrusion-vertical-gradient':true}},
@@ -383,38 +385,28 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     }).catch(error=>{
       retryAt=performance.now()+30000;
       if(!signal.aborted)console.warn('Land cover unavailable',error);
-    }).finally(()=>{request=undefined;if(!signal.aborted)map.triggerRepaint();});
+    }).finally(()=>{request=undefined;});
   };
-  // The vegetation texture can beat the actual streets to the screen.
-  // Give roads and water a full frame before drawing any roofs. The
-  // extra building grid never gets to compete with the first street grid.
+  // The street grid just painted. Start roofs and vegetation together
+  // on the next frame, independently of when either download finishes.
   const opening=()=>{
-    if(!live||!map.getLayer(layer.id))return;
-    if(!streets){
-      if(!map.isSourceLoaded(planet))return;
-      streets=true;
-      map.setGlobalStateProperty('bk-streets',true);
-      detail();
-      map.triggerRepaint();
-      return;
-    }
-    if(openingTimer&&(request||map.getSource(coverId)&&!map.isSourceLoaded(coverId)))return;
+    if(!live||!map.getLayer(layer.id)||!map.isSourceLoaded(planet))return;
     clearTimeout(openingTimer);
     map.off('render',opening);
-    map.setGlobalStateProperty('bk-buildings',1);
+    streets=true;
+    map.setGlobalStateProperty('bk-streets',true);
+    detail();
     layer.setWorldGround('ready');
   };
   // A stalled source must not hide available survey data. A late street
   // grid still goes through the normal render order when it arrives.
   const startGround=()=>{
     streets=false;
-    map.setGlobalStateProperty('bk-buildings',0);
     map.setGlobalStateProperty('bk-streets',false);
     layer.setWorldGround('loading');
     map.on('render',opening);
     openingTimer=window.setTimeout(()=>{
-      openingTimer=0;
-      if(map.getLayer(layer.id))layer.setWorldGround(streets?'ready':undefined);
+      if(map.getLayer(layer.id))layer.setWorldGround(undefined);
     },3000);
   };
   const sync=(settled=false)=>{

@@ -37,6 +37,11 @@ await session(async(browser,origin,family)=>{
   const page=await browser.newPage({viewport:{width:515,height:401},reducedMotion:'reduce'});
   const errors=watch(page);
   let ground,buildings;
+  const vegetation=Promise.withResolvers();
+  await page.route('**/cover/**/index.json',async route=>{
+    await vegetation.promise;
+    await route.fulfill({json:{version:1,tileSize:1024,minzoom:4,maxzoom:12,rows:{}}});
+  });
   const requests=[];
   await page.route('https://tiles.openfreemap.org/**',async route=>{
     const url=route.request().url();
@@ -62,6 +67,7 @@ await session(async(browser,origin,family)=>{
       if(!map.isSourceLoaded('bk-planet'))return;
       map.off('render',first);
       window.firstGrid=pixels();
+      window.streetReady=map.tiltshift.worldGround;
     };
     map.on('render',first);
     window.nextGrid=()=>new Promise(resolve=>{
@@ -74,13 +80,15 @@ await session(async(browser,origin,family)=>{
   for(const [zoom,lat] of [[12.29,39.943436462],[14.3,39.951858927]])for(const theme of ['day','night']){
     requests.length=0;
     ground=Promise.withResolvers();buildings=Promise.withResolvers();
-    await page.goto(origin+'/world.html?hide&view=-75.163,'+lat+','+zoom+',0,0&theme='+theme);
+    await page.goto(origin+'/world.html?hide&cover&view=-75.163,'+lat+','+zoom+',0,0&theme='+theme);
     await page.waitForFunction(()=>window.map?.getSource?.('bk-planet'));
     if(webgpu)assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu');
     assert.equal(await page.evaluate(()=>!!map.getSource('bk-blocks')),false);
     await observe();
     ground.resolve();
     await page.waitForFunction(()=>window.firstGrid);
+    assert.equal(await page.evaluate(()=>window.streetReady),'ready','roofs can start while vegetation is pending');
+    vegetation.resolve();
     assert.equal(requests[0],Math.floor(zoom));
     assert.equal(await page.evaluate(()=>!!map.getSource('bk-blocks')),zoom<13);
     const [water,road,grass]=await page.evaluate(()=>window.firstGrid);
@@ -99,9 +107,6 @@ await session(async(browser,origin,family)=>{
 
   // The explorer must not dismiss the loader on the empty background
   // frame, or wait for buildings after the streets are usable.
-  await page.route('**/cover/**/index.json',route=>route.fulfill({json:{
-    version:1,tileSize:1024,minzoom:4,maxzoom:12,rows:{}
-  }}));
   ground=Promise.withResolvers();buildings=Promise.withResolvers();
   await page.goto(origin+'/map?view=-75.163,39.943436462,12.29,0,0,0');
   await page.waitForFunction(()=>window.map?.getSource?.('bk-planet'));
@@ -113,10 +118,14 @@ await session(async(browser,origin,family)=>{
   await page.waitForFunction(()=>map.loaded()&&map.areTilesLoaded());
 
   // Inside the survey a single tile holds roads AND low-rise buildings.
-  // Withhold the optional vegetation index. Streets must still render,
-  // and a stalled index must not prevent the final 3D frame or idle.
-  const tiles=Promise.withResolvers(),index=Promise.withResolvers();
-  await page.route('**/*.bkt',async route=>{await tiles.promise;await route.continue();});
+  // Release just the central street tile. Roofs on this block should
+  // appear one frame later while the neighbours and cover are stalled.
+  const tiles=Promise.withResolvers(),neighbours=Promise.withResolvers(),index=Promise.withResolvers();
+  await page.route('**/*.bkt',async route=>{
+    const central=route.request().url().endsWith('/3/0_0.bkt');
+    await (central?tiles:neighbours).promise;
+    await route.continue();
+  });
   await page.route('**/cover/**/cities.json',async route=>{
     await index.promise;
     await route.fulfill({json:{}});
@@ -136,23 +145,30 @@ await session(async(browser,origin,family)=>{
         if(r>228&&g>223&&b>211&&r>b)land++;
         if(r>142&&r<174&&g>r&&b>g&&b-r<26)roads++;
       }
-      return {land:land*4/data.length,roads:roads*4/data.length,
+      const {frames,refining}=map.tiltshift.getStats();
+      return {frames,refining,land:land*4/data.length,roads:roads*4/data.length,
         models:map.tiltshift.visible.filter(b=>b.landmark).length};
     };
     map.on('render',()=>{
-      const {groundTiles,refining}=map.tiltshift.getStats();
-      if(groundTiles&&!refining)window.surface??=streetFrame();
+      if(!map.tiltshift.getStats().groundTiles||window.nextSurface)return;
+      if(!window.surface){window.surface=streetFrame();map.triggerRepaint();}
+      else window.nextSurface=streetFrame();
     });
   });
   tiles.resolve();
+  await page.waitForFunction(()=>window.nextSurface);
+  const [first,next]=await page.evaluate(()=>[window.surface,window.nextSurface]);
+  neighbours.resolve();
   const stats=await page.evaluate(()=>map.tiltshift.whenIdle());
   index.resolve();
   assert.equal(stats.errors,0);
-  const [first,last]=await page.evaluate(()=>new Promise(resolve=>{
-    map.once('render',()=>resolve([window.surface,streetFrame()]));
+  const last=await page.evaluate(()=>new Promise(resolve=>{
+    map.once('render',()=>resolve(streetFrame()));
     map.triggerRepaint();
   }));
-  console.log(family,{first,last});
+  console.log(family,{first,next,last});
+  assert.equal(next.frames,first.frames+1);
+  assert.ok(next.refining>0&&next.land<first.land-.1,'buildings visible while neighbours are still loading');
   assert.ok(first.land>.45&&first.roads>.04,'land and streets visible together');
   assert.equal(first.models,0);
   assert.ok(last.models>0&&last.land<first.land-.25,'buildings appear after the streets');
