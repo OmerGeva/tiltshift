@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/municipal-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The surveyed wings and central tower precede progressively smaller circular tiers. A true passage crosses the ground floor. Spacing of the columns, roof profile and gilded finial are interpretive. A simple metal finial stands in for sculpture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 373634, BIN 1001394, nyc-buildings-000.csv line 385",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 168.37 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 373634, 31 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001210001",
+      "use": "Check the building identity against the lot address (1 CENTRE STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/david-n-dinkins-manhattan-municipal-building.page",
+      "terms": "reference-only",
+      "use": "Civic identity and placement of the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://a856-centre360.nyc.gov/About",
+      "terms": "reference-only",
+      "use": "Overall 580-foot height and number of floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://culturenow.org/site/de5465c4-34ab-4f49-88c4-2da9c8e21bcc",
+      "terms": "reference-only",
+      "use": "Arrangements of the low colonnades and open central arch."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File%3AThe_David_N._Dinkins_Manhattan_Municipal_Building.jpg",
+      "terms": "reference-only",
+      "use": "Projection of the end wings and the cornice over the arches."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

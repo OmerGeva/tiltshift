@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/19-dutch",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The footprint survey locates the facade and the 221.6 m roof. The 231 m architectural top includes the screen. Irregular pale strips suggest the changing reflectance of its patterned glazing without reproducing its artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1286114, BIN 1090115, nyc-buildings-000.csv line 44263",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 221.59 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000780047",
+      "use": "Check the building identity against the lot address (114 FULTON STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/19-dutch-street/19176",
+      "terms": "reference-only",
+      "use": "231 m architectural height and visual check of the slim glass profile."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architectmagazine.com/project-gallery/19-dutch_o",
+      "terms": "reference-only",
+      "use": "Facade material, decorative frit and rooftop lounge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.slcearch.com/project/19-dutch/",
+      "terms": "reference-only",
+      "use": "Street identity and roof terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/40-wall-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The city roof survey locates the Wall Street wing, Pine Street bar and offset upper tower. The distinctive roof and narrow tip together reach about 927 feet. The window composition and copper detailing are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 77845, BIN 1001018, nyc-buildings-000.csv line 149",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 245.98 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 77845, 59 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000430002",
+      "use": "Check the building identity against the lot address (40 WALL STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_NR_Wall_Street.pdf#page=76",
+      "terms": "reference-only",
+      "use": "L-shaped site, historic structure and architectural height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bn.ag.ny.gov/sites/default/files/2023-11/d552-corrected-offering-document-40-wall-by-ladder-capital.pdf#page=19",
+      "terms": "reference-only",
+      "use": "Confirm the roof finish and pinnacle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mountainsoftravelphotos.com/USA%20-%20New%20York%20City/08%20World%20Trade%20Center/slides/33%2040%20Wall%20St%20Trump%20Building%20Green%20Pyramid-Shaped%20Crown%20And%20Gothic%20Spire%20From%20One%20World%20Trade%20Center%20Observatory%20Late%20Afternoon.html",
+      "terms": "reference-only",
+      "use": "Roof color, corner piers and ribs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nycurbanism.com/photography/40-wall-street-1930",
+      "terms": "reference-only",
+      "use": "Relative lengths of the lantern and mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

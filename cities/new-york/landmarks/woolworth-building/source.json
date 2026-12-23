@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/woolworth-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "City roof planes locate the Broadway tower and the U-shaped wings. The pinnacle uses the public 792-foot architectural height. Grouped vertical ribs, recessed bays, dormers and the lantern are original simplifications.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 401853, BIN 1087167, nyc-buildings-000.csv line 42143",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 237.74 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 401853, 117 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001237501",
+      "use": "Check the building identity against the lot address (233 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nicholsonandgalloway.com/news/nicholson-and-galloway-awarded-woolworth/",
+      "terms": "reference-only",
+      "use": "Material and restoration of the copper roof and terra cotta."
+    },
+    {
+      "kind": "reference",
+      "url": "https://mappingnyc.mcny.org/o/mcny/post/fedf07e6-4508-4059-864b-5924edc497c0",
+      "terms": "reference-only",
+      "use": "Height of the Gothic tower, including the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://leodesignnyc.com/blogs/journal/the-cathedral-of-commerce",
+      "terms": "reference-only",
+      "use": "Pinnacles, dormers and weathered copper color."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.prlog.org/13121125-klein-civil-rights-expands-with-new-offices-in-new-yorks-historic-woolworth-building.html",
+      "terms": "reference-only",
+      "use": "Relative scale of the secondary turrets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

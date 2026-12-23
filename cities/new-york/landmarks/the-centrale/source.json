@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/the-centrale",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The street level follows the survey footprint. The shaft and glass top step back in two stages. The light and dark folded panels and mechanical screening are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1288801, BIN 1090524, nyc-buildings-000.csv line 44503",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 244.45 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013047502",
+      "use": "Check the building identity against the lot address (138 EAST 50TH STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcparch.com/work/the-centrale",
+      "terms": "reference-only",
+      "use": "Architect description of crystalline panels and the two terracotta colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://markondo.com/projects/97828af6-a357-45ac-86f5-d2d94ddbccae",
+      "terms": "reference-only",
+      "use": "Visual check of proportions at the roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://decodenyc.com/blog/the-centrale-refined-vertical-living-in-midtown-manhattan",
+      "terms": "reference-only",
+      "use": "Blue curtain wall, arrangement of vertical fins and narrow crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

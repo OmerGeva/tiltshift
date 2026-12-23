@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/the-spiral",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The envelope and city roof measurement are checked against the completed tower. The turn lengths, individual bay widths, tree spacing and planting depths are approximations. Each storey cuts a real planted step from the outer wall.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1297058, BIN 1090122, nyc-buildings-000.csv line 44266",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 313.64 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007060017",
+      "use": "Check the building identity against the lot address (527 WEST 34 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://big.dk/projects/the-spiral-4456",
+      "terms": "reference-only",
+      "use": "Height, floor count and continuous sequence of planted terraces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.otis.com/en/company/industries-projects/otis-global-projects/the-spiral",
+      "terms": "reference-only",
+      "use": "Check the reported 314 m height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.revistaad.es/articulos/the-spiral-nuevo-rascacielos-de-bjarke-ingels-nueva-york",
+      "terms": "reference-only",
+      "use": "Overall relationship of the steps to the glazed facade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://divisare.com/projects/489032-big-bjarke-ingels-group-laurian-ghinitoiu-the-spiral",
+      "terms": "reference-only",
+      "use": "Terrace profiles and hanging gardens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

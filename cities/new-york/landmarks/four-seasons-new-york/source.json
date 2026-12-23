@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/four-seasons-new-york",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The 204 m hotel roof and the service cap just above it correspond to separate measured levels. The narrow central shaft, clipped corners and stepped north and south wings use the city roof planes. Window and parapet proportions are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 122987, BIN 1077862, nyc-buildings-000.csv line 36466",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 209.09 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 122987, 40 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012937501",
+      "use": "Check the building identity against the lot address (53 EAST 57 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://press.fourseasons.com/newyork/hotel-facts/",
+      "terms": "reference-only",
+      "use": "Operator confirmation of height, architect, limestone and Art Deco design."
+    },
+    {
+      "kind": "reference",
+      "url": "https://manhattancondo.com/manhattan/midtown-cbd/four-seasons-hotel-new-york",
+      "terms": "reference-only",
+      "use": "Confirm the 53 East 57th Street survey address and check upper setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

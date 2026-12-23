@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/one-manhattan-west",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The survey gives the perimeter, bearing and height. The curved glazing, taper under the first office floor, core position, roof cabinets and floor spacing are simplified from contextual checks.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1293489, BIN 1089972, nyc-buildings-000.csv line 44157",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 304.19 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007297504",
+      "use": "Check the building identity against the lot address (395 9TH AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/news/one-manhattan-west-opens/",
+      "terms": "reference-only",
+      "use": "Northeast tower location, column-free lobby, height and glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/two-manhattan-west/8897",
+      "terms": "reference-only",
+      "use": "Contrast between the two towers and their outer corners."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forum.newyorkyimby.com/t/new-york-1-2-manhattan-west-995-935-ft-67-56-floors/193?page=79",
+      "terms": "reference-only",
+      "use": "Viewed together along Ninth Avenue, for relative proportions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

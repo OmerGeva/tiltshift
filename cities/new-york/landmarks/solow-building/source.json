@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/solow-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The street envelope and 204.8 m height use the city survey. The arc of the lower glass, bright returns, brace spacing and recessed roof equipment are estimates. No plaza artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 848000, BIN 1035071, nyc-buildings-000.csv line 17490",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 204.80 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012730022",
+      "use": "Check the building identity against the lot address (9 WEST 57 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/projects/9-west-57th-street/",
+      "terms": "reference-only",
+      "use": "Overall dimensions and central service core."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Solow_Building",
+      "terms": "reference-only",
+      "use": "Curve and exposed steel bracing of the narrow ends."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2018/08/apollo-global-management-expands-hq-on-west-57th-street/",
+      "terms": "reference-only",
+      "use": "White end piers beside dark trusses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://long70s.tumblr.com/post/126182458867/the-solow-building-location-9-west-57th-st-new",
+      "terms": "reference-only",
+      "use": "Relationship between sloping lobby and straight upper facade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/383-madison",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The lower corner terraces, shift to the tall octagon, and upper rim use the city roof survey. Crown glazing, structural detail, panel spacing and lighting are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 945772, BIN 1035404, nyc-buildings-000.csv line 17576",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 221.06 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 945772, 26 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012820021",
+      "use": "Check the building identity against the lot address (383 MADISON AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/383_Madison_Avenue",
+      "terms": "reference-only",
+      "use": "Granite cladding, octagonal form and 21 m glass crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hines.com/properties/383-madison-avenue-new-york",
+      "terms": "reference-only",
+      "use": "Site and proportions, lantern appearance in the night skyline."
+    },
+    {
+      "kind": "reference",
+      "url": "https://manchesterhistory.net/architecture/2000/383madison.html",
+      "terms": "reference-only",
+      "use": "Upper lantern in context with Midtown towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

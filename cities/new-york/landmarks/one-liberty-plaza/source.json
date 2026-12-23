@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/one-liberty-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The city footprint determines the rectangular shell, and roof planes locate screens and cabinets. The heavy steel frame, window ribbons and double-height lobby are scaled illustrations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 581308, BIN 1001068, nyc-buildings-000.csv line 187",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 223.11 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 581308, 7 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000627501",
+      "use": "Check the building identity against the lot address (1 LIBERTY PLAZA).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/projects/one-liberty-plaza/",
+      "terms": "reference-only",
+      "use": "Exposed structural steel and the relation of the outer frame to the glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/one-liberty-plaza/1161",
+      "terms": "reference-only",
+      "use": "Architectural height of 226.5 m and rhythm of steel piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

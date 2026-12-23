@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/25-park-row",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The street-facing volume is based on the surveyed polygon. The upper tower on its northwestern side is an estimate with the 202.9 m architectural top. Balcony sizes, framing and mechanical screen are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1288530, BIN 1090475, nyc-buildings-000.csv line 44467",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 203.91 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000907504",
+      "use": "Check the building identity against the lot address (25 PARK ROW).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://cookfox.com/projects/25-park-row/",
+      "terms": "reference-only",
+      "use": "Park-facing terraces and the higher volume above the masonry base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/23-park-row/26340",
+      "terms": "reference-only",
+      "use": "Reported height, 666 feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://fieldcondition.com/blog/2020/12/11/construction-update-25-park-row-cookfox",
+      "terms": "reference-only",
+      "use": "Color, corner recesses, upper screen and distance view from the park."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}
