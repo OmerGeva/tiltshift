@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "id": "washington-dc/white-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The White House in the 2023 District survey, including the original East Wing, before later demolition and construction. The residence uses published dimensions and the grounds follow the surveyed footprint and drives. Portico profiles, floor levels, wing heights, roof details, gardens, fountain positions, planting and illumination are estimates. All geometry is original.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-places",
+      "record": "PLACE_NAME_ID 3017, OBJECTID 35724809",
+      "use": "Site identification and location using the District record for WHITE HOUSE.",
+      "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 3269",
+      "use": "Alignment, mansion and wing outlines, connecting galleries, portico extents, masks and replacement of generated building washington-dc/3/-2_1/34.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-roads",
+      "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+      "use": "Fit the north drive and south landing to the carriageways, especially OBJECTIDs 22327 and 22763. Keep lawn fountains and trees clear of roads.",
+      "url": "https://www.arcgis.com/home/item.html?id=e8299c86b4014f109fedd7e95ae20d52",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Roads. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-walks",
+      "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+      "use": "Fit the garden beds and South Portico flights and landing between the walks, particularly OBJECTIDs 20939, 20940, 21086–21088 and 21391. Keep the groves clear of walks.",
+      "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-centerlines",
+      "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+      "use": "Exclude surveyed street alignments from illustrative landscape planting.",
+      "url": "https://www.arcgis.com/home/item.html?id=6b05d209ce1f45f1b6c537fac8cec386",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, District Department of Transportation — Roadway Functional Classification. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-water",
+      "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+      "use": "Exclude surveyed water from illustrative landscape planting.",
+      "url": "https://www.arcgis.com/home/item.html?id=db65ff0038ed4270acb1435d931201cf",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Waterbodies. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+      "use": "Exclude surveyed adjacent structures from illustrative landscape planting.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-canopy",
+      "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+      "use": "Exclude surveyed canopy peaks from illustrative landscape planting.",
+      "url": "https://www.arcgis.com/home/item.html?id=08bda06465a74cd59a6d4231d882588d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, District Department of Transportation — DC Trees. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "3DEP 1/3 arc-second n39w078, sampled to the DC pack's 32 m terrain grid around (-569, 851) metres.",
+      "use": "Relative grades at the porticoes, wings, lawns and garden paths. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/White_House",
+      "use": "Bay spacing, alternating segmental and triangular window hoods, Truman Balcony and relative positions of the East and West Wings before demolition.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-I29-PURL-gpo24719/pdf/GOVPUB-I29-PURL-gpo24719.pdf#page=5",
+      "use": "National Park Service specifications for the 168 by 85½ foot central rectangle and 60/70 foot south parapet and roof. Rooftop balustrade and paired south stairs on page 20.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.whitehousehistory.org/in-a-white-house-passageway",
+      "use": "South Portico width, stair rise, seven openings, six Ionic columns, square plinths, pilasters and rusticated podium. Raised north approach.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nps.gov/whho/planyourvisit/viewing-the-white-house.htm",
+      "use": "Four columns across the North Portico, triangular pediment, upper parapet, hedge and roof flag.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.whitehousehistory.org/lighting-the-white-house",
+      "use": "Hanging iron and glass lantern under the floodlit North Portico.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.whitehousehistory.org/the-solarium",
+      "use": "Third floor Solarium above the south facade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.whitehousehistory.org/president-kennedys-rose-garden",
+      "use": "Formal planting beds and a magnolia by the South Portico.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-Y3-PURL-gpo142316/pdf/GOVPUB-Y3-PURL-gpo142316.pdf#page=22",
+      "use": "Presence of ornamental fountains on the North and South Lawns.",
+      "terms": "reference-only"
+    }
+  ]
+}
