@@ -33,7 +33,7 @@ export interface InstantOptions extends Options {
 // The preview understands these. A map with any other option starts as usual,
 // so that it never shows a camera or a style the real one would not.
 const known=new Set<string>(['container','tiles','workerURL','quality','detailFade','sun','terrain','streetDetail','labels','labelOptions','theme',
-  'catalog','id','onError','world','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
+  'catalog','id','onError','world','landCover','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
   'attributionControl','onFirstView'] satisfies (keyof InstantOptions)[]);
 const patience=5000; // milliseconds before MapLibre loads next to a slow preview
 const wait=(ms:number)=>new Promise<void>(done=>setTimeout(done,ms));
