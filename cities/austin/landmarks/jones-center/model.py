@@ -7,7 +7,7 @@ PLACE = {'name': 'The Contemporary Austin – Jones Center',
  'angle': -17.28,
  'group': 'attraction',
  'order': 83,
- 'view': [-0.7, -36.54, 6.41, 19.88, 38, 32.28],
+ 'view': [-0.7, -36.54, 6.41, 19.88, 38, -13],
  'detail': 67,
  'replace': [[0.29, 0.35, 3, 3]],
  'anchor': [11.53, -38.21, 18.61]}
