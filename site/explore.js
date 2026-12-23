@@ -93,9 +93,10 @@ function updateURL(){
   if(night)search.set('theme','night')
   if(!labels)search.set('labels','0')
   if(query.has('local'))search.set('local','')
+  if(query.has('renderer'))search.set('renderer',query.get('renderer'))
   history.replaceState(null,'','?'+search)
   drive.href='/navigation.html?'+new URLSearchParams({back:search.toString(),...(night?{theme:'night'}:{}),
-    ...(query.has('local')?{local:''}:{})})
+    ...(query.has('local')?{local:''}:{}),...(query.has('renderer')?{renderer:query.get('renderer')}:{})})
   document.title=(place.value?place.selectedOptions[0].text:city.selectedOptions[0].text)+' · Tiltshift'
 }
 
@@ -166,7 +167,7 @@ async function start(){
   const refreshLabels=()=>scene?.setLabelOptions(policy())
   const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
   const map=await createMap({
-    container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,labelOptions:policy(),
+    container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
@@ -273,6 +274,8 @@ async function start(){
     }
   }
   map.on('moveend',event=>{
+    // A lost graphics context takes the city off the map for a moment.
+    if(!map.getLayer(layer.id))return
     clearDistantPlace()
     // A location fix should never turn into a share link.
     if(riding||privateView||event.geolocateSource||locating())return

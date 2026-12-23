@@ -1,12 +1,18 @@
 import {chromium,webkit,firefox} from 'playwright';
 import {testServer} from '../scripts/serve.mjs';
 
-/** RENDERER=webgpu runs a test of the MapLibre host on WebGPU. */
+/** Tests of the MapLibre host run on WebGL 2 unless RENDERER=webgpu asks for
+ * the other renderer, or RENDERER=auto for the choice of the page. */
 export const webgpu=process.env.RENDERER==='webgpu';
-function adapt(browser) {
+function choose(browser) {
   const create=browser.newPage.bind(browser);
   browser.newPage=async options=>{
     const page=await create(options),open=page.goto.bind(page);
+    // Without a GPU the page picks WebGL 2 by itself, at the same address.
+    if(!webgpu){
+      await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));
+      return page;
+    }
     page.goto=(url,o)=>{
       const next=new URL(url);
       next.searchParams.set('renderer','webgpu');
@@ -45,7 +51,7 @@ export async function session(run) {
         ...webgpu?['--enable-unsafe-webgpu']:[]],
     }:{};
     browser=await ({chromium,webkit,firefox})[family].launch({...args,headless:!process.env.HEADED});
-    if(webgpu)adapt(browser);
+    if(process.env.RENDERER!=='auto')choose(browser);
     return await run(browser,site.url,family);
   } finally {
     await browser?.close();
