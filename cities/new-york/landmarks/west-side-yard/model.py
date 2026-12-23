@@ -2,9 +2,9 @@
 from art import lit, metal
 
 PLACE = dict(name="West Side Yard", at=[-74.0048, 40.755], angle=-29,
-             group="attraction", view=[32, 20, 2, 17.32, 55, 98], detail=58,
+             group="attraction", view=[32, 20, -2, 17.32, 58, 102], offset=-6.8, detail=58,
              area=[(-84,-55),(151,-55),(151,96),(-84,96)],
-             railCut=[[33,20,237,153]])
+             cut=[[33.5,20.5,235,151]], railCut=[[33,20,237,153]])
 
 # Western buffer x, track y, south to north. Short tracks clear the two sheds.
 TRACKS = [(28,-52.9),(-74,-48.4),(-52,-43.4),(-49,-37.6),(-50,-32.6),
@@ -16,8 +16,8 @@ TRACKS = [(28,-52.9),(-74,-48.4),(-52,-43.4),(-49,-37.6),(-50,-32.6),
 
 # Track index, west cab, number of cars. Leave aisles of open rail.
 TRAINS = [(1,-65,8),(3,-35,6),(4,34,4),(7,-43,6),(9,-67,8),
-          (10,-55,8),(13,-20,6),(15,-72,8),(16,9,4),(19,-62,8),
-          (22,-35,6),(23,-53,8),(26,30,4),(28,-57,8)]
+          (10,-51,8),(13,-20,6),(15,-72,8),(16,9,4),(19,-62,8),
+          (22,-35,6),(23,-51,8),(26,30,4),(28,-57,8)]
 
 
 def strip(m, a, b, y, width, z, color):
@@ -27,15 +27,12 @@ def strip(m, a, b, y, width, z, color):
 
 def track(m, i, x, y):
     end = 125.6 if i == 0 else 150.6
-    # Short strips follow the changing grade across the site.
-    for a in range(x, int(end)+1, 32 if m.detail else 48):
-        b = min(a+(32 if m.detail else 48), end)
-        strip(m,a,b,y,3.55,.22,("766f67","726e6b","80786e")[i%3])
-        if m.detail:
-            for s in (-.76,.76):
-                strip(m,a,b,y+s,.18,.38,metal("c8c4ba"))
-        else:
-            strip(m,a,b,y,1.8,.35,"545457")
+    strip(m,x,end,y,3.55,.22,("766f67","726e6b","80786e")[i%3])
+    if m.detail:
+        for side in (-.76,.76):
+            strip(m,x,end,y+side,.18,.38,metal("c8c4ba"))
+    else:
+        strip(m,x,end,y,1.8,.35,"545457")
     if m.detail:
         parked = next(((start,start+25*n) for j,start,n in TRAINS if j == i), None)
         for a in range(x, int(end), 2):
@@ -79,27 +76,51 @@ def train(m, x, y, count):
                 m.box(cab+sign*.28,y+s,1.64,.13,.38,.27,lit("ff6338"))
 
 
-def build(m):
+def enclosure(m):
+    # Level track datum. Retaining walls and the bridge lip meet the sloping
+    # street above, with a skirt below the floor to avoid daylight at the seams.
     with m.drape():
-        for x in range(-84,151,16):
-            for y in range(-55,96,12):
-                strip(m,x,min(151,x+16),y+6,12,.13,"938d83")
-        for i,(x,y) in enumerate(TRACKS):
-            track(m,i,x,y)
-        for i,x,count in TRAINS:
-            train(m,x,TRACKS[i][1],count)
-        for y in (-34.99,-10.25,15.5,50.75,66.05):
-            for x in range(-48,150,20):
-                strip(m,x,min(x+20,150),y,1.65,.32,"c7bba4")
-        for y in (-54.8,96.2):
-            for x in range(-84,150,13):
-                m.box(x+6.5,y,.12,13,.62,1.48,"8c8982",top="ded4c1",bottom=False)
-        for row,y in enumerate((-35,-10.25,15.5,50.75,66.05)):
-            for x in range(-41+row%2*24,145,57):
-                m.box(x,y,.28,.29,.29,12,"58606a",bottom=False)
-                m.box(x,y,12.28,1.1,3.1,.42,"47525d",bottom=False)
-                m.light(x,y,12.2,19,"ffd396",True)
+        for y in (-55,96):
+            for x in range(-84,151,16):
+                length = min(16,151-x)
+                mid = x+length/2
+                m.box(mid,y,-11,length,1,11.7,"857e74",top="dbcdb5",bottom=False)
+                m.box(mid,y,.70,length,1.16,.22,"c9c1b3",bottom=False)
                 if m.detail:
-                    m.box(x+1.5,y,.32,1.7,1.07,1.65,"79868d",top="c4c7c5")
-                    for s in (-1,1):
-                        m.box(x,y+s,12.06,1.2,.95,.26,lit("ffdfac"))
+                    m.box(x,y,-10,.74,1.54,10.6,"a19789",bottom=False)
+        for y in range(-55,96,16):
+            width = min(16,96-y)
+            mid = y+width/2
+            m.box(-84,mid,-11,1,width,11.6,"827e75",top="d6caba",bottom=False)
+            # A narrow sidewalk cantilevers over the mouths of the tracks.
+            m.box(148,mid,-1.38,7.4,width,1.56,"585e60",top="cfc5b4")
+            m.box(144.6,mid,.18,.77,width,1.02,"908c83",top="eee2ca",bottom=False)
+            m.box(144.3,mid,-1.58,.6,width,.4,"464f55")
+            m.box(150.9,mid,-11,.42,width,11,"181f26",bottom=False)
+        for y in (-46,-35,-15.5,5,25.45,40.25,60.85,81.1):
+            m.box(146.1,y,-11,2.9,1.24,9.65,"807e77",bottom=False)
+            m.box(146.1,y,-2.12,3.3,2.3,.72,"98948a",bottom=False)
+        # Keep the two existing service buildings on solid foundations.
+        for x,y,w,h in [(-65.5,-30,20,27),(-75,64,15,23)]:
+            m.box(x,y,-10,w,h,10.18,"80796f",top="aba396",bottom=False)
+
+
+def build(m):
+    enclosure(m)
+    strip(m,-84.5,151.5,20.5,152,.13,"938d83")
+    for i,(x,y) in enumerate(TRACKS):
+        track(m,i,x,y)
+    for i,x,count in TRAINS:
+        train(m,x,TRACKS[i][1],count)
+    for y in (-34.99,-10.25,15.5,50.75,66.05):
+        for x in range(-48,150,20):
+            strip(m,x,min(x+20,150),y,1.65,.32,"c7bba4")
+    for row,y in enumerate((-35,-10.25,15.5,50.75,66.05)):
+        for x in range(-41+row%2*24,145,57):
+            m.box(x,y,.28,.29,.29,12,"58606a",bottom=False)
+            m.box(x,y,12.28,1.1,3.1,.42,"47525d",bottom=False)
+            m.light(x,y,12.2,19,"ffd396",True)
+            if m.detail:
+                m.box(x+1.5,y,.32,1.7,1.07,1.65,"79868d",top="c4c7c5")
+                for s in (-1,1):
+                    m.box(x,y+s,12.06,1.2,.95,.26,lit("ffdfac"))

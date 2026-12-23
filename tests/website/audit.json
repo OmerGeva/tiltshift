@@ -21587,10 +21587,10 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/west-side-yard",
    "audited": "2026-12-23",
+   "id": "new-york/west-side-yard",
    "name": "West Side Yard",
-   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size.",
+   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -21629,13 +21629,19 @@
      "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
      "terms": "reference-only",
      "use": "Appearance of parked trains and roofs."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+     "use": "Eleventh Avenue bridge dividing the western and eastern yards."
     }
    ],
    "recipe": "cities/new-york/landmarks/west-side-yard/model.py",
-   "recipeSha256": "2c7f85f9d14989db800491bdf676468974465d3e2d53e4019944c41199cc4caa",
+   "recipeSha256": "4adfa6d25ebea1083d4b7afac4a69717d49374cfaf094ad27bcc232e7b5544f6",
    "files": {
-    "landmarks/west-side-yard.bkm": "ad12bdfa933892274372bc431d93dc7c0983111c536f6e9dc6e052bfb0927967",
-    "landmarks/west-side-yard-small.bkm": "d52a4b328519de5c7fc90e7e853f9ceaa283ce2ec3598541f2ed6b42ae08f616"
+    "landmarks/west-side-yard.bkm": "53b43538111a5bd7b2282bbf0af3d8850ab4e1791d661a40b4fbc182bfec70f2",
+    "landmarks/west-side-yard-small.bkm": "a598abef399d111e9931867462f5c8ae06b30a3c9583e515da0aba8487057cea"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32699,10 +32705,10 @@
    }
   },
   {
-   "audited": "2026-12-23",
    "id": "washington-dc/supreme-court",
+   "audited": "2026-12-23",
    "name": "Supreme Court of the United States",
-   "description": "Supreme Court with a broad west stair and four light courts. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified Corinthian capitals. Judicial figures, pediment sculpture and lettering omitted. Original interpretation with approximate details, colors and lighting.",
+   "description": "Supreme Court with a broad west stair and four light courts. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified Corinthian capitals. Judicial figures, pediment sculpture and lettering omitted. Original interpretation with approximate details, colors and lighting. Roof seams, skylight frames, window divisions, stair returns and bronze detailing are illustrative.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -32731,13 +32737,19 @@
      "url": "https://en.wikipedia.org/wiki/United_States_Supreme_Court_Building",
      "use": "Marble classical temple front, west entrance and the rear facade.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.supremecourt.gov/about/buildingfeatures.aspx",
+     "use": "Sixteen marble columns at the west entrance, two paneled bronze doors, corresponding east pediment and paired bronze flagpole bases.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/supreme-court/model.py",
-   "recipeSha256": "2d4441876aac67b1ad3b623acfc0693971495290e6cf33ea317c69d84e892074",
+   "recipeSha256": "f2332b9427ddde7e82e058825f276dfc6d170aff78333472302080762e6839ab",
    "files": {
-    "landmarks/supreme-court.bkm": "4424416261ae63d7785429dd21798da947e214637b0ca7b25e2aa000bbbdcc95",
-    "landmarks/supreme-court-small.bkm": "3126cef2d92b03b0f0a0bbfca8f6b45beafe4d4c719dc9daebe31dd8ac8f894d"
+    "landmarks/supreme-court.bkm": "4228149dd5c080dc1d4cedfb3c792e6a600aece37ffb2fcef5491fd6e13c1c72",
+    "landmarks/supreme-court-small.bkm": "d527883b07577d2ea1f5e362399534920afb740e8f54dc44095ff2f7e50af3a6"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32745,8 +32757,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/supreme-court.zip",
-    "bytes": 11527,
-    "sha256": "2202a6a94c47169629d025a101673a06ead79302a6c7c8859c84d3fb703fca98"
+    "bytes": 15684,
+    "sha256": "d63a827494bd8077596e20348d29f12ebf8f1a67c08fe0ce3abf05d146997b1f"
    }
   },
   {
