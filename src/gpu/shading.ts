@@ -1287,10 +1287,11 @@ fn fragment_main(){
   color=vec4f(rgb,1.);
 }`};
 
-export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","clip":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
+export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","clip":"vec2f","band":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
 var<private> drape:bool;
 var<private> hasDepth:bool;
 var<private> clip:vec2f;
+var<private> band:vec2f;
 var<private> vertical:vec3f;
 var<private> span:vec2f;
 var<private> shift:vec2f;
@@ -1306,7 +1307,7 @@ fn weight(xy:vec2f)->f32{
   var uv:vec2f=(xy - limits.xy) / (limits.zw - limits.xy);
   var mask:f32=sample_coverage(clamp(uv,vec2f(0.),vec2f(1.))).r;
   var edge:vec2f=min(uv,1. - uv) * vec2f(size_coverage());
-  return smoothstep(.04,0.32,mask) * smoothstep(0.,1.,min(edge.x,edge.y));
+  return smoothstep(band.x,band.y,mask) * smoothstep(0.,1.,min(edge.x,edge.y));
 }
 fn fragment_main(){
   var p:vec2f=(st - .5) * span - shift;

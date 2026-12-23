@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {json,source} from '../modules.mjs';
+
+const {coverageAt,coverageBand,field,local,sample,solidAt,survey}=await source('src/catalog.ts');
+const {cities}=json('tiles/catalog.json');
+const cell=256;
+
+// The catalog saturates after six cells. Give it two parallel edges,
+// with an empty cell on either side and room for an opaque center.
+function strip(){
+  const width=38,height=6;
+  const bytes=Buffer.alloc(width*height);
+  for(let i=0;i<bytes.length;i++){
+    const x=i%width;
+    bytes[i]=Math.round(255*Math.min(1,x/6,(width-1-x)/6));
+  }
+  return {origin:[0,0],scale:[1e5,1e5],bounds:[0,0,width*cell,height*cell],places:[],
+    coverage:{width,height,values:bytes.toString('base64')}};
+}
+
+test('the overview tapers past the saturated contour on both banks',()=>{
+  const r=strip(),{width}=r.coverage;
+  const depth=i=>coverageAt(r,(i+.5)*cell,2.5*cell);
+  const [start,end]=coverageBand(12);
+  assert.ok(depth(1)<start&&depth(6)<end&&depth(16)>solidAt(12));
+  for(let i=1;i<16;i++){
+    assert.ok(depth(i)>=depth(i-1));
+    assert.ok(Math.abs(depth(i)-depth(width-1-i))<1e-8);
+    if(depth(i)<end)assert.ok(depth(i)>depth(i-1));
+  }
+  assert.equal(sample(r,6.5*cell,2.5*cell),255,'markers still read the original footprint');
+  assert.equal(field(r),field(r),'compute only once per region');
+});
+
+test('the host starts the world before either renderer exposes it',()=>{
+  const r=strip();
+  let x=6.5*cell,zoom=12;
+  const point=()=>({toArray:()=>[x/1e5,2.5*cell/1e5]});
+  const map={getRoll:()=>0,getZoom:()=>zoom,getCenter:point,unproject:point,
+    getCanvas:()=>({clientWidth:640,clientHeight:400})};
+  assert.equal(survey(map,[r]).full,false);
+  zoom=16;
+  assert.equal(survey(map,[r]).full,true);
+  for(zoom=12;zoom<=18;zoom+=.25){
+    const [start,end]=coverageBand(zoom);
+    assert.ok(0<start&&start<end&&end<solidAt(zoom)&&solidAt(zoom)<1);
+    assert.ok(end<=coverageBand(zoom-.25)[1]);
+    for(x=cell;x<14*cell;x+=8){
+      const value=coverageAt(r,x,2.5*cell);
+      if(survey(map,[r])?.full)assert.ok(value>end);
+    }
+  }
+});
+
+test('edge landmarks keep their detail without expanding outside coverage',()=>{
+  for(const r of cities){
+    const raw=Buffer.from(r.coverage.values,'base64'),depth=field(r);
+    for(let i=0;i<raw.length;i++)if(!raw[i])assert.equal(depth[i],0);
+    for(const place of r.places){
+      const at=coverageAt(r,...local(r,place.center));
+      assert.ok(at>=coverageBand(place.zoom)[1],r.id+'/'+place.id);
+    }
+  }
+});

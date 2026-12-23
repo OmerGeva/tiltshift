@@ -1,5 +1,6 @@
 import {build} from 'esbuild';
 import {driveGround} from './drive-ground.mjs';
+import {surveyGaps} from './survey-gaps.mjs';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {windows} from './height-parts.mjs';
@@ -67,8 +68,10 @@ await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true}
 await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
 // The WebGPU build bundles the same packages under the same license texts.
 await writeFile('dist/maplibre-webgpu/LICENSE.txt',await mapNotices('vendor/maplibre-webgpu/LICENSE.txt'));
+const define={__SURVEY_GAPS__:JSON.stringify(await surveyGaps())};
+await build({...common,entryPoints:['site/ui/startup.js'],outfile:'dist/ui/startup.js',format:'esm',define});
 const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
-  define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
+  define:{...define,__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
 const css=await readFile('site/explore.css','utf8');
 const page=await readFile('site/map.html','utf8');
 const sheet='<link rel="stylesheet" href="/explore.css">';
