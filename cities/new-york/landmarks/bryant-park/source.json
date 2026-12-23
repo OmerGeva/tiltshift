@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/bryant-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Summer park west of the library. City park limits, tree inventory and structure footprints establish the layout. The central clearing follows the tree rows. Paths, flower beds, lawn edges, tree heights, furniture, lighting, pavilion and carousel canopy details are estimates. The fountain is a simplified massing of the historic basin.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-park",
+      "record": "M008, GISOBJID 100003893",
+      "use": "Block limits and grid alignment west of the library.",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1305835, 1305841, 1271104 and 556382",
+      "use": "West basin, south round structure, restaurant and library bounds and local replacement masks.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012570001 and 1012570002",
+      "use": "Confirm parcel identities of the replaced park features.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-trees",
+      "record": "Non-retired points within 135 m of 40.7536, -73.98363 clipped to the modeled grounds",
+      "use": "Trunk locations and estimates of canopy height from trunk diameter.",
+      "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bryantpark.org/activities/the-lawn",
+      "use": "Open grass lawn in summer."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bryantpark.org/the-park/horticulture",
+      "use": "Plane tree promenades and perennial beds along the lawn."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bryantpark.org/about-us/hold-an-event",
+      "use": "Pink granite fountain on the Sixth Avenue side, gravel around the carousel and upper terrace staircase."
+    }
+  ]
+}
