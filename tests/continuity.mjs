@@ -16,16 +16,28 @@ await session(async(browser,origin,family)=>{
     const report=await page.evaluate(async({theme,capture})=>{
       const m=window.map;
       m.setTheme(theme,{duration:0});
-      // A 2 km square containing Midtown. Centre each axis on its
-      // southern approach and stop at the screen-space error threshold.
+      // A 2 km square containing Midtown. Approach it from the south, and
+      // search for the spot where the stream starts to ask for its four
+      // children. The distance is a loading decision, so don't repeat it here.
       const city=m.camera.city;
       const center=y=>[city.origin[0]+1024/city.scale[0],city.origin[1]+y/city.scale[1]];
       const view={zoom:15.65,pitch:64,bearing:0,altitude:200};
-      let y=0;
-      for(let i=0;i<8;i++) {
+      const find=(cells,key)=>{
+        for(const cell of cells){
+          const match=cell.key===key?cell:find(cell.children,key);
+          if(match)return match;
+        }
+      };
+      const split=y=>{
         m.jumpTo({...view,center:center(y)});
-        const c=m.camera;
-        y+=(c.depth(1024,1024)-1024*.65-1.72*c.focal)/c.forward[1];
+        m.stream.update(m.camera);
+        return !!find(m.stream.cells,'1/0_0')?.children.length;
+      };
+      let far=-3000,y=1024;
+      if(split(far)||!split(y))throw Error('No boundary south of Midtown');
+      while(y-far>.02){
+        const middle=(far+y)/2;
+        if(split(middle))y=middle;else far=middle;
       }
       const snaps=[],frames=[];
       const canvas=m.canvas,ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
