@@ -145,7 +145,7 @@ test('the stream asks for packed tiles once they can be read, and falls back',as
   const {Stream}=await source('src/stream.ts'),asked=[],{Worker:before,fetch:real}=globalThis;
   let missing=false,offline=false,stream;
   globalThis.Worker=class {postMessage(){}terminate(){}};
-  globalThis.fetch=async url=>{asked.push(url);if(offline&&url.includes('/k/'))throw new TypeError('Failed to fetch');return missing&&url.includes('/k/')?new Response('',{status:404}):new Response(new ArrayBuffer(8));};
+  globalThis.fetch=async url=>{asked.push(url);if(offline&&(offline==='all'||url.includes('/k/')))throw new TypeError('Failed to fetch');return missing&&url.includes('/k/')?new Response('',{status:404}):new Response(new ArrayBuffer(8));};
   const turn=()=>new Promise(done=>setTimeout(done,5));
   const errors=[],store={folders:['../../a/boston/'],packed:{format:1,folders:['../../../k/1/a/boston/']}};
   const say=data=>stream.worker.onmessage({data});
@@ -184,6 +184,13 @@ test('the stream asks for packed tiles once they can be read, and falls back',as
     await load('3/0_5');
     assert.deepEqual(asked,[P+'3/0_5.bkt'],'no more after four failures');
     assert.deepEqual(errors,[]);
+    // A lost connection says nothing about packed tiles.
+    stream.packs=true;stream.unpackable=0;offline='all';
+    for(let i=0;i<6;i++)await load('3/7_'+i);
+    assert.equal(errors.splice(0).length,6);
+    offline=false;
+    await load('3/8_0');
+    assert.deepEqual(asked,[K+'3/8_0.bkt']);
     // The original is the last resort.
     id=[...stream.messages].find(([,r])=>r.job.key==='3/0_4')[0];
     say({id,error:'bad'});

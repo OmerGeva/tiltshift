@@ -147,6 +147,7 @@ export class Stream {
       if((plain||error)&&!req.plain&&this.packable(req.job)){
         this.cache.forget(key);
         this.unpacked(req);
+        this.doubt();
         req.sent=performance.now();
         req.done=this.fetch(req);
         return;
@@ -220,9 +221,10 @@ export class Stream {
   private packable({key,cell,landmark}:Job) {
     return !!cell&&!landmark&&!!packedURL(this.city,this.root,key+'.bkt');
   }
-  /** Ask for the plain copy instead. After a few of these, always do. */
+  /** After a few unusable packed tiles, only ask for plain ones. */
+  private doubt(){if(++this.unpackable>3)this.packs=false;}
+  /** Ask for the plain copy instead. */
   private unpacked(req:Pending) {
-    if(++this.unpackable>3)this.packs=false;
     req.plain=true;
     req.job={...req.job,url:this.at(req.job.key+'.bkt')};
   }
@@ -266,7 +268,10 @@ export class Stream {
           catch(e) {
             if(own.signal.aborted||!this.packable(job)||job.url===this.at(job.key+'.bkt'))throw e;
             this.unpacked(req);
-            return get();
+            const data=await get();
+            // It was the packed copy, not the connection.
+            this.doubt();
+            return data;
           }
         };
         // The one that this gave up on may still be the first to arrive.
