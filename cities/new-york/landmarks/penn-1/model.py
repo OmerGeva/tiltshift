@@ -28,7 +28,7 @@ LED_ICE = lit("b9ddff")
 
 
 def crown(m, ring, top, glazed_sides=None, closed=False):
-    """Two glazed floors and an open finned crown with blank sign backings."""
+    """Two glazed floors and an open finned crown with sign backings."""
     facade(m, ring, DECK, GLAZED_TOP, curtain("354d5d"), DARK,
            bay=2.15, pier=.15, floors=2, belt=.25, cap=False, sides=glazed_sides)
     if closed:
@@ -44,7 +44,7 @@ def crown(m, ring, top, glazed_sides=None, closed=False):
         middle = w.length/2
         for i in range(count+1):
             s = w.length*i/count
-            # Leave the short-face sign backing plain; no logo or lettering.
+            # Keep the fins clear of the sign backing.
             if sign and abs(s-middle) < 3.7:
                 continue
             w.panel(s, GLAZED_TOP, .13, top-GLAZED_TOP, STEEL, .19)
@@ -55,6 +55,9 @@ def crown(m, ring, top, glazed_sides=None, closed=False):
         if sign:
             w.panel(middle, GLAZED_TOP+.02, 7.25, top-GLAZED_TOP-.06,
                     metal("29373f"), .28)
+        # The lit "1" faces out from the two ends of the tower, not the well.
+        if j == (3 if closed else 1):
+            numeral(m, w, middle, DECK+.7, top-.35)
         w.panel(middle, GLAZED_TOP, w.length, .20, DARK, .21)
         m.light(*w.pt(middle, top-.25, .5), 5.5, "ff927c")
     m.edge(ring, GLAZED_TOP+.03, .065, CORAL, 4)
@@ -66,6 +69,18 @@ def crown(m, ring, top, glazed_sides=None, closed=False):
             for i in range(n+1):
                 s = w.length*i/n
                 m.beam(w.pt(s, top, .03), w.pt(s, top+.54, .03), .038, STEEL, 4)
+
+
+def numeral(m, w, middle, low, high):
+    """An original block-letter 1, standing as tall as the crown."""
+    def quad(*points):
+        m.quad(*(w.pt(middle+s, z, .40) for s, z in points), lit("ffe3a1"))
+
+    w.panel(middle, low, 7.25, high-low, metal("29373f"), .34)
+    top = high-.7
+    quad((-.25, low+.8), (1.45, low+.8), (1.45, top), (-.25, top))
+    quad((-2.2, top-2.6), (-1.35, top-3.7), (-.25, top-2.4), (-.25, top))
+    m.light(*w.pt(middle, (low+high)/2, .9), 6.0, "ffd98a")
 
 
 def fan(m, x, y, z, radius=3.5):

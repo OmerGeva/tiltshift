@@ -8,10 +8,11 @@ import type * as Scene from './scene';
 import type { PageMask } from '../tiles/pages';
 import type { Quality, Vec3, MotionKey } from '../types';
 import { objectMesh } from '../objects';
-import { reflection } from './reflection';
+import { mirrorPlanes, reflection, type Reflection } from './reflection';
 import {lightMatrix,ShadowClock} from './light';
 import { Bloom, bloomShader } from './bloom';
 import { Instances } from './instances';
+import { grove, type Grove } from './grove';
 import { Cables,cableVertex,cableFragment } from './wires';
 import { vertex, depth, fragment, fullScreen, post, lightVS, lightFS, skyFragment, specialized } from './shaders';
 
@@ -71,7 +72,7 @@ export class Batch implements Scene.Batch {
   readonly clusters?:Geometry['clusters'];
   readonly groundIndices?:number;
   cover?:PageMask;
-  readonly instances:Float32Array<ArrayBuffer>[];
+  readonly groves:(Grove|undefined)[];
   readonly labels:Label[];
   readonly water:Geometry['water'];
   readonly field:Geometry['field'];
@@ -120,8 +121,8 @@ export class Batch implements Scene.Batch {
       this.cables=new Cables(gl,mesh.wires);
       this.bytes+=mesh.wires.byteLength;
     }
-    this.instances=mesh.instances;
-    for(const data of this.instances)this.bytes+=data.byteLength;
+    this.groves=mesh.instances.map((data,kind)=>data.length?grove(data,kind):undefined);
+    for(const g of this.groves)if(g)this.bytes+=g.data.byteLength+g.boxes.byteLength;
   }
   tint(data?:Uint8Array<ArrayBuffer>){
     if(!data&&!this.colors)return;
@@ -326,10 +327,20 @@ export class Renderer implements Scene.Engine {
    * the city's cached shadow map. */
   get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
   upload(g:Geometry){return new Batch(this.gl,g);}
-  private draw(items:Batch[], loc:Record<string,WebGLUniformLocation>, camera:Camera, shadow?:{pivot:Vec3;radius:number},skipGround=false,
+  private draw(items:Batch[], loc:Record<string,WebGLUniformLocation>, camera:Camera, shadow?:{pivot:Vec3;radius:number},mirror?:Reflection,
     programs?:{fast:Program;general?:Program}) {
-    const gl=this.gl;
-    const planes=shadow?clipPlanes(this.light):camera.planes;
+    const gl=this.gl,skipGround=!!mirror?.water,aside=mirror&&mirrorPlanes(mirror);
+    const planes=shadow?clipPlanes(this.light):aside??camera.planes;
+    let culling=false;
+    const cull=(on:boolean)=>{
+      if(on===culling)return;
+      culling=on;
+      if(on){
+        // Another layer in the host's context can leave either one reversed.
+        gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);
+        gl.enable(gl.CULL_FACE);
+      }else gl.disable(gl.CULL_FACE);
+    };
     const fast=loc;
     if(programs?.general){
       const l=programs.general.use();
@@ -383,14 +394,18 @@ export class Renderer implements Scene.Engine {
       gl.uniform3fv(loc.viewRight,camera.right);
       gl.uniform3fv(loc.viewUp,camera.up);
     }
-    for(const list of this.instances.collect(camera,items,shadow)) {
+    for(const list of this.instances.collect(camera,items,shadow,aside)) {
       if(!list.count||list.kind===7)continue;
       const obj=this.objects[list.lod][list.kind];
+      // These crowns are closed. A palm leaf has two sides, and a near tree
+      // open twigs. In a mirror the water cuts every tree open.
+      cull(!shadow&&!mirror&&(list.kind===1||list.kind===0&&list.lod>0&&list.lod<4));
       gl.bindVertexArray(obj.vao);
       list.bind(true);
       gl.drawElementsInstanced(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0,list.count);
       this.calls++;this.triangles+=obj.count*list.count/3;
     }
+    cull(false);
     if(!shadow&&items.some(item=>item.paneIndices)){
       gl.uniform1i(loc.instanced,0);
       gl.enable(gl.BLEND);
@@ -557,7 +572,7 @@ export class Renderer implements Scene.Engine {
     // On small screens use the sky and ripple model directly. The extra
     // reflected view otherwise compiles a second pipeline during a pan.
     const mirror=post&&!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
-    const fast=post&&!mirror&&quality!=='high'&&!c.shot&&(night===0||night===1)?this.phase(night):undefined;
+    const fast=post&&quality!=='high'&&!c.shot&&(night===0||night===1)?this.phase(night,!!mirror):undefined;
     const general=!fast||batches.some(b=>b.count&&paged(b))?this.main:undefined;
     const uniforms=(program:Program)=>{
       const l=program.use();
@@ -611,39 +626,44 @@ export class Renderer implements Scene.Engine {
         gl.viewport(0,0,a,b);
         if(mirror.water)gl.clearColor(0,0,0,0);
         gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
-        gl.uniformMatrix4fv(l.transform,false,mirror.camera.matrix);
-        gl.uniform3fv(l.eye,mirror.camera.eye);
-        gl.uniform3fv(l.plane,mirror.plane);
-        gl.uniform1f(l.reflectance,-1);
-        // The reflection occupies a fraction of the screen. Use the short
-        // shadow filter and share the main view's resident geometry.
-        gl.uniform1i(l.soft,0);
+        // The programs share a view. The fast one is left in use.
+        const look=(set:(l:Record<string,WebGLUniformLocation>)=>void)=>{
+          if(general&&fast)set(general.use());
+          set((fast??this.main).use());
+        };
+        look(l=>{
+          gl.uniformMatrix4fv(l.transform,false,mirror.camera.matrix);
+          gl.uniform3fv(l.eye,mirror.camera.eye);
+          gl.uniform3fv(l.plane,mirror.plane);
+          gl.uniform1f(l.reflectance,-1);
+          // The reflection occupies a fraction of the screen. Use the short
+          // shadow filter and share the main view's resident geometry.
+          gl.uniform1i(l.soft,0);
+        });
         // A terrace projecting from the building itself can appear in its
         // own glass. The mirror plane clips the back half of the geometry.
-        this.draw(batches,l,mirror.camera,undefined,mirror.water);
-        if(mirror.water){
-          this.drawWires(batches,mirror.camera,night,sky,a,b);
-          this.main.use();
-        }
+        this.draw(batches,l,mirror.camera,undefined,mirror,fast&&{fast,general});
+        if(mirror.water)this.drawWires(batches,mirror.camera,night,sky,a,b);
         layer.resolve();
         if(night>.015){
           this.lightPass(mirror.camera,layer,night);
-          this.main.use();
           gl.enable(gl.DEPTH_TEST);
           gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shade);
           gl.activeTexture(gl.TEXTURE2);
         }
-        gl.uniform1i(l.soft,quality==='high'?2:1);
-        gl.uniformMatrix4fv(l.transform,false,c.matrix);
-        gl.uniform3fv(l.eye,c.eye);
-        gl.uniform1f(l.reflectance,mirror.strength);
-        gl.uniform2f(l.resolution,w,h);
+        look(l=>{
+          gl.uniform1i(l.soft,quality==='high'?2:1);
+          gl.uniformMatrix4fv(l.transform,false,c.matrix);
+          gl.uniform3fv(l.eye,c.eye);
+          gl.uniform1f(l.reflectance,mirror.strength);
+          gl.uniform2f(l.resolution,w,h);
+        });
         gl.bindTexture(gl.TEXTURE_2D,layer.color);
       }
       gl.viewport(0,0,w,h);
       gl.bindFramebuffer(gl.FRAMEBUFFER,post.draw);
     }
-    this.draw(batches,l,c,undefined,false,fast&&{fast,general});
+    this.draw(batches,l,c,undefined,undefined,fast&&{fast,general});
     this.drawWires(batches,c,night,sky,w,h);
     if(post) {
       post.resolve();
@@ -728,13 +748,13 @@ export class Renderer implements Scene.Engine {
   }
   /** The faster program for full day or full night once it is ready. The first
    * request only starts a timer, so it never competes with the first view. */
-  private phase(night:0|1) {
-    const {gl,parallel}=this,entry=this.phases[night];
+  private phase(night:0|1,mirror:boolean) {
+    const {gl,parallel}=this,slot=night+2*+mirror,entry=this.phases[slot];
     if(!entry){
       if(!this.specialize)return;
-      const next:Phase=this.phases[night]={};
+      const next:Phase=this.phases[slot]={};
       next.timer=setTimeout(()=>{
-        next.program=new Program(gl,vertex,specialized(night),true);
+        next.program=new Program(gl,vertex,specialized(night,mirror),true);
         // Without a way to ask, the driver gets a while to finish.
         if(!parallel)next.timer=setTimeout(()=>this.adopt(next),1500);
       },1500);

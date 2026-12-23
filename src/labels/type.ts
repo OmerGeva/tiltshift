@@ -2,6 +2,14 @@ import {clamp,ease,mix} from '../camera';
 
 export const ramp=(lo:number,hi:number,value:number)=>ease(clamp((value-lo)/(hi-lo),0,1));
 
+// The local canvas and the world's symbols share the same ink and halos.
+export const darkLabels=(night:number)=>night>.53;
+export const labelInk={
+  road:['#ffffff','#eef3ff'],roadHalo:['#445268cb','#101c37ea'],
+  district:['#445371','#fff5e6'],park:['#1b693e','#acf5cf'],
+  landmark:['#23344b','#fff5e6'],halo:['#fffffff3','#101b37eb']
+} as const;
+
 function ordinal(value:string) {
   const n=+value;
   const suffix=n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'} as Record<number,string>)[n%10]||'th';
