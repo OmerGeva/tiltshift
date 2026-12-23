@@ -226,7 +226,7 @@ test('ambient clips loop independently of scripted scenes and sleep during stops
   assert.equal(wakeDelay(keys,36,67),67)
 })
 
-test('ambient timer runs only for visible, stationary close-ups and resumes without jumping',async t=>{
+test('ambient timer advances across pans and rotations, pauses for zoom and resumes without jumping',async t=>{
   const {Ambient}=await source('src/camera/ambient.ts')
   let pending,now=0
   const reduced=new EventTarget(),doc=new EventTarget()
@@ -240,7 +240,7 @@ test('ambient timer runs only for visible, stationary close-ups and resumes with
   const c={view:{zoom:16.49},width:100,height:100,city:{landmarks:[{id,position:[1,2,3]}]},project:()=>[50,50]}
   const frames=[{landmark:id,motion:[[0,0,0,0],[10,10,0,0],[20,0,0,0]]}]
   clock.attach()
-  const tick=(moving=false)=>clock.sample(c,frames,moving)
+  const tick=(zooming=false)=>clock.sample(c,frames,zooming)
   tick()
   assert.equal(pending,undefined)
   c.view.zoom=16.5
@@ -251,10 +251,15 @@ test('ambient timer runs only for visible, stationary close-ups and resumes with
   c.view.zoom=17.5
   near(tick(),.1)
   assert.equal(pending.ms,1000/30)
+  for(const view of [{center:[1,2]},{bearing:60}]){
+    pending.fn()
+    now+=100
+    near(clock.sample({...c,view:{...c.view,...view}},frames,false),now/1000)
+  }
   tick(true)
   assert.equal(pending,undefined)
   now=90000
-  near(tick(),.1)
+  near(tick(),.3)
   doc.hidden=true
   doc.dispatchEvent(new Event('visibilitychange'))
   assert.equal(pending,undefined)
