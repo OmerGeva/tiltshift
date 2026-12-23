@@ -4,7 +4,7 @@ import {Surface,webgpu} from './gl/surface';
 import {Pointer,type PositionMarkerOptions} from './gl/pointer';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
-import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region} from './catalog';
+import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer} from './gl/renderer';
 import type {Batch,Compositor,Engine,PositionModel} from './gl/scene';
@@ -151,6 +151,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     else this.region=undefined;
     this.move();
   };
+  /** @internal What a preview of the first city has read. Used once. */
+  preview?:Handover;
   private cover(full:boolean){
     if(this.full===full)return;
     this.full=full;
@@ -172,7 +174,8 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     }
     this.region=region;
     const req=this.request=new AbortController();
-    loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false)
+    loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false,
+      this.preview?.region===region?this.preview.data:undefined)
       .then(result=>{
         if(!req.signal.aborted){this.data=result;this.changed=true;}
       }).catch(error=>{
@@ -180,6 +183,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       }).finally(()=>{
         if(!req.signal.aborted){this.request=undefined;this.invalidate();}
       });
+    this.preview=undefined;
   }
   /** Compile shaders while the city's own files are on the way. */
   private async prepareGPU(device:GPUDevice) {
@@ -503,7 +507,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     }
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
-    if(!s.groundTiles&&!s.overview){this.alpha=0;return;}
+    if(!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
     const light=this.lighting;
     if(light) {
       const t=clamp((performance.now()-light.start)/light.duration,0,1);

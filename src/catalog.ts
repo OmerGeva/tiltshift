@@ -43,13 +43,10 @@ export async function loadCatalog(root?:string,signal?:AbortSignal,initial?:Init
 export interface Loaded {root:string; city:CityManifest; overview?:ArrayBuffer; bytes:number;
   /** The preview of this city, and the overview that it may still wait for. */
   from?:Stream; late?:Promise<ArrayBuffer|undefined>; request?:AbortController}
-const handed=new WeakMap<Region,Promise<Loaded>>();
-/** Give the next map that opens this region everything a preview has read. */
-export function handOver(region:Region,data:Promise<Loaded>){data.catch(()=>{});handed.set(region,data);}
+export interface Handover {region:Region; data:Promise<Loaded>}
 
-export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean):Promise<Loaded> {
-  const ready=handed.get(region);
-  handed.delete(region);
+export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean,
+  ready?:Promise<Loaded>):Promise<Loaded> {
   const data=await ready?.catch(()=>undefined);
   if(data)return data;
   const {overview,...parts}=openRegion(base,region,signal,terrain,streetDetail);

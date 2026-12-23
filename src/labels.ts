@@ -240,7 +240,9 @@ export class Labels {
     ctx.scale(this.canvas.width/c.width,this.canvas.height/c.height);
     const next=new Map<string,Placement>();
     let changing=false;
+    const hidden=new Set<Placement>();
     for(const p of used){
+      if(!p.alpha)hidden.add(p);
       p.alpha+=clamp(p.opacity-p.alpha,-step,step);
       if(Math.abs(p.alpha-p.opacity)>.001)changing=true;
       next.set(p.key,p);
@@ -267,7 +269,7 @@ export class Labels {
     const tone=night>.53?'d':'l',until=performance.now()+1.2;
     let fresh=0;
     for(const p of next.values()){
-      if(p.alpha<=step&&Number.isFinite(p.inkWidth)&&!this.atlas.has(tone+p.anchor.role+p.text)&&
+      if(hidden.has(p)&&Number.isFinite(p.inkWidth)&&!this.atlas.has(tone+p.anchor.role+p.text)&&
          fresh++&&performance.now()>until){p.alpha=0;changing=true;continue;}
       this.paint(p,night,opacity);
     }

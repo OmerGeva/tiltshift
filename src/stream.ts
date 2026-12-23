@@ -26,10 +26,10 @@ export interface Job {
   landmark?:string;
 }
 interface Resident { batch:Batch; frame:number }
-interface Pending {job:Job; controller:AbortController; id:number; sent:number}
+interface Pending {job:Job; controller:AbortController; id:number; sent:number; done?:Promise<void>}
 interface Decoded {id:number;mesh?:Geometry;error?:string}
 interface Transit {moving?:Camera; until:number; timer:number}
-interface Early {done:Promise<void>; controller:AbortController; patience?:number}
+interface Early {done:Promise<void>; controller?:AbortController; patience?:number}
 interface Rest {camera:Camera; budget:number[]; timer:number}
 const motionPauseMs=260; // milliseconds of stillness, including the gap between pinches
 const foregroundCutoff=.15;
@@ -72,7 +72,9 @@ export class Stream {
   private maskBounds:{mask:Mask;bounds:number[]}[];
   private pinned=new Set<string>();
   private budget=112*1024*1024;
+  // The stream of a preview and the one that follows share their downloads.
   private lent=false;
+  private twin?:Stream;
   private trailing?:AbortController;
   cache=new CompressedCache(3*1024*1024);
   modelBytes=0;
@@ -87,7 +89,7 @@ export class Stream {
     // A preview is gone before a second decoder would pay for itself.
     if(preview)this.module=undefined;
     for(const [key,{data,controller}] of preview??[])this.ahead.set(key,{controller,patience:8000,done:data.then(bytes=>{
-      if(!bytes||this.dead)return;
+      if(!bytes||this.dead&&!this.lent)return;
       this.tileBytes+=bytes.byteLength;
       this.cache.remember(key,bytes);
     }).catch(()=>{})});
@@ -144,9 +146,33 @@ export class Stream {
   /** Continue from a preview of the same city, without a second download. */
   inherit(other:Stream,late?:Promise<ArrayBuffer|undefined>,request?:AbortController) {
     this.trailing=request;
-    late?.then(data=>{if(data)this.backdrop(data);},()=>{});
+    late?.catch(()=>undefined).then(data=>data?this.backdrop(data):this.fallback());
     this.cache=other.cache;other.lent=true;
+    this.twin=other;other.twin=this;
     this.pace.window=Math.max(this.pace.window,other.pace.window);
+  }
+  /** Read the overview if the preview could not. */
+  private async fallback() {
+    const key='overview';
+    if(this.dead||this.workerFault||!this.city.overview||this.busy.has(key)||this.resident.has(key))return;
+    const url=this.root+this.city.overview,controller=new AbortController();
+    this.failed.delete(key);
+    this.busy.set(key,{job:{key,url,priority:-101},id:++this.id,sent:performance.now(),controller});
+    try {
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      this.backdrop(await response.arrayBuffer());
+    } catch(e) {
+      if(this.dead||controller.signal.aborted)return;
+      this.busy.delete(key);
+      this.fail(key,String(e));
+      this.pump();this.invalidate();
+    }
+  }
+  /** The same file on its way for the other stream. */
+  private shared(key:string):Early|undefined {
+    const done=this.twin?.busy.get(key)?.done??this.twin?.ahead.get(key)?.done;
+    return done&&{done,patience:8000};
   }
   private fail(key:string,message:string) {
     this.failed.add(key);
@@ -155,13 +181,13 @@ export class Stream {
   private async fetch(req:Pending) {
     const {job,controller,id}=req;
     try {
-      const early=this.ahead.get(job.key);
+      const early=this.ahead.get(job.key)??(this.cache.has(job.key)?undefined:this.shared(job.key));
       if(early){
         // One that began just before the connection dropped must not hold
         // up a tile that is now on screen.
         await Promise.race([early.done,new Promise(done=>setTimeout(done,early.patience??earlyMs))]);
         if(this.ahead.get(job.key)===early){
-          if(!this.cache.has(job.key))early.controller.abort();
+          if(!this.cache.has(job.key))early.controller?.abort();
           this.ahead.delete(job.key);
         }
         if(this.dead||controller.signal.aborted)return;
@@ -172,6 +198,7 @@ export class Stream {
         const response=await fetch(job.url,{signal:controller.signal});
         if(!response.ok)throw Error('HTTP '+response.status);
         data=await response.arrayBuffer();
+        if(this.dead&&this.lent)this.cache.remember(job.key,data);
         if(this.dead||controller.signal.aborted)return;
         this.pace.arrived(performance.now()-start,data.byteLength,response.url);
         if(job.landmark)this.modelBytes+=data.byteLength;
@@ -241,9 +268,9 @@ export class Stream {
         }
       }
       const job=this.queue.shift()!;
-      const req={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
+      const req:Pending={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
       this.busy.set(job.key,req);
-      void this.fetch(req);
+      req.done=this.fetch(req);
     }
   }
   private add(job:Job) {
@@ -341,7 +368,7 @@ export class Stream {
     this.queue.sort((a,b)=>a.priority-b.priority);
     let stalled=false;
     for (const [key,{controller,id,sent}] of this.busy) {
-      if(this.wanted.has(key)||this.messages.has(id))continue;
+      if(key==='overview'||this.wanted.has(key)||this.messages.has(id))continue;
       // Give small responses a chance to finish. A cancelled transfer
       // consumes bandwidth and cannot serve a reverse pan.
       if(now-sent<(this.transit?1650:1100)&&(moving||now-sent>120))continue;
@@ -392,7 +419,12 @@ export class Stream {
     };
     await Promise.all([next(),next()]);
   }
-  retry(){if(!this.workerFault)this.failed.clear();}
+  retry(){
+    if(this.workerFault)return;
+    const overview=this.failed.has('overview');
+    this.failed.clear();
+    if(overview)void this.fallback();
+  }
   pin() {for(const key of this.wanted)this.pinned.add(key);}
   unpin(){this.pinned.clear();}
   private uploaded(key:string): Batch|undefined {
@@ -454,16 +486,29 @@ export class Stream {
     }
     return active;
   }
+  private hangUp(){
+    for(const {controller} of [...this.ahead.values(),...this.busy.values()])controller?.abort();
+    this.ahead.clear();this.busy.clear();
+  }
   destroy(){
     this.dead=true;this.trailing?.abort();
-    for(const {controller} of this.ahead.values())controller.abort();
+    const {twin}=this;
+    // Downloads that the other stream may be waiting for run to their end.
+    if(!this.lent||!twin||twin.dead)this.hangUp();
+    else {
+      void Promise.allSettled([...this.busy.values(),...this.ahead.values()].map(r=>r.done)).then(()=>{
+        if(twin.twin===this)twin.twin=undefined;
+        this.busy.clear();this.ahead.clear();
+      });
+    }
+    if(twin?.dead)twin.hangUp();
+    else if(twin&&!this.lent)twin.twin=undefined;
     if(this.transit)clearTimeout(this.transit.timer);
     clearTimeout(this.rest?.timer);this.rest=undefined;
     this.transit=undefined;if(!this.lent)this.cache.clear();
     this.worker.terminate();
-    for (const request of this.busy.values()) request.controller.abort();
     for (const {batch} of this.resident.values()) batch.destroy();
-    this.resident.clear();this.busy.clear();this.messages.clear();this.uploads=[];this.queue=[];
+    this.resident.clear();this.messages.clear();this.uploads=[];this.queue=[];
   }
 }
 

@@ -82,9 +82,11 @@ export class BoroughMap {
     this.canvas.setAttribute('aria-label',options.ariaLabel??'3D map. Arrow keys pan, Shift and arrows rotate or tilt. Plus and minus zoom.');
     this.credit.style.cssText='position:absolute;bottom:max(0px,env(safe-area-inset-bottom));right:0;padding:2px 5px;font:10px/1.45 system-ui,sans-serif;background:#ffffffbf;color:#34454d;border-radius:5px 0 0 0;max-width:100%;text-align:right;';
     this.surface.append(this.canvas,this.overlay,this.credit);
-    this.ready=this.setCity(options.city??'new-york',options);
     this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
-    this.renderer.check();
+    // The files travel while the shaders compile.
+    this.ready=this.setCity(options.city??'new-york',options);
+    try{this.renderer.check();}
+    catch(error){this.cityAbort?.abort();this.ready.catch(()=>{});this.renderer.destroy();throw error;}
     if(seed)this.renderer.specialize=false;
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());

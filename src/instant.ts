@@ -1,6 +1,6 @@
 import {BoroughMap} from './index';
 import {Camera,mercator,spin} from './camera';
-import {coverageAt,handOver,loadCatalog,local,openRegion,rootURL,solid,type Catalog,type Region} from './catalog';
+import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,type Catalog,type Loaded,type Region} from './catalog';
 import {opening} from './opening';
 import {mobile,visibleCells,type Cell} from './tiles/spatial';
 import type {Head} from './stream';
@@ -18,6 +18,7 @@ export interface InstantOptions extends Options {
 const known=new Set<string>(['container','tiles','workerURL','quality','detailFade','sun','terrain','streetDetail','labels','theme',
   'catalog','id','onError','world','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
   'attributionControl','onFirstView'] satisfies (keyof InstantOptions)[]);
+const patience=5000; // milliseconds before MapLibre loads next to a slow preview
 const wait=(ms:number)=>new Promise<void>(done=>setTimeout(done,ms));
 const frame=()=>new Promise<number>(requestAnimationFrame);
 
@@ -26,24 +27,33 @@ const frame=()=>new Promise<number>(requestAnimationFrame);
 export async function createMap({onFirstView,...options}:InstantOptions):Promise<Map> {
   const catalog=options.catalog??await loadCatalog(options.tiles);
   let preview:Preview|undefined;
-  try {preview=open(options,catalog);await preview?.shown;}
+  // Ask for the library by name as well. Its importer is still on the way.
+  const library=async()=>(await Promise.all([import('./map'),import('maplibre-gl')]))[0];
+  try {
+    preview=open(options,catalog);
+    if(preview){
+      // A city that does not arrive must not keep the rest away.
+      const {shown}=preview,late=wait(patience).then(library);
+      late.catch(()=>{});
+      await Promise.race([shown,late.then(()=>{throw Error('The city is late.');})]);
+    }
+  }
   catch(error) {
     // The regular map reports what is wrong, or does without.
     console.warn('BoroughKit starts without a preview.',error);
     preview?.close();preview=undefined;
   }
-  if(preview)onFirstView?.();
   try {
+    if(preview)onFirstView?.();
     // Finish the visible city first. It is what the bandwidth is for.
     await preview?.complete;
-    // Ask for the library by name as well. Its importer is still on the way.
-    const [{createMap}]=await Promise.all([import('./map'),import('maplibre-gl')]);
+    const {createMap}=await library();
     if(!preview){
       const map=await createMap({...options,catalog});
       return map;
     }
     await preview.quiet();
-    const map=await createMap({...options,catalog,...pose(preview.view)},preview.around);
+    const map=await createMap({...options,catalog,...pose(preview.view)},preview);
     await preview.settle(map);
     return map;
   } finally {preview?.close();}
@@ -79,7 +89,8 @@ function open(options:Options,catalog:Catalog) {
   if(center&&(!Array.isArray(center)||zoom===undefined||pitch===undefined))return;
   const start=opening(catalog,options.city,options.place,!!center,box);
   const view:View|undefined=center?{center:[...center] as LngLat,zoom:zoom!,pitch:pitch!,bearing,altitude:elevation}:
-    start.view&&{...start.view,...zoom===undefined?{}:{zoom},...pitch===undefined?{}:{pitch},...options.bearing===undefined?{}:{bearing}};
+    start.view&&{...start.view,...zoom===undefined?{}:{zoom},...pitch===undefined?{}:{pitch},...options.bearing===undefined?{}:{bearing},
+      ...options.elevation===undefined?{}:{altitude:elevation}};
   if(!view)return;
   const region=catalog.cities.find(r=>{
     const [x,y]=local(r,view.center),[w,s,e,n]=r.bounds;
@@ -109,17 +120,20 @@ function open(options:Options,catalog:Catalog) {
       head.set(key,{data,controller});
     }
   }).catch(()=>{});
+  const seed=source.city.then(({city,bytes})=>({city,extra:bytes}));
+  seed.catch(()=>{});
   let map:BoroughMap;
   try {
     map=new BoroughMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,
-      theme,adaptivePitch},{city:source.city.then(({city,bytes})=>({city,extra:bytes})),head});
+      theme,adaptivePitch},{city:seed,head});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 
   // Fingers and inertia. Nothing heavy may start during either.
   const fingers=new Set<number>();
   let moving=false,closed=false,last=0;
   const touched=()=>{last=performance.now();};
-  veil.addEventListener('pointerdown',e=>{fingers.add(e.pointerId);touched();},on);
+  // A touch stops a glide without a moveend. Any movement reports itself.
+  veil.addEventListener('pointerdown',e=>{fingers.add(e.pointerId);moving=false;touched();},on);
   for(const type of ['pointerup','pointercancel'] as const)
     window.addEventListener(type,e=>{if(fingers.delete(e.pointerId))touched();},on);
   veil.addEventListener('wheel',touched,{...on,passive:true});
@@ -159,19 +173,28 @@ function open(options:Options,catalog:Catalog) {
   })();
   atlas.catch(()=>{});
   let handed=false;
-  handOver(region,(async()=>{
-    const data=await source.city;
+  const data=(async():Promise<Loaded>=>{
+    const loaded=await source.city;
     await shown;
     handed=true;
-    return {...data,root:source.root,from:map.source,late:atlas,request};
-  })());
+    return {...loaded,root:source.root,from:map.source,late:atlas,request};
+  })();
+  data.catch(()=>{});
   const complete=shown.then(still);
   complete.catch(()=>{});
   return {
-    shown,complete,quiet,
+    shown,complete,quiet,region,data,
     get view(){return map.getView();},
     /** MapLibre wants an empty container. Within one task nobody sees this. */
-    around:<T>(make:()=>T)=>{veil.remove();try{return make();}finally{box.append(veil);}},
+    around:<T>(make:()=>T)=>{
+      const focus=veil.contains(document.activeElement);
+      veil.remove();
+      try{return make();}
+      finally{
+        box.append(veil);
+        if(focus)map.canvas.focus({preventScroll:true});
+      }
+    },
     /** Take over once the map has the tiles of the visible view. Somebody who
      * keeps swiping never leaves a long pause, so the next touch of a gliding
      * city can also go straight to the map. */
@@ -213,6 +236,7 @@ function open(options:Options,catalog:Catalog) {
     close() {
       if(closed)return;
       closed=true;
+      failed(Error('The preview is closed.'));
       // From now on the overview belongs to the map, if there is one.
       if(!handed)request.abort();
       events.abort();

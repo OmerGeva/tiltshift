@@ -186,7 +186,10 @@ async function start(){
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
   drag.abort()
-  for(const [control,type] of early)control.dispatchEvent(new Event(type,{bubbles:true}))
+  // A new destination replaces the view that a camera button referred to.
+  const leaving=early.some(([control])=>control.matches('#city,#place,#prev,#next'))
+  for(const [control,type] of early)if(!leaving||!control.matches('#north,#plus,#minus'))
+    control.dispatchEvent(new Event(type,{bubbles:true}))
   map.once('render',()=>{status.hidden=true})
   map.triggerRepaint()
 }
