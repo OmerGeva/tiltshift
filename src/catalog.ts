@@ -11,28 +11,41 @@ export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'or
 export interface Catalog {version:1; cities:Region[]}
 export const rootURL=(base='/tiles/')=>base.replace(/\/?$/,'/');
 
-async function get(path:string,signal?:AbortSignal) {
-  const response=await fetch(path,{signal});
+// Only the exact region object from this catalog may consume its pending
+// files. Loading a different map or revisiting a city starts fresh.
+type InitialFiles=Map<string,(signal?:AbortSignal)=>Promise<Response|undefined>>;
+const arrivals=new WeakMap<Region,InitialFiles>();
+
+async function get(path:string,signal?:AbortSignal,files?:InitialFiles) {
+  const early=files?.get(path);
+  files?.delete(path);
+  const response=(early&&await early(signal))??await fetch(path,{signal});
   if(!response.ok)throw Error(path+' returned HTTP '+response.status);
   return response;
 }
 
-export async function loadCatalog(root?:string,signal?:AbortSignal):Promise<Catalog> {
-  const doc:Catalog=await (await get(rootURL(root)+'catalog.json',signal)).json();
+/** Optionally pass one-use response readers keyed by request path, including
+ * the tile root. Return undefined to retry an unsuccessful early request. */
+export async function loadCatalog(root?:string,signal?:AbortSignal,initial?:InitialFiles):Promise<Catalog> {
+  const base=rootURL(root);
+  const doc:Catalog=await (await get(base+'catalog.json',signal,initial)).json();
   if(doc.version!==1||!Array.isArray(doc.cities))throw Error('Unsupported city catalog');
   for(const c of doc.cities){
     const {width,height,values}=c.coverage;
     if(!/^[a-z0-9-]+$/.test(c.id)||atob(values).length!==width*height)
       throw Error('Invalid region '+c.id);
+    if(initial?.has(base+c.id+'/city.json'))arrivals.set(c,initial);
   }
   return doc;
 }
 
 export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean) {
   const root=base+region.id+'/';
-  const binary=async(file?:string)=>file?(await get(root+file,signal)).arrayBuffer():undefined;
+  const files=arrivals.get(region);
+  if(files)arrivals.delete(region);
+  const binary=async(file?:string)=>file?(await get(root+file,signal,files)).arrayBuffer():undefined;
   const [city,overview,heights]:[CityManifest,ArrayBuffer|undefined,ArrayBuffer|undefined]=await Promise.all([
-    get(root+'city.json',signal).then(r=>r.json()),binary(region.overview),binary(terrain?region.terrain:undefined)
+    get(root+'city.json',signal,files).then(r=>r.json()),binary(region.overview),binary(terrain?region.terrain:undefined)
   ]);
   if(city.version!==1||city.id!==region.id)throw Error('Unsupported city manifest');
   if(heights){
