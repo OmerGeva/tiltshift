@@ -2,6 +2,9 @@ import {clamp,ease,mix} from '../camera';
 
 export const ramp=(lo:number,hi:number,value:number)=>ease(clamp((value-lo)/(hi-lo),0,1));
 
+// Both renderers measure depth along the view axis, with the map center at 1.
+export const parkDepthLimit=1.4;
+
 // The local canvas and the world's symbols share the same ink and halos.
 export const darkLabels=(night:number)=>night>.53;
 export const labelInk={
