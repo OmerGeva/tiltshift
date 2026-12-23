@@ -1,6 +1,7 @@
 import type {ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {addSigns} from './signs';
+import {coverCredit,coverIndex,hasCover} from './cover';
 import {rootURL,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
 import type {Theme} from './types';
@@ -187,22 +188,62 @@ function planetLayers():LayerSpecification[] {
   ];
 }
 
+// A coarse test avoids downloading the index elsewhere. The exact sparse
+// rows decide which XYZ tiles can be requested, including wrapped worlds.
+function nearUS(map:Host){
+  const b=map.getBounds();
+  const west=b.getWest(),east=b.getEast()+(b.getEast()<west?360:0);
+  const turn=Math.floor((east+190)/360);
+  return b.getNorth()>=18&&b.getSouth()<=72&&west<=-66+360*turn;
+}
+
+const coverId='bk-land-cover';
 /** Only the stock style is managed. Nothing mutates a caller's style. */
-export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string) {
+export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string,cover?:string) {
   const layers=planetLayers();
   let live=false,scheduled=false,started=false;
   let retireTimer=0,edgeTimer=0,deadline=0;
   const show=(id:string,visible:boolean)=>{
     if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
   };
+  let request:AbortController|undefined;
+  let retryAt=0;
+  const startCover=()=>{
+    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt||!nearUS(map))return;
+    const {signal}=request=new AbortController();
+    coverIndex(cover,signal).then(index=>{
+      if(signal.aborted||!map.getLayer(layer.id))return;
+      if(!map.getSource(coverId))map.addSource(coverId,{
+        type:'raster',tiles:[cover+'{z}/{x}/{y}.png'],tileSize:index.tileSize,
+        minzoom:index.minzoom,maxzoom:index.maxzoom,attribution:coverCredit(cover)
+      });
+      map.getSource<RasterTileSource>(coverId)!.hasTile=tile=>hasCover(index,tile.canonical);
+      const before=['bk-parks',layer.id+'-ink-start',layer.id].find(id=>map.getLayer(id));
+      const night:Expr=['==',['global-state','bk-night'],true];
+      map.addLayer({id:coverId,type:'raster',source:coverId,minzoom:5,
+        layout:{visibility:live?'visible':'none'},
+        paint:{
+          'raster-fade-duration':180,
+          'raster-opacity':['interpolate',['linear'],['zoom'],5,0,6.5,.78,10,.92],
+          'raster-brightness-max':['case',night,.34,1],
+          'raster-hue-rotate':['case',night,44,0]
+        }},before);
+    }).catch(error=>{
+      retryAt=performance.now()+30000;
+      if(!signal.aborted)console.warn('Land cover unavailable',error);
+    }).finally(()=>{request=undefined;});
+  };
   const sync=(settled=false)=>{
     scheduled=false;
     if(edgeTimer){clearTimeout(edgeTimer);edgeTimer=0;}
     if(!map.getLayer(layer.id))return;
-    const need=!!source&&!layer.covered&&map.getZoom()>=4.55;
+    const need=!!(source||cover)&&!layer.covered&&map.getZoom()>=4.55;
     if(need&&retireTimer){clearTimeout(retireTimer);retireTimer=0;}
     if(!need)deadline=0;
-    if(need===live)return;
+    if(need===live){
+      if(live)startCover();
+      return;
+    }
     // At steep pitches a few pixels along the horizon can pass in and
     // out of coverage in a single swipe. Keep the bundled map underneath.
     // Start vectors immediately if the opening reaches the inner viewport,
@@ -235,11 +276,12 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
         }else if(map.isMoving()){queue();return;}
         live=false;
         for(const entry of layers)show(entry.id,false);
+        show(coverId,false);
       },800);
       return;
     }
     live=need;
-    if(need&&!map.getSource(planet)){
+    if(need&&source&&!map.getSource(planet)){
       addSigns(map);
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
       const start=layer.id+'-ink-start';
@@ -252,6 +294,8 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     } else {
       for(const entry of layers)show(entry.id,live&&(entry.type!=='symbol'||labels));
     }
+    if(map.getLayer(coverId))show(coverId,true);
+    else startCover();
   };
   const queue=()=>{if(started&&!scheduled){scheduled=true;queueMicrotask(sync);}};
   const names=(event?:Event)=>{
@@ -270,6 +314,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   layer.addEventListener('theme',recolor);
   map.on('move',queue);
   map.on('remove',()=>{
+    request?.abort();
     clearTimeout(edgeTimer);
     clearTimeout(retireTimer);
     map.off('move',queue);
