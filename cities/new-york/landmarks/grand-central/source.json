@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/grand-central",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original station and surrounding viaduct. The front, clock, ornament, arches and sloped approaches are simplified. The station roof follows the city model. The road splits and heights are interpolated between municipal segments.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035381 and BIN 1085730",
+      "use": "Terminal envelope and Park Avenue ramp base.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 1035381, 107 roof planes",
+      "use": "Terminal setbacks and relative roof levels.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "PhysicalIDs 24720, 1486240, 24700, 24690, 1988530, 24680, 1964810, 1964680",
+      "use": "Replace the elevated road surface along Park Avenue including both sides of the station.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20210223/71-105-east-42nd-street.pdf",
+      "terms": "reference-only",
+      "use": "Public site history and relationship of the viaduct to the terminal. No drawings reused."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturaldigest.com/video/watch/grand-central-terminal-station-new-york-city",
+      "terms": "reference-only",
+      "use": "Visual check of the facade materials, south entrances, dial and roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.grandcentralterminal.com/",
+      "terms": "reference-only",
+      "use": "Clock, arched windows and building identity."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Park_Avenue_Viaduct",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the site and its setting. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

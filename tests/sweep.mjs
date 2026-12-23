@@ -34,6 +34,7 @@ await session(async(browser,origin,family)=>{
       const m=window.map,s=m?.getStats?.();
       if(s&&s.frames&&stats.at(-1)?.frames!==s.frames){
         const c=window.lastPaint||m.camera,tiles=m.stream.lastCells,[west,south,east,north]=c.city.bounds;
+        const mask=s.overview?m.visible[0]?.cover:undefined;
         let missing=0,total=0,blank=0;
         for(let i=0;i<9;i++)for(let j=0;j<19;j++){
           const [x,y]=c.ground([c.width*(i+.5)/9,c.height*(j+.5)/19]);
@@ -41,8 +42,9 @@ await session(async(browser,origin,family)=>{
           total++;
           if(!tiles.some(cell=>Math.abs(cell.x-x)<=cell.size*.5&&Math.abs(cell.y-y)<=cell.size*.5)){
             missing++;
-            const address=Math.floor((x-west)/512)+Math.floor((y-south)/512)*(east-west)/512;
-            if(!s.overview||m.visible[0]?.cover?.[address]!==0)blank++;
+            // PageMask owns the grid lookup. A coarse sample is blank
+            // only if the overview is absent or hidden by a finer page.
+            if(!mask||mask.replaced(x,y))blank++;
           }
         }
         const coarse=missing/Math.max(1,total);

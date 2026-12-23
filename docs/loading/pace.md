@@ -1,0 +1,24 @@
+# Pacing and nearby tiles
+
+The loader has two ways to behave during a gesture, and picks one from the downloads it has just seen.
+
+- **On a slow link** it keeps the wire for what is under the fingers. See the [Central Park checks](park.md).
+- **On a quick link** it requests everything the view needs while the map is still moving.
+
+[pace.ts](../../src/tiles/pace.ts) holds the number of transfers that can share the link. A tile of at least 12 kB that arrives on time adds one, up to eight. A tile that is late, or given up on, halves it, down to two. Files from the browser cache do not count. Six or more counts as quick. "On time" is 120 ms plus the size at about 1.6 Mbps, so a 1.5 Mbps connection with 150 ms of latency never qualifies. The city overview gives an early estimate where the browser exposes resource timing.
+
+## Around the screen
+
+After 240 ms at rest on a quick link, the loader fetches the compressed tiles that a drag of 0.7 screens in each direction would need. They stay compressed in memory and are decoded only when they come into view. One stop can start fetches until 256 kB on a phone or 1 MB on a larger screen has arrived. The two transfers in progress may go slightly over. A tile that comes into view waits at most a second for its early download, then asks again. Nothing is fetched ahead in a hidden tab or when the browser asks to save data.
+
+## Startup
+
+The pages in `site/` read the small catalog first when a link has a camera or a place but no city. They then request that city's files while the map library is still loading. WebGL shaders compile during the same wait.
+
+## Drawing
+
+- New tiles share a shadow redraw for up to 100 ms of a gesture. The last one is always drawn once the camera stops.
+- Street names on a wide screen are reused from an atlas of up to 6 MiB instead of being drawn again in each frame.
+- The sight line that hides a name behind a building skips blocks of low roofs. It tests the same samples as before.
+
+`node --test tests/loading/pace.test.mjs` covers the pacing limits, shadow redraws and sight lines.

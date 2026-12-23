@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/liu-softball-complex",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The footprint height conflates an elevated field with its neighboring residential tower. The Willoughby has its own model and building record. Represent the documented single podium story here with an estimated 5.4 m roof, schematic turf, seating and lighting masts.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1296572, BIN 3429042, nyc-buildings-009.csv line 28795",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 126.49 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020857503",
+      "use": "Check the building identity against the lot address (152 ASHLAND PLACE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://perkinseastman.com/projects/rxr-realty-liu-brooklyn/",
+      "terms": "reference-only",
+      "use": "Architect confirmation of the one-story platform next to the tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.liuathletics.com/facilities/liu-softball-complex/9",
+      "terms": "reference-only",
+      "use": "LIU facility description and photos of the turf, backstop and scoreboard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A6831411979551305728/",
+      "terms": "reference-only",
+      "use": "Check the relative direction of the diamond and the light standards on the sidelines."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

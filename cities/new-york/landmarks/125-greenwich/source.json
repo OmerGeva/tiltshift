@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/125-greenwich",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Use the measured trapezoidal base and a 278 m architectural top. Pair the concrete wall cores with uninterrupted curved window walls. The mechanical levels, spandrels and roof slots use approximate spacing.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1288436, BIN 1090832, nyc-buildings-000.csv line 44729",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 274.32 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000517502",
+      "use": "Check the building identity against the lot address (22 THAMES STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://vinoly.com/works/125-greenwich-street/",
+      "terms": "reference-only",
+      "use": "Exposed walls and curved glazed corners of the residential tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/125-greenwich-street/14315",
+      "terms": "reference-only",
+      "use": "Published 278 m architectural top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2023/02/fortress-investment-group-125-greenwich-street-bizzi/",
+      "terms": "reference-only",
+      "use": "Vertical concrete fins and dark horizontal recesses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2019/03/yimby-tours-125-greenwich-street-as-rafael-vinolys-first-lower-manhattan-skyscraper-officially-tops-out-at-912.html",
+      "terms": "reference-only",
+      "use": "Proportions of the upper and lower runs of glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

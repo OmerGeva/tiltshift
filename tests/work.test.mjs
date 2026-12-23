@@ -20,6 +20,8 @@ test('object and city ownership is precise, including untracked sources and outp
   assert.throws(()=>describe('city/test/extra'))
   assert.throws(()=>branchArea('--help'))
   assert.equal(owner('src/labels/track.ts'),'labels')
+  assert.equal(owner('src/camera/perspective.ts'),'host')
+  assert.equal(owner('site/replay.js'),'navigation')
   assert.equal(owner('src/gl/composite.ts'),'world')
   assert.equal(owner('src/gl/surface.ts'),'navigation')
   assert.equal(owner('src/gl/shaders.ts'),'render')

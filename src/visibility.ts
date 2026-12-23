@@ -9,6 +9,23 @@ export interface HeightField {
   cover?:PageMask;
 }
 
+const BLOCK=8;
+const summits=new WeakMap<HeightField,Uint16Array>();
+/** The highest value of each block of cells, so a sight line can cross the
+ * air above low roofs in one step. */
+function peaks(g:HeightField) {
+  let p=summits.get(g);
+  if(p)return p;
+  const w=Math.ceil(g.width/BLOCK);
+  p=new Uint16Array(w*Math.ceil(g.height/BLOCK));
+  for(let v=0,i=0;v<g.height;v++)for(let u=0;u<g.width;u++,i++){
+    const at=(v>>3)*w+(u>>3);
+    if(g.values[i]>p[at])p[at]=g.values[i];
+  }
+  summits.set(g,p);
+  return p;
+}
+
 export function heights(vertices:ArrayBuffer,indices:Uint32Array,landmark:boolean):HeightField|undefined {
   const f=new Float32Array(vertices);
   const props=new Uint32Array(vertices);
@@ -62,9 +79,24 @@ export function hit(g:HeightField,eye:Vec3,end:Vec3,tolerance=.5,offset?:Vec3):n
   if(dz<0)t=Math.max(t,(g.top-eye[2])/dz);
   if(t>last)return Infinity;
   const dt=g.step*.62/Math.max(1,Math.abs(dx),Math.abs(dy));
+  const top=peaks(g),wide=Math.ceil(g.width/BLOCK),side=g.step*BLOCK;
+  let block=-1;
   for(;t<=last;t+=dt){
     const u=Math.floor((x+t*dx)/g.step),v=Math.floor((y+t*dy)/g.step);
     if(u<0||u>=g.width||v<0||v>=g.height)continue;
+    const at=(v>>3)*wide+(u>>3);
+    if(at!==block){
+      block=at;
+      // Where the line leaves this block, and its lowest point until then.
+      const ex=dx>0?((u>>3)+1)*side:(u>>3)*side,ey=dy>0?((v>>3)+1)*side:(v>>3)*side;
+      const out=Math.min(last,dx?(ex-x)/dx:Infinity,dy?(ey-y)/dy:Infinity);
+      const low=eye[2]+dz*(dz<0?Math.max(t,out):t);
+      if(top[at]*.1<=low+tolerance){
+        // Stay on the same samples. The last one inside is stepped over next.
+        t+=Math.max(0,Math.floor((out-t)/dt))*dt;
+        continue;
+      }
+    }
     const h=g.values[u+v*g.width];
     if(h && h*.1>eye[2]+dz*t+tolerance && !g.cover?.replaced(eye[0]+dx*t,eye[1]+dy*t))return t;
   }

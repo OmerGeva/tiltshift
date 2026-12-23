@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/388-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The Bridge Street shaft sits on the east end of a much wider lot. The rooftop equipment and two vertical-axis turbines are illustrative, with the upper tips near the footprint survey height.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1250545, BIN 3397720, nyc-buildings-009.csv line 1983",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 191.41 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1250545, 26 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001527501",
+      "use": "Check the building identity against the lot address (384 BRIDGE STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.slcearch.com/project/388-bridge-street/",
+      "terms": "reference-only",
+      "use": "Building identity, story count and development context."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/388-bridge-street/review/54200",
+      "terms": "reference-only",
+      "use": "Twin roof turbines and the night lighting at the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

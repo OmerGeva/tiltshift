@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/the-ashland",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The measured angled frontage sets the plan. The contrasting elevations and terraced shoulders are original approximations. Service equipment is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1279370, BIN 3424470, nyc-buildings-009.csv line 26330",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 173.13 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3021077501",
+      "use": "Check the building identity against the lot address (590 FULTON STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fxcollaborative.com/projects/132/the-ashland/",
+      "terms": "reference-only",
+      "use": "Contrast between masonry and glazing and the residential floor rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

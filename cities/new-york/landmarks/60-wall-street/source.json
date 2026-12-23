@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/60-wall-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The public survey locates the low wings, corner notches and equipment screen. The top includes the higher architectural cap. Spacing of the paired columns, upper vents and pane grids is approximate. The street base depicts the stone colonnade.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 575097, BIN 1001004, nyc-buildings-000.csv line 135",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 216.20 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 575097, 21 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000400003",
+      "use": "Check the building identity against the lot address (60 WALL STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.elecorproperties.com/properties/60-wall-street",
+      "terms": "reference-only",
+      "use": "Tower identity on Wall Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/wd/1151",
+      "terms": "reference-only",
+      "use": "Architectural top of 227.1 m."
+    },
+    {
+      "kind": "reference",
+      "url": "https://docomomo-us.org/news/proposal-would-strip-60-wall-st-of-its-unique-postmodern-features",
+      "terms": "reference-only",
+      "use": "Paired columns, pale stone and lower window bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://archinect.com/news/article/150314877/kpf-renovation-of-roche-dinkeloo-s-60-wall-street-comes-under-landmarks-preservation-review",
+      "terms": "reference-only",
+      "use": "Notched corner profile and spandrel rhythm on the upper floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

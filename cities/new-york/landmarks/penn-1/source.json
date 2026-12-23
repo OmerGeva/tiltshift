@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/penn-1",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The two upper rectangles and east podium follow the survey planes. The updated light line is schematic, and the thin aerial above the roof is estimated from exterior views. No rooftop branding.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 205265, BIN 1014387, nyc-buildings-000.csv line 9532",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 222.05 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 205265, 11 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007830070",
+      "use": "Check the building identity against the lot address (250 WEST 34 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/One_Penn_Plaza",
+      "terms": "reference-only",
+      "use": "Building name, stepped form, dark edges and roof aerial."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mdeas.com/penn-1",
+      "terms": "reference-only",
+      "use": "Renovated storefronts, light-colored columns and lighting at the top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

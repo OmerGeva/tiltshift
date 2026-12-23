@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/the-willoughby",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The concave waist comes from the public footprint. The treatment of the two ends and the plant screen are original approximations based on the city roof height.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1295158, BIN 3426373, nyc-buildings-009.csv line 27535",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 124.97 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020857502",
+      "use": "Check the building identity against the lot address (196 WILLOUGHBY STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2022/04/the-willoughby-completes-construction-at-196-willoughby-street-in-downtown-brooklyn.html",
+      "terms": "reference-only",
+      "use": "Site at LIU, mixed-use program and 34-story massing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

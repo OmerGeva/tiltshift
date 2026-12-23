@@ -1,0 +1,128 @@
+import type {Camera} from '../camera';
+import {field,type Region} from '../catalog';
+import type {Compositor} from '../gl/scene';
+import {combine,orbit} from './shading';
+import {Block,Uniforms,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
+import {ImageTarget} from './engine';
+
+const block=new Block(combine.uniforms);
+const code=(samples:number)=>screen(combine,block,`
+@group(0) @binding(1) var linear:sampler;
+@group(0) @binding(2) var image:texture_2d<f32>;
+@group(0) @binding(3) var coverage:texture_2d<f32>;
+@group(0) @binding(4) var ink:texture_2d<f32>;
+@group(0) @binding(5) var zbuf:${samples>1?'texture_depth_multisampled_2d':'texture_depth_2d'};
+fn sample_image(p:vec2f)->vec4f{return textureSampleLevel(image,linear,flipped(p),0.);}
+fn sample_ink(p:vec2f)->vec4f{return textureSampleLevel(ink,linear,flipped(p),0.);}
+fn sample_coverage(p:vec2f)->vec4f{return textureSampleLevel(coverage,linear,p,0.);}
+fn size_coverage()->vec2u{return textureDimensions(coverage);}
+${depthRead('zbuf','zbuf')}`);
+
+/** A pipeline for a draw on the host's canvas. */
+export function over({device,format,depthFormat}:HostFrame,label:string,source:string,topology:GPUPrimitiveTopology='triangle-list') {
+  const module=device.createShaderModule({label,code:source});
+  return device.createRenderPipeline({label,layout:'auto',vertex:{module},primitive:{topology},depthStencil:untouched(depthFormat),
+    fragment:{module,targets:[{format,blend:premultiplied}]}});
+}
+
+export class Composite implements Compositor {
+  host!:HostFrame;
+  private coverage:GPUTexture;
+  private linear:GPUSampler;
+  private uniforms:Uniforms;
+  private empty:GPUTexture;
+  private pipelines=new Map<number,GPURenderPipeline>();
+  private frame?:ImageTarget;
+  private previous?:ImageTarget;
+  constructor(private device:GPUDevice,region:Region) {
+    const {width,height}=region.coverage;
+    const usage=GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST;
+    this.coverage=device.createTexture({size:[width,height],format:'r8unorm',usage});
+    device.queue.writeTexture({texture:this.coverage},field(region) as Uint8Array<ArrayBuffer>,{bytesPerRow:width},[width,height]);
+    this.empty=device.createTexture({size:[1,1],format:sceneFormat,usage});
+    this.linear=device.createSampler({magFilter:'linear',minFilter:'linear'});
+    this.uniforms=new Uniforms(device,block);
+  }
+  target(w:number,h:number) {
+    const back=this.previous;
+    this.previous=this.frame;
+    if(!back||back.w!==w||back.h!==h){
+      back?.destroy();
+      this.frame=new ImageTarget(this.device,w,h);
+    }else this.frame=back;
+    return this.frame;
+  }
+  draw(c:Camera,opacity:number,ink?:GPUTexture,depth?:GPUTexture) {
+    if(!this.frame||!depth)return;
+    const {device,host}=this,{offset,scale}=c.framing!,samples=depth.sampleCount;
+    let pipeline=this.pipelines.get(samples);
+    if(!pipeline)this.pipelines.set(samples,pipeline=over(host,'composite',code(samples)));
+    const axis=(v:number[])=>[v[0]/scale[0],v[1]/scale[1],v[2]];
+    this.uniforms.set({drape:!!ink,hasDepth:true,clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
+      limits:c.city.bounds,span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
+      origin:[c.target[0]+(c.eye[0]-c.target[0])/scale[0],c.target[1]+(c.eye[1]-c.target[1])/scale[1],
+        c.target[2]-c.view.altitude-c.eye[2]],
+      right:axis(c.right),up:axis(c.up),forward:axis(c.forward),opacity});
+    const {pass}=host;
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0,device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[
+      {binding:0,resource:{buffer:this.uniforms.buffer}},{binding:1,resource:this.linear},
+      ...[this.frame.texture,this.coverage,ink??this.empty,depth].map((t,i)=>({binding:i+2,resource:t.createView()}))]}));
+    pass.draw(3);
+  }
+  destroy() {
+    this.frame?.destroy();this.previous?.destroy();this.coverage.destroy();this.empty.destroy();this.uniforms.destroy();
+  }
+}
+
+/** Collects the host layers that belong on the streets. The canvas below
+ * them stays as it is, so there is nothing to save and restore. */
+export class Capture {
+  private ink?:GPUTexture;
+  private pipeline?:GPURenderPipeline;
+  begin(host:HostFrame) {
+    const {device,width,height,format}=host;
+    if(this.ink?.width!==width||this.ink.height!==height){
+      if(this.ink)host.release(this.ink);
+      this.ink=device.createTexture({size:[width,height],format,usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING});
+    }
+    host.redirect(this.ink!);
+  }
+  /** Returns the ink. Where the city fades out, it goes on the flat map too. */
+  end(host:HostFrame,full:boolean) {
+    host.redirect(null);
+    if(!full){
+      this.pipeline??=over(host,'ink',`${common}
+        @group(0) @binding(0) var ink:texture_2d<f32>;
+        @vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{
+          return vec4f(vec2f(f32((i<<1u)&2u),f32(i&2u))*2.-1.,0.,1.);
+        }
+        @fragment fn fs(@builtin(position) p:vec4f)->@location(0) vec4f{return textureLoad(ink,vec2u(p.xy),0);}`);
+      const {pass}=host;
+      pass.setPipeline(this.pipeline);
+      pass.setBindGroup(0,host.device.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),
+        entries:[{binding:0,resource:this.ink!.createView()}]}));
+      pass.draw(3);
+    }
+    return this.ink;
+  }
+  destroy(){this.ink?.destroy();this.ink=undefined;this.pipeline=undefined;}
+}
+
+const orbitBlock=new Block(orbit.uniforms);
+/** Soft light on the planet, from the values that src/gl/orbit.ts works out. */
+export class Orbit {
+  private pipeline?:GPURenderPipeline;
+  private uniforms?:Uniforms;
+  draw(host:HostFrame,values:Record<string,number|number[]>) {
+    const {device,pass}=host;
+    this.pipeline??=over(host,'atmosphere',screen(orbit,orbitBlock,''));
+    this.uniforms??=new Uniforms(device,orbitBlock);
+    this.uniforms.set(values);
+    pass.setPipeline(this.pipeline);
+    pass.setBindGroup(0,device.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),
+      entries:[{binding:0,resource:{buffer:this.uniforms.buffer}}]}));
+    pass.draw(3);
+  }
+  destroy(){this.uniforms?.destroy();this.uniforms=this.pipeline=undefined;}
+}

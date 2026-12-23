@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "new-york/bethesda",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The lower and upper structures follow separate city footprints. The fountain center comes from public laser returns in front of the arcade. Treads, carving, angel, colored pavement, lamps and water effects are original approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-park",
+      "record": "M010",
+      "use": "Central Park location and pedestrian setting.",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BINs 1090516 and 1091041",
+      "use": "Relative locations and dimensions of the two built structures.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "Terrace Drive, PhysicalIDs 1964400 and 1793804",
+      "use": "Place the upper roadway and cut through the arcade.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-water",
+      "record": "The Lake inside Central Park M010",
+      "use": "Locate the shoreline and check the relationship to the approaches.",
+      "url": "https://data.cityofnewyork.us/d/pjs3-c3z5",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity depth 7, Bethesda Fountain within 60 m of BIN 1090516",
+      "use": "High returns from the fountain relative to terrace centerline.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_990220.copc.laz and 20170504_992220.copc.laz, terrace site",
+      "use": "Levels of the lake and the upper and lower paths.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.centralparknyc.org/locations/bethesda-terrace",
+      "terms": "reference-only",
+      "use": "Two-tier circulation, ornamental arcade and stair layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.centralparknyc.org/locations/bethesda-fountain",
+      "terms": "reference-only",
+      "use": "Historic fountain and general setting of the bronze figure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the site in relation to neighboring paths, planting and buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bethesda_Terrace_and_Fountain",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

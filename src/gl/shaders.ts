@@ -21,6 +21,8 @@ out vec3 P;
 out vec3 N;
 out vec4 UV;
 flat out vec4 M;
+// Two programs share the seams of the city.
+invariant gl_Position;
 void main(){
   P=position+offset; N=normal; M=properties; UV=vec4(uv,metric/16.);
   if(M.x>=128.) {
@@ -480,7 +482,7 @@ void main() {
       st.x+=.45*mod(floor(st.y),2.)+.35*hash(vec2(floor(st.y),0.));
       vec2 uv=fract(st)-.5;
       float t=hash(floor(st));
-      float edge=length(max(abs(uv)-vec2(.411,.354),0.));
+      float edge=length(max(abs(uv)-vec2(.411,.354),vec2(0.)));
       float aa=max(.01,.525*max(width.x,width.y));
       float face=1.-smoothstep(.082-aa,.091+aa,edge);
       float fade=1.-smoothstep(.175,.746,aa);
@@ -693,6 +695,25 @@ void main() {
   if(pane)color.a=.133+.355*pow(max(0.,1.-abs(dot(n,v))),2.7);
 }`;
 
+/** The same city for full day or full night, without mirrors, distant sky or
+ * replaced pages. Constants free the GPU from work that cannot matter, and
+ * without that discard a phone can reject hidden surfaces early. */
+export function specialized(night:0|1) {
+  let code=fragment;
+  for(const [from,to] of [
+    ['uniform float night;',`const float night=${night}.;`],
+    ['uniform int soft;','const int soft=1;'],
+    ['uniform float reflectance;','const float reflectance=0.;'],
+    ['uniform float farEnd;','const float farEnd=0.;'],
+    ['if(replaced())discard;',''],
+    ...night?[['uniform bool shadows;','const bool shadows=false;']]:[]
+  ]) {
+    if(code.split(from).length!==2)throw Error('Cannot specialize '+from);
+    code=code.replace(from,to);
+  }
+  return code;
+}
+
 export const fullScreen = `#version 300 es
 out vec2 st;
 void main(){
@@ -796,7 +817,7 @@ void main(){
     lamp=vec4(1.,.669,.306,origin.z*1.97);
   }
   centre=camera*(source-eye);
-  vec2 axis=vec2((gl_VertexID&1)*2-1, (gl_VertexID&2)-1);
+  vec2 axis=vec2(float((gl_VertexID&1)*2-1),float((gl_VertexID&2)-1));
   float radius=abs(lamp.w);
   float z=max(.1,centre.z);
   vec2 size=radius*(1.+abs(centre.xy)/z)/max(.1,z-radius);

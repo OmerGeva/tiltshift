@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/30-rockefeller-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The tower rises at the east end of the city footprint. Stepped shoulders and roofs are simplified from the measured planes, with the observation platform near 259 m. The limestone piers, parapets and antennas are illustrative. No signage or sculpture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 923506, BIN 1076262, nyc-buildings-000.csv line 35552",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 254.37 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 923506, 55 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012657501",
+      "use": "Check the building identity against the lot address (1250 AVENUE OF THE AMERICAS).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/30_Rockefeller_Plaza",
+      "terms": "reference-only",
+      "use": "Block-long footprint, Art Deco form and staggered setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rockefellercenter.com/tickets/top-of-the-rock-observation-deck/?app=hide",
+      "terms": "reference-only",
+      "use": "70th-floor observation deck elevation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

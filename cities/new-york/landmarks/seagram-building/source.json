@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/seagram-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Survey heights locate the slab, ten-storey link and five-storey end wings. The bronze rhythm, portico and service screen are an interpretation of the exterior. The plaza lies outside the building mask.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 598025, BIN 1036465, nyc-buildings-000.csv line 17826",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 161.85 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 598025, 6 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013070001",
+      "use": "Check the building identity against the lot address (375 PARK AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1664.pdf#page=7",
+      "terms": "reference-only",
+      "use": "Identify the bronze curtain wall and three different building heights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/nicoz/126022525",
+      "terms": "reference-only",
+      "use": "Recessed, illuminated lobby and rear wing relationship."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2024/02/private-equity-firm-advent-international-doubling-footprint-in-move-to-seagram-building/",
+      "terms": "reference-only",
+      "use": "Color of the glass, dark equipment band and bronze grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

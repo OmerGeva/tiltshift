@@ -48,6 +48,6 @@ await session(async(browser,origin,family)=>{
   assert.equal(report.interrupted,false);
   assert.equal(report.after.errors,0);
   assert.deepEqual(errors,[]);
-  assert.equal(await page.evaluate(()=>{const b=map.borough||map;return b.renderer.gl.getError()}),0);
+  assert.equal(await page.evaluate(()=>{const b=map.borough||map;return b.renderer.gl?.getError()??0}),0);
   await page.close();
 });

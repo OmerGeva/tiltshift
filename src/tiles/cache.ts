@@ -5,7 +5,8 @@ export class CompressedCache {
   private entries=new Map<string,ArrayBuffer>();
   bytes=0;
   hits=0;
-  constructor(readonly limit:number){}
+  constructor(public limit:number){}
+  has(key:string){return this.entries.has(key);}
 
   remember(key:string,data:ArrayBuffer){
     const size=data.byteLength;

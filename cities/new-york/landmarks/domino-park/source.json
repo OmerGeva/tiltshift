@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "new-york/domino-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The waterfront is constrained by the public shoreline, street axes and the remaining buildings. Original simplified gantries, elevated walk, fountain, play structures and volleyball court. Interior positions, planting, stairs and industrial details are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-boro",
+      "record": "Kings County, river frontage between Grand Street and S 5th Street",
+      "use": "East River bulkhead and promenade extent.",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-water",
+      "record": "Tidal polygons adjacent to River Street, 40.713–40.717 N",
+      "use": "Tidal side of the bulkhead used to check the river edge.",
+      "url": "https://data.cityofnewyork.us/d/pjs3-c3z5",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 AREAWATER, county 36047, East River",
+      "use": "Water outline joined to the borough coastline.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "PhysicalIDs 2015890, 2015910, 2013140, 2018820 and 2020010",
+      "use": "Road setbacks and alignment along River Street.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3335796, 3426634 and 3425049",
+      "use": "Refinery frontage, clear existing hut and orient the entrance to Grand Street.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3024147501, 3024147503",
+      "use": "Brooklyn lot identity check. Address, reported floor count or construction year where available.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldoperations.net/project/domino-park",
+      "terms": "reference-only",
+      "use": "Reused post count, relic types and park program."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dominopark.com/domino-sugar-factory-history",
+      "terms": "reference-only",
+      "use": "Industrial hoist, shed and truss forms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dominopark.com/news/golden-hour-bliss-domino-park-is-nyc-s-ultimate-sunset-spot",
+      "terms": "reference-only",
+      "use": "Two 80 ft cranes, walkway and court types."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dominopark.com/",
+      "terms": "reference-only",
+      "use": "Gantry color, river walk and detailing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/13586-domino-park-by-james-corner-field-operations",
+      "terms": "reference-only",
+      "use": "Relative proportions of the turquoise gantries, glass cab and conveyor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Check general order of park elements along the river."
+    }
+  ]
+}

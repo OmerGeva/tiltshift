@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/paramount-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The public survey supplies the notched base and maximum height. The length of the main office block, roof opening and low theater volume at the west are estimated from the site context. No signage is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 519800, BIN 1024812, nyc-buildings-000.csv line 12955",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 202.80 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010220043",
+      "use": "Check the building identity against the lot address (1631 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Paramount_Plaza",
+      "terms": "reference-only",
+      "use": "Check 1633 Broadway address, 48-story shaft, dark curtain wall and open rectangular roof frame."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

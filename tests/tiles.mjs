@@ -107,7 +107,11 @@ for (const city of cities) {
     assert.equal(fitted,gable+hip+shed+steps);
     assert.ok(validation_points>=6*fitted && error_m<baseline_m);
   }
-  assert.equal(stats.footprints,stats.municipal+stats.infill);
+  // The compiler counts Hudson County laser-derived roofs independently
+  // of municipal footprints and geographic infill.
+  const hudson=stats.hudson_volumes??0;
+  assert.ok(Number.isInteger(hudson)&&hudson>=0&&hudson<=stats.single_height);
+  assert.equal(stats.footprints,stats.municipal+stats.infill+hudson);
   results.push({city,files:todo.size,models:doc.landmarks.length,buildings,hidden,trees,triangles,maxBytes,total});
   console.log(city,'checked',todo.size,'files');
 }

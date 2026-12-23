@@ -3,33 +3,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/mark.svg">
-<script>
-  // These are the three files needed to start a city. Fetch them while the
-  // browser is parsing the SDK. The SDK also works without these hints.
-  const initialCity=new URLSearchParams(location.search).get('city')||'new-york'
-  if(['new-york','boston','san-francisco'].includes(initialCity)){
-    for(const name of ['city.json','overview.bka','terrain.bkh']){
-      const link=document.createElement('link')
-      link.rel='preload'
-      link.as='fetch'
-      link.crossOrigin='anonymous'
-      link.href='/tiles/'+initialCity+'/'+name
-      document.head.append(link)
-    }
-  }
+<link rel="stylesheet" href="./maplibre-gl.css">
+<script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
+<link rel="modulepreload" href="./instant/instant.js">
+<link rel="modulepreload" href="./instant/chunk.js">
+<script type="module">
+  import {startFiles} from './ui/startup.js'
+  // A free camera link can point anywhere in the world.
+  const q=new URLSearchParams(location.search)
+  const city=q.get('city')||'new-york'
+  // The explorer ignores a view that is not six numbers. Do the same.
+  const parts=q.get('view')?.split(',').map(Number)
+  const view=parts?.length===6&&parts.every(Number.isFinite)?parts:undefined
+  startFiles(!view&&['new-york','boston','san-francisco'].includes(city)?city:undefined,{view,preview:true})
 </script>
 <title>BoroughKit · New York</title>
 <link rel="stylesheet" href="/explore.css">
 <body>
 <main id="map"></main>
 <header class="pane">
-  <img src="mark.svg" alt="" height="29" width="29"><strong>BoroughKit</strong>
+  <strong>tiltshift</strong>
   <label><select id="city" aria-label="City">
     <option value="new-york">New York</option>
     <option value="boston">Boston</option>
   </select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label>
 </header>
 <aside class="pane">
+ <a id="drive" title="Preview a Fifth Avenue drive" aria-label="Preview a Fifth Avenue drive" href="/navigation.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><path d="M7.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8.5"/></svg>
+ </a>
  <button id="light" title="Night" aria-label="Night">
   <svg viewBox="0 0 24 24" class="moon"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
   <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -41,12 +43,16 @@
  <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
  <button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
 </div>
+<div id="locate" class="pane">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.3 10.5 16.1-7c.75-.32 1.42.35 1.1 1.1l-7 16.1a.85.85 0 0 1-1.6-.12l-1.96-6.52-6.52-1.96a.85.85 0 0 1-.12-1.6Z"/></svg>
+</div>
 <nav class="pane" aria-label="Landmarks">
   <button id="prev" title="Previous" aria-label="Previous landmark"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
   <label><select id="place" aria-label="Landmark"></select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label>
   <button id="next" title="Next" aria-label="Next landmark"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
 </nav>
 <button id="ride" class="pane" hidden>Ride the tram</button>
+<output id="notice" class="pane" aria-live="polite" hidden></output>
 <output id="status" class="pane" aria-live="polite">Loading city…</output>
 <script type="module" src="explore.js"></script>
 </body></html>

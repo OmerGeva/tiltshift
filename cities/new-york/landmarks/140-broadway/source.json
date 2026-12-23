@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/140-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The taper follows the surveyed site facing Broadway. Roof equipment is positioned relative to city roof faces. Bronze window bays and upper screens are estimated. The plaza sculpture is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 626894, BIN 1001027, nyc-buildings-000.csv line 158",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 206.88 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 626894, 6 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000480001",
+      "use": "Check the building identity against the lot address (140 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://hdc.org/buildings/140-broadway/",
+      "terms": "reference-only",
+      "use": "Black aluminum skin and bronze-tinted glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/building/1476",
+      "terms": "reference-only",
+      "use": "Height, 209.7 m, and floor count."
+    },
+    {
+      "kind": "reference",
+      "url": "https://docomomo-us.org/register/140-broadway",
+      "terms": "reference-only",
+      "use": "Color and relative spacing of the lobby columns and upper bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/4-times-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The roof survey guides the tower shoulders, central core and roof levels. The mast reaches the published tip height. Structural lattice, screen gradients and individual spandrels are illustrative. No logos or commercial artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 895105, BIN 1085682, nyc-buildings-000.csv line 41299",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 224.64 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 895105, 32 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009950005",
+      "use": "Check the building identity against the lot address (1472 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/4_Times_Square",
+      "terms": "reference-only",
+      "use": "Broadcast mast, building identity and Times Square frontage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/4-times-square/907",
+      "terms": "reference-only",
+      "use": "Antenna tip height of 340.7 m."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

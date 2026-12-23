@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/hub-brooklyn",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The tower occupies only the west end of the long parcel. The upper block, podium roof garden, recessed glass bays and roof plant are estimated from the public site dimensions.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1279373, BIN 3418263, nyc-buildings-009.csv line 20681",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 175.87 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001670013",
+      "use": "Check the building identity against the lot address (350 LIVINGSTON STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dattner.com/news/2018/07/03/2018-building-brooklyn-awards-hub/",
+      "terms": "reference-only",
+      "use": "Residential floor rhythm and floor-to-ceiling glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dattner.com/news/2012/02/14/1074/",
+      "terms": "reference-only",
+      "use": "Tower identity and street context of the wedge-shaped site."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

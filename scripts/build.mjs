@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {driveGround} from './drive-ground.mjs';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 
@@ -6,16 +7,44 @@ const common={bundle:true,minify:true,legalComments:'none',target:['safari17','c
 await mkdir('dist',{recursive:true});
 const worker=await build({...common,entryPoints:['src/worker.ts'],write:false,format:'iife'});
 const code=worker.outputFiles[0].text;
-await writeFile('dist/worker.js',code);
 const notice=(await readFile('node_modules/earcut/LICENSE','utf8')).trim();
-for(const [entry,file] of [['index','boroughkit'],['map','map']])
-  await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',
-  define:{__WORKER__:JSON.stringify(code)},banner:{js:'/*! Earcut\n'+notice+'\n*/'}});
+const banner={js:'/*! Earcut\n'+notice+'\n*/'};
+await writeFile('dist/worker.js',banner.js+'\n'+code);
+// The worker fetches this after the first tiles. Zipped like the tiles, since
+// many hosts don't compress WebAssembly.
+await writeFile('dist/mesh.bin',gzipSync(await readFile('wasm/mesh.wasm'),{level:9}));
+// The WebGPU renderer is a file of its own. Only a map that uses it loads it.
+const gpu={name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'./webgpu.js',external:true}))};
+for(const [entry,file] of [['index','boroughkit'],['map','map'],['gpu/index','webgpu']])
+  await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',plugins:[gpu],
+  define:{__WORKER__:JSON.stringify(code)},banner});
+// A draggable city first and MapLibre later. The three parts share one
+// renderer, so the second download holds only what the preview lacked.
+await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',external:['maplibre-gl'],format:'esm',splitting:true,
+  chunkNames:'[name]',plugins:[{name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'../webgpu.js',external:true}))}],
+  define:{__WORKER__:JSON.stringify(code)},banner});
+await cp('dist/mesh.bin','dist/instant/mesh.bin');
 await cp('site','dist',{recursive:true});
+// The small route entry must work without a map library or a worker.
+await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
+// Only the demo includes the Fifth Avenue sample geography.
+await writeFile('dist/drive-route.js',`export {RouteCamera,routeProjector} from './route.js';
+export const ground=${JSON.stringify(await driveGround())};`);
+// Deliver the first map in the HTML response. Both 3D imports stay lazy.
+// esbuild escapes script-closing tags, including ones in survey labels.
+const replay=await build({...common,entryPoints:['dist/replay.js'],write:false,format:'esm',
+  external:['boroughkit','maplibre-gl'],supported:{'inline-script':true}});
+const html=await readFile('site/navigation.html','utf8');
+const tag='<script type="module" src="./replay.js"></script>';
+if(!html.includes(tag))throw Error('Missing navigation entry');
+await writeFile('dist/navigation.html',html.replace(tag,
+  ()=>'<script type="module">'+replay.outputFiles[0].text+'</script>'));
 for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   const file='maplibre-gl'+ext;
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
 }
 await cp('node_modules/maplibre-gl/LICENSE.txt','dist/maplibre-license.txt');
+await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
+for(const file of ['LICENSE.txt','README.md'])await cp('vendor/maplibre-webgpu/'+file,'dist/maplibre-webgpu/'+file);
 const bytes=await readFile('dist/boroughkit.js');
-console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (decoder included)`);
+console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);

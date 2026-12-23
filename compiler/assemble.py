@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from common import City, OUTPUT, ROOT
+from common import City, OUTPUT, ROOT, compact_json, place_links
 from landmarks import one, recipes
 from object_cli import slug, validate_item, write
 from provenance import audit
@@ -41,11 +41,10 @@ def assemble(destination):
             items.append(item)
         items.sort(key=lambda i: (i["order"], i["id"]))
         data["landmarks"] = items
-        keys = ("id", "name", "center", "zoom", "pitch", "bearing", "altitude", "group", "frame", "order")
-        record["places"] = [{k:item[k] for k in keys} for item in items if item["group"] != "detail"]
+        record["places"] = place_links(items)
         write(city.out / "city.json", data)
         total += len(items)
-    write(destination / "catalog.json", catalog)
+    (destination / "catalog.json").write_bytes(compact_json(catalog)+b'\n')
     print(f"Review overlay · {total} objects in {len(entries)} city packs")
 
 

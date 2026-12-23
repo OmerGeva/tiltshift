@@ -3,55 +3,123 @@
 <meta charset="utf-8">
 <title>Fifth Avenue · BoroughKit</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+{
+  const url=new URL(location.href)
+  if(url.searchParams.get('theme')==='night')document.documentElement.classList.add('dusk')
+  // A retry needs a fresh module graph. WebKit may reuse the original
+  // module even after its evaluation failed and the page was reloaded.
+  const retry=url.searchParams.has('retry3d')
+  if(retry){
+    url.searchParams.delete('retry3d')
+    history.replaceState(null,'',url)
+  }
+  const version=retry?'?retry='+Date.now():''
+  // ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
+  const host=url.searchParams.get('renderer')==='webgpu'?'./maplibre-webgpu/':'./'
+  const imports={boroughkit:'./map.js'+version,'maplibre-gl':host+'maplibre-gl.mjs'+version}
+  const loader=document.createElement('script')
+  loader.type='importmap'
+  loader.textContent=JSON.stringify({imports})
+  document.head.append(loader)
+  if(!retry)for(const href of Object.values(imports)){
+    const link=document.createElement('link')
+    link.rel='modulepreload'
+    link.href=href
+    link.fetchPriority='low'
+    document.head.append(link)
+  }
+}
+</script>
+<style>html.dusk{background:#12203a}</style>
 <link rel="icon" href="/mark.svg">
-<link rel="stylesheet" href="./maplibre-gl.css">
+<link rel="preload" as="style" href="./maplibre-gl.css" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="preload" href="/tiles/catalog.json" as="fetch" crossorigin>
 <link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
 <link rel="preload" href="/tiles/new-york/terrain.bkh" as="fetch" crossorigin>
 <link rel="preload" href="/tiles/new-york/overview.bka" as="fetch" crossorigin>
-<script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
 <style>
 *{box-sizing:border-box}
-:root{--inset:24px;--paper:#fff;--text:#17223a;--accent:#0564e4;
-font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--text)}
-body{margin:0;color:var(--text);background:#e6eef0}#map{position:fixed;inset:0}
-body.night{--paper:#17223a;--text:#fff;--accent:#75c4ff;background:#12203a}
-.vehicle{width:52px;height:56px;filter:drop-shadow(0 4px 3px #07335e50);pointer-events:none}
-section,nav,a.back{position:fixed;display:flex;align-items:center;box-shadow:0 1px 2px #080d2126,0 14px 34px #17283226}
-section{top:calc(var(--inset) + env(safe-area-inset-top));left:var(--inset);background:#12396c;color:#fff;
-  border-radius:22px;gap:20px;padding:16px 27px 17px 18px;pointer-events:none}
-section div{display:grid;gap:3px}section svg{width:50px}
-section b{font-size:27px;letter-spacing:-.045em;font-weight:680;font-variant-numeric:tabular-nums}
+:root{--gap:22px;--left:calc(var(--gap) + env(safe-area-inset-left));--right:calc(var(--gap) + env(safe-area-inset-right));
+--top:calc(var(--gap) + env(safe-area-inset-top));--bottom:calc(40px + env(safe-area-inset-bottom));
+--paper:#fff;--text:#14213c;--accent:#146cf5;--track:#dce4f0;
+font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;color:var(--text);background:#e6eef0;overflow:hidden}#map{position:fixed;inset:0}
+body.night{--paper:#17243e;--text:#fafcff;--accent:#69b6ff;--track:#425371;background:#12203a}
+.vehicle{width:32px;height:32px;pointer-events:none}
+section,nav,a.back,#recenter{position:fixed;display:flex;align-items:center;box-shadow:0 1px 2px #080d2126,0 12px 34px #17283226}
+section{top:var(--top);left:var(--left);background:#12396c;color:white;
+  border-radius:22px;gap:17px;padding:15px 24px 16px 17px;pointer-events:none}
+section div{display:grid;gap:3px}section svg{width:46px}
+section b{font-size:27px;letter-spacing:-.045em;font-weight:690;font-variant-numeric:tabular-nums}
 section span{font-size:17px;font-weight:550;color:#d7e9ff;letter-spacing:-.015em}
-nav{background:var(--paper);bottom:calc(42px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-border-radius:23px;gap:6px;padding:7px;width:min(426px,calc(100vw - 2 * var(--inset)))}
-button,a.back{border:0;background:none;color:inherit;height:46px;min-width:44px;cursor:pointer;
+nav{background:var(--paper);bottom:var(--bottom);left:50%;transform:translateX(-50%);border-radius:22px;gap:4px;
+padding:7px;width:min(409px,calc(100vw - var(--left) - var(--right)))}
+button,a.back{border:0;background:none;color:inherit;height:46px;min-width:44px;cursor:pointer;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;text-decoration:none;justify-content:center;border-radius:16px}
 button svg,a.back svg{width:23px;vertical-align:middle}
-button:hover{background:#8090aa22}#play{background:#146df5;color:white;width:48px}
-a.back{background:var(--paper);top:calc(var(--inset) + env(safe-area-inset-top));right:var(--inset)}
-nav label{min-width:0;flex:1;display:grid;gap:3px;align-content:center;padding:0 10px 0 8px}
-nav span{font-size:13px;letter-spacing:-.01em;font-weight:650}
-input{min-width:0;width:100%;accent-color:var(--accent);cursor:pointer;margin:1px 0;height:16px}
-body.film nav,body.film .back,body.film .maplibregl-control-container{display:none}
-body.film{--inset:4vw}body.film section{transform:scale(var(--scale));transform-origin:top left}
-body:not(.ready) :is(section,nav){opacity:0;pointer-events:none}
-@media(max-width:550px){:root{--inset:14px}section{gap:13px;padding:13px 21px 14px 14px;border-radius:19px}
+button[aria-pressed=true]{color:var(--accent);background:#6382b41c}
+button:hover,a.back:hover{color:var(--accent)}
+button:active{transform:scale(.94)}
+#play,#recenter{background:#146cf5;color:white}
+#play{width:46px;flex-shrink:0}#recenter{font:inherit;font-size:15px;font-weight:600;
+letter-spacing:-.02em;gap:7px;bottom:calc(var(--bottom) + 72px);right:var(--right);padding:0 16px 0 13px;border-radius:25px}
+#recenter svg{width:19px}
+a.back{background:var(--paper);top:var(--top);right:var(--right)}
+nav label{min-width:0;flex:1;display:grid;align-content:center;padding:0 10px}
+nav span{font-size:13px;letter-spacing:-.015em;font-weight:630;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3px}
+input{min-width:0;width:100%;appearance:none;cursor:pointer;margin:0;height:21px;background:none;touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--progress),var(--track) var(--progress))}
+input::-webkit-slider-thumb{appearance:none;background:var(--accent);width:14px;height:14px;margin-top:-4.5px;border-radius:50%}
+input::-moz-range-track{background:var(--track);height:5px;border-radius:6px}
+input::-moz-range-thumb{background:var(--accent);border:none;width:14px;height:14px}
+input::-moz-range-progress{background:var(--accent);height:5px;border-radius:6px}
+.maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right)}
+body.film nav,body.film .back,body.film .maplibregl-control-container,#recenter[hidden],.film #recenter{display:none}
+body.film{--gap:4vw}body.film section{transform:scale(var(--scale));transform-origin:top left}
+#plan,#plan canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#plan{transition:opacity .24s ease-out}
+#plan span{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);background:var(--paper);
+  color:var(--text);border-radius:18px;padding:9px 16px;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 4px 22px #071f3d20}
+body:not(.interactive) nav,body:not(.planned):not(.interactive) section{visibility:hidden}
+#plan button{color:inherit;pointer-events:auto;font:inherit;text-decoration:underline;padding:0 4px;height:auto}
+#plan span:has(button){padding:0 12px}#plan span button{min-height:44px}
+#plan small{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));right:var(--right);
+  padding:3px 6px;border-radius:6px;background:var(--paper);color:var(--text);font-size:10px}
+body.interactive #plan{opacity:0}
+body.film #plan{display:none}
+@media(prefers-reduced-motion:reduce){#plan{transition:none}}
+@media(max-width:550px),(max-height:490px){:root{--gap:14px}section{gap:13px;padding:13px 21px 14px 14px;border-radius:19px}
 section svg{width:39px}section b{font-size:23px}section span{font-size:15px}}
+@media(max-width:365px){nav label{padding:0 3px}nav{gap:1px}nav span{font-size:12px}}
+@media(max-height:490px) and (min-aspect-ratio:7/5) and (min-width:500px){
+  nav{left:var(--left);transform:none;width:min(38vw,305px);bottom:calc(12px + env(safe-area-inset-bottom))}
+  #plan span{left:var(--left);transform:none;bottom:calc(20px + env(safe-area-inset-bottom))}
+  nav label{padding:0 4px}
+  #recenter{bottom:var(--bottom)}
+}
+@media(max-height:490px) and (min-aspect-ratio:7/5) and (max-width:780px){
+  nav span{font-size:12px}nav{gap:1px}nav .street{display:none}
+}
 </style>
+<body>
+<script>if(document.documentElement.classList.contains('dusk'))document.body.classList.add('night')</script>
 <div id="map"></div>
-<section>
+<div id="plan"><canvas aria-hidden="true"></canvas><span role="status">Loading 3D streets…</span><small>NYC Open Data · USGS · US Census</small></div>
+<section aria-label="Next instruction">
   <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
     <path id="turn" d="M35 42V21Q35 14 28 14H6M16 4L6 14L16 24"/>
   </svg>
-  <div><b id="distance"></b><span id="street">East 22nd Street</span></div>
+  <div><b id="distance">410 ft</b><span id="street">East 22nd Street</span></div>
 </section>
 <a class="back" href="/?city=new-york&place=flatiron" aria-label="Return to the map"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></a>
+<button id="recenter" hidden aria-label="Follow route"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11 2Q12 0 13 2L22 20Q23 23 20 22L13 19Q12 18.6 11 19L4 22Q1 23 2 20Z"/></svg>Recenter</button>
 <nav aria-label="Route replay">
   <button id="play" aria-label="Play route"><svg viewBox="0 0 24 24" fill="currentColor"><path id="symbol" d="M6 3L21 12 6 21Z"/></svg></button>
-  <label><span>Fifth Avenue · Demo</span><input id="position" aria-label="Simulated position" type="range" min="0" max="1" step=".001"></label>
-  <button id="theme" aria-label="Toggle day and night"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg></button>
-  <button id="recenter" aria-label="Follow route"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11 22 2 13 22 10 14Z"/></svg></button>
+  <label><span><span class="street">Fifth Avenue · </span>Demo</span><input id="position" aria-label="Simulated position" type="range" min="0" max="1" step=".001"></label>
+  <button id="theme" aria-label="Toggle day and night"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24"><path id="light" d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg></button>
+  <button id="overview" aria-label="Show whole route" title="Route overview" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><path d="M7.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8.5"/></svg></button>
 </nav>
 <script type="module" src="./replay.js"></script>
+</body>
 </html>

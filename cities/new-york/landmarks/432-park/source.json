@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/432-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "A fresh location for the square tower from high survey returns above its two municipal footprints. Original six-bay concrete grid. Openings, age of planting, vent spacing and the two retail pavilions are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BINs 1088817 and 1035787 on BBL 1012927502",
+      "use": "Select both adjoining outlines on the same lot. Establish the block, bearing and height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_990215.copc.laz, levels 0 and 1, 61 m around BIN 1088817",
+      "use": "Place the shaft independently using returns above 398 m relative to nearby ground.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://vinoly.com/works/432-park-avenue/",
+      "terms": "reference-only",
+      "use": "Overall height, concrete grid, retail at the foot of the tower and open wind breaks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/planning/download/pdf/plans-studies/unenecclosed-space/unenclosed-spaces-0721.pdf#page=20",
+      "terms": "reference-only",
+      "use": "Compare the number and distribution of open mechanical zones. No illustration reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/432_Park_Avenue",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

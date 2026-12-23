@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/selene",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "A slim offset shaft and nine-story side volume within the surveyed footprint. The pleat pitch and depth are estimates. Each fold is real geometry and retains its orientation at a distance.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1277106, BIN 1090179, nyc-buildings-000.csv line 44299",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 216.71 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013077502",
+      "use": "Check the building identity against the lot address (100 EAST 53 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hines.com/properties/100-east-53rd-street-new-york",
+      "terms": "reference-only",
+      "use": "White structure and undulating glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2019/11/15/tour-100-e-53",
+      "terms": "reference-only",
+      "use": "Visual check of the curtain wall and the lower mass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archilovers.com/projects/306504/selene.html",
+      "terms": "reference-only",
+      "use": "Tower identity, 711 ft height and nine-story secondary volume."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/111-murray",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The surveyed perimeter informs the plan and bearing. The architectural height includes the high lip above the occupied roof. Curvature, flare and the recessed vertical seam are estimated, with extra facets at close range.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1284886, BIN 1089698, nyc-buildings-000.csv line 43953",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 238.96 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001427503",
+      "use": "Check the building identity against the lot address (111 MURRAY STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.kpf.com/project/111-murray-street",
+      "terms": "reference-only",
+      "use": "Rounded form and outward flare beginning around floor 40."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/111-murray-street/16970",
+      "terms": "reference-only",
+      "use": "240.2 m top and asymmetric reveal."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.desimone.com/projects/111-murray-street",
+      "terms": "reference-only",
+      "use": "Curved corner, stepped reveal and the profile of the glass crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/longfellow-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original arch bridge with a static train. The survey fixes four tower positions. The less complete west approach reflects the east pier spacing across the tower midpoint. Cambridge track beyond the municipal rail plan is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-712LC-9N2YQ-3KUVE, Charles River and Boston shore rail plan",
+      "use": "Four towers, east pier foundations and track median along the deck to Charles Circle.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Longfellow Bridge, class 17",
+      "use": "Grade across the navigable spans, east rail approach.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.benesch.com/project/longfellow-bridge-inspection/",
+      "terms": "reference-only",
+      "use": "Reference for tower crown details and span arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.aisc.org/media/pruf0cyg/longfellow-bridge-historic-rehabilitation.pdf",
+      "terms": "reference-only",
+      "use": "Eleven arch spans, 105 foot deck and 27 foot fenced median."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Visual check of approach, adjoining roads and roof colors. No imagery is bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Longfellow_Bridge",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

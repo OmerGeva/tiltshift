@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/28-liberty",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The city footprint locates the main slab. Column spacing, recessed base and mechanical bands are approximate, with the height checked against the architectural register. Plaza and art are outside this recipe.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 178750, BIN 1001021, nyc-buildings-000.csv line 152",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 250.03 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 178750, 8 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000440001",
+      "use": "Check the building identity against the lot address (28 LIBERTY STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/projects/28-liberty-landmarks-lpc/",
+      "terms": "reference-only",
+      "use": "Former One Chase Manhattan Plaza and relationship of slab to plaza."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2294.pdf#page=6",
+      "terms": "reference-only",
+      "use": "Modernist structure and treatment at street level."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/new-york-city/one-chase-manhattan-plaza/900",
+      "terms": "reference-only",
+      "use": "247.8 m architectural top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mas.org/events/jko-gala-2018/",
+      "terms": "reference-only",
+      "use": "Exposed silver columns and regular horizontal banding."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.trackpacking.com/v/index/4b4752f1f964a520e62e26e3",
+      "terms": "reference-only",
+      "use": "Recessed glass at the base, spandrels and color."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

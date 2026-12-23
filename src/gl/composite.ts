@@ -1,11 +1,12 @@
 import type {Camera} from '../camera';
 import {field,solid,type Region} from '../catalog';
+import type {Compositor} from './scene';
 import {fullScreen} from './shaders';
 import {Program,ImageTarget,texture} from './renderer';
 
 /** Reconstruct the ray of a CSS pixel on the ground. Cross-fade at the edge
  * of surveyed land, independent of HTTP tile boundaries and camera bearing. */
-const combine=`#version 300 es
+export const combine=`#version 300 es
 precision highp float;
 in vec2 st;
 out vec4 color;
@@ -19,7 +20,7 @@ uniform vec3 origin,right,up,forward;
 uniform float opacity;
 float weight(vec2 xy){
   vec2 uv=(xy-limits.xy)/(limits.zw-limits.xy);
-  float mask=texture(coverage,clamp(uv,0.,1.)).r;
+  float mask=texture(coverage,clamp(uv,vec2(0.),vec2(1.))).r;
   vec2 edge=min(uv,1.-uv)*vec2(textureSize(coverage,0));
   return smoothstep(.04,${solid},mask)*smoothstep(0.,1.,min(edge.x,edge.y));
 }
@@ -58,19 +59,20 @@ void main(){
 }`;
 
 type GL=WebGL2RenderingContext;
-export class Composite {
+export class Composite implements Compositor {
   private program:Program;
   private coverage:WebGLTexture;
   private frame?:ImageTarget;
   private previous?:ImageTarget;
   constructor(private gl:GL,region:Region){
-    this.program=new Program(gl,fullScreen,combine);
+    this.program=new Program(gl,fullScreen,combine,true);
     const {width:w,height:h}=region.coverage;
     this.coverage=texture(gl,w,h,gl.R8,gl.LINEAR);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,w,h,gl.RED,gl.UNSIGNED_BYTE,field(region));
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
   }
+  check(){this.program.finish();}
   target(w:number,h:number) {
     const back=this.previous;
     this.previous=this.frame;

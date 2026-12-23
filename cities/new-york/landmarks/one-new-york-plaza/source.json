@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/one-new-york-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The 195.1 m architectural height is distinct from the higher rooftop plant. The city survey locates the 70 m shoulder and the screened equipment rising to about 202 m. The cellular aluminum relief and grille spacing are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 426732, BIN 1000005, nyc-buildings-000.csv line 5",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 201.78 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 426732, 8 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000047501",
+      "use": "Check the building identity against the lot address (1 WATER STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://wirednewyork.com/skyscrapers/one-new-york-plaza/",
+      "terms": "reference-only",
+      "use": "Office tower identity and waterfront location."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/1_New_York_Plaza",
+      "terms": "reference-only",
+      "use": "Description of the recessed aluminum window modules."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/id/1840",
+      "terms": "reference-only",
+      "use": "195.1 m architectural roof and number of floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File%3AOne_New_York_Plaza.jpg",
+      "terms": "reference-only",
+      "use": "Strong square window surrounds and height of the open band."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lookingforspace.com/building/new-york/10004/one-new-york-plaza/197",
+      "terms": "reference-only",
+      "use": "View of the low and high blocks from the sidewalk."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

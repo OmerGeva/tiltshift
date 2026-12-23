@@ -11,6 +11,8 @@ Work from the root of a BoroughKit checkout. A contribution lives in **one folde
 
 Find the matching map pack and check its `cities/CITY/source.json` register before measuring. Jersey City, Williamsburg and Downtown Brooklyn share the New York metro pack (`new-york`). Identify longitude, latitude, frontage, height and silhouette. Compare several angles and separate measured dimensions from estimates. For existing work, trace the actual inputs including locations, parts, masks and movement paths. An old model with unknown sources needs fresh measurements or must stay out of the release.
 
+When replacing a generated building, look up its existing evidence with `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. Use the full-detail tile and its zero-based building command number. Confirm the footprint in the original dataset and cite each input in the new object's own record. A generated building can span several records. For Jersey City, distinguish classified USGS returns from 2014 estimates and check for newer construction. See [survey records](../../../docs/sources.md#generated-buildings). Do not edit the archives for an object-only change.
+
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
 ```sh
@@ -45,3 +47,7 @@ npm run model -- preview CITY ID
 `check` reports compressed bytes and triangles. `shots` uses the installed Playwright browser. Inspect the four PNGs in `.cache/models/CITY/ID/shots/`. The preview runs on its own loopback port. Rerun `check` and reload after changes. Check lit windows, nearby occlusion, placement, detail transitions and any motion. Stop the temporary server after use unless the user wants it left up.
 
 On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, generated previews and downloaded references stay out of an object-only change. Integration rebuilds shared outputs separately. If the skill was installed globally, use `docs/objects.md` in the active checkout.
+
+## Verify a release
+
+For an integration or shared preview, run `npm run model -- sources --preview URL` from the matching release checkout. Use the root serving `tiles/`. This checks local release records and compares the served catalog, city metadata, model receipts and meshes, including detail-only objects. Investigate a mismatch before sharing the link. A single-object development overlay can intentionally differ. See [preview verification](../../../docs/sources.md#verify-a-shared-preview).

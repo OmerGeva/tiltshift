@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/brooklyn-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original pair of masonry portals, intermediate arches, timber walk, stays and suspension cables. Position fitted to the two support clusters four hundred eighty-six metres apart. Approaches simplify the connecting roads and night lights are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "Brooklyn Bridge elevated segments, 67 pieces listed in model.py using ten times the CSCL PhysicalID plus the zero-based geometry part.",
+      "use": "Check approaches and selectively suppress the surveyed deck. Keep crossing roads and partial segments outside the model.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_985195.copc.laz, 20170504_982195.copc.laz, class 17 along the crossing and returns over the supports",
+      "use": "Compare the upper masonry faces, anchorage elevations and roadway crown on the two riverbanks.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml",
+      "terms": "reference-only",
+      "use": "Span of 1,595.5 feet, midspan clearance and stone construction."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/html/dot/html/pr2024/brooklyn-bridge-glow-up.shtml",
+      "terms": "reference-only",
+      "use": "Color and direction of light on the towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+      "terms": "reference-only",
+      "use": "Construction history, cable arrangement and proportions, as visual reference only."
+    }
+  ]
+}

@@ -13,7 +13,17 @@
       "types": "./dist/types/map.d.ts",
       "import": "./dist/map.js"
     },
+    "./instant": {
+      "types": "./dist/types/instant.d.ts",
+      "import": "./dist/instant/instant.js"
+    },
+    "./route": {
+      "types": "./dist/types/route.d.ts",
+      "import": "./dist/route.js"
+    },
     "./worker.js": "./dist/worker.js",
+    "./maplibre-webgpu/*": "./dist/maplibre-webgpu/*",
+    "./mesh.bin": "./dist/mesh.bin",
     "./scene": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/boroughkit.js"
@@ -21,8 +31,13 @@
   },
   "files": [
     "dist/map.js",
+    "dist/instant",
+    "dist/route.js",
+    "dist/webgpu.js",
+    "dist/maplibre-webgpu",
     "dist/boroughkit.js",
     "dist/worker.js",
+    "dist/mesh.bin",
     "dist/types",
     "NOTICE.md"
   ],
@@ -33,15 +48,19 @@
     "model": "node scripts/model.mjs",
     "work": "node scripts/work.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs tests/codec/*.test.mjs tests/loading/*.test.mjs",
     "test:browser": "node tests/refinement.mjs && node tests/retention.mjs && node tests/continuity.mjs",
     "test:mobile": "node tests/mobile.mjs",
+    "wasm": "node scripts/wasm.mjs",
     "bench": "node tests/bench.mjs",
     "prepack": "npm run build",
     "test:tiles": "node tests/tiles.mjs",
     "test:transport": "node tests/transport.mjs",
     "test:continuity": "node tests/continuity.mjs",
     "test:views": "node tests/views.mjs",
+    "test:webgpu": "RENDERER=webgpu node tests/webgpu.mjs && RENDERER=webgpu node tests/overlay.mjs",
+    "test:camera": "npm run build && tsc --ignoreConfig --target es2022 --module preserve --noEmit --strict tests/host/consumer.ts && node --test tests/motion.test.mjs tests/render/pointer.test.mjs tests/navigation/clearance.test.mjs && node tests/host/gestures.mjs && node tests/navigation/guidance.mjs && node tests/navigation/recovery.mjs && node tests/web/location.mjs",
+    "test:instant": "node tests/world/instant.mjs && node tests/world/handover.mjs && node tests/world/phases.mjs",
     "test:drive": "node tests/drive.mjs && node tests/overlay.mjs"
   },
   "engines": {

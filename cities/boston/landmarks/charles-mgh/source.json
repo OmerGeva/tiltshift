@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/charles-mgh",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Original glass entrances and station platforms over Charles Circle. A fitted median follows both surveyed tracks into the bend. Platform width, trusses and signs are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-WX4EC-4ADL3-F7RIY, BOS-QIQ1U-LMGM7-Y3BFW, BOS-L56F5-O8XOL-4RTWL",
+      "use": "Three roof envelopes, concourse limits and paired rail centerlines, sampled every ten metres around the eastern bend. Station uses the same rail frame and elevation reference as the bridge.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Red Line at Charles Circle",
+      "use": "Elevated grade checked near the east end of the bridge.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Charles Circle at the station frame",
+      "use": "Vertical datum for the through connection on the two models.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Visual check of approach, adjoining roads and roof colors. No imagery is bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Charles/MGH_station",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

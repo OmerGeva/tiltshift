@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/bow-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Independently aligned on the municipal crossing between the two lake banks. The light iron arc, dressed stone, eight urns, boats, rail and nearby vegetation are illustrative. The arch span leaves a short masonry seat at each bank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-park",
+      "record": "M010",
+      "use": "Park setting and shore context.",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-centerline",
+      "record": "PhysicalID 1837210 Central Park Bow Bridge",
+      "use": "Compute midpoint and heading from the endpoints, using the public 31.35 metre centerline and width for clearance.",
+      "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-water",
+      "record": "The Lake inside Central Park M010",
+      "use": "Locate the shoreline and check the relationship to the approaches.",
+      "url": "https://data.cityofnewyork.us/d/pjs3-c3z5",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_990220.copc.laz, root at Bow Bridge",
+      "use": "Check the water, bridge and sloped-bank elevations.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.centralparknyc.org/locations/bow-bridge",
+      "terms": "reference-only",
+      "use": "Material, site, arch geometry and urn arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loc.gov/item/ny1587/",
+      "terms": "reference-only",
+      "use": "Historic appearance and ornamental parapet. No drawings or photographs imported."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Visual check of the site in relation to neighboring paths, planting and buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bow_Bridge_(Central_Park)",
+      "terms": "reference-only",
+      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    }
+  ]
+}

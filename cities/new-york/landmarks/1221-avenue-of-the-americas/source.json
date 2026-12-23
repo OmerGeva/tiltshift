@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/1221-avenue-of-the-americas",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The street-level plan, 31 m rear wing and 206 m main parapet follow city measurements. The deep lobby piers, warm fins and four banks of louvers are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1710, BIN 1022693, nyc-buildings-000.csv line 12789",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 205.28 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1710, 17 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010010029",
+      "use": "Check the building identity against the lot address (1221 AVENUE OF THE AMERICAS).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rockefellergroup.com/developments/1221-avenue-of-the-americas-2/",
+      "terms": "reference-only",
+      "use": "Owner description and exterior view of the tower, closely spaced fins and inset lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}
