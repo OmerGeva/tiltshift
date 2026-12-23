@@ -242,6 +242,8 @@ export class Labels {
     let n=0;
     for(const b of batches)for(const a of b.labels) {
       if(!(++n&15)&&performance.now()>this.slice)yield;
+      // Survey tiles supply only street and park names by default.
+      if(a.role!==0&&a.role!==1&&!(a.role===2&&this.options.priorities?.district))continue;
       if(this.route&&(a.role!==0||a.rank<178))continue;
       if(a.role===0&&maxZoom<=roadStart(a.rank)||a.role===1&&maxZoom<=parkStart(a.rank))continue;
       if(b.cover?.replaced(a.x,a.y))continue;
