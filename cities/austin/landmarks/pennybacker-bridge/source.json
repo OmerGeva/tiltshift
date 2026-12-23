@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "austin/pennybacker-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The road climbs across the water with its arch offset north of the deck midpoint. The wind bracing is tucked underneath. A fitted parabolic section approximates the rib geometry. The abutments, anchorage details, handrails, lanes and lights are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097422a3, 3097422a4 · local centre -97.79720446, 30.34947638",
+      "use": "Deck profile about 3 percent rising to the north. Nine concentrations of high returns across the clear opening at about 15 m intervals locate the cross-members. The crown rises to about 52 m above the water.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 Bridge OBJECTID 899512",
+      "use": "Deck orientation and abutment span.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453, HYDROID 110486153696 and TLIDs 64103632, 63925493, 647947826, 63925496, 64103629, 64051728, 64103628",
+      "use": "Waterway and divided highway at the crossing, including the deck strokes displaced east of the surveyed surface.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 through the Capital of Texas Highway crossing every 18 metres",
+      "use": "Datum for Lake Austin and check of approach grades.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/pennybacker-bridge/",
+      "terms": "reference-only",
+      "use": "Paired unbraced weathering steel arch ribs, open channel, 600-foot clear span and horizontal struts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ftp.txdot.gov/pub/txdot-info/brg/texas-steel/2022/nov/steel-arch-bridges-in-texas-pennybacker-bridge.pdf#page=8",
+      "terms": "reference-only",
+      "use": "Separated four-lane deck with sidewalk, suspended floor beams and unequal approach lengths."
+    }
+  ]
+}

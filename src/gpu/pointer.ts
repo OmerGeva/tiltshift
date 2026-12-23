@@ -1,6 +1,6 @@
 import type {PositionModel} from '../gl/scene';
 import {pointerMesh} from '../gl/pointer/mesh';
-import {place,tileSide,type Pose,type PositionMarkerOptions,type Scene} from '../gl/pointer/pose';
+import {drawRange,place,tileSide,type MarkerStyle,type Pose,type Scene} from '../gl/pointer/pose';
 import {over} from './composite';
 import {Block,Uniforms,bufferOf,common,depthFormat,depthRead,image,sceneFormat,shadowFormat,type HostFrame} from './device';
 import {Target} from './engine';
@@ -65,8 +65,8 @@ export class Pointer implements PositionModel {
   private models=new Map<boolean,GPURenderPipeline>();
   private blit:GPURenderPipeline;
   private group:GPUBindGroup;
-  constructor(public host:HostFrame,private options:Required<PositionMarkerOptions>) {
-    const {device}=host,side=tileSide(options.size),{vertices,indices}=pointerMesh();
+  constructor(public host:HostFrame,private options:MarkerStyle) {
+    const {device}=host,side=tileSide(options.size),{vertices,indices}=options.art??pointerMesh();
     this.tile=new Target(device,side,side,SAMPLES);
     this.count=indices.length;
     this.vertices=bufferOf(device,vertices,GPUBufferUsage.VERTEX);
@@ -112,7 +112,8 @@ export class Pointer implements PositionModel {
       {binding:2,resource:shade.createView()},{binding:3,resource:this.compare}]}));
     pass.setVertexBuffer(0,this.vertices);
     pass.setIndexBuffer(this.indices,'uint16');
-    pass.drawIndexed(this.count);
+    const {first,count}=drawRange(this.options,this.count,onRoad);
+    pass.drawIndexed(count,1,first);
     pass.end();
   }
   draw() {

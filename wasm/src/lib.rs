@@ -139,6 +139,13 @@ struct Output {
     /// Indices of the ground in an overview.
     ground: u32,
     wires: [u32; 2],
+    owners: [u32; 2],
+    spans: [u32; 2],
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn output_words() -> usize {
+    size_of::<Output>() / 4
 }
 fn span<T>(s: &[T]) -> [u32; 2] {
     [s.as_ptr() as u32, s.len() as u32]
@@ -221,6 +228,8 @@ fn emit(result: Option<Tile>) -> *const u8 {
         compact: t.compact as u32,
         ground: t.ground,
         wires: span(t.wires),
+        owners: f.map_or([0; 2], |f| span(f.owners)),
+        spans: span(t.spans),
     });
     out.finish().as_ptr().cast()
 }

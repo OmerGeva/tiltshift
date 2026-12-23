@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "austin/thinkery",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The red corner volume, open court and north wing fit the public footprint and roof scan. The folded screen, external stair, window spacing and play elements are stylized. Sign lettering, logos and exhibits are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 593598 (3/7_6/11), 714328 (3/7_6/82)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 152080 · 1830 SIMOND AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433b1 · local centre -97.70491879, 30.2975983",
+      "use": "Lower roof around 10.7 m with a raised rectangular rim on the southwest corner rising to 14.8 m. Two-storey north volume and western court.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLID 640827337",
+      "use": "Simond Avenue frontage on the south side of the museum.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.texasarchitects.org/wp-content/uploads/2024/09/TA14_07.08_web.pdf#page=46",
+      "terms": "reference-only",
+      "use": "Bright red ribbed metal, exposed concrete, lobby glazing and red stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.usmodernist.org/TA/TA-2014-09-10.pdf#page=41",
+      "terms": "reference-only",
+      "use": "Angular street corner with a raised red screen above a transparent ground floor."
+    }
+  ]
+}

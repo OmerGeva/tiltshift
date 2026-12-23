@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "austin/lamar-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The segmental arches occupy the water crossing beneath a shallow crowned deck. Its strong arch pairs are connected by individually modeled transverse ties. Pier batter, exact rib curvature, railing rhythm, colors and the earthwork transitions are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d4, 3097424d2 · local centre -97.75656429, 30.26581153",
+      "use": "2017 elevations across the roadway at 15 m intervals describe a 0.3 m crown and a midpoint height of 8.3 m over the lake.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 Bridge OBJECTID 213441",
+      "use": "Road deck envelope, crossing length and bearing.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098, local northing −157 to 175 m along the crossing",
+      "use": "Bank slopes and vertical datum for the deck and piers.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 · TLIDs 64016776, 63943068, 63943031, 64016775 and 64016774, HYDROID 110486153696",
+      "use": "Align deck to the Lamar roadway, omit the duplicate spans and retain the lower Cesar Chavez crossing.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/94000678/94000678.pdf#page=3",
+      "terms": "reference-only",
+      "use": "Six paired open-spandrel concrete ribs on five piers, four lanes, narrow flanking walks and a short overpass at the north end."
+    }
+  ]
+}

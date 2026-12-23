@@ -4,7 +4,7 @@ import {STRIDE} from '../mesh';
 
 /** Bytes of one tree or lamp: position, size, variation, turn and ground. */
 export const INSTANCE=28;
-const {offset:_,pageLevel:__,instanced:___,...shared}=surface.uniforms;
+const {offset:_,pageLevel:__,instanced:___,tinted:____,...shared}=surface.uniforms;
 
 export const blocks={
   surface:new Block(shared,{height:'f32'}),
@@ -63,13 +63,14 @@ struct Varyings{
   @location(1) N:vec3f,
   @location(2) UV:vec4f,
   @location(3) @interpolate(flat) M:vec4f,
-  @location(4) @interpolate(flat) page:i32
+  @location(4) @interpolate(flat) page:i32,
+  @location(5) @interpolate(flat) highlight:vec4f
 }
 fn load(){${blocks.surface.load()}}
 fn project()->Varyings{
   vertex_main();
   clipPosition.z=(clipPosition.z+clipPosition.w)*.5;
-  return Varyings(clipPosition,P,N,UV,M,pageLevel);
+  return Varyings(clipPosition,P,N,UV,M,pageLevel,highlight);
 }
 fn place(slot:u32){
   load();
@@ -84,27 +85,33 @@ fn place(slot:u32){
 @vertex fn full(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,@location(3) c:vec2f,@location(4) d:vec2u,
   @builtin(instance_index) slot:u32)->Varyings{
   place(slot);
-  position=a;normal=n.xyz;properties=vec4f(b);uv=c;metric=vec2f(d);
+  position=a;normal=n;properties=vec4f(b);uv=c;metric=vec2f(d);
+  return project();
+}
+@vertex fn painted(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,@location(3) c:vec2f,@location(4) d:vec2u,
+  @location(7) ink:vec4f,@builtin(instance_index) slot:u32)->Varyings{
+  place(slot);tinted=true;accent=ink;
+  position=a;normal=n;properties=vec4f(b);uv=c;metric=vec2f(d);
   return project();
 }
 @vertex fn object(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,@location(3) c:vec2f,@location(4) d:vec2u,
   @location(5) e:vec4f,@location(6) f:vec3f)->Varyings{
   load();
   pageLevel=-1;instanced=true;
-  position=a;normal=n.xyz;properties=vec4f(b);uv=c;metric=vec2f(d);instance=e;orientation=f;
+  position=a;normal=n;properties=vec4f(b);uv=c;metric=vec2f(d);instance=e;orientation=f;
   return project();
 }
 @fragment fn lit(in:Varyings)->@location(0) vec4f{
   load();
   specialize();
-  P=in.P;N=in.N;UV=in.UV;M=in.M;pageLevel=in.page;
+  P=in.P;N=in.N;UV=in.UV;M=in.M;pageLevel=in.page;highlight=in.highlight;
   fragCoord=vec4f(in.clip.x,uniforms.height-in.clip.y,in.clip.zw);
   fragment_main();
   return color;
 }
 @fragment fn resident(in:Varyings){
   load();
-  P=in.P;M=in.M;pageLevel=in.page;
+  P=in.P;M=in.M;pageLevel=in.page;highlight=in.highlight;
   if(replaced()){discard;}
 }`;
 
@@ -175,7 +182,9 @@ const fullLayout:GPUVertexBufferLayout={arrayStride:STRIDE,attributes:[
   {shaderLocation:4,offset:28,format:'uint16x2'}]};
 const instanceLayout:GPUVertexBufferLayout={arrayStride:INSTANCE,stepMode:'instance',attributes:[
   {shaderLocation:5,offset:0,format:'float32x4'},{shaderLocation:6,offset:16,format:'float32x3'}]};
-const layouts={compact:[compactLayout],full:[fullLayout],object:[fullLayout,instanceLayout]};
+const colorLayout:GPUVertexBufferLayout={arrayStride:4,attributes:[
+  {shaderLocation:7,offset:0,format:'unorm8x4'}]};
+const layouts={compact:[compactLayout],full:[fullLayout],painted:[fullLayout,colorLayout],object:[fullLayout,instanceLayout]};
 
 /** The vertex format of a mesh, and the reasons it may discard a fragment. */
 export interface Kind {

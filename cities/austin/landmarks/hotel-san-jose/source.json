@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "austin/hotel-san-jose",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The bungalow groups share a single hotel model. Roof pitch, vines, individual doors, paths, small gardens, terrace lighting and pool coping are original approximations. The small neon marker has no words or graphics.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 466559 (3/-2_-4/108), 463976 (3/-2_-4/102), 528816 (3/-2_-4/105), 622012 (3/-2_-4/100), 732369 (3/-2_-4/128), 715739 (3/-2_-4/127), 622467 (3/-2_-4/106)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 312864 · 1316 S CONGRESS AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097502b2, 3097511a1, 3097424d4, 3097433c3 · local centre -97.74985879, 30.25063657",
+      "use": "Early survey suggests a higher west wing and lower paired bungalow rows to the south. The north building follows the newer municipal record.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 In Ground Pool OBJECTID 629410",
+      "use": "Approximate 8 m swimming basin, short step at its north edge and alignment in the narrow garden.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 · TLID 63944861",
+      "use": "South Congress is east of the bungalow buildings.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098, local grid across x −9 to 34 m and y −23 to 30 m",
+      "use": "Sloping courtyard ground and stepped pads at the rooms.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bunkhousehotels.com/hotel-san-jose/about",
+      "terms": "reference-only",
+      "use": "Bungalow hotel around landscaped courtyards, stucco walls and Lake Flato renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/hotel-san-jose/",
+      "terms": "reference-only",
+      "use": "Clay tiles, arches, open porches, crushed stone paths, climbing fig and wood arbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hyatt.com/bunkhouse-hotels/en-US/auske-hotel-san-jose",
+      "terms": "reference-only",
+      "use": "South Congress address and courtyard pool."
+    }
+  ]
+}

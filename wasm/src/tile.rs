@@ -91,6 +91,7 @@ pub struct Label {
 pub struct Tile<'a> {
     pub packed: Packed<'a>,
     pub field: Option<Field<'a>>,
+    pub spans: &'a [[f32; 6]],
     pub water: &'a [[f32; 5]],
     pub labels: &'a [Label],
     /// Three kinds of tree and four of furniture, then the lights of a model.
@@ -479,12 +480,19 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a
                 m.buildings += 1;
                 m.anchor = m.ground(x, y);
                 let look = pack(0, seed as u32, levels as u32, page_id(x, y));
+                let first = m.count();
                 let storey = max(2.4, min(5.0, h / levels.max(1) as f64));
                 // A type past 215 spills into the seed, as it does in TypeScript.
                 let skin = Skin { roof: (40 + kind32) | look, wall: (32 + kind32) | look, storey };
                 for _ in 0..count {
                     let z = r.u16()? as f64 * 0.1;
                     face(&mut m, arena, &mut r, &mut o, at, z, skin)?;
+                }
+                if d > 1 && !overlay && m.count() > first {
+                    let end = m.count();
+                    let mut top = f64::NEG_INFINITY;
+                    for i in first..end { top = max(top, m.pos(i, 2)); }
+                    m.spans.push([x as f32, y as f32, seed as f32, top as f32, first as f32, end as f32]);
                 }
             }
             4 => {
@@ -586,7 +594,9 @@ pub fn seal<'a>(arena: &'a Arena, mut m: Mesh<'a>, field: Option<f64>, area: Opt
     if m.broken || m.compact && m.clear { return None; }
     let water = m.water(arena);
     let opaque = m.sort_panes(arena);
-    let field = field.and_then(|step| heights(arena, &m, &m.tris[..opaque], step));
+    let spans = core::mem::replace(&mut m.spans, Buf::new(arena)).finish();
+    let spans = if spans.len() <= u16::MAX as usize { spans } else { &mut [] };
+    let field = field.and_then(|step| heights(arena, &m, &m.tris[..opaque], step, spans));
     let (compact, buildings) = (m.compact, m.buildings);
     let mut objects = [&[][..]; 8];
     for (to, from) in objects.iter_mut().zip(core::mem::replace(&mut m.objects, core::array::from_fn(|_| Buf::new(arena)))) {
@@ -601,6 +611,6 @@ pub fn seal<'a>(arena: &'a Arena, mut m: Mesh<'a>, field: Option<f64>, area: Opt
         for v in verts.iter_mut() { v[3] |= 128; }
     }
     let panes = tris.len() - opaque;
-    let packed = cluster::finish(arena, verts, if compact { 1 } else { 2 }, tris, area.filter(|_| panes == 0));
-    Some(Tile { packed, field, water, labels: &[], objects, buildings, panes, compact, ground: 0, wires: &[] })
+    let packed = cluster::finish(arena, verts, if compact { 1 } else { 2 }, tris, area.filter(|_| panes == 0), spans);
+    Some(Tile { packed, field, spans, water, labels: &[], objects, buildings, panes, compact, ground: 0, wires: &[] })
 }

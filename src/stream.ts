@@ -96,6 +96,16 @@ export class Stream {
   get tileBytes(){return this.received.tiles+this.overviewBytes;}
   get bytes(){return this.modelBytes+this.terrainBytes+this.tileBytes;}
   gpuBytes=0;
+  // Unlike mesh storage, color overrides can be attached or released after
+  // upload. Count them in the residency budget until cleared or evicted.
+  private tints=new WeakMap<Batch,number>();
+  tint(batch:Batch,colors?:Uint8Array<ArrayBuffer>){
+    const previous=this.tints.get(batch)??0;
+    if(!previous&&!colors)return;
+    batch.tint(colors);
+    this.gpuBytes+=(colors?.byteLength??0)-previous;
+    if(colors)this.tints.set(batch,colors.byteLength);else this.tints.delete(batch);
+  }
   get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
   get errors(){return this.failed.size;}
   constructor(readonly renderer:Engine, readonly city:CityManifest, private root:string,
@@ -578,7 +588,7 @@ export class Stream {
       for(const [key,{frame,batch}] of entries) {
         if (this.gpuBytes<=target*.85) break;
         if(key==='overview'||frame===this.version||this.wanted.has(key)||this.pinned.has(key))continue;
-        this.gpuBytes-=batch.bytes;
+        this.gpuBytes-=batch.bytes+(this.tints.get(batch)??0);
         this.resident.delete(key);
         batch.destroy();
       }

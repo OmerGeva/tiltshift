@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/littlefield-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The city outline spans several buildings. Heights from the laser survey separate the Littlefield corner, intermediate shops and contextual slab behind. The cornice, columns, floor divisions, colours and roof features are interpreted. Historical bronze reliefs and signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 569077 (3/0_0/9)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 416446 · 106 E 6TH ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74220925, 30.26842629",
+      "use": "Historic corner block occupies the south 26 m. Office parapet around 38 m with rooftop plant at 42–44 m. Distinct low shop roofs about 9 m and a narrow 101 m slab along Seventh.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLIDs 63943456, 63943451 and 63943452",
+      "use": "Distinguish the southwest entrance from the connected volumes on Seventh and Congress.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thc.texas.gov/public/upload/preserve/survey/highway/Sixth%20St%20Historic%20District%20Austin.pdf#page=6",
+      "terms": "reference-only",
+      "use": "Nine-storey mass, brick and limestone, giant pilasters and projecting cornice at the seventh floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/Details/5453012734",
+      "terms": "reference-only",
+      "use": "Beaux Arts bank offices, roof garden history and corner portal."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=340526#page=4",
+      "terms": "reference-only",
+      "use": "Street frontage and the proportions of the existing opening."
+    }
+  ]
+}

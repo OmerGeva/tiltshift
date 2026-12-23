@@ -14,6 +14,10 @@ import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
 export {TiltshiftLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
 export type {PositionBinding,MarkerOptions as PositionMarkerOptions} from './layer';
+export type {NavigationModel,NavigationPart,NavigationOBJ} from './gl/pointer/vehicle';
+export type {PolylineOptions,Polyline,AreaOptions,Area,Path,Boundary} from './overlays/ground';
+export type {Building,BuildingTarget,HighlightOptions,Highlight} from './overlays/buildings';
+export type {Popover,PopoverOptions,PopoverTarget} from './overlays/popover';
 export type {WorldSource};
 export {RouteCamera,type RouteFrame,type FollowFrame} from './camera/route';
 export {RouteFollower,type FollowOptions,type FollowMode} from './camera/follower';
