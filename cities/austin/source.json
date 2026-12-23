@@ -160,7 +160,7 @@
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq",
-      "use": "Approximate bridge, dock, game field, court, pool, path and airport polygons. Sidewalks, parking, roadbeds and plazas in central Austin.",
+      "use": "Approximate bridge, dock, game field, court, pool, path and airport polygons. Sidewalks, parking, roadbeds and plazas in central Austin. Selected site features include open canopies and garden structures.",
       "sha256": {
         "austin/surfaces-00-00-00000.json.gz": "c6b276fa186e96458a341422db1efc483d00a97f04b50b0dbf1042c32d3be7fc",
         "austin/surfaces-00-01-00000.json.gz": "d82d6c6a9eb4065cd97af2c75db8cd7f8de000879f4e9ab2ed3d38a19c634a94",
@@ -222,7 +222,8 @@
         "austin/paths-05-01-00000.json.gz": "4c5fb03b41bbecfcd881307b037f321c57597b7198660916b6b10e43a61fbaf0",
         "austin/paths-05-02-00000.json.gz": "b0235db3b3900dfb4d08f03065ea78568475d482390d63d9793bd07df5c0d210",
         "austin/paths-05-03-00000.json.gz": "e3ef897523333144d31912cb7397fd71e36b45806a3d67f4b6d9b9d7037bb8fc",
-        "austin/paths-05-04-00000.json.gz": "fccdbd511f9ceb402838593d338fe12ef8f22af6d181c659ab8ee9f7aaeca52b"
+        "austin/paths-05-04-00000.json.gz": "fccdbd511f9ceb402838593d338fe12ef8f22af6d181c659ab8ee9f7aaeca52b",
+        "austin/details-00.json.gz": "0303657dc7432576c4e9ef830446d6a0ca1cf442a5e48c5161efd33566c7b046"
       }
     },
     "atx-addresses": {
@@ -289,9 +290,38 @@
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
-      "use": "Hash covers the checked list of selected StratMap half-metre sheets in the 2019 LAS release. Local roof tiers, heights, bridge profiles and canopy estimates interpreted from discrete returns. Later buildings use other records.",
+      "use": "Hashes cover the index and selected StratMap half-metre sheets in the 2019 LAS release. Local roof tiers, heights, bridge profiles, canopy estimates and groundcover beneath dense trees interpreted from discrete returns. Later buildings use other records.",
       "sha256": {
-        "austin/laser-sheets.txt": "d4b613f69d7c79290968eec9659b5378205141710f07d6cd8d688a9e85ea95e2"
+        "austin/laser-sheets.txt": "4332160c376da654cb673cef6d8527cdc6a24d938b53995a12c28b3e6f2ecc07",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097422a3_LAS_2019.laz": "f24f91e1d7846b3165b8c5ea0c6222d0894b738fde5eb86dc1e83d4f6c617537",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097422a4_LAS_2019.laz": "5e6ce93c47eda9a935e05f73eb36982a7b05e85bf7793c2cf52cdb445ce98908",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097422d3_LAS_2019.laz": "d6038ca753536680cb3e7992a41aad5b33a60eebfa0a72d8d8591f98f65f5976",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097424b1_LAS_2019.laz": "e9ff2309b88ce4d293420a4e006ca851ed082c15ed51f7d9d3bd81cee4aa8dd1",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097424b4_LAS_2019.laz": "1080281cfdf61265215c5bb2afc5f591bce216c44b8cc2e3f7660e84e48518ad",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097424d1_LAS_2019.laz": "29a280387939e097af4b12a99382a290063bc14f57707dcdd288856aae6fa57a",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097424d2_LAS_2019.laz": "f698b7a6507f596e026a4242d9664accd964383eca4a90feca44d56f519eca8d",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097424d3_LAS_2019.laz": "d52b6c442bd115716fb860b493ec958feafba48a9037d769070a04f409b0af1f",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097424d4_LAS_2019.laz": "0daf9ac7b3e8ac9d1d0898a574091de56ed6ef054b73235481584a6979e31c99",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433a1_LAS_2019.laz": "69402470760841cc2ecf78e3703ce59de267a9bf1e7b4a197b99254e6d907e3d",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433a2_LAS_2019.laz": "0b694ce8c41185eb105aed1609c35b7ed148a3f83e8cdaf74e9a57594249cac8",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433a3_LAS_2019.laz": "b223aa2f50321857d445f26cfabb6962fa1e64530655dfcdf96f80796f8d0bb1",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433a4_LAS_2019.laz": "f66ff798db4ba940af1f4db6b151f2f34262f3589e4ddb72a70ea48b25466a82",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433b1_LAS_2019.laz": "ba18248d74962f172030e6c722afdadaf8875c4877faf460d8d5d4beb853c044",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433b3_LAS_2019.laz": "f17868bf2178dc57cb3b7a422c3b3f397d8187c698241cc6d1b2f1421d7ec08e",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433c1_LAS_2019.laz": "95bc339407b5426ede75ff23c187f97beebd5d75bbed70fa9eb310ebe2e5e93d",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433c2_LAS_2019.laz": "eba7a7499bdeb60f4edc518767f4967a6e8937a18f8641c0edee9ec88d802a2d",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433c3_LAS_2019.laz": "744dc5f3be371c316a9a26c9f7e16fe5ac71c96d677b466234982bab53903eac",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433c4_LAS_2019.laz": "c6f1080c4b698f1d7aad7a078bb7ac8432a0ea36cba5e9b5a694ce02892dca70",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433d3_LAS_2019.laz": "7c2df670e18fa6763c2a4b3076f330cc128a8af51e750299daa8f53c550ee865",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097502a2_LAS_2019.laz": "d54c7eb6c385b8357cbc574a747cf692fdab64d8c7c74c0e8fbae416e486ac3c",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097502b2_LAS_2019.laz": "f677a87566b4739fc8012199c1e361c25a7e242a54ab0955000657ccf55881bd",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097502b4_LAS_2019.laz": "13544e776aad809de8cf0ebd2ac89b6e2798dce2ac89da46518d02035f45e4d1",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097503a1_LAS_2019.laz": "7059cdf9c7b3fb8ecce038cfb84a692cd2ec95c73efc3d781683a334b8f5470c",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097511a1_LAS_2019.laz": "89b2b9e2fb94f6d404b08ea42e8933c32207f5b48d2759aed0493d187cc6e959",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097511b1_LAS_2019.laz": "dd48aba065c86e22e6f516d7b38aee4a98a707930592519bd3e322a2b4bbc8b0",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097512c4_LAS_2019.laz": "e8cd3c05a10fc0f0867f59bd62fb5b4b0816c514ebe476cc6c85aa8832c8f333",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097514d3_LAS_2019.laz": "5fba619dde36eb4675daefa9dee287388546d871f10971333f4ae3e2f32504ba",
+        "laser/USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097514d4_LAS_2019.laz": "bc731fab707a5c358b45f559e2ba27e2a85cb4a92abc4d420677f175322ba43d"
       }
     }
   }
