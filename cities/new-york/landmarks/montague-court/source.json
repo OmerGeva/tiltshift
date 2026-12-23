@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/montague-court",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The public roof planes locate three stages of the tower including a small rectangular upper enclosure. Piers, Romanesque arches and the projecting cornices are original approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 312009, BIN 3002108, nyc-buildings-003.csv line 1222",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 136.46 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 312009, 8 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3002500044",
+      "use": "Check the building identity against the lot address (16 COURT STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2449.pdf#page=31",
+      "terms": "reference-only",
+      "use": "Limestone base, brick spandrels and projecting cornices."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/architecture/building-of-the-day-16-court-street/",
+      "terms": "reference-only",
+      "use": "Name, date and architectural style on Court Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}
