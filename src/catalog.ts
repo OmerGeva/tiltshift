@@ -43,8 +43,8 @@ export async function loadCatalog(root?:string,signal?:AbortSignal,initial?:Init
 
 export interface Loaded {root:string; city:CityManifest; overview?:ArrayBuffer; bytes:number;
   /** The preview of this city, and the overview that it may still wait for. */
-  from?:Stream; late?:Promise<ArrayBuffer|undefined>; request?:AbortController}
-export interface Handover {region:Region; data:Promise<Loaded>; cover?:ReturnType<typeof cityCover>}
+  from?:Stream; late?:Promise<ArrayBuffer|undefined>; request?:AbortController; cover?:ReturnType<typeof cityCover>}
+export interface Handover {region:Region; data:Promise<Loaded>}
 
 export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean,
   ready?:Promise<Loaded>):Promise<Loaded> {

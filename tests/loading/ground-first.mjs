@@ -80,6 +80,21 @@ await session(async(browser,origin,family)=>{
     console.log(family,theme,{water,road,grass,house});
   }
 
+  // The explorer must not dismiss the loader on the empty background
+  // frame, or wait for buildings after the streets are usable.
+  await page.route('**/cover/**/index.json',route=>route.fulfill({json:{
+    version:1,tileSize:1024,minzoom:4,maxzoom:12,rows:{}
+  }}));
+  ground=Promise.withResolvers();buildings=Promise.withResolvers();
+  await page.goto(origin+'/map?view=-75.163,39.943436462,12.29,0,0,0');
+  await page.waitForFunction(()=>window.map?.getSource?.('bk-planet'));
+  assert.equal(await page.locator('#status').isVisible(),true);
+  ground.resolve();
+  await page.locator('#status').waitFor({state:'hidden'});
+  assert.ok(await page.evaluate(()=>map.isSourceLoaded('bk-planet')&&!map.isSourceLoaded('bk-blocks')));
+  buildings.resolve();
+  await page.waitForFunction(()=>map.loaded()&&map.areTilesLoaded());
+
   // Inside the survey a single tile holds roads AND low-rise buildings.
   // Withhold the optional vegetation index. Streets must still render,
   // and a stalled index must not prevent the final 3D frame or idle.

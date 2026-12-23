@@ -43,9 +43,9 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
   if(city){
     if(/^[a-z0-9-]+$/.test(city))region(city)
   }else if(view||place){
-    // Wide shared views always need the street map. Its module graph
-    // can start alongside the catalog, without waiting for a city match.
-    const wide=view&&view[2]<12
+    // At city scale a shared camera often crosses the survey boundary,
+    // even if its centre is inside. Start the host alongside the catalog.
+    const wide=view&&view[2]<13
     if(wide)world?.()
     // The small catalog says which city, if any, a shared link opens on.
     ready=catalog.then(async response=>{

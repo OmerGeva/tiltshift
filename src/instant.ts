@@ -274,11 +274,11 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
       // lens in place without stopping a drag or starting a new flight.
       if(!closed&&last)map.resize();
     }
-    return {...loaded,root:source.root,from:map.source,late:atlas,request};
+    return {...loaded,root:source.root,from:map.source,late:atlas,request,cover};
   })();
   data.catch(()=>{});
   return {
-    shown,ready,complete,quiet,controls,display,region,data,cover,
+    shown,ready,complete,quiet,controls,display,region,data,
     /** MapLibre wants an empty container. Within one task nobody sees this. */
     around:<T>(make:()=>T)=>{
       const focus=veil.contains(document.activeElement);

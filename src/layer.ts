@@ -94,7 +94,6 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private data?:Loaded;
   private landRoot?:string;
   private landRequest?:AbortController;
-  private land?:ReturnType<typeof cityCover>;
   private visible:Batch[]=[];
   private camera?:Camera;
   private destination?:View;
@@ -193,7 +192,6 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private release() {
     this.request?.abort();this.request=undefined;
     this.landRequest?.abort();this.landRequest=undefined;
-    this.land=undefined;
     this.stream?.destroy();this.stream=undefined;
     this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
@@ -208,12 +206,6 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       this.dispatchEvent(new Event('region'));return;
     }
     this.region=region;
-    if(this.landRoot){
-      const canvas=this.host().getCanvas();
-      const compact=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
-      if(this.preview?.region===region)this.land=this.preview.cover;
-      this.land??=cityCover(this.landRoot,region,compact,(this.landRequest=new AbortController()).signal);
-    }
     const req=this.request=new AbortController();
     loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false,
       this.preview?.region===region?this.preview.data:undefined)
@@ -622,13 +614,19 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   private paint(gl:GL,map:Host,moving:boolean,host?:HostFrame) {
     if(this.data) {
-      const {city,root,overview,bytes,from,late,request}=this.data;
+      const {city,root,overview,bytes,from,late,request,cover}=this.data;
       this.data=undefined;
       const renderer=this.pass&&this.renderer||this.setup(gl,map,this.region!);
       if(renderer instanceof Renderer)renderer.check();
       if(this.pass instanceof Composite)this.pass.check();
       this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
-      if(this.land){this.stream.cover(this.land);this.land=undefined;}
+      // A preview has already started its download. On a wider view,
+      // let the street map and elevations use the connection first.
+      if(this.landRoot){
+        const canvas=map.getCanvas();
+        const compact=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
+        this.stream.cover(cover??cityCover(this.landRoot,this.region!,compact,(this.landRequest=new AbortController()).signal));
+      }
       this.stream.terrainBytes=bytes;
       if(from)this.stream.inherit(from,late,request);
       this.dispatchEvent(new Event('region'));
