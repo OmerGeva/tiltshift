@@ -337,15 +337,28 @@ async function start(){
   if(pendingPlace){pendingPlace=false;notify('');go()}
   replay()
   if(!status.hidden){
-    // A style can render its background while the regional files are
-    // still in flight. Keep the loading state until the ground is present.
-    const painted=()=>{
-      const {overview,groundTiles,pending,errors}=layer.getStats()
-      if(region&&!overview&&!groundTiles&&pending&&!errors)return
-      status.hidden=true
-      map.off('render',painted)
+    // Let adjoining tiles join the first street tile for up to 80 ms.
+    // Start the fade immediately if the grid is already complete.
+    const grace=80
+    let fade
+    const streets=e=>{
+      if(e.sourceId!=='bk-planet'||!e.tile)return
+      map.off('sourcedata',streets)
+      if(!touched&&!map.isMoving()&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        fade=map.getCanvas().animate([{opacity:0},{opacity:1}],{duration:120,delay:grace,fill:'backwards'})
     }
-    map.on('render',painted)
+    const painted=()=>{
+      const {frames,pending,errors}=layer.getStats()
+      const waiting=map.getSource('bk-planet')?!map.getGlobalState()['bk-streets']:region&&pending
+      if(!frames&&!errors&&waiting){map.once('render',painted);return}
+      if(fade&&fade.currentTime<grace)fade.currentTime=grace
+      status.hidden=true
+      map.off('sourcedata',streets)
+    }
+    map.on('sourcedata',streets)
+    // The host installs the world source in its own first-render callback.
+    // A permanent render listener would run before that callback.
+    map.once('render',painted)
     map.triggerRepaint()
   }
 }

@@ -17,6 +17,7 @@ uniform bool tinted;
 flat out vec4 highlight;
 uniform mat4 transform;
 uniform bool instanced;
+uniform bool groundOnly;
 uniform vec3 viewRight;
 uniform vec3 viewUp;
 uniform vec3 offset;
@@ -33,6 +34,12 @@ void main(){
     M.x-=128.; UV=vec4(0.);
     N=vec3(0.,0.,1.);
     if(M.x>=32. && M.x<40.)M.x+=64.;
+  }
+  // The tile and the overview use 0–31 for land, water and streets.
+  // Clip the rest at the vertex stage, including the low-rise roof groups.
+  if(groundOnly && M.x>=32.) {
+    gl_Position=vec4(2.,2.,2.,1.);
+    return;
   }
   if(instanced){
     mat2 rot=mat2(orientation.x,orientation.y,-orientation.y,orientation.x);
