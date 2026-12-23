@@ -219,7 +219,7 @@ export class Renderer implements Engine {
     this.meshes(pass,batches,mirror?mirrorPlanes(mirror):c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
     this.calls+=view.crowd.draw(pass,programs.paint({shape:'object',...look}),
       programs.paint({shape:'object',holes:true,...look}),
-      programs.paint({shape:'object',cull:mirror?'front':'back',...look}));
+      mirror?undefined:programs.paint({shape:'object',cull:'back',...look}));
     batches.forEach((batch,n)=>{
       if(!batch.panes)return;
       this.bindMesh(pass,batch,programs.paint({shape:batch.shape,mode:'pane',...look}));
@@ -308,11 +308,6 @@ export class Renderer implements Engine {
       reflected.surface.set({...shared,transform:lens.matrix,eye:lens.eye,viewRight:lens.right,viewUp:lens.up,plane:mirror.plane,reflectance:-1,soft:0,height:b});
       reflected.crowd.select(encoder,lens,batches,pages);
       const pass=layer.begin(encoder,'reflection',mirror.water?[0,0,0,0]:[...sky,1]);
-      if(mirror.window){
-        // The window counts up from the bottom, the pass down from the top.
-        const [x0,y0,x1,y1]=mirror.window,left=Math.floor((x0*.5+.5)*a),top=Math.floor((.5-y1*.5)*b);
-        pass.setScissorRect(left,top,Math.min(a,Math.ceil((x1*.5+.5)*a))-left,Math.min(b,Math.ceil((.5-y0*.5)*b))-top);
-      }
       this.scene(pass,reflected,this.bind('mirror'),batches,lens,
         {samples:layer.samples,clipped:true,phase,softness:0},mirror);
       if(mirror.water)this.wires(pass,reflected,batches,lens,night,sky,layer);

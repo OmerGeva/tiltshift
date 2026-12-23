@@ -186,8 +186,8 @@ export interface Kind {
 }
 export interface Paint extends Kind {
   samples:number;
-  /** Sides that a closed shape never shows. A mirror swaps them. */
-  cull?:'back'|'front';
+  /** A closed shape never shows its far side. */
+  cull?:'back';
   /** Ground without depth, or glass panes over everything opaque. */
   mode?:'flat'|'pane';
   /** Day or night without a transition between them. */

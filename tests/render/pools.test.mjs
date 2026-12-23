@@ -51,35 +51,19 @@ test('runs of water choose the same reflection as one record at a time',()=>{
   }
   assert.ok(found>60,'views with a reflection: '+found)
 })
-test('the window and its planes hold all the water that reflects',()=>{
-  let partial=0
-  for(const c of cameras(400)){
-    const visible=[{water:lake(90,[0,17])},{water:lake(20,[0])}],mirror=reflection(c,visible)
-    if(!mirror?.window)continue
-    const [x0,y0,x1,y1]=mirror.window,planes=mirrorPlanes(mirror),m=c.matrix
-    if(x0>-1||y0>-1||x1<1||y1<1)partial++
-    for(const {water:w} of visible)for(let i=0;i<w.length;i+=5){
-      if(Math.abs(w[i+2]-mirror.plane[2])>4)continue
-      for(let k=0;k<4;k++){
-        const x=w[i]+(random()*2-1)*w[i+3],y=w[i+1]+(random()*2-1)*w[i+3],z=w[i+2]
-        const d=m[3]*x+m[7]*y+m[11]*z+m[15],u=(m[0]*x+m[4]*y+m[8]*z+m[12])/d,v=(m[1]*x+m[5]*y+m[9]*z+m[13])/d
-        if(d<c.near||Math.abs(u)>1||Math.abs(v)>1)continue
-        assert.ok(u>=x0&&u<=x1&&v>=y0&&v<=y1,'outside the window')
-      }
-    }
-    // The planes agree with the window: a point is inside both or neither.
-    const q=mirror.camera
-    for(let k=0;k<50;k++){
-      const x=c.target[0]+random()*2000-1000,y=c.target[1]+random()*2000-1000,z=mirror.plane[2]+1+random()*90
-      const depth=q.depth(x,y,z)
-      if(depth<q.near||depth>q.far)continue
-      const n=q.matrix,d=n[3]*x+n[7]*y+n[11]*z+n[15],u=(n[0]*x+n[4]*y+n[8]*z+n[12])/d,v=(n[1]*x+n[5]*y+n[9]*z+n[13])/d
-      const edge=Math.min(Math.abs(u-x0),Math.abs(u-x1),Math.abs(v-y0),Math.abs(v-y1))
-      if(edge<1e-4)continue
-      assert.equal(planes.every(p=>p[0]*x+p[1]*y+p[2]*z+p[3]>=0),u>x0&&u<x1&&v>y0&&v<y1)
+test('nothing above the water is outside the planes of its mirror',()=>{
+  let found=0
+  for(const c of cameras(100)){
+    const mirror=reflection(c,[{water:lake(200,[0,17])}])
+    if(!mirror)continue
+    found++
+    const planes=mirrorPlanes(mirror),inside=(list,p)=>list.every(q=>q[0]*p[0]+q[1]*p[1]+q[2]*p[2]+q[3]>=0)
+    for(let i=0;i<60;i++){
+      const p=[c.target[0]+random()*900-450,c.target[1]+random()*900-450,mirror.plane[2]+random()*60-20]
+      assert.equal(inside(planes,p),inside(mirror.camera.planes,p)&&p[2]>=mirror.plane[2]+.15)
     }
   }
-  assert.ok(partial>20,'partial windows: '+partial)
+  assert.ok(found>10)
 })
 test('each visible record is visited once',()=>{
   for(const c of cameras(60)){

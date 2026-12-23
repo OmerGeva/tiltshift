@@ -67,7 +67,8 @@ export class Instances {
         picker.shade(grove,type,batch.cover,shadow,emit);
       }else{
         if(!glow&&type>=3&&c.mpp>1.1)continue;
-        picker.view(c,grove,type,batch.cover,extra,emit);
+        // Light reaches past the lamp, into parts that the planes leave out.
+        picker.view(c,grove,type,batch.cover,glow||type===4?undefined:extra,emit);
       }
     }
     return groups;

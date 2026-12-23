@@ -1,19 +1,17 @@
 import {Camera,clamp} from '../camera';
 import type {Vec3} from '../types';
 import {groundAt} from '../terrain';
-import {eachPool,poolWindow,windowPlanes,type Pool,type Window} from './pools';
+import {eachPool} from './pools';
 
 export interface Reflection {
   plane:Vec3; strength:number; camera:Camera; id?:string; water?:boolean;
-  /** Only this part of the image is ever looked at. */
-  window?:Window;
 }
-type Surface = Pool&{landmark?:string};
+type Surface = {landmark?:string;water?:Float32Array};
 
 /** Planes in front of everything that the mirror needs to draw. */
-export function mirrorPlanes({camera,water,plane:[x,y,d],window}:Reflection):number[][] {
+export function mirrorPlanes({camera,water,plane:[x,y,d]}:Reflection):number[][] {
   // The shader drops what lies under water or behind the glass.
-  return [...window?windowPlanes(camera,window):camera.planes,water?[0,0,1,-d-.15]:[x,y,0,d-.024]];
+  return [...camera.planes,water?[0,0,1,-d-.15]:[x,y,0,d-.024]];
 }
 
 function river(c:Camera,visible:Surface[],high:boolean):Reflection|undefined {
@@ -43,8 +41,7 @@ function river(c:Camera,visible:Surface[],high:boolean):Reflection|undefined {
   settle();
   const strength=clamp((area/screen-.003)*45,0,1)*clamp((limit-c.mpp)*1.4,0,1)*clamp((c.view.pitch-12)/18,0,1);
   if(strength<.025)return;
-  return {water:true,plane:[0,0,level],strength,window:poolWindow(c,visible,level),
-    camera:new Camera(c.city,c.view,c.width,c.height,level,c.shot,c.framing)};
+  return {water:true,plane:[0,0,level],strength,camera:new Camera(c.city,c.view,c.width,c.height,level,c.shot,c.framing)};
 }
 
 /** At most one close facade renders a planar reflection. Buildings without a

@@ -9,8 +9,6 @@ export interface Batch extends Pick<Geometry,'clusters'|'groundIndices'|'labels'
   readonly id:number;
   readonly bytes:number;
   readonly count:number;
-  /** Pages of an overview with water. See pools.ts. */
-  readonly pools?:Int32Array;
   cover?:PageMask;
   landmark?:string;
   motion?:MotionKey[];

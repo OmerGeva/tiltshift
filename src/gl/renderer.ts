@@ -9,7 +9,6 @@ import type { PageMask } from '../tiles/pages';
 import type { Quality, Vec3, MotionKey } from '../types';
 import { objectMesh } from '../objects';
 import { mirrorPlanes, reflection, type Reflection } from './reflection';
-import { pagesWithWater } from './pools';
 import {lightMatrix,ShadowClock} from './light';
 import { Bloom, bloomShader } from './bloom';
 import { Instances } from './instances';
@@ -72,7 +71,6 @@ export class Batch implements Scene.Batch {
   readonly groundIndices?:number;
   cover?:PageMask;
   readonly groves:(Grove|undefined)[];
-  readonly pools?:Int32Array;
   readonly labels:Label[];
   readonly water:Geometry['water'];
   readonly field:Geometry['field'];
@@ -84,7 +82,6 @@ export class Batch implements Scene.Batch {
   private ibo:WebGLBuffer;
   constructor(private gl:GL,mesh:Geometry) {
     this.groundIndices=mesh.groundIndices;
-    this.pools=pagesWithWater(mesh);
     this.vao=gl.createVertexArray()!;
     gl.bindVertexArray(this.vao);
     this.vbo=gl.createBuffer()!;
@@ -310,9 +307,6 @@ export class Renderer implements Scene.Engine {
     programs?:{fast:Program;general?:Program}) {
     const gl=this.gl,skipGround=!!mirror?.water,aside=mirror&&mirrorPlanes(mirror);
     const planes=shadow?clipPlanes(this.light):aside??camera.planes;
-    // A mirror turns every triangle the other way round. Shadows keep both
-    // sides, as a wall seen edge-on from the sun may have only its back.
-    if(!shadow)gl.frontFace(mirror?gl.CW:gl.CCW);
     let culling=false;
     const cull=(on:boolean)=>{
       if(on===culling)return;
@@ -373,9 +367,9 @@ export class Renderer implements Scene.Engine {
     for(const list of this.instances.collect(camera,items,shadow,aside)) {
       if(!list.count||list.kind===7)continue;
       const obj=this.objects[list.lod][list.kind];
-      // Broad and conical crowns are closed. A palm leaf has two sides, and
-      // the card for a distant tree faces the eye even in a mirror.
-      cull(!shadow&&list.kind<2&&list.lod<4);
+      // These crowns are closed. A palm leaf has two sides, and a near tree
+      // open twigs. In a mirror the water cuts every tree open.
+      cull(!shadow&&!mirror&&(list.kind===1||list.kind===0&&list.lod>0&&list.lod<4));
       gl.bindVertexArray(obj.vao);
       list.bind(true);
       gl.drawElementsInstanced(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0,list.count);
@@ -398,7 +392,6 @@ export class Renderer implements Scene.Engine {
       gl.depthMask(true);
       gl.disable(gl.BLEND);
     }
-    if(mirror)gl.frontFace(gl.CCW);
     gl.bindVertexArray(null);
   }
   private drawWires(batches:Batch[],c:Camera,night:number,sky:Vec3,w:number,h:number){
@@ -602,23 +595,13 @@ export class Renderer implements Scene.Engine {
           // shadow filter and share the main view's resident geometry.
           gl.uniform1i(l.soft,0);
         });
-        const {window}=mirror;
-        if(window){
-          const [x0,x1]=[window[0],window[2]].map(n=>(n*.5+.5)*a),[y0,y1]=[window[1],window[3]].map(n=>(n*.5+.5)*b);
-          gl.enable(gl.SCISSOR_TEST);
-          gl.scissor(Math.floor(x0),Math.floor(y0),Math.ceil(x1)-Math.floor(x0),Math.ceil(y1)-Math.floor(y0));
-        }
         // A terrace projecting from the building itself can appear in its
         // own glass. The mirror plane clips the back half of the geometry.
         this.draw(batches,l,mirror.camera,undefined,mirror,fast&&{fast,general});
         if(mirror.water)this.drawWires(batches,mirror.camera,night,sky,a,b);
-        // A partial resolve is slower on tiled hardware than a whole one.
-        gl.disable(gl.SCISSOR_TEST);
         layer.resolve();
         if(night>.015){
-          if(window)gl.enable(gl.SCISSOR_TEST);
           this.lightPass(mirror.camera,layer,night);
-          gl.disable(gl.SCISSOR_TEST);
           gl.enable(gl.DEPTH_TEST);
           gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shade);
           gl.activeTexture(gl.TEXTURE2);
