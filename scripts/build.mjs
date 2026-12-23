@@ -5,6 +5,9 @@ import {gzipSync} from 'node:zlib';
 import {windows} from './height-parts.mjs';
 import {prepareDelivery} from './delivery.mjs';
 import {mapNotices} from './notices.mjs';
+import {checkInstalled} from './installed.mjs';
+
+await checkInstalled();
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
 await mkdir('dist',{recursive:true});
