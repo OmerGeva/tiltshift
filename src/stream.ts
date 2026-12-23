@@ -447,9 +447,9 @@ export class Stream {
       }
     }
   }
-  private model(m:Landmark,c:Camera,penalty=0):[string,string] {
+  private model(m:Landmark,c:Camera,compact:boolean,penalty=0):[string,string] {
     const [x,y]=m.position;
-    const {file,pp}=modelAsset(m,c);
+    const {file,pp}=modelAsset(m,c,compact);
     const key='m/'+file;
     const other=file===m.overview?m.file:m.overview;
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
@@ -476,7 +476,7 @@ export class Stream {
     this.wander(moving?undefined:c,budget);
     this.cells=visibleCells(c,budget);
     this.wanted.clear();this.queue=[];
-    this.models=shownModels(c).map(m=>this.model(m,c));
+    this.models=shownModels(c).map(m=>this.model(m,c,small));
     this.overlays.clear();
     for(const cell of this.cells)this.request(cell,c);
     const next=destination||lead;
@@ -487,7 +487,7 @@ export class Stream {
       // These blocks can't be evicted, so stop where the memory budget does.
       const edge=roomy&&!destination&&this.gpuBytes<this.budget;
       for(const cell of visibleCells(next,budget))this.request(cell,next,true,edge);
-      for(const m of shownModels(next))this.model(m,next,2);
+      for(const m of shownModels(next))this.model(m,next,small,2);
     }
     if(fast&&overview&&!roomy){
       // Across a fast zoom, favour broad coverage on the way out
