@@ -1,7 +1,7 @@
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
-import {placesFor} from './ui/places.js'
+import {loadStations,placesFor,stationCredit} from './ui/places.js'
 
 const $=id=>document.getElementById(id)
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
@@ -202,6 +202,8 @@ async function start(){
   window.map=map
   const layer=map.tiltshift
   scene=layer
+  // Stops join the names once the opening view has everything it needs.
+  layer.whenIdle().then(loadStations).then(refreshLabels).catch(e=>console.warn(e.message))
   map.once('remove',controls.remove)
   // City credits can wrap onto several lines. Keep the selector above them.
   function fitCredits(node){
@@ -219,6 +221,7 @@ async function start(){
     if(credits)map.removeControl(credits)
     const customAttribution=attribution(region?[region]:[])
     if(region&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
+    if(region)customAttribution.push(stationCredit)
     credits=new library.AttributionControl({compact:false,customAttribution})
     map.addControl(credits)
     const node=$('map').querySelector('.maplibregl-ctrl-attrib')

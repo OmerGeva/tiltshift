@@ -136,6 +136,25 @@ test('building detail is earned by proximity, with room for stations and selecte
   assert.ok(close.length>=2&&close.length<=6);
 });
 
+test('subway stops hold their place, leave room for streets and defer to modeled stations',()=>{
+  const at=(name,x,y)=>({name,kind:'station',center:toGeo(city,[x,y])});
+  const avenue={x:0,y:0,text:'5 Avenue',role:0,rank:189,angle:0};
+  const l=captions(),names=(zoom,options,landmarks,labels=[])=>{
+    if(options)l.configure(options);
+    return l.layout(view(zoom,landmarks),[{labels}]).map(p=>p.text);
+  };
+  assert.deepEqual(names(15.5,undefined,[],[avenue]),['5th Ave']);
+  const places=[at('23 St',0,0)];
+  assert.deepEqual(names(15.5,{places},[],[avenue]),['23 St'],'a stop replaces a street name that can move');
+  assert.deepEqual(names(13),[],'stops wait for neighborhood scale');
+  assert.deepEqual(names(15.5,{places,priorities:{transit:0}}),[]);
+  const hall=model('Terminal','station',40,0);
+  assert.deepEqual(names(15.5,{places},[hall]),['Terminal']);
+  const many=Array.from({length:60},(_,i)=>at('Stop '+i,(i%6-2.5)*110,(Math.floor(i/6)-4.5)*110));
+  const count=names(15,{places:many}).length;
+  assert.ok(count>=3&&count<=6,`${count} stops on a phone`);
+});
+
 test('a name selected at an intermediate zoom settles with the same contrast',()=>{
   const l=captions(),batches=[{labels:[{x:0,y:0,role:1,text:'Fort Reno',rank:139,angle:0}]}];
   const at=zoom=>l.layout(view(zoom),batches);

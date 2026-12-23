@@ -1,4 +1,4 @@
-import {clamp,toLocal} from '../camera';
+import {clamp,mix,toLocal} from '../camera';
 import type {CityManifest,Landmark,LngLat} from '../types';
 import type {Label} from '../mesh';
 import {ramp} from './type';
@@ -16,8 +16,9 @@ export interface LabelOptions {
   priorities?:Partial<Record<LabelCategory,number>>;
   /** Model IDs to keep ahead of ordinary labels where space permits. */
   preferredLandmarks?:readonly string[];
-  /** Additional anchors for area names, e.g. across a very large park. */
-  places?:readonly (LabelPoint&{kind:'district'|'park'})[];
+  /** Additional names. Areas such as a very large park can have several
+   * anchors. A station gets a dot at its center. */
+  places?:readonly (LabelPoint&{kind:'district'|'park'|'station'})[];
   /** A model ID or an app-defined point of interest. */
   destination?:string|LabelPoint;
   /** Give priority to the active street and next maneuver. */
@@ -32,6 +33,8 @@ export interface Caption extends Label,Partial<Guidance> {
   featured?:boolean;
   facade?:boolean;
   destination?:boolean;
+  /** A subway stop. Unlike a model it has no ID and may share its name. */
+  stop?:boolean;
 }
 
 export function category(a:Caption):LabelCategory {
@@ -44,6 +47,9 @@ export function category(a:Caption):LabelCategory {
 // Keep the measured height out of the hierarchy. A station or a large
 // park is a better reference at city scale than a tall street address.
 export function priority(a:Caption,kind:LabelCategory,zoom:number) {
+  // A street name can settle elsewhere on its street, a stop cannot. Stay
+  // just below featured landmarks and above an avenue that is on screen.
+  if(a.stop)return 218;
   switch(kind){
     case 'district':return 205+Math.min(a.rank,200)*.1-54*ramp(12.7,14,zoom);
     case 'park':return a.id?162:115+clamp((a.rank-90)*1.9,0,94);
@@ -59,6 +65,7 @@ export function parkStart(rank:number) {
 }
 
 export function modelStart(a:Caption,kind:LabelCategory) {
+  if(a.stop)return 13.7;
   if(kind==='transit')return 11.95;
   if(kind==='park')return a.featured?12.15:13;
   // Let an ordinary model stay visible for several zoom levels before
@@ -70,13 +77,25 @@ export function landmarkLimit(cap:number,zoom:number){
   return Math.ceil(cap*(.12+.13*ramp(15,18,zoom)));
 }
 
+/** Subway stops are dense in a center. Leave most of the space to streets. */
+export function stopLimit(width:number,height:number,zoom:number){
+  return clamp(Math.round(width*height/mix(105000,62000,ramp(14.5,17,zoom))),3,16);
+}
+
 export function points(city:CityManifest,options:LabelOptions){
   const list:Caption[]=[];
-  function add(p:LabelPoint,role:number){
+  function add(p:LabelPoint,role:number,stop=false){
     const [x,y]=toLocal(city,p.center);
-    list.push({x,y,text:p.name,role,rank:125,angle:0,destination:role===3});
+    list.push({x,y,text:p.name,role,rank:125,angle:0,...stop?{group:'station',stop}:{destination:role===3}});
   }
-  for(const p of options.places??[])add(p,p.kind==='park'?1:2);
+  // A modeled station already carries its own caption.
+  const halls=city.landmarks.filter(m=>m.group==='station');
+  for(const p of options.places??[]){
+    if(p.kind!=='station'){add(p,p.kind==='park'?1:2);continue;}
+    if(options.navigation)continue;
+    const [x,y]=toLocal(city,p.center);
+    if(!halls.some(m=>Math.hypot(m.position[0]-x,m.position[1]-y)<150))add(p,3,true);
+  }
   if(!options.navigation&&typeof options.destination==='object')add(options.destination,3);
   return list;
 }

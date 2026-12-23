@@ -72,6 +72,14 @@ See the [Austin survey guide](data/austin.md) for geographic coverage, input rev
 
 The [New York register](../cities/new-york/source.json) identifies the [USGS northeast New Jersey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/) survey files and a separate set of [2014 Post-Sandy sheets](https://www.fisheries.noaa.gov/inport/item/49867). See [USGS terms](https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map). Each grid square selects one survey. The compiler uses classified building returns where available and estimates planar roofs from the older survey elsewhere. References starting with `3DEP/2014:` include an older sheet. A plus sign identifies adjoining sheets in one volume. The result represents visible roof shapes. It can split a building or join neighboring roofs and may miss more recent construction.
 
+## Subway and light rail stops
+
+The explorer's stop names come from [National Transit Map Stops](https://doi.org/10.21949/1529049) by the Bureau of Transportation Statistics, checked on December 23, 2026. The [layer's record](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer) states CC BY 3.0 US. [compiler/stations.py](../compiler/stations.py) lists the agencies and writes [one point per station](../site/ui/stations.json). It leaves out entrances, buses, commuter rail and Muni's street stops. The file is part of the website, independent of the city packs.
+
+```sh
+python compiler/stations.py --catalog tiles/catalog.json
+```
+
 ## Rebuild the records
 
 For a New York survey rebuild, prepare the standard municipal, street, elevation and laser inputs first. Rebuild the municipal building index with the current compiler to retain DOITT, BIN and lot identifiers. Run `python compiler/hudson.py new-york --fetch` after the streets index is available and before packing. Omit `--fetch` if the registered files are in the raw cache. This is a large, offline operation.

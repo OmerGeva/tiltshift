@@ -35,7 +35,7 @@ await session(async(browser,origin,family)=>{
           if(p.alpha<.01)continue;
           draws++;
           const a=p.anchor,[u,v]=c.project(a.x,a.y,a.z??.24);
-          drift=Math.max(drift,Math.hypot(u-p.x,v-p.y-(a.id||a.destination?24:0)));
+          drift=Math.max(drift,Math.hypot(u-p.x,v-p.y-(a.id||a.destination||a.stop?24:0)));
           // Independently sample the whole baseline and its halo, including
           // rotated type. A clear centre alone doesn't prove the text fits.
           const w=p.w-(a.role===0?10:6),h=p.size*.57+1;
