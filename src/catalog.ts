@@ -86,7 +86,7 @@ function distances(r:Region){
   const raw=atob(values);
   // The compiler leaves two cells of padding at the last roof. Continue
   // that ramp inland from a cut, then restore the unsurveyed cells to zero.
-  const edge=Math.round(255*fadeInset/range);
+  const edge=Math.ceil(255*(fadeInset+margin)/range);
   const depth=Uint8Array.from(raw,v=>{
     const d=v.charCodeAt(0);
     return d===0?edge:d===255?255:Math.round(d/2);
@@ -134,11 +134,10 @@ export function local(r:Region,p:LngLat):Point {
 // extra margin starts the world source before the first exposed pixel.
 export function coverageBand(zoom:number):Point {
   const near=ease(clamp((zoom-12)/2.25,0,1));
-  // At street scale leave one cell of sparse shoreline out. Round the
-  // original .32 threshold down to a byte on the doubled range so the
-  // last surveyed roofs stay opaque after filtering.
-  const close=Math.floor(.32*255/2)/255;
-  return [mix(fadeInset,cell,near)/range,mix((fadeInset+9*cell)/range,close,near)];
+  // Mix over several blocks in an overview. Pull the narrow close-up
+  // blend inside the data fringe so the last empty strip stays invisible.
+  const width=mix(9*cell,cell,near);
+  return [fadeInset/range,(fadeInset+width)/range];
 }
 export const solidAt=(zoom:number)=>coverageBand(zoom)[1]+margin/range;
 export function coverageAt(r:Region,x:number,y:number) {

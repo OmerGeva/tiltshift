@@ -84,7 +84,12 @@ test('a cut beside a surveyed roof fades at overview scale and stays solid up cl
   assert.equal(depth(9),0);
   assert.ok(depth(10)>start&&depth(10)<end);
   assert.ok(depth(10)>=solidAt(16));
-  // On the other bank, a roof just over the catalog's .32 threshold
-  // spans two cells. Quantization must not push it into the fade.
-  assert.ok(depth(width-1-1.93)>=coverageBand(16)[1]);
+});
+
+test('sparse ground outside Eastern Avenue leaves room for the world street grid',()=>{
+  const dc=cities.find(c=>c.id==='washington-dc');
+  const [start,end]=coverageBand(15.7);
+  const depth=point=>coverageAt(dc,...local(dc,point));
+  assert.ok(depth([-76.960,38.933])<start,'expose the streets of Mount Rainier');
+  assert.ok(depth([-76.963,38.931])>end,'keep the surveyed blocks in D.C.');
 });

@@ -335,7 +335,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     // A long pan along the same border gets detail within one second.
     if(need&&!settled&&layer.city&&map.getZoom()>=11.7){
       const region=layer.catalog?.cities.find(r=>r.id===layer.city);
-      if(region&&survey(map,[region],1/16)?.full){
+      // The wider blend reaches farther into the viewport than the
+      // catalog cut itself. Delay only a fringe around the central 75%.
+      if(region&&survey(map,[region],1/8)?.full){
         const now=performance.now();
         deadline||=now+1000;
         if(now<deadline){

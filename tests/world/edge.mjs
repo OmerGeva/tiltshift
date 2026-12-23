@@ -22,16 +22,24 @@ await session(async(browser,origin,family)=>{
     await page.waitForFunction(()=>window.map?.tiltshift?.covered&&map.tiltshift.city);
     await page.evaluate(()=>map.tiltshift.whenIdle());
   };
-  const move=pose=>page.evaluate(async pose=>{
-    const rendered=map.once('render');
-    map.jumpTo(pose);
-    await rendered;
-    return {covered:map.tiltshift.covered,world:!!map.getSource('bk-planet')};
-  },pose);
+  // Keep a passing swipe on consecutive frames. A round trip to the
+  // test runner can otherwise outlast the 150 ms quiet period.
+  const moves=(...poses)=>page.evaluate(async poses=>{
+    const states=[];
+    for(const pose of poses){
+      const rendered=map.once('render');
+      map.jumpTo(pose);
+      await rendered;
+      states.push({covered:map.tiltshift.covered,world:!!map.getSource('bk-planet')});
+    }
+    return states;
+  },poses);
+  const move=async pose=>(await moves(pose))[0];
   const installed=()=>page.evaluate(()=>!!map.getSource('bk-planet'));
   await open();
-  assert.deepEqual(await move(corner),{covered:false,world:false});
-  assert.deepEqual(await move(inside),{covered:true,world:false});
+  assert.deepEqual(await moves(corner,inside),[
+    {covered:false,world:false},{covered:true,world:false}
+  ]);
   await page.waitForTimeout(240);
   assert.equal(await installed(),false);
   assert.equal(requested.length,0,'a passing edge started a network request');
@@ -48,6 +56,9 @@ await session(async(browser,origin,family)=>{
   const paris={center:[2.35,48.856],zoom:14,pitch:32,bearing:0};
   await move(paris);
   assert.equal(await page.evaluate(()=>map.getLayoutProperty('bk-houses','visibility')),'visible');
+  // Finish the intercepted Paris requests before navigating away. WebKit
+  // reports a tile error if the navigation cancels an in-flight response.
+  await page.waitForFunction(()=>map.isSourceLoaded('bk-planet'));
   await open();
   await move(corner);
   assert.deepEqual(await move(paris),{covered:false,world:true});
