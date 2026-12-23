@@ -9816,6 +9816,50 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "new-york/217-fifth-avenue",
+   "name": "217 Fifth Avenue",
+   "description": "Park Slope five-story shop and apartments. Oriented rectangle follows the photogrammetric footprint. Roof elevation above grade is 57.59 feet. Floor spacing, brick color, sash, storefront glazing, cornice and lighting are illustrative.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 3020111, DOITT 840268",
+     "use": "Footprint, rotation, roof height and survey replacement.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 3009560005, 217 5 AVENUE, Brooklyn",
+     "use": "Address, five stories and 20 by 65 foot dimensions.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.compass.com/building/217-5th-ave-brooklyn-ny-11215/282499907506484581/",
+     "use": "Listing text corroborates the five-story co-op and commercial space."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/217-fifth-avenue/model.py",
+   "recipeSha256": "79c23e7898575cdf90b68f35da60389f012213e67cb38a896b6cab00d6021adf",
+   "files": {
+    "landmarks/217-fifth-avenue.bkm": "b3ad18d1e3a94721dee6f21bde39f70ca877ff6264faa544cb8ca5a041e1114d",
+    "landmarks/217-fifth-avenue-small.bkm": "396b9148ea6290d561e68d952b603ce57fecaa8e5c4e117ceda475e0357b96e6"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
    "id": "new-york/220-central-park-south",
    "name": "220 Central Park South",
    "description": "Two separately reconstructed masses within one surveyed L-shaped plan. Roof tiers follow bands of laser returns. Construction-era returns include equipment, so the final parapet uses the municipal record. Windows, terraces, forecourt and fixtures are approximations.",
@@ -15110,6 +15154,62 @@
    "files": {
     "landmarks/grand-central.bkm": "7072fd786dd7803acfdbb147ef246b71135d43148499b5c0f62e59a6f26914c0",
     "landmarks/grand-central-small.bkm": "7c9537c86427f847ae0aa71c257de764410bf088704837d670ec939329da98fa"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/grand-madison",
+   "audited": "2026-12-23",
+   "name": "The Grand Madison · 225 Fifth Avenue",
+   "description": "The Grand Madison, formerly the Brunswick Building. Manhattan 217 Fifth Avenue falls in its 213–231 Fifth Avenue range. Outer walls and the open courtyard follow the municipal footprint. The survey roof is 164 feet. Setbacks, individual floor heights, ornament, window dimensions, colors and night occupancy are estimated.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1087263, DOITT 814160",
+     "use": "Exterior and courtyard rings, orientation, survey mask and 164-foot roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1008567502, Manhattan",
+     "use": "Primary address 225 Fifth Avenue, 13 stories and 1907 construction year.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf#page=93",
+     "use": "Factual descriptions of bay counts, paired windows, limestone base, balconies, arches and cornice."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20240305/225-5th-Avenue.pdf",
+     "use": "Street views for the red brick, contrasting stonework and relative prominence of the cornice."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://geosearch.planninglabs.nyc/v2/search?text=217%205th%20Avenue%2C%20Manhattan%2C%20NY",
+     "use": "Address alias checked against BIN 1087263."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/grand-madison/model.py",
+   "recipeSha256": "0a6b7dc5d4bb727a694a7a60a2d0c60c8185025c430a6635f3ae34cdfe88eeb1",
+   "files": {
+    "landmarks/grand-madison.bkm": "e7c975913e99814eef06d89a27b698d104097826347dc92ba47b6f601aadcd30",
+    "landmarks/grand-madison-small.bkm": "51274631f5595d490e010caa89af55a8207560b86aa97304b1ea5fd4e5e5112f"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -25968,6 +26068,67 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/african-american-history",
+   "name": "National Museum of African American History and Culture",
+   "description": "Three flared tiers of bronze over a glazed lobby. Generalized survey plan. Survey elevations inform the massing. Custom openwork rhythm evokes a screen without copying the ornamental panels. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 15654, OBJECTID 35723854",
+     "use": "Site identification and location using the District record for NATIONAL MUSUEM OF AFRICAN AMERICAN HISTORY AND CULTURE.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3045",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/-1_0/2.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 3045",
+     "use": "Roof scale check. Median 31.72 m, maximum 36.26 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/National_Museum_of_African_American_History_and_Culture",
+     "use": "Bronze-colored architectural screen and glass curtain wall around the building.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/african-american-history/model.py",
+   "recipeSha256": "5a30e49a172428de7bbd87175b41352bf7035a2753c33811cef6d2fff88b79b4",
+   "files": {
+    "landmarks/african-american-history.bkm": "dd30681665fea0b0997cd43d11c7b2fd048a2a108e9544be811eee2e458745a5",
+    "landmarks/african-american-history-small.bkm": "55ef553e92ea8a409dc4aee8c04966ff71aae08b9a48cf92c6097ae54b56891e"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/african-american-history.zip",
+    "bytes": 10019,
+    "sha256": "1615cfb66540cc319e5e365e777aa6938e493dcb7960a98ba572a819c24f53b6"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/air-and-space",
    "name": "National Air and Space Museum",
    "description": "Four gallery blocks alternating with three glass atria. Generalized survey plan. Survey elevations inform the massing. Interpretation of the classic gallery arrangement. Recent cladding and temporary construction simplified. Original interpretation with approximate details, colors and lighting.",
@@ -26090,6 +26251,67 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/american-indian",
+   "name": "National Museum of the American Indian",
+   "description": "Five flowing limestone strata around a tall rotunda. Generalized survey plan. Survey elevations inform the massing. Interpreted overhangs and curved strata. Interior, artworks and sculptural details omitted. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 3639, OBJECTID 35735360",
+     "use": "Site identification and location using the District record for NATIONAL MUSEUM OF THE AMERICAN INDIAN.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 2941",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/2_-1/4.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 2941",
+     "use": "Roof scale check. Median 29.84 m, maximum 36.53 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/National_Museum_of_the_American_Indian",
+     "use": "Curvilinear five-storey exterior in golden Kasota limestone.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/american-indian/model.py",
+   "recipeSha256": "3c60b37ad023aadcf61a6ec896ab88b15320f79cae06e6ae576c7d61615df520",
+   "files": {
+    "landmarks/american-indian.bkm": "e7f1a57c1c1079285ea730e8f035f0124b70b8b8fd069b3d7f2c09a9e66c46f8",
+    "landmarks/american-indian-small.bkm": "15a5a659853be74b0d652ad3b985dfd0002afcb1564b0c89e1c2d723bd3081de"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/american-indian.zip",
+    "bytes": 16952,
+    "sha256": "1060130927526f6d8a9db9bd796b5cff9c4116051a70b2fce3afccae6be5511c"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/anacostia-museum",
    "name": "Anacostia Community Museum",
    "description": "Anacostia Community Museum’s brick and glass volumes. Generalized survey plan. Survey elevations inform the massing. The brick pattern is an original abstraction. Original interpretation with approximate details, colors and lighting.",
@@ -26167,6 +26389,73 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/arena-stage",
+   "name": "Arena Stage · Mead Center",
+   "description": "Arena Stage’s three theaters under one projecting roof. Generalized survey plan. Survey elevations inform the massing. The internal theater volumes are schematic. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 2997, OBJECTID 35722319",
+     "use": "Site identification and location using the District record for ARENA STAGE.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 31053",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/1_-3/7.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 31053",
+     "use": "Roof scale check. Median 17.84 m, maximum 21.35 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Arena_Stage",
+     "use": "Two earlier venues and the Kogod Cradle inside a common glass envelope.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.arenastage.org/tickets/plan-your-visit/our-building/",
+     "use": "Glass curtain wall, projecting roof and engineered wood supports.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/arena-stage/model.py",
+   "recipeSha256": "66dec90bbf9dafd667167e783f44cb8f482346e9444ecbdb7932ace8f91da35d",
+   "files": {
+    "landmarks/arena-stage.bkm": "8a138aab516d85ecf3d4cf1171264cb808e108047e6142bb3cc0f1c745594ec6",
+    "landmarks/arena-stage-small.bkm": "75316beef83381a99945de4d9cf5ebf368a23b4f8a507243bd790ee2f1534087"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/arena-stage.zip",
+    "bytes": 12926,
+    "sha256": "313a060aaf1c9d992bfe77a1955328930028a52461c3e9003ff04c55e2f71bf8"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/arts-and-industries",
    "name": "Arts and Industries Building",
    "description": "Polychrome brick galleries radiating from an octagonal rotunda. Generalized survey plan. Survey elevations inform the massing. Color bands and masonry details simplified. Sculptural ornament omitted. Original interpretation with approximate details, colors and lighting.",
@@ -26224,6 +26513,83 @@
     "file": "/home/license/downloads/washington-dc/arts-and-industries.zip",
     "bytes": 12630,
     "sha256": "32ed39176a43b3baca7eff725f883a9291cdca46af5a50baed168a1eb44114c0"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/audi-field",
+   "name": "Audi Field",
+   "description": "Buzzard Point soccer ground and partial stand roofs. Generalized survey plan. Survey elevations inform the massing. Seat blocks and field markings are illustrative. No lettering or logos. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 16234, OBJECTID 35721852",
+     "use": "Site identification and location using the District record for AUDI FIELD.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 4817",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/2_-5/9.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 4817",
+     "use": "Roof scale check. Median 15.89 m, maximum 30.85 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-fields",
+     "record": "OBJECTID 1101",
+     "use": "Soccer rectangle and orientation within the stadium.",
+     "url": "https://www.arcgis.com/home/item.html?id=802512707609420fba8aee2bca52b453",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Recreation Fields. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.architectmagazine.com/project-gallery/dc-united-stadium_o/",
+     "use": "Two partial canopies and tight arrangement of seating around the pitch.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://footballgroundguide.com/leagues/americas/dc-united.html",
+     "use": "Contrast between the stand types, suite block and north viewing terrace.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/audi-field/model.py",
+   "recipeSha256": "027a64f46d4c2c43d1cddf2917c095039672a6f0dad0b72c86faf7d4c5633c2b",
+   "files": {
+    "landmarks/audi-field.bkm": "de957c538ce0e14760cb38e0283ff492f8c928ca1e5a0309311aa0a827f16eff",
+    "landmarks/audi-field-small.bkm": "d343da7263953c87cea9b6008dc4f480575462196924fd948bbf3109a84a45bb"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/audi-field.zip",
+    "bytes": 11104,
+    "sha256": "a572a7332dcbf777a3cebd3be822f368f7f108adde4c204e16236d673773cecc"
    }
   },
   {
@@ -26675,6 +27041,142 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/capital-one-arena",
+   "name": "Capital One Arena",
+   "description": "Downtown arena with a rounded roof and street-level entertainment frontage. Generalized survey plan. Survey elevations inform the massing. Architectural interpretation of the survey-era arena. Later renovation work, logos, signs and artwork excluded. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 16134, OBJECTID 35733042",
+     "use": "Site identification and location using the District record for CAPITAL ONE ARENA.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 8422",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/1_1/63.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 8422",
+     "use": "Roof scale check. Median 28.21 m, maximum 35.20 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Capital_One_Arena",
+     "use": "Downtown arena site, original multipurpose use and later renovation project.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/capital-one-arena/model.py",
+   "recipeSha256": "3a40d2f002080a3e70fda77883f5aa17eb84957583983950d238821a901c77ea",
+   "files": {
+    "landmarks/capital-one-arena.bkm": "cd1de6084a034e123df93baaf03cf2f0fa0e454034ab994143aee0f969a6c58f",
+    "landmarks/capital-one-arena-small.bkm": "7fc1a0981e3df8bc3c2e0946c30506427b40da7042d1a8959f9b8bd1ef753d93"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/capital-one-arena.zip",
+    "bytes": 9618,
+    "sha256": "f98d0052f9281efb671f26db39820ff3ee87815f996e019cc001f1bf11ac926d"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/capitol-columns",
+   "name": "National Arboretum · National Capitol Columns",
+   "description": "The 22 surviving sandstone columns from the Capitol’s 1828 East Portico. District records locate the site. The smooth shafts and Corinthian capitals stand on a plain illustrative base. Spacing, profiles and lighting are approximate. The later landscape design, stairway and water features are omitted.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 7844, OBJECTID 35735615",
+     "use": "Site identification and location using the District record for US NATIONAL ARBORETUM NATIONAL CAPITOL COLUMNS.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-walks",
+     "record": "OBJECTID 9308, 764, 6434",
+     "use": "Terrace location and approximate orientation for the historic columns.",
+     "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/National_Capitol_Columns",
+     "use": "Historic columns originally installed at the Capitol in 1828.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.usna.usda.gov/discover/gardens-collections/national-capitol-columns/",
+     "use": "Historic provenance, Corinthian form, Aquia Creek sandstone and distinction between the old columns and later garden setting.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://washington.org/visit-dc/popular-attraction-less-crowded-alternative",
+     "use": "Count of 22 surviving columns.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://repository.si.edu/server/api/core/bitstreams/9100980f-ed7e-4062-b751-6091fe95c203/content",
+     "use": "Smithsonian conservation study, page 2. Nominal ten-metre height, smooth shaft, circular base, square plinth and Corinthian capital.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.americanheritage.com/washington-acropolis",
+     "use": "Count and relationship to the historic portico arrangement. Modern landscape elements excluded.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/capitol-columns/model.py",
+   "recipeSha256": "ce42322be8a59cfe8eb7a730986e05c0686cd893eed03810ba401db3ae87e187",
+   "files": {
+    "landmarks/capitol-columns.bkm": "20696616cbe68531efb46a458839e14826b4e033a4b5facb9e6bd25fbc7f65e2",
+    "landmarks/capitol-columns-small.bkm": "d922c1f3f74d4dd2ab410886ec440940d1669d4cdf98ab8bce824574abbe4486"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/capitol-columns.zip",
+    "bytes": 8677,
+    "sha256": "2d68274d1ec264d01422158a0e899189405be93a44abbe359b633fab25a2bb53"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/capitol-reflecting-pool",
    "name": "Capitol Reflecting Pool and Grant Memorial",
    "description": "Capitol pool, marble platform and the Grant group. Site positions from District surveys. Vertical dimensions are illustrative. Miniature silhouettes of the pre-1931 bronze group. Pool edge simplified and draped on the map terrain. Original interpretation with approximate details, colors and lighting.",
@@ -27116,6 +27618,103 @@
     "file": "/home/license/downloads/washington-dc/dc-war-memorial.zip",
     "bytes": 12424,
     "sha256": "fe9195c217ac3d7c66059dcd1969dbb1a1a242e286b1512296a3f8b251d67843"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/district-pier",
+   "name": "The Wharf · District Pier",
+   "description": "District Pier and the glass Dockmaster Building. Generalized survey plan. Survey elevations inform the massing. Surveyed dock outline. Deck level, railings, fenders and seating are illustrative. No vessel movements. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 16000, OBJECTID 35736446",
+     "use": "Site identification and location using the District record for THE WHARF DISTRICT PIER.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 12439",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/0_-3/0.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 12439",
+     "use": "Roof scale check. Median 7.76 m, maximum 8.64 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-water",
+     "record": "OBJECTID 30",
+     "use": "Mouth of the pier at the Washington Channel.",
+     "url": "https://www.arcgis.com/home/item.html?id=db65ff0038ed4270acb1435d931201cf",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Waterbodies. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 16872, 33373",
+     "use": "Entry width and position relative to the two kiosks.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-hydro",
+     "record": "OBJECTID 249",
+     "use": "Visible pier perimeter, tapered outer end, and exact deck overlap for a local cut.",
+     "url": "https://www.arcgis.com/home/item.html?id=96ce9f448a3248aba6d2d4642d7fa4f0",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Hydrography Lines 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/The_Wharf_(Washington,_D.C.)",
+     "use": "Waterside views from the Dockmaster Building on District Pier.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.wharfdc.com/event-space/",
+     "use": "Pier length of 450 feet, terrace and glass-walled venue.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/district-pier/model.py",
+   "recipeSha256": "a778d6ee79c8a34a732fdb8c9dbedfa3170b6056446d119689a2e880c2cb3512",
+   "files": {
+    "landmarks/district-pier.bkm": "f0479ba8da992524f3c0748e94fc2713f3091daefe21496519acf6bfd3c3c3c5",
+    "landmarks/district-pier-small.bkm": "955bf2dfcb3d63564105f8f1520f03590d206bf7d69ea5f060c10bfa8a9546c6"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/district-pier.zip",
+    "bytes": 12121,
+    "sha256": "56674b7df52ae51531aa1e44a20bb1fea575d2e8d2fe4b7615adf37379e538bd"
    }
   },
   {
@@ -28115,6 +28714,73 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/holocaust-museum",
+   "name": "United States Holocaust Memorial Museum",
+   "description": "Brick towers and the recessed Hall of Witness skylight. Generalized survey plan. Survey elevations inform the massing. Architectural envelope only. No memorial artwork or inscriptions. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 2990, OBJECTID 35721853",
+     "use": "Site identification and location using the District record for UNITED STATES HOLOCAUST MEMORIAL MUSEUM.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 2875",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/-1_-1/8.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 2875",
+     "use": "Roof scale check. Median 21.87 m, maximum 27.12 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.ushmm.org/information/about-the-museum/architecture-and-art/hall-of-witness",
+     "use": "Exposed industrial metalwork, skylight between brick walls and elevated glass crossings.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.ushmm.org/information/about-the-museum/architecture-and-art/exterior",
+     "use": "Projecting east portal, four brick towers, limestone envelope and six-sided Hall of Remembrance.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/holocaust-museum/model.py",
+   "recipeSha256": "c6adb2eddecb6f8b7590452a9c1168fa6e18593bade4b8541c16a38a18ea224e",
+   "files": {
+    "landmarks/holocaust-museum.bkm": "8f077baa5695e84e46f5a7aaf3da77c3be4584d344d306f90fb22ba0a35f5ae8",
+    "landmarks/holocaust-museum-small.bkm": "fea0b27aae135335eedb669a79787bbf5e51a84abdbeeccf2847ff587f16c57f"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/holocaust-museum.zip",
+    "bytes": 10349,
+    "sha256": "7978360093f6d44e161cbd6c9ffe552c0f682585440bf5b59f3967335bc42faf"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/hoover-building",
    "name": "J. Edgar Hoover Building",
    "description": "Brutalist office block spanning an inner court. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
@@ -28326,6 +28992,73 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/institute-of-peace",
+   "name": "United States Institute of Peace Headquarters",
+   "description": "The two glass atrium roofs at the Institute of Peace. Generalized survey plan. Survey elevations inform the massing. The glazed roof contours are original curved meshes. Grade changes are simplified. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 8898, OBJECTID 35727394",
+     "use": "Site identification and location using the District record for UNITED STATES INSTITUTE OF PEACE.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3137",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/-4_0/9.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 3137",
+     "use": "Roof scale check. Median 16.29 m, maximum 26.56 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/United_States_Institute_of_Peace_Headquarters",
+     "use": "The two different-sized atria, wings and terrace.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.safdiearchitects.com/projects/united-states-institute-of-peace",
+     "use": "Five levels, office wings and luminous white glass shell roofs.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/institute-of-peace/model.py",
+   "recipeSha256": "627fd2ec12bea50b5c305b0466b78a445697f8c0bfdc6ed2c6afe5c71fd79984",
+   "files": {
+    "landmarks/institute-of-peace.bkm": "1515d321cea2b15b02ba7d2d84ff27a5bf1cbe00827ca0be45a6f62a352316f2",
+    "landmarks/institute-of-peace-small.bkm": "4c0a146258ee29fffc112149ff5ca7c533ad9caf1185b488425504c016832f56"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/institute-of-peace.zip",
+    "bytes": 27237,
+    "sha256": "cb2be73eb1c5cef9cc53ef4dbd19c538817c279eace7a24d7984d037a1901349"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/jefferson-memorial",
    "name": "Thomas Jefferson Memorial",
    "description": "Jefferson’s shallow dome and north-facing Ionic porch. Generalized survey plan. Survey elevations inform the massing. The interior figure, reliefs and inscriptions are omitted. Original interpretation with approximate details, colors and lighting.",
@@ -28399,6 +29132,67 @@
     "file": "/home/license/downloads/washington-dc/jefferson-memorial.zip",
     "bytes": 18715,
     "sha256": "28f9c84a8654b95bcf21cb5490bf904f24c23f8c2bc0029d849d8e378396c0cd"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/kennedy-center",
+   "name": "John F. Kennedy Center for the Performing Arts",
+   "description": "Kennedy Center colonnades and the three REACH pavilions. Generalized survey plan. Survey elevations inform the massing. The connected survey outline includes the terrace, access decks and expansion. Grade changes are generalized. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 11249, OBJECTID 35728230",
+     "use": "Site identification and location using the District record for JOHN F. KENNEDY CENTER FOR PERFORMING ARTS.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3244",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/-5_1/0.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 3244",
+     "use": "Roof scale check. Median 20.63 m, maximum 35.85 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/John_F._Kennedy_Center_for_the_Performing_Arts",
+     "use": "Carrara marble walls, 630-foot main hall, adjacent performing arts pavilions, grove and pool.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/kennedy-center/model.py",
+   "recipeSha256": "d6a24efccc1619975db40ac84986db78e162ee9d6e610a80eb9d4e0fb9364a19",
+   "files": {
+    "landmarks/kennedy-center.bkm": "bac19e62438fd7ce55e2b0fa4d4694d4b36417be958dbd269e7fffbac1a488b1",
+    "landmarks/kennedy-center-small.bkm": "3edecaf8108d9a1f88aa44d31e34a40c96e463e37033d8c3de533a0b9b5de00b"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/kennedy-center.zip",
+    "bytes": 9460,
+    "sha256": "1b9cb4d89229edfc8aa81662ce40ef2c0ba71f84ba7611d1345a2b10e179bd29"
    }
   },
   {
@@ -28891,6 +29685,150 @@
     "file": "/home/license/downloads/washington-dc/meridian-hill.zip",
     "bytes": 10407,
     "sha256": "481387f53393db4a8a0e0d3fa5bc011526f9b7453a6e4cec5cb37ca24dccb8aa"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/mlk-library",
+   "name": "Martin Luther King Jr. Memorial Library",
+   "description": "The black steel frame and roof terrace of the MLK Library. Generalized survey plan. Survey elevations inform the massing. Setback and garden arrangements are interpreted. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-historic",
+     "record": "UNIQUEID L_0675, OBJECTID 350739",
+     "use": "Site identification and location using the District record for Martin Luther King Jr. Memorial Library (and interiors).",
+     "url": "https://www.arcgis.com/home/item.html?id=288a8c4db1b641b28748dbad958b5272",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of Planning — Historic Landmarks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 22701",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/0_1/62.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 22701",
+     "use": "Roof scale check. Median 23.62 m, maximum 26.31 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-centerlines",
+     "record": "OBJECTID 4777487",
+     "use": "South elevation faces G Street.",
+     "url": "https://www.arcgis.com/home/item.html?id=6b05d209ce1f45f1b6c537fac8cec386",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, District Department of Transportation — Roadway Functional Classification. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr._Memorial_Library",
+     "use": "Four main floors of brick, glass and steel.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.dclibrary.org/about-us/dcpl-history/martin-luther-king-jr-memorial-library-modernization",
+     "use": "Fifth-floor addition and roof terrace.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/mlk-library/model.py",
+   "recipeSha256": "47da63231bd1b0bf8dd207dbd8c519dbeb121e90da86d1f383c420311a208d07",
+   "files": {
+    "landmarks/mlk-library.bkm": "107060d4cb52984573e8070b1ae0325e4e4d66b1dd806d3e8ec47c3bbe26e0d4",
+    "landmarks/mlk-library-small.bkm": "8b52bba794a816f5bb9806927a377cb802d992c773cbd6f07d78cf0e875fbf94"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/mlk-library.zip",
+    "bytes": 10615,
+    "sha256": "14ccfce1f743b08c758fc3288ccb1739b1538ad20212164ccba437f4110fea64"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/museum-of-the-bible",
+   "name": "Museum of the Bible",
+   "description": "Brick warehouse block topped by the glass galley. Generalized survey plan. Survey elevations inform the massing. The survey joins the western museum to the rest of the block. The adjoining building is retained as simplified context. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 16029, OBJECTID 35731092",
+     "use": "Site identification and location using the District record for MUSEUM OF THE BIBLE.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 33605",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/2_-2/119.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 33605",
+     "use": "Roof scale check. Median 32.57 m, maximum 45.75 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Museum_of_the_Bible",
+     "use": "Preserved industrial brickwork, upper floors and rooftop garden.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.museumofthebible.org/newsroom/floor-1-overview-glass-galley",
+     "use": "Western prow and 250 by 23 foot roof over the museum atrium.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/museum-of-the-bible/model.py",
+   "recipeSha256": "2c1169113bd0fd17ed0accd3407cd63e5445d286d38ad783075d2ad94d89b7fa",
+   "files": {
+    "landmarks/museum-of-the-bible.bkm": "fa7ff05ecdc1b49a5b77ed74d9f60ef544241a2eca73c84d9cfbdfb17ad4f85c",
+    "landmarks/museum-of-the-bible-small.bkm": "e2a3ed0bd44b8dba30551185d21e8730e9334e63276bb238968c8d4994f23285"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/museum-of-the-bible.zip",
+    "bytes": 10319,
+    "sha256": "549fa94eb02e7b9469a7267d6a857aa125ade9ab5d29732be7384955b0729bfa"
    }
   },
   {
@@ -29417,6 +30355,83 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/nationals-park",
+   "name": "Nationals Park",
+   "description": "Asymmetric ballpark with stacked blue decks and a diamond. Generalized survey plan. Survey elevations inform the massing. Seating tiers, light towers and concessions are schematic. Screens have no branding. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 11279, OBJECTID 35724442",
+     "use": "Site identification and location using the District record for NATIONALS PARK BASEBALL STADIUM.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 5618",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/3_-4/67.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 5618",
+     "use": "Roof scale check. Median 13.49 m, maximum 34.93 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-fields",
+     "record": "OBJECTID 991",
+     "use": "Outfield fence corners, diamond orientation and relationship to the stands.",
+     "url": "https://www.arcgis.com/home/item.html?id=802512707609420fba8aee2bca52b453",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Recreation Fields. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.mlb.com/nationals/news/featured/nationals-park-guide-capacity-seating-chart-parking-and-more",
+     "use": "Left, center and right field distances, spectator seating and the ballpark’s setting.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.mlb.com/nationals/ballpark/information/facts-and-figures",
+     "use": "Outfield scoreboard, ribbon displays and field dimensions.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/nationals-park/model.py",
+   "recipeSha256": "57b827d1776a86c6b8b89f57df892f92ec5c4e8d058a62f6c05e93065273c39c",
+   "files": {
+    "landmarks/nationals-park.bkm": "2e93691c05d946d03966c79af64a75389d4a18e127f92395e6ed8efab3f95bab",
+    "landmarks/nationals-park-small.bkm": "0fb4e740ff4ded9adb7638a5e9a8c3f57d89fbc8b321c5c211b8013185900ce6"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/nationals-park.zip",
+    "bytes": 27301,
+    "sha256": "882b7c40ac8e71b6a3595edce1e8bc7119cbd257862857160c9135a1debaa128"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/natural-history",
    "name": "National Museum of Natural History",
    "description": "Domed rotunda of Natural History and matching end wings. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
@@ -29833,6 +30848,67 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/phillips-collection",
+   "name": "The Phillips Collection",
+   "description": "Phillips House and the gallery additions. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 15352, OBJECTID 35724788",
+     "use": "Site identification and location using the District record for THE PHILLIPS COLLECTION.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 9943",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/-3_4/40.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 9943",
+     "use": "Roof scale check. Median 16.80 m, maximum 19.64 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.phillipscollection.org/about/building-history",
+     "use": "Three-storey Georgian Revival brick house, flat roof, sandstone trim and adjoining galleries.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/phillips-collection/model.py",
+   "recipeSha256": "878b7cebee23a94b003389fad917ab48d7ad97a4a5bc3957f26fc89ce3921d63",
+   "files": {
+    "landmarks/phillips-collection.bkm": "4ee36ec180496fb565d28a3bcd4064795e6d362d81eb5f122334921cd335c161",
+    "landmarks/phillips-collection-small.bkm": "5e94ed6ef151bf6adb08e27d5f0b725df4cfa57d8056a26f62e92de339253081"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/phillips-collection.zip",
+    "bytes": 10433,
+    "sha256": "c21c8c9e8606a59971045f3ee538112ea3bb5383adb69373f63ab0cefbede3c0"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/planet-word",
    "name": "Planet Word",
    "description": "Franklin School with arched bays, tower caps and a slate mansard. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
@@ -29894,6 +30970,67 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/portrait-gallery",
+   "name": "National Portrait Gallery and Smithsonian American Art Museum",
+   "description": "The Patent Office around the undulating Kogod Courtyard roof. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-historic",
+     "record": "UNIQUEID L_0250, OBJECTID 350833",
+     "use": "Site identification and location using the District record for Patent Office (National Portrait Gallery & National Museum of American Art).",
+     "url": "https://www.arcgis.com/home/item.html?id=288a8c4db1b641b28748dbad958b5272",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of Planning — Historic Landmarks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 11342",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/1_1/3.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 11342",
+     "use": "Roof scale check. Median 22.80 m, maximum 29.97 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Old_Patent_Office_Building",
+     "use": "Greek Revival wings, contrasting stone and glass canopy over the courtyard.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/portrait-gallery/model.py",
+   "recipeSha256": "d309d2a2098e54c8153ef5cf6b96289c483b383db432aaf8d16ec540cc88261e",
+   "files": {
+    "landmarks/portrait-gallery.bkm": "525162c176f5d0c1de7c07713f19b24f07fa6d7bb6322beca712b30d72b61e9b",
+    "landmarks/portrait-gallery-small.bkm": "472d4cdd7e903d7c6c01b16abb22c08bbccaba935d395e62e7c32b30c92970a2"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/portrait-gallery.zip",
+    "bytes": 13562,
+    "sha256": "a8800c7a44b3e718f3f769a5b1358bcd043491edde59ce94dc38926d024af60a"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/postal-museum",
    "name": "National Postal Museum",
    "description": "The former city post office facing Columbus Circle. Generalized survey plan. Survey elevations inform the massing. Includes the adjoining office portion of the postal building’s continuous survey outline. Original interpretation with approximate details, colors and lighting.",
@@ -29951,6 +31088,73 @@
     "file": "/home/license/downloads/washington-dc/postal-museum.zip",
     "bytes": 11394,
     "sha256": "de4dfe16e4ea5fbbded35ce0180b0e3ab746255ddd1539632270ea507c15b969"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/reagan-building",
+   "name": "Ronald Reagan Building and International Trade Center",
+   "description": "Federal Triangle’s limestone complex and curved glass entry. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 5225, OBJECTID 35723206",
+     "use": "Site identification and location using the District record for RONALD REAGAN BUILDING.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3194",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/-1_0/6.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 3194",
+     "use": "Roof scale check. Median 35.28 m, maximum 39.98 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/Ronald_Reagan_Building_and_International_Trade_Center",
+     "use": "Office block massing, limestone elevations and central atrium.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://pcfarchitects.com/projects/ronald-reagan-building-and-international-trade-center/",
+     "use": "Federal Triangle context and plaza.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/reagan-building/model.py",
+   "recipeSha256": "a9fb8f125dffb11500df7f84e120929e42cbafb88555165b5d5f7351c0eaca75",
+   "files": {
+    "landmarks/reagan-building.bkm": "2167a6e7583bd04160e58664b0032ee2be90b11ae2dbc9b868e8ca1bc25bf0a4",
+    "landmarks/reagan-building-small.bkm": "a07b781cc561eef27297385b9d47a59acfa0d267b97ca2ce9d87b6f5e4ab023f"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/reagan-building.zip",
+    "bytes": 26515,
+    "sha256": "ef239834e89681f0c08a976009b5dd33fbf119aed38960e46fe616a78eae4227"
    }
   },
   {
@@ -30124,6 +31328,93 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/sculpture-garden",
+   "name": "National Gallery of Art · Fountain and Ice Rink",
+   "description": "The National Gallery Sculpture Garden basin and Pavilion Café. Generalized survey plan. Survey elevations inform the massing. Summer setting with eight static jets and interpreted seating. The District outline sets the pool diameter. Modern sculptures are excluded. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 3073, OBJECTID 35735142",
+     "use": "Site identification and location using the District record for NATIONAL GALLERY OF ART SCULPTURE GARDEN ICE SKATING RINK.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3052",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/1_0/12.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 3052",
+     "use": "Roof scale check. Median 5.19 m, maximum 5.45 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3665",
+     "use": "Center and diameter of the garden fountain.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-walks",
+     "record": "OBJECTID 21261",
+     "use": "Relationship of paths to the fountain and café.",
+     "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/National_Gallery_of_Art_Sculpture_Garden",
+     "use": "The seasonal fountain and skating rink with its outdoor café.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://cms-collaborative.com/project/national-gallery-of-art-sculpture-garden/",
+     "use": "Eight arcing jets and a seat wall level with the water.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/sculpture-garden/model.py",
+   "recipeSha256": "1e4827ed34bbdd4517fdd169c110dcd9e4b7ad919ee34dfaf558f79113ae415d",
+   "files": {
+    "landmarks/sculpture-garden.bkm": "a528bcff749b2dfcf859a40e0a63dc390173671410e81a268bb93cc46442d603",
+    "landmarks/sculpture-garden-small.bkm": "5df11472ea21a9d41cba5c79278db4b8045c7c5c57f736f3031465d17650a3ab"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/sculpture-garden.zip",
+    "bytes": 14091,
+    "sha256": "da80df5c37df3b55b5f38dfcf7c012036f7047315bd7fc98bda7aaa70df121a0"
+   }
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/smithsonian-castle",
    "name": "Smithsonian Castle",
    "description": "A red sandstone castle with unequal towers and turrets. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
@@ -30181,6 +31472,73 @@
     "file": "/home/license/downloads/washington-dc/smithsonian-castle.zip",
     "bytes": 24194,
     "sha256": "03cf70a28171da567b39bbb2c505409f39f61314f5fe904e3fc73a757c40da39"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/spy-museum",
+   "name": "International Spy Museum",
+   "description": "Dark exhibition box behind a suspended glass veil. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 16922, OBJECTID 35733438",
+     "use": "Site identification and location using the District record for INTERNATIONAL SPY MUSEUM.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 18859",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/0_-2/24.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 18859",
+     "use": "Roof scale check. Median 30.14 m, maximum 44.79 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/International_Spy_Museum",
+     "use": "Rooftop terrace, event space and theater at L’Enfant Plaza.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.spymuseum.org/press/press-archive/2016-press-release/work-underway-on-the-new-inter/",
+     "use": "Glass veil in front of a black exhibition box facing 10th Street.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/spy-museum/model.py",
+   "recipeSha256": "f919b9a2ecf17bd21f7b60407806f00abe321a03a29bec32224114170f17dffb",
+   "files": {
+    "landmarks/spy-museum.bkm": "6f778496d3c11776b6d07a4d79627f514b1ffc2a8598935cb27ef9f9f005715c",
+    "landmarks/spy-museum-small.bkm": "e21a46b6edd673d4fad7614e0830bcad8cfd581ff769671ae310515b2ae2e149"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/spy-museum.zip",
+    "bytes": 8126,
+    "sha256": "061adad2d992e0d160961763c403cdc6c2a09961fd4d67fbe6538443898a2f78"
    }
   },
   {
@@ -30366,6 +31724,79 @@
     "file": "/home/license/downloads/washington-dc/supreme-court.zip",
     "bytes": 11527,
     "sha256": "2202a6a94c47169629d025a101673a06ead79302a6c7c8859c84d3fb703fca98"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/the-anthem",
+   "name": "The Anthem",
+   "description": "The Anthem’s waterfront lobby and residential wings. Generalized survey plan. Survey elevations inform the massing. One shared footprint. The residences and rooftop amenities are generalized. Marquee left blank. Original interpretation with approximate details, colors and lighting.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 16709, OBJECTID 35734449",
+     "use": "Site identification and location using the District record for THE ANTHEM.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 24924",
+     "use": "Plan, alignment and replacement of generated building washington-dc/3/0_-3/7.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-heights",
+     "record": "OID_ORIG 24924",
+     "use": "Roof scale check. Median 28.98 m, maximum 45.98 m. Numeric attributes only.",
+     "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/The_Anthem_(music_venue)",
+     "use": "Music auditorium facing the Southwest Waterfront.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://segd.org/projects/anthem/",
+     "use": "Three-story lobby with a marquee balcony facing the water.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.clarkconstruction.com/our-work/projects/wharf",
+     "use": "Homes above the venue, separately supported.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/the-anthem/model.py",
+   "recipeSha256": "a18bdcc8f1273dc64bd31051607502a9c9fc4a68d7460f6591dd89cc51e5558a",
+   "files": {
+    "landmarks/the-anthem.bkm": "848624139d109949cdac1dc885f459d861baeeea68cb240ce59f2b536347393a",
+    "landmarks/the-anthem-small.bkm": "9350ec5956583529b9f887296f3d8848c7566a00fc5900ce2d375d999df91bc2"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/the-anthem.zip",
+    "bytes": 11438,
+    "sha256": "9f487c5ed48f0f0a213fe425a92abec7c312ce90f19eb3c9b1e716109cff476e"
    }
   },
   {
@@ -31308,6 +32739,168 @@
     "file": "/home/license/downloads/washington-dc/watergate.zip",
     "bytes": 36736,
     "sha256": "f1b15d672b7ff7d3185856f1143f6d962e23b6c8c4d62baf74fd6b44a74c6f7e"
+   }
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "washington-dc/white-house",
+   "name": "The White House",
+   "description": "The White House in the 2023 District survey, including the original East Wing, before later demolition and construction. The residence uses published dimensions and the grounds follow the surveyed footprint and drives. Portico profiles, floor levels, wing heights, roof details, gardens, fountain positions, planting and illumination are estimates. All geometry is original.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "dc-places",
+     "record": "PLACE_NAME_ID 3017, OBJECTID 35724809",
+     "use": "Site identification and location using the District record for WHITE HOUSE.",
+     "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "OBJECTID 3269",
+     "use": "Alignment, mansion and wing outlines, connecting galleries, portico extents, masks and replacement of generated building washington-dc/3/-2_1/34.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-roads",
+     "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+     "use": "Fit the north drive and south landing to the carriageways, especially OBJECTIDs 22327 and 22763. Keep lawn fountains and trees clear of roads.",
+     "url": "https://www.arcgis.com/home/item.html?id=e8299c86b4014f109fedd7e95ae20d52",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Roads. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-walks",
+     "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+     "use": "Fit the garden beds and South Portico flights and landing between the walks, particularly OBJECTIDs 20939, 20940, 21086–21088 and 21391. Keep the groves clear of walks.",
+     "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-centerlines",
+     "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+     "use": "Exclude surveyed street alignments from illustrative landscape planting.",
+     "url": "https://www.arcgis.com/home/item.html?id=6b05d209ce1f45f1b6c537fac8cec386",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, District Department of Transportation — Roadway Functional Classification. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-water",
+     "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+     "use": "Exclude surveyed water from illustrative landscape planting.",
+     "url": "https://www.arcgis.com/home/item.html?id=db65ff0038ed4270acb1435d931201cf",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Waterbodies. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-footprints",
+     "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+     "use": "Exclude surveyed adjacent structures from illustrative landscape planting.",
+     "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "dc-canopy",
+     "record": "Features touching local bounds (-729.0, 691.0) to (-409.0, 1011.0) in the DC pack, metres.",
+     "use": "Exclude surveyed canopy peaks from illustrative landscape planting.",
+     "url": "https://www.arcgis.com/home/item.html?id=08bda06465a74cd59a6d4231d882588d",
+     "terms": "CC-BY-4.0",
+     "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "credit": "Open Data DC, District Department of Transportation — DC Trees. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-dem",
+     "record": "3DEP 1/3 arc-second n39w078, sampled to the DC pack's 32 m terrain grid around (-569, 851) metres.",
+     "use": "Relative grades at the porticoes, wings, lawns and garden paths. Data available from U.S. Geological Survey, National Geospatial Program.",
+     "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/White_House",
+     "use": "Bay spacing, alternating segmental and triangular window hoods, Truman Balcony and relative positions of the East and West Wings before demolition.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.govinfo.gov/content/pkg/GOVPUB-I29-PURL-gpo24719/pdf/GOVPUB-I29-PURL-gpo24719.pdf#page=5",
+     "use": "National Park Service specifications for the 168 by 85½ foot central rectangle and 60/70 foot south parapet and roof. Rooftop balustrade and paired south stairs on page 20.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.whitehousehistory.org/in-a-white-house-passageway",
+     "use": "South Portico width, stair rise, seven openings, six Ionic columns, square plinths, pilasters and rusticated podium. Raised north approach.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nps.gov/whho/planyourvisit/viewing-the-white-house.htm",
+     "use": "Four columns across the North Portico, triangular pediment, upper parapet, hedge and roof flag.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.whitehousehistory.org/lighting-the-white-house",
+     "use": "Hanging iron and glass lantern under the floodlit North Portico.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.whitehousehistory.org/the-solarium",
+     "use": "Third floor Solarium above the south facade.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.whitehousehistory.org/president-kennedys-rose-garden",
+     "use": "Formal planting beds and a magnolia by the South Portico.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.govinfo.gov/content/pkg/GOVPUB-Y3-PURL-gpo142316/pdf/GOVPUB-Y3-PURL-gpo142316.pdf#page=22",
+     "use": "Presence of ornamental fountains on the North and South Lawns.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/white-house/model.py",
+   "recipeSha256": "a0cb0517c1971eb6d381a1476beecfaa4bcb3cf2842af37d135daf26cb136461",
+   "files": {
+    "landmarks/white-house.bkm": "5bc141cd5f7668b4f347a3ab5201298910aa81cd3467f9be95864177377c2ebc",
+    "landmarks/white-house-small.bkm": "617a162ecb2a0aaa23babfd0210d4740e27733e6674f315cd10c7ce37e8d121e"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": [],
+   "bundle": {
+    "file": "/home/license/downloads/washington-dc/white-house.zip",
+    "bytes": 36544,
+    "sha256": "ed7e5edd64c085d2786ad1323c8ddb82ea11334a643b509b3162f57ffa97eff5"
    }
   },
   {
@@ -33302,7 +34895,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 195,
+  "cited": 197,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -33742,6 +35335,11 @@
     "construction_year": "2006",
     "height_roof": "741"
    },
+   "1087263": {
+    "bin": "1087263",
+    "construction_year": "1907",
+    "height_roof": "164"
+   },
    "1087268": {
     "bin": "1087268",
     "name": "Bank of America Tower",
@@ -34037,6 +35635,11 @@
     "bin": "3002543",
     "construction_year": "1928",
     "height_roof": "388.16010113"
+   },
+   "3020111": {
+    "bin": "3020111",
+    "construction_year": "1921",
+    "height_roof": "57.59"
    },
    "3059183": {
     "bin": "3059183",

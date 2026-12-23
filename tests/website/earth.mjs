@@ -18,12 +18,20 @@ await session(async(browser,origin)=>{
         g.drawImage(await createImageBitmap(await r.blob()),x*512-crop.x,y*512-crop.y);
       })());
       await Promise.all(jobs);
-      const b=new Uint8Array(await (await c.convertToBlob({type:'image/webp',quality:.8})).arrayBuffer());
-      let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));
-      return btoa(s);
+      // The planet starts from half the size in each direction.
+      const small=new OffscreenCanvas(crop.width/2,crop.height/2),half=small.getContext('2d');
+      half.imageSmoothingQuality='high';
+      half.drawImage(c,0,0,small.width,small.height);
+      return Promise.all([[c,.8],[small,.75]].map(async([canvas,quality])=>{
+        const b=new Uint8Array(await (await canvas.convertToBlob({type:'image/webp',quality})).arrayBuffer());
+        let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));
+        return btoa(s);
+      }));
     },{theme,crop});
-    const data=Buffer.from(webp,'base64');
-    await writeFile(`site/home/earth-${theme}.webp`,data);
-    console.log('earth',theme,data.length);
+    for(const [i,size] of ['','-small'].entries()){
+      const data=Buffer.from(webp[i],'base64');
+      await writeFile(`site/home/earth-${theme}${size}.webp`,data);
+      console.log('earth',theme+size,data.length);
+    }
   }));
 });
