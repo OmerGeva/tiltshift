@@ -49,14 +49,16 @@ def build(m):
                     u=x+side*(5.36+.4*cos(k*1.61))
                     v=44.7+k*1.21
                     boulder(m,u,v,.24,1.15,1.57,1.04,k*j+11,"b29778","dcbe8b")
+        previous=None
         for a,b in [((-69,16),(-48,19)),((-48,19),(-9,29)),((-9,29),(29,38)),
                     ((29,38),(36,41)),((49,42),(68,44)),((-52,-4),(-30,4))]:
             w=m.wall(a,b)
             for z in (.66,1.18):
                 w.box(w.length/2,z,w.length,.111,.139,post)
             n=round(w.length/2.55)
-            for i in range(n+1):
+            for i in range(1 if a==previous else 0,n+1):
                 m.box(*w.xy(i*w.length/n),.06,.184,.171,1.4,"9c714d")
+            previous=b
         for i in range(32):
             x=i*4.45-68
             if abs(x-42)<8 or abs(x+62)<8:
