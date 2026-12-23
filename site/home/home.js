@@ -141,7 +141,7 @@ $('prev').onclick=()=>visit(-1)
 
 // Opening shot. The globe approaches, a beacon lights New York and the box
 // opens on the ground there. Later city changes turn the globe.
-const planet=createPlanet($('planet'),{theme:theme()})
+const planet=createPlanet($('planet'),{theme:theme()},()=>wake())
 const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2
 const settle=t=>1-(1-t)**4
 const blend=(a,b,t)=>a+(b-a)*t

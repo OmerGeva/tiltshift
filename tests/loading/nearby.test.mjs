@@ -11,7 +11,7 @@ test('the page gets an exact copy of every file a map opens with',async t=>{
   t.after(()=>rm(out,{recursive:true,force:true}))
   await mkdir(out+'/start')
   const first=JSON.parse(await readFile('dist/start/first.json','utf8'))
-  const names=Object.values(first).flatMap(home=>home.files.map(f=>f.replace('/tiles/','')))
+  const names=Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace('/tiles/','')))
   assert.ok(first['new-york']&&names.length)
   const files={'catalog.json':['a',1],'new-york/city.json':['b',1],...Object.fromEntries(names.map(n=>[n,['c',1,1]]))}
   const {host,files:near}=await nearby(out,{pin:{id:'new'},base:'https://t/p/',files,folders:['new','old'],packed:1})

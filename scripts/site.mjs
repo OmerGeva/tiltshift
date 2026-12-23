@@ -18,13 +18,15 @@ export function address(text,list,base,id){
     quote+base+(list.files[path]?placed(list,path):id+'/'+path))
 }
 /** A first visit has no connection to the tile host yet. Copy what the map
- * opens with next to the page, and say which address each copy stands for. */
+ * opens with next to the page, and say which address each copy stands for.
+ * Of the opening tiles that is the landmark and its block. The map can ask for
+ * the others again, and only finds them in the cache at their own address. */
 export async function nearby(out,found){
   const {pin,base}=found,near={}
   const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'))
   const first=JSON.parse(await readFile('dist/start/first.json','utf8'))
   const names=['catalog.json',...cities.map(c=>c.id+'/city.json'),
-    ...Object.values(first).flatMap(home=>home.files.map(f=>f.replace(/^\/tiles\//,'')))]
+    ...Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace(/^\/tiles\//,'')))]
   for(const name of names){
     const data=served(found,name,await readFile('tiles/'+name))
     const file='/start/'+hash('sha256',data).slice(0,20)+extname(name)

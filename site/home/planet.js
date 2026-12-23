@@ -91,7 +91,7 @@ void main(){
   color=vec4(mix(ground,sky,smoothstep(1.-edge,1.+edge,d)),1.);
 }`
 
-export function createPlanet(canvas,{theme}){
+export function createPlanet(canvas,{theme},changed=()=>{}){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!gl)return null
   const program=gl.createProgram()
@@ -113,7 +113,7 @@ export function createPlanet(canvas,{theme}){
   })
   // A quarter of the pixels is enough to start from afar. The full picture
   // follows and replaces it before or soon after the planet is close.
-  const load=name=>loads[name]??=put(name,'-small').then(()=>{put(name,'').catch(()=>{})})
+  const load=name=>loads[name]??=put(name,'-small').then(()=>{put(name,'').then(changed,()=>{})},()=>put(name,''))
   const put=async(name,size)=>{
     const image=new Image()
     image.src='/home/earth-'+name+size+'.webp'
