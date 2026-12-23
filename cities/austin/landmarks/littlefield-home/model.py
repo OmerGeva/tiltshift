@@ -44,13 +44,14 @@ def fascia(m,plan,z,h,tint,out=.10):
         face.panel(face.length/2,z,face.length,h,tint,out)
 
 
-def pickets(m,wall,z,h,color,spacing=1.98,*,base=True):
+def pickets(m,wall,z,h,color,spacing=1.98,*,base=True,end=True):
     """Return rail, top rail and slim metal uprights."""
     wall.box(wall.length/2,z+h-.09,wall.length,.09,.105,color)
     if base:
         wall.box(wall.length/2,z+.18,wall.length,.064,.074,color)
     n=round(wall.length/spacing) if m.detail else 2
-    for j in range(max(n,1)+1):
+    # End shared runs with a single post at the junction.
+    for j in range(max(n,1)+int(end)):
         wall.box(j*wall.length/max(n,1),z,.084,.084,h,color)
 
 
@@ -136,7 +137,7 @@ def build(m):
                     continue
                 rail=m.wall(f.xy(j*pitch,-.21),f.xy((j+1)*pitch,-.21))
                 if m.detail:
-                    pickets(m,rail,z,1.06,iron,.37)
+                    pickets(m,rail,z,1.06,iron,.37,end=j==n-1 or (i==0 and j==1 and z<4))
                 else:
                     rail.panel(pitch/2,z+.87,pitch,.18,iron)
     for k in range(8):
