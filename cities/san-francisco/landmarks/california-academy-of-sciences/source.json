@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "san-francisco/california-academy-of-sciences",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "California Academy of Sciences. DataSF footprint and mask. Estimated height reference 24 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Living roof mounds and skylight placement are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 16 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-9_-2/2",
+      "use": "Building location, orientation, survey shell and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -4402.80, -696.38 m, radius 185 m",
+      "use": "Height and silhouette estimates from local returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/California_Academy_of_Sciences",
+      "use": "Identity and architectural context of California Academy of Sciences."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 4324002, 9009000, 4324004, 4324003",
+      "use": "Cross-check nearby street names and block frontage against the selected building.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "san-francisco/spear-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Spear Tower. DataSF footprint and mask. Estimated height reference 172 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 1308 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_3/46",
+      "use": "Building location, orientation, survey shell and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1893.28, 1920.34 m, radius 78 m",
+      "use": "Height and silhouette estimates from local returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
+      "use": "Skyline identification and height comparison for Spear Tower."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 12044000, 12158001, 12158002, 15081000",
+      "use": "Cross-check nearby street names and block frontage against the selected building.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    }
+  ]
+}

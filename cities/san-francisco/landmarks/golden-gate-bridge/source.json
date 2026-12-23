@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "san-francisco/golden-gate-bridge",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Golden Gate Bridge. USGS laser survey for placement, scale and form. Estimated height reference 231 m. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Surveyed tower positions and deck profile. Approach spans, trusses, piers and suspension curve are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -5510.00, 4856.00 m, radius 2125 m",
+      "use": "Location, orientation and dimensions from the elevated structure within this area.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "use": "Identity and architectural context of Golden Gate Bridge."
+    }
+  ]
+}
