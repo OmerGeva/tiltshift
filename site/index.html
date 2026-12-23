@@ -4,23 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="./maplibre-gl.css">
-<link rel="preload" href="/tiles/catalog.json" as="fetch" crossorigin>
 <script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
-<script>
-  // A shared city shot can load its first three files ahead of the SDK.
-  // A free camera link might be on the other side of the world.
-  const query=new URLSearchParams(location.search)
-  const initialCity=query.get('city')||'new-york'
-  if(!query.has('view')&&['new-york','boston','san-francisco'].includes(initialCity)){
-    for(const name of ['city.json','overview.bka','terrain.bkh']){
-      const link=document.createElement('link')
-      link.rel='preload'
-      link.as='fetch'
-      link.crossOrigin='anonymous'
-      link.href='/tiles/'+initialCity+'/'+name
-      document.head.append(link)
-    }
-  }
+<script type="module">
+  import {startFiles} from './ui/startup.js'
+  // A free camera link can point anywhere in the world.
+  const q=new URLSearchParams(location.search)
+  const city=q.get('city')||'new-york'
+  startFiles(!q.has('view')&&['new-york','boston','san-francisco'].includes(city)?city:undefined)
 </script>
 <title>BoroughKit · New York</title>
 <link rel="stylesheet" href="/explore.css">

@@ -5,16 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="./mark.svg">
-<link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
-<link rel="preload" href="/tiles/new-york/terrain.bkh" as="fetch" crossorigin>
-<link rel="preload" href="/tiles/new-york/overview.bka" as="fetch" crossorigin>
 <script>
 const params=new URLSearchParams(location.search)
 if(!params.has('scene')){
-  for(const [rel,href,as] of [['preload','/tiles/catalog.json','fetch'],['stylesheet','./maplibre-gl.css'],['modulepreload',params.get('renderer')==='webgpu'?'./maplibre-webgpu/maplibre-gl.mjs':'./maplibre-gl.mjs'],['modulepreload','./map.js']]){
+  for(const [rel,href] of [['stylesheet','./maplibre-gl.css'],['modulepreload',params.get('renderer')==='webgpu'?'./maplibre-webgpu/maplibre-gl.mjs':'./maplibre-gl.mjs'],['modulepreload','./map.js']]){
     const l=document.createElement('link')
     l.rel=rel;l.href=href
-    if(as){l.as=as;l.crossOrigin='anonymous'}
     document.head.append(l)
   }
 }
@@ -22,6 +18,10 @@ if(!params.has('scene')){
 <script>
 // ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
 document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
+</script>
+<script type="module">
+  import {startFiles} from './ui/startup.js'
+  if(!params.has('scene'))startFiles('new-york')
 </script>
 <style>
 *{box-sizing:border-box}
