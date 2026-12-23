@@ -67,20 +67,23 @@ await session(async(browser,origin,family)=>{
     await a.page.close();await b.page.close();
   }
   // Away from the 3D cities the names come from the host map.
-  const names=[];
-  for(const setup of [hide,undefined]){
-    const page=await browser.newPage({viewport:{width:700,height:600}}),errors=watch(page);
-    if(setup)await page.addInitScript(setup);
-    await page.goto(origin+'/world.html?theme=day&view=-75.163,39.952,14.5,50,10');
-    await page.waitForFunction(()=>window.map?.tiltshift&&map.getSource('bk-planet')&&map.areTilesLoaded());
-    await page.evaluate(()=>new Promise(r=>{map.once('idle',r);map.triggerRepaint();}));
-    names.push(await pixels(page));
-    assert.deepEqual(errors,[]);
-    await page.close();
+  // Its buildings are lit the same way in both.
+  for(const theme of ['day','night']){
+    const names=[];
+    for(const setup of [hide,undefined]){
+      const page=await browser.newPage({viewport:{width:700,height:600}}),errors=watch(page);
+      if(setup)await page.addInitScript(setup);
+      await page.goto(origin+'/world.html?theme='+theme+'&view=-75.163,39.952,14.5,50,10');
+      await page.waitForFunction(()=>window.map?.tiltshift&&map.getSource('bk-planet')&&map.areTilesLoaded());
+      await page.evaluate(()=>new Promise(r=>{map.once('idle',r);map.triggerRepaint();}));
+      names.push(await pixels(page));
+      assert.deepEqual(errors,[]);
+      await page.close();
+    }
+    const gap=names[0].reduce((sum,v,i)=>sum+Math.abs(v-names[1][i]),0)/names[0].length;
+    console.log(family,'host labels',{theme,mean:+gap.toFixed(3)});
+    assert.ok(gap<.3,'The host labels or buildings disagree');
   }
-  const gap=names[0].reduce((sum,v,i)=>sum+Math.abs(v-names[1][i]),0)/names[0].length;
-  console.log(family,'host labels',{mean:+gap.toFixed(3)});
-  assert.ok(gap<.3,'The host labels disagree');
   // A covered street needs nothing from the world map while shaders compile.
   {
     const page=await browser.newPage({viewport:{width:700,height:600}}),remote=[];
