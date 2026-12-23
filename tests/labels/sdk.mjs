@@ -1,12 +1,12 @@
 // The preview, host and standalone map all accept the same options.
 import assert from 'node:assert/strict';
-import {session,watch} from '../engine.mjs';
+import {session,watch,webgpu} from '../engine.mjs';
 
 await session(async(browser,origin,family)=>{
   const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
   const errors=watch(page);
-  await page.route('**/labels.html',r=>r.fulfill({contentType:'text/html',body:`<!doctype html>
-    <script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs"}}</script>
+  await page.route('**/labels.html*',r=>r.fulfill({contentType:'text/html',body:`<!doctype html>
+    <script src="/ui/host.js"></script>
     <style>body{margin:0}main{position:fixed;inset:0}</style><main id="map"></main>`}));
   await page.goto(origin+'/labels.html');
   const observed=await page.evaluate(async()=>{
@@ -18,7 +18,7 @@ await session(async(browser,origin,family)=>{
       preview=!!view;
       view?.setLabelOptions({safeAreas:[sheet]});
     }});
-    const layer=map.tiltshift;
+    const layer=map.tiltshift,backend=layer.backend;
     const names=async target=>{
       await target.whenIdle();
       return [...target.labels.active.values()].filter(p=>p.alpha>.5).map(p=>p.text);
@@ -38,8 +38,9 @@ await session(async(browser,origin,family)=>{
     local.setLabelOptions({destination:'flatiron'});
     const last=await names(local);
     local.destroy();
-    return {preview,blocked,selected,muted,reset,first,last};
+    return {backend,preview,blocked,selected,muted,reset,first,last};
   });
+  if(webgpu)assert.equal(observed.backend,'webgpu');
   assert.equal(observed.preview,true);
   assert.deepEqual(observed.blocked,[]);
   assert.deepEqual(observed.first,[]);

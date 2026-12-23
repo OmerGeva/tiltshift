@@ -1,6 +1,8 @@
-import type {ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
-  Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
+import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
+  GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
+import {ease,mix} from './camera';
 import {addSigns} from './signs';
+import {darkLabels,labelInk} from './labels/type';
 import {coverCredit,coverIndex,hasCover} from './cover';
 import {rootURL,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
@@ -13,10 +15,35 @@ export const OPENFREEMAP='https://tiles.openfreemap.org/planet';
 const earth='bk-earth',planet='bk-planet',relief='bk-relief',blocks='bk-blocks';
 const reliefURL=(tiles:string|undefined,theme:Theme)=>new URL(rootURL(tiles),document.baseURI).href+'earth/'+theme+'/{z}/{x}/{y}.webp';
 const tone=(day:string,night:string):Expr=>['case',['==',['global-state','bk-night'],true],night,day];
-const land=tone('#f4f1ed','#20283c'),water=tone('#74c6ed','#102842');
-const park=tone('#a8dda3','#1e4e47'),leaf=tone('#88cd9f','#18453f');
-const ink=tone('#29384a','#f3f5fc'),halo=tone('#faf9f3','#162441');
-const line=tone('#ffffff','#4d5c75'),highway=tone('#ffcf79','#e7a565');
+const land=tone('#f4f1ed','#20283c'),ocean=tone('#74c6ed','#102842');
+
+function lightScale<T extends string|number>(a:T,b:T,c:T,d:T,e:T):Expr {
+  return ['interpolate',['linear'],['number',['global-state','bk-light']],0,a,.25,b,.5,c,.75,d,1,e];
+}
+
+// Use the same dusk tint as gl/shaders.ts on unshaded map surfaces.
+// Evaluate the curve when the style is built. MapLibre interpolates
+// these stops for each layer as the light changes.
+function lit(day:string,night:string):Expr {
+  const stop=(t:number)=>{
+    const dusk=4*t*(1-t),weight=ease(t/.958);
+    const rgb=[49,16,15].map((glow,i)=>{
+      const channel=(hex:string)=>parseInt(hex.slice(1+i*2,3+i*2),16);
+      return Math.min(255,Math.round(mix(channel(day),channel(night),weight)+glow*dusk));
+    });
+    return 'rgb('+rgb.join(',')+')';
+  };
+  return lightScale(day,stop(.25),stop(.5),stop(.75),night);
+}
+// Keep the globe palette through the Natural Earth zoom levels.
+const groundColor=lit('#f4f0e7','#324a77');
+const shore=(day:string,night:string):Expr=>['interpolate',['linear'],['zoom'],7,ocean,10,lit(day,night)];
+const water=shore('#58bcdf','#0c347a'),pond=shore('#55afab','#0f4262');
+const park=lit('#b7d991','#206365'),leaf=lit('#8ec784','#1a595a');
+const ink=tone(...labelInk.landmark),halo=tone(...labelInk.halo);
+// The survey draws fine ink at a distance. At street level its night
+// lighting resolves into pools of light on a blue-gray road surface.
+const streetScale=(overview:Expr,close:Expr):Expr=>['interpolate',['linear'],['zoom'],13,overview,16,close];
 const key:Expr=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name'],''];
 const kind=(name:string):FilterSpecification=>['==',['get','k'],name];
 const types=(...names:string[]):Expr=>['in',['get','class'],['literal',names]];
@@ -24,6 +51,8 @@ const textPaint={
   'text-color':ink,'text-halo-color':halo,'text-halo-width':1.6,'text-halo-blur':.4
 };
 const typeface=['Arial','Helvetica Neue','sans-serif'];
+const bold=['Arial Bold','Arial','sans-serif'];
+const space='bk-label-space';
 
 function sky(theme:Theme):SkySpecification {
   const night=theme==='night';
@@ -34,17 +63,17 @@ function sky(theme:Theme):SkySpecification {
 
 export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
   return {version:8,name:'Tiltshift',projection:{type:'globe'},sky:sky(theme),
-    light:{anchor:'map',position:[1.3,308,39],color:'#fff7e8',intensity:.35},
-    state:{'bk-night':{default:theme==='night'}},transition:{duration:380,delay:0},
+    light:{anchor:'map',position:[1.3,308,39],color:'#ffffff',intensity:.31},
+    state:{'bk-night':{default:theme==='night'},'bk-light':{default:+(theme==='night')}},transition:{duration:380,delay:0},
     sources:{[relief]:{type:'raster',tileSize:512,maxzoom:4,tiles:[reliefURL(tiles,theme)]},
       [earth]:{type:'geojson',data:rootURL(tiles)+'earth.geojson',maxzoom:5,tolerance:.24,
       attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
     layers:[
-      {id:'bk-sea',type:'background',paint:{'background-color':['interpolate',['linear'],['zoom'],4.8,water,5.9,land]}},
+      {id:'bk-sea',type:'background',paint:{'background-color-transition':{duration:0},'background-color':['interpolate',['linear'],['zoom'],4.8,ocean,5.9,land,7,land,10,groundColor]}},
       // Above the globe transition the background already uses land.
       // Retire the last Earth tiles with the borders at city scales.
       {id:'bk-land',type:'fill',source:earth,maxzoom:6.5,filter:kind('land'),paint:{'fill-color':land,'fill-antialias':false}},
-      {id:'bk-lakes',type:'fill',source:earth,maxzoom:5.9,filter:kind('lake'),paint:{'fill-color':water}},
+      {id:'bk-lakes',type:'fill',source:earth,maxzoom:5.9,filter:kind('lake'),paint:{'fill-color':ocean}},
       {id:relief,type:'raster',source:relief,maxzoom:6.1,
         paint:{'raster-fade-duration':150,'raster-opacity':['interpolate',['linear'],['zoom'],4.83,1,6,0]}},
       {id:'bk-rivers',type:'line',source:earth,filter:kind('river'),maxzoom:5.8,
@@ -67,38 +96,45 @@ function planetLayers():LayerSpecification[] {
   const base=(layer:string)=>({source:planet,'source-layer':layer});
   const rank:Expr=['coalesce',['get','rank'],19];
   const night:Expr=['==',['global-state','bk-night'],true];
-  const bold=['Arial Bold','Arial','sans-serif'];
+  // Keep animated colors uniform per layer. Changing a data-driven
+  // color would rebuild the affected vector tiles on every frame.
+  const green=types('park','cemetery','grass','garden','recreation_ground','pitch','stadium','golf_course');
+  const lakes=types('lake','pond','reservoir');
+  const cover=(name:string,day:string,night:string):LayerSpecification=>({
+    id:'bk-'+name,type:'fill',...base('landcover'),minzoom:5,filter:types(name),
+    paint:{'fill-color':lit(day,night),'fill-opacity':.94}
+  });
   const ground:LayerSpecification[]=[
     {id:'bk-district',type:'fill',...base('landuse'),minzoom:5,
-      filter:['!',types('quarter','neighbourhood','suburb','city','town','village')],
-      paint:{'fill-color':['match',['get','class'],
-        ['industrial','railway','military'],tone('#dedfe5','#252e48'),
-        'hospital',tone('#fbd9d9','#52344c'),
-        ['university','school','college','kindergarten'],tone('#f6ded2','#473748'),
-        ['park','cemetery','grass','garden','recreation_ground','pitch','stadium','golf_course'],park,
-        ['retail','commercial','theme_park'],tone('#f7dfbe','#493849'),tone('#e9e6e3','#252f48')]}},
-    {id:'bk-forest',type:'fill',...base('landcover'),minzoom:5,
-      paint:{'fill-color':['match',['get','class'],'ice',tone('#ffffff','#557389'),
-        'sand',tone('#f2debc','#41405a'),'wood',leaf,'farmland',tone('#dfe9cb','#233e46'),
-        'wetland',tone('#a4d8cc','#184654'),park],'fill-opacity':.94}},
+      filter:['all',['!',green],['!',types('quarter','neighbourhood','suburb','city','town','village')]],
+      paint:{'fill-color':lit('#e1dfdc','#2e426b'),'fill-opacity':['match',['get','class'],
+        ['industrial','railway','military'],1,['hospital','university','school','college','kindergarten'],.45,.7]}},
+    {id:'bk-fields',type:'fill',...base('landuse'),minzoom:5,filter:green,paint:{'fill-color':park}},
     {id:'bk-parks',type:'fill',...base('park'),minzoom:5,
       paint:{'fill-color':park,'fill-opacity':['interpolate',['linear'],['zoom'],5,.22,10,.63,14,.42]}},
+    {id:'bk-forest',type:'fill',...base('landcover'),minzoom:5,filter:types('wood'),
+      paint:{'fill-color':['interpolate',['linear'],['zoom'],13,leaf,14.5,lit('#649366','#12494d')],'fill-opacity':.97}},
+    {id:'bk-meadow',type:'fill',...base('landcover'),minzoom:5,
+      filter:['!',types('wood','ice','sand','farmland','wetland')],paint:{'fill-color':park}},
+    cover('ice','#ffffff','#557389'),cover('sand','#f2debc','#41405a'),
+    cover('farmland','#dfe9cb','#233e46'),cover('wetland','#a4d8cc','#184654'),
     {id:'bk-river',type:'line',...base('waterway'),minzoom:7,
       paint:{'line-color':water,'line-width':['interpolate',['exponential',1.55],['zoom'],7,.9,13,2.4,18,17]}},
     {id:'bk-bank',type:'line',...base('water'),minzoom:7,
-      paint:{'line-color':tone('#58b6de','#24516b'),'line-opacity':.65,
+      filter:['!',lakes],paint:{'line-color':water,'line-opacity':.65,
         'line-width':['interpolate',['exponential',1.45],['zoom'],7,1,14,2.2,19,12]}},
-    {id:'bk-water',type:'fill',...base('water'),minzoom:5,paint:{'fill-color':water}},
+    {id:'bk-water',type:'fill',...base('water'),minzoom:5,filter:['!',lakes],paint:{'fill-color':water}},
+    {id:'bk-ponds',type:'fill',...base('water'),minzoom:5,filter:lakes,paint:{'fill-color':pond}},
     {id:'bk-state',type:'line',...base('boundary'),minzoom:5,
       filter:['all',['<=',['coalesce',['get','admin_level'],10],4],['!=',['get','maritime'],1]],
-      paint:{'line-color':tone('#8b86a3','#9293ac'),'line-dasharray':[3,2],'line-width':1.1,'line-opacity':.57}},
+      paint:{'line-color':lit('#8b86a3','#9293ac'),'line-dasharray':[3,2],'line-width':1.1,'line-opacity':.57}},
     {id:'bk-runway',type:'line',...base('aeroway'),minzoom:10,filter:types('runway','taxiway'),
-      paint:{'line-color':tone('#c2c1be','#667080'),'line-width':['interpolate',['exponential',2],['zoom'],10,1,17,33]}},
+      paint:{'line-color':lit('#c2c1be','#667080'),'line-width':['interpolate',['exponential',2],['zoom'],10,1,17,33]}},
     {id:'bk-wharf',type:'fill',...base('transportation'),minzoom:11,filter:types('pier','bridge'),
-      paint:{'fill-color':tone('#ddd7d4','#414861')}},
+      paint:{'fill-color':lit('#ddd7d4','#414861')}},
     {id:'bk-rail',type:'line',...base('transportation'),minzoom:11.8,
       filter:['all',types('rail','transit'),['!=',['get','brunnel'],'tunnel']],
-      paint:{'line-color':tone('#9998a1','#747d99'),'line-width':1.2,'line-dasharray':[3,1.6]}}
+      paint:{'line-color':lit('#9998a1','#747d99'),'line-width':1.2,'line-dasharray':[3,1.6]}}
   ];
   const edges:LayerSpecification[]=[],streets:LayerSpecification[]=[];
   function road(id:string,minzoom:number,classes:string[],size:number,color:Expr,small=false) {
@@ -106,7 +142,7 @@ function planetLayers():LayerSpecification[] {
       if(small&&casing)continue;
       const major=size>=8;
       const width=size+(casing?(major?2.3:1.5):0);
-      const edge=major?tone('#e1b479','#2f3246'):tone('#d4d2d4','#171f32');
+      const edge=major?lit('#d7d6d3','#504c63'):lit('#e3e0dd','#344975');
       (casing?edges:streets).push({id:'bk-'+id+(casing?'-case':''),type:'line',...base('transportation'),minzoom,
         filter:['all',['==',['geometry-type'],'LineString'],types(...classes)],
         layout:{'line-cap':'round','line-join':'round'},
@@ -114,14 +150,14 @@ function planetLayers():LayerSpecification[] {
           'line-blur':casing&&major?['case',night,2,.4]:0,
           'line-opacity':['case',['==',['get','brunnel'],'tunnel'],.29,casing?.66:small?.88:1],
           'line-width':['interpolate',['exponential',1.47],['zoom'],
-            5,major?(casing?1.04:.72):.28,9,width*.224,12,width*.39,15,width,19,width*7.48,22,width*53]}});
+            5,major?(casing?1.04:.72):.28,9,width*.115,12,width*.12,15,width*.77,19,width*7.48,22,width*53]}});
     }
   }
-  road('path',13,['track','path','pedestrian','footway','cycleway'],1.6,tone('#fffdf5','#607379'),true);
-  road('lane',11,['service','minor','unclassified','living_street','residential'],4.9,line);
-  road('secondary',8.25,['secondary','tertiary'],6.7,tone('#ffffff','#727d96'));
-  road('primary',6.4,['primary'],8.2,tone('#ffedc3','#d9ba82'));
-  road('express',5,['motorway','trunk'],10.7,highway);
+  road('path',13,['track','path','pedestrian','footway','cycleway'],1.6,lit('#f8f3e6','#576486'),true);
+  road('lane',11,['service','minor','unclassified','living_street','residential'],4.9,streetScale(lit('#b8bdc1','#40547b'),lit('#a2acb4','#495575')));
+  road('secondary',8.25,['secondary','tertiary'],6.7,streetScale(lit('#a1abb3','#85676a'),lit('#a2acb4','#525873')));
+  road('primary',6.4,['primary'],8.2,streetScale(lit('#999fa9','#986e60'),lit('#9da7b0','#5e5b6d')));
+  road('express',5,['motorway','trunk'],10.7,streetScale(lit('#919ba6','#b67f60'),lit('#99a3ad','#685f6b')));
   const art=['museum','gallery','theatre','arts_centre','library','cinema'];
   const trees=['garden','park','zoo','national_park','nature_reserve','playground'];
   const rail=['railway','station','bus_station','airport'];
@@ -129,25 +165,26 @@ function planetLayers():LayerSpecification[] {
   const play=['stadium','sports_centre','golf_course'];
   const places=['attraction','monument','historic','castle','viewpoint','university','town_hall'];
   const floor:Expr=['coalesce',['get','render_height'],7];
-  return [...ground,...edges,...streets,
+  const layers:LayerSpecification[]=[...ground,...edges,...streets,
     {id:'bk-ferry',type:'line',...base('transportation'),minzoom:10,filter:types('ferry'),
-      paint:{'line-dasharray':[3,3],'line-width':1.65,'line-opacity':.76,'line-color':tone('#218bb9','#4c94cc')}},
+      paint:{'line-dasharray':[3,3],'line-width':1.65,'line-opacity':.76,'line-color':lit('#218bb9','#4c94cc')}},
     {id:'bk-shadow',type:'fill',...base('building'),minzoom:12,
       filter:['!=',['get','hide_3d'],true],
-      paint:{'fill-color':tone('#a09ca7','#070e21'),'fill-translate-anchor':'map',
-        'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2,2.7]],20,['literal',[21,25]]],
+      paint:{'fill-color':lit('#838699','#14254a'),'fill-translate-anchor':'map',
+        'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2.6,3.4]],20,['literal',[21,25]]],
         'fill-opacity':.36}},
     {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
       filter:['!=',['get','hide_3d'],true],
-      paint:{'fill-extrusion-color':['step',floor,tone('#d9d4d0','#2c364f'),11,tone('#e7dbd0','#35405b'),
-        18,tone('#e9e3da','#334465'),27,tone('#dbd6d8','#3e4969'),45,tone('#c9d6dd','#394969'),100,tone('#acc7d9','#395276')],
+      // MapLibre adds ambient light to this material. Match the resulting
+      // roof to the low-rise survey in both themes, independent of height.
+      paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
         'fill-extrusion-height':floor,
         'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
         'fill-extrusion-vertical-gradient':true}},
     {id:'bk-waters',type:'symbol',...base('water_name'),minzoom:6,
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
-      paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':water,'text-halo-width':1}},
+      paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':tone('#58bcdf','#0c347a'),'text-halo-width':1}},
     {id:'bk-poi',type:'symbol',...base('poi'),minzoom:13.4,
       filter:['all',['has','name'],['step',['zoom'],types(...art,...places,...rail,...play),
         15,types(...art,...places,...rail,...play,...trees,'hospital'),17,types(...art,...places,...rail,...play,...trees,'hospital',...food)]],
@@ -156,26 +193,26 @@ function planetLayers():LayerSpecification[] {
         'icon-image':['match',['get','class'],art,'bk-arts',trees,'bk-tree',rail,'bk-rail',
           food,'bk-food',play,'bk-field','hospital','bk-care','bk-star'],'icon-size':.78,'icon-padding':8},
       paint:{...textPaint,'text-halo-width':1.85,'text-color':['match',['get','class'],
-        trees,tone('#246445','#77e0ae'),art,tone('#63418f','#e0ceff'),food,tone('#87401d','#ffd0a3'),
+        trees,tone(...labelInk.park),art,tone('#63418f','#e0ceff'),food,tone('#87401d','#ffd0a3'),
         rail,tone('#124885','#b5deff'),tone('#65365b','#ffe0ee')]}},
-    {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:12.07,
+    {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:13,
       filter:['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
         14,types('motorway','trunk','primary','secondary','tertiary'),
-        15,['!',types('path','service','transit','rail','ferry','track')]]],
+        16,['!',types('path','service','transit','rail','ferry','track')]]],
       layout:{'text-field':['get','name'],'text-font':bold,
         'text-size':['interpolate',['linear'],['zoom'],12,10.8,14,11.6,16,13.1,18,15.5,20,17.1],
         'text-letter-spacing':.012,'text-keep-upright':true,'text-pitch-alignment':'viewport',
         'text-max-angle':22,'symbol-placement':'line',
         'symbol-sort-key':['match',['get','class'],['motorway','trunk'],0,['primary','secondary'],1,'tertiary',2,3],
         'symbol-spacing':['interpolate',['linear'],['zoom'],12,445,16,301,19,284],'text-padding':7},
-      paint:{...textPaint,'text-color':tone('#495669','#edf3ff'),'text-halo-width':1.4,
-        'text-opacity':['interpolate',['linear'],['zoom'],12,0,13.2,.93,
-          14,['case',types('tertiary'),0,.94],15,['case',types('motorway','trunk','primary','secondary','tertiary'),.96,0],16.05,1]}},
+      paint:{...textPaint,'text-color':tone(...labelInk.road),'text-halo-color':tone(...labelInk.roadHalo),'text-halo-width':1.25,
+        'text-opacity':.96}},
     {id:'bk-district-names',type:'symbol',...base('place'),minzoom:9,maxzoom:16,
       filter:types('suburb','neighbourhood','quarter','island'),
-      layout:{'text-field':['upcase',key],'text-font':typeface,'text-letter-spacing':.095,'text-size':11.5,
+      layout:{'text-field':['upcase',key],'text-font':bold,'text-letter-spacing':.14,
+        'text-size':['interpolate',['linear'],['zoom'],11,11,15,14],
         'symbol-sort-key':rank,'text-max-width':12,'text-padding':30},
-      paint:{...textPaint,'text-color':tone('#656479','#b2b9d3'),'text-halo-width':1.3}},
+      paint:{...textPaint,'text-color':tone(...labelInk.district),'text-opacity':.85,'text-halo-width':1.4}},
     {id:'bk-towns',type:'symbol',...base('place'),minzoom:5.3,maxzoom:14.4,
       filter:['step',['zoom'],types('state','country'),7.45,types('state','town'),10,types('town','village','hamlet')],
       layout:{'text-field':key,'text-font':typeface,'text-size':['match',['get','class'],'town',13.4,'state',14,12],
@@ -185,8 +222,23 @@ function planetLayers():LayerSpecification[] {
         'text-size':['interpolate',['linear'],['zoom'],5,['case',['<=',rank,2],16,13],10,
           ['case',['<=',rank,2],23,16],13,['case',['<=',rank,2],25,17]],
         'text-letter-spacing':.01,'text-padding':15,'symbol-sort-key':rank},
-      paint:{...textPaint,'text-halo-width':2}}
+      paint:{...textPaint,'text-halo-width':2}},
+    // Native placement runs from the top down. Reserve the local canvas
+    // labels first, without drawing a second copy of them.
+    {id:space,type:'symbol',source:space,layout:{
+      'text-field':['get','text'],'text-font':bold,'text-size':['get','size'],'text-rotate':['get','angle'],
+      'text-max-width':0,'text-padding':5,'text-allow-overlap':true
+    },paint:{'text-opacity':0}}
   ];
+  // These colors already have an animation. A second transition would
+  // lag behind the 3D layer, even on an instant theme change.
+  for(const entry of layers){
+    if(entry.type==='fill'||entry.type==='line'||entry.type==='fill-extrusion')
+      entry.paint={...entry.paint,[entry.type+'-color-transition']:{duration:0}};
+    if(entry.type==='symbol')
+      entry.paint={...entry.paint,'text-color-transition':{duration:0},'text-halo-color-transition':{duration:0}};
+  }
+  return layers;
 }
 
 // A coarse test avoids downloading the index elsewhere. The exact sparse
@@ -199,9 +251,31 @@ function nearUS(map:Host){
 }
 
 const coverId='bk-land-cover';
+
+// At steep pitch the apparent area of a ground tile falls as distance³.
+// Keep the host's adaptive detail beyond the neighborhoods in focus.
+const buildingZoom:CalculateTileZoomFunction=(zoom,along,height,center)=>{
+  const distance=Math.hypot(along,height);
+  const detail=zoom-1.5*Math.log2(Math.max(1,distance/center));
+  // The zoom passed here includes the extra level of the half-size source.
+  // Its companion street grid must stay below z13 to avoid duplicate roofs.
+  if(zoom<12.5)return detail;
+  // A z12 tile has streets but no roofs. Keep the first eight z13 tile
+  // widths in Mercator units, extending to cover the center on big screens.
+  if(distance>Math.max(1.8*center,8/2**13))return detail;
+  // Don't flatten towers at the center when z14 heights are available.
+  return Math.max(zoom>=14&&distance<=1.3*center?14:13,detail);
+};
 /** Only the stock style is managed. Nothing mutates a caller's style. */
 export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string,cover?:string) {
   const layers=planetLayers();
+  // The bundled GPU renderer can tint shaded walls separately. Balance
+  // cool ambient light with the sun so upward-facing roofs stay neutral.
+  // The WebGL host uses one light for both, set in worldStyle.
+  if(layer.backend==='webgpu')map.setLight({
+    anchor:'map',position:[1.3,308,39],color:'#ffe6ad',intensity:.38,
+    'ambient-color':'#d6e3ff','ambient-intensity':.74
+  });
   let live=false,scheduled=false,started=false,earlyBlocks=false;
   let retireTimer=0,edgeTimer=0,deadline=0;
   const show=(id:string,visible:boolean)=>{
@@ -215,6 +289,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     const vectors=map.getSource(planet),zoom=map.getZoom();
     if(!vectors)return;
     vectors.roundZoom=zoom>=12.5&&zoom<13;
+    vectors.calculateTileZoom=zoom>=12?buildingZoom:undefined;
     // At 12–12.5 only the buildings need a finer grid. Isolate the
     // half-size tiles so they can't change line widths or label spacing.
     const early=live&&zoom>=12&&zoom<12.5;
@@ -222,7 +297,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     earlyBlocks=early;
     if(early&&!map.getSource(blocks)){
       map.addSource(blocks,{type:'vector',url:source,minzoom:13,maxzoom:13});
-      map.getSource(blocks)!.tileSize=256;
+      const grid=map.getSource(blocks)!;
+      grid.tileSize=256;
+      grid.calculateTileZoom=buildingZoom;
     }
     for(const entry of layers){
       if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building')continue;
@@ -246,14 +323,21 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       // National parks include deserts and bare rock. Their green boundary
       // fill stays underneath real cover, with water and roads on top.
       const before=['bk-river',layer.id+'-ink-start',layer.id].find(id=>map.getLayer(id));
-      const night:Expr=['==',['global-state','bk-night'],true];
+      // Match WorldCover's tree green (#89c180) to the lit canopy
+      // on each side. Nearby trees cast deeper shadows. At dusk the
+      // ground warms and loses saturation before the night blue arrives.
       map.addLayer({id:coverId,type:'raster',source:coverId,minzoom:5,
         layout:{visibility:live?'visible':'none'},
         paint:{
           'raster-fade-duration':180,
           'raster-opacity':['interpolate',['linear'],['zoom'],5,0,6.5,.78,10,.92],
-          'raster-brightness-max':['case',night,.34,1],
-          'raster-hue-rotate':['case',night,44,0]
+          'raster-brightness-max':['interpolate',['linear'],['zoom'],
+            13,lightScale(1,1,.86,.61,.4),14.5,lightScale(.89,.93,.79,.57,.38)],
+          'raster-hue-rotate':lightScale(0,-20,-12,60,72),
+          'raster-saturation':lightScale(0,-.26,-.52,-.36,.53),
+          'raster-brightness-max-transition':{duration:0},
+          'raster-hue-rotate-transition':{duration:0},
+          'raster-saturation-transition':{duration:0}
         }},before);
     }).catch(error=>{
       retryAt=performance.now()+30000;
@@ -278,7 +362,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     // A long pan along the same border gets detail within one second.
     if(need&&!settled&&layer.city&&map.getZoom()>=11.7){
       const region=layer.catalog?.cities.find(r=>r.id===layer.city);
-      if(region&&survey(map,[region],1/16)?.full){
+      // The wider blend reaches farther into the viewport than the
+      // catalog cut itself. Delay only a fringe around the central 75%.
+      if(region&&survey(map,[region],1/8)?.full){
         const now=performance.now();
         deadline||=now+1000;
         if(now<deadline){
@@ -312,11 +398,15 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     if(need&&source&&!map.getSource(planet)){
       addSigns(map);
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
+      map.addSource(space,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      // Only the ground passes through the survey mask. Keep every
+      // glyph above it and preserve the order of caller-owned layers.
       const start=layer.id+'-ink-start';
+      const order=map.getLayersOrder(),above=order[order.indexOf(layer.id)+1];
       let before=map.getLayer(start)?start:layer.id;
       for(const entry of layers){
         if(entry.id==='bk-houses')before=layer.id;
-        map.addLayer(entry,before);
+        map.addLayer(entry,entry.type==='symbol'?above:before);
         if(entry.type==='symbol'&&!labels)show(entry.id,false);
       }
     } else {
@@ -332,9 +422,40 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     for(const id of ['bk-countries','bk-cities'])show(id,labels);
     for(const entry of layers)if(entry.type==='symbol')show(entry.id,live&&labels);
   };
-  const recolor=()=>{
+  // The ground anchors travel with the map. Only send a new layout
+  // when names change, rotate or resize, never for each frame of a fade.
+  let previous:TiltshiftLayer['captions']|undefined,signature='';
+  const reserve=()=>{
+    if(!live||!source)return;
+    const list=layer.captions;
+    if(list===previous)return;
+    previous=list;
+    const visible=list.filter(p=>p.opacity>.15);
+    const next=visible.map(p=>p.key+' '+Math.round(p.angle*9)+' '+Math.round(p.size)).join('/');
+    if(next===signature)return;
+    signature=next;
+    map.getSource<GeoJSONSource>(space)?.setData({type:'FeatureCollection',features:visible.map(p=>({
+      type:'Feature',geometry:{type:'Point',coordinates:map.unproject([p.x,p.y]).toArray()},
+      properties:{text:p.text,size:p.size+1,angle:p.angle*180/Math.PI}
+    }))});
+  };
+  map.on('render',reserve);
+  let frame=0;
+  const recolor=(event:Event)=>{
     if(!map.getLayer('bk-sea'))return;
-    map.setGlobalStateProperty('bk-night',layer.getTheme()==='night');
+    cancelAnimationFrame(frame);
+    const from=Number(map.getGlobalState()['bk-light']),to=+(layer.getTheme()==='night');
+    const start=performance.now(),duration=(event as CustomEvent<number>).detail;
+    const step=()=>{
+      const t=duration>0&&live&&from!==to?Math.min(1,(performance.now()-start)/duration):1;
+      const light=mix(from,to,ease(t));
+      map.setGlobalStateProperty('bk-light',light);
+      // Swap both sets of letters and halos with the canvas label atlas.
+      const dark=darkLabels(light);
+      if(map.getGlobalState()['bk-night']!==dark)map.setGlobalStateProperty('bk-night',dark);
+      if(t<1)frame=requestAnimationFrame(step);
+    };
+    step();
     map.setSky(sky(layer.getTheme()));
     map.getSource<RasterTileSource>(relief)?.setTiles([reliefURL(tiles,layer.getTheme())]);
   };
@@ -347,7 +468,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     request?.abort();
     clearTimeout(edgeTimer);
     clearTimeout(retireTimer);
+    cancelAnimationFrame(frame);
     map.off('move',queue);
+    map.off('render',reserve);
     map.off('zoom',detail);
     layer.removeEventListener('coverage',queue);
     layer.removeEventListener('labels',names);
