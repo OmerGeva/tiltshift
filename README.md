@@ -7,7 +7,7 @@ npm ci
 npm start
 ```
 
-Open [the map](http://localhost:4827/) or [try the drive](http://localhost:4827/navigation.html?play). To use the SDK, give the container a height, include MapLibre's CSS and serve the `tiles` folder.
+Open [the map](http://localhost:4827/map) or [try the drive](http://localhost:4827/navigation.html?play). To use the SDK, give the container a height, include MapLibre's CSS and serve the `tiles` folder.
 
 ```js
 import { createMap } from 'boroughkit'

@@ -72,7 +72,7 @@ await session(async(browser,_origin,family)=>{
       await page.close();
     },
     async 'an early city wins over an early zoom'(){
-      const g=gate(library),{page,errors}=await open('/?city=boston&local',g.on);
+      const g=gate(library),{page,errors}=await open('/map?city=boston&local',g.on);
       await page.locator('#status').waitFor({state:'hidden'});
       await page.locator('#city').selectOption('new-york');
       await page.locator('#plus').click();
@@ -249,7 +249,7 @@ await session(async(browser,_origin,family)=>{
         window.asked=0;
         navigator.geolocation.watchPosition=()=>++window.asked;
       });
-      await page.goto(site+'/?city=boston&local');
+      await page.goto(site+'/map?city=boston&local');
       await page.locator('#status').waitFor({state:'hidden'});
       await page.locator('#locate').click();
       g.go();

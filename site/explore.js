@@ -204,7 +204,7 @@ function failed(error){
   status.hidden=false
   status.replaceChildren('Unable to open this view. ')
   const link=document.createElement('a')
-  link.href='/';link.textContent='Reset map'
+  link.href='/map';link.textContent='Reset map'
   status.append(link)
 }
 start().catch(failed)

@@ -33,7 +33,7 @@
 <main id="scene" aria-label="Architectural study of Edge in Hudson Yards"></main>
 <div id="loading" role="status">Edge · New York</div>
 <header class="bar">
-<a class="glass" href="./?place=edge&city=new-york"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hudson Yards</a>
+<a class="glass" href="/map?place=edge&city=new-york"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hudson Yards</a>
 <button class="glass" id="light" aria-label="Night view" aria-pressed="false">
 <svg id="moon" viewBox="0 0 24 24"><path d="M20.7 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.7 14Z"/></svg>
 <svg id="sunlight" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
@@ -65,7 +65,7 @@ function show(i){
   map.lookAt({eye,target,fieldOfView,datum:'city',visibility:4400}).setLight(night?.974:v.night,{sun:v.sun})
   url.searchParams.set('view',v.id)
   url.searchParams.set('theme',night?'night':'day')
-  document.querySelector('header a').href='./?city=new-york&place=edge&theme='+(night?'night':'day')
+  document.querySelector('header a').href='/map?city=new-york&place=edge&theme='+(night?'night':'day')
   if(location.href!==url.href)history.replaceState(null,'',url)
 }
 get('prev').onclick=()=>show(index-1)

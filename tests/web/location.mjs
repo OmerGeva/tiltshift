@@ -13,7 +13,7 @@ await session(async(browser,origin,family)=>{
     }})
     Object.defineProperty(navigator,'permissions',{configurable:true,value:{query:async()=>({state:'prompt'})}})
   })
-  await page.goto((process.env.ORIGIN||origin)+'/?local&place=flatiron')
+  await page.goto((process.env.ORIGIN||origin)+'/map?local&place=flatiron')
   const settle=async()=>{
     await page.waitForFunction(()=>window.map?.borough?.city&&!map.isMoving())
     await page.evaluate(()=>map.borough.whenIdle())

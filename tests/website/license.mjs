@@ -71,7 +71,7 @@ await writeFile(out+'buildings.json',JSON.stringify(buildings.map(({order,...b})
 await writeFile(out+'datasets.json',JSON.stringify(datasets)+'\n');
 
 const home=await readFile('site/home/index.html','utf8');
-const header=home.slice(home.indexOf('<a class="skip"'),home.indexOf('<main')).replaceAll('href="#','href="/home/#').replace('href="/home/#content"','href="#content"').replace('href="/home/license/"','href="/home/license/" aria-current="page"');
+const header=home.slice(home.indexOf('<a class="skip"'),home.indexOf('<main')).replaceAll('href="#','href="/#').replace('href="/#content"','href="#content"').replace('href="/home/license/"','href="/home/license/" aria-current="page"');
 const footer=home.slice(home.indexOf('<footer>'),home.indexOf('</footer>')+9);
 const mit=(await readFile('LICENSE','utf8')).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const software=[

@@ -15,9 +15,9 @@ await session(async(browser,_origin,family)=>{
   await once(app,'listening');
   const site='http://127.0.0.1:'+app.address().port;
   try{
-    for(const [url,city] of [['/','new-york'],['/speed.html','new-york'],['/?city=boston','boston'],
-      ['/?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york'],
-      ['/?city=boston&view=-73.9712,40.7736,16.65','boston'],
+    for(const [url,city] of [['/map','new-york'],['/speed.html','new-york'],['/map?city=boston','boston'],
+      ['/map?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york'],
+      ['/map?city=boston&view=-73.9712,40.7736,16.65','boston'],
       ['/world.html?view=-71.0589,42.3601,16,50,0,0','boston'],['/world.html?place=flatiron','new-york']]){
       paths.length=0;
       const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
@@ -47,7 +47,7 @@ await session(async(browser,_origin,family)=>{
         return send(path,init);
       };
     });
-    await page.goto(site+'/?local=1');
+    await page.goto(site+'/map?local=1');
     await page.waitForFunction(()=>window.held&&window.map?.borough?.covered);
     assert.equal(await page.evaluate(()=>window.catalogReads),2);
     await page.evaluate(()=>{map.jumpTo({center:[-71.0589,42.3601],zoom:16});});

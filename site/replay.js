@@ -18,7 +18,7 @@ function colors(){
   const back=new URLSearchParams(p.get('back')||'city=new-york&place=flatiron')
   if(night)back.set('theme','night')
   else back.delete('theme')
-  document.querySelector('.back').href='/?'+back
+  document.querySelector('.back').href='/map?'+back
 }
 colors()
 

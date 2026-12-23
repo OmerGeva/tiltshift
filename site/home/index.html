@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#99c9f2">
 <link rel="icon" href="/mark.svg">
 <script>
+  // The map used to open here. Send its shared links on.
+  if(/[?&](city|place|view|local)\b/.test(location.search))location.replace('/map'+location.search+location.hash)
   // Settle the theme before the first paint.
   let saved
   try{saved=localStorage.getItem('bk-theme')}catch{}
@@ -28,7 +30,7 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/home/">Tiltshift</a>
+  <a class="brand" href="/">Tiltshift</a>
   <nav aria-label="Main">
     <a href="/home/license/">Buildings</a>
     <a href="https://github.com/sridvijay/boroughkit">GitHub</a>
@@ -46,7 +48,7 @@
     <h1>The world in&nbsp;miniature</h1>
     <p class="lead">An open source 3D map for the web, from orbit down to the&nbsp;street.</p>
     <div class="actions">
-      <a class="button" href="/" data-map>Open the map</a>
+      <a class="button" href="/map" data-map>Open the map</a>
       <a class="button quiet" href="#code">See the code</a>
     </div>
   </div>
@@ -69,10 +71,10 @@
     <p><a href="/home/license/">See every building</a></p>
   </div>
   <div class="gallery" id="gallery">
-    <a class="tall" href="/?city=new-york&amp;place=chrysler"><span><img src="/home/stills/chrysler-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Chrysler Building</b></a>
-    <a href="/?city=boston&amp;place=fenway-park"><span><img src="/home/stills/fenway-park-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>Fenway Park</b></a>
-    <a class="tall" href="/?city=new-york&amp;place=empire-state"><span><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Empire State Building</b></a>
-    <a href="/?city=new-york&amp;place=oculus"><span><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>The Oculus</b></a>
+    <a class="tall" href="/map?city=new-york&amp;place=chrysler"><span><img src="/home/stills/chrysler-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Chrysler Building</b></a>
+    <a href="/map?city=boston&amp;place=fenway-park"><span><img src="/home/stills/fenway-park-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>Fenway Park</b></a>
+    <a class="tall" href="/map?city=new-york&amp;place=empire-state"><span><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Empire State Building</b></a>
+    <a href="/map?city=new-york&amp;place=oculus"><span><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>The Oculus</b></a>
   </div>
 </section>
 
@@ -121,7 +123,7 @@
 </main>
 
 <footer>
-  <a class="brand" href="/home/">Tiltshift</a>
+  <a class="brand" href="/">Tiltshift</a>
   <nav aria-label="Footer">
     <a href="/home/license/">Buildings</a>
     <a href="/home/license/?view=data">Data sources</a>

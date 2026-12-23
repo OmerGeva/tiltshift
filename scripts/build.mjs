@@ -25,6 +25,8 @@ await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',exte
   define:{__WORKER__:JSON.stringify(code)},banner});
 await cp('dist/mesh.bin','dist/instant/mesh.bin');
 await cp('site','dist',{recursive:true});
+// The landing page is the front page. The map is at /map.
+await cp('site/home/index.html','dist/index.html');
 // The small route entry must work without a map library or a worker.
 await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
 // Only the demo includes the Fifth Avenue sample geography.
