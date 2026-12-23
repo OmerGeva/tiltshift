@@ -1,7 +1,7 @@
 import type {ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {addSigns} from './signs';
-import {rootURL} from './catalog';
+import {rootURL,survey} from './catalog';
 import type {BoroughLayer} from './layer';
 import type {Theme} from './types';
 
@@ -40,7 +40,9 @@ export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
       attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
     layers:[
       {id:'bk-sea',type:'background',paint:{'background-color':['interpolate',['linear'],['zoom'],4.8,water,5.9,land]}},
-      {id:'bk-land',type:'fill',source:earth,filter:kind('land'),paint:{'fill-color':land,'fill-antialias':false}},
+      // Above the globe transition the background already uses land.
+      // Retire the last Earth tiles with the borders at city scales.
+      {id:'bk-land',type:'fill',source:earth,maxzoom:6.5,filter:kind('land'),paint:{'fill-color':land,'fill-antialias':false}},
       {id:'bk-lakes',type:'fill',source:earth,maxzoom:5.9,filter:kind('lake'),paint:{'fill-color':water}},
       {id:relief,type:'raster',source:relief,maxzoom:6.1,
         paint:{'raster-fade-duration':150,'raster-opacity':['interpolate',['linear'],['zoom'],4.83,1,6,0]}},
@@ -189,23 +191,48 @@ function planetLayers():LayerSpecification[] {
 export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=true,tiles?:string) {
   const layers=planetLayers();
   let live=false,scheduled=false,started=false;
-  let retireTimer=0;
+  let retireTimer=0,edgeTimer=0,deadline=0;
   const show=(id:string,visible:boolean)=>{
     if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
   };
-  const sync=()=>{
+  const sync=(settled=false)=>{
     scheduled=false;
+    if(edgeTimer){clearTimeout(edgeTimer);edgeTimer=0;}
     if(!map.getLayer(layer.id))return;
     const need=!!source&&!layer.covered&&map.getZoom()>=4.55;
     if(need&&retireTimer){clearTimeout(retireTimer);retireTimer=0;}
+    if(!need)deadline=0;
     if(need===live)return;
+    // At steep pitches a few pixels along the horizon can pass in and
+    // out of coverage in a single swipe. Keep the bundled map underneath.
+    // Start vectors immediately if the opening reaches the inner viewport,
+    // or after a short quiet period even if the finger is still down.
+    // A long pan along the same border gets detail within one second.
+    if(need&&!settled&&layer.city&&map.getZoom()>=11.7){
+      const region=layer.catalog?.cities.find(r=>r.id===layer.city);
+      if(region&&survey(map,[region],1/16)?.full){
+        const now=performance.now();
+        deadline||=now+1000;
+        if(now<deadline){
+          edgeTimer=window.setTimeout(()=>sync(true),Math.min(150,deadline-now));
+          return;
+        }
+      }
+    }
+    deadline=0;
     // Keep the same style and decoded vectors on a brief reversal.
-    // Restyle at rest, after the local city completely covers the host.
+    // Once local ground covers the screen, a long swipe should no
+    // longer keep the hidden world downloading in the background.
     if(!need){
       if(!retireTimer)retireTimer=window.setTimeout(()=>{
         retireTimer=0;
         if(!map.getLayer(layer.id)||(!layer.covered&&map.getZoom()>=4.55))return;
-        if(map.isMoving()){queue();return;}
+        if(layer.covered){
+          // Coverage describes the survey footprint. It can become true
+          // while the first local image is still on the wire.
+          const {groundTiles,overview,pending}=layer.getStats();
+          if(!groundTiles&&!overview){if(pending)queue();return;}
+        }else if(map.isMoving()){queue();return;}
         live=false;
         for(const entry of layers)show(entry.id,false);
       },800);
@@ -243,6 +270,7 @@ export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=
   layer.addEventListener('theme',recolor);
   map.on('move',queue);
   map.on('remove',()=>{
+    clearTimeout(edgeTimer);
     clearTimeout(retireTimer);
     map.off('move',queue);
     layer.removeEventListener('coverage',queue);

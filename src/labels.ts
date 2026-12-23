@@ -4,16 +4,20 @@ import type {Label} from './mesh';
 import {groundAt} from './terrain';
 import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
-import {face,ramp,roadType,street,upright} from './labels/type';
+import {face,ramp,roadStart,roadType,street,upright} from './labels/type';
+import {LabelAtlas} from './labels/atlas';
 import {overlaps,type Box} from './labels/collision';
 
 interface Caption extends Label {z?:number; id?:string}
 interface Placement extends Box {
-  key:string; anchor:Caption; text:string; size:number; angle:number;
+  key:string; anchor:Caption; text:string; inkWidth:number; size:number; angle:number;
   opacity:number; alpha:number; repeat:number; score:number;
 }
-interface Metric {width:number; text:string}
+interface Metric {width:number; inkWidth:number; text:string}
 
+const labelLimit=(c:Camera)=>clamp(Math.ceil(c.width*c.height/15300),10,86);
+
+const maxPerspective=1.6;
 const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':'-.12px';
 const keyFor=(a:Caption)=>a.id??(a.role+' '+a.text+' '+Math.round(a.x/6)+' '+Math.round(a.y/6));
 
@@ -30,6 +34,7 @@ export class Labels {
   private ctx:CanvasRenderingContext2D;
   private active=new Map<string,Placement>();
   private metrics=new Map<string,Metric>();
+  private atlas=new LabelAtlas();
   private city='';
   private last=0;
   private animation=0;
@@ -51,6 +56,7 @@ export class Labels {
     cancelAnimationFrame(this.animation);this.animation=0;
     if(this.active.size)this.erase();
     this.active.clear();
+    this.atlas.clear();
   }
   private measure(a:Caption) {
     const key=a.role+' '+a.text;
@@ -59,7 +65,13 @@ export class Labels {
       const text=a.role===0?street(a.text,this.city):a.role===2?a.text.toUpperCase():a.text;
       this.ctx.font=face(a.role);
       this.ctx.letterSpacing=spacing(a.role);
-      cached={text,width:this.ctx.measureText(text).width};
+      this.ctx.textAlign='center';this.ctx.textBaseline='middle';
+      const m=this.ctx.measureText(text);
+      // Some scripts extend outside the advance or far above the baseline.
+      // Give them space or use the original full-canvas text painter.
+      const inkWidth=Math.max(m.actualBoundingBoxAscent,m.actualBoundingBoxDescent)>13?Infinity:
+        Math.max(m.width,2*m.actualBoundingBoxLeft,2*m.actualBoundingBoxRight);
+      cached={text,width:m.width,inkWidth};
       if(this.metrics.size>1600)this.metrics.clear();
       this.metrics.set(key,cached);
     }
@@ -72,7 +84,7 @@ export class Labels {
     if(!Number.isFinite(x)||x<0||screenY<0||x>c.width||screenY>c.height+25)return;
     const y=screenY-(a.id?24:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
-    const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,1.6));
+    const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
     const key=keyFor(a),last=this.active.get(key);
     let opacity=1,size=14,angle=0,repeat=720;
     if(road){
@@ -94,7 +106,7 @@ export class Labels {
       opacity=ramp(a.rank<430?12.42:10.8,a.rank<430?13.8:12,zoom)*(1-ramp(1.2,2.34,depth/c.distance));
     }
     if(opacity<.006)return;
-    const {text,width}=this.measure(a);
+    const {text,width,inkWidth}=this.measure(a);
     const w=width*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
     const padX=Math.abs(w*cos)+Math.abs(h*sin),padY=Math.abs(w*sin)+Math.abs(h*cos);
@@ -103,7 +115,7 @@ export class Labels {
     if(opacity<.006)return;
     const distance=Math.hypot((x/c.width-.5),y/c.height-.5);
     const score=a.rank-distance*62+opacity*28+(last&&last.alpha>.02?48:0)-(alternate?12:0);
-    list.push({text,key,anchor:a,x,y,w:w+(road?13:9),h:h+(road?11:8),c:cos,s:sin,size,opacity,
+    list.push({text,inkWidth,key,anchor:a,x,y,w:w+(road?13:9),h:h+(road?11:8),c:cos,s:sin,size,opacity,
       angle,repeat,alpha:last?.alpha??0,score});
   }
   private layout(c:Camera,batches:Batch[]){
@@ -116,7 +128,11 @@ export class Labels {
       this.candidate(c,{id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,
         rank:300+Math.min(260,m.height),text:m.name},candidates);
     }
+    // Even the closest point on the ground has a limited zoom boost.
+    // Reject whole classes of minor roads before sampling the terrain.
+    const maxZoom=c.view.zoom+Math.log2(maxPerspective);
     for(const b of batches)for(const a of b.labels) {
+      if(a.role===0&&maxZoom<=roadStart(a.rank))continue;
       if(b.cover?.replaced(a.x,a.y))continue;
       this.candidate(c,a,candidates);
       if(!a.run||c.view.zoom<16.45)continue;
@@ -128,7 +144,7 @@ export class Labels {
     }
     candidates.sort((a,b)=>b.score-a.score);
     const used:Placement[]=[];
-    const cap=clamp(Math.ceil(c.width*c.height/15300),10,86);
+    const cap=labelLimit(c);
     for(const p of candidates){
       if(used.length>=cap)break;
       if(used.some(q=>overlaps(p,q)||(p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<p.repeat)))continue;
@@ -154,7 +170,7 @@ export class Labels {
   draw(c:Camera,batches:Batch[],night:number,opacity:number,settle:()=>void){
     cancelAnimationFrame(this.animation);this.animation=0;
     if(this.city!==c.city.id){
-      this.active.clear();this.metrics.clear();this.city=c.city.id;
+      this.active.clear();this.metrics.clear();this.atlas.clear();this.city=c.city.id;
     }
     const used=this.layout(c,batches);
     const advance=()=>{
@@ -162,7 +178,11 @@ export class Labels {
       if(this.fade(c,used,night,opacity))this.animation=requestAnimationFrame(advance);
       else settle();
     };
-    if(this.fade(c,used,night,opacity))this.animation=requestAnimationFrame(advance);
+    // Give a new map render a chance to replace this fade before it
+    // paints the old pose. Once still, continue at display cadence.
+    if(this.fade(c,used,night,opacity))this.animation=requestAnimationFrame(()=>{
+      this.animation=requestAnimationFrame(advance);
+    });
   }
   private fade(c:Camera,used:Placement[],night:number,opacity:number){
     const now=performance.now();
@@ -193,11 +213,14 @@ export class Labels {
     }
     this.active=next;
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-    for(const p of next.values())this.paint(p,night,opacity);
+    // Choose once per viewport. A wide screen can have more labels than
+    // the small atlas can hold and would evict its own text every frame.
+    const cache=labelLimit(c)<=34;
+    for(const p of next.values())this.paint(p,night,opacity,cache);
     return changing;
   }
-  private paint(p:Placement,night:number,opacity:number){
-    const ctx=this.ctx,role=p.anchor.role,road=role===0,park=role===1,dark=night>.53;
+  private paint(p:Placement,night:number,opacity:number,cache:boolean){
+    const ctx=this.ctx,role=p.anchor.role,road=role===0,dark=night>.53;
     ctx.save();
     ctx.globalAlpha=p.alpha*opacity*(road?.96:role===2?.85:1);
     ctx.translate(p.x,p.y);ctx.rotate(p.angle);
@@ -208,12 +231,20 @@ export class Labels {
       ctx.beginPath();ctx.arc(0,15,3.35,0,Math.PI*2);ctx.fill();ctx.stroke();
     }
     ctx.scale(p.size/16,p.size/16);
+    // Only the ink is reused. Position, perspective, opacity, collision
+    // and occlusion are evaluated against the current frame.
+    if(!cache||!this.atlas.draw(ctx,(dark?'d':'l')+role+p.text,p.inkWidth,t=>this.text(t,p,dark)))
+      this.text(ctx,p,dark);
+    ctx.restore();
+  }
+  private text(ctx:CanvasRenderingContext2D,p:Placement,dark:boolean){
+    const role=p.anchor.role,road=role===0,park=role===1;
     ctx.font=face(role);ctx.letterSpacing=spacing(role);
     ctx.strokeStyle=road?(dark?'#101c37ea':'#445268cb'):dark?'#101b37eb':'#fffffff3';
     ctx.lineWidth=road?2.4:3.4;
     ctx.fillStyle=road?(dark?'#eef3ff':'#fff'):park?(dark?'#acf5cf':'#1b693e'):
       dark?'#fff5e6':role===2?'#445371':'#23344b';
     ctx.strokeText(p.text,0,0);
-    ctx.fillText(p.text,0,0);ctx.restore();
+    ctx.fillText(p.text,0,0);
   }
 }
