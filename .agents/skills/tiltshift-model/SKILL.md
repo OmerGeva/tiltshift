@@ -27,6 +27,19 @@ This creates a draft recipe and **one singular `source.json` beside it**. Use `-
 - For every factual or visual reference record the URL, the specific facts checked, `kind: reference` and `terms: reference-only`. Draw original geometry. Do not import or trace protected plans, photos, textures, logos, meshes or artwork. Keep proprietary, share-alike, noncommercial and uncertain data out of these packs, including copied map coordinates and way IDs. Independent verification does not clear geometry derived from a restricted input. Rebuild it from permitted measurements.
 - Complete `origin`, `checked` and `description` with the real basis, date and estimates. Use `survey` for a real site. MIT covers the original contribution. Preserve the actual upstream terms. Read [the object guide](../../../docs/objects.md) for examples, masks and materials. A passing check verifies the record, leaving rights review to a person. Read contributed Python and imports before executing them.
 
+## Buildings, photos and artwork
+
+This is how the project chooses to work. It accepts some risk and is not legal clearance.
+
+- **Buildings of any age can be modelled**, including recent landmarks. Do not hold a model back, or ask for an owner's permission first, only because the building is new or well known.
+- **Make our own rendering.** It gets the point across in the map's style and need not be photorealistic. Use simple shapes and only as much detail as recognition needs.
+- **Public photos are for understanding.** Count floors and bays, note materials, colours and roof features, and judge proportions by eye. A public photo is still copyrighted: do not trace it, use it as a texture or convert it into geometry. Do not model from a service whose terms forbid it, such as Google Maps or Street View.
+- **No logos or sign lettering.** Use real names only to label the place.
+- **Sculpture and public art are different.** Simplifying does not clear them. Model one only if it was published before 1931 or you have permission.
+- **If an owner objects**, remove the model from releases while the maintainers look into it.
+
+The data rules below still apply to every coordinate, outline and height.
+
 ## Model in metres
 
 - Put `PLACE` and `build(m)` in `model.py`. +X east, +Y north, +Z up from local ground. `angle` turns the whole object counterclockwise in degrees. Individual box angles take radians.
