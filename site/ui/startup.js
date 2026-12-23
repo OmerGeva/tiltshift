@@ -25,7 +25,7 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
     const home=first?.[id]
     if(home&&!view&&(!place||home.id===place)&&innerWidth>=360&&innerHeight>=600){
       start(windows[id][0].core)
-      for(const file of home.files)start(root+file)
+      for(const file of home.files)start(file)
     }
   }
   let redirected=false
