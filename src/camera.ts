@@ -11,6 +11,11 @@ export const dot = (a: Vec3, b: Vec3) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 /** A host map can supply its own lens, padding and local mercator scale. */
 export interface Framing {focal:number; offset:Point; scale:Point}
 const groundScale=(city:CityManifest)=>40075016.68558*Math.cos(city.origin[1]*rad)/512;
+/** MapLibre's scale at this latitude, relative to the city's own frame. */
+export function mercator(city:CityManifest,latitude:number):Point {
+  const scale=40075016.68558*Math.cos(city.origin[1]*rad)/360;
+  return [scale/city.scale[0],scale/Math.cos(latitude*rad)/city.scale[1]];
+}
 const shotFocal=(shot:Shot,height:number)=>.5*height/Math.tan((shot.fieldOfView??35)*rad*.5);
 
 export function toLocal(city: CityManifest, ll: LngLat): Point {

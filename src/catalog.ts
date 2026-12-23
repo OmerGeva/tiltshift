@@ -1,6 +1,7 @@
 import {rad,spin} from './camera';
 import {parseRelief} from './terrain';
 import type {Map as Host} from 'maplibre-gl';
+import type {Stream} from './stream';
 import type {CityManifest,Landmark,LngLat,Point,View} from './types';
 
 export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
@@ -39,22 +40,44 @@ export async function loadCatalog(root?:string,signal?:AbortSignal,initial?:Init
   return doc;
 }
 
-export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean) {
+export interface Loaded {root:string; city:CityManifest; overview?:ArrayBuffer; bytes:number;
+  /** The preview of this city, and the overview that it may still wait for. */
+  from?:Stream; late?:Promise<ArrayBuffer|undefined>; request?:AbortController}
+const handed=new WeakMap<Region,Promise<Loaded>>();
+/** Give the next map that opens this region everything a preview has read. */
+export function handOver(region:Region,data:Promise<Loaded>){data.catch(()=>{});handed.set(region,data);}
+
+export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean):Promise<Loaded> {
+  const ready=handed.get(region);
+  handed.delete(region);
+  const data=await ready?.catch(()=>undefined);
+  if(data)return data;
+  const {overview,...parts}=openRegion(base,region,signal,terrain,streetDetail);
+  const [{city,bytes},atlas]=await Promise.all([parts.city,overview()]);
+  return {root:parts.root,city,overview:atlas,bytes};
+}
+
+/** The overview is a fallback for missing tiles. Read it when it suits. */
+export function openRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean) {
   const root=base+region.id+'/';
   const files=arrivals.get(region);
   if(files)arrivals.delete(region);
   const binary=async(file?:string)=>file?(await get(root+file,signal,files)).arrayBuffer():undefined;
-  const [city,overview,heights]:[CityManifest,ArrayBuffer|undefined,ArrayBuffer|undefined]=await Promise.all([
-    get(root+'city.json',signal,files).then(r=>r.json()),binary(region.overview),binary(terrain?region.terrain:undefined)
-  ]);
-  if(city.version!==1||city.id!==region.id)throw Error('Unsupported city manifest');
-  if(heights){
-    const raw=new Uint8Array(heights)[0]===31?
-      await new Response(new Blob([heights]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():heights;
-    city.relief=parseRelief(raw);
+  const manifest=get(root+'city.json',signal,files).then(r=>r.json()) as Promise<CityManifest>;
+  return {root,manifest,city:read(),overview:()=>binary(region.overview)};
+  async function read(){
+    const [city,heights]:[CityManifest,ArrayBuffer|undefined]=await Promise.all([
+      manifest,binary(terrain?region.terrain:undefined)
+    ]);
+    if(city.version!==1||city.id!==region.id)throw Error('Unsupported city manifest');
+    if(heights){
+      const raw=new Uint8Array(heights)[0]===31?
+        await new Response(new Blob([heights]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():heights;
+      city.relief=parseRelief(raw);
+    }
+    if(!streetDetail)city.pavement=undefined;
+    return {city,bytes:heights?.byteLength??0};
   }
-  if(!streetDetail)city.pavement=undefined;
-  return {root,city,overview,bytes:heights?.byteLength??0};
 }
 
 const fields=new WeakMap<Region,Uint8Array<ArrayBuffer>>();

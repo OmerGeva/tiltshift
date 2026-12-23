@@ -1,7 +1,5 @@
-import {AttributionControl} from 'maplibre-gl'
-import {createMap,loadCatalog} from './map.js'
+import {createMap,loadCatalog} from './instant/instant.js'
 import {initialCatalog} from './ui/startup.js'
-import {addLocation} from './ui/location.js'
 
 const $=id=>document.getElementById(id)
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
@@ -72,12 +70,20 @@ async function start(){
   }
   populate(selected)
   const {altitude,...view}=viewpoint
-  const map=window.map=await createMap({
+  // The city can be dragged before the rest of the page is ready.
+  let touched=false
+  const drag=new AbortController()
+  for(const type of ['pointerdown','wheel','keydown'])
+    $('map').addEventListener(type,()=>{touched=true},{capture:true,passive:true,signal:drag.signal})
+  const map=await createMap({
     container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,
     city:city.value,place:place.value,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
-    attributionControl:false
+    attributionControl:false,onFirstView(){status.hidden=true}
   })
+  const [{AttributionControl},{addLocation}]=await Promise.all([import('maplibre-gl'),import('./ui/location.js')])
+  drag.abort()
+  window.map=map
   const layer=map.borough
   let credits,privateView=false
   function credit(region){
@@ -121,6 +127,7 @@ async function start(){
     viewpoint=layer.getView()
     updateURL()
   })
+  if(touched)viewpoint=layer.getView()
   compass();updateURL()
   $('labels').setAttribute('aria-pressed',labels)
   $('labels').onclick=()=>{

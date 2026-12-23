@@ -29,12 +29,15 @@ interface Resident { batch:Batch; frame:number }
 interface Pending {job:Job; controller:AbortController; id:number; sent:number}
 interface Decoded {id:number;mesh?:Geometry;error?:string}
 interface Transit {moving?:Camera; until:number; timer:number}
-interface Early {done:Promise<void>; controller:AbortController}
+interface Early {done:Promise<void>; controller:AbortController; patience?:number}
 interface Rest {camera:Camera; budget:number[]; timer:number}
 const motionPauseMs=260; // milliseconds of stillness, including the gap between pinches
 const foregroundCutoff=.15;
 const earlyMs=1000; // longest wait for a nearby tile that is already on its way
 const restMs=240; // milliseconds at rest before fetching beyond the screen
+
+/** Tiles that were requested before there was a stream to ask for them. */
+export type Head=Map<string,{data:Promise<ArrayBuffer|undefined>;controller:AbortController}>;
 
 export class Stream {
   private predictor=new Predictor();
@@ -69,7 +72,9 @@ export class Stream {
   private maskBounds:{mask:Mask;bounds:number[]}[];
   private pinned=new Set<string>();
   private budget=112*1024*1024;
-  readonly cache=new CompressedCache(3*1024*1024);
+  private lent=false;
+  private trailing?:AbortController;
+  cache=new CompressedCache(3*1024*1024);
   modelBytes=0;
   terrainBytes=0;
   tileBytes=0;
@@ -78,7 +83,14 @@ export class Stream {
   get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
   get errors(){return this.failed.size;}
   constructor(readonly renderer:Engine, readonly city:CityManifest, private root:string,
-    private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer) {
+    private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer,private preview?:Head) {
+    // A preview is gone before a second decoder would pay for itself.
+    if(preview)this.module=undefined;
+    for(const [key,{data,controller}] of preview??[])this.ahead.set(key,{controller,patience:8000,done:data.then(bytes=>{
+      if(!bytes||this.dead)return;
+      this.tileBytes+=bytes.byteLength;
+      this.cache.remember(key,bytes);
+    }).catch(()=>{})});
     this.table=new PageTable(city.bounds);
     this.pavement=city.pavement?atob(city.pavement):'';
     const [w,s,e,n]=city.bounds;
@@ -114,18 +126,27 @@ export class Stream {
       const xs=mask.ring.map(p=>p[0]),ys=mask.ring.map(p=>p[1]);
       return {mask,bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
     });
-    if(overview) {
-      // A single worker upload is retained even if the user jumps across
-      // the entire map and the nearest detailed tile is still on the wire.
-      const key='overview',id=++this.id;
-      const job={key,url:root+city.overview,priority:-101};
-      const pending={id,job,sent:performance.now(),controller:new AbortController()};
-      this.tileBytes+=overview.byteLength;
-      this.pace.seed(job.url);
-      this.messages.set(id,pending);
-      this.busy.set(key,pending);
-      this.worker.postMessage({id,data:overview,overview:true},[overview]);
-    }
+    if(overview)this.backdrop(overview);
+  }
+  /** A single worker upload is retained even if the user jumps across
+   * the entire map and the nearest detailed tile is still on the wire. */
+  backdrop(overview:ArrayBuffer) {
+    if(this.dead||this.workerFault)return;
+    const key='overview',id=++this.id;
+    const job={key,url:this.root+this.city.overview,priority:-101};
+    const pending={id,job,sent:performance.now(),controller:new AbortController()};
+    this.tileBytes+=overview.byteLength;
+    this.pace.seed(job.url);
+    this.messages.set(id,pending);
+    this.busy.set(key,pending);
+    this.worker.postMessage({id,data:overview,overview:true},[overview]);
+  }
+  /** Continue from a preview of the same city, without a second download. */
+  inherit(other:Stream,late?:Promise<ArrayBuffer|undefined>,request?:AbortController) {
+    this.trailing=request;
+    late?.then(data=>{if(data)this.backdrop(data);},()=>{});
+    this.cache=other.cache;other.lent=true;
+    this.pace.window=Math.max(this.pace.window,other.pace.window);
   }
   private fail(key:string,message:string) {
     this.failed.add(key);
@@ -138,9 +159,9 @@ export class Stream {
       if(early){
         // One that began just before the connection dropped must not hold
         // up a tile that is now on screen.
-        await Promise.race([early.done,new Promise(done=>setTimeout(done,earlyMs))]);
+        await Promise.race([early.done,new Promise(done=>setTimeout(done,early.patience??earlyMs))]);
         if(this.ahead.get(job.key)===early){
-          early.controller.abort();
+          if(!this.cache.has(job.key))early.controller.abort();
           this.ahead.delete(job.key);
         }
         if(this.dead||controller.signal.aborted)return;
@@ -335,7 +356,8 @@ export class Stream {
   private wander(camera:Camera|undefined,budget:number[]) {
     clearTimeout(this.rest?.timer);
     this.rest=undefined;
-    if(!camera)return;
+    // A preview leaves the bandwidth to the map that replaces it.
+    if(!camera||this.preview)return;
     const rest:Rest=this.rest={camera,budget,timer:window.setTimeout(()=>void this.collect(rest),restMs)};
   }
   private async collect(rest:Rest) {
@@ -433,11 +455,11 @@ export class Stream {
     return active;
   }
   destroy(){
-    this.dead=true;
+    this.dead=true;this.trailing?.abort();
     for(const {controller} of this.ahead.values())controller.abort();
     if(this.transit)clearTimeout(this.transit.timer);
     clearTimeout(this.rest?.timer);this.rest=undefined;
-    this.transit=undefined;this.cache.clear();
+    this.transit=undefined;if(!this.lent)this.cache.clear();
     this.worker.terminate();
     for (const request of this.busy.values()) request.controller.abort();
     for (const {batch} of this.resident.values()) batch.destroy();

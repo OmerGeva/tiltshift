@@ -3,7 +3,7 @@ import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
 import {Pointer,type PositionMarkerOptions} from './gl/pointer';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
-import {Camera,clamp,displacement,ease,mix,rad,toGeo,toLocal} from './camera';
+import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
 import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer} from './gl/renderer';
@@ -41,11 +41,9 @@ function camera(map:Host,city:Loaded['city'],view:View) {
   const canvas=map.getCanvas();
   const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
   const {left=0,right=0,top=0,bottom=0}=map.getPadding();
-  const scale=40075016.68558*Math.cos(city.origin[1]*rad)/360;
   return new Camera(city,view,width,height,undefined,undefined,{
     focal:height*.5/Math.tan(map.getVerticalFieldOfView()*rad*.5),
-    offset:[(left-right)/2,(top-bottom)/2],
-    scale:[scale/city.scale[0],scale/Math.cos(view.center[1]*rad)/city.scale[1]]
+    offset:[(left-right)/2,(top-bottom)/2],scale:mercator(city,view.center[1])
   });
 }
 
@@ -486,13 +484,14 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   }
   private paint(gl:GL,map:Host,moving:boolean,host?:HostFrame) {
     if(this.data) {
-      const {city,root,overview,bytes}=this.data;
+      const {city,root,overview,bytes,from,late,request}=this.data;
       this.data=undefined;
       const renderer=this.pass&&this.renderer||this.setup(gl,map,this.region!);
       if(renderer instanceof Renderer)renderer.check();
       if(this.pass instanceof Composite)this.pass.check();
       this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
       this.stream.terrainBytes=bytes;
+      if(from)this.stream.inherit(from,late,request);
       this.dispatchEvent(new Event('region'));
     }
     if(host)(this.renderer as WebGPURenderer).host=(this.pass as WebGPUComposite).host=host;

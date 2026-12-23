@@ -6,7 +6,8 @@ import {BoroughLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {bindCamera} from './camera/host';
 import {profile} from './camera/perspective';
-import {loadCatalog,pose,streetView} from './catalog';
+import {loadCatalog} from './catalog';
+import {opening} from './opening';
 import {orbitLayer} from './gl/orbit';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
@@ -44,22 +45,17 @@ type DeviceSource={requestWebGPUDevice?:(features?:GPUFeatureName[])=>Promise<GP
 export type Map=LibreMap&{readonly borough:BoroughLayer};
 
 /** Resolve when callers can safely add regular MapLibre sources and layers. */
-export async function createMap(options:Options):Promise<Map>{
+export async function createMap(options:Options):Promise<Map>;
+/** @internal A preview in the same container steps aside for the constructor. */
+export async function createMap(options:Options,around?:(make:()=>LibreMap)=>LibreMap):Promise<Map>;
+export async function createMap(options:Options,around=(make:()=>LibreMap)=>make()):Promise<Map>{
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme='day',catalog,id,onError,
     world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const [directory,device]=await Promise.all([catalog??loadCatalog(tiles),
     renderer==='webgpu'?(HostMap as DeviceSource).requestWebGPUDevice?.():undefined]);
-  const region=city?directory.cities.find(r=>r.id===city):place?
-    directory.cities.find(r=>r.places.some(p=>p.id===place)):undefined;
-  if(city&&!region)throw Error('Unknown city '+city);
-  const model=place?region?.places.find(m=>m.id===place):undefined;
-  if(place&&!model)throw Error('Unknown place '+place);
   const el=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!el)throw Error('Map container not found');
-  const chosen=model??(!host.center&&region?.places[0]);
-  const preset=chosen?pose(chosen,el.clientWidth,el.clientHeight):region?.home;
-  const view=region&&preset&&!host.center?
-    streetView(preset,region,Math.max(1,el.clientHeight*1.58,el.clientWidth*.82)):undefined;
+  const {view}=opening(directory,city,place,!!host.center,el);
   const {altitude=0,...start}=view??{center:[0,20] as [number,number],zoom:1.2,altitude:0};
   if(adaptivePitch&&!host.transformCameraUpdate&&!style&&!view&&host.pitch===undefined&&
       host.zoom!==undefined&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -72,7 +68,7 @@ export async function createMap(options:Options):Promise<Map>{
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
   };
-  const map=new HostMap(settings) as Map;
+  const map=around(()=>new HostMap(settings)) as Map;
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
   const layer=new BoroughLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,
