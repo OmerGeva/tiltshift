@@ -69,6 +69,32 @@ await session(async(browser,_origin,family)=>{
       assert.ok(rule.paths.some(p=>library.test(p)));
       await page.close();
     },
+    async 'the preview waits for a far shore, but not for ever'(){
+      for(const stalled of [false,true]){
+        const {page,errors}=await open(undefined,undefined,{viewport:{width:390,height:844}}),held=[];
+        const empty=route=>route.fulfill({contentType:'application/x-protobuf',body:Buffer.alloc(0)});
+        let hold=true;
+        await page.route('https://tiles.openfreemap.org/**',route=>{
+          if(route.request().url().endsWith('/planet'))return route.fulfill({json:{tilejson:'3.0.0',
+            tiles:['https://tiles.openfreemap.org/{z}/{x}/{y}.pbf'],minzoom:0,maxzoom:14}});
+          return hold?void held.push(route):empty(route);
+        });
+        await page.goto(site+'/world.html?instant=1&theme=day&city=new-york&place=edge');
+        await page.waitForFunction(()=>window.firstView);
+        const end=Date.now()+9000;
+        while(!held.length&&Date.now()<end)await wait(20);
+        assert.ok(held.length,'no far shore requested');
+        await wait(1700);
+        assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false,'the preview left early');
+        if(!stalled){
+          hold=false;
+          await Promise.all(held.map(empty));
+        }
+        await taken(page);
+        assert.deepEqual(errors,[]);
+        await page.close();
+      }
+    },
     async 'focus moves on to the map'(){
       const {page}=await open(url,gate(/none/).on);
       await page.waitForFunction(()=>window.firstView);

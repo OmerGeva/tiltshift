@@ -1,0 +1,102 @@
+// What a pan asks for before it is on screen.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+
+const load=async contents=>{
+  const {outputFiles}=await build({stdin:{contents,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,format:'esm'});
+  return import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
+};
+const {Camera,Predictor,Stream,visibleCells,limits,mobile,toGeo}=await load(`
+  export {Camera,toGeo} from './src/camera';
+  export {Predictor} from './src/tiles/predictor';
+  export {Stream} from './src/stream';
+  export {visibleCells,limits,mobile} from './src/tiles/spatial';`);
+
+const city={bounds:[-8192,-8192,8192,8192],landmarks:[],origin:[-74,40.7],scale:[84000,111000]};
+const at=(x,y,size=[1440,900],view={})=>
+  new Camera(city,{center:toGeo(city,[x,y]),zoom:16.3,pitch:52,bearing:0,altitude:0,...view},...size);
+const leaves=cells=>cells.flatMap(c=>c.children.length?leaves(c.children):[c.key]);
+
+/** Pan north in 16 ms steps and return the stream after the last of them. */
+function pan({window,size,destination,used=0,from=280,step=22,steps=8}){
+  const stream=new Stream({quality:'auto'},city,'/',()=>{},e=>{throw e;},'worker.js');
+  stream.pace.window=window;stream.gpuBytes=used;
+  let now=1000,camera;
+  const clock=performance.now;
+  performance.now=()=>now;
+  try{
+    for(let i=0;i<steps;i++,now+=16)stream.update(camera=at(0,from+i*step,size),true,destination);
+  }finally{performance.now=clock;}
+  return {stream,camera};
+}
+/** Node has no worker, page or network. Nothing here ever arrives. */
+function offline(run){
+  const before={Worker:globalThis.Worker,fetch:globalThis.fetch,window:globalThis.window};
+  globalThis.window=globalThis;
+  globalThis.Worker=class{postMessage(){}terminate(){}};
+  globalThis.fetch=()=>new Promise(()=>{});
+  const open=[];
+  try{return run(options=>{const made=pan(options);open.push(made.stream);return made;});}
+  finally{for(const s of open)s.destroy();Object.assign(globalThis,before);}
+}
+
+test('reach extends a pan, but not a zoom or a turn',()=>{
+  const lead=reach=>{
+    const p=new Predictor();
+    let out;
+    for(let i=0;i<8;i++)out=p.lead(at(0,i*22,undefined,{zoom:16+i*.03,bearing:i}),true,1000+i*16,reach);
+    return out;
+  };
+  const one=lead(1),two=lead(2),y=7*22;
+  assert.ok(Math.abs((two.target[1]-y)/(one.target[1]-y)-2)<.01);
+  assert.equal(two.view.zoom,one.view.zoom);
+  assert.equal(two.view.bearing,one.view.bearing);
+});
+
+test('a quick link asks for the whole edge that a pan will show',()=>offline(pan=>{
+  let uncovered=0;
+  // Start all over a block, since its border decides what comes into view.
+  for(let from=0;from<512;from+=64){
+    const {stream,camera}=pan({window:8,from});
+    const seen=new Set(leaves(visibleCells(camera,limits)));
+    // 1.375 m per ms for twice 172 ms, a little less than the full reach.
+    for(const key of leaves(visibleCells(at(0,camera.target[1]+473),limits))){
+      if(!seen.has(key))uncovered++;
+      assert.ok(stream.wanted.has(key),key+' was not requested from '+from);
+    }
+  }
+  assert.ok(uncovered>0,'the pan uncovers something');
+}));
+
+test('a slow link and a flight keep to the blocks around their target',()=>offline(pan=>{
+  const quick=pan({window:8}).stream.wanted.size;
+  assert.ok(pan({window:3}).stream.wanted.size<quick);
+  const far=at(0,5000),{stream}=pan({window:8,destination:far});
+  assert.ok(leaves(visibleCells(far,limits)).some(key=>!stream.wanted.has(key)));
+}));
+
+test('memory in use holds the edge back',()=>offline(pan=>{
+  const quick=pan({window:8}).stream.wanted.size;
+  assert.ok(pan({window:8,used:200*1024*1024}).stream.wanted.size<quick);
+}));
+
+test('a phone looks along the edge only on a quick link',()=>offline(pan=>{
+  const ahead=window=>{
+    let count=0;
+    for(let from=0;from<512;from+=64){
+      const {stream,camera}=pan({window,from,size:[390,844]}),seen=new Set(leaves(visibleCells(camera,mobile)));
+      for(const key of stream.wanted)if(/^[0-3]\//.test(key)&&!seen.has(key))count++;
+    }
+    return count;
+  };
+  assert.ok(ahead(3)<ahead(8));
+}));
+
+test('the far edge queues behind blocks that are as near on screen',()=>offline(pan=>{
+  const {stream,camera}=pan({window:8});
+  const seen=new Set(leaves(visibleCells(camera,limits)));
+  const far=stream.queue.filter(j=>j.cell&&!seen.has(j.key)&&j.cell.priority>1);
+  assert.ok(far.length);
+  for(const job of far)assert.equal(job.priority,job.cell.priority+1);
+}));

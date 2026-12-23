@@ -5,7 +5,13 @@ The loader has two ways to behave during a gesture, and picks one from the downl
 - **On a slow link** it keeps the wire for what is under the fingers. See the [Central Park checks](park.md).
 - **On a quick link** it requests everything the view needs while the map is still moving.
 
-[pace.ts](../../src/tiles/pace.ts) holds the number of transfers that can share the link. A tile of at least 12 kB that arrives on time adds one, up to eight. A tile that is late, or given up on, halves it, down to two. Files from the browser cache do not count. Six or more counts as quick. "On time" is 120 ms plus the size at about 1.6 Mbps, so a 1.5 Mbps connection with 150 ms of latency never qualifies. The city overview gives an early estimate where the browser exposes resource timing.
+[pace.ts](../../src/tiles/pace.ts) holds the number of transfers that can share the link. A tile of at least 12 kB that arrives on time adds one, up to eight. Past that, each one within 80 ms plus its size at 3.2 Mbps adds two, up to 24, and any other takes two away again, down to eight. A tile that is late, or given up on, halves it, down to two. Files from the browser cache do not count. Six or more counts as quick. "On time" is 120 ms plus the size at about 1.6 Mbps, so a 1.5 Mbps connection with 150 ms of latency never qualifies. The city overview gives an early estimate where the browser exposes resource timing.
+
+## Ahead of a pan
+
+[predictor.ts](../../src/tiles/predictor.ts) guesses the view that a gesture is about to reach, up to 185 ms ahead. On a slow link only the blocks around its middle are requested. On a quick link the pan is extended to twice that distance and the whole incoming edge is requested, behind blocks that are as near on screen. Zoom and rotation are not extended. A programmatic flight keeps to the blocks around its destination.
+
+These blocks can't be evicted while they are wanted, so the edge waits once the resident meshes reach the memory budget.
 
 ## Around the screen
 
@@ -21,4 +27,4 @@ The pages in `site/` read the small catalog first when a link has a camera or a 
 - Street names on a wide screen are reused from an atlas of up to 6 MiB instead of being drawn again in each frame.
 - The sight line that hides a name behind a building skips blocks of low roofs. It tests the same samples as before.
 
-`node --test tests/loading/pace.test.mjs` covers the pacing limits, shadow redraws and sight lines.
+`node --test tests/loading/pace.test.mjs` covers the pacing limits, shadow redraws and sight lines. `tests/loading/lookahead.test.mjs` covers what a pan requests ahead of time.

@@ -212,3 +212,62 @@ test('invalid routes and empty safe areas reject before changing a host',()=>{
   assert.throws(()=>route.overview({...phone,padding:{left:390}}),RangeError)
   assert.throws(()=>route.viewAt(44,{...phone,speed:-1}),RangeError)
 })
+
+test('ambient clips loop independently of scripted scenes and sleep during stops',async()=>{
+  const {wakeDelay}=await source('src/camera/ambient.ts')
+  const {clipTime}=await source('src/gl/scene.ts')
+  const keys=[[0,0,0,0],[4,20,0,0],[14,20,0,0],[18,0,0,0]]
+  const frame={time:7,ambientTime:24},batch={landmark:'ambient-test'}
+  assert.equal(clipTime(frame,batch,keys),6)
+  assert.equal(clipTime(frame,{landmark:'tram'},keys),7)
+  assert.equal(clipTime({time:3},batch,keys),3)
+  assert.equal(wakeDelay(keys,24,33),8000)
+  assert.equal(wakeDelay(keys,32,33),33)
+  assert.equal(wakeDelay(keys,36,67),67)
+})
+
+test('ambient timer runs only for visible, stationary close-ups and resumes without jumping',async t=>{
+  const {Ambient}=await source('src/camera/ambient.ts')
+  let pending,now=0
+  const reduced=new EventTarget(),doc=new EventTarget()
+  const win={setTimeout(fn,ms){pending={fn,ms};return 1},clearTimeout(){pending=undefined}}
+  for(const [name,value] of Object.entries({window:win,document:doc,matchMedia:()=>reduced,performance:{now:()=>now}})){
+    const prior=Object.getOwnPropertyDescriptor(globalThis,name)
+    Object.defineProperty(globalThis,name,{configurable:true,value})
+    t.after(()=>prior?Object.defineProperty(globalThis,name,prior):delete globalThis[name])
+  }
+  const clock=new Ambient(()=>{}),id='ambient-test'
+  const c={view:{zoom:16.49},width:100,height:100,city:{landmarks:[{id,position:[1,2,3]}]},project:()=>[50,50]}
+  const frames=[{landmark:id,motion:[[0,0,0,0],[10,10,0,0],[20,0,0,0]]}]
+  clock.attach()
+  const tick=(moving=false)=>clock.sample(c,frames,moving)
+  tick()
+  assert.equal(pending,undefined)
+  c.view.zoom=16.5
+  tick()
+  assert.equal(pending.ms,1000/15)
+  pending.fn()
+  now=100
+  c.view.zoom=17.5
+  near(tick(),.1)
+  assert.equal(pending.ms,1000/30)
+  tick(true)
+  assert.equal(pending,undefined)
+  now=90000
+  near(tick(),.1)
+  doc.hidden=true
+  doc.dispatchEvent(new Event('visibilitychange'))
+  assert.equal(pending,undefined)
+  doc.hidden=false
+  reduced.matches=true
+  tick()
+  assert.equal(pending,undefined)
+  reduced.matches=false
+  tick()
+  clock.sample({...c,project:()=>[-10,50]},frames,false)
+  assert.equal(pending,undefined)
+  clock.sample({...c,project:x=>[x-5,20]},frames,false)
+  assert.ok(pending)
+  clock.detach()
+  assert.equal(pending,undefined)
+})

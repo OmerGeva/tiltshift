@@ -14,7 +14,14 @@ export class Pace {
     const due=120+bytes/200;
     if(ms>2*due)this.window=Math.max(2,this.window>>1);
     // A tiny file says something about latency, and nothing about bandwidth.
-    else if(ms<=due&&bytes>=12000)this.window=Math.min(8,this.window+1);
+    else if(bytes>=12000){
+      // Most tiles are small, so a round trip costs more than their bytes.
+      // Go past eight while they still arrive at twice that rate, and return
+      // before the transfers start to hold each other up.
+      const quick=ms<=80+bytes/400;
+      if(this.window>=8)this.window=quick?Math.min(24,this.window+2):Math.max(8,this.window-2);
+      else if(ms<=due)this.window++;
+    }
   }
   /** A transfer was given up on because it took too long. */
   stalled(){this.window=Math.max(2,this.window>>1);}

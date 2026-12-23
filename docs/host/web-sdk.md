@@ -35,7 +35,7 @@ The [interactive reference](http://localhost:4827/home/sdk/) has searchable topi
 In the prepared checkout, run `npm pack`. This builds the SDK, emits its TypeScript declarations and writes a tarball. In your app, install that file and the MapLibre version used by the examples. Adjust the relative path and filename to match the output.
 
 ```sh
-npm install ../tiltshift/tiltshift-0.1.0.tgz maplibre-gl@6.22.0
+npm install ../tiltshift/tiltshift-0.1.0.tgz maplibre-gl@6.23.0
 ```
 
 If you want to check the installation first, [run one HTML file](#test-the-install-without-a-bundler). In a bundled app, add a container with a real height. Supply its ID without a leading `#`, or pass the element itself.

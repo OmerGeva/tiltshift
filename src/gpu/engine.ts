@@ -1,7 +1,8 @@
+import {clipTime} from '../gl/scene';
 import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
 import {Ranges,clipPlanes} from '../gl/ranges';
-import {reflection} from '../gl/reflection';
+import {mirrorPlanes,reflection,type Reflection} from '../gl/reflection';
 import {lightMatrix,ShadowClock} from '../gl/light';
 import type {Batch,Engine,Frame,Output} from '../gl/scene';
 import {Mesh,UP,type Geometry} from '../mesh';
@@ -112,7 +113,7 @@ export class Renderer implements Engine {
   private sun:Vec3=[-.517,.403,.755];
   private calls=0;
   private triangles=0;
-  private settled?:{camera:Camera;paintRevision?:number;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
+  private settled?:{camera:Camera;paintRevision?:number;ambientTime?:number;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
   get refining(){return this.history.active||this.shadowClock.late;}
   get sceneDepth(){return this.target?.depth;}
   get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
@@ -202,10 +203,10 @@ export class Renderer implements Engine {
     pass.setIndexBuffer(batch.indices,batch.format);
   }
   private scene(pass:GPURenderPassEncoder,view:Viewpoint,group:GPUBindGroup,batches:MeshBatch[],c:Camera,
-    look:Pick<Paint,'samples'|'clipped'|'phase'|'plain'|'softness'>,skipGround=false) {
+    look:Pick<Paint,'samples'|'clipped'|'phase'|'plain'|'softness'>,mirror?:Reflection) {
     const {programs}=this.kit;
     pass.setBindGroup(0,group);
-    if(!skipGround){
+    if(!mirror?.water){
       this.bindMesh(pass,this.ground,programs.paint({shape:'full',mode:'flat',...look}));
       pass.drawIndexed(6);this.calls++;
       batches.forEach((batch,n)=>{
@@ -219,9 +220,10 @@ export class Renderer implements Engine {
         this.calls+=2;this.triangles+=batch.count/3;
       });
     }
-    this.meshes(pass,batches,c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
+    this.meshes(pass,batches,mirror?mirrorPlanes(mirror):c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
     this.calls+=view.crowd.draw(pass,programs.paint({shape:'object',...look}),
-      programs.paint({shape:'object',holes:true,...look}));
+      programs.paint({shape:'object',holes:true,...look}),
+      mirror?undefined:programs.paint({shape:'object',cull:'back',...look}));
     batches.forEach((batch,n)=>{
       if(!batch.panes)return;
       this.bindMesh(pass,batch,programs.paint({shape:batch.shape,mode:'pane',...look}));
@@ -277,7 +279,7 @@ export class Renderer implements Engine {
     // Don't resubmit the city for every step of the same transition.
     const cache=this.settled;
     if(cache?.camera===c&&cache.paintRevision===frame.paintRevision&&this.target?.w===w&&this.target.h===h&&
-      cache.night===night&&cache.time===frame.time&&cache.azimuth===azimuth&&cache.altitude===altitude&&
+      cache.night===night&&cache.time===frame.time&&cache.ambientTime===frame.ambientTime&&cache.azimuth===azimuth&&cache.altitude===altitude&&
       cache.ids.length===batches.length&&batches.every((b,i)=>cache.ids[i]===b.id)&&cache.pages===cover){
       this.show(encoder,frame,this.target,output);
       return {drawCalls:this.calls,triangles:0};
@@ -285,7 +287,7 @@ export class Renderer implements Engine {
     this.settled=undefined;
     let pose='';
     for(const batch of batches)if(batch.motion){
-      batch.offset=displacement(batch.motion,frame.time);
+      batch.offset=displacement(batch.motion,clipTime(frame,batch,batch.motion));
       pose+=':'+batch.offset.join(',');
     }
     this.sun=[Math.sin(azimuth)*Math.cos(altitude),Math.cos(azimuth)*Math.cos(altitude),Math.sin(altitude)];
@@ -324,7 +326,7 @@ export class Renderer implements Engine {
       reflected.crowd.select(encoder,lens,batches,pages);
       const pass=layer.begin(encoder,'reflection',mirror.water?[0,0,0,0]:[...sky,1]);
       this.scene(pass,reflected,this.bind('mirror'),batches,lens,
-        {samples:layer.samples,clipped:true,phase,softness:0},mirror.water);
+        {samples:layer.samples,clipped:true,phase,softness:0},mirror);
       if(mirror.water)this.wires(pass,reflected,batches,lens,night,sky,layer);
       pass.end();
       if(night>.015)this.lights(encoder,reflected,lens,layer,night);
@@ -344,7 +346,7 @@ export class Renderer implements Engine {
       this.bloom.render(encoder,target.color);
       this.calls+=5;
     }
-    if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
+    if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
     this.show(encoder,frame,target,output);
     return {drawCalls:this.calls,triangles:this.triangles};
   }

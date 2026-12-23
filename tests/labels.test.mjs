@@ -110,6 +110,17 @@ test('building detail is earned by proximity, with room for stations and selecte
   assert.ok(close.length>=2&&close.length<=6);
 });
 
+test('a name selected at an intermediate zoom settles with the same contrast',()=>{
+  const l=captions(),batches=[{labels:[{x:0,y:0,role:1,text:'Fort Reno',rank:139,angle:0}]}];
+  const at=zoom=>l.layout(view(zoom),batches);
+  assert.equal(at(11.3).length,0);
+  assert.equal(at(11.8)[0].opacity,1);
+  assert.equal(at(12.8)[0].opacity,1);
+  assert.equal(at(11.58)[0].opacity,1,'hold the incumbent during a slight zoom reversal');
+  assert.equal(at(11.3).length,0);
+  assert.equal(at(11.58).length,0,'avoid re-entry until the zoom passes the upper threshold');
+});
+
 test('a whole rotated name clears controls, even when the anchor itself is free',()=>{
   const box={x:90,y:200,c:Math.SQRT1_2,s:Math.SQRT1_2,w:64,h:8};
   const [corner,across]=obstacles([{x:125,y:153,width:20,height:20},{x:127,y:238,width:35,height:10},

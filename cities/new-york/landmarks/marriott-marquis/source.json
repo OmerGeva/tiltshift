@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/marriott-marquis",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the New York Marriott Marquis. NYC footprint and CityGML roof levels from generated record 3/1_4/81 define the block, wing lengths, rooftop enclosure and drum. Simplified setbacks, estimated bridge depths, room bays, mechanical details, glass and lighting. Original abstract screen design without lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 732487, BIN 1024727",
+      "use": "Block outline, angle, mask and roof height at 1535 Broadway.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 732487, tile 3/1_4/81",
+      "use": "Roof planes for wing setbacks and equipment heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010177501",
+      "use": "Lot identification and floor count check from generated record.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/New_York_Marriott_Marquis",
+      "terms": "reference-only",
+      "use": "Check 36 guest floors above the podium, precast concrete, revolving restaurant and wraparound display."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Marriott_Marquis_(54077363060).jpg",
+      "terms": "reference-only",
+      "use": "Broadway end walls, staggered bridges and drum above the screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ny-marriott-marquis.jpg",
+      "terms": "reference-only",
+      "use": "Street elevation window rhythm and scattered warm lights at night."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_22.jpg",
+      "terms": "reference-only",
+      "use": "Glazing strips and dark horizontal bridge fins."
+    }
+  ]
+}

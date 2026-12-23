@@ -1,3 +1,4 @@
+import {Ambient} from './camera/ambient';
 import {compactView,sceneScale} from './quality';
 import {cityCover,coverCredit,coverRoot} from './cover';
 import {Anchors,type AnchorOptions} from './anchors';
@@ -110,6 +111,11 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private theme:Theme;
   private night:number;
   private time=0;
+  private ambient=new Ambient(()=>{
+    // Repaint without restarting the map's loading/idle cycle.
+    this.dirty=true;
+    this.map?.triggerRepaint();
+  });
   private lighting?:{from:number;to:number;start:number;duration:number};
   private alpha=0;
   private asleep=false;
@@ -140,6 +146,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   get backend():'webgl2'|'webgpu'|undefined{return this.map&&(this.device?'webgpu':'webgl2');}
   get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
   get covered(){return this.full;}
+  /** @internal Space occupied by local names in the stock world style. */
+  get captions():Labels['placements']{return this.labels.placements;}
   getTheme(){return this.theme;}
   getView():View{
     const map=this.host();
@@ -181,6 +189,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.dispatchEvent(new Event('coverage'));
   }
   private release() {
+    this.ambient.pause();
     this.request?.abort();this.request=undefined;
     this.landRequest?.abort();this.landRequest=undefined;
     this.landImage?.close();this.landImage=this.landRoot?null:undefined;
@@ -239,6 +248,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     map.off('remove',this.dispose);
     map.on('remove',this.dispose);
     this.map=map;
+    this.ambient.attach();
     this.device=(rest[0] as HostFrame|undefined)?.device;
     if(this.device)void this.prepareGPU(this.device);
     const canvas=map.getCanvas();
@@ -254,6 +264,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.detach(map,(gl??map.painter.context.gl).isContextLost());
   }
   private detach(map:Host,recovering:boolean){
+    this.ambient.detach();
     map.off('move',this.move);map.off('resize',this.move);map.off('moveend',this.finish);
     window.removeEventListener('online',this.retry);
     this.map=undefined;
@@ -291,7 +302,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.lighting=undefined;
     if(duration>0&&this.camera)this.lighting={from:this.night,to,start:performance.now(),duration};
     else this.night=to;
-    this.dispatchEvent(new Event('theme'));
+    this.dispatchEvent(new CustomEvent('theme',{detail:duration}));
     this.invalidate();return this;
   }
   /** Replace the 3D caption policy. Does not change host style layers. */
@@ -653,7 +664,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     let result;
     try{
       result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,night:this.night,
-        time:this.time,aperture:0,focus:1,sun:this.options.sun});
+        time:this.time,ambientTime:this.ambient.sample(c,batches,moving),aperture:0,focus:1,sun:this.options.sun});
     }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();
     this.triangles=result.triangles+1;this.calls=result.drawCalls+1;

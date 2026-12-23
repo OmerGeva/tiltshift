@@ -5,7 +5,7 @@ import type {Pose,Scene} from './pointer/pose';
 import type {MotionKey,Quality,Sun,Vec3} from '../types';
 
 /** What selection, labels and picking need to know about an uploaded mesh. */
-export interface Batch extends Pick<Geometry,'clusters'|'groundIndices'|'instances'|'labels'|'water'|'field'> {
+export interface Batch extends Pick<Geometry,'clusters'|'groundIndices'|'labels'|'water'|'field'> {
   readonly id:number;
   readonly bytes:number;
   readonly count:number;
@@ -29,6 +29,8 @@ export interface Frame {
   landCover?:ImageBitmap|null;
   night:number;
   time:number;
+  /** Seconds on the independent clock for looping details. */
+  ambientTime?:number;
   sun?:Sun;
   aperture:number;
   focus:number;
@@ -60,4 +62,11 @@ export interface PositionModel {
   prepare(width:number,height:number,pose:Pose,scene?:Scene):void;
   draw():void;
   destroy():void;
+}
+
+/** Ambient clips opt in by ID. Manual scene renders still use setTime. */
+export function clipTime(frame:Frame, batch:Batch, keys:MotionKey[]) {
+  if(frame.ambientTime===undefined||!batch.landmark?.startsWith('ambient-'))return frame.time;
+  const duration=keys[keys.length-1][0];
+  return duration>0?frame.ambientTime%duration:0;
 }

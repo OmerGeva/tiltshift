@@ -80,6 +80,22 @@ for(const m of models){
 buildings.sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name));
 await writeFile(out+'buildings.json',JSON.stringify(buildings.map(({order,...b})=>b))+'\n');
 datasets.unshift(
+  {key:'blue-marble',city:'world',name:'Blue Marble Next Generation, 2004',by:'NASA Earth Observatory',
+    use:'Globe surface colors from January and July',url:'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/',
+    license:'NASA usage guidelines',terms:'https://science.nasa.gov/earth/faq/',
+    allows:'Credit NASA Earth Observatory. Do not imply endorsement.'},
+  {key:'black-marble',city:'world',name:'Black Marble 2016',by:'NASA Earth Observatory',
+    use:'Globe night lights from Suomi NPP VIIRS',url:'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/',
+    license:'NASA usage guidelines',terms:'https://science.nasa.gov/earth/faq/',
+    allows:'Credit NASA Earth Observatory. Do not imply endorsement.'},
+  {key:'etopo',city:'world',name:'ETOPO 2022 Global Relief Model',by:'NOAA National Centers for Environmental Information',
+    use:'Globe terrain shading and ocean depth',url:'https://doi.org/10.25921/fd45-gt74',
+    license:'CC0 1.0',terms:'https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3Aetopo_2022/html',
+    allows:'NOAA requests a citation with the date accessed.'},
+  {key:'natural-earth',city:'world',name:'Natural Earth',by:'Natural Earth',
+    use:'Globe shorelines, lakes, ice shelves, borders and names',url:'https://www.naturalearthdata.com/',
+    license:'Public domain',terms:'https://www.naturalearthdata.com/about/terms-of-use/',
+    allows:'No attribution required.'},
   {key:'worldcover',city:'us',name:'ESA WorldCover 10 m 2021 v200',by:'ESA WorldCover consortium',
     use:'US land color from Copernicus Sentinel data',url:'https://doi.org/10.5281/zenodo.7254221',
     license:'CC BY 4.0',terms:'https://creativecommons.org/licenses/by/4.0/',
@@ -100,7 +116,9 @@ const software=[
   ['Earcut, shape drawing','ISC','Included in the Tiltshift file','https://github.com/mapbox/earcut/blob/main/LICENSE'],
   ['MapLibre GL JS, for world maps','BSD 3-Clause','Keep its notice','/maplibre-license.txt'],
   ['Geist, website font','SIL Open Font License','Keep its license. Don’t sell the font on its own','/home/font/OFL.txt'],
-  ['Natural Earth, globe imagery','Public domain','Nothing','https://www.naturalearthdata.com/about/terms-of-use/'],
+  ['NASA Earth Observatory, globe imagery','NASA usage guidelines','Keep the <a href="#globe">source credit</a>. Do not imply endorsement','https://science.nasa.gov/earth/faq/'],
+  ['NOAA ETOPO, globe relief','CC0 1.0','Include the requested <a href="#globe">dataset citation</a>','https://doi.org/10.25921/fd45-gt74'],
+  ['Natural Earth, borders and shorelines','Public domain','Nothing','https://www.naturalearthdata.com/about/terms-of-use/'],
   ['ESA WorldCover, US land color','CC BY 4.0','Keep the <a href="#land-cover">credit and license</a> and note changes','https://creativecommons.org/licenses/by/4.0/'],
   ['OpenStreetMap, optional live world layer','ODbL','Show the OpenStreetMap credit','https://www.openstreetmap.org/copyright']
 ];
@@ -158,7 +176,8 @@ ${header}<main id="content">
     <div><dt>Can I change the buildings?</dt><dd>You can edit and redistribute Tiltshift’s work under the MIT license. Check any separate rights in the building design, artwork or trademarks for your intended use.</dd></div>
     <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible. For Washington, DC, keep the survey credits included in the download and note any changes.</dd></div>
     <div id="land-cover"><dt>Can I share the US land color tiles?</dt><dd>Yes, including in paid products. Keep the <a class="text" href="https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/credits.txt">source credit</a>, link <a class="text" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and indicate changes. We clipped <a class="text" href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021</a> to US Census boundaries, reprojected, resampled and recolored it, made developed areas, water and missing data transparent, and created web tiles.<br><br>© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium</dd></div>
-    <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies and the ESA WorldCover consortium. Each dataset keeps its own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
+    <div id="globe"><dt>How do I credit the globe?</dt><dd>Credit NASA Earth Observatory for Blue Marble (Reto Stöckli, 2004) and Black Marble (Joshua Stevens using Suomi NPP VIIRS data from Miguel Román, 2016). Tiltshift blends and recolors the imagery, softens the lights and shades the terrain and oceans. Boundaries and shores come from Natural Earth. No endorsement is implied.<br><br>NOAA National Centers for Environmental Information. 2022. <a class="text" href="https://doi.org/10.25921/fd45-gt74">ETOPO 2022 15 Arc-Second Global Relief Model</a>. NOAA National Centers for Environmental Information. Accessed 23 December 2026. We used the 60 arc-second surface grid.</dd></div>
+    <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies, Natural Earth and the ESA WorldCover consortium. Each dataset keeps its own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
     <div><dt>How do you use photos?</dt><dd>Photos help us check facts such as floor counts, materials and colors. We build simplified geometry without tracing photos or using them as textures. The Washington, DC models were made with AI assistance. Each model lists its sources.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>
