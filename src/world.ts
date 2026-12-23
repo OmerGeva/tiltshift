@@ -3,7 +3,7 @@ import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpe
 import {ease,mix} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
 import {coverCredit,coverIndex,hasCover} from './cover';
-import {rootURL,survey} from './catalog';
+import {coverageAt,local,rootURL,solidAt,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
 import type {Theme} from './types';
 
@@ -305,7 +305,10 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let live=false,scheduled=false,started=false,earlyBlocks=false;
   let streets=false,openingTimer=0;
   let retireTimer=0,edgeTimer=0,deadline=0;
+  const cityNames=['bk-street-names','bk-park-names'];
+  let localNames=false;
   const show=(id:string,visible:boolean)=>{
+    if(localNames&&cityNames.includes(id))visible=false;
     if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
   };
   // OpenFreeMap's first building footprints are in z13. At 12.5 we
@@ -462,7 +465,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       for(const entry of layers){
         if(entry.id==='bk-houses')before=layer.id;
         map.addLayer(entry,entry.type==='symbol'?above:before);
-        if(entry.type==='symbol'&&!labels)show(entry.id,false);
+        if(entry.type==='symbol')show(entry.id,labels);
       }
     } else {
       for(const entry of layers)show(entry.id,live&&(entry.type!=='symbol'||labels));
@@ -482,6 +485,14 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let previous:TiltshiftLayer['captions']|undefined,signature='';
   const reserve=()=>{
     if(!live||!source)return;
+    // The horizon can need world tiles even when the city already labels
+    // the foreground. Don't fill its intentional gaps with a second layout.
+    const region=layer.city&&layer.catalog?.cities.find(r=>r.id===layer.city);
+    const useCity=!!region&&coverageAt(region,...local(region,map.getCenter().toArray()))>=solidAt(map.getZoom());
+    if(localNames!==useCity){
+      localNames=useCity;
+      for(const id of cityNames)show(id,labels);
+    }
     const list=layer.captions;
     if(list===previous)return;
     previous=list;

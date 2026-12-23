@@ -118,6 +118,25 @@ await session(async(browser,origin,family)=>{
   },points[0]);
   assert.equal(count.length,1);
   assert.ok(Math.abs(count[0]-points[1][1])<.001);
+  // A high pitch keeps the basemap alive behind Midtown. Only the
+  // city should name its streets and parks, even after toggling labels.
+  await page.setViewportSize({width:1178,height:880});
+  await page.goto(origin+'/world.html?view=-73.974,40.767,14.5,70,29');
+  await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles&&map.loaded());
+  const visibility=await page.evaluate(async()=>{
+    const read=()=>['bk-street-names','bk-park-names','bk-waters'].map(id=>map.getLayoutProperty(id,'visibility')??'visible');
+    await map.tiltshift.whenIdle();
+    const initial=read();
+    map.tiltshift.setLabels(false);
+    const off=read();
+    map.tiltshift.setLabels(true);
+    const on=read();
+    map.jumpTo({center:[-74.5,40.7],pitch:0});
+    await new Promise(resolve=>{map.once('idle',resolve);map.triggerRepaint();});
+    return [initial,off,on,read()];
+  });
+  const city=['none','none','visible'];
+  assert.deepEqual(visibility,[city,['none','none','none'],city,['visible','visible','visible']]);
   assert.deepEqual(errors,[]);
   await page.close();
 });
