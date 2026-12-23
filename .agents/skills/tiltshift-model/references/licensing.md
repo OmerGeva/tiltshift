@@ -21,7 +21,7 @@ Our code, recipes and models are MIT. Anyone may use, change and sell them, and 
 
 If the only good source is in a "No" row, measure from a permitted one or leave the model out. Checking a restricted source against another does not clear geometry that came from it.
 
-A real sign may appear as a plain shape or generic lettering. Do not copy a logo or a protected artwork, such as a mural or modern sculpture, in recognizable detail. If the artwork itself is the subject, stop and tell the user.
+Leave out logos and sign lettering. A blank sign shape is fine. Sculpture and public art need permission or publication before 1931. The [building and photo rules](../SKILL.md#buildings-photos-and-artwork) have the details.
 
 ## Rest of the project
 
