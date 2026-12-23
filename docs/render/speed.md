@@ -20,6 +20,19 @@ node tests/render/parity.mjs /path/to/before/dist dist
 
 `parity.mjs` counts the pixels that differ. Both take `SCENES` and `SCREENS`. `node --test tests/render/*.test.mjs` checks the selection against the rule for a single tree or a single patch of water.
 
+## Results
+
+Apple M3 Max, Chromium on Metal, December 2026. Mean over eight day and night scenes, before and after the change that added this page.
+
+| | Frame | Script |
+| --- | ---: | ---: |
+| WebGL 2, 1440 × 900 at 2x | 1.08x | 1.27x |
+| WebGL 2, emulated phone | 1.03x | 1.26x |
+| WebGPU, 1440 × 900 at 2x | 1.02x | 1.12x |
+| WebGPU, emulated phone | no change | no change |
+
+Central Park on a WebGL 2 desktop gained the most, from 8.9 to 7.1 ms. A scene moves by up to 5% between runs of the same build, and small phone scenes by more. Most of what remains is triangles on the screen, and 1 to 3 ms that the host map, the resolve and the last pass take.
+
 ## Tried without success
 
 Measured on an Apple M3 Max: occlusion culling, joining more draw ranges, drawing near tiles first, ordering vertices by first use, and a shader without `discard` earned nothing. Culling city tiles made walls vanish, as their winding varies. Limiting the mirror to the part of the screen with water gained 1%, and pools outside it lost their reflection. Half the resolution in motion earned under 20% on a desktop, where triangles are the limit.
