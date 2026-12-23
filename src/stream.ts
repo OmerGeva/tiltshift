@@ -143,7 +143,8 @@ export class Stream {
       if (!req) return;
       const key=req.job.key;
       this.messages.delete(id);
-      if(plain&&!req.plain&&!req.job.landmark){
+      // Whatever is wrong with a packed tile, the original may still be fine.
+      if((plain||error)&&!req.plain&&this.packable(req.job)){
         this.cache.forget(key);
         this.unpacked(req);
         req.sent=performance.now();
@@ -216,6 +217,9 @@ export class Stream {
     const file=key+'.bkt';
     return this.packs&&packedURL(this.city,this.root,file)||this.at(file);
   }
+  private packable({key,cell,landmark}:Job) {
+    return !!cell&&!landmark&&!!packedURL(this.city,this.root,key+'.bkt');
+  }
   /** Ask for the plain copy instead. After a few of these, always do. */
   private unpacked(req:Pending) {
     if(++this.unpackable>3)this.packs=false;
@@ -252,14 +256,18 @@ export class Stream {
         controller.signal.addEventListener('abort',()=>own.abort(),{once:true});
         let url=job.url;
         const load=async()=>{
-          let response=await fetch(url,{signal:own.signal});
-          if(!response.ok&&job.cell&&!job.landmark&&url!==this.at(job.key+'.bkt')){
+          const get=async()=>{
+            const response=await fetch(req.job.url,{signal:own.signal});
+            if(!response.ok)throw Error('HTTP '+response.status);
+            url=response.url;
+            return response.arrayBuffer();
+          };
+          try {return await get();}
+          catch(e) {
+            if(own.signal.aborted||!this.packable(job)||job.url===this.at(job.key+'.bkt'))throw e;
             this.unpacked(req);
-            response=await fetch(req.job.url,{signal:own.signal});
+            return get();
           }
-          if(!response.ok)throw Error('HTTP '+response.status);
-          url=response.url;
-          return response.arrayBuffer();
         };
         // The one that this gave up on may still be the first to arrive.
         const other=early?.done.then(()=>this.cache.copy(job.key)??new Promise<never>(()=>{}));

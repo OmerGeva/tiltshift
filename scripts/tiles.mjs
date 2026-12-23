@@ -74,7 +74,7 @@ export function store({files,folders,packed},id,city){
   const other={}
   for(const n of names){const i=order.indexOf(folders[files[n][2]??0]);if(i)other[n.slice(city.length+1)]=i}
   return {folders:order.map(f=>f===id?'./':`../../${f}/${city}/`),...order.length>1?{files:other}:{},
-    ...packed?{packed:order.map(f=>`../../../k/${packed}/${f}/${city}/`)}:{}}
+    ...packed?{packed:{format:packed,folders:order.map(f=>`../../../k/${packed}/${f}/${city}/`)}}:{}}
 }
 // Added as text at the start, so a download can take out exactly this again.
 const prefix=(list,id,name)=>{
@@ -159,6 +159,7 @@ async function publish(...flags){
   for(const n of changed.slice(0,12))console.log('  '+n)
   if(changed.length>12)console.log(`  and ${changed.length-12} more`)
   if(small.length)console.log(`Packed ${small.length} tiles · ${(saved.before/1e6).toFixed(2)} to ${(saved.after/1e6).toFixed(2)} MB · ${saved.kept} stay as they are`)
+  if(saved.odd.length)console.log(`Could not pack ${saved.odd.length} tiles, such as ${saved.odd[0]}. They stay gzip, but look at why`)
   const pin=JSON.stringify({version:1,id,index:sha(index),files:names.length,
     bytes:names.reduce((sum,n)=>sum+have[n][1],0),url:old?.pin.url??'https://tiles.tiltshiftmaps.com/'},null,2)+'\n'
   if(dry){console.log('Prepared in '+stage+'. Nothing was uploaded');return}

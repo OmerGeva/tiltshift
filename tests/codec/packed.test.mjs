@@ -53,6 +53,17 @@ test('random tiles survive packing, whatever they hold',async()=>{
   assert.ok(packed>150,packed+' packed');
 });
 
+test('a tile that stops the encoder does not spoil the next one',()=>{
+  const good=readFileSync('tiles/boston/3/0_0.bkt'),want=pack(good),bad=gunzipSync(good);
+  let stopped=0;
+  for(let i=9;i<4000&&stopped<3;i++) {
+    const copy=Buffer.from(bad);copy[i]^=128;
+    try {pack(gzipSync(copy,{level:1}));}
+    catch {stopped++;assert.deepEqual(pack(good),want);}
+  }
+  assert.ok(stopped);
+});
+
 test('a damaged packed file never draws anything else',async()=>{
   const kernel=await Kernel.load(binary),r=rng(11),{terrain,ways}=city(cities[0]);
   kernel.city(terrain,ways);
@@ -132,11 +143,11 @@ test('landmarks and overviews are never taken for packed tiles',async()=>{
 
 test('the stream asks for packed tiles once they can be read, and falls back',async()=>{
   const {Stream}=await source('src/stream.ts'),asked=[],{Worker:before,fetch:real}=globalThis;
-  let missing=false,stream;
+  let missing=false,offline=false,stream;
   globalThis.Worker=class {postMessage(){}terminate(){}};
-  globalThis.fetch=async url=>{asked.push(url);return missing&&url.includes('/k/')?new Response('',{status:404}):new Response(new ArrayBuffer(8));};
+  globalThis.fetch=async url=>{asked.push(url);if(offline&&url.includes('/k/'))throw new TypeError('Failed to fetch');return missing&&url.includes('/k/')?new Response('',{status:404}):new Response(new ArrayBuffer(8));};
   const turn=()=>new Promise(done=>setTimeout(done,5));
-  const errors=[],store={folders:['../../a/boston/'],packed:['../../../k/1/a/boston/']};
+  const errors=[],store={folders:['../../a/boston/'],packed:{format:1,folders:['../../../k/1/a/boston/']}};
   const say=data=>stream.worker.onmessage({data});
   const cell={x:0,y:0,size:512,level:3};
   const load=async key=>{asked.length=0;stream.queue=[{key,url:stream.tile(key),priority:0,cell}];stream.pump();await turn();return [...stream.messages.keys()].at(-1);};
@@ -160,10 +171,22 @@ test('the stream asks for packed tiles once they can be read, and falls back',as
     missing=true;
     await load('3/0_2');
     assert.deepEqual(asked,[K+'3/0_2.bkt',P+'3/0_2.bkt']);
-    await load('3/0_3');await load('3/0_4');
     missing=false;
+    // Refused by a policy or a proxy.
+    offline=true;
+    await load('3/0_3');
+    assert.deepEqual(asked,[K+'3/0_3.bkt',P+'3/0_3.bkt']);
+    offline=false;
+    // Something else entirely, such as a page with status 200.
+    id=await load('3/0_4');
+    say({id,error:'Unsupported tile version'});await turn();
+    assert.deepEqual(asked,[K+'3/0_4.bkt',P+'3/0_4.bkt']);
     await load('3/0_5');
     assert.deepEqual(asked,[P+'3/0_5.bkt'],'no more after four failures');
     assert.deepEqual(errors,[]);
+    // The original is the last resort.
+    id=[...stream.messages].find(([,r])=>r.job.key==='3/0_4')[0];
+    say({id,error:'bad'});
+    assert.equal(errors.length,1);
   } finally {globalThis.Worker=before;globalThis.fetch=real;}
 });

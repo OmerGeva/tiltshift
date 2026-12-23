@@ -15,23 +15,27 @@ export const tiled=name=>/^[a-z0-9-]+\/([0-3]|paint)\/-?\d+_-?\d+\.bkt$/.test(na
 /** Opens the encoder, and the decoder that checks it. */
 export async function packer(){
   const file=name=>readFileSync(fileURLToPath(new URL('../'+name,import.meta.url)))
-  const open=name=>new WebAssembly.Instance(new WebAssembly.Module(file('wasm/'+name+'.wasm'))).exports
-  const enc=open('pack'),dec=open('mesh')
+  const [encoder,decoder]=['pack','mesh'].map(name=>new WebAssembly.Module(file('wasm/'+name+'.wasm')))
+  let enc,dec
   // The reference reader of the plain format.
   const {build}=await import('esbuild')
   const out=await build({entryPoints:[fileURLToPath(new URL('../src/wire.ts',import.meta.url))],bundle:true,format:'esm',write:false})
   const {unpackTile}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].contents).toString('base64'))
   // No terrain and no angles. Unpacking uses neither.
-  const words=8+2*812,at=dec.setup(8*words)
-  new Float64Array(dec.memory.buffer,at,words).fill(0)
-  dec.start(at)
+  const words=8+2*812
+  const open=()=>{
+    enc=new WebAssembly.Instance(encoder).exports
+    dec=new WebAssembly.Instance(decoder).exports
+    const at=dec.setup(8*words)
+    new Float64Array(dec.memory.buffer,at,words).fill(0)
+    dec.start(at)
+  }
   const place=(wasm,data)=>{
     const p=wasm.reserve(data.length)>>>0
     new Uint8Array(wasm.memory.buffer,p,data.length).set(data)
     return p
   }
-  /** The packed file, or undefined if the original has to do. */
-  return data=>{
+  const work=data=>{
     const plain=gunzipSync(data)
     const raw=new Uint8Array(unpackTile(plain.buffer.slice(plain.byteOffset,plain.byteOffset+plain.length)))
     place(enc,raw)
@@ -44,11 +48,19 @@ export async function packer(){
     if(Buffer.compare(raw,new Uint8Array(dec.memory.buffer,from,length)))return
     return small
   }
+  /** The packed file, or undefined if the original has to do. */
+  return data=>{
+    if(!enc)open()
+    try{return work(data)}
+    // An instance is of no use after a trap. The next tile gets a new one.
+    catch(error){enc=undefined;throw error}
+  }
 }
 /** Pack many files. `read` gets a name, and `write` a name and its contents,
- * which are the original bytes if packing did not work or did not help. */
+ * which are the original bytes if packing did not work or did not help.
+ * `odd` names those that made the encoder stop, which deserves a look. */
 export async function pack(names,read,write){
-  const queue=[...names],total={files:names.length,before:0,after:0,kept:0}
+  const queue=[...names],total={files:names.length,before:0,after:0,kept:0,odd:[]}
   const one=async()=>{
     if(!queue.length)return
     const worker=new Worker(new URL(import.meta.url))
@@ -59,7 +71,8 @@ export async function pack(names,read,write){
       while(queue.length){
         const name=queue.shift(),data=await read(name)
         worker.postMessage(data)
-        const small=await Promise.race([new Promise(done=>worker.once('message',done)),lost])
+        const {small,failed}=await Promise.race([new Promise(done=>worker.once('message',done)),lost])
+        if(failed)total.odd.push(name)
         if(!small)total.kept++
         total.before+=data.length
         total.after+=(small??data).length
@@ -74,9 +87,7 @@ if(!isMainThread){
   const work=packer()
   parentPort.on('message',async data=>{
     const small=await work
-    let result
     // Not a tile at all, or one that a decoder refuses.
-    try{result=small(Buffer.from(data))}catch{}
-    parentPort.postMessage(result)
+    try{parentPort.postMessage({small:small(Buffer.from(data))})}catch{parentPort.postMessage({failed:true})}
   })
 }

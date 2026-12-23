@@ -168,6 +168,7 @@ test('every tile gets a packed copy, once per format',async t=>{
   const root=`${url}p/${last}/boston/`,city=await (await fetch(root+'city.json')).json()
   assert.equal(packedURL(city,root,'3/9_9.bkt'),`${url}k/1/${last}/boston/3/9_9.bkt`)
   assert.equal(packedURL({},root,'3/9_9.bkt'),undefined)
+  assert.equal(packedURL({store:{...city.store,packed:{...city.store.packed,format:2}}},root,'3/9_9.bkt'),undefined,'a format from the future')
   assert.equal(packedURL({store:{folders:['./']}},root,'3/9_9.bkt'),undefined)
   await call(source,'publish')
   assert.equal((await pin()).id,last,'nothing changed')

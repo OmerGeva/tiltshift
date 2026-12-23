@@ -27,7 +27,7 @@ Landmark models, terrain and the overview stay gzip. A similar coder made landma
 
 ## In the browser
 
-The stream uses the originals until the worker says the module is ready, so the first picture never waits for it. After that it asks for packed tiles. If one is missing, damaged, or more than the module can take, the stream fetches the original instead. After four of these it stops asking. A `tiles` folder without `store.packed` in its `city.json`, such as a local one, works as before.
+The stream uses the originals until the worker says the module is ready, so the first picture never waits for it. After that it asks for packed tiles. If one can't be fetched or read for any reason, the stream fetches the original instead. After four of these it stops asking. A `tiles` folder without `store.packed` in its `city.json`, such as a local one, works as before. So does one with a `format` that the SDK doesn't know.
 
 ## Publishing
 
@@ -35,7 +35,7 @@ The stream uses the originals until the worker says the module is ready, so the 
 
 ## Changing it
 
-A file only decodes with the prior and the model that made it. **After any change to `prior.bin`, `stream.rs`, `rans.rs`, `lattice.rs` or `packed.rs` that alters the bytes, raise `FORMAT` in `scripts/pack.mjs` and the magic word.** A test pins the output to catch this. Keep old folders under `k/`, since open pages and older SDKs read them.
+A file only decodes with the prior and the model that made it. **After any change to `prior.bin`, `stream.rs`, `rans.rs`, `lattice.rs` or `packed.rs` that alters the bytes, raise `FORMAT` in `scripts/pack.mjs` and `src/tiles/store.ts`, and the magic word.** SDKs from before the change then use the originals. A test pins the output to catch this. Keep old folders under `k/`, since open pages and older SDKs read them.
 
 ```sh
 cd wasm/encoder
