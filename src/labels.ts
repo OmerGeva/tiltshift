@@ -4,12 +4,12 @@ import type {Landmark,Point} from './types';
 import {groundAt} from './terrain';
 import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
-import {darkLabels,face,labelInk,ramp,roadStart,roadType,street,upright} from './labels/type';
+import {darkLabels,face,labelInk,labelDepthLimit,ramp,roadStart,roadType,street,upright} from './labels/type';
 import {LabelAtlas} from './labels/atlas';
 import {LabelHistory} from './labels/continuity';
 import {offset,RouteLabels} from './labels/route';
 import {clearance,obstacles,overlaps,type Box} from './labels/collision';
-import {category,landmarkLimit,modelStart,parkStart,points,priority,type Caption,type LabelOptions} from './labels/policy';
+import {category,landmarkLimit,modelStart,parkStart,points,priority,rankRoads,roomForRoad,type Caption,type LabelOptions} from './labels/policy';
 
 interface Placement extends Box {
   key:string; anchor:Caption; text:string; inkWidth:number; size:number; angle:number; turn?:number;
@@ -177,6 +177,7 @@ export class Labels {
     const dot=a.id||a.destination;
     const y=screenY-(dot?24:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
+    if(!pinned&&depth>labelDepthLimit*c.distance)return;
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
     const key=keyFor(a),last=this.active.get(key);
     let strength=1,size=14,angle=0,repeat=Infinity;
@@ -187,7 +188,7 @@ export class Labels {
       if(!Number.isFinite(next[0]))return;
       angle=upright(Math.atan2(next[1]-y,next[0]-x),last?.angle);
       size=type.size;repeat=type.repeat;
-      strength=type.opacity*(1-ramp(1.16,1.88,depth/c.distance));
+      strength=type.opacity*(1-ramp(1.04,1.34,depth/c.distance));
     }else if(park){
       size=mix(a.rank>=120?14:12,16,ramp(13,18,zoom));
       const start=parkStart(a.rank);
@@ -242,6 +243,8 @@ export class Labels {
     let n=0;
     for(const b of batches)for(const a of b.labels) {
       if(!(++n&15)&&performance.now()>this.slice)yield;
+      // Survey tiles supply only street and park names by default.
+      if(a.role!==0&&a.role!==1&&!(a.role===2&&this.options.priorities?.district))continue;
       if(this.route&&(a.role!==0||a.rank<178))continue;
       if(a.role===0&&maxZoom<=roadStart(a.rank)||a.role===1&&maxZoom<=parkStart(a.rank))continue;
       if(b.cover?.replaced(a.x,a.y))continue;
@@ -253,18 +256,25 @@ export class Labels {
         this.candidate(c,this.incumbents.match({...a,x,y}),candidates,true);
       }
     }
+    const overview=!this.route&&c.view.zoom<16.5;
+    const roadCap=clamp(Math.round(c.width*c.height/78000),4,24);
+    if(overview)rankRoads(this.city,candidates);
     // Even a maximum category weight or an incumbent bonus must not
     // displace guidance, an explicit destination, or a preferred model.
     candidates.sort((a,b)=>b.tier-a.tier||b.score-a.score);
     const used:Placement[]=[];
     const cap=this.route?5:labelLimit(c);
     let available=landmarkLimit(cap,c.view.zoom);
+    const roads:Placement[]=[];
     for(const p of candidates){
       if(used.length>=cap)break;
       if(performance.now()>this.slice)yield;
       if(p.limited&&!available||used.some(q=>conflicts(p,q)))continue;
       const a=p.anchor;
-      if(!a.guide&&a.role!==2&&c.view.pitch>7&&blocked(c,batches,a))continue;
+      const overviewRoad=overview&&a.role===0;
+      if(overviewRoad&&!roomForRoad(this.city,roads,p,roadCap))continue;
+      const hidden=!a.guide&&a.role!==2&&c.view.pitch>7&&blocked(c,batches,a);
+      if(hidden&&!(overviewRoad&&c.view.pitch>18))continue;
       if(a.role===0&&!a.guide&&c.view.pitch>18) {
         // Sample along the baseline, so a caption can settle on a clear
         // stretch of street instead of running up the corner of a tower.
@@ -273,9 +283,13 @@ export class Labels {
         const span=Math.hypot(q[0]-p.x,q[1]-p.y);
         if(span<.4)continue;
         const half=6*(p.w-13)*.9/span;
-        if(blocked(c,batches,a,a.x-ux*half,a.y-uy*half)||
-           blocked(c,batches,a,a.x+ux*half,a.y+uy*half))continue;
+        const left=blocked(c,batches,a,a.x-ux*half,a.y-uy*half);
+        const right=blocked(c,batches,a,a.x+ux*half,a.y+uy*half);
+        // At overview scale one clear sample is enough to locate a street.
+        // Close up, keep the full baseline clear of facades.
+        if(overview?hidden&&left&&right:left||right)continue;
       }
+      if(overviewRoad)roads.push(p);
       used.push(p);
       if(p.limited)available--;
     }

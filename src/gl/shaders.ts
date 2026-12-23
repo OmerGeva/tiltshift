@@ -1,5 +1,6 @@
 import { historyShader } from './history';
 import { facades } from './facades';
+import { shoreShader, waterMark, waterShader } from './water';
 
 // WebGL 2. Surfaces, walls, small objects and independently contributed models
 // share one vertex layout, one light rig and a predictable number of passes.
@@ -17,6 +18,7 @@ uniform bool tinted;
 flat out vec4 highlight;
 uniform mat4 transform;
 uniform bool instanced;
+uniform bool groundOnly;
 uniform vec3 viewRight;
 uniform vec3 viewUp;
 uniform vec3 offset;
@@ -33,6 +35,12 @@ void main(){
     M.x-=128.; UV=vec4(0.);
     N=vec3(0.,0.,1.);
     if(M.x>=32. && M.x<40.)M.x+=64.;
+  }
+  // The tile and the overview use 0–31 for land, water and streets.
+  // Clip the rest at the vertex stage, including the low-rise roof groups.
+  if(groundOnly && M.x>=32.) {
+    gl_Position=vec4(2.,2.,2.,1.);
+    return;
   }
   if(instanced){
     mat2 rot=mat2(orientation.x,orientation.y,-orientation.y,orientation.x);
@@ -85,6 +93,9 @@ void main(){
   gl_Position=transform*vec4(P,1.);
   // Leave a few depth units behind water at very high altitude.
   if(M.x<.5)gl_Position.z+=.0000017*gl_Position.w;
+  // Mark water in the sign of the flat material ID. This keeps five
+  // comparisons out of every fragment, including those over land.
+  if(M.x==1.||M.x==2.||M.x==13.||M.x==31.||M.x==68.)M.x=-M.x;
 }`;
 
 // Match the owner of a complete building, not the page under each
@@ -196,7 +207,7 @@ float box2(vec2 uv,vec2 ext,vec2 aa) {
   vec2 d=smoothstep(ext-aa,ext+aa,abs(uv));
   return (1.-d.x)*(1.-d.y);
 }
-float coverage(vec3 normal,float lit){
+float coverage(vec3 normal,float lit,bool water){
   vec3 s=(light*vec4(P,1.)).xyz*.5+.5;
   float edge=max(abs(s.x-.5),abs(s.y-.5));
   if(edge>=.5 || s.z>1. || s.z<0.) return 0.;
@@ -204,7 +215,7 @@ float coverage(vec3 normal,float lit){
   float depth=max(span,1200.)/.775;
   float bias=texel*(.147+.64*(1.-lit))*span/depth;
   s.z-=bias;
-  if(soft==0){
+  if(soft==0 || water){
     vec2 t=vec2(texel*.82,texel*.39);
     vec2 u=vec2(-t.y,t.x);
     float c=texture(shade,vec3(s.xy+t,s.z))+texture(shade,vec3(s.xy-t,s.z))
@@ -237,13 +248,9 @@ float coverage(vec3 normal,float lit){
   }
   return (1.-lightSum/float(samples))*fade;
 }
+${waterShader}
 ${facades}
 vec3 ground(int k){
-  if(k==1 || k==2 || k==13) {
-    // Coastlines and river polygons can overlap. Each gets the same hue.
-    return k==13?vec3(.377,.784,.891):vec3(.329,.712,.842);
-  }
-  if(k==31) return vec3(.325,.672,.653);
   if(k==3) return vec3(.70,.827,.561);
   if(k==4) return vec3(.535,.757,.50);
   if(k==5) return vec3(.646,.814,.505);
@@ -271,29 +278,33 @@ vec3 ground(int k){
   }
   return vec3(.922,.912,.871);
 }
-void main() {
+vec4 surfaceColor(vec3 v) {
   // Form derivatives in uniform control flow, before any discard.
   vec3 dx=dFdx(P),dy=dFdy(P);
   vec2 uvWidths=fwidth(UV.xy);
   float metres=1./(cssFocal*gl_FragCoord.w);
   if(replaced())discard;
   float side=dot(vec3(P.xy,1.),plane);
-  int k=int(M.x+.5);
+  int k=int(abs(M.x)+.5);
   bool pane=k==111;
   bool silvered=k==112;
   if(pane||silvered)k=66;
   bool deck=k==110;
   if(deck)k=64;
   bool river=dot(plane.xy,plane.xy)<.1;
-  bool water=k==1||k==2||k==13||k==31||k==68;
+  bool water=M.x<0.;
   if(reflectance<0.) {
     if(river) {
       if(water || P.z<=plane.z+.15 || (k<32 && k!=15 && k!=19)) discard;
     } else if(side<.024) discard;
   }
+  if(water){
+    // Metres per physical pixel can vary considerably across a tilted lake.
+    float footprint=sqrt(max(dot(dx.xy,dx.xy),dot(dy.xy,dy.xy)));
+    return vec4(waterColor(k,v,dx.xy,footprint,river),soft==0?1.:${waterMark});
+  }
   float var=M.y/255.;
   vec3 n=normalize(N+vec3(.00001));
-  vec3 v=normalize(eye-P);
   if(k==50 && M.w>254.){
     float r=dot(UV.xy,UV.xy);
     if(r>1.)discard;
@@ -555,7 +566,6 @@ void main() {
     if(k==65) emissive=base*1.16;
     if(k==66) {glaze=.318;base*=.978+.116*max(n.z,0.);}
     if(k==67) emissive=vec3(1.06,.735,.365)*.82;
-    if(k==68) {base*=.906;glaze=.262;emissive=base*.135;}
     if(k==69) {emissive=base*.54;ambient=1.07;}
     if(k==70) {glaze=.42;emissive=base*.27;}
     if(k==71) {emissive=base*(.283+.195*lit);glaze=.16;}
@@ -631,7 +641,7 @@ void main() {
     }
   }
   float shadow=0.;
-  if(shadows && lit>0.) shadow=coverage(n,lit)*(1.-smoothstep(3.4,5.,mpp))*(1.-smoothstep(.8,1.,night));
+  if(shadows && lit>0.) shadow=coverage(n,lit,false)*(1.-smoothstep(3.4,5.,mpp))*(1.-smoothstep(.8,1.,night));
   float ao=ambient*(1.-shadow*.059);
   float dusk=night*(1.-night)*4.;
   float lowSun=1.-smoothstep(.22,.69,sun.z);
@@ -645,8 +655,6 @@ void main() {
   day+=mix(vec3(.766,.908,1.),vec3(1.,.71,.443),lowSun)*spec*glaze;
   vec3 shadeColor=vec3(.176,.255,.398);
   if (k>=64 && k<96) shadeColor=vec3(.391,.442,.59);
-  if (k==1 || k==2 || k==13) shadeColor=vec3(.085,.215,.42);
-  if (k==31) shadeColor=vec3(.12,.307,.42);
   if (k==3||k==4||k==5||k==50||k==51||k==55||k==87) shadeColor=vec3(.135,.381,.502);
   if (road || k==20 || k==22 || k==24 || k==25 || k==26) shadeColor=vec3(.28,.328,.433);
   vec3 dark=(base*shadeColor+vec3(.012,.022,.064))*(.772+lit*.325+max(0.,n.z)*.109)*ao;
@@ -654,34 +662,6 @@ void main() {
   if(road)dark*=1.-.29*smoothstep(.31,2.93,mpp);
   vec3 c=mix(day,dark,smoothstep(.0,.958,nightMix));
   c+=emissive*smoothstep(.23,.964,night);
-  if(water){
-    float grazing=(1.-abs(v.z))*(k==31?.72:1.);
-    // Anchor ripples to east and north. A turn of the camera changes
-    // their reflection without sliding the crests along the waterfront.
-    vec2 q=P.xy+vec2(.26,.11)*time;
-    float scale=1./(1.+mpp*1.64);
-    float longwave=2.*noise2(q*.022)-1.;
-    vec2 uvw=mat2(.84,.542,-.542,.84)*q;
-    float a=2.*noise2(uvw*vec2(.083,.312)+longwave)-1.;
-    float b=2.*noise2(uvw*vec2(.251,.873)+vec2(.22,-.52)*time)-1.;
-    float wave=sin(a*3.2+b*1.59+longwave);
-    float r=wave*.59+b*.32*scale+longwave*.21;
-    float sparkle=smoothstep(.837,1.,wave)*smoothstep(.42,.99,b);
-    c+=vec3(.102,.242,.197)*grazing*grazing*(1.-night*.77)*(k==68?.34:1.);
-    float rippleFade=(1.-.95*smoothstep(.4,4.,mpp))*(k==31?.534:1.);
-    c+=vec3(.042,.067,.071)*rippleFade*(.59*r*scale+.56*longwave)*(1.-night*.65);
-    c+=vec3(.34,.38,.31)*rippleFade*sparkle*scale*(1.-night*.94);
-    if(reflectance>0. && river) {
-      vec2 warp=vec2(b*.28+.12*longwave,r)*(.0029+.0062*scale);
-      vec2 uv=gl_FragCoord.xy/resolution+warp;
-      vec4 ref=texture(mirrorImage,uv);
-      // The clear colour has zero alpha. Empty sky leaves water visible,
-      // while a lamp can spill light past the edge of a dark reflection.
-      float reflectionWeight=reflectance*(.373+.376*grazing+.14*night)*(k==68?.627:1.);
-      float level=1.-smoothstep(1.,4.,abs(P.z-plane.z));
-      c+=level*reflectionWeight*(ref.rgb*vec3(.793,.937,1.)-ref.a*c);
-    }
-  }
   if(silvered){
     // A continuous unlit curtain. Mounted mullions and spandrels belong to
     // the mesh, so there are no synthetic storeys across a double-height room.
@@ -698,13 +678,24 @@ void main() {
   c+=dusk*(vec3(.246,.081,.009)*lit*(1.-shadow)+vec3(.01,.0,.05));
   // Recolor the material before fog and antialiasing. Keep the light
   // across a facade, the windows at night and a fine rim at grazing angles.
-  if(highlight.a>0.&&k>=32&&!water){
+  if(highlight.a>0.&&k>=32){
     float luma=dot(c,vec3(.2126,.7152,.0722));
     float edgeLight=pow(1.-min(1.,abs(dot(v,n))),3.);
     vec3 coat=highlight.rgb*(.53+.52*luma+.22*lit*(1.-shadow)+.11*night);
     coat+=c*.12+vec3(.12*edgeLight)+emissive*night*.24;
     c=mix(c,coat,highlight.a);
   }
+  // The opacity channel is free in the opaque scene. Carry the visible
+  // surface through multisample resolve so a host's native lines can land
+  // on paths and elevated roads without painting the walls in front.
+  bool receiver=(k<32||deck||k==93||k==95)&&n.z>.52;
+  float alpha=receiver&&reflectance>=0.?0.:1.;
+  if(pane)alpha=.133+.355*pow(max(0.,1.-abs(dot(n,v))),2.7);
+  return vec4(c,alpha);
+}
+void main(){
+  vec3 v=normalize(eye-P);
+  vec4 surface=surfaceColor(v);
   float range=distance(eye,P);
   float mist=smoothstep(haze.x,haze.y,range)*(.712-.118*night);
   mist=mix(mist,1.,smoothstep(haze.y*1.13,haze.y*2.71+388.,range));
@@ -715,12 +706,7 @@ void main() {
   vec2 edge=min(P.xy-bounds.xy,bounds.zw-P.xy);
   float dissolve=1.-smoothstep(0.,min(1200.,max(84.,mpp*68.)),min(edge.x,edge.y));
   vec3 fog=farEnd>0.?skyColor(-v,horizon,sun,night):horizon;
-  // The opacity channel is free in the opaque scene. Carry the visible
-  // surface through multisample resolve so a host's native lines can land
-  // on paths and elevated roads without painting the walls in front.
-  bool receiver=(k<32||deck||k==93||k==95)&&!water&&n.z>.52;
-  color=vec4(mix(c,fog,max(mist,dissolve)),receiver&&reflectance>=0.?0.:1.);
-  if(pane)color.a=.133+.355*pow(max(0.,1.-abs(dot(n,v))),2.7);
+  color=vec4(mix(surface.rgb,fog,max(mist,dissolve)),surface.a);
 }`;
 
 /** The same city for full day or full night, without distant sky or replaced
@@ -780,10 +766,10 @@ vec3 tangent(vec2 axis,float z,vec3 ray) {
   return abs(a-z)<abs(b-z)? vec3(axis*a/focal,0.)+ray*(z-a) :
                             vec3(axis*b/focal,0.)+ray*(b-z);
 }
-void main(){
-  vec4 texelColor=texture(image,st);
-  vec3 raw=texelColor.rgb;
-  float z=at(st);
+${shoreShader}
+vec3 shadeSurface(vec3 raw,float z,float blur,bool water){
+  // Fade the bank into the unblurred colour before bokeh takes over.
+  if(water&&blur<=.55)return mix(shore(raw,z),raw,smoothstep(.08,.55,blur));
   vec3 ray=vec3((st-.5)/pixel/focal,1.);
   vec3 n=normalize(cross(tangent(vec2(0,1),z,ray),tangent(vec2(1,0),z,ray)));
   float r=clamp(radius*focal/z,4.,64.);
@@ -792,7 +778,6 @@ void main(){
   float occlusion=0.;
   vec3 bokeh=raw;
   float weight=1.;
-  float blur=clamp(abs(1.-focus/z)*aperture,0.,46.);
   for(int i=0;i<24;i++) {
     if(i>=taps)break;
     off=mat2(-.73737,.67549,-.67549,-.73737)*off;
@@ -812,8 +797,20 @@ void main(){
     }
   }
   raw=mix(raw,bokeh/weight,smoothstep(.55,1.9,blur));
+  // Water uses the shoreline for contact. Applying ambient occlusion
+  // only outside the focal plane would draw a line across a flat lake.
+  if(water)return raw;
   float ao=min(.43,1.37*occlusion/float(taps))*(1.-smoothstep(orbit*1.42+41.,orbit*3.71+115.,z));
   raw*=1.-ao*vec3(1.,.916,.724)*(1.-night*.34);
+  return raw;
+}
+void main(){
+  vec4 texelColor=texture(image,st);
+  vec3 raw=texelColor.rgb;
+  float z=at(st);
+  float blur=clamp(abs(1.-focus/z)*aperture,0.,46.);
+  bool water=abs(texelColor.a-${waterMark})<.00195;
+  raw=shadeSurface(raw,z,blur,water);
   if(night>.07) {
     vec3 bloom=texture(halo,st).rgb*.239+texture(aura,st).rgb*.471;
     float lum=max(raw.r,max(raw.g,raw.b));
@@ -821,7 +818,7 @@ void main(){
   }
   float vignette=dot(st-.5,st-.5);
   raw*=1.017-.115*vignette;
-  color=vec4(refine(raw,z),keepSurface?texelColor.a:1.);
+  color=vec4(refine(raw,z),keepSurface&&!water?texelColor.a:1.);
 }`;
 
 // Each light covers only its projected screen rectangle. Reconstructing the

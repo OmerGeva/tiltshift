@@ -93,6 +93,32 @@ function captions(options){
   return labels;
 }
 
+test('tilted views hide distant captions except selected destinations',()=>{
+  const pose={center:city.origin,zoom:15,pitch:65,bearing:0,altitude:0};
+  const camera=new Camera(city,pose,1100,720);
+  const park={x:0,y:camera.distance*.25,role:1,text:'Near',rank:145,angle:0};
+  const far={...park,y:camera.distance*.7,text:'Far'};
+  const labels=[park,far];
+  const l=captions();
+  assert.deepEqual(l.layout(camera,[{labels}]).map(p=>p.text),['Near']);
+  const tower=model('Tower','tower',0,far.y,1);
+  const skyline=new Camera({...city,landmarks:[tower]},pose,1100,720);
+  assert.deepEqual(l.layout(skyline,[]),[]);
+  const landmark=model('Gardens','park',0,far.y,1);
+  const c=new Camera({...city,landmarks:[landmark]},pose,1100,720);
+  assert.deepEqual(l.layout(c,[]),[]);
+  l.configure({destination:landmark.id});
+  assert.deepEqual(l.layout(c,[]).map(p=>p.text),['Gardens']);
+});
+
+test('survey districts are opt-in and leave space for parks',()=>{
+  const district={x:0,y:0,role:2,text:'Midtown',rank:170,angle:0};
+  const park={...district,role:1,text:'Green',rank:120};
+  const names=(options,labels)=>captions(options).layout(view(14),[{labels}]).map(p=>p.text);
+  assert.deepEqual(names(undefined,[district,park]),['Green']);
+  assert.deepEqual(names({priorities:{district:1}},[district]),['MIDTOWN']);
+});
+
 test('building detail is earned by proximity, with room for stations and selected places',()=>{
   const landmarks=[model('plain','tower',0,0),model('station','station',0,240),model('venue','sport',0,-240,1)];
   const l=captions();

@@ -4,7 +4,7 @@
   "license": "MIT",
   "origin": "survey",
   "checked": "2026-12-23",
-  "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art.",
+  "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art. Crossing shells are simplified for clearance. Wing setbacks, bays, passage heights, soffits, roof lines and planting drifts are estimates. Repeated bay windows and meadow detail along the 2.4 km route exceed building-scale budgets.",
   "sources": [
     {
       "kind": "data",
@@ -44,6 +44,63 @@
       "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1091605 (DOITT 1293959), 1012203 (DOITT 1109637), 1012223 (DOITT 514975), 1012541 (DOITT 215674), 1080359 (DOITT 1153994), 1090162 (DOITT 1272398)",
+      "use": "Survey footprint clearance at the elevated path, roof heights and placement of passage openings.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1006907503, 1006450011, 1006467502, 1007130001, 1007147501, 1006917502",
+      "use": "Lot associations of the generated shells at the park crossings.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1109637, 514975, 215674, 1153994",
+      "use": "Identify existing survey roof shells where they cross the viaduct.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://heatherwick.com/projects/buildings/lantern-house/",
+      "use": "Bay windows and shared low entrance between two wings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.slcearch.com/project/515-west-18th-street/",
+      "use": "West and east wing storey counts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2015/01/interview-with-the-architect-thomas-juul-hansen-on-505-west-19th-street.html",
+      "use": "High Line between two towers at West 19th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://greatperformances.com/venues/the-high-line/",
+      "use": "Covered galleries at 14th and Chelsea Market."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ennead.com/work/standard/",
+      "use": "Elevated concrete piers and glazed hotel above the walkway."
     }
   ]
 }

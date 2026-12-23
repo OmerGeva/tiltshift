@@ -53,11 +53,23 @@ def earth():
         if geom.is_empty:return
         geometry=json.loads(sh.to_geojson(sh.set_precision(geom,.001,mode='pointwise')))
         atlas.append(dict(type='Feature',properties=dict(k=kind,**fields),geometry=geometry))
-    for p,fields in features('admin_0_countries'):
+    countries=list(features('admin_0_countries'))
+    outlines=sh.boundary([p for p,_ in countries])
+    tree=sh.STRtree(outlines)
+    for i,(p,fields) in enumerate(countries):
         add('land',p)
+        # Stroke only edges shared by two countries. A stroke around the
+        # polygon would put a second, coarse coastline over the imagery.
+        for j in sorted(tree.query(outlines[i],predicate='intersects')):
+            if j>=i:continue
+            shared=sh.intersection(outlines[i],outlines[j])
+            if shared.length:add('border',sh.line_merge(shared))
         if fields['LABEL_Y'] is None:continue
+        # Rank alone would label small countries well beyond their coast.
+        area=p.area*np.cos(np.deg2rad(p.centroid.y))
+        rank=max(fields['LABELRANK'],4 if area<25 else 3 if area<65 else 2)
         add('country',sh.Point(fields['LABEL_X'],fields['LABEL_Y']),
-            name=fields['NAME'],rank=fields['LABELRANK'])
+            name=fields['NAME'],rank=rank)
     for p,_ in features('lakes'):add('lake',p)
     for p,_ in features('rivers_lake_centerlines'):add('river',p)
     for p,fields in features('populated_places_simple'):

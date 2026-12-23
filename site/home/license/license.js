@@ -30,7 +30,8 @@ for(const d of datasets)d.text=plain([d.name,d.by,d.use,d.license,name(d.city)].
 const query=new URLSearchParams(location.search)
 const views=['buildings','data','software']
 // The growing gallery would push a direct link to the credit off screen.
-const initialView=location.hash==='#land-cover'?'software':'buildings'
+const credit=hash=>hash==='#land-cover'||hash==='#globe'
+const initialView=credit(location.hash)?'software':'buildings'
 let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('city')||'',found=[],drawn=0
 $('search').value=query.get('q')||''
 
@@ -52,7 +53,7 @@ function update(){
   const known=[...new Set(all.map(x=>x.city))]
   if(city&&!known.includes(city))city=''
   $('cities').innerHTML=view==='software'?'':['',...known].map(c=>`<button type="button" data-city="${esc(c)}" aria-pressed="${c===city}">${c?esc(name(c)):'All cities'}</button>`).join('')
-  found=city?matched.filter(x=>x.city===city||x.city==='us'):matched
+  found=city?matched.filter(x=>x.city===city||x.city==='us'&&city!=='world'):matched
   // An exact start of the name belongs at the top.
   if(words.length)found.sort((a,b)=>plain(b.name).startsWith(words[0])-plain(a.name).startsWith(words[0]))
   drawn=0
@@ -113,9 +114,9 @@ sheet.onclose=()=>history.replaceState(null,'',location.pathname+location.search
 addEventListener('hashchange',()=>attempt(location.hash.slice(1)))
 const start=location.hash.slice(1)
 update()
-if(start==='land-cover'){
+if(credit(location.hash)){
   // The web font can reflow the table after the browser follows the fragment.
   await new Promise(requestAnimationFrame)
   await document.fonts.ready
-  if(location.hash==='#land-cover')$(start).scrollIntoView({behavior:'instant'})
+  if(location.hash==='#'+start)$(start).scrollIntoView({behavior:'instant'})
 }else if(start)attempt(start)

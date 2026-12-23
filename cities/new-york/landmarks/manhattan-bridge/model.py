@@ -5,12 +5,11 @@ from math import sin,cos,pi,tau
 from art import ashlar,lit_stone,glow,washed,floodlit,metal,lit,rectangle,glass,warm
 from details import archway,roundel
 from bridges import girder,Deck,suspension,lattice
-from transit import subway
 
 P=1470*.3048/2
 K=464.6
 PLACE=dict(name="Manhattan Bridge",group="bridge",at=[-73.99046256,40.70697363],
-           angle=23.005,order=17,view=[0,-99,51,16.549,64,-63],detail=412,frame=568,
+           angle=23.005,order=17,view=[0,-24,49,17.94,70,90],detail=412,frame=568,
            replace=[[0,s*P,41.2,12.35] for s in (-1,1)]+[[0,s*474,51,67] for s in (-1,1)],
            railCut=[[0,10,37,1760]],
            outlineCut=[[0,14,44.8,1855]],
@@ -255,7 +254,13 @@ def traffic(m):
                     m.wire(d.point(x,v,.741),u.point(x,w,-.56),.322,BRIGHT)
                 else:
                     m.wire(d.point(x,v,.741),u.point(x,w,-.56),.637,BRIGHT)
-    if m.detail:subway(m,-12.247,26,lambda y:surface(y)+.201)
+    # Screen the lower track approaches beneath the existing upper roadway.
+    for y in (-810,810):
+        for x in (-14.41,-6.49):
+            d.slab(x,y-19,y+19,.36,4.94,4.9,DEEP)
+        d.slab(-10.45,y-19,y+19,8.23,4.99,.38,STEEL)
+        for edge in (y-15,y+15):
+            m.box(-10.45,edge,surface(edge),7.72,.34,4.67,"17232c")
 
 
 def approach(m):

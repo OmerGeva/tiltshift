@@ -3,6 +3,7 @@ import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
 import {Ranges,clipPlanes} from '../gl/ranges';
 import {mirrorPlanes,reflection,type Reflection} from '../gl/reflection';
+import {waterRegion} from '../gl/water';
 import {lightMatrix,ShadowClock} from '../gl/light';
 import type {Batch,Engine,Frame,Output} from '../gl/scene';
 import {Mesh,UP,type Geometry} from '../mesh';
@@ -294,7 +295,7 @@ export class Renderer implements Engine {
     this.residency(cover,c);
     this.place(batches);
     const {main,mirror:reflected,sun}=this.views,pages=this.pages??this.empty;
-    const useShadow=c.mpp<5&&night<1;
+    const useShadow=!frame.groundOnly&&c.mpp<5&&night<1;
     if(!useShadow)this.shadowClock.late=false;
     if(useShadow)this.shadows(encoder,sun,batches,c,[azimuth,altitude].join(':'),pose);
     if(this.target?.w!==w||this.target.h!==h){
@@ -309,8 +310,9 @@ export class Renderer implements Engine {
                     .947-.82*night+.088*dusk-.078*low,
                     .99-.754*night+.055*dusk-.187*low];
     // On small screens use the sky and ripple model directly.
-    const mirror=!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
-    const shared={light:this.light,sun:this.sun,night,time:frame.time,bounds:c.city.bounds,mpp:c.mpp,cssFocal:c.focal,
+    const mirror=!frame.groundOnly&&!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
+    const shared={light:this.light,sun:this.sun,night,groundOnly:!!frame.groundOnly,time:frame.time,
+      waterRegion:waterRegion(c.city),bounds:c.city.bounds,mpp:c.mpp,cssFocal:c.focal,
       detail:clamp(1.4-c.mpp*.94,0,1),horizon:sky,haze:c.haze,farEnd:c.shot?.visibility?c.far:0,
       texel:1/this.resolution,shadows:useShadow,span:this.shadowSpan,hasCover:!!this.land};
     const phase=night===0?1 as const:night===1&&!useShadow?2 as const:undefined;
@@ -346,7 +348,7 @@ export class Renderer implements Engine {
       this.bloom.render(encoder,target.color);
       this.calls+=5;
     }
-    if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
+    if(!frame.groundOnly&&!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
     this.show(encoder,frame,target,output);
     return {drawCalls:this.calls,triangles:this.triangles};
   }

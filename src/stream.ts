@@ -1,3 +1,4 @@
+import {trailingCars} from './tiles/consist';
 import type {Camera} from './camera';
 import type { Geometry } from './mesh';
 import type { CityManifest, Landmark, Mask, Vec3 } from './types';
@@ -10,6 +11,7 @@ import {around} from './tiles/around';
 import {packedURL,tileURL} from './tiles/store';
 import { Predictor } from './tiles/predictor';
 import { PageTable, selectResidents } from './tiles/pages';
+import type {cityCover} from './cover';
 export { shownModels } from './tiles/spatial';
 
 declare const __WORKER__: string;
@@ -54,6 +56,7 @@ export class Stream {
   private sweeping=false;
   private transit?:Transit;
   private resident=new Map<string,Resident>();
+  private consists=new WeakMap<Batch,Batch[]>();
   private busy=new Map<string,Pending>();
   private messages=new Map<number,Pending>();
   private queue:Job[]=[];
@@ -77,6 +80,8 @@ export class Stream {
   private workerFault=false;
   private presented=false;
   private reveal?:number;
+  groundOnly=true;
+  private land?:ImageBitmap|null;
   private cells:Cell[]=[];
   private models:[string,string][]=[];
   private lastCells:Cell[]=[];
@@ -109,7 +114,7 @@ export class Stream {
     this.gpuBytes+=(colors?.byteLength??0)-previous;
     if(colors)this.tints.set(batch,colors.byteLength);else this.tints.delete(batch);
   }
-  get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
+  get pending(){return this.queue.length+this.busy.size+this.uploads.length+Number(this.groundOnly&&this.groundTiles>0);}
   get errors(){return this.failed.size;}
   constructor(readonly renderer:Engine, readonly city:CityManifest, private root:string,
     private invalidate:()=>void,private error:(e:Error)=>void,workerURL?:string|URL,overview?:ArrayBuffer,private preview?:Head) {
@@ -182,6 +187,18 @@ export class Stream {
     });
     if(overview)this.backdrop(overview);
   }
+  cover(load:ReturnType<typeof cityCover>){
+    this.land=null;
+    load().then(image=>{
+      if(this.dead)image?.close();
+      else if(image){this.land=image;this.invalidate();}
+    }).catch(error=>{if(!this.dead)console.warn('Land cover unavailable',error);});
+  }
+  takeLand(){
+    const image=this.land;
+    this.land=undefined;
+    return image;
+  }
   /** A single worker upload is retained even if the user jumps across
    * the entire map and the nearest detailed tile is still on the wire. */
   backdrop(overview:ArrayBuffer) {
@@ -197,6 +214,8 @@ export class Stream {
   }
   /** Continue from a preview of the same city, without a second download. */
   inherit(other:Stream,late?:Promise<ArrayBuffer|undefined>,request?:AbortController) {
+    // The preview has already shown the ground. Do not flatten it again.
+    this.groundOnly=other.groundOnly&&!other.groundTiles;
     this.trailing=request;
     late?.catch(()=>undefined).then(data=>{
       // The controller also holds on to everything the preview consists of.
@@ -410,7 +429,7 @@ export class Stream {
     if(far&&(!edge||this.transit)||forecast&&!center&&this.transit&&cell.level<=1)return;
     // The rest of the incoming edge queues behind blocks as near on screen.
     const rank=center?(forecast?-46:-100):far?priority+1:forecast?priority-.93:
-      !this.presented&&this.preview?.has(key)?-96:priority;
+      !this.presented&&this.preview?.has(key)?-99:priority;
     this.add({key,url:this.tile(key),priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
@@ -482,6 +501,8 @@ export class Stream {
         return true;
       });
     }
+    // Opening streets (-100, -99) come before the featured model (-98).
+    // It can load ahead of distant tiles and pavement markings.
     this.queue.sort((a,b)=>a.priority-b.priority);
     let stalled=false;
     for (const [key,{controller,id,sent}] of this.busy) {
@@ -544,14 +565,13 @@ export class Stream {
   }
   pin() {for(const key of this.wanted)this.pinned.add(key);}
   unpin(){this.pinned.clear();}
-  // The first picture has no earlier geometry to blend with. Present the
-  // subject and its street together so neither fades in over an empty space.
-  // A slow or missing part can only hold the first usable block for 200 ms.
+  // Give adjacent streets up to 200 ms to join the first block. A model
+  // in the same group never holds the ground back.
   private showFirst(ground:number){
     if(!this.preview||this.presented)return true;
     if(!ground)return false;
     for(const key of this.preview.keys()){
-      if(!this.wanted.has(key)||this.resident.has(key)||this.failed.has(key))continue;
+      if(key.startsWith('m/')||!this.wanted.has(key)||this.resident.has(key)||this.failed.has(key))continue;
       this.reveal??=window.setTimeout(()=>{this.presented=true;this.invalidate();},200);
       return false;
     }
@@ -572,7 +592,11 @@ export class Stream {
       const batch=this.renderer.upload(mesh);
       if(onPavement&&key.startsWith('paint/'))onPavement(batch,mesh);
       batch.landmark=landmark;
-      if(landmark)batch.motion=this.city.landmarks.find(m=>m.id===landmark)?.motion;
+      if(landmark){
+        const model=this.city.landmarks.find(m=>m.id===landmark);
+        batch.motion=model?.motion;
+        if(model?.consist&&batch.motion)this.consists.set(batch,trailingCars(batch,model.consist));
+      }
       this.resident.set(key,{batch,frame:this.version});
       this.gpuBytes+=batch.bytes;
       if(performance.now()-start>3) break;
@@ -582,7 +606,11 @@ export class Stream {
     const {active:selected,partial,missing}=selectResidents(this.cells,this.lastCells,key=>this.resident.has(key));
     this.refining=missing;
     if(!this.showFirst(selected.length))return [];
+    // Draw streets once, then use all available buildings on the very
+    // next frame, even while surrounding tiles and vegetation are loading.
+    if(this.groundOnly&&this.groundTiles)this.groundOnly=false;
     this.lastCells=selected;this.groundTiles=selected.length;
+    if(this.groundOnly&&this.groundTiles)this.invalidate();
     const overview=missing?this.uploaded('overview'):undefined;
     this.overview=!!overview;
     const masks=overview||partial.size?this.table.forCells(selected):undefined;
@@ -602,9 +630,12 @@ export class Stream {
       const batch=this.uploaded(overlay);
       if(batch)active.push(batch);
     }
-    for(const [key,alt] of this.models){
+    if(!this.groundOnly)for(const [key,alt] of this.models){
       const batch=this.uploaded(key)||this.uploaded(alt);
-      if (batch) active.push(batch);
+      if(!batch)continue;
+      active.push(batch);
+      const cars=this.consists.get(batch);
+      if(cars)active.push(...cars);
     }
     const target=this.budget;
     if (this.gpuBytes>target) {
@@ -625,6 +656,7 @@ export class Stream {
   }
   destroy(){
     this.dead=true;this.trailing?.abort();this.trailing=undefined;
+    this.land?.close();
     clearTimeout(this.reveal);
     const {twin}=this;
     // Downloads that the other stream may be waiting for run to their end.
