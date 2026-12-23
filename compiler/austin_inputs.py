@@ -94,7 +94,10 @@ def fetch():
 LAS_ROOT = ('https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/'
             'USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/')
 SHEETS = ('3097424d1 3097424d2 3097424d3 3097424d4 3097433a1 3097433a2 3097433a3 '
-          '3097433a4 3097433c1 3097433c2 3097433c3 3097433c4 3097511a1').split()
+          '3097433a4 3097433c1 3097433c2 3097433c3 3097433c4 3097511a1 '
+          '3097422a3 3097422a4 3097514d3 3097514d4 3097502b2 3097502a2 '
+          '3097422d3 3097424b1 3097424b4 3097511b1 3097433b1 3097502b4 '
+          '3097503a1 3097512c4').split()
 
 
 def sheet_name(key):
