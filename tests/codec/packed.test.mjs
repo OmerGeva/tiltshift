@@ -109,6 +109,27 @@ test('a worker says when it can unpack, and asks for the plain copy when it can 
   }
 });
 
+test('landmarks and overviews are never taken for packed tiles',async()=>{
+  // One of each format in use, to a worker without the module.
+  const kinds=new Map();
+  for(const id of cities) {
+    const {models}=city(id);
+    for(const {file,position} of [...models,{file:'overview.bka'}]) {
+      const data=gunzipSync(readFileSync(`tiles/${id}/${file}`)),kind=data.toString('latin1',0,4);
+      if(!kinds.has(kind))kinds.set(kind,{data:exact(data),position,overview:!position});
+    }
+  }
+  assert.ok(kinds.has('BM03'));
+  const replies=[];let wake;
+  const self={postMessage(m){replies.push(m);wake?.();}};
+  vm.runInContext(readFileSync('dist/worker.js','utf8'),vm.createContext({self,Blob,Response,DecompressionStream,TextDecoder}));
+  self.onmessage({data:{ways:[]}});
+  let id=0;
+  for(const job of kinds.values())self.onmessage({data:{id:++id,...job}});
+  while(replies.length<kinds.size)await new Promise(done=>wake=done);
+  for(const m of replies)assert.ok(m.mesh&&!m.plain,[...kinds.keys()][m.id-1]);
+});
+
 test('the stream asks for packed tiles once they can be read, and falls back',async()=>{
   const {Stream}=await source('src/stream.ts'),asked=[],{Worker:before,fetch:real}=globalThis;
   let missing=false,stream;

@@ -143,7 +143,7 @@ export class Stream {
       if (!req) return;
       const key=req.job.key;
       this.messages.delete(id);
-      if(plain&&!req.plain){
+      if(plain&&!req.plain&&!req.job.landmark){
         this.cache.forget(key);
         this.unpacked(req);
         req.sent=performance.now();

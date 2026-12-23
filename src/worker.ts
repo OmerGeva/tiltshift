@@ -7,8 +7,8 @@ let terrain:Relief|undefined;
 let replaced=new Set<number>();
 interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3 }
 
-/** BK03 or BP03, which decode.ts can't read. */
-const packed=(data:ArrayBuffer)=>data.byteLength>3&&new Uint8Array(data)[0]===66&&new Uint8Array(data)[3]===51;
+/** BK03 or BP03, which decode.ts can't read. A model can be a BM03. */
+const packed=(data:ArrayBuffer)=>/^B[KP]03/.test(String.fromCharCode(...new Uint8Array(data.slice(0,4))));
 const gunzip=(data:BlobPart)=>
   new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 // TypeScript builds every mesh until the module has loaded. It carries on in
@@ -43,7 +43,7 @@ async function decode(job:Work) {
     let raw=data;
     if (new Uint8Array(raw)[0]===31)raw=await gunzip(raw);
     let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
-    if(!mesh&&packed(raw)){
+    if(!mesh&&!overview&&!position&&packed(raw)){
       // Damaged on the way, or more than the module can take. The plain copy
       // of the same tile suits both decoders.
       self.postMessage({id,plain:true});
