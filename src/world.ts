@@ -1,7 +1,7 @@
 import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
-import {darkLabels,labelInk,parkDepthLimit} from './labels/type';
+import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
 import {coverCredit,coverIndex,hasCover} from './cover';
 import {rootURL,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
@@ -123,6 +123,8 @@ export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
 }
 
 function planetLayers():LayerSpecification[] {
+  // Water names can extend to the horizon. Other names stay near the viewer.
+  const nearby=(filter:Expr):Expr=>['all',filter,['<=',['distance-from-camera'],labelDepthLimit]];
   const base=(layer:string)=>({source:planet,'source-layer':layer});
   // Bring the regional fills in as the globe fades out. Otherwise the
   // ocean changes color in one frame when vector water first appears.
@@ -217,15 +219,14 @@ function planetLayers():LayerSpecification[] {
       paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':tone('#58bcdf','#0c347a'),'text-halo-width':1}},
     // Only park names from the POI feed. The city renderer owns model captions.
     {id:'bk-park-names',type:'symbol',...base('poi'),minzoom:14,
-      filter:['all',['has','name'],types('park','national_park','nature_reserve'),
-        ['<=',['distance-from-camera'],parkDepthLimit]],
+      filter:nearby(['all',['has','name'],types('park','national_park','nature_reserve')]),
       layout:{'text-field':key,'text-font':bold,'text-size':13,'text-max-width':12,
         'text-padding':22,'symbol-sort-key':rank},
       paint:{...textPaint,'text-color':tone(...labelInk.park),'text-halo-width':1.5}},
     {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:13,
-      filter:['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
+      filter:nearby(['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
         15,types('motorway','trunk','primary','secondary','tertiary'),
-        17,types('motorway','trunk','primary','secondary','tertiary','minor','residential','unclassified','living_street')]],
+        17,types('motorway','trunk','primary','secondary','tertiary','minor','residential','unclassified','living_street')]]),
       layout:{'text-field':['get','name'],'text-font':bold,
         'text-size':['interpolate',['linear'],['zoom'],12,10.8,14,11.6,16,13.1,18,15.5,20,17.1],
         'text-letter-spacing':.012,'text-keep-upright':true,'text-pitch-alignment':'viewport',
@@ -235,11 +236,11 @@ function planetLayers():LayerSpecification[] {
       paint:{...textPaint,'text-color':tone(...labelInk.road),'text-halo-color':tone(...labelInk.roadHalo),'text-halo-width':1.25,
         'text-opacity':.96}},
     {id:'bk-towns',type:'symbol',...base('place'),minzoom:5.3,maxzoom:13,
-      filter:['step',['zoom'],types('state','country'),7.45,types('state','town'),10,types('town','village','hamlet')],
+      filter:nearby(['step',['zoom'],types('state','country'),7.45,types('state','town'),10,types('town','village','hamlet')]),
       layout:{'text-field':key,'text-font':typeface,'text-size':['match',['get','class'],'town',13.4,'state',14,12],
         'text-padding':19,'symbol-sort-key':rank},paint:{...textPaint,'text-color':tone('#4f5565','#c1cbe1')}},
     {id:'bk-places',type:'symbol',...base('place'),minzoom:5,maxzoom:13,
-      filter:types('city'),layout:{'text-field':key,'text-font':bold,
+      filter:nearby(types('city')),layout:{'text-field':key,'text-font':bold,
         'text-size':['interpolate',['linear'],['zoom'],5,['case',['<=',rank,2],16,13],10,
           ['case',['<=',rank,2],23,16],13,['case',['<=',rank,2],25,17]],
         'text-letter-spacing':.01,'text-padding':15,'symbol-sort-key':rank},

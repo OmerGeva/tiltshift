@@ -59,8 +59,11 @@ await session(async(browser,origin,family)=>{
   const symbols=await page.evaluate(()=>map.getStyle().layers.filter(l=>l.type==='symbol'&&l['source-layer']));
   const poi=symbols.filter(l=>l['source-layer']==='poi');
   assert.deepEqual(poi.map(l=>l.id),['bk-park-names']);
-  assert.deepEqual(poi[0].filter,['all',['has','name'],['in',['get','class'],['literal',['park','national_park','nature_reserve']]],
-    ['<=',['distance-from-camera'],1.4]]);
+  assert.deepEqual(poi[0].filter[1],['all',['has','name'],['in',['get','class'],['literal',['park','national_park','nature_reserve']]]]);
+  for(const layer of symbols){
+    if(layer.id==='bk-waters')assert.equal(layer.filter,undefined);
+    else assert.deepEqual(layer.filter.at(-1),['<=',['distance-from-camera'],1.4],layer.id);
+  }
   assert.ok(symbols.filter(l=>l['source-layer']==='place').every(l=>l.maxzoom<=13));
   for(const theme of ['day','night']){
     const {changes,colors}=await page.evaluate(async({points,theme})=>{
