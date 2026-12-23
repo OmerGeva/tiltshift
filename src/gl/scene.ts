@@ -5,10 +5,12 @@ import type {Pose,Scene} from './pointer/pose';
 import type {MotionKey,Quality,Sun,Vec3} from '../types';
 
 /** What selection, labels and picking need to know about an uploaded mesh. */
-export interface Batch extends Pick<Geometry,'clusters'|'groundIndices'|'instances'|'labels'|'water'|'field'> {
+export interface Batch extends Pick<Geometry,'clusters'|'groundIndices'|'labels'|'water'|'field'> {
   readonly id:number;
   readonly bytes:number;
   readonly count:number;
+  /** Pages of an overview with water. See pools.ts. */
+  readonly pools?:Int32Array;
   cover?:PageMask;
   landmark?:string;
   motion?:MotionKey[];

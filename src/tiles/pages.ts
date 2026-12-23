@@ -70,9 +70,12 @@ export class PageTable {
 
 export class PageMask {
   constructor(readonly level:number,readonly data:Uint8Array<ArrayBuffer>,private table:PageTable){}
-  replaced(x:number,y:number) {
+  replaced(x:number,y:number) {return this.finest(x,y)>this.level;}
+  /** Whether any tile stands in for the overview here. */
+  occupied(x:number,y:number) {return this.finest(x,y)>0;}
+  private finest(x:number,y:number) {
     const [w,s,e,n]=this.table.bounds;
-    if(x<w||y<s||x>=e||y>=n)return false;
-    return this.data[Math.floor((x-w)/PAGE)+Math.floor((y-s)/PAGE)*this.table.width]>this.level;
+    if(x<w||y<s||x>=e||y>=n)return 0;
+    return this.data[Math.floor((x-w)/PAGE)+Math.floor((y-s)/PAGE)*this.table.width];
   }
 }

@@ -1,9 +1,20 @@
 import {Camera,clamp} from '../camera';
 import type {Vec3} from '../types';
 import {groundAt} from '../terrain';
+import {eachPool,poolWindow,windowPlanes,type Pool,type Window} from './pools';
 
-export interface Reflection {plane:Vec3; strength:number; camera:Camera; id?:string; water?:boolean}
-type Surface = {landmark?:string;water?:Float32Array};
+export interface Reflection {
+  plane:Vec3; strength:number; camera:Camera; id?:string; water?:boolean;
+  /** Only this part of the image is ever looked at. */
+  window?:Window;
+}
+type Surface = Pool&{landmark?:string};
+
+/** Planes in front of everything that the mirror needs to draw. */
+export function mirrorPlanes({camera,water,plane:[x,y,d],window}:Reflection):number[][] {
+  // The shader drops what lies under water or behind the glass.
+  return [...window?windowPlanes(camera,window):camera.planes,water?[0,0,1,-d-.15]:[x,y,0,d-.024]];
+}
 
 function river(c:Camera,visible:Surface[],high:boolean):Reflection|undefined {
   const limit=high?3.15:1.78;
@@ -12,24 +23,28 @@ function river(c:Camera,visible:Surface[],high:boolean):Reflection|undefined {
   const screen=c.width*c.height;
   // A hand-modeled basin may cover another water polygon near ground
   // level. Vote by projected surface area rather than the biggest triangle.
+  // Neighbours mostly share a level, so the last one is kept at hand.
   const levels=new Map<number,number>();
-  for(const {water:w,landmark} of visible){
-    if(!w)continue;
-    for(let i=0;i<w.length;i+=5){
-      const x=w[i],y=w[i+1],z=w[i+2],r=w[i+3];
-      const depth=c.depth(x,y,z);
-      if(depth<=c.near || !c.intersects(x,y,r,z+.32))continue;
-      const size=w[i+4]*Math.pow(c.focal/depth,2)*Math.min(1,Math.abs(c.eye[2]-z)/depth);
-      area+=size;
-      const h=landmark?Math.round(z*10)*.1:Math.round(z*2)*.5;
-      const score=(levels.get(h)??0)+size*(landmark?3:1);
-      levels.set(h,score);
-      if(score>best) {best=score;level=h;}
-    }
-  }
+  let last=NaN,score=0,model=false;
+  const settle=()=>{
+    levels.set(last,score);
+    if(score>best) {best=score;level=last;}
+  };
+  const visit=(w:Float32Array,i:number)=>{
+    const z=w[i+2],depth=c.depth(w[i],w[i+1],z);
+    if(depth<=c.near)return;
+    const scale=c.focal/depth,size=w[i+4]*scale*scale*Math.min(1,Math.abs(c.eye[2]-z)/depth);
+    area+=size;
+    const h=model?Math.round(z*10)*.1:Math.round(z*2)*.5;
+    if(h!==last){settle();last=h;score=levels.get(h)??0;}
+    score+=size*(model?3:1);
+  };
+  for(const {water,landmark} of visible)if(water){model=!!landmark;eachPool(c,water,visit);}
+  settle();
   const strength=clamp((area/screen-.003)*45,0,1)*clamp((limit-c.mpp)*1.4,0,1)*clamp((c.view.pitch-12)/18,0,1);
   if(strength<.025)return;
-  return {water:true,plane:[0,0,level],strength,camera:new Camera(c.city,c.view,c.width,c.height,level,c.shot,c.framing)};
+  return {water:true,plane:[0,0,level],strength,window:poolWindow(c,visible,level),
+    camera:new Camera(c.city,c.view,c.width,c.height,level,c.shot,c.framing)};
 }
 
 /** At most one close facade renders a planar reflection. Buildings without a

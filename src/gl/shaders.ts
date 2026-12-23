@@ -695,15 +695,14 @@ void main() {
   if(pane)color.a=.133+.355*pow(max(0.,1.-abs(dot(n,v))),2.7);
 }`;
 
-/** The same city for full day or full night, without mirrors, distant sky or
- * replaced pages. Constants free the GPU from work that cannot matter, and
+/** The same city for full day or full night, without distant sky or replaced
+ * pages, and without a mirror unless the view has one. Constants free the GPU from work that cannot matter, and
  * without that discard a phone can reject hidden surfaces early. */
-export function specialized(night:0|1) {
+export function specialized(night:0|1,mirror=false) {
   let code=fragment;
   for(const [from,to] of [
     ['uniform float night;',`const float night=${night}.;`],
-    ['uniform int soft;','const int soft=1;'],
-    ['uniform float reflectance;','const float reflectance=0.;'],
+    ...mirror?[]:[['uniform int soft;','const int soft=1;'],['uniform float reflectance;','const float reflectance=0.;']],
     ['uniform float farEnd;','const float farEnd=0.;'],
     ['if(replaced())discard;',''],
     ...night?[['uniform bool shadows;','const bool shadows=false;']]:[]
