@@ -1,4 +1,4 @@
-// The planet behind the hero. One full-screen shader over BoroughKit's own
+// The planet behind the hero. One full-screen shader over the map's own
 // relief tiles, using the light and haze of src/gl/orbit.ts. It is kept apart
 // from the maps so the opening needs neither MapLibre nor a tile service.
 const rad=Math.PI/180

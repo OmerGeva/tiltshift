@@ -234,50 +234,6 @@ setTimeout(()=>{begin();if(!opened)setTimeout(land,2600)},3500)
 if(still)land()
 wake()
 
-// One window is one kilobyte. Start with a measured desktop landing, then
-// use the sizes this browser reports for its own.
-const parts=[
-  ['City outline',137,/overview\.bka$/],
-  ['Streets and buildings',257,/\/\d+\/[-\d_]+\.bkt$|\/paint\//],
-  ['Renderer',61,/\/boroughkit\.js$/],
-  ['Terrain',137,/terrain\.bkh$/],
-  ['Landmark models',18,/\.bkm$/],
-  ['City index',15,/new-york\/city\.json$/],
-  ['Planet',135,/\/earth-(day|night)\.webp$/]
-]
-function skyline(sizes){
-  const wide=14,tall=Math.max(...sizes.map(n=>Math.ceil(n/wide)))
-  $('total').textContent=sizes.reduce((a,b)=>a+b,0).toLocaleString('en-US')
-  $('skyline').replaceChildren(...parts.map(([name],k)=>{
-    const n=sizes[k],rows=Math.ceil(n/wide),rest=n%wide||wide
-    const tower=document.createElement('div'),text=document.createElement('p'),value=document.createElement('b')
-    let windows=''
-    for(let i=0;i<n;i++){
-      const lit=(Math.imul(i+7*k+3,2654435761)>>>0)%100<68
-      windows+=`<rect class="w${lit?' l':''}" x="${i%wide*10+4}" y="${(rows-1-Math.floor(i/wide))*12+4}" width="6" height="7.5"/>`
-    }
-    const h=rows*12+4
-    const shape=rows>1?`M0 ${h}V12H0V${rest<wide?12:0}H${rest<wide?0:wide*10+4}${rest<wide?`V0H${rest*10+4}V12H${wide*10+4}`:''}V${h}Z`:`M0 ${h}V0H${rest*10+4}V${h}Z`
-    tower.className='tower'
-    tower.innerHTML=`<svg viewBox="0 0 ${wide*10+4} ${h}" aria-hidden="true"><path class="wall" d="${shape}"/>${windows}</svg>`
-    value.textContent=n+' KB'
-    text.append(value,name)
-    tower.append(text)
-    return tower
-  }))
-}
-skyline(parts.map(p=>p[1]))
-const arrival=still?hero.ready:new Promise(done=>{const off=hero.on('moveend',()=>{if(opened){off();done()}})})
-arrival.then(()=>hero.whenIdle()).then(()=>{
-  if(turn)return
-  const files=performance.getEntriesByType('resource')
-  const sizes=parts.map(([,,match])=>Math.round(files.filter(f=>match.test(new URL(f.name).pathname))
-    .reduce((sum,f)=>sum+f.encodedBodySize,0)/1000))
-  // Some browsers hide sizes for cached files. Keep the measured example then.
-  if(sizes.every(n=>n>0))skyline(sizes)
-  $('skyline').dataset.measured=true
-}).catch(error=>console.error(error))
-
 // Every sample runs the call it shows.
 const other=()=>theme()==='night'?'day':'night'
 const samples={
@@ -301,11 +257,6 @@ const samples={
     code:next=>`map.<u>setTheme</u>(<s>'${next}'</s>)`,
     note:'Your interface can change with the map.',
     run:async(map,next)=>setTheme(next)
-  },
-  city:{
-    code:()=>`<i>await</i> map.<u>setCity</u>(<s>'boston'</s>, {\n  place: <s>'fenway-park'</s>\n})`,
-    note:'New York, Boston and San Francisco are included.',
-    run:map=>map.setCity('boston',{place:'fenway-park'})
   },
   libre:{
     code:()=>`<i>import</i> { createMap } <i>from</i> <s>'boroughkit'</s>\n<i>import</i> <s>'maplibre-gl/dist/maplibre-gl.css'</s>\n\n<i>const</i> map = <i>await</i> <u>createMap</u>({\n  container: <s>'map'</s>,\n  place: <s>'flatiron'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\nmap.borough.<u>setTheme</u>(<s>'night'</s>)`,

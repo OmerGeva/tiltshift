@@ -18,13 +18,13 @@ await session(async(browser,origin)=>{
     await page.goto(origin+'/home/');
     await page.waitForFunction(()=>!document.documentElement.classList.contains('wait'));
     console.log(name,'box opens',Date.now()-began,'ms');
-    await page.waitForFunction(()=>document.querySelector('#skyline').dataset.measured,null,{timeout:20000});
+    await page.waitForLoadState('networkidle');
     assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('night')),theme==='night');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' overflows');
     await shot('1-hero');
-    const total=Number((await page.textContent('#total')).replace(',',''));
+    const total=await page.evaluate(()=>Math.round(performance.getEntriesByType('resource')
+      .filter(f=>/\/tiles\/|\/boroughkit\.js$|\/earth-/.test(new URL(f.name).pathname)).reduce((sum,f)=>sum+f.encodedBodySize,0)/1000));
     assert.ok(total>700&&total<2200,'weight '+total);
-    assert.equal(await page.locator('.tower .w').count(),total);
     console.log(name,'first view',total,'KB');
     // A plain wheel over the map belongs to the page.
     await page.mouse.move(width/2,height*.75);
@@ -34,13 +34,13 @@ await session(async(browser,origin)=>{
       assert.ok((await page.textContent('#hint')).length);
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     }
-    for(const [section,label] of [['.weight','2-weight'],['.code','3-code'],['.landmarks','4-landmarks'],['.closing','5-closing']]){
+    for(const [section,label] of [['.code','3-code'],['.landmarks','4-landmarks'],['.closing','5-closing']]){
       await page.locator(section).evaluate(el=>scrollTo({top:el.offsetTop,behavior:'instant'}));
       await page.waitForLoadState('networkidle');await page.waitForTimeout(900);
       await shot(label);
     }
     await page.locator('.code').evaluate(el=>scrollTo({top:el.offsetTop,behavior:'instant'}));
-    for(const tab of ['fly','city','night','libre']){
+    for(const tab of ['fly','night','libre']){
       await page.click('#tab-'+tab);
       assert.equal(await page.getAttribute('#tab-'+tab,'aria-selected'),'true');
       await page.waitForTimeout(tab==='fly'?3400:1500);

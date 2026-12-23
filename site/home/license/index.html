@@ -3,8 +3,8 @@
 <!-- Written by tests/website/license.mjs -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Buildings and licenses · BoroughKit</title>
-<meta name="description" content="Browse every BoroughKit building. All of them are MIT licensed and ready for commercial use.">
+<title>Buildings and licenses · Tiltshift</title>
+<meta name="description" content="Browse every Tiltshift building. All of them are MIT licensed and ready for commercial use.">
 <meta name="theme-color" content="#f4f1ed">
 <link rel="icon" href="/mark.svg">
 <script>
@@ -13,19 +13,16 @@
   const wanted=new URLSearchParams(location.search).get('theme')||saved
   if(wanted?wanted==='night':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('night')
 </script>
-<link rel="preload" href="/home/font/borough-round.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/license/buildings.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="/home/home.css">
 <link rel="stylesheet" href="/home/license/license.css">
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/home/"><img src="/mark.svg" alt="" width="30" height="30">BoroughKit</a>
+  <a class="brand" href="/home/">Tiltshift</a>
   <nav aria-label="Main">
-    <a href="/home/#code">Code</a>
-    <a href="/home/#landmarks">Landmarks</a>
-    <a href="/home/#extend">Extend</a>
-    <a href="/home/license/" aria-current="page">License</a>
+    <a href="/home/license/" aria-current="page">Buildings</a>
     <a href="https://github.com/sridvijay/boroughkit">GitHub</a>
   </nav>
   <button id="theme" class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode">
@@ -37,7 +34,7 @@
 <main id="content">
 <section class="top">
   <h1>Every building is yours to use</h1>
-  <p class="lead">Put them in your app, your game or your client’s website. Every BoroughKit building is MIT licensed, free for commercial use and made from public records.</p>
+  <p class="lead">Put them in your app, your game or your client’s website. Every Tiltshift building is MIT licensed, free for commercial use and made from public records.</p>
 </section>
 
 <section class="desk" id="desk">
@@ -54,9 +51,9 @@
   <div id="data" hidden><table><thead><tr><th>Dataset</th><th>Published by</th><th>Used for</th><th>License</th></tr></thead><tbody></tbody></table></div>
   <div id="software" hidden>
     <table><thead><tr><th>Component</th><th>License</th><th>Commercial use</th><th>What you need to do</th></tr></thead><tbody>
-    <tr><th scope="row">BoroughKit code and tools</th><td data-label="License"><a href="https://github.com/sridvijay/boroughkit/blob/kit/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice</td></tr>
-    <tr><th scope="row">BoroughKit building models</th><td data-label="License"><a href="https://github.com/sridvijay/boroughkit/blob/kit/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice</td></tr>
-    <tr><th scope="row">Earcut, shape drawing</th><td data-label="License"><a href="https://github.com/mapbox/earcut/blob/main/LICENSE">ISC</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Included in the BoroughKit file</td></tr>
+    <tr><th scope="row">Tiltshift code and tools</th><td data-label="License"><a href="https://github.com/sridvijay/boroughkit/blob/kit/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice</td></tr>
+    <tr><th scope="row">Tiltshift building models</th><td data-label="License"><a href="https://github.com/sridvijay/boroughkit/blob/kit/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice</td></tr>
+    <tr><th scope="row">Earcut, shape drawing</th><td data-label="License"><a href="https://github.com/mapbox/earcut/blob/main/LICENSE">ISC</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Included in the Tiltshift file</td></tr>
     <tr><th scope="row">MapLibre GL JS, for world maps</th><td data-label="License"><a href="/maplibre-license.txt">BSD 3-Clause</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep its notice</td></tr>
     <tr><th scope="row">Natural Earth, globe imagery</th><td data-label="License"><a href="https://www.naturalearthdata.com/about/terms-of-use/">Public domain</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Nothing</td></tr>
     <tr><th scope="row">OpenStreetMap, optional live world layer</th><td data-label="License"><a href="https://www.openstreetmap.org/copyright">ODbL</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Show the OpenStreetMap credit</td></tr>
@@ -67,11 +64,11 @@
 </section>
 
 <section class="answers" aria-labelledby="answers-title">
-  <h2 id="answers-title">Using BoroughKit at work</h2>
+  <h2 id="answers-title">Using Tiltshift at work</h2>
   <dl>
     <div><dt>Can I use it in a paid product?</dt><dd>Yes. There are no fees, seats or usage limits.</dd></div>
     <div><dt>Can I change the buildings?</dt><dd>Yes. Edit them, combine them with your own work and sell the result.</dd></div>
-    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of BoroughKit, and leave the map’s data credits visible.</dd></div>
+    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible.</dd></div>
     <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies that publish it for anyone to use. The data stays under each agency’s own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>
@@ -101,8 +98,14 @@ SOFTWARE.</pre></details>
 </main>
 <dialog id="sheet" aria-labelledby="sheet-name"><div id="record"></div></dialog>
 <footer>
-  <p>BoroughKit is <a href="/home/license/">MIT licensed</a>. An illustrated map, unsuitable for surveying or safety decisions. Typeface by <a href="https://github.com/supernotes/sn-pro">SN Pro</a>.</p>
-  <p>The globe is made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>. City data from <a href="https://www.usgs.gov/3d-elevation-program">USGS</a>, the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html">U.S. Census Bureau</a>, <a href="https://data.cityofnewyork.us/">NYC Open Data</a>, <a href="https://www.mass.gov/info-details/about-massgis">MassGIS</a>, the <a href="https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download">City of Boston</a> and <a href="https://data.sf.gov/">DataSF</a>. <a href="/home/license/?view=data">All sources and credits</a></p>
+  <a class="brand" href="/home/">Tiltshift</a>
+  <nav aria-label="Footer">
+    <a href="/home/license/">Buildings</a>
+    <a href="/home/license/?view=data">Data sources</a>
+    <a href="https://github.com/sridvijay/boroughkit/blob/kit/docs/objects.md">Modeling guide</a>
+    <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
+  </nav>
+  <p><a href="/home/license/">MIT licensed</a>. Not for surveying or safety decisions. Globe made with Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston and DataSF.</p>
 </footer>
 <div id="said" class="sr" aria-live="polite"></div>
 <script type="module" src="/home/license/license.js"></script>

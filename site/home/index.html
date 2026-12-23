@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BoroughKit · A 3D map from orbit to street level</title>
+<title>Tiltshift · The world in miniature</title>
 <meta name="description" content="An open source 3D map for the web. Start with the world and land in New York, Boston or San Francisco.">
 <meta name="theme-color" content="#99c9f2">
 <link rel="icon" href="/mark.svg">
@@ -19,7 +19,7 @@
   Object.assign(earth,{rel:'preload',as:'image',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'.webp'})
   document.head.append(earth)
 </script>
-<link rel="preload" href="/home/font/borough-round.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home/home.css">
 <link rel="modulepreload" href="/boroughkit.js">
 <link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
@@ -28,12 +28,9 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/home/"><img src="/mark.svg" alt="" width="30" height="30">BoroughKit</a>
+  <a class="brand" href="/home/">Tiltshift</a>
   <nav aria-label="Main">
-    <a href="#code">Code</a>
-    <a href="#landmarks">Landmarks</a>
-    <a href="#extend">Extend</a>
-    <a href="/home/license/">License</a>
+    <a href="/home/license/">Buildings</a>
     <a href="https://github.com/sridvijay/boroughkit">GitHub</a>
   </nav>
   <button id="theme" class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode">
@@ -46,11 +43,11 @@
 <section class="hero" id="hero">
   <canvas class="planet" id="planet" aria-hidden="true"></canvas>
   <div class="copy">
-    <h1>From orbit to Fifth&nbsp;Avenue</h1>
-    <p class="lead">BoroughKit is an open source 3D map for the web. Start with the whole world, land in New York, Boston or San Francisco, and host the city files yourself.</p>
+    <h1>The world in&nbsp;miniature</h1>
+    <p class="lead">An open source 3D map for the web, from orbit down to the&nbsp;street.</p>
     <div class="actions">
       <a class="button" href="/" data-map>Open the map</a>
-      <div class="command"><code>git clone https://github.com/sridvijay/boroughkit</code><button type="button" data-copy aria-label="Copy command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 1.5 2.3"/></svg></button></div>
+      <a class="button quiet" href="#code">See the code</a>
     </div>
   </div>
   <svg class="beam" id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop stop-opacity=".42"/><stop offset="1" stop-opacity=".03"/></linearGradient><linearGradient id="line" gradientUnits="userSpaceOnUse"><stop stop-opacity="1"/><stop offset="1" stop-opacity=".4"/></linearGradient></defs><path id="cone"/><path id="rays" pathLength="1"/><g id="pulse"><path pathLength="1"/><path pathLength="1"/></g></svg>
@@ -66,12 +63,17 @@
   </div>
 </section>
 
-<section class="weight" aria-labelledby="weight-title">
+<section class="landmarks" id="landmarks" aria-labelledby="landmarks-title">
   <div class="intro">
-    <h2 id="weight-title">Down to the street in <span id="total">1,340</span>&nbsp;KB</h2>
-    <p>Each window is one kilobyte fetched for the opening above, from the globe to the Flatiron, renderer included. After that, the map asks only for the blocks that come into view.</p>
+    <h2 id="landmarks-title">Landmarks, modeled one by one</h2>
+    <p><a href="/home/license/">See every building</a></p>
   </div>
-  <div class="skyline" id="skyline"></div>
+  <div class="gallery" id="gallery">
+    <a class="tall" href="/?city=new-york&amp;place=chrysler"><span><img src="/home/stills/chrysler-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Chrysler Building</b></a>
+    <a href="/?city=boston&amp;place=fenway-park"><span><img src="/home/stills/fenway-park-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>Fenway Park</b></a>
+    <a class="tall" href="/?city=new-york&amp;place=empire-state"><span><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Empire State Building</b></a>
+    <a href="/?city=new-york&amp;place=oculus"><span><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>The Oculus</b></a>
+  </div>
 </section>
 
 <section class="code" id="code" aria-labelledby="code-title">
@@ -85,7 +87,6 @@
         <button role="tab" id="tab-start" aria-controls="snippet" aria-selected="true" data-run="start">Start</button>
         <button role="tab" id="tab-fly" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="fly">Fly</button>
         <button role="tab" id="tab-night" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="night">Light</button>
-        <button role="tab" id="tab-city" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="city">Change city</button>
         <button role="tab" id="tab-libre" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="libre">MapLibre</button>
       </div>
       <pre id="snippet" role="tabpanel" aria-labelledby="tab-start" tabindex="0"><code></code></pre>
@@ -95,57 +96,39 @@
   </div>
 </section>
 
-<section class="landmarks" id="landmarks" aria-labelledby="landmarks-title">
-  <div class="intro">
-    <h2 id="landmarks-title">Landmarks, modeled one by one</h2>
-    <p>Each is a short Python recipe in its own folder, with its sources recorded beside it. <a href="/home/license/">See every building</a>.</p>
-  </div>
-  <div class="gallery" id="gallery">
-    <a class="tall" href="/?city=new-york&amp;place=chrysler"><img src="/home/stills/chrysler-day.webp" alt="" loading="lazy" width="700" height="1312"><b>Chrysler Building</b></a>
-    <a href="/?city=boston&amp;place=fenway-park"><img src="/home/stills/fenway-park-day.webp" alt="" loading="lazy" width="940" height="640"><b>Fenway Park</b></a>
-    <a class="tall" href="/?city=new-york&amp;place=empire-state"><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"><b>Empire State Building</b></a>
-    <a href="/?city=new-york&amp;place=oculus"><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"><b>The Oculus</b></a>
-  </div>
-</section>
-
 <section class="extend" id="extend" aria-labelledby="extend-title">
   <div class="intro">
     <h2 id="extend-title">Add your own building</h2>
-    <p>Nine lines of Python draw this lighthouse on the Hudson. The finished model is 1.6 KB.</p>
+    <p>Nine lines of Python draw this lighthouse. Bridges, trees and lamps work the same way.</p>
   </div>
   <div class="maker">
     <div class="steps" id="steps"></div>
     <div class="build" id="build"></div>
   </div>
   <ol class="commands">
-    <li><b>Create</b><p>Name it and give it a longitude and latitude.</p><code>npm run model -- new new-york harbor-light "Harbor Light" -74.0139 40.7409 --invented</code></li>
-    <li><b>Check</b><p>Compiles only your object. No map downloads.</p><code>npm run model -- check new-york harbor-light</code></li>
-    <li><b>Preview</b><p>See it in the city, by day and by night.</p><code>npm run model -- preview new-york harbor-light</code></li>
+    <li><b>Create</b><p>Name it and place it on the map.</p><code>npm run model -- new new-york harbor-light "Harbor Light" -74.0139 40.7409 --invented</code></li>
+    <li><b>Check</b><p>Compile just your building.</p><code>npm run model -- check new-york harbor-light</code></li>
+    <li><b>Preview</b><p>See it in the city, day and night.</p><code>npm run model -- preview new-york harbor-light</code></li>
   </ol>
-  <div class="reach">
-    <h3>What you can change</h3>
-    <dl>
-      <div><dt>Objects</dt><dd>Add buildings, bridges, trees and lamps, or replace what the survey has. A path of timed points makes an object move, like a ferry or a train.</dd></div>
-      <div><dt>MapLibre maps</dt><dd>Add the 3D city to a map you already have as one custom layer, under your own labels and data.</dd></div>
-      <div><dt>The world</dt><dd>Use your own style and tile source around the cities, or turn the live world layer off.</dd></div>
-      <div><dt>Cities</dt><dd>Bring your own public survey data. The compiler packs streets, roofs, trees and terrain into files any web server can host.</dd></div>
-    </dl>
-  </div>
   <p class="more"><a href="https://github.com/sridvijay/boroughkit/blob/kit/docs/objects.md">Read the modeling guide</a></p>
 </section>
 
 <section class="closing">
   <h2>Put a city on your page</h2>
-  <div class="actions">
-    <a class="button" href="https://github.com/sridvijay/boroughkit#readme">Read the setup guide</a>
-    <a class="button quiet" href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
-  </div>
+  <div class="command"><code>git clone https://github.com/sridvijay/boroughkit</code><button type="button" data-copy aria-label="Copy command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 1.5 2.3"/></svg></button></div>
+  <p class="more"><a href="https://github.com/sridvijay/boroughkit#readme">Read the setup guide</a></p>
 </section>
 </main>
 
 <footer>
-  <p>BoroughKit is <a href="/home/license/">MIT licensed</a>. An illustrated map, unsuitable for surveying or safety decisions. Typeface by <a href="https://github.com/supernotes/sn-pro">SN Pro</a>.</p>
-  <p>The globe is made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>. City data from <a href="https://www.usgs.gov/3d-elevation-program">USGS</a>, the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html">U.S. Census Bureau</a>, <a href="https://data.cityofnewyork.us/">NYC Open Data</a>, <a href="https://www.mass.gov/info-details/about-massgis">MassGIS</a>, the <a href="https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download">City of Boston</a> and <a href="https://data.sf.gov/">DataSF</a>. <a href="/home/license/?view=data">All sources and credits</a></p>
+  <a class="brand" href="/home/">Tiltshift</a>
+  <nav aria-label="Footer">
+    <a href="/home/license/">Buildings</a>
+    <a href="/home/license/?view=data">Data sources</a>
+    <a href="https://github.com/sridvijay/boroughkit/blob/kit/docs/objects.md">Modeling guide</a>
+    <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
+  </nav>
+  <p><a href="/home/license/">MIT licensed</a>. Not for surveying or safety decisions. Globe made with Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston and DataSF.</p>
 </footer>
 <div id="said" class="sr" aria-live="polite"></div>
 <script type="module" src="/home/home.js"></script>

@@ -32,7 +32,7 @@ const views=['buildings','data','software']
 let view=views.includes(query.get('view'))?query.get('view'):'buildings',city=query.get('city')||'',found=[],drawn=0
 $('search').value=query.get('q')||''
 
-const card=b=>`<button type="button" class="card" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small><span>${esc(name(b.city))}</span><span>MIT</span></small></button>`
+const card=b=>`<button type="button" class="card" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></button>`
 const row=d=>`<tr><th scope="row"><a href="${esc(d.url)}">${esc(d.name)}</a></th><td>${esc(d.by)}</td><td>${esc(d.use)}</td><td><a href="${esc(d.terms)}">${esc(d.license)}</a><small>${esc(d.allows)}</small></td></tr>`
 function more(){
   if(view==='software'||drawn>=found.length)return

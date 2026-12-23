@@ -72,9 +72,9 @@ const header=home.slice(home.indexOf('<a class="skip"'),home.indexOf('<main')).r
 const footer=home.slice(home.indexOf('<footer>'),home.indexOf('</footer>')+9);
 const mit=(await readFile('LICENSE','utf8')).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const software=[
-  ['BoroughKit code and tools','MIT','Keep the MIT notice','https://github.com/sridvijay/boroughkit/blob/kit/LICENSE'],
-  ['BoroughKit building models','MIT','Keep the MIT notice','https://github.com/sridvijay/boroughkit/blob/kit/LICENSE'],
-  ['Earcut, shape drawing','ISC','Included in the BoroughKit file','https://github.com/mapbox/earcut/blob/main/LICENSE'],
+  ['Tiltshift code and tools','MIT','Keep the MIT notice','https://github.com/sridvijay/boroughkit/blob/kit/LICENSE'],
+  ['Tiltshift building models','MIT','Keep the MIT notice','https://github.com/sridvijay/boroughkit/blob/kit/LICENSE'],
+  ['Earcut, shape drawing','ISC','Included in the Tiltshift file','https://github.com/mapbox/earcut/blob/main/LICENSE'],
   ['MapLibre GL JS, for world maps','BSD 3-Clause','Keep its notice','/maplibre-license.txt'],
   ['Natural Earth, globe imagery','Public domain','Nothing','https://www.naturalearthdata.com/about/terms-of-use/'],
   ['OpenStreetMap, optional live world layer','ODbL','Show the OpenStreetMap credit','https://www.openstreetmap.org/copyright']
@@ -84,8 +84,8 @@ await writeFile(out+'index.html',`<!doctype html>
 <!-- Written by tests/website/license.mjs -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Buildings and licenses · BoroughKit</title>
-<meta name="description" content="Browse every BoroughKit building. All of them are MIT licensed and ready for commercial use.">
+<title>Buildings and licenses · Tiltshift</title>
+<meta name="description" content="Browse every Tiltshift building. All of them are MIT licensed and ready for commercial use.">
 <meta name="theme-color" content="#f4f1ed">
 <link rel="icon" href="/mark.svg">
 <script>
@@ -94,7 +94,7 @@ await writeFile(out+'index.html',`<!doctype html>
   const wanted=new URLSearchParams(location.search).get('theme')||saved
   if(wanted?wanted==='night':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('night')
 </script>
-<link rel="preload" href="/home/font/borough-round.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/home/license/buildings.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="/home/home.css">
 <link rel="stylesheet" href="/home/license/license.css">
@@ -102,7 +102,7 @@ await writeFile(out+'index.html',`<!doctype html>
 ${header}<main id="content">
 <section class="top">
   <h1>Every building is yours to use</h1>
-  <p class="lead">Put them in your app, your game or your client’s website. Every BoroughKit building is MIT licensed, free for commercial use and made from public records.</p>
+  <p class="lead">Put them in your app, your game or your client’s website. Every Tiltshift building is MIT licensed, free for commercial use and made from public records.</p>
 </section>
 
 <section class="desk" id="desk">
@@ -127,11 +127,11 @@ ${header}<main id="content">
 </section>
 
 <section class="answers" aria-labelledby="answers-title">
-  <h2 id="answers-title">Using BoroughKit at work</h2>
+  <h2 id="answers-title">Using Tiltshift at work</h2>
   <dl>
     <div><dt>Can I use it in a paid product?</dt><dd>Yes. There are no fees, seats or usage limits.</dd></div>
     <div><dt>Can I change the buildings?</dt><dd>Yes. Edit them, combine them with your own work and sell the result.</dd></div>
-    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of BoroughKit, and leave the map’s data credits visible.</dd></div>
+    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible.</dd></div>
     <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies that publish it for anyone to use. The data stays under each agency’s own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>
