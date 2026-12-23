@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/1290-avenue-of-the-americas",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "NYC OTI footprint and CityGML roof faces rectified to the street grid around the NYC DCP PLUTO lot point. Rounded setbacks, merged minor offsets and simplified screened roof with 172.8 m parapet and 174.2 m plant room. Bay spacing, floor bands, colours, mechanical details, entry, pavilion and planting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1034510, DOITT 36152, Sperry Rand Building",
+      "use": "Check block orientation, recessed west entrance, footprint and 568.15 ft roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012670001",
+      "use": "Address, placement origin and 43 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 36152, 16 roof faces in new-york/3/2_4/14",
+      "use": "Local roof outlines, heights, setbacks and tower alignment. Replacement centered on the matched building command.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.vno.com/office/property/1290-avenue-of-the-americas/3311697/landing",
+      "use": "Owner exterior views and description for the projecting wings, pale vertical ribs, dark ventilation bands, glazed entry, office lighting and landscaped rooftop amenity."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/barclays-headquarters",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model based on NYC Open Data. Simplified the footprint and rotated the block to its surveyed axes. The 161.2 m footprint roof field agrees closely with the 160.9 m CityGML roof deck. Rounded the stepped terraces and retained the 175.2 m perimeter screen and 170.4 m inner enclosure. Pier spacing, window divisions, lobby, blank LED panels, roof equipment and screen framing are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 996685, BIN 1084667",
+      "use": "Footprint, angle, placement and 528.69 ft roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010020001",
+      "use": "745 7 Avenue address and 32 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 996685",
+      "use": "Roof tiers via generated tile 3/1_4 command 74",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.kpf.com/project/745-seventh-avenue",
+      "use": "Street frontage, alternating setbacks, granite piers, glass crown framing and block-long LED display."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://culturenow.org/site/27ad4f74-860e-4aec-9640-c71d1d4e8ebf",
+      "use": "Barclays identity and cross streets."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/77-greenwich",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model using the NYC footprint, rotated to its north lot line, and 153.62 m survey roof. The southern projection is above the neighboring house. Use the architect’s 42 stories over the PLUTO count of 40. Estimated upper footprint, folds, floor spacing, cantilever positions, terrace plantings, parapets and rooftop equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1290830, BIN 1090972 (3/-4_-7/38), adjacent BIN 1000796",
+      "use": "Plan, orientation, site, 504 ft roof and replacement mask. Keep the separate Dickey House below the projecting south bay.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000197501, 42 Trinity Place",
+      "use": "Confirm the two-building lot and 90 apartments. PLUTO lists 40 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fxcollaborative.com/projects/172/77-greenwich-/",
+      "terms": "reference-only",
+      "use": "42 stories, stone school, three cantilevers, south loggia and planted roof deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2022/5/5/construction-update-jolie-77greenwich-fxcollaborative",
+      "terms": "reference-only",
+      "use": "Completed building from multiple angles: narrow concave glass prow, dark soffits, pale folds and mechanical louvers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2020/02/77-greenwich-streets-curtain-wall-nears-completion-in-the-financial-district.html",
+      "terms": "reference-only",
+      "use": "Approximate 150 ft podium, recessed school window grid and relationship to Dickey House."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2018/07/foundation-work-takes-shape-at-77-greenwich-financial-district.html",
+      "terms": "reference-only",
+      "use": "Mostly solid north face and three glazed sides."
+    }
+  ]
+}

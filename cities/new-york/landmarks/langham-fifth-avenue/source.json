@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/langham-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model at the PLUTO lot point. Simplified NYC footprint rotated to Fifth Avenue. CityGML tiers in tile 3/1_2 command 114 give the 37 m podium, approximately 22.5 by 35.6 m shaft and 182.5, 186.9 and 193 m roof levels. The footprint roof field of 592 ft (180.4 m) marks the approximate start of the crown here. Used PLUTO’s 58 floors for the rhythm. Bay counts, folds, mechanical break, flare, rooftop enclosures, canopy, palette and room lights are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1111936, BIN 1015937",
+      "use": "Rounded corner, plan, rotation, replacement extent and roof field cross-check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008387501",
+      "use": "Address, origin and 58 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1111936 via new-york/3/1_2/114",
+      "use": "Survey roof tiers and heights",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/the-langham-fifth-avenue-400-fifth-avenue/review/48791",
+      "use": "Eleven-storey round-corner base, mechanical break, angled glazing, ribbed limestone and illuminated flared top."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://media.architecturaldigest.com/photos/630fb4cee1e62a0a93d01398/master/w_1024%2Cc_limit/071%2520The%2520Langham_%2520CREDIT%2520William%2520J.%2520Hennessey.jpg",
+      "use": "Architectural Digest exterior photograph, corner treatment, vertical bay rhythm and contrasting panes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.langhamhotels.com/content/dam/langhamhotels/dynamicmedia/north_america/the-langham-new-york-fifth-avenue-tlnyc/home/TLNYC%20Nina%20Choi%20-Exterior.jpg",
+      "use": "Hotel entrance photograph, projecting canopy with rows of warm lights and pale portal."
+    }
+  ]
+}

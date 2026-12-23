@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/345-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original stepped office slab and wraparound low wing. Rounded CityGML tiers follow the 27 m podium, 183.5 m deck and 193.9 m screen edge instead of using the single 192.1 m footprint height throughout. Estimated facade spacing, mechanical bands, plaza paving, door and lobby details, roof vents and occupied offices. Public art and lettering omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 362081, BIN 1036460, base_bbl 1013060001",
+      "use": "Check outline, street grid angle and recorded roof height of 630.31 ft. Locate replacement using the survey anchor in tile 3/3_4 command 40.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013060001, 345 PARK AVENUE, Manhattan",
+      "use": "Address, lot centre, block dimensions and 44 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 362081, eight matched faces in new-york/3/3_4/40",
+      "use": "Tier outlines, stepped corners, roof deck, perimeter screen and mechanical housing levels.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.rudin.com/properties/office-spaces/345-park-avenue",
+      "use": "Owner gallery: pale projecting frame, cool ribbon windows, grilles, glass entrance and plaza seating."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mannpublications.com/mannreport/wp-content/uploads/sites/3/2024/07/345-Park-Credit-Rudin.jpg",
+      "use": "Rudin street view: three principal end bays, lower mechanical break and finely divided low wing."
+    }
+  ]
+}

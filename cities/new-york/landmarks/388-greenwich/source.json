@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/388-greenwich",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model based on NYC Open Data. Rounded 80 by 50.5 m envelope and orientation from BUILDING. Setbacks and 173.8 m crown from the matched survey, simplified into symmetric tiers. Estimated facade modules, glazing transition, canopy, mechanical details and room lighting. Only the tower is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1082816, DOITT 737286, BBL 1002160001",
+      "use": "Tower outline, orientation, replacement and roof height. Adjacent BIN 1002813 distinguishes the annex.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 737286, tile 3/-4_-4 building 1",
+      "use": "Roof tiers and elevations from the matched survey geometry.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1002160001",
+      "use": "Street address, two buildings and 39 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.heintges.com/featured-projects/citigroup-headquarters-recladding-%26-existing-facade-renovation",
+      "use": "East and west lower fourteen floors reclad with pale glass and steel fins, darker bowed glazing above and punched masonry walls."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.tribecatrib.com/content/plaza-views-closer-look-citis-new-commons-tribeca",
+      "use": "Shared entrance at 388 and glazed lobby with projecting canopy."
+    }
+  ]
+}

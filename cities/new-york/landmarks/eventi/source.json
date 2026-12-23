@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/eventi",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the shared Eventi and Beatrice tower. NYC Open Data footprint and tile roof planes set the rotated 28.7 by 60 m base, offset wings, terrace levels and 190.8 m mechanical crest. Simplified roof notches. Hotel transition, floor spacing, fenestration, finishes, canopy, lighting and rooftop fittings are estimates. The separate rear building remains in the survey.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015146, DOITT 1240332 (3/0_1/253)",
+      "use": "Footprint center, frontage orientation, dimensions, replacement mask and 623.21 ft survey roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008057502",
+      "use": "835 Avenue of the Americas lot identification, 53 floors and construction year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1240332, new-york/3/0_1/253",
+      "use": "Roof levels and setbacks from the CityGML faces in the full-detail survey tile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/eventi/2066",
+      "use": "Shared hotel and residential identity, 835–851 address range and floor count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sblm.com/the-eventi-hotel",
+      "use": "Architect exterior views from avenue and plaza for pale piers, irregular hotel bays, glass upper grid, storefronts and canopy."
+    }
+  ]
+}

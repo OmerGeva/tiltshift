@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/one-court-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original stepped glass tower. NYC footprint rotated to its main axes and regularized to a symmetric 51.5 m plan. CityGML terraces simplified to five elevations from 173.3 to 204.3 m in preference to the single 633 ft roof attribute. Estimated storey spacing, bay rhythm, portal treatment, glazing, rooftop equipment and night occupancy. No signage reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1115273, BIN 4307108",
+      "use": "Center, alignment, stepped plan, west projection and replacement mask. Roof height field used for comparison.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1115273, tile 3/8_1 building 57",
+      "use": "CityGML roof tier extents and elevations, entrance height and survey anchor for mask.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Court_Square",
+      "use": "Jackson Avenue address, tower identity, green glass and reported 50 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pbs.twimg.com/media/C_E2vBWXYAAB1og.jpg",
+      "use": "Best Aerial Photos oblique view for corner recesses, lobby portals and terrace appearance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.carriercms.com/image/upload/w_900/v1631562641/carrier/commercial-hvac/buildings/one-court-square-aerial-image.jpg",
+      "use": "Carrier aerial view for window rhythm and teal spandrel contrast."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/socony-mobil",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model based on NYC Open Data from OTI and DCP. Rounded block and stepped roof planes, including the shallow rear terrace and raised wing roofs. CityGML high point 174.5 m versus footprint roof 173.2 m. Estimated floor spacing, bay rhythm, folded steel highlights, lobby arches, plant and occupancy.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036153, DOITT 279381",
+      "use": "Center, orientation, block perimeter, mask and roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012967502",
+      "use": "Confirm address, 42 floors and frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 279381 via new-york/3/2_2/226",
+      "use": "Roof levels and setback dimensions from the matched survey faces.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2117.pdf",
+      "use": "NYC LPC designation report and exterior views for H layout, blue podium, entrance arches, embossed steel, thirteen-story wings and horizontal club glazing."
+    }
+  ]
+}

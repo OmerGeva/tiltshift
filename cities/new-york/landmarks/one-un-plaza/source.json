@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/one-un-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model from NYC Open Data. The 53 m frontage, rear returns, orientation and 505 ft roof are checked against BUILDING. Rounded CityGML tile profiles give the 8.1 m annex, 49.8 and 108.9 m setbacks, and 149.6 to 154.4 m roof well and rim. Estimated southeast cut, slope runs and starts, glass grid, colors, entrances, roof plant and lighting.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 263976, BIN 1038758",
+      "use": "Check plan, frontage, orientation, replacement and 505 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 263976, tile 3/3_2 command 81",
+      "use": "Roof profiles, site anchor, rear podium, setback levels and mechanical well from the CityGML-derived tile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013377502",
+      "use": "Check 787 First Avenue lot and 39 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.flickr.com/photos/boscdanjou/5886648292/",
+      "use": "Reflective blue-green glazing and fine silver grid, visible folds on First Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.flickr.com/photos/boscdanjou/5886005223/",
+      "use": "Corner identity beside the US Mission and lower cut tapering out above the street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_United_Nations_Plaza",
+      "use": "Office to hotel transition, angled setbacks and four glass rows per storey."
+    }
+  ]
+}

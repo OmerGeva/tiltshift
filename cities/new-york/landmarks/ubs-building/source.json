@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/ubs-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "NYC OTI footprint and matched CityGML roof faces, with DCP PLUTO address and floor count. Rotated and squared the survey plan, using 160.9 m for the main roof (footprint lists 160.3 m), 165.4 m for plant and 44.4–63.9 m for the wing. The low inner roof plane is suggested by a dark court. Lobby recess, canopy, floor spacing, mechanical screens, cooling cells, facade bays, colors and occupancy are estimates. Original geometry only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 590676, BIN 1023158",
+      "use": "Tower center, street bearing, connected plan, replacement and 526.06 ft roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010040029",
+      "use": "Verify address and 39 listed floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 590676, tile 3/1_4 building 73",
+      "use": "Survey roof levels and extent of mechanical plant.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ubs.com/locations/united-states/new-york/1285-avenue-of-the-americas/ubs-real-estate-investments-inc-566.html",
+      "terms": "reference-only",
+      "use": "Check UBS address and bounding streets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkoffices.com/building/1285-avenue-of-the-americas/",
+      "terms": "reference-only",
+      "use": "Confirm former name, west wing, recessed lobby, steel piers and black spandrels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://1285aofa.com/",
+      "terms": "reference-only",
+      "use": "Owner gallery and tower illustration for curtain wall rhythm and lobby proportions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:53rd_St_6th_Av_td_28_-_1285_Avenue_of_the_Americas.jpg",
+      "terms": "reference-only",
+      "use": "Observe mechanical bands, dark corners and irregular office lighting from the northeast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://1285aofa.com/wp-content/uploads/sites/70/2026/04/1285-AofA-Digital-Brochure-R5.pdf",
+      "terms": "reference-only",
+      "use": "Check mechanical floor locations and four cooling cells."
+    }
+  ]
+}

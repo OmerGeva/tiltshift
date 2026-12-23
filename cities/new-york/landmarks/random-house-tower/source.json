@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/random-house-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "NYC Open Data footprint and matched 3-D survey, simplified in street axes. The stepped roof screens follow the highest survey faces (207.2 m maximum) instead of the single footprint roof attribute of 196.6 m. Office shoulders and podium follow rounded survey offsets. Window grids, floor spacing, lobby portals, vents, material tones and illumination are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 983691, BIN 1086135",
+      "use": "Street perimeter, rotation, location, mask and 645 ft roof attribute.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010277504",
+      "use": "Verify 230 WEST 56 STREET and 53 stories.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 983691, new-york 3/1_5 command 163",
+      "use": "Survey roof tiers and relative plan offsets from the 16 matched roof faces.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.related.com/our-company/properties/park-imperial",
+      "terms": "reference-only",
+      "use": "Confirm the shared Broadway office and West 56th residential address, pale granite grids and reflective central bay."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Random_House_Tower",
+      "terms": "reference-only",
+      "use": "Southwest photograph and description for the staggered glass slabs and recessed dark bands below the roof rims."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/the-orion",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "350 West 42nd Street. Original MIT geometry based on NYC Open Data. PLUTO locates the lot and reports 60 floors versus 58 in architectural references. The footprint gives the street alignment and 630 ft nominal height. Rounded CityGML planes define the T plan, low wings, 87.1 and 93.5 m terraces, 186 m main roof and 192.2 m mechanical crown. Floor spacing, glass colors, mullions, pier layout, entrance, garage, roof equipment and lighting are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 911075, BIN 1087264",
+      "use": "Ground outline, angle, rear wing and 630 ft roof datum.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010327501, 350 WEST 42 STREET",
+      "use": "Lot position, address, frontage and reported 60 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 911075 via new-york/3/0_4/35",
+      "use": "Survey roof planes for tier positions and elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/orion-350-west-42nd-street/review/30264",
+      "use": "Address, 58-story description, blue-green glazing and absence of balconies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/the-orion-350-west-42nd-street/30264",
+      "use": "Exterior and lobby photos for dark corner seams, open midlevel band, glazing rhythm and glass entry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscraper.org/wordpress/wp-content/uploads/2025/03/MIDTOWN.pdf#page=6",
+      "use": "Skyscraper Museum, page 6. Alternate view of stepped wings, exposed columns and roof screen."
+    }
+  ]
+}

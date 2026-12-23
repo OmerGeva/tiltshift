@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/sutton-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "430 East 58th Street. Original geometry based on NYC Open Data. Rounded the rotated footprint to a 26.22 by 16.92 m shaft with offset 18.29 by 4.57 m street projection. Interpret the city 799 ft roof as the base of an estimated 14.6 m mechanical screen. Use PLUTO 64 floors including five at the base. Floor heights, grid transitions, entrance, lighting, bronze relief and rooftop equipment are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1290803, BIN 1090365",
+      "use": "NYC OTI outline, orientation, placement, replacement of 3/5_4/13 and 799 ft roof datum.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013697503",
+      "use": "NYC DCP address match and 64-floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2021/12/3-sutton-places-exterior-nears-completion-in-midtown-manhattan.html",
+      "use": "Upper three-floor glazing groups, narrow elevation and nested crown lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2022/09/sales-launch-this-fall-for-sutton-tower-designed-by-thomas-juul-hansen-at-430-east-58th-street-in-sutton-place.html",
+      "use": "Limestone and bronze palette."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2022/07/sutton-towers-exterior-nears-completion-at-430-east-58th-street-in-sutton-place-manhattan.html",
+      "use": "Corner view of five by three bays and screened mechanical level."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/5164b16ae4b0cac6e79b081f/5973f487-dc53-446d-9162-dbc7b1fe31ac/430%2BEast%2B58th%2BStreet%2B-%2BSutton%2BTower-20231108-DSC06977.jpg?format=750w",
+      "use": "Three projecting street bays, dark canopy and narrower glazing above."
+    }
+  ]
+}

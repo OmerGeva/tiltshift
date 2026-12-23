@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/burlington-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of Burlington House at 1345 Avenue of the Americas. NYC OTI footprint gives the center, 64.6 by 48.5 m slab, -28.88 degree rotation and 196.11 m roof. Followed NYC DCP PLUTO for 49 levels including the lobby. Bay counts, story spacing, finishes, stair, canopy, lights and rooftop plant above the surveyed roof are estimates. No plaza artwork reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 276447, BIN 1083719, base BBL 1010070029",
+      "use": "Opposite corners for center, edge lengths and orientation, replacement mask and 643.39 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010070029, 1345 AVENUE OF THE AMERICAS",
+      "use": "Identify the shared lot and check office use and 49 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 276447, new-york/3/2_5/147",
+      "use": "Matched roof survey in the existing tile used to identify the replacement. Roof equipment is estimated independently.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Burlington-house-nyc.jpg",
+      "use": "Dark reflective cladding, vertical ribs and flat silhouette on two faces."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2021/05/1345_Sixth_Ave_047_edited.jpg?quality=80",
+      "use": "Entrance steps, glazed lobby, slender columns and projecting canopy."
+    }
+  ]
+}

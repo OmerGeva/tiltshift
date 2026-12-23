@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/everton",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Everton at 99 Provost Street, Jersey City. Original geometry based on classified USGS roof returns and U.S. Census Bureau street edges. Approximate 40 by 44 m shaft over a chamfered retail and garage podium with 14.9 and 25.3 m tiers. Main slab at 178.3 m. Raw K6D14 returns within 75 m of the model origin confirm the principal tiers, with only scattered class 6 hits above 181 m. The screened crown to about 193 m interprets the published design height. Bay spacing, glazing, floor divisions, rooftop fixtures, terrace landscaping and pool are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_34017_edges.zip TLIDs 641256330, 59608438, 59606275, 59608047 and Hudson County 34017 survey filters",
+      "use": "Street grid, orientation and site offset from Sixth and Marin. The generated roof survey excludes roads, rail and water.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-boro",
+      "record": "New York City, five boroughs",
+      "use": "Inherited exclusion of NYC shore and islands in the generated Hudson survey.",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "hudson",
+      "record": "NJ_NE6Co_2_B23 K6D14, tile 3/-8_-4 commands 76\u201382 and 84 (3DEP/K6D14/1000, 996, 1005, 1002, 1062, 1130, 1047, 1138)",
+      "use": "USGS class 6 roof tiers relative to class 2 ground, dimensions, location and replacement masks.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://jerseydigs.com/400-420-marin-blvd-jersey-city/",
+      "terms": "reference-only",
+      "use": "Sixth and Marin corner, reported 634 foot design height, glass grid, finned bronze podium, storefronts and planted setback seen from multiple angles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://njbiz.com/everton-jersey-city-apartments-opens/",
+      "terms": "reference-only",
+      "use": "Current name, address, 60 stories, residential and retail uses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://re-nj.com/bgre-gs-unveil-802-unit-jersey-city-tower-with-highly-anticipated-new-shoprite/",
+      "terms": "reference-only",
+      "use": "Hudson Exchange phase and completed tower identity."
+    }
+  ]
+}

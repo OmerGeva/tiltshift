@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/international-gem-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original through-block tower. Simplified NYC footprint with the CityGML roof plan shifted about 0.75 m west and 0.7 m north in street axes to align its edges. Survey levels 27.2, 141.8, 146, 150.4 and 153.7 m. Use SOM's 34-story reading over PLUTO's 36 for visual rhythm. Podium subdivisions, bay spacing, facet relief, glazing colors, entrances, equipment and occupied rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1250261, BIN 1034346",
+      "use": "Photogrammetric outline, local origin, orientation, replacement area and 493 ft roof check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012627502",
+      "use": "Match the through lot recorded at 44 West 47 Street on Manhattan block 1262 and check floor count (36 on tax record).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1250261, via new-york/3/1_3/141",
+      "use": "Survey roof tiers, inset tower, west jog, roof enclosure, plant and representative point for mask. Align the roof plan to the current footprint.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://extell.com/pdf/Extell-Corp-Brochure.pdf#page=39",
+      "use": "Developer identification of International Gem Tower at 50 West 47th and blue reflective glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/news/two-som-projects-featured-in-metals-in-constructions-spring-issue/",
+      "use": "Architect account of 34 stories, podium and separate 46th and 47th Street frontages."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ominy.org/project/gemtower/",
+      "use": "Exterior views from below and close details of staggered silver hexagons, alternating glass folds and flat skyline edge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://worldstainless.org/wp-content/uploads/2025/03/International_Gem_Tower.pdf",
+      "use": "46th Street identity and stainless steel facade finish."
+    }
+  ]
+}

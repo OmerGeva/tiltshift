@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/jp-stevens-company-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original geometry based on NYC Open Data. The 40.5 by 51.3 m shaft, west extension, bearing and position follow the footprint. Survey levels at 8.9, 163.3, 167.8 and 171.3 m inform the service wing, recessed court, roof and penthouse. Pier projections, lobby recess, canopy, floor spacing, roof equipment and occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 4447, BIN 1083717",
+      "use": "NYC OTI footprint, center, orientation, rear wing, 550.44 ft roof and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009990029",
+      "use": "NYC DCP lot address, 42 floors and separate second building.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 4447, new-york/3/1_4 building 62",
+      "use": "NYC OTI roof tiers and service wing elevations as encoded in the survey tile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://slgreen.com/properties/1185-avenue-of-the-americas/",
+      "terms": "reference-only",
+      "use": "Owner identification and day and night exterior photos for marble pier rhythm, dark glazing, open arcade and projecting canopy."
+    }
+  ]
+}

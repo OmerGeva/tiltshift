@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/navarre-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original stepped brick office tower at 512 Seventh Avenue. Rounded and aligned NYC footprint (listed as Nawarre) with the southwest notch retained. Simplified CityGML terrace outlines and elevations, grouping the 137\u2013138 m and 145 m shoulders. The 165.7 m surveyed crown is close to the footprint roof field of 542.37 ft. Floor spacing, pier relief, window groups, retail bays, palette, lights and roof fittings are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 280757, BIN 1014460",
+      "use": "Photogrammetric outline, siting, orientation, mask and roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 280757, new-york/3/0_3/93",
+      "use": "Survey roof elevations and setback extents from the local tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007870044",
+      "use": "Address, 1930 construction and 45 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://esd.ny.gov/sites/default/files/PSACLUIP-FEIS-09-Urban-Design.pdf",
+      "use": "Navarre alias, brick tower, approximate height and 16-story base. Construction year taken from NYC records instead."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sec.gov/Archives/edgar/data/70816/000007081603000004/navarre.htm",
+      "use": "West side block frontage and distinction from adjoining 500 Seventh."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.noahre.com/hubfs/Flyers/Clean%20Flyers/512%20Seventh%20Avenue.pdf",
+      "use": "Corner photograph showing warm masonry, paired sash windows, dark projecting sills and broad lower glazing on both street fronts."
+    }
+  ]
+}

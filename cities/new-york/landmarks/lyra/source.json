@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/lyra",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original Lyra model at 555 West 38th Street. NYC Open Data footprint rounded in a street-aligned frame (54 m along Eleventh, 23.5 m on 38th narrowing to 17.3 m), roof 570 ft converted to 173.74 m, PLUTO 52 floors. Estimated north wing height, inclined wall offsets, podium, floor spacing, framing, mechanical screen, roof terraces and entrance. Illustrative room lighting.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1297513, BIN 1091000",
+      "use": "Anchor, grid rotation, stepped plan, replacement mask and 570 ft roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007100001 (476 11 Avenue)",
+      "use": "52 floors on the corner lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2022/08/exterior-work-concludes-on-lyra-nyc-at-555-west-38th-street-in-hudson-yards-manhattan.html",
+      "use": "Identity, corner location, marble on Eleventh and entrance on 38th."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rockrose.com/building/lyra/",
+      "use": "Visual comparison of dark bay frames, blue glass and roof lounge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/117869_500x650.jpg",
+      "use": "Southwest view for lobby frame, podium divisions, contrasting grids and recessed west face."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/105309_500x650.jpg",
+      "use": "Opposite view for relative wing height, slant, horizontal glazing bars and pale crown screen."
+    }
+  ]
+}

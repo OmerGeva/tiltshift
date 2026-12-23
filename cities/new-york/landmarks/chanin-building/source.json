@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/chanin-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of 122 East 42nd Street. NYC OTI footprint and district roof survey establish the light court, street widths, asymmetric terraces, shaft and comb crown. Simplified minor steps and parapets. The 188.4 m footprint height corresponds closely to the 189.2 m crown, with a surveyed 196 m rooftop enclosure. Floor spacing, bay rhythm, bronze bands, colors, lighting and mast to 206 m are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 534814, BIN 1036152",
+      "use": "Address match, site, alignment, footprint and roof height comparison.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 534814, new-york/3/2_2/174",
+      "use": "CityGML roof faces in the district tile for terrace elevations, offsets, tower and crown dimensions and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012960014",
+      "use": "Lot identity and comparison with 52 levels encoded in the generated building.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Chanin_Building",
+      "use": "Address, street frontages, setback sequence, brick and limestone, bronze storefronts, paired windows, corner buttresses and toothed attic. Compared street, historic elevation and crown photos by eye."
+    }
+  ]
+}

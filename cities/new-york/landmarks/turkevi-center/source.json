@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/turkevi-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry. NYC Open Data footprint rounded in local axes, with PLUTO location and floor count. The survey roof of 168.55 m sets the high mechanical roof below the architect’s 171 m tip. Estimated terrace levels, shaft curvature, crown opening, braces, screen rhythm, loggias, plant and lighting.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1288512, BIN 1090642 (3/3_2/103)",
+      "use": "L-shaped footprint, bearing, replacement mask and 553 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013380030, 821 1 AVENUE",
+      "use": "Site anchor, Republic of Turkey ownership and 35 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://perkinseastman.com/projects/turkish-house/",
+      "terms": "reference-only",
+      "use": "Visual checks from street and skyline views for curved blue glass, upper loggias, open braced crown, light portal and screened podium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://perkinseastman.com/2022/01/06/turkish-house-designed-by-perkins-eastman-opens-in-new-york-city/",
+      "terms": "reference-only",
+      "use": "Check address, 35 stories and reported overall height of 171 m."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2019/09/glass-curtain-wall-installation-for-turkevi-center-at-821-first-avenue-continues-in-midtown-east.html",
+      "terms": "reference-only",
+      "use": "Check intersection and upper residential use above the offices."
+    }
+  ]
+}

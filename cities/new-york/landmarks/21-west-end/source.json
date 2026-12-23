@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/21-west-end",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original geometry using NYC Open Data (City of New York). Simplified street outline and orientation from BUILDING, 528 ft roof rounded to 161 m. PLUTO lot point and 43 floors. Upper floorplates, roof rake, portico recess, school, terrace, plant, colors, bay spacing and occupancy are illustrative estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1272856, BIN 1088870 (tile 3/0_7/16)",
+      "use": "NYC footprint, orientation, replacement mask and 528 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1011717510, 21 WEST END AVENUE",
+      "use": "Address, lot anchor and 43 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wwglass.com/project/21-west-end-avenue-riverside-building-2/",
+      "use": "Glass colors, thin metal grids, dark wings and school window groupings in contractor photographs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wwglass.com/21-west-end-avenue-riverside-center-building-two/",
+      "use": "Several rows of crown glazing above occupied floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fieldcondition.com/blog/2015/2/4/riverside-center",
+      "use": "Construction views of projecting wing and support columns, four-floor school."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/lincoln-center/21-west-end-avenue/review/57412",
+      "use": "Sloping skyline, six pilotis and pale school podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.slcearch.com/project/21-west-end-avenue-riverside-center/",
+      "use": "Address, mixed use and 43 stories."
+    }
+  ]
+}
