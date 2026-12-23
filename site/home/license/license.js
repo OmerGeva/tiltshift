@@ -113,5 +113,9 @@ sheet.onclose=()=>history.replaceState(null,'',location.pathname+location.search
 addEventListener('hashchange',()=>attempt(location.hash.slice(1)))
 const start=location.hash.slice(1)
 update()
-if(start==='land-cover')$(start).scrollIntoView({behavior:'instant'})
-else if(start)attempt(start)
+if(start==='land-cover'){
+  // The web font can reflow the table after the browser follows the fragment.
+  await new Promise(requestAnimationFrame)
+  await document.fonts.ready
+  if(location.hash==='#land-cover')$(start).scrollIntoView({behavior:'instant'})
+}else if(start)attempt(start)
