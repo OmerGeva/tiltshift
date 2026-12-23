@@ -334,6 +334,7 @@ fetch('/home/make/model.py').then(r=>r.ok?r.text():Promise.reject(Error('recipe'
     watch.disconnect();pick(0)
     timer=setInterval(()=>{
       if(touched||chosen===parts.length-1)return clearInterval(timer)
+      if(document.hidden)return
       pick(++chosen)
     },1300)
   },{threshold:.35}).observe(build)

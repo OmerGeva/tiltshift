@@ -168,7 +168,8 @@ async function replay({map,driver}){
     let metres=position,timestamp=0
     driver.track(metres,{timestamp,speed})
     timer=setInterval(()=>{
-      if(restoring)return
+      // Timers keep running in a background tab. Frames do not.
+      if(restoring||document.hidden)return
       metres=Math.min(length,metres+speed)
       timestamp+=1000
       driver.track(metres,{timestamp,speed:metres===length?0:speed})

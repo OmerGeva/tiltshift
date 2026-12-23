@@ -228,7 +228,8 @@ export class Labels {
     if(track)this.catchUp=setTimeout(()=>{
       this.catchUp=undefined;
       cancelAnimationFrame(this.animation);
-      used=this.layout(c,batches);advance();
+      // Draw in a frame, so that a background tab waits until it is seen.
+      this.animation=requestAnimationFrame(()=>{used=this.layout(c,batches);advance();});
     },100);
   }
   private fade(c:Camera,used:Placement[],night:number,opacity:number){
