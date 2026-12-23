@@ -18836,8 +18836,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/penn-1",
    "audited": "2026-12-23",
+   "id": "new-york/penn-1",
    "name": "Penn 1",
    "description": "Survey geometry establishes the site, setbacks, 12th-13th plant band, two glazed upper floors and separate west/east crown levels. The recessed east well, four-fan bank, west cooling unit and raised penthouse follow city records; minor ducts, dunnage bracing, rails, terrace planting and the coral/ice approximation of color-changing lights are estimated from current views. An original block-letter 1 marks the signs on the east and west ends and near opposite corners of the north and south sides, added at the maintainer's request. No obsolete tall antenna.",
    "checked": "2026-12-23",
@@ -20325,6 +20325,59 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "new-york/the-met",
+   "name": "The Metropolitan Museum of Art",
+   "description": "Original miniature of The Met Fifth Avenue. Rotated and simplified the NYC footprint including the park projection and end pavilions, using the reported roof height for the main block. Wing heights, galleries, glazing, terrace levels, planting and lighting are artistic estimates. The campus spans 307 metres. Repeated skylights, portico relief and fountain courts add detail beyond the usual single-building size budget.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 120474, BIN 1083810 (tile 3/4_8 building 59)",
+     "use": "Site, orientation, perimeter and 87.77 ft roof datum.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press-releases/the-great-hall-of-the-metropolitan-museum-of-art-2010-general-information",
+     "use": "Limestone and three arches flanked by paired columns."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press",
+     "use": "Facade photograph for the steps and twin fountain arrangement."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/zh/perspectives/opening-of-the-mets-new-david-h-koch-plaza",
+     "use": "Granite, tree allees and shaded seating."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250422/1000-Fifth-Avenue-and-Central-Park.pdf#page=104",
+     "use": "Presence of roof lights, terraces and varied roof volumes only."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/the-met/model.py",
+   "recipeSha256": "6a64a44de1e05dc0539afd71fca7c9ca3fccee55e210db6ae358b8e7dce651d9",
+   "files": {
+    "landmarks/the-met.bkm": "1dca6f79aa26abc5eaf5d5bfe295cdc8fef71a7df479c520e7de581af233105d",
+    "landmarks/the-met-small.bkm": "13df70290e67a036fb48682fe421747afb1c4edd79481bb0c956c88a51731529"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
    "id": "new-york/the-paxton",
    "name": "The Paxton",
    "description": "The first and second terraces and the narrower apartment slab use estimated setbacks within the municipal plan. Metal panels, piers and rooftop planting are illustrative.",
@@ -21527,6 +21580,62 @@
    "files": {
     "landmarks/washington-street.bkm": "b45767770e57769d98986338daa771cfe3119cc2894b48f84d7acd4dbc6b1ded",
     "landmarks/washington-street-small.bkm": "0e3739046679dcdb817f0f593a8f709079b40315f2269aef7bf280c31bae7bb2"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/west-side-yard",
+   "audited": "2026-12-23",
+   "name": "West Side Yard",
+   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Track centers and termini, orientation and rail mask.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1084717 and 1084715",
+     "use": "Clearance for existing service buildings.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/west-side-yard/model.py",
+   "recipeSha256": "2c7f85f9d14989db800491bdf676468974465d3e2d53e4019944c41199cc4caa",
+   "files": {
+    "landmarks/west-side-yard.bkm": "ad12bdfa933892274372bc431d93dc7c0983111c536f6e9dc6e052bfb0927967",
+    "landmarks/west-side-yard-small.bkm": "d52a4b328519de5c7fc90e7e853f9ceaa283ce2ec3598541f2ed6b42ae08f616"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -33038,7 +33147,7 @@
    "audited": "2026-12-23",
    "id": "washington-dc/us-capitol",
    "name": "United States Capitol",
-   "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting.",
+   "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting. Close detail exceeds the usual budget to retain the 36-bay drum, stone screens, west terrace arcades and glazed roofs across both wings. Roof divisions, lanterns and masonry spacing are illustrative.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -33133,13 +33242,31 @@
      "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building",
      "use": "751-foot length, 288-foot height from the east front and tiered windows of the dome.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/what-we-do/projects/dome-restoration-project/by-the-numbers",
+     "use": "Cast iron, 36 peristyle windows and columns, gallery and lantern.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-grounds/olmsted-terrace",
+     "use": "Marble terrace walls and four west lanterns.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/history",
+     "use": "Copper roofing on the wings and connecting corridors.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/us-capitol/model.py",
-   "recipeSha256": "a81fa04000f0b09ffaac53026c6ce22e35d1097e56e85538a2eed9b6d62f8cab",
+   "recipeSha256": "eb222e813be2a800d3c829fa7cd6a3bf27d04f32c3b3bf8a9ea463ad461b4d8e",
    "files": {
-    "landmarks/us-capitol.bkm": "483c6eeb05f0c8936754dd047d0194bd8092100907556e791bdb61859d4b8b52",
-    "landmarks/us-capitol-small.bkm": "f90e0c7f14ee64dd23c272fd1c5b6e7e8be27b1e39cbc797374123250ca05869"
+    "landmarks/us-capitol.bkm": "9a78b9d5cfbe8eee43f9390e760a6bc210150654c98032309cb6b0e2d9853cb3",
+    "landmarks/us-capitol-small.bkm": "4c3369ee2df1aa40d28219f7851a77eabecdf519255046bc49357592ee12f0d2"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -33147,8 +33274,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/us-capitol.zip",
-    "bytes": 30456,
-    "sha256": "7f26b501f62c270410d5db4d9dd0b37a13657ac424cb3a40bf2e5e14946af0a9"
+    "bytes": 38323,
+    "sha256": "e891ac412da1ebd6546bfe88a0344763d22630064e413f350c75c257f7a308fd"
    }
   },
   {
@@ -35815,7 +35942,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 212,
+  "cited": 215,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36201,6 +36328,11 @@
     "construction_year": "1973",
     "height_roof": "711"
    },
+   "1083810": {
+    "bin": "1083810",
+    "name": "The Metropolitan Museum",
+    "height_roof": "87.77"
+   },
    "1083837": {
     "bin": "1083837",
     "name": "Belvedere Castle Visitor Center",
@@ -36223,6 +36355,14 @@
     "bin": "1084455",
     "construction_year": "1988",
     "height_roof": "753.42"
+   },
+   "1084715": {
+    "bin": "1084715",
+    "height_roof": "23"
+   },
+   "1084717": {
+    "bin": "1084717",
+    "height_roof": "23"
    },
    "1084771": {
     "bin": "1084771",
