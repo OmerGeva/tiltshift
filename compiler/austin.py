@@ -1,0 +1,169 @@
+"""Index Austin's public data for pack.py, with a separate local catalog update.
+
+See docs/data/austin.md for grants, reproducible selections and rebuild order.
+"""
+import argparse
+import gzip
+import json
+import re
+
+import shapely as sh
+from shapely.geometry import shape
+
+from austin_inputs import DIR, fetch
+from common import City, FOOT, OUTPUT, RAW, compact_json, place_links
+from provenance import digest, register, require
+from sources import tiger
+from store import Index, lines, project
+from streets import TIGER_ROADS, area, parts, road, shape_file
+
+SURFACES = {
+    'Airport Runway/Taxiway': 'lot', 'Recreation Court/Ball Field': 'court',
+    'Unpaved Athletic Field': 'lawn', 'In Ground Pool': 'pool', 'Golf Course': 'lawn',
+    'Trail': 'walkbed', 'Dock': 'pier', 'Courtyard': 'plaza', 'Sidewalk': 'walkbed',
+    'Paved Parking': 'lot', 'Median > 10 Feet': 'island', 'Paved Road': 'curb',
+}
+PRIMARY = re.compile(r'\b(Congress Ave|Lamar Blvd|Guadalupe St|Lavaca St|Cesar Chavez St|'
+                     r'Riverside Dr|Airport Blvd|Barton Springs Rd|Martin Luther King|'
+                     r'Ben White Blvd|Burnet Rd|Lake Austin Blvd|Manor Rd|'
+                     r'15th St|7th St|6th St|5th St|1st St|Dean Keeton St|Koenig Ln)\b', re.I)
+
+
+def verify_inputs(city):
+    for group in register(city.path).values():
+        for filename, expected in group['sha256'].items():
+            path = RAW/filename
+            require(path.is_file() and digest(path) == expected,
+                    f'Input snapshot changed: {filename}. Review before updating the source register.')
+
+
+def records(key):
+    paths = sorted(DIR.glob(key+'-*.json.gz'))
+    require(paths, 'Missing Austin '+key)
+    seen = set()
+    for f in paths:
+        with gzip.open(f) as stream:
+            data = json.load(stream)
+        if isinstance(data,list):
+            yield from data
+            continue
+        for row in data['features']:
+            oid = row['properties']['OBJECTID']
+            if oid not in seen and row.get('geometry'):
+                seen.add(oid)
+                yield row
+
+
+def buildings(city):
+    db = Index(city, 'survey', write=True)
+    for r in records('buildings'):
+        attrs = r['properties']
+        h = (attrs['MAX_HEIGHT'] or 0) * FOOT
+        for geom in parts(project(city, shape(r['geometry']))):
+            if geom.area >= 5 and city.contains(*geom.centroid.coords[0]):
+                db.add('building', geom.simplify(.10), [attrs['OBJECTID'],h,0,0,'',[]])
+    db.close()
+
+
+def trees(city):
+    db = Index(city, 'trees', write=True)
+    seen = set()
+    for r in records('trees'):
+        p = project(city, shape(r['geometry']))
+        key = round(p.x),round(p.y)
+        if key not in seen:
+            db.add('tree',p,[float(r.get('diameter') or 0),r.get('species') or ''])
+            seen.add(key)
+    db.close()
+
+
+def ground(city):
+    db = Index(city,'streets',write=True)
+    # Inland hydrology, never the sea-level plane. Split long river reaches before tiling.
+    frame = sh.box(*city.bounds)
+    water = []
+    for g, r in shape_file(city,tiger('48453','areawater')[1],['FULLNAME','HYDROID']):
+        for part in parts(g):
+            for piece in parts(part.intersection(frame)):
+                water.append(piece)
+                area(db,'water',piece,r['FULLNAME'] or '',identifier=r['HYDROID'],tol=.24)
+    wet = sh.STRtree(water)
+    for r in records('parks'):
+        p = project(city,shape(r['the_geom'])).buffer(0).intersection(frame)
+        if p.is_empty:
+            continue
+        hits=wet.query(p,predicate='intersects')
+        if len(hits):
+            p=p.difference(sh.union_all(wet.geometries[hits]))
+        wooded = r['park_type'] in ('Greenbelt','Nature Preserve')
+        area(db,'wood' if wooded else 'park',p,r['location_name'],identifier=r['objectid'],tol=.28)
+
+    bridges=[]
+    for key in ['surfaces','paths']:
+        for r in records(key):
+            a=r['properties']
+            feature = a['FEATURE']
+            p=project(city,shape(r['geometry']))
+            if feature=='Bridge':
+                bridges.append(p)
+                continue
+            if feature in SURFACES:
+                if feature=='In Ground Pool' and p.area<95:
+                    continue
+                area(db,SURFACES[feature],p,identifier=a['OBJECTID'],tol=.13)
+    decks=sh.STRtree(bridges)
+    for g,r in shape_file(city,tiger('48453','edges')[1],['MTFCC','FULLNAME','TLID','DECKEDROAD']):
+        code=r['MTFCC']
+        name=r['FULLNAME'] or ''
+        if code!='R1011' and code not in TIGER_ROADS:
+            continue
+        for segment in lines(g):
+            if code=='R1011':
+                db.add('rail',segment,['no','0'])
+                continue
+            kind=TIGER_ROADS[code]
+            if kind=='residential' and PRIMARY.search(name):
+                kind='secondary'
+            lanes=3 if kind=='motorway' else 2 if kind in ('primary','secondary') else 0
+            width=5.9 if code in ('S1630','S1640') else 15 if kind=='secondary' else 0
+            mid=segment.interpolate(.5,normalized=True)
+            bridge=bool(len(decks.query(mid,predicate='intersects'))) or r['DECKEDROAD']=='Y'
+            road(db,segment,kind,int(r['TLID'])%4000000000,name,width,lanes,bridge,int(bridge))
+    db.close()
+    Index(city,'curbs',write=True).close()
+
+
+def catalog(city):
+    """Preserve the exact other city entries. Their raw coastal inputs are unnecessary here."""
+    from world import territory
+    source = json.loads((city.out/'city.json').read_text())
+    path = OUTPUT/'catalog.json'
+    data = json.loads(path.read_text())
+    record = {k:source[k] for k in ('id','name','origin','bounds','scale','home','attribution',
+                                    'overview','terrain') if k in source}
+    record.update(coverage=territory(city),places=place_links(source['landmarks']))
+    data['cities']=[r for r in data['cities'] if r['id']!=city.id]+[record]
+    path.write_bytes(compact_json(data)+b'\n')
+
+
+def prepare(city):
+    for folder in ['0','1','2','3','paint','landmarks']:
+        (city.out/folder).mkdir(exist_ok=True)
+    (city.temp/'far').mkdir(exist_ok=True)
+    buildings(city)
+    trees(city)
+    ground(city)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage',choices=['fetch','index','catalog'])
+    args=parser.parse_args()
+    city=City('austin')
+    if args.stage=='fetch':
+        fetch()
+    elif args.stage=='index':
+        verify_inputs(city)
+        prepare(city)
+    else:
+        catalog(city)
