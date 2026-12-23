@@ -1,5 +1,6 @@
 import {AttributionControl} from 'maplibre-gl'
 import {createMap,loadCatalog} from './map.js'
+import {initialCatalog} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 
 const $=id=>document.getElementById(id)
@@ -57,7 +58,7 @@ function attribution(cities){
 }
 
 async function start(){
-  const catalog=await loadCatalog()
+  const catalog=await initialCatalog(loadCatalog)
   const cities=catalog.cities.filter(c=>c.places.length)
   const selected=query.get('place')
   const region=cities.find(c=>c.id===query.get('city'))||
