@@ -1,7 +1,7 @@
 import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
-import {darkLabels,labelInk} from './labels/type';
+import {darkLabels,labelInk,parkDepthLimit} from './labels/type';
 import {coverCredit,coverIndex,hasCover} from './cover';
 import {rootURL,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
@@ -217,7 +217,8 @@ function planetLayers():LayerSpecification[] {
       paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':tone('#58bcdf','#0c347a'),'text-halo-width':1}},
     // Only park names from the POI feed. The city renderer owns model captions.
     {id:'bk-park-names',type:'symbol',...base('poi'),minzoom:14,
-      filter:['all',['has','name'],types('park','national_park','nature_reserve')],
+      filter:['all',['has','name'],types('park','national_park','nature_reserve'),
+        ['<=',['distance-from-camera'],parkDepthLimit]],
       layout:{'text-field':key,'text-font':bold,'text-size':13,'text-max-width':12,
         'text-padding':22,'symbol-sort-key':rank},
       paint:{...textPaint,'text-color':tone(...labelInk.park),'text-halo-width':1.5}},
