@@ -1,4 +1,5 @@
-import {sceneScale} from './quality';
+import {compactView,sceneScale} from './quality';
+import {cityCover,coverCredit,coverRoot} from './cover';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
 import {GroundOverlays,range,type PolylineOptions,type Polyline,type AreaOptions,type Area,type Path,type Boundary} from './overlays/ground';
@@ -27,6 +28,9 @@ export interface LayerOptions extends Pick<MapOptions,
   'tiles'|'workerURL'|'quality'|'detailFade'|'sun'|'terrain'|'streetDetail'|'labels'|'labelOptions'|'theme'> {
   id?:string;
   catalog?:Catalog;
+  /** Optional US land color. Pass true for the public Tiltshift release
+   * or a directory URL for your own copy. Omitted by default. */
+  landCover?:boolean|string;
   onError?:(error:Error)=>void;
 }
 export interface MarkerOptions extends PositionMarkerOptions {
@@ -88,6 +92,9 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private region?:Region;
   private request?:AbortController;
   private data?:Loaded;
+  private landRoot?:string;
+  private landRequest?:AbortController;
+  private landImage?:ImageBitmap|null;
   private visible:Batch[]=[];
   private camera?:Camera;
   private destination?:View;
@@ -112,6 +119,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     super();
     this.id=options.id??'tiltshift';
     this.root=rootURL(options.tiles);
+    this.landRoot=coverRoot(options.landCover);
     this.theme=options.theme??'day';
     this.night=+(this.theme==='night');
     this.showLabels=options.labels!==false;
@@ -126,6 +134,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   get catalog(){return this.directory;}
   get city(){return this.stream?.city.id;}
+  /** Include this HTML credit if you manage your own attribution control. */
+  get landCoverAttribution(){return this.landRoot&&coverCredit(this.landRoot);}
   /** The graphics API of the host map, once the layer is on it. */
   get backend():'webgl2'|'webgpu'|undefined{return this.map&&(this.device?'webgpu':'webgl2');}
   get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
@@ -172,6 +182,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   private release() {
     this.request?.abort();this.request=undefined;
+    this.landRequest?.abort();this.landRequest=undefined;
+    this.landImage?.close();this.landImage=this.landRoot?null:undefined;
     this.stream?.destroy();this.stream=undefined;
     this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
@@ -612,6 +624,18 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
     if(!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
+    // Leave the opening requests to the city. The optional texture can
+    // arrive later and never blocks the first frame or map interaction.
+    if(this.landRoot&&!this.landRequest){
+      const {signal}=this.landRequest=new AbortController();
+      const compact=compactView(this.options.quality??'auto',c.width,c.height);
+      cityCover(this.landRoot,this.region!,compact,signal).then(image=>{
+        if(!image)return;
+        if(signal.aborted){image.close();return;}
+        this.landImage=image;
+        this.invalidate();
+      }).catch(error=>{if(!signal.aborted)console.warn('Land cover unavailable',error);});
+    }
     const light=this.lighting;
     if(light) {
       const t=clamp((performance.now()-light.start)/light.duration,0,1);
@@ -624,8 +648,13 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const output=this.pass!.target(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
     this.scale=output.w/c.width;
     const paintRevision=this.buildings.apply(s,batches);
-    const result=this.renderer!.render({camera:c,batches,output,paintRevision,night:this.night,
-      time:this.time,aperture:0,focus:1,sun:this.options.sun});
+    const landCover=this.landImage;
+    this.landImage=undefined;
+    let result;
+    try{
+      result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,night:this.night,
+        time:this.time,aperture:0,focus:1,sun:this.options.sun});
+    }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();
     this.triangles=result.triangles+1;this.calls=result.drawCalls+1;
     this.frames++;
