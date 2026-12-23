@@ -5,7 +5,7 @@ import {session,watch} from '../engine.mjs';
 
 const scenes=[
   ['Central Park',-73.9662,40.784,13.55,15,28,'Central Park'],
-  ['Midtown',-73.98365,40.75849,14,38,27,'MIDTOWN'],
+  ['Midtown',-73.98365,40.75849,14,38,27,'W 42nd St'],
   ['Fenway',-71.0972,42.3467,14,34,-22,'Fenway Park']
 ];
 const phone={width:390,height:844};

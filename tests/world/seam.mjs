@@ -26,10 +26,10 @@ function names(url){
   const tile=new PbfWriter();
   tile.writeMessage(3,(_,layer)=>{
     layer.writeVarintField(15,2);
-    layer.writeStringField(1,'place');
+    layer.writeStringField(1,'poi');
     layer.writeVarintField(5,4096);
     for(const key of ['class','name'])layer.writeStringField(3,key);
-    for(const value of ['neighbourhood','Brookland'])layer.writeMessage(4,(_,p)=>p.writeStringField(1,value));
+    for(const value of ['park','Brookland Park'])layer.writeMessage(4,(_,p)=>p.writeStringField(1,value));
     for(const [lon,lat] of points){
       const u=Math.round(((lon+180)/360*2**z-x)*4096);
       const v=Math.round(((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*2**z-y)*4096);
@@ -56,6 +56,11 @@ await session(async(browser,origin,family)=>{
   await page.goto(origin+'/world.html?view=-122.359,37.708,14.1,0,0&hide');
   await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles&&map.loaded());
   if(webgpu)assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu');
+  const symbols=await page.evaluate(()=>map.getStyle().layers.filter(l=>l.type==='symbol'&&l['source-layer']));
+  const poi=symbols.filter(l=>l['source-layer']==='poi');
+  assert.deepEqual(poi.map(l=>l.id),['bk-park-names']);
+  assert.deepEqual(poi[0].filter,['all',['has','name'],['in',['get','class'],['literal',['park','national_park','nature_reserve']]]]);
+  assert.ok(symbols.filter(l=>l['source-layer']==='place').every(l=>l.maxzoom<=13));
   for(const theme of ['day','night']){
     const {changes,colors}=await page.evaluate(async({points,theme})=>{
       const layer=map.tiltshift,canvas=map.getCanvas(),copy=document.createElement('canvas');
@@ -96,16 +101,16 @@ await session(async(browser,origin,family)=>{
     console.log(family,theme,'water',colors[0],colors.at(-1),delta,'label contrast',changes);
     assert.ok(target.every((value,i)=>Math.abs(value-colors.at(-1)[i])<=3),'world water changed color');
     assert.ok(Math.max(...delta)<=8,theme+' water changed by '+delta+' across the edge');
-    assert.ok(Math.min(...changes)>20000,'a neighborhood disappeared');
-    assert.ok(Math.min(...changes)/Math.max(...changes)>.85,'a neighborhood faded into the ground');
+    assert.ok(Math.min(...changes)>20000,'a park disappeared');
+    assert.ok(Math.min(...changes)/Math.max(...changes)>.85,'a park faded into the ground');
   }
-  // A local park gets the same slot as the first neighborhood. Only
+  // A local park gets the same slot as the first park. Only
   // the conflicting world name should step aside.
   const count=await page.evaluate(async center=>{
     map.tiltshift.setLabelOptions({places:[{name:'Local Park',kind:'park',center}]});
     await map.tiltshift.whenIdle();
     await new Promise(resolve=>{map.once('idle',resolve);map.triggerRepaint();});
-    return map.queryRenderedFeatures({layers:['bk-district-names']}).map(f=>f.geometry.coordinates[1]);
+    return map.queryRenderedFeatures({layers:['bk-park-names']}).map(f=>f.geometry.coordinates[1]);
   },points[0]);
   assert.equal(count.length,1);
   assert.ok(Math.abs(count[0]-points[1][1])<.001);
