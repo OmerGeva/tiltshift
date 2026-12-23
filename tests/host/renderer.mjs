@@ -15,6 +15,7 @@ const cases=[
   ['the speed test','/speed.html','webgpu'],
   ['a phone','/map?'+place,'webgl2',{screen:phone,build:'npm'}],
   ['an explicit choice','/map?renderer=webgl2&'+place,'webgl2',{build:'npm'}],
+  ['an automatic choice by name','/map?renderer=auto&'+place,'webgpu'],
   ['a phone that asks','/map?renderer=webgpu&'+place,'webgpu',{screen:phone}],
   ['Firefox','/map?'+place,'webgl2',{build:'npm',setup:()=>Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 Firefox/150.0'})}],
   ['no WebGPU','/map?'+place,'webgl2',{build:'npm',setup:()=>Object.defineProperty(navigator,'gpu',{value:undefined})}],
@@ -53,6 +54,49 @@ await session(async(browser,origin,family)=>{
     console.log(family,name,backend);
     await page.close();
   };
+  // A drag that starts while the GPU answers keeps its image and its end.
+  const drag=async()=>{
+    const page=await browser.newPage(desktop),errors=watch(page);
+    await page.addInitScript(()=>{
+      const request=GPU.prototype.requestAdapter;
+      window.answer=new Promise(done=>{window.go=done;});
+      GPU.prototype.requestAdapter=async function(...args){window.asked=true;await answer;return request.apply(this,args);};
+      // The map adds its own container class as soon as it is constructed.
+      window.built=()=>document.getElementById('map').classList.contains('maplibregl-map');
+    });
+    await page.goto(origin+'/map?'+place);
+    await page.waitForFunction(()=>window.asked);
+    await page.mouse.move(500,350);await page.mouse.down();await page.mouse.move(530,360,{steps:4});
+    await page.evaluate(()=>go());
+    await page.waitForTimeout(700);
+    assert.equal(await page.evaluate(()=>built()),false,'the map waits for the end of the drag');
+    await page.mouse.move(560,370,{steps:4});await page.mouse.up();
+    await page.waitForFunction(()=>window.map?.tiltshift);
+    await page.evaluate(()=>map.tiltshift.whenIdle());
+    assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu');
+    assert.deepEqual(errors,[]);
+    console.log(family,'a drag during the start');
+    await page.close();
+  };
+  await drag();
+  // A style or context attributes of the app's own keep WebGL.
+  {
+    const page=await browser.newPage(desktop);
+    await page.goto(origin+'/world.html?'+place);
+    await page.waitForFunction(()=>window.map?.tiltshift);
+    assert.deepEqual(await page.evaluate(async()=>{
+      const {createMap}=await import('./map.js'),out=[];
+      for(const extra of [{},{style:{version:8,sources:{},layers:[]}},{canvasContextAttributes:{preserveDrawingBuffer:true}}]){
+        const container=document.body.appendChild(document.createElement('div'));
+        container.style.cssText='position:fixed;inset:0';
+        const m=await createMap({container,place:'flatiron',world:false,...extra});
+        out.push(m.tiltshift.backend);m.remove();
+      }
+      return out;
+    }),['webgpu','webgl2','webgl2']);
+    console.log(family,'an app with its own style');
+    await page.close();
+  }
   // Four pages at a time keep the GPU busy without starving any of them.
   const queue=[...cases];
   await Promise.all(Array.from({length:4},async()=>{for(let c;c=queue.shift();)await run(c);}));

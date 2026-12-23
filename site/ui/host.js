@@ -2,7 +2,7 @@
 // in each page. createMap makes the same choice, see src/backend.ts.
 {
   const query=new URLSearchParams(location.search),asked=query.get('renderer')
-  const gpu=asked?asked==='webgpu':!!navigator.gpu&&!/Firefox\//.test(navigator.userAgent)&&
+  const gpu=asked&&asked!=='auto'?asked==='webgpu':!!navigator.gpu&&!/Firefox\//.test(navigator.userAgent)&&
     matchMedia('(hover:hover) and (pointer:fine)').matches
   // A retry needs a fresh module graph. WebKit may reuse the original
   // module even after its evaluation failed and the page was reloaded.

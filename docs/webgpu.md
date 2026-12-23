@@ -12,6 +12,9 @@ map.tiltshift.backend // 'webgpu' or 'webgl2'
 * The browser has `navigator.gpu` and a hardware adapter answers within three seconds.
 * The main pointer is a mouse or trackpad. Phones and tablets stay on WebGL 2, since WebGPU was no faster there at night.
 * The browser is not Firefox, where this has not been tested.
+* The map has no `style` or `canvasContextAttributes` of its own, which may rely on WebGL.
+
+Custom layers from other libraries draw with WebGL and get no context on WebGPU. Pass `renderer: 'webgl2'` if you add one.
 
 It needs the MapLibre build in [vendor/maplibre-webgpu](../vendor/maplibre-webgpu/README.md), since upstream has no WebGPU backend yet. Point the import map or bundler at `dist/maplibre-webgpu/maplibre-gl.mjs`. With the npm package, without a suitable GPU, when the shaders fail to load or compile and after a lost device the map uses WebGL 2.
 

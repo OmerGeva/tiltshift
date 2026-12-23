@@ -31,8 +31,9 @@ export interface Options extends MapOptions, LayerOptions {
   world?:WorldSource;
   /** Optional ID of the first host layer above the city. */
   beforeId?:string;
-  /** 'auto' uses WebGPU on desktops and WebGL 2 on phones and tablets. WebGPU
-   * needs a MapLibre build with that backend, see docs/webgpu.md. WebGL 2
+  /** 'auto' uses WebGPU on desktops and WebGL 2 on phones and tablets, with a
+   * `style` of your own or with `canvasContextAttributes`. WebGPU needs a
+   * MapLibre build with that backend, see docs/webgpu.md. WebGL 2
    * takes over without one, without a suitable GPU, and when the device is
    * lost. Read `map.tiltshift.backend` for the outcome. */
   renderer?:Backend;
@@ -50,12 +51,11 @@ export type Map=LibreMap&{readonly tiltshift:TiltshiftLayer};
 export async function createMap(options:Options):Promise<Map>;
 /** @internal A preview in the same container steps aside for the constructor
  * and hands over the data of its city. */
-export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T}):Promise<Map>;
-export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T}):Promise<Map>{
+export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T;quiet():Promise<void>}):Promise<Map>;
+export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T;quiet():Promise<void>}):Promise<Map>{
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme='day',catalog,id,onError,
     world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
-  const [directory,device]=await Promise.all([catalog??loadCatalog(tiles),
-    wantsGPU(renderer)?patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined]);
+  const directory=await (catalog??loadCatalog(tiles));
   const el=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!el)throw Error('Map container not found');
   const {view}=opening(directory,city,place,!!host.center,el);
@@ -65,14 +65,21 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     const latitude=Position.convert(host.center??start.center).lat;
     host.pitch=profile({width:el.clientWidth,height:el.clientHeight},latitude)(host.zoom);
   }
-  const settings:MapOptions&{webgpuDevice?:GPUDevice|null}={webgpuDevice:device,
+  const settings:MapOptions&{webgpuDevice?:GPUDevice|null}={
     maxPitch:70,maxZoom:21.5,centerClampedToGround:false,
     pixelRatio:Math.min(devicePixelRatio||1,compactView(quality??'auto',el.clientWidth,el.clientHeight)?1.5:2),
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
   };
+  const plain=!style&&!host.canvasContextAttributes;
+  const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
+  settings.webgpuDevice=device;
+  // Somebody may have started to drag while the GPU answered.
+  if(device!==undefined)await preview?.quiet();
   const make=()=>new HostMap(settings);
-  const map=(preview?preview.around(make):make()) as Map;
+  let map:Map;
+  try{map=(preview?preview.around(make):make()) as Map;}
+  catch(error){device?.destroy();throw error;}
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
   const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,
