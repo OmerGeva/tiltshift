@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {mkdir,mkdtemp,readFile,rm} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {session,watch} from '../engine.mjs'
-import {examples,initial,snippet} from '../../site/home/sdk/examples.js'
+import {examples,initial,snippet,tint} from '../../site/home/sdk/examples.js'
 
 await session(async(browser,origin,family)=>{
   await mkdir('.cache',{recursive:true})
@@ -25,7 +25,14 @@ await session(async(browser,origin,family)=>{
     const code=page.locator('#snippet code')
     await page.goto(origin+'/?example=highlight#code')
     await page.waitForSelector('#code-map[data-ready="highlight"]')
+    // Each light starts with its own color, and a choice outlasts the switch.
+    assert.ok((await code.textContent()).includes(tint('day')))
+    await page.click('#theme')
+    await page.locator('#snippet code').filter({hasText:tint('night')}).waitFor()
+    assert.equal(await page.getAttribute('.swatch[title=Blue]','aria-pressed'),'true')
     await page.getByRole('button',{name:'Jade'}).click()
+    await page.click('#theme')
+    assert.match(await code.textContent(),/#00a783/)
     await page.click('#copy-sample')
     assert.match(await page.evaluate(()=>window.copied),/#00a783/)
     await page.click('#show-setup')
@@ -36,7 +43,7 @@ await session(async(browser,origin,family)=>{
     const plane=await (await page.request.get(origin+'/home/sdk/paper-plane.obj')).text()+'\n# </script><div id="from-obj">'
     const vehicle=folder+'/custom.html'
     for(const id of Object.keys(examples)){
-      if(id==='highlight')continue
+      if(id==='highlight'||examples[id].guide)continue
       await chosen(id)
       if(id==='night')state.theme='night'
       assert.equal(await code.textContent(),snippet(id,state,id==='night'?'night':'day',tiles))
@@ -67,7 +74,7 @@ await session(async(browser,origin,family)=>{
       }
       if(id==='popover')await page.getByRole('group',{name:'Flatiron Building'}).waitFor()
     }
-    await page.locator('#tab-libre').press('Home')
+    await page.locator('#tab-night').press('Home')
     assert.equal(await page.getAttribute('#tab-start','aria-selected'),'true')
     await page.setViewportSize({width:360,height:740})
     await chosen('popover')

@@ -42,11 +42,11 @@ await session(async(browser,origin)=>{
       await shot(label);
     }
     await page.locator('.code').evaluate(el=>scrollTo({top:el.offsetTop,behavior:'instant'}));
-    for(const tab of ['fly','night','libre']){
+    for(const tab of ['fly','night']){
       await page.click('#tab-'+tab);
       assert.equal(await page.getAttribute('#tab-'+tab,'aria-selected'),'true');
       await page.waitForTimeout(tab==='fly'?3400:1500);
-      if(tab!=='libre')await shot('6-'+tab);
+      await shot('6-'+tab);
     }
     const flipped=await page.evaluate(()=>document.documentElement.classList.contains('night'));
     assert.equal(flipped,theme!=='night','the sample lights the page');
