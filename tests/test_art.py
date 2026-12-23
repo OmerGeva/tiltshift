@@ -51,3 +51,32 @@ class Wires(unittest.TestCase):
         with model.drape():
             with self.assertRaises(ValueError):
                 model.wire((1,2,3),(4,5,6),.08,"ffffff")
+
+
+class Facades(unittest.TestCase):
+    def test_terraces_keep_their_silhouette(self):
+        from art import Model, rectangle, curtain, metal
+        from architecture import arcade, facade, mechanical
+        from landmarks import encode
+        plan = rectangle(4, -2, 24, 36)
+        counts = []
+        for detail in [False, True]:
+            m = Model(detail=detail)
+            arcade(m, plan, 8, "c9c8c4", curtain("487080"), arch=True)
+            facade(m, plan, 8, 96, curtain("447386"), metal("c2ccd1"),
+                   floors=22, bay=3, crown="bbbfbb", sides=(0, 2))
+            mechanical(m, 4, -2, 96, 9, 8, 4, "87939a")
+            data, radius, height = encode(m, (1., 0.))
+            self.assertAlmostEqual(100, height, delta=.4)
+            self.assertAlmostEqual(25.61, radius, delta=.35)
+            counts.append(len(data))
+        self.assertLess(counts[0], .65*counts[1])
+
+    def test_reject_bad_levels(self):
+        from art import Model, rectangle
+        from architecture import arcade, facade
+        p = rectangle(0, 0, 4, 3)
+        with self.assertRaises(ValueError):
+            facade(Model(), p, 6, 4, "7799aa", "889999")
+        with self.assertRaises(ValueError):
+            arcade(Model(), p, 6, "7799aa", "889999", bay=0)

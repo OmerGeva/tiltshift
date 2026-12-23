@@ -82,3 +82,81 @@ def glass_stack(m, y, depth, floors, blocks, colors, frame):
             for i in range(n):
                 w.panel(.06+i*width/n,base,.13,top-base,frame,.064)
             w.panel(width/2,top-.17,width,.17,metal("bac8c8"),.044)
+
+
+def facade(m, plan, z, top, surface, trim, *, bay=0, pier=.26, floors=0, belt=.32,
+           rail=None, cap="a2afb3", crown=None, sides=None):
+    """Build one storey range. 'plan' follows the outside counterclockwise.
+
+    Keep the same envelope, room shader, corner piers and parapet at both
+    scales. Add intermediate mullions and spandrels only for a near view.
+    'sides' selects the dressed faces without opening the rest of the shell.
+    """
+    if top <= z or min(floors, bay, belt, pier) < 0:
+        raise ValueError("Expected a rising facade with nonnegative dimensions")
+    m.prism(plan, z, top, surface, cap)
+    for i, w in enumerate(m.walls(plan)):
+        width = w.length
+        if width < .18 or (sides is not None and i not in sides):
+            continue
+        if crown:
+            h = min(.72, (top-z)*.29)
+            w.panel(width/2, top-h, width, h, crown, .21)
+        if bay and pier:
+            count = max(1, round(width/bay))
+            size = min(pier, width/count*.78)
+            for j in range(count+1):
+                if not m.detail and j not in (0, count):
+                    continue
+                w.panel(size/2+(width-size)*j/count, z, size, top-z, trim, .14)
+        if m.detail and floors and belt:
+            height = (top-z)/floors
+            for j in range(1, floors):
+                w.panel(width/2, z+j*height-belt/2, width, belt, rail or trim, .073)
+
+
+def arcade(m, plan, top, stone, glazing, *, bay=5.2, arch=False, base=-3.4,
+           sill=.35, depth=.26, margin=.19, sides=None, cap="b7b8b6"):
+    """A recessed shopfront or an arched colonnade on the selected frontages."""
+    if bay <= 0 or not base <= sill < top-.85 or not 0 < margin < 1:
+        raise ValueError("Check the arcade's bay, sill, top and pier fraction")
+    m.prism(plan, base, top, stone, cap)
+    for i, w in enumerate(m.walls(plan)):
+        if w.length < 2 or (sides is not None and i not in sides):
+            continue
+        n = max(1, round(w.length/bay))
+        step = w.length/n
+        width = min(step*(1-margin), 1.75*(top-sill-.72)) if arch else step*(1-margin)
+        height = top-sill-.72
+        for j in range(n):
+            x = step*(j+.5)
+            if arch:
+                w.arch(x, sill, width, height, glazing, .076, 9 if m.detail else 4)
+            else:
+                w.panel(x, sill, width, height, glazing, .076)
+            if m.detail:
+                spring = height - (width/2 if arch else 0)
+                if width > 2.3:
+                    w.panel(x, sill, .135, height, stone, .126)
+                if spring > 3.8:
+                    w.panel(x, sill+spring*.71, width, .16, stone, .163)
+                if j and depth:
+                    w.box(j*step, sill, step*margin*.74, depth, height, stone, depth*.46)
+        w.panel(w.length/2, top-.52, w.length, .33, stone, .17+depth/2)
+
+
+def mechanical(m, x, y, z, width, depth, height, screen, rim="bfc4c4", *, vents=2):
+    """Recess the fan housings within a screened rooftop enclosure."""
+    from art import rectangle
+    plan = rectangle(x, y, width, depth)
+    m.prism(plan, z, z+height, screen, rim)
+    if not m.detail:
+        return
+    for w in m.walls(plan):
+        for j in range(1, min(9, round(height/.62))):
+            w.panel(w.length/2, z+.62*j, w.length, .16, rim, .087)
+    for j in range(vents):
+        a = x+width*((j+.5)/vents-.5)
+        r = min(width/vents, depth)*.32
+        m.column(a, y, z+height, r, .24, "53636e", 12)
+        m.column(a, y, z+height+.24, r*.44, .14, rim, 9)
