@@ -42,7 +42,7 @@ def fenestration(m, plan, z, top, floors, pitch, pane, trim, *, arch=False, side
             wall.box(wall.length/2,top-.45,wall.length+.62,.53,.45,trim,.16)
 
 
-def rake(m, near, far, z, h, color, concrete, *, rows=14, aisles=6, base=-3, portals=True):
+def rake(m, near, far, z, h, color, concrete, *, rows=14, aisles=6, base=-3, portals=True, ends=(True, True)):
     """Stepped seating between two concourse edges, with radial aisles."""
     a,b=near
     c,d=far
@@ -61,8 +61,10 @@ def rake(m, near, far, z, h, color, concrete, *, rows=14, aisles=6, base=-3, por
         m.quad((*left,low),(*right,low),(*v,top),(*u,top),tier)
     m.quad((*a,base),(*b,base),(*b,z),(*a,z),concrete)
     m.quad((*c,base),(*d,base),(*d,h),(*c,h),concrete)
-    for p,q in ((a,c),(b,d)):
-        m.quad((*p,base),(*q,base),(*q,h),(*p,z),concrete)
+    # Adjacent sections share the internal divider.
+    for show,(p,q) in zip(ends,((a,c),(b,d))):
+        if show:
+            m.quad((*p,base),(*q,base),(*q,h),(*p,z),concrete)
     if not m.detail or not aisles:
         return
     width=max(hypot(b[0]-a[0],b[1]-a[1]),hypot(d[0]-c[0],d[1]-c[1]))
@@ -151,7 +153,7 @@ def build(m):
         near=lower[j:j+2]
         rear=upper[j:j+2]
         front=rim[j:j+2]
-        rake(m,near,rear,2.51,14.32,"b55428","c9a678",rows=21,aisles=4 if j in (0,3) else 2)
+        rake(m,near,rear,2.51,14.32,"b55428","c9a678",rows=21,aisles=4 if j in (0,3) else 2,ends=(j==0,j==3))
         a,b=front
         c,d=rear
         m.quad((*c,17.91),(*d,17.91),(*b,21.59),(*a,21.59),standing_seam("ced3ce"))
