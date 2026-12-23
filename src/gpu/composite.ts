@@ -1,7 +1,7 @@
 import type {Camera} from '../camera';
 import {coverageBand,field,type Region} from '../catalog';
 import type {Compositor} from '../gl/scene';
-import {combine,orbit} from './shading';
+import {combine,orbit,ripple} from './shading';
 import {Block,Uniforms,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
 import {ImageTarget} from './engine';
 
@@ -32,6 +32,7 @@ export class Composite implements Compositor {
   private uniforms:Uniforms;
   private empty:GPUTexture;
   private pipelines=new Map<number,GPURenderPipeline>();
+  private waves?:{pipeline:GPURenderPipeline;uniforms:Uniforms;source?:ImageTarget;group?:GPUBindGroup};
   private frame?:ImageTarget;
   private previous?:ImageTarget;
   constructor(private device:GPUDevice,region:Region) {
@@ -70,7 +71,35 @@ export class Composite implements Compositor {
       ...[this.frame.texture,this.coverage,ink??this.empty,depth].map((t,i)=>({binding:i+2,resource:t.createView()}))]}));
     pass.draw(3);
   }
+  ripple(canvas:HTMLCanvasElement,seconds:number,dx:number,dy:number,night:number) {
+    const {frame,device}=this,context=canvas.getContext('webgpu') as GPUCanvasContext|null;
+    if(!frame||!context)return;
+    const output=context.getCurrentTexture();
+    if(!this.waves){
+      const block=new Block(ripple.uniforms);
+      const module=device.createShaderModule({label:'water',code:screen(ripple,block,`
+        @group(0) @binding(1) var linear:sampler;
+        @group(0) @binding(2) var image:texture_2d<f32>;
+        fn sample_image(p:vec2f)->vec4f{return textureSampleLevel(image,linear,flipped(p),0.);}`)});
+      const pipeline=device.createRenderPipeline({label:'water',layout:'auto',vertex:{module},
+        fragment:{module,targets:[{format:output.format}]}});
+      this.waves={pipeline,uniforms:new Uniforms(device,block)};
+    }
+    const w=this.waves;
+    if(w.source!==frame||!w.group){
+      w.source=frame;
+      w.group=device.createBindGroup({layout:w.pipeline.getBindGroupLayout(0),entries:[
+        {binding:0,resource:{buffer:w.uniforms.buffer}},{binding:1,resource:this.linear},
+        {binding:2,resource:frame.texture.createView()}]});
+    }
+    w.uniforms.set({motion:[seconds,dx,dy,night]});
+    const encoder=device.createCommandEncoder();
+    const pass=encoder.beginRenderPass({colorAttachments:[{view:output.createView(),loadOp:'clear',storeOp:'store'}]});
+    pass.setPipeline(w.pipeline);pass.setBindGroup(0,w.group);pass.draw(3);pass.end();
+    device.queue.submit([encoder.finish()]);
+  }
   destroy() {
+    this.waves?.uniforms.destroy();
     this.frame?.destroy();this.previous?.destroy();this.coverage.destroy();this.empty.destroy();this.uniforms.destroy();
   }
 }

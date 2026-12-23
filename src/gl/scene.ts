@@ -54,6 +54,7 @@ export interface Engine {
 /** Blends the city image over the host's map. */
 export interface Compositor {
   target(w:number,h:number):Output;
+  ripple(canvas:HTMLCanvasElement,seconds:number,dx:number,dy:number,night:number):void;
   draw(camera:Camera,opacity:number,ink?:unknown,depth?:unknown):void;
   destroy():void;
 }

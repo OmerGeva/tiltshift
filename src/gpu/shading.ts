@@ -1147,7 +1147,7 @@ fn fragment_main(){
   }
   var vignette:f32=dot(st - .5,st - .5);
   raw*=1.017 - .115 * vignette;
-  color=vec4f(refine(raw,z),select(1.,texelColor.a,keepSurface &&  ! water));
+  color=vec4f(refine(raw,z),select(1.,texelColor.a,keepSurface));
 }`};
 
 export const lamps:Shading={uniforms:{"street":"bool","camera":"mat3x3f","eye":"vec3f","scale":"vec2f","clip":"vec2f","pixel":"vec2f","opacity":"f32"},code:`
@@ -1418,7 +1418,7 @@ fn fragment_main(){
   var alpha:f32=weight(origin.xy + range * ray.xy);
   var scene:vec4f=sample_image(st);
   var z:f32=range;
-  var paint:bool=drape && scene.a < 1.;
+  var paint:bool=drape && scene.a < 1. && abs(scene.a - 254. / 255.) > .00195;
   if(hasDepth && (paint || alpha < 1.)){
     var d:f32=sample_zbuf(st).r;
     z=clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
@@ -1438,6 +1438,31 @@ fn fragment_main(){
     }
   }
   color=vec4f(scene.rgb * alpha,alpha);
+}`};
+
+export const ripple:Shading={uniforms:{"motion":"vec4f"},code:`
+var<private> motion:vec4f;
+var<private> st:vec2f;
+var<private> color:vec4f;
+fn fragment_main(){
+  var scene:vec4f=sample_image(st);
+  var rgb:vec3f=scene.rgb;
+  if(abs(scene.a - 254. / 255.) < .00195){
+    var t:f32=motion.x;
+    var fade:f32=smoothstep(0.,.48,t);
+    var p:vec2f=(st - .5) / motion.yz;
+    var a:f32=sin(dot(p,vec2f(.25,.58)) - .97 * t);
+    var b:f32=sin(dot(p,vec2f( - .15,1.32)) - 1.63 * t + .81 * a);
+    var c:f32=sin(dot(p,vec2f(.57, - .62)) + .63 * t + .66 * b);
+    var offset:vec2f=vec2f(.34 * a + .17 * b,.125 * b + .117 * c);
+    var other:vec4f=sample_image(st + offset * motion.yz * fade);
+    var valid:f32=1. - smoothstep(.0003,.0015,abs(other.a - 254. / 255.));
+    var line:f32=sin(1.83 * p.y + .51 * c + .74 * a - 1.68 * t);
+    var gleam:f32=smoothstep(.946,1.,line) * smoothstep(1.3,1.96,c + b);
+    rgb=mix(rgb,other.rgb,valid);
+    rgb+=(vec3f(.012,.016,.016) * (.65 * a + b) + vec3f(.35,.37,.35) * gleam) * (1. - .8 * motion.w) * fade * valid;
+  }
+  color=vec4f(rgb,1.);
 }`};
 
 export const orbit:Shading={uniforms:{"size":"vec2f","shift":"vec2f","radius":"f32","tilt":"f32","lens":"f32","night":"f32","visibility":"f32"},code:`
