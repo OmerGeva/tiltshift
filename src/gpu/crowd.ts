@@ -215,17 +215,18 @@ export class Crowd {
     }
     pass.end();
   }
-  /** Draws every shape. Tiny round crowns resolve their outline per fragment. */
-  draw(pass:GPURenderPassEncoder,solid:GPURenderPipeline,round:GPURenderPipeline) {
+  /** Draws every shape. Tiny round crowns resolve their outline per fragment.
+   * Conical and simpler broad crowns are closed, so their far side can go. */
+  draw(pass:GPURenderPassEncoder,solid:GPURenderPipeline,round:GPURenderPipeline,closed=solid) {
     const {shapes}=this.crowds;
     let calls=0;
-    groups.forEach(([kind],i)=>{
+    groups.forEach(([kind,lod],i)=>{
       if(!this.present[i]||kind===GLOWS)return;
       if(!calls++){
         pass.setVertexBuffer(0,shapes.vertices);
         pass.setIndexBuffer(shapes.indices,'uint32');
       }
-      pass.setPipeline(i===13?round:solid);
+      pass.setPipeline(lod===4?round:kind===1||kind===0&&lod>0?closed:solid);
       pass.setVertexBuffer(1,this.visible!,this.offsets[i]*INSTANCE);
       pass.drawIndexedIndirect(this.args,i*ARGS*4);
     });

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/long-lines-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the windowless exchange. NYC Open Data sets the 60.2 by 36.7 m footprint, bearing and principal roof features. The nominal 162.6 m roof varies across the survey, simplified here to a recessed deck, 164.4 m shafts and 167.5 m screens. Bay profiles, grille depths, panel joints, entrances, rooftop equipment, dish positions and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1085517, DOITT 590754, tile 3/-3_-5 command 129",
+      "use": "Photogrammetric footprint center, rotation, envelope, mask and nominal roof height of 533.53 feet.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 590754, tile 3/-3_-5 command 129",
+      "use": "CityGML roof tiers, projecting banks at 58.2–58.5 m, shaft offsets and upper mechanical massing.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001520013",
+      "use": "Confirm the lot address of 33 Thomas Street.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/33_Thomas_Street",
+      "terms": "reference-only",
+      "use": "Granite cladding, six service shafts and ventilation levels on floors 10 and 29."
+    },
+    {
+      "kind": "reference",
+      "url": "https://i.pinimg.com/736x/4c/b3/2a/4cb32a1a3a9f7a6e2e7b19c23ee6866a.jpg",
+      "terms": "reference-only",
+      "use": "Aerial appearance of paired dishes, warm stone, unequal vent banks and rooftop plant."
+    },
+    {
+      "kind": "reference",
+      "url": "https://writical.com/wp-content/uploads/2024/07/eylcombac.jpg",
+      "terms": "reference-only",
+      "use": "Corner proportions and open crown grilles above the ribbed end wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mintpressnews.com/wp-content/uploads/2016/11/long-lines-building.jpg",
+      "terms": "reference-only",
+      "use": "Street-level appearance of projecting vent hoods and recessed joints."
+    }
+  ]
+}

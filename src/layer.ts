@@ -140,6 +140,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   get backend():'webgl2'|'webgpu'|undefined{return this.map&&(this.device?'webgpu':'webgl2');}
   get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
   get covered(){return this.full;}
+  /** @internal Space occupied by local names in the stock world style. */
+  get captions():Labels['placements']{return this.labels.placements;}
   getTheme(){return this.theme;}
   getView():View{
     const map=this.host();
@@ -291,7 +293,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.lighting=undefined;
     if(duration>0&&this.camera)this.lighting={from:this.night,to,start:performance.now(),duration};
     else this.night=to;
-    this.dispatchEvent(new Event('theme'));
+    this.dispatchEvent(new CustomEvent('theme',{detail:duration}));
     this.invalidate();return this;
   }
   /** Replace the 3D caption policy. Does not change host style layers. */
