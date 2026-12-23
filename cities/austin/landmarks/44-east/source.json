@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/44-east",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The city survey gives the base but predates much of the tower. Balcony groups, floor heights, fins, terrace openings, colour, equipment and paving geometry are estimates. The circular pool uses the published diameter.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 716378 (3/0_-3/10)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 397410 · 44 EAST AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 · TLIDs 63977919 and 63948193",
+      "use": "East Avenue frontage and southern orientation to Cummings.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.44eastaveaustin.com/the-building-amenities/",
+      "terms": "reference-only",
+      "use": "Amenity terraces on levels 11 and 37."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.44eastaveaustin.com/2409-2/",
+      "terms": "reference-only",
+      "use": "Reflecting basin, heritage oak and round 45-foot pool."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.44eastaveaustin.com/wp-content/uploads/2019/08/44_East_Ave-digital-brochure.pdf#page=7",
+      "terms": "reference-only",
+      "use": "Dark vertical frames and paired projecting balcony stacks on a blue-grey glass tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/dig-this-pretty-sweet-model-of-austins-upcoming-44-east-condo-tower/",
+      "terms": "reference-only",
+      "use": "The pool deck faces south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/explore-data?city_id=1510&country_id=&filter_company=&height=&max_year=&min_year=&output=list&region_id=&statuses%5B%5D=COM&statuses%5B%5D=STO&statuses%5B%5D=UC&statuses%5B%5D=UCT&types%5B%5D=building",
+      "terms": "reference-only",
+      "use": "Finished height 174.7 m and 50 storeys."
+    }
+  ]
+}
