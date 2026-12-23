@@ -19973,6 +19973,59 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/tavern-on-the-green",
+   "audited": "2026-12-23",
+   "name": "Tavern on the Green",
+   "description": "Original miniature of the former Sheepfold. Simplified the NYC footprint into a pair of angled galleries, round bay and central block, using the reported roof height for the main ridge. Individual slopes and heights, glazing, chimneys, terrace, garden, seating and festoon layout are illustrative estimates.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 996078, BIN 1085773, building 49 in 3/2_7",
+     "use": "Anchor, rotated wing outlines, round bay and 34.86 ft roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.centralparknyc.org/locations/tavern-on-the-green",
+     "terms": "reference-only",
+     "use": "Identity, former Sheepfold and West 67th Street location."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.usmodernist.org/TB/TB-2015-02.pdf#page=24",
+     "terms": "reference-only",
+     "use": "Red brick, steep slate gables, patterned stone trim and chimneys."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.focuslighting.com/tavern-on-the-green",
+     "terms": "reference-only",
+     "use": "Warm radial strings of courtyard lamps and architectural lighting."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.rklastudio.com/projects/tavern-on-the-green.html",
+     "terms": "reference-only",
+     "use": "Courtyard planting, paving, dining tables and glass enclosure."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/tavern-on-the-green/model.py",
+   "recipeSha256": "725956e5a5b29f1d919ca5b01c81d07c396bab2aebe3a9d7c1d5ec636e555196",
+   "files": {
+    "landmarks/tavern-on-the-green.bkm": "20258c047094886229924ec0afe94989a6fb040a7b7b9cad5711a767018bf136",
+    "landmarks/tavern-on-the-green-small.bkm": "5a66109eae26af1d2e536e6bafcd2fe664931b2fdea707f78f3f3dbb55750f78"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/the-ashland",
    "name": "The Ashland",
@@ -21587,8 +21640,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/west-side-yard",
    "audited": "2026-12-23",
+   "id": "new-york/west-side-yard",
    "name": "West Side Yard",
    "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
    "checked": "2026-12-23",
@@ -35948,7 +36001,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 215,
+  "cited": 216,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36395,6 +36448,12 @@
     "bin": "1085730",
     "construction_year": "1919",
     "height_roof": "12"
+   },
+   "1085773": {
+    "bin": "1085773",
+    "name": "Tavern on the Green",
+    "construction_year": "1870",
+    "height_roof": "34.86"
    },
    "1085962": {
     "bin": "1085962",
