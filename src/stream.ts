@@ -1,3 +1,4 @@
+import {trailingCars} from './tiles/consist';
 import type {Camera} from './camera';
 import type { Geometry } from './mesh';
 import type { CityManifest, Landmark, Mask, Vec3 } from './types';
@@ -52,6 +53,7 @@ export class Stream {
   private parallel=6;
   private transit?:Transit;
   private resident=new Map<string,Resident>();
+  private consists=new WeakMap<Batch,Batch[]>();
   private busy=new Map<string,Pending>();
   private messages=new Map<number,Pending>();
   private queue:Job[]=[];
@@ -554,7 +556,11 @@ export class Stream {
       const batch=this.renderer.upload(mesh);
       if(onPavement&&key.startsWith('paint/'))onPavement(batch,mesh);
       batch.landmark=landmark;
-      if(landmark)batch.motion=this.city.landmarks.find(m=>m.id===landmark)?.motion;
+      if(landmark){
+        const model=this.city.landmarks.find(m=>m.id===landmark);
+        batch.motion=model?.motion;
+        if(model?.consist&&batch.motion)this.consists.set(batch,trailingCars(batch,model.consist));
+      }
       this.resident.set(key,{batch,frame:this.version});
       this.gpuBytes+=batch.bytes;
       if(performance.now()-start>3) break;
@@ -586,7 +592,10 @@ export class Stream {
     }
     for(const [key,alt] of this.models){
       const batch=this.uploaded(key)||this.uploaded(alt);
-      if (batch) active.push(batch);
+      if(!batch)continue;
+      active.push(batch);
+      const cars=this.consists.get(batch);
+      if(cars)active.push(...cars);
     }
     const target=this.budget;
     if (this.gpuBytes>target) {

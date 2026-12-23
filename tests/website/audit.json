@@ -12911,6 +12911,200 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/ambient-manhattan-express",
+   "audited": "2026-12-23",
+   "name": "Manhattan Bridge subway",
+   "description": "Original MIT moving subway car repeated 10 times. Shares the coordinate frame and measured deck profile of the Manhattan Bridge model. Center spacing, speed, livery, endpoint screens and timing are illustrative. Each rigid car follows the grade at its midpoint. No real-time service data.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-lidar",
+     "record": "20170504_985195.copc.laz, 20170504_985197.copc.laz, class 17 along the crossing and returns over the supports",
+     "use": "Match the deck elevation profile of the existing bridge model.",
+     "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+     "terms": "NOAA-9306",
+     "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Elevated Manhattan Bridge rail segments between the two approach portals",
+     "use": "Track axis inherited from the existing bridge model.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nyc.gov/html/dot/html/infrastructure/manhattan-bridge.shtml",
+     "terms": "reference-only",
+     "use": "Bridge span context for the inherited grade profile."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-manhattan-express/model.py",
+   "recipeSha256": "b17ff97bd9ea41e9a5da42ba45cf56178195b2915852d1d2fce5b70c457d919c",
+   "files": {
+    "landmarks/ambient-manhattan-express.bkm": "abbf6412013469eddcbc40550e1b8826e576224ce110b89d3d7573804cb93f07",
+    "landmarks/ambient-manhattan-express-small.bkm": "66c27a5e87933f3111f404aa84b1060b5b6b7a5da5984557830cb0e8cc545498"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "new-york/ambient-west-side-north",
+   "name": "West Side Yard · north train",
+   "description": "Original MIT six-car commuter train based on the West Side Yard miniature. Track center from NYC Railroad Line. Livery, windows, dimensions, depth, motion and stop times are illustrative. Timings are independent of real service.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Local street axis and storage track center at y = 58.5 m from the yard datum.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+     "use": "Eleventh Avenue bridge dividing the western and eastern yards."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-west-side-north/model.py",
+   "recipeSha256": "c2ac7c8809ffc4ef6309434d943d01efa0c2ca06f2b2a7bb4c1448eee29fba35",
+   "files": {
+    "landmarks/ambient-west-side-north.bkm": "29e3937a34871af98b09727b73539bbf7bb3f5d974de1cf70cb6f96713d29478",
+    "landmarks/ambient-west-side-north-small.bkm": "d3295de370bcb6bd101155fbadbc68bb0f0b23ad270799fed3962a413f52bf37"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
+   "id": "new-york/ambient-west-side-south",
+   "name": "West Side Yard · south train",
+   "description": "Original MIT six-car commuter train based on the West Side Yard miniature. Track center from NYC Railroad Line. Livery, windows, dimensions, depth, motion and stop times are illustrative. Timings are independent of real service.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Local street axis and storage track center at y = 12.6 m from the yard datum.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+     "use": "Eleventh Avenue bridge dividing the western and eastern yards."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-west-side-south/model.py",
+   "recipeSha256": "67a6923598bf96381ac2d8677471c20654c7dcb4edfd328e44c81508550e2e57",
+   "files": {
+    "landmarks/ambient-west-side-south.bkm": "5cabc36a39ec99886a37dedc20d83761ca064082dd6b509493b5d6cb21e05a2b",
+    "landmarks/ambient-west-side-south-small.bkm": "08dee031d3d48f13559ab02308f6e2c9d40b4cdce00832e10ca78ca870b4813a"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/ambient-williamsburg-express",
+   "audited": "2026-12-23",
+   "name": "Williamsburg Bridge subway",
+   "description": "Original MIT moving subway car repeated 8 times. Shares the coordinate frame and measured deck profile of the Williamsburg Bridge model. Center spacing, speed, livery, endpoint screens and timing are illustrative. Each rigid car follows the grade at its midpoint. No real-time service data.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-lidar",
+     "record": "20170504_992197.copc.laz, 20170504_990197.copc.laz, class 17 along the crossing and returns over the supports",
+     "use": "Match the deck elevation profile of the existing bridge model.",
+     "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+     "terms": "NOAA-9306",
+     "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Elevated rail segments on the Williamsburg Bridge above the East River",
+     "use": "Track axis inherited from the existing bridge model.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nyc.gov/html/dot/html/infrastructure/williamsburg-bridge.shtml",
+     "terms": "reference-only",
+     "use": "Bridge span context for the inherited grade profile."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-williamsburg-express/model.py",
+   "recipeSha256": "a2251cc6a41bc272b831d52bf9b91718a76ca194455c05b8e35ba53e6d1db1ab",
+   "files": {
+    "landmarks/ambient-williamsburg-express.bkm": "3e55740d71415dd93d4ca35f1890db12a15784a0dc0be721d158362d6370f061",
+    "landmarks/ambient-williamsburg-express-small.bkm": "de567f8b72c812d0d6c550d6af720f68d8b58c54c6b9ca40c7b687c803f4df1a"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/americas-tower",
    "name": "Americas Tower",
@@ -15009,6 +15203,71 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "new-york/ellis-island",
+   "name": "Ellis Island",
+   "description": "Original island ensemble in a rotated NYC footprint frame. Shared survey outlines are split into estimated wings, galleries and wards. Roof elevations are guides only, especially the common 87 ft value over the ferry passage. Tower profiles, shed spans, stack, tank, bays, lighting and minor connections are illustrative. The large mesh keeps both hospital islands, the ferry building and the immigration station together because the municipal outlines span connected buildings.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 380431 BIN 1089258, DOITT 1014719 BIN 1089256, DOITT 41839 BIN 1089254, DOITT 1282128 BIN 1090052, DOITT 1282127 BIN 1090368, DOITT 1282126 BIN 1090369, DOITT 726694 BIN 1085964, DOITT 230620 BIN 1089253, DOITT 1271672 BIN 1090373, DOITT 1282122 BIN 1090370, DOITT 1282124 BIN 1090372, DOITT 1282123 BIN 1090371, DOITT 704217 BIN 1089257",
+     "use": "NYC Open Data. Rotated plan extents, alignment, replacement masks and roof height guides for all three islands.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1000010201",
+     "use": "Shared lot identification in the generated building records.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-lidar",
+     "record": "District -2_-3, tile -8_-9, command 2, DOITT 1014719",
+     "use": "Gable classification in the survey record for the small utility building. Data available from U.S. Geological Survey, National Geospatial Program.",
+     "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.tclf.org/ellis-island",
+     "use": "Aerial views of the three entrance arches, roof colors, staggered isolation wards and hospital wings."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nonplused.org/panos/ellis_island/index.html",
+     "use": "Relationship of the ferry passage, main hospital and isolation pavilions."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.focus.it/cultura/storia/ellis-island-la-triste-porta-di-accesso-dei-migranti-al-sogno-americano",
+     "use": "Visual check of tower lanterns, registry roof, rear canopy, courtyard and utilities."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ellis-island/model.py",
+   "recipeSha256": "d23a872f0341cbf9841606f121af6ff2a6ee13296ca868f37cfba5398fcd7baa",
+   "files": {
+    "landmarks/ellis-island.bkm": "e2ac9309dd7e0783a00fb5ae76abd0182dba31035df9a2af35fcc275fdd08f6c",
+    "landmarks/ellis-island-small.bkm": "49f839de3ac15b4908c16eaf64815a71f93135f4754dea390febee8602a0ee53"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
    "id": "new-york/empire-state",
    "name": "Empire State Building",
    "description": "The city building centroid and aligned extents set the base and the matching CityGML roof faces set the setbacks. An original stylized tower, observatory, portal and mast use approximate decorative spacing. The upper antenna reaches approximately 443 metres.",
@@ -15754,10 +16013,10 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/high-line",
    "audited": "2026-12-23",
+   "id": "new-york/high-line",
    "name": "The High Line",
-   "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art.",
+   "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art. Crossing shells are simplified for clearance. Wing setbacks, bays, passage heights, soffits, roof lines and planting drifts are estimates. Repeated bay windows and meadow detail along the 2.4 km route exceed building-scale budgets.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -15799,13 +16058,70 @@
      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1091605 (DOITT 1293959), 1012203 (DOITT 1109637), 1012223 (DOITT 514975), 1012541 (DOITT 215674), 1080359 (DOITT 1153994), 1090162 (DOITT 1272398)",
+     "use": "Survey footprint clearance at the elevated path, roof heights and placement of passage openings.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1006907503, 1006450011, 1006467502, 1007130001, 1007147501, 1006917502",
+     "use": "Lot associations of the generated shells at the park crossings.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 1109637, 514975, 215674, 1153994",
+     "use": "Identify existing survey roof shells where they cross the viaduct.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://heatherwick.com/projects/buildings/lantern-house/",
+     "use": "Bay windows and shared low entrance between two wings."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.slcearch.com/project/515-west-18th-street/",
+     "use": "West and east wing storey counts."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://newyorkyimby.com/2015/01/interview-with-the-architect-thomas-juul-hansen-on-505-west-19th-street.html",
+     "use": "High Line between two towers at West 19th Street."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://greatperformances.com/venues/the-high-line/",
+     "use": "Covered galleries at 14th and Chelsea Market."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://ennead.com/work/standard/",
+     "use": "Elevated concrete piers and glazed hotel above the walkway."
     }
    ],
    "recipe": "cities/new-york/landmarks/high-line/model.py",
-   "recipeSha256": "6e4fd83df3144cf1b2381771512c070e0765ce718cc824d87fffc2f7f572b6fd",
+   "recipeSha256": "c652eca9d2cebfc837b5b51757f2a563d5856973e859fc311ea7573a142912c8",
    "files": {
-    "landmarks/high-line.bkm": "0b5cb4b45d845a6e1ff90125fe1d530ce531f6117c0b173b42aa29203c6216af",
-    "landmarks/high-line-small.bkm": "54a3da04a2a1eec15ffdca3af1d29e3de5eee9303f225430882944c109278046"
+    "landmarks/high-line.bkm": "3b2cd4a9442427af2795261b1cf4f7636b103cae0d6c99f13ef5b51436ecd5c1",
+    "landmarks/high-line-small.bkm": "c69a288f7ded010f68fdb0b85ca8e318660b1a9c5e68f50e20bac3c441dbc432"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -16599,11 +16915,11 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/manhattan-bridge",
+   "audited": "2026-12-23",
    "name": "Manhattan Bridge",
-   "description": "An original double-deck suspension model with cable saddles, arched latticework, a pair of rail tracks on each side, and simplified approaches. The river axis uses the lower tower steel and the Canal Street portal. The steel heights and roadway crown follow the point cloud. Train and light details are illustrative.",
-   "checked": "2026-12-22",
+   "description": "An original double-deck suspension model with cable saddles, arched latticework, a pair of rail tracks on each side, and simplified approaches. The river axis uses the lower tower steel and the Canal Street portal. The steel heights and roadway crown follow the point cloud. Light details are illustrative. The separately animated train passes behind illustrative approach screens that conceal the loop reset. The full-length viaducts, twin towers, cables and latticework exceed the single-building size guidelines in both detail levels.",
+   "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
     {
@@ -16647,10 +16963,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/manhattan-bridge/model.py",
-   "recipeSha256": "0dd909172ef830b7515827ad0f4d8d1ea8acfdea0d5eae6ac86ddc11c33eae44",
+   "recipeSha256": "cd94f0f4d33d4d713e33970ed70080e5cd53b805c43a425d854fc521e7297d18",
    "files": {
-    "landmarks/manhattan-bridge.bkm": "8fedb2bbb34c2579c0ebf227db1cd2c80cfb1a443965530838816ef85809d9f5",
-    "landmarks/manhattan-bridge-small.bkm": "c4a36176c3c8e80add24b293b2224986dd246e72c848e1029e878e34021abeef"
+    "landmarks/manhattan-bridge.bkm": "609b753361d9904370467483f325a2e551ac43e1d72549f40f5f2574deb48c1c",
+    "landmarks/manhattan-bridge-small.bkm": "f5eec7060fe573dd8877d94112c46df00b590220beb9b3f825e90dc2d1fe8689"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -16762,10 +17078,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/marriott-marquis/model.py",
-   "recipeSha256": "e98dbd0c77221f1e0e3b7dac096878ad2e56ec4cdb3e5dfcacf6560240ce4874",
+   "recipeSha256": "1e18fc5df97197f9a3f8474ed6954377d8d3ca3700bfd5db88842db97b42380c",
    "files": {
-    "landmarks/marriott-marquis.bkm": "11493b62b874b5a10b6ef109c6c298e76777fbf2b81a1c56f5cb09ed5baf2c51",
-    "landmarks/marriott-marquis-small.bkm": "850bb3b488b35b9590c5ca6e4b9442b46572170cfd0ae6258aba3067b7a99171"
+    "landmarks/marriott-marquis.bkm": "eba67861024a55dba3508e2cf001de9ddae8f879a2dd960fb2b648f9531aacf1",
+    "landmarks/marriott-marquis-small.bkm": "d48628e7faaddb73d09dc7d3732d95e9595a3606ec184092b44571b403d41a0a"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -20767,10 +21083,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/three-bryant-park/model.py",
-   "recipeSha256": "45bd2a55a329a4f522298ef26af695ffc9fc127104627b07861681fa0fbe5c2c",
+   "recipeSha256": "9051a07a827b3d6e0fa9083986fb579fc39edcf60864ed534c9be67a151d62ba",
    "files": {
     "landmarks/three-bryant-park.bkm": "5acf22d8455a52a387359cdb365954335bd164a7d9952e23cc46d8b816b9204e",
-    "landmarks/three-bryant-park-small.bkm": "996f4e01f938b56675223a6dd4f88f427d34709b7d37440a2135810f1abd4f48"
+    "landmarks/three-bryant-park-small.bkm": "8a0502b401eba96e7a43ee3d866702c8bc9e236945ae518f82f9cadaf844cd4d"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -21702,7 +22018,7 @@
    "audited": "2026-12-23",
    "id": "new-york/west-side-yard",
    "name": "West Side Yard",
-   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
+   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Twelve parked sets leave two clear tracks for independently animated commuter trains. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -21710,7 +22026,7 @@
      "kind": "data",
      "dataset": "nyc-rail",
      "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
-     "use": "Track centers and termini, orientation and rail mask.",
+     "use": "Local street axis and storage track center at y = 58.5 m from the yard datum.",
      "url": "https://data.cityofnewyork.us/d/anc7-97cy",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -21750,10 +22066,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/west-side-yard/model.py",
-   "recipeSha256": "4adfa6d25ebea1083d4b7afac4a69717d49374cfaf094ad27bcc232e7b5544f6",
+   "recipeSha256": "f652e9d1e8565aa5f620c173a668afe22ddfc1e87d0cb97a71a7bb84187b30f7",
    "files": {
-    "landmarks/west-side-yard.bkm": "53b43538111a5bd7b2282bbf0af3d8850ab4e1791d661a40b4fbc182bfec70f2",
-    "landmarks/west-side-yard-small.bkm": "a598abef399d111e9931867462f5c8ae06b30a3c9583e515da0aba8487057cea"
+    "landmarks/west-side-yard.bkm": "66598e7c8b32da687ded409fcfd378ee346a0eaaa9250789226bce7a8e64d0a3",
+    "landmarks/west-side-yard-small.bkm": "b3d64e4a9792da1d416fe36f04068aa7e74b0d88294acec51f2c2aedeb1bbf5c"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -21761,11 +22077,11 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/williamsburg-bridge",
+   "audited": "2026-12-23",
    "name": "Williamsburg Bridge",
-   "description": "Original suspension span with open steelwork, elevated cycle and foot paths, a central track pair and illustrated train. Public street centerlines set out the split paths. Deck grades and cable curves interpolate between measured points.",
-   "checked": "2026-12-22",
+   "description": "Original suspension span with open steelwork, elevated cycle and foot paths, a central track pair and central rail corridor. Public street centerlines set out the split paths. Deck grades and cable curves interpolate between measured points. The separately animated train passes behind illustrative approach screens that conceal the loop reset. The full-length viaducts, twin towers, cables and latticework exceed the single-building size guidelines in both detail levels.",
+   "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
     {
@@ -21824,10 +22140,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/williamsburg-bridge/model.py",
-   "recipeSha256": "75b730c0f928552bb41283f325ce615bcc529a414c6729d4c8ed908f6bea5ff9",
+   "recipeSha256": "9c7643249ffadbfd5c250cb4e94bcbc0acc9ae7a87875dc55fceb3c1c4ddf79e",
    "files": {
-    "landmarks/williamsburg-bridge.bkm": "a28e4aa995a60687703ab6d1d11da39772b3ca8e72febee21626b9c66cddf36a",
-    "landmarks/williamsburg-bridge-small.bkm": "95a24a577b2131d13af9677fd792384e5dfadad9015d56176129c780ec0007ea"
+    "landmarks/williamsburg-bridge.bkm": "854bd9cc726930efd1c541c3281430b5046fc1b2815e3a5b1b7c518182321a6c",
+    "landmarks/williamsburg-bridge-small.bkm": "4a347583f948623825f3ff28c94197ea6c30188143d438782c7c6fbffc44f399"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -30480,7 +30796,7 @@
    "audited": "2026-12-23",
    "id": "washington-dc/lincoln-memorial",
    "name": "Lincoln Memorial",
-   "description": "A Doric peristyle framing the open east chamber. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "description": "A Doric peristyle framing the open east chamber. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting. The stair landings follow the generalized relief. Flutes, wreaths, swags, roof seams, tripod urns and the seated figure are original, simplified interpretations. The figure is brought forward and the pedestal shortened for visibility at map pitch. Inscriptions omitted.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -30529,13 +30845,34 @@
      "url": "https://en.wikipedia.org/wiki/Lincoln_Memorial",
      "use": "Marble temple, thirty-six perimeter columns and seated 1922 Lincoln inside the central chamber.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-dem",
+     "record": "n39w078.tif, DC pack terrain grid along the east approach, 20–56 m east of the memorial center",
+     "use": "Fit the stair flights and intermediate landing to the existing relief.",
+     "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nps.gov/linc/learn/historyculture/exterior-features.htm",
+     "use": "Doric colonnade dimensions, two additional entrance columns, wreaths, garlands and pink Tennessee marble tripods.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nps.gov/linc/learn/historyculture/statue.htm",
+     "use": "Seated figure, draped chair, height and contrasting poses of the hands.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/lincoln-memorial/model.py",
-   "recipeSha256": "b0a8633e733d7ba72c566be44a9f9eea72c1079dc0106f03ca136958c07f5dc6",
+   "recipeSha256": "2e57af6326e0cf47380d34d02a88d9433ffc9ce197a6a09c9d436b746e3de677",
    "files": {
-    "landmarks/lincoln-memorial.bkm": "1d05cf109424642b02e00ffb6c99eacd462fe99957b43ea00182cd44d18eaf2b",
-    "landmarks/lincoln-memorial-small.bkm": "0d98de932a5bcd913506d7fdbd14f416a4ebe43e2b2da59a28eccfee6e721233"
+    "landmarks/lincoln-memorial.bkm": "fbda85922f1eff30f934aac56d03dbbe7b407dd2045a30c88fe79177aca502e7",
+    "landmarks/lincoln-memorial-small.bkm": "e9b498a1daf24b53af518c57019bc2982758506def057fb743fa70732f9525b3"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -30543,8 +30880,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/lincoln-memorial.zip",
-    "bytes": 12310,
-    "sha256": "337589ec20c85707c3454d394d091adc62d64b11eb6e20e418fdf2c62e62153c"
+    "bytes": 20708,
+    "sha256": "4b20feddb9d1a27d9d5b94bb2870dc756e0163be48ae603d05e0b876390d20c4"
    }
   },
   {
@@ -31989,6 +32326,62 @@
   },
   {
    "audited": "2026-12-23",
+   "id": "washington-dc/pentagon",
+   "name": "The Pentagon",
+   "description": "Original simplified exterior of the five concentric rings around the planted court. Approximate center and bearing estimated from the historic district description and Arlington context. Ring widths, roof pitches, windows, cross wings, paving, landscaping and lighting are illustrative. No surrounding campus buildings modeled.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "tiger",
+     "record": "tl_2025_51013_edges.zip, TLID 640732710 (Pentagon Access Rd)",
+     "use": "Check alignment and placement against the Arlington road network.",
+     "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-dem",
+     "record": "n39w078.tif, DC pack near the Pentagon, sampled at 50 m intervals",
+     "use": "Estimate ground variation for the foundations and courtyard.",
+     "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "url": "https://npgallery.nps.gov/GetAsset/78b603e7-43ac-4bc9-b86d-7de4f2f487a8",
+     "use": "National Register nomination, sections 7 and 10. Approximate site, 921.6-foot sides, limestone, five-acre court, exterior window bands and rectangular colonnades.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://dhr.fr.virginia.gov/wp-content/uploads/2023/03/000-0072_The_Pentagon_Office_Complex_2023_Update_BI_NRHP_Final.pdf",
+     "use": "Historic district description, approximate placement and orientation of the exterior relative to the district.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/p/pentagon-9-11-footnotes.html",
+     "use": "Height of 71 feet and contrast between flat concrete roofs and sloped slate roofs over the inner and outer rings and ten transverse wings.",
+     "terms": "reference-only"
+    }
+   ],
+   "recipe": "cities/washington-dc/landmarks/pentagon/model.py",
+   "recipeSha256": "54a1ecc1db8603552cf60d14b7b84dd4c9abf70b1c60b75182bd4879a7694ac6",
+   "files": {
+    "landmarks/pentagon.bkm": "9991305bb029abec96d683ccd824ac9272d9a3457241857d8fd4b17601a7fd13",
+    "landmarks/pentagon-small.bkm": "8774ec0a47e265ef58d80a6a23fba85424c9f3a196970426bd5043d7fca1d9ab"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "audited": "2026-12-23",
    "id": "washington-dc/phillips-collection",
    "name": "The Phillips Collection",
    "description": "Phillips House and the gallery additions. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
@@ -32302,7 +32695,7 @@
    "audited": "2026-12-23",
    "id": "washington-dc/reflecting-pool",
    "name": "Lincoln Memorial Reflecting Pool",
-   "description": "The Lincoln pool, east end recesses and granite coping. Site positions from District surveys. Vertical dimensions are illustrative. Water follows the local terrain surface to avoid a visible seam with the walks. Original interpretation with approximate details, colors and lighting.",
+   "description": "The Lincoln pool, east end recesses and granite coping. Site positions from District surveys. Vertical dimensions are illustrative. Water follows the local terrain surface to avoid a visible seam with the walks. Original interpretation with approximate details, colors and lighting. Shaded water margins, granite joints, lights, seating and their spacing are stylized at map scale.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -32344,10 +32737,10 @@
     }
    ],
    "recipe": "cities/washington-dc/landmarks/reflecting-pool/model.py",
-   "recipeSha256": "ac9963f26b500e86f8c20442f72618177200924074ac5012b10454b62d00289f",
+   "recipeSha256": "c1af3e592a541c107ef3e8578d5fec00de1905083afda78308e9d0dd805b7ccd",
    "files": {
-    "landmarks/reflecting-pool.bkm": "859efa3d730ed7ebc9774be157b442673ca60f3707b0d87dd265754a2398f2f9",
-    "landmarks/reflecting-pool-small.bkm": "fdb0ef7547a74ffffad69f6982d842c3308844dd3a02406c00ea63816234558e"
+    "landmarks/reflecting-pool.bkm": "5b2a6a609c34ee09b25947fce6baf4d6e3cea3fb68ffa3b5c7ab592e3e565666",
+    "landmarks/reflecting-pool-small.bkm": "359d7186e38c9797b0ee7b39bcc3d031ba575bae8efe6f27c243ca71e378791e"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32355,8 +32748,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/reflecting-pool.zip",
-    "bytes": 7995,
-    "sha256": "fec59fba9b684d221ae0589aec3a6f52d1122552ca1c896c4fdcd12b3ecf180f"
+    "bytes": 10069,
+    "sha256": "f97daa5de536311f2e0079c0362b26d78ffb1d57e0fcc5518034f341a16fe30f"
    }
   },
   {
@@ -36066,7 +36459,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 216,
+  "cited": 235,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36176,6 +36569,20 @@
     "bin": "1001677",
     "construction_year": "1933",
     "height_roof": "544.33794801"
+   },
+   "1012203": {
+    "bin": "1012203",
+    "construction_year": "2006",
+    "height_roof": "261.86560327"
+   },
+   "1012223": {
+    "bin": "1012223",
+    "height_roof": "204.81627235"
+   },
+   "1012541": {
+    "bin": "1012541",
+    "construction_year": "1934",
+    "height_roof": "123.66"
    },
    "1014387": {
     "bin": "1014387",
@@ -36431,6 +36838,11 @@
     "construction_year": "1881",
     "height_roof": "81.87502921"
    },
+   "1080359": {
+    "bin": "1080359",
+    "construction_year": "2006",
+    "height_roof": "273"
+   },
    "1081150": {
     "bin": "1081150",
     "name": "Saint Patrick's Cathedral",
@@ -36525,6 +36937,11 @@
     "name": "SILVER TOWERS SOUTH",
     "construction_year": "2005",
     "height_roof": "673"
+   },
+   "1085964": {
+    "bin": "1085964",
+    "construction_year": "1900",
+    "height_roof": "87"
    },
    "1085969": {
     "bin": "1085969",
@@ -36657,6 +37074,31 @@
     "construction_year": "2018",
     "height_roof": "1265"
    },
+   "1089253": {
+    "bin": "1089253",
+    "construction_year": "1900",
+    "height_roof": "18"
+   },
+   "1089254": {
+    "bin": "1089254",
+    "construction_year": "1900",
+    "height_roof": "12"
+   },
+   "1089256": {
+    "bin": "1089256",
+    "construction_year": "1900",
+    "height_roof": "19"
+   },
+   "1089257": {
+    "bin": "1089257",
+    "construction_year": "1900",
+    "height_roof": "11"
+   },
+   "1089258": {
+    "bin": "1089258",
+    "construction_year": "1900",
+    "height_roof": "34"
+   },
    "1089267": {
     "bin": "1089267",
     "construction_year": "1975",
@@ -36717,6 +37159,11 @@
     "construction_year": "2020",
     "height_roof": "998"
    },
+   "1090052": {
+    "bin": "1090052",
+    "construction_year": "1900",
+    "height_roof": "87"
+   },
    "1090090": {
     "bin": "1090090",
     "height_roof": "42.21"
@@ -36730,6 +37177,11 @@
     "bin": "1090122",
     "construction_year": "2022",
     "height_roof": "1029"
+   },
+   "1090162": {
+    "bin": "1090162",
+    "construction_year": "2016",
+    "height_roof": "0"
    },
    "1090173": {
     "bin": "1090173",
@@ -36765,6 +37217,36 @@
     "bin": "1090274",
     "construction_year": "2021",
     "height_roof": "1011"
+   },
+   "1090368": {
+    "bin": "1090368",
+    "construction_year": "1900",
+    "height_roof": "87"
+   },
+   "1090369": {
+    "bin": "1090369",
+    "construction_year": "1900",
+    "height_roof": "53"
+   },
+   "1090370": {
+    "bin": "1090370",
+    "construction_year": "1900",
+    "height_roof": "53"
+   },
+   "1090371": {
+    "bin": "1090371",
+    "construction_year": "1900",
+    "height_roof": "53"
+   },
+   "1090372": {
+    "bin": "1090372",
+    "construction_year": "1900",
+    "height_roof": "53"
+   },
+   "1090373": {
+    "bin": "1090373",
+    "construction_year": "1900",
+    "height_roof": "53"
    },
    "1090391": {
     "bin": "1090391",
@@ -36861,6 +37343,11 @@
     "bin": "1091590",
     "construction_year": "2018",
     "height_roof": "1039"
+   },
+   "1091605": {
+    "bin": "1091605",
+    "construction_year": "2020",
+    "height_roof": "250"
    },
    "1091671": {
     "bin": "1091671",
