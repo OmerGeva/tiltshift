@@ -7,24 +7,29 @@ await session(async(browser,origin,family)=>{
   const at=page=>page.url().slice(origin.length);
   await Promise.all([
     (async()=>{
-      // A shared link shows the still and the film at their stated sizes.
+      // A shared link shows a still and a film.
       const page=await browser.newPage();
       await page.goto(origin+'/');
       const tags=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map(m=>[m.getAttribute('property'),m.content])));
-      const local=url=>{assert.ok(url.startsWith('https://tiltshiftmaps.com/'),url);return origin+new URL(url).pathname;};
-      for(const kind of ['image','video']){
-        const url=local(tags['og:'+kind]),file=await page.request.get(url);
-        assert.equal(file.status(),200,url);
-        assert.equal(file.headers()['content-type'],tags[`og:${kind}:type`]);
-        // Headless Chromium may lack H.264. The film's size is read from its track header.
-        const size=kind==='image'?await page.evaluate(async src=>{
-          const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight];
-        },url):(bytes=>{
-          const at=bytes.indexOf('tkhd');
-          assert.ok(at>0&&bytes.indexOf('moov')<bytes.indexOf('mdat'),'the film starts before it has loaded');
-          return [bytes.readUInt32BE(at+80)/65536,bytes.readUInt32BE(at+84)/65536];
-        })(await file.body());
-        assert.deepEqual(size,[+tags[`og:${kind}:width`],+tags[`og:${kind}:height`]],kind);
+      const still=tags['og:image'],site='https://tiltshiftmaps.com/';
+      assert.ok(still.startsWith(site),still);
+      const file=await page.request.get(origin+new URL(still).pathname);
+      assert.equal(file.status(),200,still);
+      assert.equal(file.headers()['content-type'],tags['og:image:type']);
+      const size=await page.evaluate(async src=>{
+        const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight];
+      },origin+new URL(still).pathname);
+      assert.deepEqual(size,[+tags['og:image:width'],+tags['og:image:height']]);
+      // The film is in R2, since the site's host can't send part of a file and
+      // Safari needs that to play. Its name holds a hash, so it never goes stale.
+      // Set LIVE to check the hosted file too.
+      assert.match(tags['og:video'],/^https:\/\/media\.tiltshiftmaps\.com\/film-[0-9a-f]{10}\.mp4$/);
+      assert.equal(tags['og:video:secure_url'],tags['og:video']);
+      if(process.env.LIVE){
+        const part=await page.request.get(tags['og:video'],{headers:{range:'bytes=0-99'}});
+        assert.equal(part.status(),206);
+        assert.equal(part.headers()['content-type'],tags['og:video:type']);
+        assert.equal((await part.body()).length,100);
       }
       await page.close();
     })(),
