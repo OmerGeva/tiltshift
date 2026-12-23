@@ -16,14 +16,31 @@ export async function prepareDelivery(){
   await mkdir(cache,{recursive:true});
   for await(const file of glob(['dist/**/*.{js,mjs,css,html}','tiles/catalog.json','tiles/*/city.json','tiles/earth.geojson'])){
     if(!fits((await stat(file)).size))continue;
-    const source=await readFile(file);
-    const name=variant(source);
-    if(await stat(name).catch(()=>false))continue;
-    const data=await compress(source,{params:{[constants.BROTLI_PARAM_MODE]:constants.BROTLI_MODE_TEXT}});
-    const tmp=name+'.'+process.pid;
-    await writeFile(tmp,data);
-    await rename(tmp,name);
+    await smaller(await readFile(file));
   }
+}
+/** The strongest Brotli, which takes a while, so keep each result. */
+async function smaller(source){
+  const name=variant(source);
+  const known=await readFile(name).catch(()=>undefined);
+  if(known)return known;
+  const data=await compress(source,{params:{[constants.BROTLI_PARAM_MODE]:constants.BROTLI_MODE_TEXT}});
+  const tmp=name+'.'+process.pid;
+  await writeFile(tmp,data);
+  await rename(tmp,name);
+  return data;
+}
+/** Put a compressed copy beside every file that hosting/worker.js serves. */
+export async function pack(out){
+  await mkdir(cache,{recursive:true});
+  let count=0;
+  for await(const file of glob(['**/*.{js,mjs,css}','start/*.json'],{cwd:out})){
+    const path=join(out,file);
+    if(!fits((await stat(path)).size))continue;
+    await writeFile(path+'.br',await smaller(await readFile(path)));
+    count++;
+  }
+  return count;
 }
 
 // Use the exact contents. A file edited after the build or an overlay in
