@@ -8,7 +8,7 @@ PLACE = {'name': '44 East Avenue',
  'angle': -17.16,
  'group': 'building',
  'order': 87,
- 'view': [0, 0.8, 74.03, 17.484, 52, -10.84],
+ 'view': [0, 0.8, 74.03, 17.521, 46, -6.84],
  'detail': 67,
  'replace': [[-0.66, 0.4, 3, 3]],
  'anchor': [-1, 3, 174.7]}
