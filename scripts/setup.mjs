@@ -25,6 +25,8 @@ try{
   }
   run(process.execPath,'scripts/tiles.mjs')
   // A sandbox may bring its own Chrome. Set CHANNEL=chrome to use that one.
-  if(!process.env.CHANNEL&&!process.argv.includes('--no-browser'))run('npx','--no-install','playwright','install',...process.env.CI?['--with-deps']:[],'chromium')
+  if(!process.env.CHANNEL&&!process.argv.includes('--no-browser'))run('npx','--no-install','playwright','install',
+    // A bare Linux sandbox also lacks the libraries a browser needs.
+    ...process.platform==='linux'&&process.getuid()===0?['--with-deps']:[],'chromium')
   console.log('Ready. Try npm run model -- --help')
 }catch(error){console.error(error.message);process.exitCode=1}
