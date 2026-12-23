@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/hyatt-place-chelsea",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Footprint, bearing and 127.7 m height come from the city footprint survey; lot depth and the 45 storey count from PLUTO. Storeys and the six street-face bays are spaced evenly. Window size, entrance, rear wing, bulkhead, tanks, railing and colours are simple estimates. Photographs supplied only countable or nameable facts; nothing is measured from their pixels. No image, signage lettering or logo is included.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2021/10/hyatt-place-hotel-completes-construction-at-140-west-24th-street-in-chelsea-manhattan.html",
+      "terms": "reference-only",
+      "use": "Limestone facing, six window bays on the street face, blank side walls, four-bay entrance, two roof tanks and a bulkhead."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/gene-kaufman-designs-another-banal-hotel-sam-chang-hyatt-place-soar-45-floors-over-chelsea/15861",
+      "terms": "reference-only",
+      "use": "Identity of the site and the 45 floor permit."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1090646, BBL 1007990063",
+      "use": "Position, bearing, 22.8 by 15.6 m tower plan, roof height 419 ft and replacement centroid.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1014966",
+      "use": "Front line of the neighbouring building, used to place the entrance block at the street.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1007990063",
+      "use": "Lot address 140 WEST 24 STREET, 45 floors, 2019 lot record, 75 by 98.75 ft lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}
