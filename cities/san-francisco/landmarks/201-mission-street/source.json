@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "san-francisco/201-mission-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "201 Mission Street. DataSF footprint and mask. Estimated height reference 127 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 2142 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_3/48",
+      "use": "Building location, orientation, survey shell and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1900.11, 1757.47 m, radius 66 m",
+      "use": "Height and silhouette estimates from local returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
+      "use": "Skyline identification and height comparison for 201 Mission Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Providian_Financial_Building",
+      "use": "201 Mission Street address and 127 m height."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 9084000, 8628000, 9085000, 8627000",
+      "use": "Cross-check nearby street names and block frontage against the selected building.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    }
+  ]
+}
