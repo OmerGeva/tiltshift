@@ -4,6 +4,7 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {windows} from './height-parts.mjs';
 import {prepareDelivery} from './delivery.mjs';
+import {mapNotices} from './notices.mjs';
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
 await mkdir('dist',{recursive:true});
@@ -47,9 +48,11 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   const file='maplibre-gl'+ext;
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
 }
-await cp('node_modules/maplibre-gl/LICENSE.txt','dist/maplibre-license.txt');
+await writeFile('dist/maplibre-license.txt',await mapNotices());
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
-for(const file of ['LICENSE.txt','README.md'])await cp('vendor/maplibre-webgpu/'+file,'dist/maplibre-webgpu/'+file);
+await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
+// The WebGPU build bundles the same packages under the same license texts.
+await writeFile('dist/maplibre-webgpu/LICENSE.txt',await mapNotices('vendor/maplibre-webgpu/LICENSE.txt'));
 const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
   define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
 const css=await readFile('site/explore.css','utf8');
