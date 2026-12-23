@@ -69,12 +69,18 @@ await session(async(browser,origin)=>{
     assert.equal(await page.locator('#record a[download]').getAttribute('href'),'/home/license/downloads/washington-dc/smithsonian-castle.zip');
     assert.ok(await page.locator('#record a[href="https://creativecommons.org/licenses/by/4.0/"]').count()>0);
     await flat();await shot('8-credits');
+    await page.route('**/geist.woff2',async route=>{
+      await new Promise(resolve=>setTimeout(resolve,350));
+      await route.continue();
+    });
     await page.goto(origin+'/home/license/#land-cover');
     await page.waitForSelector('#software:visible');
+    await page.evaluate(()=>document.fonts.ready.then(()=>true));
     await page.waitForFunction(()=>{
       const box=document.getElementById('land-cover').getBoundingClientRect();
       return box.top>=document.querySelector('.bar').getBoundingClientRect().bottom&&box.bottom<=innerHeight;
     },null,{timeout:5000});
+    await page.unroute('**/geist.woff2');
     assert.match(await page.innerText('#land-cover'),/Contains modified Copernicus Sentinel data/);
     assert.equal(await page.getAttribute('#land-cover a','href'),'https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/credits.txt');
     await page.goto(origin+'/home/license/?view=data&q=WorldCover');
