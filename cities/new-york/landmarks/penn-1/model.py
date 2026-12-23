@@ -27,7 +27,7 @@ LED_CORAL = lit("ff8069")
 LED_ICE = lit("b9ddff")
 
 
-def crown(m, ring, top, glazed_sides=None, closed=False):
+def crown(m, ring, top, signs, glazed_sides=None, closed=False):
     """Two glazed floors and an open finned crown with sign backings."""
     facade(m, ring, DECK, GLAZED_TOP, curtain("354d5d"), DARK,
            bay=2.15, pier=.15, floors=2, belt=.25, cap=False, sides=glazed_sides)
@@ -40,24 +40,25 @@ def crown(m, ring, top, glazed_sides=None, closed=False):
             continue
         step = 1.6 if m.detail else 4.8
         count = max(2, round(w.length/step))
-        sign = j in (1, 3)
         middle = w.length/2
+        # (distance along the wall, or None for centred; width; lit)
+        at, width, shown = signs.get(j, (None, 0, False))
+        at = middle if at is None else at
         for i in range(count+1):
             s = w.length*i/count
             # Keep the fins clear of the sign backing.
-            if sign and abs(s-middle) < 3.7:
+            if width and abs(s-at) < width/2+.1:
                 continue
             w.panel(s, GLAZED_TOP, .13, top-GLAZED_TOP, STEEL, .19)
             if m.detail or i % 2 == 0:
                 light = LED_CORAL if i % 3 else LED_ICE
                 m.beam(w.pt(s, GLAZED_TOP+.06, .29), w.pt(s, top-.04, .29),
                        .06, light, 4)
-        if sign:
-            w.panel(middle, GLAZED_TOP+.02, 7.25, top-GLAZED_TOP-.06,
+        if width:
+            w.panel(at, GLAZED_TOP+.02, width, top-GLAZED_TOP-.06,
                     metal("29373f"), .28)
-        # The lit "1" faces out from the two ends of the tower, not the well.
-        if j == (3 if closed else 1):
-            numeral(m, w, middle, DECK+.7, top-.35)
+        if shown:
+            numeral(m, w, at, width, DECK+.7, top-.35)
         w.panel(middle, GLAZED_TOP, w.length, .20, DARK, .21)
         m.light(*w.pt(middle, top-.25, .5), 5.5, "ff927c")
     m.edge(ring, GLAZED_TOP+.03, .065, CORAL, 4)
@@ -71,16 +72,16 @@ def crown(m, ring, top, glazed_sides=None, closed=False):
                 m.beam(w.pt(s, top, .03), w.pt(s, top+.54, .03), .038, STEEL, 4)
 
 
-def numeral(m, w, middle, low, high):
+def numeral(m, w, middle, width, low, high):
     """An original block-letter 1, standing as tall as the crown."""
     def quad(*points):
-        m.quad(*(w.pt(middle+s, z, .40) for s, z in points), lit("ffe3a1"))
+        m.quad(*(w.pt(middle+s, z, .40) for s, z in points), lit("f6f8ff"))
 
-    w.panel(middle, low, 7.25, high-low, metal("29373f"), .34)
+    w.panel(middle, low, width, high-low, metal("29373f"), .34)
     top = high-.7
     quad((-.25, low+.8), (1.45, low+.8), (1.45, top), (-.25, top))
     quad((-2.2, top-2.6), (-1.35, top-3.7), (-.25, top-2.4), (-.25, top))
-    m.light(*w.pt(middle, (low+high)/2, .9), 6.0, "ffd98a")
+    m.light(*w.pt(middle, (low+high)/2, .9), 6.0, "e8eeff")
 
 
 def fan(m, x, y, z, radius=3.5):
@@ -159,7 +160,11 @@ def build(m):
     facade(m, core, 25, DECK, curtain("3c5363"), DARK, bay=2.15,
            pier=.18, floors=48, belt=.23, rail=DARK, cap="7b838d")
 
-    crown(m, WEST, WEST_TOP, closed=True)
-    crown(m, EAST, EAST_TOP, glazed_sides={0, 1, 2})
+    # A 1 on each narrow end, and near one corner of each long side: the west
+    # corner facing south, the east corner facing north. Wall 1 of the west
+    # crown faces into the well, so its backing stays blank.
+    end, side = (None, 7.25, True), (9.5, 9.0, True)
+    crown(m, WEST, WEST_TOP, {0: side, 1: (None, 7.25, False), 3: end}, closed=True)
+    crown(m, EAST, EAST_TOP, {1: end, 2: side}, glazed_sides={0, 1, 2})
     m.cap(WELL, DECK+.17, "747f80")
     rooftop(m)
