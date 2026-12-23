@@ -94,7 +94,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private data?:Loaded;
   private landRoot?:string;
   private landRequest?:AbortController;
-  private landImage?:ImageBitmap|null;
+  private land?:ReturnType<typeof cityCover>;
   private visible:Batch[]=[];
   private camera?:Camera;
   private destination?:View;
@@ -112,6 +112,14 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private time=0;
   private lighting?:{from:number;to:number;start:number;duration:number};
   private alpha=0;
+  private reveal?:number;
+  private worldGround?:'loading'|'ready';
+  /** @internal The stock street map can carry a mixed viewport while the
+   * survey is incomplete. Never replace it with a sparse city overview. */
+  setWorldGround(state:'loading'|'ready'|undefined){
+    this.worldGround=state;
+    this.invalidate();
+  }
   private asleep=false;
   private waiters=new Set<{resolve:(s:Stats)=>void;reject:(e:Error)=>void}>();
 
@@ -185,11 +193,12 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private release() {
     this.request?.abort();this.request=undefined;
     this.landRequest?.abort();this.landRequest=undefined;
-    this.landImage?.close();this.landImage=this.landRoot?null:undefined;
+    this.land=undefined;
     this.stream?.destroy();this.stream=undefined;
     this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
     this.visible=[];this.data=undefined;this.camera=undefined;this.region=undefined;
+    this.reveal=undefined;
     this.labels.clear();this.alpha=this.triangles=this.calls=0;
   }
   private enter(region?:Region) {
@@ -199,6 +208,12 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       this.dispatchEvent(new Event('region'));return;
     }
     this.region=region;
+    if(this.landRoot){
+      const canvas=this.host().getCanvas();
+      const compact=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
+      if(this.preview?.region===region)this.land=this.preview.cover;
+      this.land??=cityCover(this.landRoot,region,compact,(this.landRequest=new AbortController()).signal);
+    }
     const req=this.request=new AbortController();
     loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false,
       this.preview?.region===region?this.preview.data:undefined)
@@ -497,6 +512,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   private settle=()=>{
     if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.stream?.pending||
+      (!this.full&&this.worldGround==='loading')||
       (this.device&&!this.kit&&!this.broken)||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
     this.asleep=true;
@@ -612,6 +628,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       if(renderer instanceof Renderer)renderer.check();
       if(this.pass instanceof Composite)this.pass.check();
       this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
+      if(this.land){this.stream.cover(this.land);this.land=undefined;}
       this.stream.terrainBytes=bytes;
       if(from)this.stream.inherit(from,late,request);
       this.dispatchEvent(new Event('region'));
@@ -625,19 +642,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     }
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
-    if(!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
-    // Leave the opening requests to the city. The optional texture can
-    // arrive later and never blocks the first frame or map interaction.
-    if(this.landRoot&&!this.landRequest){
-      const {signal}=this.landRequest=new AbortController();
-      const compact=compactView(this.options.quality??'auto',c.width,c.height);
-      cityCover(this.landRoot,this.region!,compact,signal).then(image=>{
-        if(!image)return;
-        if(signal.aborted){image.close();return;}
-        this.landImage=image;
-        this.invalidate();
-      }).catch(error=>{if(!signal.aborted)console.warn('Land cover unavailable',error);});
-    }
+    const wait=!this.full&&!this.alpha&&this.worldGround&&(this.worldGround==='loading'||s.groundOnly||s.refining);
+    if(wait||!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
     const light=this.lighting;
     if(light) {
       const t=clamp((performance.now()-light.start)/light.duration,0,1);
@@ -650,17 +656,27 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const output=this.pass!.target(Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
     this.scale=output.w/c.width;
     const paintRevision=this.buildings.apply(s,batches);
-    const landCover=this.landImage;
-    this.landImage=undefined;
+    const landCover=s.takeLand();
     let result;
     try{
-      result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,night:this.night,
+      result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,groundOnly:s.groundOnly,night:this.night,
         time:this.time,aperture:0,focus:1,sun:this.options.sun});
     }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();
     this.triangles=result.triangles+1;this.calls=result.drawCalls+1;
     this.frames++;
-    this.alpha=ease(clamp((c.view.zoom-9.85)/1.75,0,1));
+    // On a mixed view the street map is the previous image. Ease the
+    // survey over it just as the renderer blends successive detail tiles.
+    const alpha=ease(clamp((c.view.zoom-9.85)/1.75,0,1));
+    if(!this.alpha&&!this.full&&this.worldGround==='ready'&&!moving&&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches)this.reveal??=performance.now();
+    this.alpha=alpha;
+    if(this.reveal!==undefined){
+      const duration=clamp(this.options.detailFade??(this.options.quality==='high'?0:190),0,1000);
+      const t=duration&&!moving?(performance.now()-this.reveal)/duration:1;
+      if(t<1){this.alpha*=ease(t);this.invalidate();}
+      else this.reveal=undefined;
+    }
     if(this.showLabels&&this.alpha>.75) {
       const ratio=Math.min(2,Math.max(w/c.width,window.devicePixelRatio||1));
       const labelWidth=Math.round(c.width*ratio),labelHeight=Math.round(c.height*ratio);

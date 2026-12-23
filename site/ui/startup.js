@@ -9,10 +9,10 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
   // The page may collect these before the catalog has named a city.
   ready=undefined
   const early=files=new Map(),requests=new Map()
-  const start=path=>{
+  const start=(path,priority='auto')=>{
     const controller=new AbortController()
     requests.set(path,controller)
-    const pending=fetch(near[path]??path,{signal:controller.signal}).then(r=>r.ok?r:undefined,()=>undefined)
+    const pending=fetch(near[path]??path,{signal:controller.signal,priority}).then(r=>r.ok?r:undefined,()=>undefined)
     early.set(path,signal=>{
       if(signal?.aborted)controller.abort()
       else signal?.addEventListener('abort',()=>controller.abort(),{once:true})
@@ -28,7 +28,11 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
     const home=first?.[id]
     if(home&&!view&&(!place||home.id===place)&&innerWidth>=360&&innerHeight>=600){
       start(windows[id][0].core)
-      for(const file of home.files)start(file)
+      // The opening packet holds the featured model followed by its
+      // street tiles. Put those streets on the wire first.
+      const [model,...streets]=home.files
+      for(const file of streets)start(file,'high')
+      start(model,'low')
     }
   }
   // The next tiles do come from there. Not every browser follows a
@@ -39,6 +43,10 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
   if(city){
     if(/^[a-z0-9-]+$/.test(city))region(city)
   }else if(view||place){
+    // Wide shared views always need the street map. Its module graph
+    // can start alongside the catalog, without waiting for a city match.
+    const wide=view&&view[2]<12
+    if(wide)world?.()
     // The small catalog says which city, if any, a shared link opens on.
     ready=catalog.then(async response=>{
       if(!response?.ok)return
@@ -46,7 +54,7 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
       if(redirected)return
       const found=view?regionAt(cities,view):cities.find(c=>c.places.some(p=>p.id===place))
       if(found&&/^[a-z0-9-]+$/.test(found.id))region(found.id)
-      else if(view)world?.()
+      else if(view&&!wide)world?.()
     }).catch(()=>undefined)
   }
   // A different city chosen while the scripts load owns the connection.

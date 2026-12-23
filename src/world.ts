@@ -64,7 +64,8 @@ function sky(theme:Theme):SkySpecification {
 export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
   return {version:8,name:'Tiltshift',projection:{type:'globe'},sky:sky(theme),
     light:{anchor:'map',position:[1.3,308,39],color:'#ffffff',intensity:.31},
-    state:{'bk-night':{default:theme==='night'},'bk-light':{default:+(theme==='night')}},transition:{duration:380,delay:0},
+    state:{'bk-night':{default:theme==='night'},'bk-light':{default:+(theme==='night')},
+      'bk-buildings':{default:1},'bk-streets':{default:true}},transition:{duration:380,delay:0},
     sources:{[relief]:{type:'raster',tileSize:512,maxzoom:4,tiles:[reliefURL(tiles,theme)]},
       [earth]:{type:'geojson',data:rootURL(tiles)+'earth.geojson',maxzoom:5,tolerance:.24,
       attribution:'<a href="https://www.naturalearthdata.com/">Natural Earth</a>'}},
@@ -172,12 +173,13 @@ function planetLayers():LayerSpecification[] {
       filter:['!=',['get','hide_3d'],true],
       paint:{'fill-color':lit('#838699','#14254a'),'fill-translate-anchor':'map',
         'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2.6,3.4]],20,['literal',[21,25]]],
-        'fill-opacity':.36}},
+        'fill-opacity':['*',.36,['number',['global-state','bk-buildings']]]}},
     {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
       filter:['!=',['get','hide_3d'],true],
       // MapLibre adds ambient light to this material. Match the resulting
       // roof to the low-rise survey in both themes, independent of height.
       paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
+        'fill-extrusion-opacity':['number',['global-state','bk-buildings']],
         'fill-extrusion-height':floor,
         'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
         'fill-extrusion-vertical-gradient':true}},
@@ -277,6 +279,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     'ambient-color':'#d6e3ff','ambient-intensity':.74
   });
   let live=false,scheduled=false,started=false,earlyBlocks=false;
+  let streets=false,openingTimer=0;
   let retireTimer=0,edgeTimer=0,deadline=0;
   const show=(id:string,visible:boolean)=>{
     if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
@@ -292,7 +295,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     vectors.calculateTileZoom=zoom>=12?buildingZoom:undefined;
     // At 12–12.5 only the buildings need a finer grid. Isolate the
     // half-size tiles so they can't change line widths or label spacing.
-    const early=live&&zoom>=12&&zoom<12.5;
+    const early=live&&streets&&zoom>=12&&zoom<12.5;
     if(earlyBlocks===early)return;
     earlyBlocks=early;
     if(early&&!map.getSource(blocks)){
@@ -330,7 +333,8 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
         layout:{visibility:live?'visible':'none'},
         paint:{
           'raster-fade-duration':180,
-          'raster-opacity':['interpolate',['linear'],['zoom'],5,0,6.5,.78,10,.92],
+          'raster-opacity':['interpolate',['linear'],['zoom'],5,0,
+            6.5,['case',['global-state','bk-streets'],.78,0],10,['case',['global-state','bk-streets'],.92,0]],
           'raster-brightness-max':['interpolate',['linear'],['zoom'],
             13,lightScale(1,1,.86,.61,.4),14.5,lightScale(.89,.93,.79,.57,.38)],
           'raster-hue-rotate':lightScale(0,-20,-12,60,72),
@@ -342,7 +346,39 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     }).catch(error=>{
       retryAt=performance.now()+30000;
       if(!signal.aborted)console.warn('Land cover unavailable',error);
-    }).finally(()=>{request=undefined;});
+    }).finally(()=>{request=undefined;if(!signal.aborted)map.triggerRepaint();});
+  };
+  // The vegetation texture can beat the actual streets to the screen.
+  // Give roads and water a full frame before drawing any roofs. The
+  // extra building grid never gets to compete with the first street grid.
+  const opening=()=>{
+    if(!live||!map.getLayer(layer.id))return;
+    if(!streets){
+      if(!map.isSourceLoaded(planet))return;
+      streets=true;
+      map.setGlobalStateProperty('bk-streets',true);
+      detail();
+      map.triggerRepaint();
+      return;
+    }
+    if(openingTimer&&(request||map.getSource(coverId)&&!map.isSourceLoaded(coverId)))return;
+    clearTimeout(openingTimer);
+    map.off('render',opening);
+    map.setGlobalStateProperty('bk-buildings',1);
+    layer.setWorldGround('ready');
+  };
+  // A stalled source must not hide available survey data. A late street
+  // grid still goes through the normal render order when it arrives.
+  const startGround=()=>{
+    streets=false;
+    map.setGlobalStateProperty('bk-buildings',0);
+    map.setGlobalStateProperty('bk-streets',false);
+    layer.setWorldGround('loading');
+    map.on('render',opening);
+    openingTimer=window.setTimeout(()=>{
+      openingTimer=0;
+      if(map.getLayer(layer.id))layer.setWorldGround(streets?'ready':undefined);
+    },3000);
   };
   const sync=(settled=false)=>{
     scheduled=false;
@@ -388,6 +424,11 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
           if(!groundTiles&&!overview){if(pending)queue();return;}
         }else if(map.isMoving()){queue();return;}
         live=false;
+        if(source){
+          clearTimeout(openingTimer);
+          map.off('render',opening);
+          layer.setWorldGround(undefined);
+        }
         detail();
         for(const entry of layers)show(entry.id,false);
         show(coverId,false);
@@ -395,6 +436,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       return;
     }
     live=need;
+    if(source)startGround();
     if(need&&source&&!map.getSource(planet)){
       addSigns(map);
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
@@ -466,6 +508,8 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   map.on('move',queue);
   map.on('remove',()=>{
     request?.abort();
+    clearTimeout(openingTimer);
+    map.off('render',opening);
     clearTimeout(edgeTimer);
     clearTimeout(retireTimer);
     cancelAnimationFrame(frame);

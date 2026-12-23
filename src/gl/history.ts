@@ -68,6 +68,7 @@ export class FadeClock {
   private height=0;
   private prior?:Camera;
   private previous:number[]=[];
+  private groundOnly=false;
   private light=0;
   private clock=0;
   private progress=1;
@@ -86,7 +87,8 @@ export class FadeClock {
     const reset=!prior||prior.city!==c.city||this.width!==w||this.height!==h||
       Math.abs(prior.view.zoom-c.view.zoom)>.35||Math.abs(this.light-night)>.001||
       Math.hypot(prior.eye[0]-c.eye[0],prior.eye[1]-c.eye[1])>c.distance*.38;
-    const changed=this.previous.length!==batches.length||batches.some((b,i)=>b.id!==this.previous[i]);
+    const changed=this.groundOnly!==!!frame.groundOnly||this.previous.length!==batches.length||batches.some((b,i)=>b.id!==this.previous[i]);
+    this.groundOnly=!!frame.groundOnly;
     if(changed)this.previous=batches.map(b=>b.id);
     if(reset)this.progress=1;
     // A series of arrivals must not keep resetting the response to zero.

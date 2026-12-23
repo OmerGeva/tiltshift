@@ -140,8 +140,8 @@ await session(async(browser,_url,family)=>{
       await page.close();
     }
 
-    // A named shot over the river can show the building before the far
-    // shore. Arbitrary cameras near the boundary still start on the host.
+    // At 10 Hudson Yards only the strip under the toolbar reaches beyond
+    // the solid survey. The same arbitrary camera needs the street map.
     {
       const pending=[];
       let hold=true;
@@ -150,7 +150,7 @@ await session(async(browser,_url,family)=>{
         else send();
       };
       const page=await browser.newPage(phone),errors=watch(page);
-      await page.goto(site+'/map?place=edge&local',{waitUntil:'commit'});
+      await page.goto(site+'/map?place=10-hudson-yards&local',{waitUntil:'commit'});
       await page.locator('#status').waitFor({state:'hidden',timeout:7000});
       assert.equal(await page.locator('#map canvas[role="application"]').count(),1);
       assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false);
@@ -168,6 +168,12 @@ await session(async(browser,_url,family)=>{
           .observe(document,{childList:true,subtree:true});
       });
       await page.goto(site+'/map?local&view='+view);
+      await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york');
+      await page.evaluate(()=>map.tiltshift.whenIdle());
+      assert.equal(await page.evaluate(()=>window.preview),false);
+      // The higher Edge camera shows the far bank across the top quarter
+      // of the screen. Don't open it on a city with a missing shoreline.
+      await page.goto(site+'/map?place=edge&local');
       await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york');
       await page.evaluate(()=>map.tiltshift.whenIdle());
       assert.equal(await page.evaluate(()=>window.preview),false);

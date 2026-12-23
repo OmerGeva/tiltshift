@@ -337,14 +337,23 @@ async function start(){
   if(pendingPlace){pendingPlace=false;notify('');go()}
   replay()
   if(!status.hidden){
-    // A style can render its background while the regional files are
-    // still in flight. Keep the loading state until the ground is present.
+    // On a shared view the street map can be ready well before the city.
+    // Blend the first tiles into the matching background as they arrive.
+    const streets=e=>{
+      if(e.sourceId!=='bk-planet'||!e.tile)return
+      map.off('sourcedata',streets)
+      if(!touched&&!map.isMoving()&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        map.getCanvas().animate([{opacity:0},{opacity:1}],{duration:150})
+    }
     const painted=()=>{
-      const {overview,groundTiles,pending,errors}=layer.getStats()
-      if(region&&!overview&&!groundTiles&&pending&&!errors)return
+      const {frames,pending,errors}=layer.getStats()
+      const waiting=map.getSource('bk-planet')?!map.getGlobalState()['bk-streets']:region&&pending
+      if(!frames&&!errors&&waiting)return
       status.hidden=true
       map.off('render',painted)
+      map.off('sourcedata',streets)
     }
+    map.on('sourcedata',streets)
     map.on('render',painted)
     map.triggerRepaint()
   }

@@ -1,10 +1,11 @@
 // Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.
 export interface Shading {uniforms:Record<string,string>;code:string}
 
-export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
+export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","groundOnly":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
 var<private> tinted:bool;
 var<private> transform:mat4x4f;
 var<private> instanced:bool;
+var<private> groundOnly:bool;
 var<private> viewRight:vec3f;
 var<private> viewUp:vec3f;
 var<private> offset:vec3f;
@@ -56,6 +57,10 @@ fn vertex_main(){
     if(M.x >= 32. && M.x < 40.){
       M.x+=64.;
     }
+  }
+  if(groundOnly && M.x >= 32.){
+    clipPosition=vec4f(2.,2.,2.,1.);
+    return;
   }
   if(instanced){
     var rot:mat2x2f=mat2x2f(orientation.x,orientation.y, - orientation.y,orientation.x);

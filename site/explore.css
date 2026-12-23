@@ -2,7 +2,8 @@
 body{margin:0;overflow:hidden}
 :root:has(body.night){background:#151835;color-scheme:dark}
 body.night{--ink:#f8f8fa;--paper:#172037ed;color:var(--ink);color-scheme:dark;background:#151835}
-#map{position:absolute;inset:0}
+#map{position:absolute;inset:0;background:#f4f0e7}
+.night #map{background:#324a77}
 #ride{left:50%;bottom:calc(var(--bottom) + var(--h) + 10px);transform:translateX(-50%);width:auto;height:38px;white-space:nowrap;font-weight:550;font-size:15px;letter-spacing:-.02em;padding:0 18px}
 #ride:hover{background:var(--paper)}
 .pane{position:absolute;display:flex;align-items:center;gap:1px;background:var(--paper);border-radius:19px;box-shadow:inset 0 0 0 1px #ffffff22,0 1px 5px #0b143513,0 9px 28px #020e281d;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}

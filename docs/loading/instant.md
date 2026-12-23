@@ -44,9 +44,18 @@ layers, sources, cross-city trips and location requests.
 
 The explorer starts its catalog, entry modules and the files for the
 default camera together. The build uses the scene camera to estimate which
-blocks cover the most screen space. A landmark and up to four blocks can
-appear in the first frame. Once the first block arrives, the renderer gives
-the rest of this group at most 200 ms to join it. Late detail still fades in.
+blocks cover the most screen space. Once the first block arrives, the renderer
+gives adjacent streets up to 200 ms to join it. It can draw land, rivers,
+roads and street lighting while the landmark is still downloading. Terrain
+and buildings share a mesh, so the first pass skips the building materials.
+Buildings fade in once the visible blocks and optional vegetation are ready.
+A stalled tile or texture can hold them back for at most 1.5 seconds after
+the first block. The preview and host share the vegetation download.
+
+Near a survey edge the stock street map stays visible while the city fills in.
+The extra zoom-13 building grid waits for the first streets and rivers. Run
+`node tests/loading/ground-first.mjs` to check the rendered colors and drawing
+order, including a stalled vegetation download.
 
 For large surveys the build writes pairs of compressed elevation grids into
 `dist/start/`. There is a window for the home scene, up to twelve more for

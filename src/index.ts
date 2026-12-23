@@ -1,5 +1,6 @@
 import {pick} from './pick';
 import type {Batch} from './gl/scene';
+import type {cityCover} from './cover';
 import {groundAt,parseRelief} from './terrain';
 import { Camera, clamp, ease, interpolate, mercator, mix, sanitized, toGeo, toLocal, displacement } from './camera';
 import { Renderer } from './gl/renderer';
@@ -13,7 +14,7 @@ import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, La
 export type * from './types';
 
 /** @internal City data that is already on its way. */
-export interface Seed {city:Promise<{city:CityManifest;extra:number}>; head:Head}
+export interface Seed {city:Promise<{city:CityManifest;extra:number}>; head:Head; cover?:ReturnType<typeof cityCover>}
 
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const defaults:View={center:[0,0],zoom:17,pitch:52,bearing:0,altitude:0};
@@ -182,6 +183,7 @@ export class TiltshiftMap {
       }
       const start=sanitized(city,merge(base,view));
       const stream=new Stream(this.renderer,city,root,this.invalidate,e=>this.emit('error',e),this.options.workerURL,atlas,seed?.head);
+      if(seed?.cover)stream.cover(seed.cover);
       this.stop();
       this.stream?.destroy();
       this.stream=stream;this.visible=[];stream.terrainBytes=extra;
@@ -426,8 +428,11 @@ export class TiltshiftMap {
     }
     const batches=this.visible=this.stream.draw();
     this.active=batches.length;
-    this.calls=this.renderer.render({camera:this.camera,batches,night:this.dark,
-      time:this.time,aperture:this.aperture,focus:this.focus,sun:this.sun});
+    const landCover=this.stream.takeLand();
+    try{
+      this.calls=this.renderer.render({camera:this.camera,batches,night:this.dark,landCover,groundOnly:this.stream.groundOnly,
+        time:this.time,aperture:this.aperture,focus:this.focus,sun:this.sun});
+    }finally{landCover?.close();}
     if(this.renderer.refining)this.invalidate();
     this.rendered++;
     if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle,this.moving);

@@ -35,9 +35,24 @@ async function read(url:string,signal:AbortSignal){
   return res;
 }
 
-/** Fetch one small north-up image in the active survey's exact projection.
- * No geographic fallback by city name when a developer changes the bounds. */
-export async function cityCover(root:string,region:Region,compact:boolean,signal:AbortSignal){
+/** Start the download with the city manifest. The preview and host share
+ * the bytes but each owns (and closes) its own decoded texture. */
+export function cityCover(root:string,region:Region,compact:boolean,signal:AbortSignal){
+  const source=cityImage(root,region,compact,signal).catch(error=>{
+    if(!signal.aborted)console.warn('Land cover unavailable',error);
+  });
+  return async()=>{
+    const data=await source;
+    if(!data||signal.aborted)return;
+    const {blob,width,height}=data;
+    const image=await createImageBitmap(blob,{premultiplyAlpha:'premultiply',colorSpaceConversion:'none'});
+    if(image.width===width&&image.height===height)return image;
+    image.close();
+    throw Error('Unexpected land cover dimensions');
+  };
+}
+
+async function cityImage(root:string,region:Region,compact:boolean,signal:AbortSignal){
   const grids:Record<string,Grid>=await (await read(root+'cities.json',signal)).json();
   const grid=grids[region.id];
   if(!grid||!matches(region,grid))return;
@@ -45,13 +60,7 @@ export async function cityCover(root:string,region:Region,compact:boolean,signal
   if(!/^cities\/[a-z0-9-]+\.png$/.test(file)||width<1||height<1||Math.max(width,height)>3072)
     throw Error('Invalid land cover grid');
   const blob=await (await read(root+file,signal)).blob();
-  const image=await createImageBitmap(blob,{premultiplyAlpha:'premultiply',colorSpaceConversion:'none'});
-  if(signal.aborted||image.width!==width||image.height!==height){
-    image.close();
-    if(!signal.aborted)throw Error('Unexpected land cover dimensions');
-    return;
-  }
-  return image;
+  return {blob,width,height};
 }
 
 interface Index {
