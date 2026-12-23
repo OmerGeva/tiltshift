@@ -15754,65 +15754,6 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/high-line",
-   "audited": "2026-12-23",
-   "name": "The High Line",
-   "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art.",
-   "checked": "2026-12-23",
-   "license": "MIT",
-   "sources": [
-    {
-     "kind": "data",
-     "dataset": "nyc-park",
-     "record": "NYC Parks M360, both property polygons",
-     "use": "Viaduct alignment, widths, southern terminus, Chelsea side spans and Spur.",
-     "url": "https://data.cityofnewyork.us/d/enfh-gkve",
-     "terms": "NYC-Open-Data",
-     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
-    },
-    {
-     "kind": "data",
-     "dataset": "nyc-rail",
-     "record": "NYC Planimetric Railroad Line feat_code 2465, source_id 12246500294, 12246500077, 12246500270, 12246500125 and 12246500043",
-     "use": "Alignment around the West Side Yard and across West 30th Street.",
-     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
-     "terms": "NYC-Open-Data",
-     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
-    },
-    {
-     "kind": "reference",
-     "terms": "reference-only",
-     "url": "https://dsrny.com/project/the-high-line",
-     "use": "Concrete plank paving interleaved with wild planting and reuse of the elevated railway."
-    },
-    {
-     "kind": "reference",
-     "terms": "reference-only",
-     "url": "https://www.archilovers.com/projects/136798/high-line-section-3.html",
-     "use": "Gansevoort balcony, timber seating steps at the square and extent of the Rail Yards section."
-    },
-    {
-     "kind": "data",
-     "dataset": "nyc-roadbed",
-     "record": "NYC Planimetric Roadbed polygons intersecting WGS84 box (-74.011,40.738) to (-73.999,40.758)",
-     "use": "Omit support frames at street crossings, allowing 1.1 m clearance around surveyed roadbeds.",
-     "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
-     "terms": "NYC-Open-Data",
-     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
-    }
-   ],
-   "recipe": "cities/new-york/landmarks/high-line/model.py",
-   "recipeSha256": "6e4fd83df3144cf1b2381771512c070e0765ce718cc824d87fffc2f7f572b6fd",
-   "files": {
-    "landmarks/high-line.bkm": "0b5cb4b45d845a6e1ff90125fe1d530ce531f6117c0b173b42aa29203c6216af",
-    "landmarks/high-line-small.bkm": "54a3da04a2a1eec15ffdca3af1d29e3de5eee9303f225430882944c109278046"
-   },
-   "onDisk": true,
-   "rebuilt": true,
-   "recipeMatches": true,
-   "otherInputs": []
-  },
-  {
    "audited": "2026-12-23",
    "id": "new-york/hub-brooklyn",
    "name": "Hub",
@@ -32764,8 +32705,8 @@
    }
   },
   {
-   "audited": "2026-12-23",
    "id": "washington-dc/supreme-court",
+   "audited": "2026-12-23",
    "name": "Supreme Court of the United States",
    "description": "Supreme Court with a broad west stair and four light courts. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified Corinthian capitals. Judicial figures, pediment sculpture and lettering omitted. Original interpretation with approximate details, colors and lighting. Roof seams, skylight frames, window divisions, stair returns and bronze detailing are illustrative.",
    "checked": "2026-12-23",
