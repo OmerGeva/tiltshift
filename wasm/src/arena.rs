@@ -1,5 +1,6 @@
 //! Bump allocation over linear memory. A tile takes what it needs, and the
 //! next tile starts over at the same address. Running out of memory traps.
+use core::alloc::{GlobalAlloc, Layout};
 use core::arch::wasm32::{memory_grow, memory_size, unreachable};
 use core::cell::Cell;
 use core::mem::{MaybeUninit, align_of, size_of};
@@ -105,6 +106,21 @@ impl Arena {
         self.next.set(mark.max(self.floor.get()));
         result
     }
+}
+
+/// `alloc` collections live in the arena too, and are free with the next tile.
+struct Heap;
+#[global_allocator]
+static HEAP: Heap = Heap;
+// SAFETY: blocks are fresh, aligned and in bounds. A rewind is unsafe and
+// promises that nothing older is in use.
+unsafe impl GlobalAlloc for Heap {
+    unsafe fn alloc(&self, l: Layout) -> *mut u8 {
+        let at = crate::ARENA.bump(l.size(), l.align().max(16));
+        crate::ARENA.floor.set(crate::ARENA.next.get());
+        at as *mut u8
+    }
+    unsafe fn dealloc(&self, _: *mut u8, _: Layout) {}
 }
 
 /// Allocations which end with the scope that supplied this handle.

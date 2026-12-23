@@ -7,7 +7,7 @@ import {compactView} from './quality';
 import {CompressedCache} from './tiles/cache';
 import {Pace} from './tiles/pace';
 import {around} from './tiles/around';
-import {tileURL} from './tiles/store';
+import {packedURL,tileURL} from './tiles/store';
 import { Predictor } from './tiles/predictor';
 import { PageTable, selectResidents } from './tiles/pages';
 export { shownModels } from './tiles/spatial';
@@ -27,8 +27,8 @@ export interface Job {
   landmark?:string;
 }
 interface Resident { batch:Batch; frame:number }
-interface Pending {job:Job; controller:AbortController; id:number; sent:number; done?:Promise<void>}
-interface Decoded {id:number;mesh?:Geometry;error?:string;expand?:boolean}
+interface Pending {job:Job; controller:AbortController; id:number; sent:number; done?:Promise<void>; plain?:boolean}
+interface Decoded {ready?:boolean;plain?:boolean;id:number;mesh?:Geometry;error?:string;expand?:boolean}
 interface Transit {moving?:Camera; until:number; timer:number}
 interface Early {done:Promise<void>; controller?:AbortController; patience?:number}
 interface Rest {camera:Camera; budget:number[]; timer:number}
@@ -59,6 +59,10 @@ export class Stream {
   private failed=new Set<string>();
   private worker:Worker;
   private module=decoder();
+  // Packed tiles are smaller, but only the module reads them. Until it has
+  // loaded every tile comes in the plain format, so nothing waits for it.
+  private packs=false;
+  private unpackable=0;
   private version=0;
   private id=0;
   private started=false;
@@ -124,7 +128,13 @@ export class Stream {
       grid:window?{...city.relief,window}:city.relief,ways:city.landmarks.flatMap(l=>l.replaceWays??[])});
     send(partial?.bounds);
     if (!workerURL) URL.revokeObjectURL(String(url));
-    this.worker.onmessage=({data:{id,mesh,error,expand}}:MessageEvent<Decoded>)=>{
+    this.worker.onmessage=({data:{id,mesh,error,expand,ready,plain}}:MessageEvent<Decoded>)=>{
+      if(ready){
+        this.packs=true;
+        // A landmark also has a cell, and comes in one format only.
+        for(const job of this.queue)if(job.cell&&!job.landmark)job.url=this.tile(job.key);
+        return;
+      }
       if(expand&&partial){
         partial.finish().then(()=>{if(!this.dead)send();},e=>fault('terrain',String(e)));
         return;
@@ -133,6 +143,13 @@ export class Stream {
       if (!req) return;
       const key=req.job.key;
       this.messages.delete(id);
+      if(plain&&!req.plain){
+        this.cache.forget(key);
+        this.unpacked(req);
+        req.sent=performance.now();
+        req.done=this.fetch(req);
+        return;
+      }
       this.busy.delete(key);
       if (mesh){
         this.uploads.push({job:req.job,mesh});
@@ -195,6 +212,16 @@ export class Stream {
     }
   }
   private at(file:string){return tileURL(this.city,this.root,file);}
+  private tile(key:string) {
+    const file=key+'.bkt';
+    return this.packs&&packedURL(this.city,this.root,file)||this.at(file);
+  }
+  /** Ask for the plain copy instead. After a few of these, always do. */
+  private unpacked(req:Pending) {
+    if(++this.unpackable>3)this.packs=false;
+    req.plain=true;
+    req.job={...req.job,url:this.at(req.job.key+'.bkt')};
+  }
   /** The same file on its way for the other stream. */
   private shared(key:string):Early|undefined {
     const done=this.twin?.busy.get(key)?.done??this.twin?.ahead.get(key)?.done;
@@ -225,7 +252,11 @@ export class Stream {
         controller.signal.addEventListener('abort',()=>own.abort(),{once:true});
         let url=job.url;
         const load=async()=>{
-          const response=await fetch(job.url,{signal:own.signal});
+          let response=await fetch(url,{signal:own.signal});
+          if(!response.ok&&job.cell&&!job.landmark&&url!==this.at(job.key+'.bkt')){
+            this.unpacked(req);
+            response=await fetch(req.job.url,{signal:own.signal});
+          }
           if(!response.ok)throw Error('HTTP '+response.status);
           url=response.url;
           return response.arrayBuffer();
@@ -329,7 +360,7 @@ export class Stream {
       if(this.transit?.moving&&center&&cell.level===0&&c.mpp>mobile[1]&&!this.resident.has(key)){
         let cold=0;
         for(const sub of cell.children)if(!this.resident.has(sub.key))cold++;
-        if(cold>=3)this.add({key,url:this.at(key+'.bkt'),priority:-110,cell});
+        if(cold>=3)this.add({key,url:this.tile(key),priority:-110,cell});
       }
       for(const sub of cell.children) this.request(sub,c,forecast);
       return;
@@ -337,7 +368,7 @@ export class Stream {
     if(forecast&&!center&&(priority>1||this.transit&&cell.level<=1))return;
     const rank=center?(forecast?-46:-100):forecast?priority-.93:
       !this.presented&&this.preview?.has(key)?-96:priority;
-    this.add({key,url:this.at(key+'.bkt'),priority:rank,cell});
+    this.add({key,url:this.tile(key),priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
       const [w,s,e]=c.city.bounds;
@@ -348,7 +379,7 @@ export class Stream {
       const pad=height ? coverage(c.city)(3,Math.floor(x/512),Math.floor(y/512)).pad : 0;
       if(height && c.intersects(x,y,256+pad,height)){
         const extra='paint'+key.slice(1);
-        this.add({key:extra,url:this.at(extra+'.bkt'),priority:6+priority,cell});
+        this.add({key:extra,url:this.tile(extra),priority:6+priority,cell});
         this.overlays.set(key,extra);
       }
     }
@@ -442,7 +473,7 @@ export class Stream {
         if(this.resident.has(key)||this.cache.has(key)||this.failed.has(key)||this.ahead.has(key)||this.shared(key))continue;
         const controller=new AbortController();
         const done=(async()=>{
-          const response=await fetch(this.at(key+'.bkt'),{priority:'low',signal:controller.signal});
+          const response=await fetch(this.tile(key),{priority:'low',signal:controller.signal});
           if(!response.ok)return;
           const data=await response.arrayBuffer();
           if(this.dead&&!this.lent||controller.signal.aborted)return;

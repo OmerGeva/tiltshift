@@ -7,6 +7,8 @@ let terrain:Relief|undefined;
 let replaced=new Set<number>();
 interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3 }
 
+/** BK03 or BP03, which decode.ts can't read. */
+const packed=(data:ArrayBuffer)=>data.byteLength>3&&new Uint8Array(data)[0]===66&&new Uint8Array(data)[3]===51;
 const gunzip=(data:BlobPart)=>
   new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 // TypeScript builds every mesh until the module has loaded. It carries on in
@@ -22,6 +24,7 @@ async function load(url:string) {
   });
   next?.city(terrain,replaced);
   kernel=next;
+  if(next)self.postMessage({ready:true});
 }
 
 // A building or a road can project well beyond the edge of its home tile.
@@ -40,6 +43,12 @@ async function decode(job:Work) {
     let raw=data;
     if (new Uint8Array(raw)[0]===31)raw=await gunzip(raw);
     let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
+    if(!mesh&&packed(raw)){
+      // Damaged on the way, or more than the module can take. The plain copy
+      // of the same tile suits both decoders.
+      self.postMessage({id,plain:true});
+      return;
+    }
     if(!mesh){
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);

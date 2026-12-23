@@ -128,6 +128,51 @@ test('a new model uploads a few files and shares the rest with older releases',a
   assert.equal((await pin()).files,11)
 })
 
+test('every tile gets a packed copy, once per format',async t=>{
+  const {bucket,url,call,pin,put,source,log}=await setup(t)
+  const read=path=>readFile(join(bucket,path))
+  // One real tile among files that only have the name of one.
+  const real=await readFile('tiles/boston/3/0_0.bkt')
+  await put(source,'boston/3/0_0.bkt',real)
+  await call(source,'publish')
+  const {id}=await pin(),index=JSON.parse(await read(`p/${id}.json`))
+  assert.equal(index.packed,1)
+  const small=await read(`k/1/${id}/boston/3/0_0.bkt`)
+  assert.ok(small.subarray(0,4).equals(Buffer.from('BK03'))&&small.length<real.length*.75)
+  assert.equal(String(await read(`k/1/${id}/boston/3/1_-4.bkt`)),'tile 1','a file that does not pack keeps its bytes')
+  assert.equal(log.filter(l=>l.file.startsWith('k/')).length,7,'only tiles')
+
+  // The same release as it was before packed copies existed.
+  const plain=JSON.stringify({...index,packed:undefined}),old=createHash('sha256').update(plain).digest('hex')
+  for(const {file} of [...log])if(file.startsWith(`p/${id}/`))await put(bucket,file.replace(id,old.slice(0,16)),await read(file))
+  await put(bucket,`p/${old.slice(0,16)}.json`,plain)
+  await writeFile(join(source,'../tiles.json'),JSON.stringify({...await pin(),id:old.slice(0,16),index:old}))
+  log.length=0
+  await call(source,'publish')
+  const next=(await pin()).id,k=()=>log.filter(l=>l.file.startsWith('k/')).map(l=>l.file)
+  assert.equal(k().length,7)
+  assert.ok(k().every(f=>f.startsWith(`k/1/${old.slice(0,16)}/`)),'under the folder of the original')
+
+  // From now on only new tiles are packed, and the map finds all of them.
+  log.length=0
+  await put(source,'boston/3/9_9.bkt',real)
+  await call(source,'publish')
+  const last=(await pin()).id
+  assert.deepEqual(k(),[`k/1/${last}/boston/3/9_9.bkt`])
+  const {outputFiles}=await build({entryPoints:['src/tiles/store.ts'],bundle:true,write:false,format:'esm'})
+  const {packedURL}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'))
+  for(const release of [next,last]){
+    const root=`${url}p/${release}/boston/`,city=await (await fetch(root+'city.json')).json()
+    assert.equal(packedURL(city,root,'3/0_0.bkt'),`${url}k/1/${old.slice(0,16)}/boston/3/0_0.bkt`)
+  }
+  const root=`${url}p/${last}/boston/`,city=await (await fetch(root+'city.json')).json()
+  assert.equal(packedURL(city,root,'3/9_9.bkt'),`${url}k/1/${last}/boston/3/9_9.bkt`)
+  assert.equal(packedURL({},root,'3/9_9.bkt'),undefined)
+  assert.equal(packedURL({store:{folders:['./']}},root,'3/9_9.bkt'),undefined)
+  await call(source,'publish')
+  assert.equal((await pin()).id,last,'nothing changed')
+})
+
 test('a failed upload leaves the pinned release alone and can run again',async t=>{
   const {call,pin,put,source,log,state}=await setup(t)
   await call(source,'publish')
