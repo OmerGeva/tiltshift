@@ -1,4 +1,4 @@
-import type {ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
+import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
 import {addSigns} from './signs';
@@ -175,7 +175,9 @@ function planetLayers():LayerSpecification[] {
         'fill-opacity':.36}},
     {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
       filter:['!=',['get','hide_3d'],true],
-      paint:{'fill-extrusion-color':lit('#c9c8c8','#21365a'),
+      // MapLibre adds ambient light to this material. Match the resulting
+      // roof to the low-rise survey in both themes, independent of height.
+      paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
         'fill-extrusion-height':floor,
         'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
         'fill-extrusion-vertical-gradient':true}},
@@ -249,9 +251,31 @@ function nearUS(map:Host){
 }
 
 const coverId='bk-land-cover';
+
+// At steep pitch the apparent area of a ground tile falls as distance³.
+// Keep the host's adaptive detail beyond the neighborhoods in focus.
+const buildingZoom:CalculateTileZoomFunction=(zoom,along,height,center)=>{
+  const distance=Math.hypot(along,height);
+  const detail=zoom-1.5*Math.log2(Math.max(1,distance/center));
+  // The zoom passed here includes the extra level of the half-size source.
+  // Its companion street grid must stay below z13 to avoid duplicate roofs.
+  if(zoom<12.5)return detail;
+  // A z12 tile has streets but no roofs. Keep the first eight z13 tile
+  // widths in Mercator units, extending to cover the center on big screens.
+  if(distance>Math.max(1.8*center,8/2**13))return detail;
+  // Don't flatten towers at the center when z14 heights are available.
+  return Math.max(zoom>=14&&distance<=1.3*center?14:13,detail);
+};
 /** Only the stock style is managed. Nothing mutates a caller's style. */
 export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string,cover?:string) {
   const layers=planetLayers();
+  // The bundled GPU renderer can tint shaded walls separately. Balance
+  // cool ambient light with the sun so upward-facing roofs stay neutral.
+  // The WebGL host uses one light for both, set in worldStyle.
+  if(layer.backend==='webgpu')map.setLight({
+    anchor:'map',position:[1.3,308,39],color:'#ffe6ad',intensity:.38,
+    'ambient-color':'#d6e3ff','ambient-intensity':.74
+  });
   let live=false,scheduled=false,started=false,earlyBlocks=false;
   let retireTimer=0,edgeTimer=0,deadline=0;
   const show=(id:string,visible:boolean)=>{
@@ -265,6 +289,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     const vectors=map.getSource(planet),zoom=map.getZoom();
     if(!vectors)return;
     vectors.roundZoom=zoom>=12.5&&zoom<13;
+    vectors.calculateTileZoom=zoom>=12?buildingZoom:undefined;
     // At 12–12.5 only the buildings need a finer grid. Isolate the
     // half-size tiles so they can't change line widths or label spacing.
     const early=live&&zoom>=12&&zoom<12.5;
@@ -272,7 +297,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     earlyBlocks=early;
     if(early&&!map.getSource(blocks)){
       map.addSource(blocks,{type:'vector',url:source,minzoom:13,maxzoom:13});
-      map.getSource(blocks)!.tileSize=256;
+      const grid=map.getSource(blocks)!;
+      grid.tileSize=256;
+      grid.calculateTileZoom=buildingZoom;
     }
     for(const entry of layers){
       if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building')continue;
