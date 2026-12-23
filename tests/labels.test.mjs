@@ -77,3 +77,155 @@ test('label ink is reused, bounded and released even when a row wraps',async()=>
   assert.equal(atlas.draw({canvas:{ownerDocument:{createElement:()=>({getContext:()=>null})}}},
     'no surface',120,()=>assert.fail()),false);
 });
+
+const {Labels}=await source('src/labels.ts');
+const {Camera,toGeo}=await source('src/camera.ts');
+const {clearance,obstacles}=await source('src/labels/collision.ts');
+const city={id:'new-york',origin:[-74,40.7],scale:[84500,111000],landmarks:[]};
+const view=(zoom,landmarks=[],bearing=0)=>new Camera({...city,landmarks},
+  {center:city.origin,zoom,bearing,pitch:0,altitude:0},390,844);
+const model=(id,group,x,y,order)=>({id,name:id,position:[x,y,0],height:65,radius:30,order,group});
+function captions(options){
+  const labels=new Labels({getContext:()=>({measureText:text=>({width:8*text.length,actualBoundingBoxLeft:4*text.length,
+    actualBoundingBoxRight:4*text.length,actualBoundingBoxAscent:8,actualBoundingBoxDescent:7})})});
+  labels.city=city.id;
+  labels.configure(options);
+  return labels;
+}
+
+test('building detail is earned by proximity, with room for stations and selected places',()=>{
+  const landmarks=[model('plain','tower',0,0),model('station','station',0,240),model('venue','sport',0,-240,1)];
+  const l=captions();
+  const names=zoom=>l.layout(view(zoom,landmarks),[]).map(p=>p.text);
+  assert.deepEqual(names(14).sort(),['station','venue']);
+  assert.ok(names(16.7).includes('plain'));
+  l.configure({priorities:{transit:0},preferredLandmarks:['plain']});
+  assert.deepEqual(names(14).sort(),['plain','venue']);
+  l.configure({priorities:{landmark:0},destination:'plain'});
+  assert.deepEqual(names(14).sort(),['plain','station']);
+  l.configure();
+  assert.ok(!names(14).includes('plain'));
+  const blocks=Array.from({length:16},(_,i)=>model('tower '+i,'tower',i%2?60:-60,45*(Math.floor(i/2)-3)));
+  const close=l.layout(view(16.9,blocks),[]);
+  assert.ok(close.length>=2&&close.length<=6);
+});
+
+test('a whole rotated name clears controls, even when the anchor itself is free',()=>{
+  const box={x:90,y:200,c:Math.SQRT1_2,s:Math.SQRT1_2,w:64,h:8};
+  const [corner,across]=obstacles([{x:125,y:153,width:20,height:20},{x:127,y:238,width:35,height:10},
+    {x:0,y:0,width:0,height:900},{x:NaN,y:0,width:150,height:100}]);
+  assert.ok(clearance(box,corner)>0);
+  assert.ok(clearance(box,across)<0);
+  const primary={x:0,y:0,role:1,text:'Green',rank:139,angle:0},alt={...primary,y:400};
+  const b=[{labels:[primary,alt]}],l=captions();
+  assert.equal(l.layout(view(14),b)[0].anchor,primary);
+  l.configure({safeAreas:[{x:210,y:400,width:120,height:55}]});
+  assert.equal(l.layout(view(14),b)[0].anchor,alt);
+  l.configure({safeAreas:[{x:0,y:0,width:390,height:844}]});
+  assert.deepEqual(l.layout(view(14),b),[]);
+});
+
+test('category weights, an app destination and the position marker participate in the same layout',()=>{
+  const road={x:0,y:0,text:'5 Avenue',role:0,rank:189,angle:0};
+  const b=[{labels:[road,{...road,text:'Common',role:1,rank:130}]}];
+  const l=captions(),c=view(14);
+  assert.equal(l.layout(c,b)[0].text,'Common');
+  l.configure({priorities:{majorRoad:2}});
+  assert.equal(l.layout(c,b)[0].text,'5th Ave');
+  l.configure({destination:{name:'Meet here',center:city.origin}});
+  assert.equal(l.layout(c,b)[0].text,'Meet here');
+  assert.ok(l.reserve([195,422],31));
+  assert.deepEqual(l.layout(c,b),[]);
+  assert.ok(!l.reserve([195,422],31));
+  assert.ok(l.reserve());
+  assert.equal(l.layout(c,b)[0].text,'Meet here');
+});
+
+test('street samples survive promotion from next turn to current street',async()=>{
+  const {RouteLabels}=await source('src/labels/route.ts');
+  const coordinates=[[0,-150],[0,-3],[0,0],[0,0],[12,0],[210,0]].map(p=>toGeo(city,p));
+  const current={name:'5 Avenue',from:0,to:2},next={name:'East 22 Street',from:2,to:5};
+  const a=new RouteLabels(city,{coordinates,current,next});
+  const b=new RouteLabels(city,{coordinates,current:next});
+  const anchors=r=>r.names.filter(p=>p.text===next.name).map(p=>[p.x,p.y,p.side]);
+  assert.deepEqual(anchors(a),anchors(b));
+  assert.ok(anchors(b).length>=4);
+  const c=view(16);
+  a.project(c);
+  const label={x:195,y:422,w:40,h:12,c:1,s:0};
+  assert.ok(a.covers(label));
+  assert.ok(a.covers({...label,x:300}));
+  assert.ok(!a.covers({...label,y:300}));
+});
+
+test('coarse and fine tiles agree on one street anchor without merging other blocks',()=>{
+  const a={x:1,y:1,role:0,text:'5 Avenue',rank:185,angle:.2};
+  const next={...a,x:1.5,y:.75,angle:.2+Math.PI};
+  const distant={...a,x:4};
+  const l=captions();
+  const run=labels=>l.layout(view(17),[{labels}]);
+  const [old]=run([a]);
+  const [fine]=run([next]);
+  assert.deepEqual([fine.x,fine.y,fine.key],[old.x,old.y,old.key]);
+  assert.notEqual(run([distant])[0].key,old.key);
+  assert.deepEqual(run([]),[]);
+});
+
+test('a route that passes the camera still protects the visible part of the line',async()=>{
+  const {RouteLabels}=await source('src/labels/route.ts');
+  const coordinates=[[0,0],[0,-500]].map(p=>toGeo(city,p));
+  const route=new RouteLabels(city,{coordinates,current:{name:'Main',from:0,to:1}});
+  const c=new Camera(city,{center:city.origin,zoom:19,pitch:65,altitude:0,bearing:0},390,844);
+  assert.ok(Number.isNaN(c.project(0,-500)[0]));
+  route.project(c);
+  const p={x:195,y:642,w:20,h:15,c:1,s:0};
+  assert.ok(route.covers(p));
+  assert.ok(!route.covers({...p,x:250}));
+});
+
+test('a high category weight cannot displace a preferred model or destination',()=>{
+  const c=view(14,[model('station','station',0,0),model('tower','building',0,0)]);
+  const priorities={transit:2};
+  const l=captions({priorities});
+  assert.equal(l.layout(c,[])[0].text,'station');
+  l.configure({priorities,preferredLandmarks:['tower']});
+  assert.deepEqual(l.layout(c,[]).map(p=>p.text),['tower']);
+  l.configure({priorities,preferredLandmarks:['tower'],destination:'station'});
+  assert.deepEqual(l.layout(c,[]).map(p=>p.text),['station']);
+});
+
+function painter(){
+  const l=captions();
+  Object.assign(l,{canvas:{width:390,height:844},erase(){},paint(){},reduce:{matches:false}});
+  l.ctx.scale=()=>{};
+  return l;
+}
+
+test('text turns upright only while transparent, even when motion stops part way',()=>{
+  const road={x:0,y:0,text:'Crossing',role:0,rank:185,angle:0};
+  const l=painter(),c=view(16);
+  const [p]=l.layout(c,[{labels:[road]}]);
+  const angle=80*Math.PI/180;
+  l.active.set(p.key,{...p,alpha:1,angle:angle-Math.PI});
+  p.alpha=1;p.angle=angle;
+  let hidden=false;
+  for(let i=0;i<30;i++){
+    l.last=performance.now()-16;
+    if(!l.fade(c,[p],0,1))break;
+    if(!p.alpha)hidden=true;
+    if(!hidden)assert.ok(p.angle<0);
+  }
+  assert.ok(hidden);
+  assert.equal(p.angle,angle);
+  assert.equal(p.alpha,1);
+});
+
+test('two retreating labels cannot run through one another during a fast pinch',()=>{
+  const road={x:0,y:0,text:'North',role:0,rank:185,angle:0};
+  const b=[{labels:[road,{...road,y:40,text:'South'}]}];
+  const l=painter(),items=l.layout(view(17),b);
+  assert.equal(items.length,2);
+  for(const p of items){p.alpha=1;l.active.set(p.key,p);}
+  l.fade(view(13),[],0,1);
+  assert.equal(l.active.size,1);
+});

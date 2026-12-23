@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web SDK · Tiltshift</title>
+<meta name="description" content="Add a 3D city to MapLibre. Run a complete HTML file or use the Web SDK to inspect buildings, style routes and customize navigation.">
+<link rel="icon" href="/mark.svg">
+<script>
+  let mode
+  try{mode=localStorage.getItem('bk-theme')}catch{}
+  if(mode?mode==='night':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('night')
+</script>
+<script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","tiltshift":"/map.js"}}</script>
+<link rel="stylesheet" href="/maplibre-gl.css">
+<link rel="stylesheet" href="/home/home.css">
+<link rel="stylesheet" href="/home/sdk/guide.css">
+<body>
+<a class="skip" href="#start">Skip to guide</a>
+<header>
+  <div class="way"><a href="/" class="brand">Tiltshift</a><span aria-hidden="true">/</span><a href="#start">Web SDK</a></div>
+  <a href="/#code" class="examples">Examples <span aria-hidden="true">↗</span></a>
+  <button id="light" class="switch" type="button" role="switch" aria-label="Night mode" aria-checked="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9.5 9.5 0 1 0 11 11Z"/></svg>
+  </button>
+</header>
+<div class="guide">
+  <aside>
+    <button id="contents" aria-expanded="false" aria-controls="topics">On this page <span aria-hidden="true">⌄</span></button>
+    <nav id="topics" aria-label="Web SDK guide">
+      <input id="filter" type="search" aria-label="Find a method or topic" placeholder="Find a method or topic">
+      <div><b>Get started</b>
+        <a href="#start" data-find="html file download quickstart">First map</a>
+        <a href="#install" data-find="npm typescript bundler package createMap">Install in an app</a>
+        <a href="#existing" data-find="TiltshiftLayer beforeId custom style">Existing MapLibre map</a>
+      </div>
+      <div><b>Draw and interact</b>
+        <a href="#highlight" data-find="highlightBuilding buildingAt select paint tint color">Building highlights</a>
+        <a href="#popover" data-find="popover inspectBuildings buildingAt closePopover tap click popup card">Inspect on click</a>
+        <a href="#route" data-find="addPolyline drape casing progress gradient line">Route lines</a>
+        <a href="#area" data-find="highlightArea polygon hole buildingOpacity zone">Neighborhoods</a>
+        <a href="#model" data-find="positionMarker taxi arrow mesh OBJ Wavefront file model navigation RouteFollower">Navigation models</a>
+        <a href="#fly" data-find="show viewFor catalog loadCatalog places flyTo jumpTo camera">Camera and places</a>
+        <a href="#night" data-find="setTheme getTheme night day sun time labels">Light and labels</a>
+        <a href="#libre" data-find="anchor project occlude altitude marker pin">Elevated markers</a>
+      </div>
+      <div><b>Ship</b>
+        <a href="#lifecycle" data-find="whenIdle ready remove cleanup update React Vue events error">Readiness and cleanup</a>
+        <a href="#hosting" data-find="tiles city CORS workerURL CSP mesh.bin license world">Host the files</a>
+        <a href="#trouble" data-find="blank errors debug fallback webgl webgpu fix">Troubleshooting</a>
+      </div>
+      <p id="none" hidden>No matching topics.</p>
+    </nav>
+  </aside>
+  <main id="main">
+    <section id="start">
+      <h1>Web SDK</h1>
+      <p class="deck">Add a 3D city to a MapLibre map. Try clicking a building here, then take the map with you.</p>
+      <div class="demo"><div id="preview" aria-label="Interactive Flatiron Building"></div>
+        <button type="button" id="reset" title="Return to Flatiron">Reset view</button>
+        <p id="wait" role="status">Loading New York…</p>
+      </div>
+      <div class="links"><button class="button" type="button" id="download">Download this map</button><a href="/#code">Try all examples →</a></div>
+      <p id="feedback" role="status">Open the HTML file in a modern browser. It includes the SDK, MapLibre and the workers. City tiles load online.</p>
+      <h2>Make your first map</h2>
+      <p>Give the container a height. Pass its ID to <code>createMap</code> and use <code>map.tiltshift</code> for the 3D city. The returned map also accepts regular MapLibre controls, layers and events.</p>
+      <pre data-lang="HTML"><code>&lt;div id="map" style="height: 480px"&gt;&lt;/div&gt;</code></pre>
+      <pre data-full="popover"></pre>
+      <p>Use <code>[longitude, latitude]</code> in degrees. Altitudes are metres above local ground. Widths on screen use CSS pixels. The local examples use <code>world: false</code> to load only the included overview and city data. Omit it to add the external world basemap.</p>
+    </section>
+    <section id="install">
+      <h2>Install in an app</h2>
+      <p>Start in the Tiltshift checkout with Node.js 22.16 or later. These commands install the locked dependencies, fetch the pinned city files and build the package from source.</p>
+      <pre data-lang="Terminal"><code>npm ci
+npm run tiles
+npm pack</code></pre>
+      <p>In your app, install the tarball printed by <code>npm pack</code> alongside MapLibre. Adjust the path to your checkout.</p>
+      <pre data-lang="Terminal"><code>npm install ../tiltshift/<span data-package>tiltshift-0.1.0.tgz</span> maplibre-gl@6.22.0</code></pre>
+      <p>Use the first example in an ES module. A bundler must handle the CSS import. For a quick local preview of this guide and all examples, run <code>npm start</code> in the Tiltshift checkout and open <a href="http://localhost:4827/home/sdk/">localhost:4827/home/sdk/</a>.</p>
+      <p>The full examples use this build’s hosted tiles. To use your own data server, <a href="#hosting">serve the tile directory</a> and change <code>tiles</code> to its URL.</p>
+      <pre data-lang="Tile root"><code data-tiles>/tiles/</code></pre>
+    </section>
+    <section id="existing">
+      <h2>Add 3D to an existing map</h2>
+      <p>Already have a MapLibre map? Add the layer after the style loads. Keep the layer as your SDK handle. This path leaves your style and camera under your control.</p>
+      <pre><code>import { TiltshiftLayer } from 'tiltshift'
+
+if (!map.isStyleLoaded()) await map.once('idle')
+const city = new TiltshiftLayer({ tiles: '/tiles/' })
+map.addLayer(city)
+await city.ready
+city.show('flatiron', { duration: 0 })
+const stop = city.inspectBuildings()</code></pre>
+      <p>To keep your own labels on top, pass their first layer ID as the second argument to <code>map.addLayer</code>. When replacing the host style, re-add the custom layer and recreate its overlays after the new style loads.</p>
+    </section>
+    <section id="highlight">
+      <h2>Highlight a building</h2>
+      <p>Pass a landmark ID or a hit returned by <code>buildingAt</code>. The tint follows the model through the lighting pass, so facade detail and shadows stay visible.</p>
+      <pre data-recipe="highlight"></pre>
+      <p>Call <code>mark.update({color: '#146eff'})</code> to change it. <code>mark.remove()</code> restores the previous highlight or district tint. The most recently added individual highlight wins.</p>
+      <p>All color options accept <code>#rgb</code> or <code>#rrggbb</code>. The default highlight uses <code>#ff6038</code> at <code>0.82</code> opacity. Set opacity between 0 and 1.</p>
+    </section>
+    <section id="popover">
+      <h2>Inspect on click</h2>
+      <p>One call enables tap or click inspection. Use the callback to customize each card. Return <code>false</code> to skip a hit.</p>
+      <pre><code>const stop = map.tiltshift.inspectBuildings(building => ({
+  title: building.name ?? 'Building',
+  description: Math.round(building.height) + ' m above the street',
+  color: '#1271e8'
+}))</code></pre>
+      <p>Call <code>stop()</code> to end inspection. To handle clicks yourself, use this alternative.</p>
+      <pre><code>const city = map.tiltshift
+map.on('click', ({point}) => {
+  const building = city.buildingAt(point)
+  if (!building) return city.closePopover()
+  city.popover(building, {highlight: true})
+})</code></pre>
+      <p><code>buildingAt(point)</code> accepts a MapLibre event point or <code>[x, y]</code> in canvas pixels. It tests the nearest visible surface using a sampled height grid. At roof edges and on thin structures the result is approximate. Empty space and unloaded survey detail can return <code>undefined</code>.</p>
+      <p>Each hit includes <code>city</code>, <code>center</code> and <code>height</code>. Named landmarks also have <code>id</code> and <code>name</code>. Pass the entire hit back for an ordinary building. Only landmark IDs are suitable for saved links.</p>
+      <h3>Attach a card without a click</h3>
+      <pre><code>const card = map.tiltshift.popover('flatiron', {
+  title: 'Meet at Flatiron',
+  description: 'Fifth Avenue and Broadway',
+  color: '#ff6038'
+})
+card.update({description: 'See you at noon'})</code></pre>
+      <p>Pass a landmark ID, a building hit or coordinates. The default anchor is the roof, or the ground for a coordinate. Override it with <code>altitude</code>. Use <code>occlude: true</code> to hide an obscured anchor or <code>highlight: false</code> to skip the temporary tint.</p>
+      <p>Titles and descriptions are plain text. Pass a trusted <code>HTMLElement</code> as <code>content</code> for live controls. Access the card through <code>card.element</code>. Opening another card, pressing Escape with the map focused or calling <code>card.remove()</code> closes it and releases its tint.</p>
+    </section>
+    <section id="route">
+      <h2>Color a route</h2>
+      <p>Use an array of points or a GeoJSON LineString’s <code>geometry.coordinates</code>. The line follows the ground beneath buildings. Supply a single color or an array of evenly spaced colors.</p>
+      <pre data-recipe="route"></pre>
+      <pre><code>line.update({progress: 0.5, remainingColor: '#8292af'})
+line.update({color: '#146eff', width: 7})</code></pre>
+      <p><code>progress</code> is the fraction of the projected line to color, from 0 to 1. The gradient spans the whole line. Update <code>coordinates</code> to replace the path without creating another overlay.</p>
+      <dl>
+        <dt>color · width · opacity</dt><dd>Defaults to <code>#146eff</code>, 6 px and 1. Width accepts 0.1–256 px.</dd>
+        <dt>casingColor · casingWidth</dt><dd>White edge, 1.5 px on each side. Use 0 to turn it off. Maximum 64 px.</dd>
+        <dt>progress · remainingColor</dt><dd>Defaults to 1 and <code>#899bb5</code>.</dd>
+      </dl>
+      <p>Already using native line layers? Call <code>map.tiltshift.drape(['outline', 'path'])</code> with your own layer IDs in paint order. Use <code>drape([])</code> to clear the manual list. SDK routes and areas keep their own handles.</p>
+    </section>
+    <section id="area">
+      <h2>Shade a neighborhood</h2>
+      <p>Give <code>highlightArea</code> the outline you want to show. This example uses an illustrative boundary near Madison Square Park. Keep the building tint light to preserve the shape of the streets.</p>
+      <pre data-recipe="area"></pre>
+      <p>The SDK closes an open ring for you. To exclude a courtyard or block, use <code>[outerRing, hole]</code>, the same arrangement as GeoJSON Polygon coordinates. A building is tinted if its anchor is inside the outer ring and outside all holes. Detailed survey buildings appear as you zoom in.</p>
+      <dl>
+        <dt>color · opacity</dt><dd>Ground fill defaults to <code>#008d87</code> at 0.18 opacity.</dd>
+        <dt>buildingOpacity</dt><dd>Defaults to 0. Try 0.15–0.35 for a subtle district wash.</dd>
+        <dt>outlineColor · outlineOpacity · outlineWidth</dt><dd>Uses the fill color at 0.82 opacity and 2 px. Width accepts 0–64 px. Set 0 to hide the edge and its halo.</dd>
+      </dl>
+      <p>Update the shape or style with <code>district.update({coordinates, buildingOpacity: 0.2})</code>. Individual building selections take priority over the most recently added district tint.</p>
+    </section>
+    <section id="model">
+      <h2>Change the navigation model</h2>
+      <p>Start close to the road. Add a centered MapLibre marker and bind a taxi to it. Keep using <code>marker.setLngLat</code> and <code>marker.setRotation</code> for new positions and headings.</p>
+      <pre data-full="model"></pre>
+      <p>Change the artwork in place with <code>icon.update({model: 'arrow'})</code>. Use <code>'taxi'</code> to switch back. A custom mesh works through the same property.</p>
+      <h3>Use a Wavefront OBJ</h3>
+      <p>Choose <strong>Open OBJ</strong> in the <a href="/?example=model#code">3D marker example</a> to try your own Y-up model or <a href="/home/sdk/paper-plane.obj" download>download a sample OBJ</a>. Your file stays in the browser and is included in the downloaded HTML. Use <code>await file.text()</code> for a file picker, or load an asset from your app.</p>
+      <pre><code>const response = await fetch('/models/van.obj')
+if (!response.ok) throw new Error('Could not load the van')
+icon.update({
+  model: { obj: await response.text(), color: '#146eff', up: 'y' }
+})</code></pre>
+      <p>Use triangles or convex faces and one color. Y-up models point toward −Z. For Z up and +Y forward, set <code>up: 'z'</code>. Keep files under 2 MiB. Materials, textures and external references are ignored.</p>
+      <h3>Make a paper plane</h3>
+      <pre data-mesh></pre>
+      <p>Use one part per opaque color. Positions are flat triples with +X right, +Y forward and +Z up. Indices describe counterclockwise triangles viewed from outside. Omit indices for three successive vertices per face. Typed arrays are supported. Each part can use <code>emissive: true</code> for lit details.</p>
+      <p>The SDK centers, grounds and scales the whole model uniformly. It accepts up to 20,000 triangles. Zoom out and the road model becomes a location dot.</p>
+      <dl>
+        <dt>size · maxWidth</dt><dd>Navigation defaults to 31 CSS pixels and a 4.4 m maximum road width. Use 16–96 px and a positive width. Street clearance can reduce it.</dd>
+        <dt>kind · follow · showHeading</dt><dd>A model or route follower selects <code>'navigation'</code>. For a location fix use <code>'location'</code> and enable <code>showHeading</code> when available.</dd>
+      </dl>
+      <p>One model binding can be active per map. <code>icon.remove()</code> restores the original marker. <code>marker.remove()</code> removes the pin itself. For moving navigation, see the <a href="/navigation.html?play">drive demo</a>.</p>
+    </section>
+    <section id="fly">
+      <h2>Camera and places</h2>
+      <p>Fly to a landmark with its preferred camera, or use regular <code>map.flyTo</code> and <code>map.jumpTo</code> calls. Durations are milliseconds.</p>
+      <pre data-recipe="fly"></pre>
+      <pre><code>const catalog = await map.tiltshift.ready
+const places = catalog.cities.flatMap(city => city.places)
+console.table(places.map(({id, name}) => ({id, name})))</code></pre>
+      <p>Use <code>map.tiltshift.viewFor('flatiron')</code> to read a framed view. Use <code>show('flatiron', {duration: 0})</code> for an instant jump. The camera respects reduced motion by default.</p>
+    </section>
+    <section id="night">
+      <h2>Light and labels</h2>
+      <pre data-recipe="night"></pre>
+      <p>Choose <code>'day'</code> or <code>'night'</code>. Read <code>getTheme()</code> for the selected theme. To set an initial sun direction, pass <code>sun: [bearing, elevation]</code> to <code>createMap</code>, in degrees.</p>
+      <pre><code>map.tiltshift.setLabels(true)
+map.tiltshift.setLabelOptions({
+  preferredLandmarks: ['flatiron', 'empire-state']
+})</code></pre>
+    </section>
+    <section id="libre">
+      <h2>Pin a marker above the street</h2>
+      <p>Give a regular marker an altitude in metres. With the default occlusion, it hides behind other buildings. Set <code>occlude: false</code> to keep it visible.</p>
+      <pre data-recipe="libre"></pre>
+      <p><code>detach()</code> releases the height adjustment. For your own UI, <code>map.tiltshift.project([lng, lat], altitude)</code> returns canvas coordinates in CSS pixels.</p>
+    </section>
+    <section id="lifecycle">
+      <h2>Readiness and cleanup</h2>
+      <p>After <code>await createMap(...)</code> you can add sources, overlays and controls. The 3D tiles stream in as you navigate. For a screenshot, wait for the city and any other MapLibre layers.</p>
+      <pre><code>const stats = await map.tiltshift.whenIdle()
+if (!map.loaded()) await map.once('idle')
+console.log(stats.activeTiles, stats.errors)</code></pre>
+      <p>Call <code>update(patch)</code> to change a handle. Omitted properties are preserved. Call <code>remove()</code> on each handle you no longer need. If you mounted the map in a component, release it with <code>map.remove()</code> on unmount, including when initialization resolves after unmount.</p>
+    </section>
+    <section id="hosting">
+      <h2>Host the files</h2>
+      <p>Serve the complete <code>tiles/</code> directory over HTTP or HTTPS. The root must expose <code>catalog.json</code> and each city folder. Preserve the names of all binary files. For a separate origin, allow cross-origin reads. Keep display credits and the <a href="/home/license/">source notices</a> with your app.</p>
+      <p>The SDK includes its decoder worker. Place <code>dist/mesh.bin</code> beside the emitted SDK module for WebAssembly acceleration. The TypeScript decoder also works on its own. If your content policy restricts blob workers, serve <code>dist/worker.js</code> on your origin and pass its URL as <code>workerURL</code>. Configure the MapLibre worker separately.</p>
+      <p>If your bundler moves MapLibre into an app chunk, copy <code>maplibre-gl-worker.mjs</code> and <code>maplibre-gl-shared.mjs</code> from <code>node_modules/maplibre-gl/dist/</code> beside the chunk. For a different path, set it before creating the map.</p>
+      <pre><code>import { setWorkerUrl } from 'maplibre-gl'
+setWorkerUrl('/assets/maplibre-gl-worker.mjs')</code></pre>
+      <p>For a build without a bundler, use the downloaded HTML as a starting point. It includes the WebGL renderer and uses the TypeScript decoder. A self-hosted build can also use <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/docs/webgpu.md">experimental WebGPU</a>.</p>
+    </section>
+    <section id="trouble">
+      <h2>Troubleshooting</h2>
+      <details open><summary>The map is blank</summary><p>Check that the container has a nonzero height, the stylesheet loaded, WebGL 2 is available and the tile root returns JSON. Catch the <code>createMap</code> rejection and pass <code>onError: console.error</code> for later city errors.</p></details>
+      <details><summary>The map moved, but there are no buildings</summary><p>Start at <code>place: 'flatiron'</code> without a conflicting center. Detailed city coverage is available in New York, Boston and San Francisco. Check the network panel for blocked tile or worker requests.</p></details>
+      <details><summary>The route disappears behind a tower</summary><p>That section runs along the ground. Lower the pitch or change the bearing to show more of the street. Use a normal MapLibre layer above the 3D city for an always-visible line.</p></details>
+      <details><summary>I see a dot instead of my vehicle</summary><p>Use a centered marker on a visible road and zoom to street level. Check that the route heading is in degrees clockwise from north and that <code>maxWidth</code> leaves enough room.</p></details>
+      <details><summary>My worker cannot load</summary><p>Check the worker URL and content policy. The default decoder requires blob workers. WebAssembly compilation may need <code>'wasm-unsafe-eval'</code>. If WebAssembly is unavailable, the decoder falls back to TypeScript.</p></details>
+      <p><a href="/#code">Back to the live examples →</a></p>
+    </section>
+  </main>
+</div>
+<div id="announcement" class="sr" aria-live="polite"></div>
+<script type="module" src="/home/sdk/guide.js"></script>
+</body>
+</html>

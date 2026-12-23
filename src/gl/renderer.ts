@@ -61,6 +61,8 @@ let serial=0;
 export class Batch implements Scene.Batch {
   readonly id=++serial;
   readonly vao: WebGLVertexArrayObject;
+  readonly vertexCount:number;
+  colors?:WebGLBuffer;
   readonly count: number;
   readonly paneIndices: number;
   readonly bytes:number;
@@ -81,6 +83,7 @@ export class Batch implements Scene.Batch {
   private ibo:WebGLBuffer;
   constructor(private gl:GL,mesh:Geometry) {
     this.groundIndices=mesh.groundIndices;
+    this.vertexCount=mesh.vertices.byteLength/(mesh.compact?16:STRIDE);
     this.vao=gl.createVertexArray()!;
     gl.bindVertexArray(this.vao);
     this.vbo=gl.createBuffer()!;
@@ -93,7 +96,7 @@ export class Batch implements Scene.Batch {
     attr(0,3,gl.FLOAT,false,0);
     if (mesh.compact) attr(2,4,gl.UNSIGNED_BYTE,false,12);
     else {
-      attr(1,3,gl.BYTE,true,12);
+      attr(1,4,gl.BYTE,true,12);
       attr(2,4,gl.UNSIGNED_BYTE,false,16);
       attr(3,2,gl.FLOAT,false,20);
       attr(4,2,gl.UNSIGNED_SHORT,false,28);
@@ -111,7 +114,7 @@ export class Batch implements Scene.Batch {
     this.water=mesh.water;
     this.bytes+=mesh.water?.byteLength??0;
     this.field=mesh.field;
-    this.bytes+=mesh.field?.values.byteLength??0;
+    this.bytes+=(mesh.field?.values.byteLength??0)+(mesh.field?.owners?.byteLength??0)+(mesh.field?.spans?.byteLength??0);
     gl.bindVertexArray(null);
     if(mesh.wires){
       this.cables=new Cables(gl,mesh.wires);
@@ -120,8 +123,28 @@ export class Batch implements Scene.Batch {
     this.instances=mesh.instances;
     for(const data of this.instances)this.bytes+=data.byteLength;
   }
+  tint(data?:Uint8Array<ArrayBuffer>){
+    if(!data&&!this.colors)return;
+    const {gl}=this;
+    gl.bindVertexArray(this.vao);
+    if(data){
+      this.colors??=gl.createBuffer()!;
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.colors);
+      gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(7);
+      gl.vertexAttribPointer(7,4,gl.UNSIGNED_BYTE,true,4,0);
+    }else{
+      // Disabled attributes can still hold a reference to a deleted buffer.
+      gl.disableVertexAttribArray(7);
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.vbo);
+      gl.vertexAttribPointer(7,4,gl.UNSIGNED_BYTE,true,STRIDE,0);
+      gl.deleteBuffer(this.colors!);this.colors=undefined;
+    }
+    gl.bindVertexArray(null);
+  }
   destroy() {
     const gl=this.gl;
+    if(this.colors)gl.deleteBuffer(this.colors);
     gl.deleteVertexArray(this.vao);
     gl.deleteBuffer(this.vbo);gl.deleteBuffer(this.ibo);
     this.cables?.destroy();
@@ -250,7 +273,7 @@ export class Renderer implements Scene.Engine {
   private multi:WEBGL_multi_draw|null;
   private history:DetailHistory;
   private settled?:{
-    camera:Camera;time:number;night:number;azimuth:number;altitude:number;
+    camera:Camera;paintRevision?:number;time:number;night:number;azimuth:number;altitude:number;
     near:WebGLTexture;far:WebGLTexture;pages?:Uint8Array;ids:number[];
   };
   get refining(){return this.history.active||this.shadowClock.late;}
@@ -338,6 +361,7 @@ export class Renderer implements Scene.Engine {
         ranges.select(batch.clusters!,planes,batch.width,this.multi?0:1800);
         if(!ranges.length)continue;
       }
+      if(batch.colors&&!shadow)gl.uniform1i(loc.tinted,1);
       if(batch.cover)gl.uniform1i(loc.pageLevel,batch.cover.level);
       if(batch.offset)gl.uniform3fv(loc.offset,batch.offset);
       gl.bindVertexArray(batch.vao);
@@ -348,6 +372,7 @@ export class Renderer implements Scene.Engine {
         gl.drawElements(gl.TRIANGLES,batch.count,batch.element,0);
         this.calls++;this.triangles+=batch.count/3;
       }
+      if(batch.colors&&!shadow)gl.uniform1i(loc.tinted,0);
       if(batch.cover)gl.uniform1i(loc.pageLevel,-1);
       if(batch.offset)gl.uniform3f(loc.offset,0,0,0);
     }
@@ -372,10 +397,12 @@ export class Renderer implements Scene.Engine {
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
       gl.depthMask(false);
       for(const batch of items)if(batch.paneIndices){
+        if(batch.colors)gl.uniform1i(loc.tinted,1);
         if(batch.offset)gl.uniform3fv(loc.offset,batch.offset);
         gl.bindVertexArray(batch.vao);
         gl.drawElements(gl.TRIANGLES,batch.paneIndices,batch.element,batch.count*batch.width);
         if(batch.offset)gl.uniform3f(loc.offset,0,0,0);
+        if(batch.colors)gl.uniform1i(loc.tinted,0);
         this.calls++;this.triangles+=batch.paneIndices/3;
       }
       gl.depthMask(true);
@@ -446,7 +473,7 @@ export class Renderer implements Scene.Engine {
     // Keep colour, depth and lights resident while late detail blends in.
     // Don't resubmit the city for every step of the same transition.
     const cache=this.settled;
-    if(cache?.camera===c&&this.target?.w===w&&this.target.h===h&&
+    if(cache?.camera===c&&cache.paintRevision===frame.paintRevision&&this.target?.w===w&&this.target.h===h&&
        cache.night===night&&cache.time===frame.time&&cache.azimuth===azimuth&&cache.altitude===altitude&&
        cache.ids.length===batches.length&&batches.every((b,i)=>cache.ids[i]===b.id)&&
        cache.pages===batches.find(b=>b.cover)?.cover?.data) {
@@ -614,7 +641,7 @@ export class Renderer implements Scene.Engine {
         gl.viewport(0,0,w,h);
         this.calls+=5;
       }
-      if(!this.shadowClock.late)this.settled={camera:c,time:frame.time,night,azimuth,altitude,near,far,
+      if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,time:frame.time,night,azimuth,altitude,near,far,
         pages:batches.find(b=>b.cover)?.cover?.data,ids:batches.map(b=>b.id)};
       this.present(frame,post,near,far);
     }

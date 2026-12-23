@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,readdirSync,statSync} from 'node:fs';
 import http from 'node:http';
 import {chromium,firefox,webkit} from 'playwright';
+import {packer} from '../../scripts/pack.mjs';
 import {bytes,source} from '../modules.mjs';
 import {Kernel,binary,city,decodeModel,decodeOverview,narrow,typescript} from './compare.mjs';
 
@@ -22,6 +23,13 @@ for(const [i,job] of jobs.entries()) {
   if(!job.masks)narrow(mesh);
   job.id=i+1;
   job.want=[mesh.vertices,mesh.indices,mesh.clusters,mesh.water,mesh.field?.values,mesh.wires,...mesh.instances].map(digest);
+}
+// The same tiles once more, packed. Without the module the worker asks for
+// the plain copy.
+const pack=await packer(),packed=new Map();
+for(const job of jobs.filter(j=>j.masks)) {
+  packed.set('/'+root+job.path+'.packed',pack(readFileSync(root+job.path)));
+  jobs.push({...job,id:jobs.length+1,path:job.path+'.packed',packed:true});
 }
 function digest(a) {
   return a&&createHash('sha256').update(a instanceof ArrayBuffer?new Uint8Array(a):new Uint8Array(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
@@ -47,6 +55,7 @@ const server=http.createServer((req,res)=>{
   if(url.pathname==='/worker.js')res.end(readFileSync('dist/worker.js'));
   else if(url.pathname==='/mesh.bin'){asked.push(req.url);res.end(readFileSync('dist/mesh.bin'));}
   else if(url.pathname==='/bad.bkt')res.end(bad);
+  else if(packed.has(url.pathname))res.end(packed.get(url.pathname));
   else if(url.pathname.startsWith('/tiles/')&&jobs.some(j=>url.pathname==='/'+root+j.path))res.end(readFileSync('.'+url.pathname));
   else {res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Decoder</title>');}
 });
@@ -66,7 +75,7 @@ async function run({jobs,terrain,ways,root,rounds}) {
   const worker=new Worker(URL.createObjectURL(new Blob([watch,code],{type:'text/javascript'})));
   let compiled,wake,fail,settle,count={built:0,traps:0};
   const settled=new Promise(done=>settle=done);
-  worker.onmessage=({data})=>{if('compiled' in data){compiled=data.compiled;settle();}else if('built' in data)count=data;else wake(data);};
+  worker.onmessage=({data})=>{if('compiled' in data){compiled=data.compiled;settle();}else if('built' in data)count=data;else if(!data.ready)wake(data);};
   worker.onerror=e=>fail(Error(e.message));
   if(terrain.detail)terrain.detail.offsets=new Map(terrain.detail.offsets.map(([k,v])=>[k,Int16Array.from(v)]));
   worker.postMessage({grid:{...terrain,values:Int16Array.from(terrain.values)},ways});
@@ -79,7 +88,7 @@ async function run({jobs,terrain,ways,root,rounds}) {
   worker.postMessage({code:new URL('/mesh.bin',location.href).href});
   await settled;
   await new Promise(done=>setTimeout(done,50));
-  for(const {path,...job} of jobs) {
+  for(const {path,packed,...job} of jobs) {
     const data=await (await fetch('/'+root+path)).arrayBuffer(),times=[];
     let mesh;
     for(let k=0;k<rounds;k++) {
@@ -87,8 +96,10 @@ async function run({jobs,terrain,ways,root,rounds}) {
       const reply=await send({...job,data:copy});
       times.push(performance.now()-start);
       if(reply.error)throw Error(path+' '+reply.error);
+      if(!!reply.plain!==!!(packed&&!compiled))throw Error(path+' '+(reply.plain?'asked for a plain copy':'was unpacked without the module'));
       mesh=reply.mesh;
     }
+    if(!mesh){results.push({ms:0});continue;}
     const got=[mesh.vertices,mesh.indices,mesh.clusters,mesh.water,mesh.field?.values,mesh.wires,...mesh.instances];
     results.push({got:await Promise.all(got.map(hex)),ms:times.sort((a,b)=>a-b)[times.length>>1]});
   }
@@ -106,7 +117,7 @@ try {
     const page=await browser.newPage();
     await page.goto(`http://127.0.0.1:${server.address().port}/${policy}`);
     const {compiled,results,early,regular,after,errors}=await page.evaluate(run,{jobs:jobs.map(({want,...job})=>job),terrain:plain,ways:[...ways],root,rounds});
-    const off=jobs.filter((job,i)=>job.want.some((w,k)=>(w??null)!==(results[i].got[k]??null))).map(j=>j.path);
+    const off=jobs.filter((job,i)=>results[i].got&&job.want.some((w,k)=>(w??null)!==(results[i].got[k]??null))).map(j=>j.path);
     const total=results.reduce((sum,r)=>sum+r.ms,0);
     console.log(`${family} ${policy}: WebAssembly ${compiled}, ${jobs.length-off.length} of ${jobs.length} files identical to Node, ${total.toFixed(1)} ms`);
     // The fallback uses the engine's own Math.hypot, which may round differently.

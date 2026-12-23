@@ -1,7 +1,8 @@
 // Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.
 export interface Shading {uniforms:Record<string,string>;code:string}
 
-export const surface:Shading={uniforms:{"transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
+export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
+var<private> tinted:bool;
 var<private> transform:mat4x4f;
 var<private> instanced:bool;
 var<private> viewRight:vec3f;
@@ -28,20 +29,23 @@ var<private> soft:i32;
 var<private> texel:f32;
 var<private> time:f32;
 var<private> position:vec3f;
-var<private> normal:vec3f;
+var<private> normal:vec4f;
 var<private> properties:vec4f;
 var<private> uv:vec2f;
 var<private> metric:vec2f;
 var<private> instance:vec4f;
 var<private> orientation:vec3f;
+var<private> accent:vec4f;
+var<private> highlight:vec4f;
 var<private> P:vec3f;
 var<private> N:vec3f;
 var<private> UV:vec4f;
 var<private> M:vec4f;
 var<private> color:vec4f;
 fn vertex_main(){
+  highlight=select(vec4f(0.),accent,tinted && normal.w == 0.);
   P=position + offset;
-  N=normal;
+  N=normal.xyz;
   M=properties;
   UV=vec4f(uv,metric / 16.);
   if(M.x >= 128.){
@@ -904,6 +908,13 @@ fn fragment_main(){
     c=mix(c,image * vec3f(.85,.925,1.),reflectance * (.49 - .12 * night));
   }
   c+=dusk * (vec3f(.246,.081,.009) * lit * (1. - shadow) + vec3f(.01,.0,.05));
+  if(highlight.a > 0. && k >= 32 &&  ! water){
+    var luma:f32=dot(c,vec3f(.2126,.7152,.0722));
+    var edgeLight:f32=pow(1. - min(1.,abs(dot(v,n))),3.);
+    var coat:vec3f=highlight.rgb * (.53 + .52 * luma + .22 * lit * (1. - shadow) + .11 * night);
+    coat+=c * .12 + vec3f(.12 * edgeLight) + emissive * night * .24;
+    c=mix(c,coat,highlight.a);
+  }
   var range:f32=distance(eye,P);
   var mist:f32=smoothstep(haze.x,haze.y,range) * (.712 - .118 * night);
   mist=mix(mist,1.,smoothstep(haze.y * 1.13,haze.y * 2.71 + 388.,range));
@@ -1205,6 +1216,10 @@ fn vertex_main(){
   world=base + mix(p,ball,bead) * scale.x;
   finish=material;
   forward=mix(position.y,dot(heading * disk.xy,tilt.xy) * disk.z * .5,bead);
+  if(material >= 3.){
+    plane=disk.xy;
+    forward=disk.z;
+  }
   var clip:vec4f=camera * vec4f(world,1.);
   clipPosition=vec4f((clip.xy - crop.xy * clip.w) / crop.zw,clip.zw);
 }
@@ -1242,6 +1257,18 @@ fn fragment_main(){
     return;
   }
   var N:vec3f=normalize(n);var V:vec3f=normalize(eye - world);
+  if(finish >= 3.){
+    if(dot(N,V) < 0.){
+      N= - N;
+    }
+    var paint:vec3f=vec3f(plane,forward);
+    var lightness:f32=.62 + .24 * N.z + .31 * key * max(0.,dot(N,sun)) + .06 * night;
+    var shine:f32=pow(max(0.,dot(N,normalize(V + sun))),22.);
+    var edge:f32=pow(1. - max(0.,dot(N,V)),3.);
+    var lit:vec3f=paint * lightness + vec3f(.78,.9,1.) * (.09 * edge + .32 * shine * key);
+    color=vec4f(select(lit,paint,finish > 3.5),1.);
+    return;
+  }
   var sky:f32=.5 + .5 * N.z;
   var fresnel:f32=pow(1. - max(0.,dot(N,V)),3.);
   var diffuse:f32=max(0.,dot(N,sun));

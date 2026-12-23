@@ -13,13 +13,17 @@ import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
 export {TiltshiftLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
 export type {PositionBinding,MarkerOptions as PositionMarkerOptions} from './layer';
+export type {NavigationModel,NavigationPart,NavigationOBJ} from './gl/pointer/vehicle';
+export type {PolylineOptions,Polyline,AreaOptions,Area,Path,Boundary} from './overlays/ground';
+export type {Building,BuildingTarget,HighlightOptions,Highlight} from './overlays/buildings';
+export type {Popover,PopoverOptions,PopoverTarget} from './overlays/popover';
 export type {WorldSource};
 export {RouteCamera,type RouteFrame,type FollowFrame} from './camera/route';
 export {RouteFollower,type FollowOptions,type FollowMode} from './camera/follower';
 export type {AnchorOptions} from './anchors';
 export type {RouteFix} from './camera/motion';
 export type {Catalog,Region,Place} from './catalog';
-export type {Landmark,View,Theme,Stats,LngLat,Point,Quality,Sun} from './types';
+export type {LabelArea,LabelCategory,LabelNavigation,LabelOptions,LabelPoint,Landmark,View,Theme,Stats,LngLat,Point,Quality,Sun} from './types';
 
 export interface Options extends MapOptions, LayerOptions {
   /** A preferred start city. Pan, zoom or fly anywhere after initialization. */
@@ -50,7 +54,7 @@ export async function createMap(options:Options):Promise<Map>;
  * and hands over the data of its city. */
 export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T}):Promise<Map>;
 export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T}):Promise<Map>{
-  const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme='day',catalog,id,onError,
+  const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme='day',catalog,id,onError,
     world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const [directory,device]=await Promise.all([catalog??loadCatalog(tiles),
     renderer==='webgpu'?(HostMap as DeviceSource).requestWebGPUDevice?.():undefined]);
@@ -73,7 +77,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   const map=(preview?preview.around(make):make()) as Map;
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
-  const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,
+  const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,
     id,catalog:directory,onError});
   layer.preview=preview;
   Object.defineProperty(map,'tiltshift',{value:layer});

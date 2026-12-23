@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "san-francisco/conservatory-of-flowers",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Conservatory of Flowers. DataSF footprint and mask. Estimated height reference 17 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Central dome and glazed wings are approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 1536 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-8_-1/109",
+      "use": "Building location, orientation, survey shell and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -3897.20, -374.52 m, radius 100 m",
+      "use": "Height and silhouette estimates from local returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Conservatory_of_Flowers",
+      "use": "Identity and architectural context of Conservatory of Flowers."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 4357000, 4358000, 4356000, 2430000",
+      "use": "Cross-check nearby street names and block frontage against the selected building.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    }
+  ]
+}

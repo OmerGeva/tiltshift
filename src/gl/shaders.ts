@@ -6,12 +6,15 @@ import { facades } from './facades';
 export const vertex = `#version 300 es
 precision highp float;
 layout(location=0) in vec3 position;
-layout(location=1) in vec3 normal;
+layout(location=1) in vec4 normal;
 layout(location=2) in vec4 properties;
 layout(location=3) in vec2 uv;
 layout(location=4) in vec2 metric;
 layout(location=5) in vec4 instance;
 layout(location=6) in vec3 orientation;
+layout(location=7) in vec4 accent;
+uniform bool tinted;
+flat out vec4 highlight;
 uniform mat4 transform;
 uniform bool instanced;
 uniform vec3 viewRight;
@@ -24,7 +27,8 @@ flat out vec4 M;
 // Two programs share the seams of the city.
 invariant gl_Position;
 void main(){
-  P=position+offset; N=normal; M=properties; UV=vec4(uv,metric/16.);
+  highlight=tinted&&normal.w==0.?accent:vec4(0.);
+  P=position+offset; N=normal.xyz; M=properties; UV=vec4(uv,metric/16.);
   if(M.x>=128.) {
     M.x-=128.; UV=vec4(0.);
     N=vec3(0.,0.,1.);
@@ -145,6 +149,7 @@ in vec3 P;
 in vec3 N;
 in vec4 UV;
 flat in vec4 M;
+flat in vec4 highlight;
 out vec4 color;
 uniform vec3 eye;
 uniform vec3 sun;
@@ -677,6 +682,15 @@ void main() {
     c=mix(c,image*vec3(.85,.925,1.),reflectance*(.49-.12*night));
   }
   c+=dusk*(vec3(.246,.081,.009)*lit*(1.-shadow)+vec3(.01,.0,.05));
+  // Recolor the material before fog and antialiasing. Keep the light
+  // across a facade, the windows at night and a fine rim at grazing angles.
+  if(highlight.a>0.&&k>=32&&!water){
+    float luma=dot(c,vec3(.2126,.7152,.0722));
+    float edgeLight=pow(1.-min(1.,abs(dot(v,n))),3.);
+    vec3 coat=highlight.rgb*(.53+.52*luma+.22*lit*(1.-shadow)+.11*night);
+    coat+=c*.12+vec3(.12*edgeLight)+emissive*night*.24;
+    c=mix(c,coat,highlight.a);
+  }
   float range=distance(eye,P);
   float mist=smoothstep(haze.x,haze.y,range)*(.712-.118*night);
   mist=mix(mist,1.,smoothstep(haze.y*1.13,haze.y*2.71+388.,range));

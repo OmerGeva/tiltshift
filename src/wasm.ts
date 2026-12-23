@@ -6,6 +6,7 @@ import type {Mask,Vec3} from './types';
 // buffer is copied out of linear memory once, ready to transfer.
 interface Exports {
   memory:WebAssembly.Memory;
+  output_words():number;
   setup(bytes:number):number;
   start(at:number):void;
   reserve(bytes:number):number;
@@ -79,6 +80,9 @@ export class Kernel {
   private open() {
     const instance=new WebAssembly.Instance(this.module);
     const wasm=instance.exports as unknown as Exports;
+    // A cached, older decoder cannot supply the survey selection table.
+    // Fall back to TypeScript rather than interpreting memory past its output.
+    if(wasm.output_words?.()!==48)throw Error('Incompatible tile decoder');
     this.upload(wasm);
     return this.exports=wasm;
   }
@@ -149,7 +153,7 @@ export class Kernel {
     }
   }
   private read(buffer:ArrayBuffer,out:number):Geometry {
-    const f=new Float64Array(buffer,out,4),u=new Uint32Array(buffer,out,44);
+    const f=new Float64Array(buffer,out,4),u=new Uint32Array(buffer,out,48);
     const floats=(i:number,width:number)=>new Float32Array(buffer.slice(u[i],u[i]+4*width*u[i+1]));
     const compact=!!u[40];
     const indices=buffer.slice(u[13],u[13]+u[14]*u[15]);
@@ -168,6 +172,10 @@ export class Kernel {
         values:new Uint16Array(buffer.slice(u[10],u[10]+2*u[8]*u[9]))}:undefined,
       instances:Array.from({length:u[37]?8:7},(_,i)=>floats(22+2*i,7)),labels,buildings:u[38],
     };
+    if(mesh.field&&u[45]&&u[47]){
+      mesh.field.owners=new Uint16Array(buffer.slice(u[44],u[44]+2*u[45]));
+      mesh.field.spans=floats(46,6);
+    }
     if(u[17])mesh.clusters=floats(16,8);
     if(u[41])mesh.groundIndices=u[41];
     if(u[43])mesh.wires=floats(42,1);

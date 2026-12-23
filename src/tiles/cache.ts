@@ -22,6 +22,10 @@ export class CompressedCache {
       if(this.bytes<=this.limit)break;
     }
   }
+  forget(key:string){
+    this.bytes-=this.entries.get(key)?.byteLength??0;
+    this.entries.delete(key);
+  }
   copy(key:string){
     const data=this.entries.get(key);
     if(!data)return;

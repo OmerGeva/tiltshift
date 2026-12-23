@@ -10,9 +10,9 @@ Work from the root of a Tiltshift checkout. A contribution lives in **one folder
 A request for a new model means the whole job, through to the live site, unless the user asks to stop earlier. It covers the merge and the release, so do not ask again. Stop and ask only if a check fails in a way you cannot fix, the rights are unclear, or the work grew beyond the request.
 
 1. **Model** · the sections below. Ends with one checked object folder.
-2. **Merge** · a pull request with that folder alone. Merge it yourself once its check passes.
-3. **Release** · automatic. The merge uploads the tiles, adds the model to [the buildings page](https://tiltshiftmaps.com/home/license/) and deploys the site. **Merging makes a model public.**
-4. **Confirm** · open the live link and look.
+2. **Release** · `npm run release`. One command uploads the tiles, adds the model to [the buildings page](https://tiltshiftmaps.com/home/license/), merges the pull request, deploys the site and checks the live result. It should take under 3 minutes. **It makes the model public.**
+
+You do this yourself, here. No GitHub workflow builds or publishes models.
 
 ## Start in a sandbox or fresh clone
 
@@ -20,7 +20,14 @@ A request for a new model means the whole job, through to the live site, unless 
 npm run setup
 ```
 
-This installs everything and downloads the current tiles (about 214 MB). It needs Node 22.16 or later and Python 3.13 or `uv`. The only access you need is GitHub, with permission to push a branch and merge. The storage and deploy keys stay in GitHub Actions. Never ask for them or copy them into a sandbox.
+This installs everything and downloads the current tiles (about 214 MB). Run it in the background while you research the site. It needs Node 22.16 or later and Python 3.13 or `uv`.
+
+Modelling needs no key. A release needs two things in the environment:
+
+- **GitHub:** `gh` signed in, or `GH_TOKEN`, with permission to push a branch and merge
+- **Cloudflare:** `CLOUDFLARE_API_TOKEN`. See [the keys](references/publish.md#the-keys)
+
+If one is missing, finish and push the model, then tell the user which one to add. Never ask for a key in chat.
 
 In a disposable clone, skip the worktree and use a plain branch named `ts/object/CITY/ID/model`. If the sandbox sets its own branch name, keep it and run `npm run work -- check object/CITY/ID` for the ownership check. If it blocks the browser download, set `CHANNEL=chrome` to use an installed Chrome.
 
@@ -80,11 +87,11 @@ npm run model -- preview CITY ID
 
 `check` reports compressed bytes and triangles. It warns above 20,000 triangles up close, 4,000 at a distance or 17,000 compressed bytes. Stay under, or say why in `description`. `shots` uses the installed Playwright browser. Inspect the four PNGs in `.cache/models/CITY/ID/shots/`. The preview runs on its own loopback port. Rerun `check` and reload after changes. Check lit windows, nearby occlusion, placement, detail transitions and any motion. Stop the temporary server after use unless the user wants it left up.
 
-On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, `tiles.json`, generated previews and downloaded references stay out of an object-only change. The [release](references/publish.md) updates them after the merge. If the skill was installed globally, use `docs/objects.md` in the active checkout.
+On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, `tiles.json`, generated previews and downloaded references stay out of an object-only change. `npm run release` updates them. If the skill was installed globally, use `docs/objects.md` in the active checkout.
 
-## Merge and go live
+## Release
 
-Follow [publishing](references/publish.md). Look at the screenshots before you merge, since nothing after that waits for a person.
+Look at the four screenshots, commit the object folder, then run `npm run release`. Nothing after that waits for a person. See [publishing](references/publish.md) for what it does and what to do when it stops.
 
 ## Verify a shared preview
 

@@ -71,9 +71,12 @@ Use `update(metres, {speed})` to seek, reset the fix clock, move backwards, or r
 
 - `RouteCamera` is the geometry only. Use `distanceAt(index)` for an original vertex, `pointAt` and `bearingAt` for the arrow, and `viewAt` or `overview` for a camera pose. Input coordinates should trace the road. Consecutive duplicate points are fine.
 - `RouteFollower` looks further ahead at speed. It opens up a bend before the car turns and leaves space for the exit. At arrival the car moves towards the centre. It emits `modechange` on entry into `follow`, `free` or `overview`. A drag or scroll releases the camera. Keep sending progress in every mode. Recentring tracks the moving car during the transition. When the car is on screen, the camera levels out before rotating and keeps the car on a direct screen path. `overview({duration: 0})` skips the flight. Read `transitioning` while a flight is in progress.
+- For a colored route, call `const line = map.tiltshift.addPolyline(coordinates, {color: ['#00a3ff', '#603cff', '#ff2368']})`. Advance it with `line.update({progress: 0.65})`. See [lines and neighborhoods](web-sdk.md#draw-routes-and-neighborhoods) for styling and cleanup.
 - Add the usual GeoJSON source and line layers to MapLibre. Pass their IDs in paint order to `map.tiltshift.drape(['rim', 'edge', 'path'])` to place them below buildings. See [the replay](../../site/navigation.js) for line progress, themes and a complete example.
 
 ## Position and width
+
+Pass `model: 'taxi'` when binding a navigation marker, or call `shape.update({model: 'taxi'})` to swap the arrow in place. See the [custom triangle mesh example](web-sdk.md#change-the-navigation-model) for axes, winding, colors and limits.
 
 A map supports one active position model and any number of regular `map.tiltshift.anchor(marker)` pins. The 3D arrow borrows the city's light and depth. Its short rounded outline fits both a maximum width in metres and a maximum size in CSS pixels (31 by default). Choose a safe maximum for the vehicle at the centre of your route. It defaults to 4.4 m. Call `shape.update({maxWidth})` when the provider reports a different limit.
 

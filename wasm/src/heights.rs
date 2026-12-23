@@ -13,10 +13,11 @@ pub struct Field<'a> {
     pub width: usize,
     pub height: usize,
     pub values: &'a [u16],
+    pub owners: &'a [u16],
 }
 
 /// `spacing` is the least size of a cell.
-pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], spacing: f64) -> Option<Field<'a>> {
+pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], spacing: f64, spans: &[[f32; 6]]) -> Option<Field<'a>> {
     let (mut lo, mut hi) = (f32x4_splat(f32::INFINITY), f32x4_splat(f32::NEG_INFINITY));
     for i in 0..m.count() {
         if matches!(m.kind(i), 0..32 | 111) { continue; }
@@ -33,6 +34,9 @@ pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], spacing: f64) 
     let height = 1 + floor((t - y) / step) as usize;
     let values = arena.slice::<u16>(width * height);
     values.fill(0);
+    let owners = arena.slice::<u16>(if spans.is_empty() { 0 } else { values.len() });
+    owners.fill(0);
+    let mut record = 0;
     let (corner, spacing) = (f64x2(x, y), f64x2_splat(step));
     for &t in tris {
         if m.kind(t[0]) < 32 { continue; }
@@ -47,6 +51,8 @@ pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], spacing: f64) 
         let (u, v, p, q) = (bx - ax, by - ay, cx - ax, cy - ay);
         let area = u * q - v * p;
         if area.abs() < 1e-5 { continue; }
+        while record < spans.len() && t[0] >= spans[record][5] as u32 { record += 1; }
+        let owner = if record < spans.len() && t[0] >= spans[record][4] as u32 { record as u16 + 1 } else { 0 };
         let (x0, x1) = (ceil(min(min(ax, bx), cx)) as i32, floor(max(max(ax, bx), cx)) as i32);
         let (y0, y1) = (ceil(min(min(ay, by), cy)) as i32, floor(max(max(ay, by), cy)) as i32);
         if x0 > x1 || y0 > y1 { continue; }
@@ -77,10 +83,14 @@ pub fn heights<'a>(arena: &'a Arena, m: &Mesh, tris: &[[u32; 3]], spacing: f64) 
                 for (n, cell) in pair.iter_mut().enumerate() {
                     if hits >> n & 1 == 0 { continue; }
                     // A typed array stores the low bits of an integer.
-                    *cell = max(*cell as f64, round(z[n] * 10.0)) as i64 as u16;
+                    let level = round(z[n] * 10.0);
+                    if level > *cell as f64 {
+                        *cell = level as i64 as u16;
+                        if !owners.is_empty() { owners[j as usize * width + x0 as usize + 2 * k + n] = owner; }
+                    }
                 }
             }
         }
     }
-    Some(Field { x, y, step, top, width, height, values })
+    Some(Field { x, y, step, top, width, height, values, owners })
 }

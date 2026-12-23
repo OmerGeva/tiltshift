@@ -1,4 +1,5 @@
-import {routeLayers,cursor,camera,junction,length,at,drawPlan} from './navigation.js'
+import {routeLayers,cursor,camera,junction,length,at,drawPlan,guidance} from './navigation.js'
+import {labelAreas} from './ui/label-areas.js'
 
 const p=new URLSearchParams(location.search)
 const $=id=>document.getElementById(id)
@@ -96,14 +97,15 @@ if(!film){
 }
 async function start(){
   const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('tiltshift'),import('maplibre-gl')])
+  const before=junction-position>1
   const map=window.map=await createMap({container:'map',renderer:p.get('renderer')||undefined,tiles:'/tiles/',quality:film?'high':'auto',
-    theme:night?'night':'day',labels:false,world:film||p.has('local')?false:undefined,interactive:!film,
+    theme:night?'night':'day',labels:!film,labelOptions:film?undefined:guidance(before),world:film||p.has('local')?false:undefined,interactive:!film,
     ...camera.viewAt(position,{...options,width:innerWidth,height:innerHeight}),
     attributionControl:{customAttribution:'<a href="https://data.cityofnewyork.us/">NYC Open Data</a>'}})
   routeLayers(map)
   const driver=new RouteFollower(map,camera,options).update(position)
   cursor(map,driver,Marker)
-  return {map,driver}
+  return {map,driver,before}
 }
 await start().then(replay,error=>{
   if(film)throw error
@@ -111,7 +113,14 @@ await start().then(replay,error=>{
   console.warn('Could not start the 3D map',error)
 })
 
-async function replay({map,driver}){
+async function replay({map,driver,before}){
+  // Rebuild the street anchors on a new instruction, never on a GPS tick.
+  const policy=()=>map.tiltshift.setLabelOptions({...guidance(before),safeAreas:controls.areas})
+  const controls=film?undefined:labelAreas($('map'),'section,.back,nav,#recenter,.maplibregl-ctrl-attrib',policy)
+  if(controls){
+    policy()
+    map.once('remove',controls.remove)
+  }
   let frame,timer,lastTime,progress=-1,restoring=false
   let autoplay=p.has('play')
   // Safari can discard the GL context while the page is in the background.
@@ -135,6 +144,10 @@ async function replay({map,driver}){
     slider.style.setProperty('--progress',fraction*100+'%')
     slider.setAttribute('aria-valuetext',Math.round(position)+' of '+Math.round(length)+' metres')
     instruction()
+    if(controls&&before!==(junction-position>1)){
+      before=!before
+      policy()
+    }
     if(!restoring&&(Math.abs(progress-fraction)>.0018||arrived||!fraction)){
       progress=fraction
       map.setPaintProperty('path','line-gradient',['step',['line-progress'],

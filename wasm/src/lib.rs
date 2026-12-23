@@ -6,23 +6,31 @@
 #![no_std]
 #![deny(unsafe_op_in_unsafe_fn)]
 
+extern crate alloc;
+
 mod arena;
 mod cluster;
 mod earcut;
 mod fixtures;
 mod heights;
+mod lattice;
 mod math;
 mod mesh;
 mod model;
 mod overview;
+mod packed;
+mod rans;
+mod stream;
 mod terrain;
 mod tile;
 mod unpack;
 
+use alloc::boxed::Box;
 use arena::{Arena, Buf};
 use core::cell::Cell;
 use core::slice;
 use mesh::Point;
+use packed::Prior;
 use terrain::Relief;
 use tile::{Mask, Tile};
 
@@ -54,6 +62,7 @@ pub struct State {
     /// Ascending.
     ways: &'static [u32],
     trig: &'static Trig,
+    prior: Option<&'static Prior>,
 }
 
 struct Global<T>(Cell<T>);
@@ -96,7 +105,8 @@ pub unsafe extern "C" fn start(at: *const u8) {
     let full = (cells > 0).then(|| Relief::new([x, y, step, width, height, scale], values, index, patches));
     let relief = [full.map(|r| r.overview(&ARENA)), full.map(Relief::plain), full];
     let mut state = Buf::with_capacity(&ARENA, 1);
-    state.push(State { relief, ways, trig });
+    let prior = Prior::read(packed::PRIOR).map(|p| &*Box::leak(Box::new(p)));
+    state.push(State { relief, ways, trig, prior });
     STATE.0.set(Some(&state.finish()[0]));
     BASE.0.set(ARENA.mark());
 }
@@ -129,6 +139,13 @@ struct Output {
     /// Indices of the ground in an overview.
     ground: u32,
     wires: [u32; 2],
+    owners: [u32; 2],
+    spans: [u32; 2],
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn output_words() -> usize {
+    size_of::<Output>() / 4
 }
 fn span<T>(s: &[T]) -> [u32; 2] {
     [s.as_ptr() as u32, s.len() as u32]
@@ -151,6 +168,22 @@ pub unsafe extern "C" fn decode(at: *const u8, mask_words: usize, bytes: usize) 
         words = tail;
     }
     emit(tile::decode(&ARENA, state, &masks, input))
+}
+/// The canonical commands of a packed tile, as an address and a length, or
+/// zero. A release compares them with the original before it goes out.
+/// # Safety
+/// As for `decode`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn unpack(at: *const u8, bytes: usize) -> *const u32 {
+    let Some(prior) = STATE.0.get().and_then(|s| s.prior) else { return core::ptr::null() };
+    // SAFETY: the host wrote this layout.
+    let input = unsafe { slice::from_raw_parts(at, bytes) };
+    let Ok(raw) = packed::decode(input, prior) else { return core::ptr::null() };
+    let mut out = Buf::with_capacity(&ARENA, 2);
+    for v in span(raw.leak()) {
+        out.push(v);
+    }
+    out.finish().as_ptr()
 }
 /// A city-wide mesh. Input: the unzipped file. Output as for `decode`.
 /// # Safety
@@ -195,6 +228,8 @@ fn emit(result: Option<Tile>) -> *const u8 {
         compact: t.compact as u32,
         ground: t.ground,
         wires: span(t.wires),
+        owners: f.map_or([0; 2], |f| span(f.owners)),
+        spans: span(t.spans),
     });
     out.finish().as_ptr().cast()
 }
