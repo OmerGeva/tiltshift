@@ -14,6 +14,10 @@ export interface Cell {
 // by projected pixel size, with a cap on detail behind the camera.
 export const limits=[6.7,2.53,.92,0];
 export const mobile=[4.92,1.72,.73,0];
+// Kilometre tiles full of towers can overrun a phone's memory on their own.
+// Hold their parent until the camera is this close. Any later and the change
+// to finer tiles becomes a visible jump (tests/continuity.mjs).
+const crowdedReach=1.3;
 type Extents={top:number,pad:number};
 const cache=new WeakMap<CityManifest,(d:number,i:number,j:number)=>Extents>();
 export function coverage(city:CityManifest) {
@@ -46,6 +50,24 @@ export function coverage(city:CityManifest) {
   return bounds;
 }
 
+const crowds=new WeakMap<CityManifest,Map<string,boolean>>();
+/** Whether the typical block of a 2 km cell stands far above its lowest one.
+ * Heights are absolute, so compare within the cell. Low districts and parks
+ * keep the paths and ramps that only finer tiles have. */
+export function crowded(city:CityManifest,i:number,j:number) {
+  if(!city.ceilings)return false;
+  let known=crowds.get(city);
+  if(!known)crowds.set(city,known=new Map());
+  const key=i+'_'+j,last=known.get(key);
+  if(last!==undefined)return last;
+  const extent=coverage(city),n=SIZES[1]/SIZES[3],tops:number[]=[];
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++)tops.push(extent(3,n*i+x,n*j+y).top);
+  tops.sort((a,b)=>a-b);
+  const result=tops[tops.length>>1]-tops[0]>=130;
+  known.set(key,result);
+  return result;
+}
+
 export function visibleCells(c:Camera,budget=limits):Cell[] {
   const extent=coverage(c.city);
   const bounds=c.city.bounds;
@@ -58,7 +80,8 @@ export function visibleCells(c:Camera,budget=limits):Cell[] {
     const distance=Math.max(c.mpp*(d===0?.87:d===1?.77:.68),(c.depth(x,y)-r*.65)/c.focal);
     const priority=Math.hypot(c.target[0]-x,c.target[1]-y)/size;
     const cell:Cell={level:d,key:d+'/'+i+'_'+j,children:[],x,y,size,priority};
-    if (d<3 && distance<budget[d]) {
+    const reach=d===1&&budget===mobile&&crowded(c.city,i,j)?crowdedReach:budget[d];
+    if (d<3 && distance<reach) {
       const width=SIZES[d+1];
       const n=size/width;
       for(let k=0;k<n;k++) for(let l=0;l<n;l++) visit(cell.children,d+1,n*i+k,n*j+l);
