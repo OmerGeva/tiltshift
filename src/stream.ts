@@ -146,7 +146,11 @@ export class Stream {
   /** Continue from a preview of the same city, without a second download. */
   inherit(other:Stream,late?:Promise<ArrayBuffer|undefined>,request?:AbortController) {
     this.trailing=request;
-    late?.catch(()=>undefined).then(data=>data?this.backdrop(data):this.fallback());
+    late?.catch(()=>undefined).then(data=>{
+      // The controller also holds on to everything the preview consists of.
+      this.trailing=undefined;
+      return data?this.backdrop(data):this.fallback();
+    });
     this.cache=other.cache;other.lent=true;
     this.twin=other;other.twin=this;
     this.pace.window=Math.max(this.pace.window,other.pace.window);
@@ -195,15 +199,28 @@ export class Stream {
       let data=this.cache.copy(job.key);
       if(!data){
         const start=performance.now();
-        const response=await fetch(job.url,{signal:controller.signal});
-        if(!response.ok)throw Error('HTTP '+response.status);
-        data=await response.arrayBuffer();
+        const own=new AbortController();
+        controller.signal.addEventListener('abort',()=>own.abort(),{once:true});
+        let url=job.url;
+        const load=async()=>{
+          const response=await fetch(job.url,{signal:own.signal});
+          if(!response.ok)throw Error('HTTP '+response.status);
+          url=response.url;
+          return response.arrayBuffer();
+        };
+        // The one that this gave up on may still be the first to arrive.
+        const other=early?.done.then(()=>this.cache.copy(job.key)??new Promise<never>(()=>{}));
+        let given=false;
+        data=await (other?Promise.race([load(),other.then(bytes=>{given=true;return bytes;})]):load());
+        if(given)own.abort();
         if(this.dead&&this.lent)this.cache.remember(job.key,data);
         if(this.dead||controller.signal.aborted)return;
-        this.pace.arrived(performance.now()-start,data.byteLength,response.url);
-        if(job.landmark)this.modelBytes+=data.byteLength;
-        else this.tileBytes+=data.byteLength;
-        this.cache.remember(job.key,data);
+        if(!given){
+          this.pace.arrived(performance.now()-start,data.byteLength,url);
+          if(job.landmark)this.modelBytes+=data.byteLength;
+          else this.tileBytes+=data.byteLength;
+          this.cache.remember(job.key,data);
+        }
       }
       this.messages.set(id,req);
       this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position},[data]);
@@ -491,7 +508,7 @@ export class Stream {
     this.ahead.clear();this.busy.clear();
   }
   destroy(){
-    this.dead=true;this.trailing?.abort();
+    this.dead=true;this.trailing?.abort();this.trailing=undefined;
     const {twin}=this;
     // Downloads that the other stream may be waiting for run to their end.
     if(!this.lent||!twin||twin.dead)this.hangUp();

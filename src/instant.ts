@@ -9,7 +9,8 @@ import type {Map,Options} from './map';
 
 export {loadCatalog};
 export interface InstantOptions extends Options {
-  /** The first image of the city is on screen and can be dragged. */
+  /** Called once, when there is a city that can be dragged. Without a preview
+   * that is right before the promise resolves. */
   onFirstView?:()=>void;
 }
 
@@ -26,16 +27,25 @@ const frame=()=>new Promise<number>(requestAnimationFrame);
  * downloaded. The promise resolves once MapLibre has taken over. */
 export async function createMap({onFirstView,...options}:InstantOptions):Promise<Map> {
   const catalog=options.catalog??await loadCatalog(options.tiles);
-  let preview:Preview|undefined;
+  let preview:Preview|undefined,late=false;
   // Ask for the library by name as well. Its importer is still on the way.
   const library=async()=>(await Promise.all([import('./map'),import('maplibre-gl')]))[0];
+  let told=false,fault:{error:unknown}|undefined;
+  const tell=()=>{
+    if(told)return;
+    told=true;
+    try{onFirstView?.();}catch(error){fault={error};}
+  };
+  const check=()=>{if(fault)throw fault.error;};
   try {
     preview=open(options,catalog);
     if(preview){
-      // A city that does not arrive must not keep the rest away.
-      const {shown}=preview,late=wait(patience).then(library);
-      late.catch(()=>{});
-      await Promise.race([shown,late.then(()=>{throw Error('The city is late.');})]);
+      // Tiles that do not arrive must not keep the rest away. MapLibre then
+      // starts next to them and shares the downloads.
+      const {shown,ready}=preview;
+      shown.then(tell,()=>{});
+      late=await Promise.race([shown.then(()=>false),wait(patience).then(library).then(()=>
+        Promise.race([ready.then(()=>true),wait(patience).then(()=>{throw Error('The city is late.');})]))]);
     }
   }
   catch(error) {
@@ -43,20 +53,20 @@ export async function createMap({onFirstView,...options}:InstantOptions):Promise
     console.warn('BoroughKit starts without a preview.',error);
     preview?.close();preview=undefined;
   }
+  let map:Map|undefined;
   try {
-    if(preview)onFirstView?.();
+    check();
     // Finish the visible city first. It is what the bandwidth is for.
-    await preview?.complete;
+    if(!late)await preview?.complete;
     const {createMap}=await library();
-    if(!preview){
-      const map=await createMap({...options,catalog});
-      return map;
-    }
-    await preview.quiet();
-    const map=await createMap({...options,catalog,...pose(preview.view)},preview);
-    await preview.settle(map);
+    await preview?.quiet();
+    map=await createMap({...options,catalog,...preview&&pose(preview.view)},preview);
+    // Whatever goes wrong from here on, there is a map.
+    await preview?.settle(map).catch(error=>console.warn('BoroughKit cuts the handover short.',error));
+    tell();check();
     return map;
-  } finally {preview?.close();}
+  } catch(error) {map?.remove();throw error;}
+  finally {preview?.close();}
 }
 
 const pose=({center,zoom,pitch,bearing,altitude}:View)=>({center,zoom,pitch,bearing,elevation:altitude});
@@ -64,13 +74,16 @@ const near=(a:number,b:number,e=1e-6)=>Math.abs(a-b)<e;
 const same=(a:View,b:View)=>near(a.zoom,b.zoom)&&near(a.pitch,b.pitch)&&near(spin(a.bearing-b.bearing),0)&&
   near(a.altitude,b.altitude,.01)&&near(a.center[0],b.center[0],1e-8)&&near(a.center[1],b.center[1],1e-8);
 
-const current=(host:Map)=>host.borough.getView();
+// Not from the layer. It is off the map while a lost context comes back.
+const current=(host:Map):View=>({center:host.getCenter().wrap().toArray(),zoom:host.getZoom(),pitch:host.getPitch(),
+  bearing:host.getBearing(),altitude:host.getCenterElevation()});
 const lens=(city:CityManifest,view:View,width:number,height:number)=>new Camera(city,view,width,height,undefined,undefined,
   {focal:Math.max(1.58*height,.82*width),offset:[0,0],scale:mercator(city,view.center[1])});
 
 /** A view that needs nothing but the city. Near its edge the world shows. */
 function covered(region:Region,view:View,width:number,height:number) {
-  if(view.zoom<12||view.pitch>70)return false;
+  // The preview clamps what lies outside of these.
+  if(!(view.zoom>=12&&view.zoom<=21.5&&view.pitch<=70&&view.altitude>=0&&view.altitude<=650))return false;
   const flat={...region,relief:undefined,landmarks:[]} as unknown as CityManifest;
   const c=lens(flat,view,width,height);
   for(const x of [0,.5,1])for(const y of [0,.5,1]){
@@ -152,9 +165,12 @@ function open(options:Options,catalog:Catalog) {
     while(!closed&&(fingers.size||busy()&&performance.now()<end))await wait(30);
   };
 
+  const ready=Promise.race([map.ready,broken]);
+  ready.catch(()=>{});
+  const blank=()=>!map.getStats().groundTiles;
   const first=async()=>{
     await map.ready;
-    while(!closed&&!map.getStats().groundTiles)await new Promise(requestAnimationFrame);
+    while(!closed&&blank())await new Promise(requestAnimationFrame);
   };
   // Every visible tile has arrived. Give up waiting in a very long drag.
   const still=async()=>{
@@ -175,19 +191,19 @@ function open(options:Options,catalog:Catalog) {
   let handed=false;
   const data=(async():Promise<Loaded>=>{
     const loaded=await source.city;
-    await shown;
-    handed=true;
+    await ready;
     return {...loaded,root:source.root,from:map.source,late:atlas,request};
   })();
   data.catch(()=>{});
   const complete=shown.then(still);
   complete.catch(()=>{});
   return {
-    shown,complete,quiet,region,data,
+    shown,ready,complete,quiet,region,data,
     get view(){return map.getView();},
     /** MapLibre wants an empty container. Within one task nobody sees this. */
     around:<T>(make:()=>T)=>{
       const focus=veil.contains(document.activeElement);
+      handed=true;
       veil.remove();
       try{return make();}
       finally{
@@ -201,7 +217,7 @@ function open(options:Options,catalog:Catalog) {
     async settle(host:Map) {
       const start=performance.now(),layer=host.borough;
       const follow=()=>host.jumpTo(pose(map.getView()));
-      const ready=()=>{const s=layer.getStats();return s.groundTiles>0&&!s.pending;};
+      const loaded=()=>{const s=layer.getStats();return s.groundTiles>0&&!s.pending;};
       let caught=false,synced=0;
       const land=()=>{
         if(caught||veil.style.pointerEvents!=='none')return;
@@ -216,12 +232,14 @@ function open(options:Options,catalog:Catalog) {
         if(free&&(moving?performance.now()-synced>150:!same(view,current(host)))){
           synced=performance.now();follow();await frame();
         }
-        const able=free&&(ready()||performance.now()-start>8000);
+        // Nothing to look at here. The map can wait for the tiles as well.
+        if(blank()&&free&&!moving&&layer.getStats().city&&same(map.getView(),current(host)))break;
+        const able=free&&(loaded()||performance.now()-start>8000);
         veil.style.pointerEvents=able&&moving?'none':'';
         if(able&&!moving&&same(view,current(host))){
           // Let names and late detail settle if nobody is in a hurry.
           const at=last;
-          await Promise.race([layer.whenIdle(),wait(2500),(async()=>{while(last===at&&!closed)await frame();})()]);
+          await Promise.race([(async()=>layer.whenIdle())().catch(()=>wait(2500)),wait(2500),(async()=>{while(last===at&&!closed)await frame();})()]);
           if(last===at)break;
         }
         await frame();

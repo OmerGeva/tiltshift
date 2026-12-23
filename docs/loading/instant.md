@@ -16,16 +16,19 @@ const map=await createMap({container:'map',city:'new-york',
   the gaps between touches. It takes over at rest with a short fade. If the
   city still glides, the next touch goes straight to MapLibre. It never
   replaces the image under a finger.
+- **A slow link.** If no tile has arrived after five seconds, MapLibre starts
+  next to the preview and shares its downloads.
 - **No preview** for a view near the edge of a city or below zoom 12, a custom
   `style`, WebGPU, or any host option the preview does not know. These start
   exactly like `boroughkit/map`. So does a preview that fails.
+  `onFirstView` then runs right before the promise resolves.
 - **Cost.** There are two WebGL contexts until the handover, and the complete
   MapLibre map is ready somewhat later than without a preview on a quick link.
   Controls that need the returned map have to wait for it. The explorer repeats
   the buttons that were pressed early.
 
 `/world.html?instant` compares the two paths. `node tests/world/instant.mjs`
-covers the handover.
+and `handover.mjs` next to it cover the handover.
 
 ## Cheaper frames in a drag
 

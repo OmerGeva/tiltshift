@@ -78,7 +78,7 @@ async function start(){
   // So can its buttons. Repeat what was pressed once they work.
   const early=[]
   for(const type of ['click','change'])document.addEventListener(type,({target})=>{
-    const control=target.closest?.(type==='click'?'#light,#labels,#north,#plus,#minus,#prev,#next':'#city,#place')
+    const control=target.closest?.(type==='click'?'#light,#labels,#north,#plus,#minus,#prev,#next,#locate':'#city,#place')
     if(control)early.push([control,type])
   },{capture:true,signal:drag.signal})
   const map=await createMap({
@@ -188,8 +188,14 @@ async function start(){
   drag.abort()
   // A new destination replaces the view that a camera button referred to.
   const leaving=early.some(([control])=>control.matches('#city,#place,#prev,#next'))
-  for(const [control,type] of early)if(!leaving||!control.matches('#north,#plus,#minus'))
+  for(const [control,type] of early)if(control.id!=='locate'&&(!leaving||!control.matches('#north,#plus,#minus')))
     control.dispatchEvent(new Event(type,{bubbles:true}))
+  if(early.some(([control])=>control.id==='locate'))void (async()=>{
+    // MapLibre enables this one after it has looked up the permission.
+    const button=$('locate').querySelector('button')
+    for(let i=0;i<50&&button.disabled;i++)await new Promise(done=>setTimeout(done,100))
+    if(!button.disabled&&button.getAttribute('aria-pressed')!=='true')button.click()
+  })()
   map.once('render',()=>{status.hidden=true})
   map.triggerRepaint()
 }

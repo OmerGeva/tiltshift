@@ -172,6 +172,86 @@ await session(async(browser,_origin,family)=>{
       await page.close();
     }
   };
+  Object.assign(tests,{
+    async 'every start reports a first view once'(){
+      const {page,errors}=await blank();
+      const counts=await page.evaluate(async()=>{
+        const {createMap}=await import('/instant/instant.js'),out=[];
+        const center=[-73.98966,40.74132],pose={center,pitch:50,bearing:20};
+        for(const o of [{city:'new-york'},{...pose,zoom:9},{city:'new-york',maxZoom:20},{...pose,zoom:16,elevation:800}]){
+          let n=0;
+          const map=await createMap({container:'a',...o,onFirstView(){n++;}});
+          out.push([n,Math.round(map.getCenterElevation())]);
+          map.remove();
+        }
+        return out;
+      });
+      assert.deepEqual(counts.map(c=>c[0]),[1,1,1,1]);
+      assert.equal(counts[3][1],800);
+      assert.deepEqual(errors,[]);
+      await page.close();
+    },
+    async 'a context lost under the preview comes back'(){
+      const {page}=await open(url,path=>/\.bk[tm]$/.test(path)?wait(500):undefined);
+      const lost=await page.evaluate(async()=>{
+        const find=()=>document.querySelector('.maplibregl-canvas');
+        while(!find())await new Promise(requestAnimationFrame);
+        const early=!window.map?.borough,ext=find().getContext('webgl2').getExtension('WEBGL_lose_context');
+        ext.loseContext();
+        await new Promise(done=>setTimeout(done,300));
+        ext.restoreContext();
+        return early;
+      });
+      assert.ok(lost,'lost before the handover');
+      await taken(page,20000);
+      await page.waitForFunction(()=>map.borough.getStats().groundTiles>0);
+      assert.equal(await page.locator('.maplibregl-canvas').count(),1);
+      await page.close();
+    },
+    async 'tiles later than any patience arrive once'(){
+      let n=0;
+      const {page,errors,rule}=await open(url,path=>/\.bkt$/.test(path)&&++n>2?wait(13000):undefined);
+      await taken(page,30000);
+      await page.evaluate(()=>map.borough.whenIdle());
+      // A second request may start, but its answer must not be awaited.
+      const spent=await page.evaluate(()=>performance.now());
+      assert.ok(spent<21000,'idle after '+Math.round(spent)+' ms');
+      assert.ok(rule.paths.length);
+      assert.deepEqual(errors,[]);
+      await page.close();
+    },
+    async 'a preview without tiles shares its downloads'(){
+      const {page,errors,rule}=await open(url,path=>/\.bkt$/.test(path)?wait(6500):undefined);
+      await taken(page,20000);
+      await page.waitForFunction(()=>map.borough.getStats().groundTiles>0);
+      const at=await page.evaluate(()=>performance.now());
+      assert.ok(at<10000,'city after '+Math.round(at)+' ms');
+      const files=rule.paths.filter(p=>/\.bkt$/.test(p)&&!p.includes('paint'));
+      assert.deepEqual(files.filter((p,i)=>files.indexOf(p)!==i),[]);
+      assert.deepEqual(errors,[]);
+      await page.close();
+    },
+    async 'the map lets go of the preview'(){
+      const {page}=await open(url);
+      await taken(page);
+      await page.evaluate(()=>map.borough.whenIdle());
+      await page.waitForFunction(()=>!map.borough.stream.trailing&&!map.borough.stream.twin);
+      await page.close();
+    },
+    async 'an early press on location works later'(){
+      const g=gate(library),{page}=await open(undefined,g.on);
+      await page.addInitScript(()=>{
+        window.asked=0;
+        navigator.geolocation.watchPosition=()=>++window.asked;
+      });
+      await page.goto(site+'/?city=boston&local');
+      await page.locator('#status').waitFor({state:'hidden'});
+      await page.locator('#locate').click();
+      g.go();
+      await page.waitForFunction(()=>window.asked>0);
+      await page.close();
+    }
+  });
   try{
     // Three at a time. Most of these wait for the network.
     const queue=Object.entries(tests),failures=[];
