@@ -20,7 +20,10 @@ const inCity=['vessel','bow-bridge','copley-square','domino-square','washington-
   'barton-springs-pool','texas-memorial-stadium','q2-stadium','cota-tower','zilker-park',
   'zilker-botanical-garden','umlauf-museum','wildflower-center','mount-bonnell','mayfield-park',
   'pease-park','waterloo-park','auditorium-shores','texas-state-cemetery','bergstrom-airport',
-  'disch-falk-field','myers-stadium','austin-motel','moonlight-tower'];
+  'disch-falk-field','myers-stadium','austin-motel','moonlight-tower',
+  'texas-state-capitol','paramount-theatre','moody-center','french-legation','saint-mary-cathedral',
+  'st-davids-church','st-edwards-main','littlefield-building','jones-center',
+  'allens-boots','antones','gregory-gym','moody-theater','thinkery','victory-grill','mohawk'];
 const sides={flatiron:{bearing:-166},'fenway-park':{lift:27},
   // A pool is a hole in the ground, so this one keeps its plaza and trees.
   memorial:{scene:[-1744,-2985],lift:47,bearing:205,reach:132},
