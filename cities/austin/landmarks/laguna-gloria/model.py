@@ -28,13 +28,14 @@ def awning(m, face, s, z, w, depth, fall, canvas, stripe=None, count=12):
         m.tri(face.pt(x,z),face.pt(x,z-fall,depth),face.pt(x,z-fall),canvas)
 
 
-def pickets(m,wall,z,h,color,spacing=1.98,*,base=True):
+def pickets(m,wall,z,h,color,spacing=1.98,*,base=True,end=True):
     """Return rail, top rail and slim metal uprights."""
     wall.box(wall.length/2,z+h-.09,wall.length,.09,.105,color)
     if base:
         wall.box(wall.length/2,z+.18,wall.length,.064,.074,color)
     n=round(wall.length/spacing) if m.detail else 2
-    for j in range(max(n,1)+1):
+    # End shared runs with a single post at the junction.
+    for j in range(max(n,1)+int(end)):
         wall.box(j*wall.length/max(n,1),z,.084,.084,h,color)
 
 
@@ -94,7 +95,7 @@ def build(m):
     roundel(south,5.08,5.36,.73,glasswork,ivory)
     awning(m,south,5.07,4.56,9.68,1.58,.57,"527d63",ivory,36)
     for w in m.walls(rectangle(2.49,-6.21,10.21,8.94)):
-        pickets(m,w,6.75,.78,rail,.4)
+        pickets(m,w,6.75,.78,rail,.4,end=False)
     m.wall((-2.31,-1.8),(7.55,-1.8)).row(4,6.78,1.73,1.1,glasswork)
     for x,y in [(10,8),(10,-8),(-11,-9),(-10,8),(1,-12)]:
         m.light(x,y,2.17,5.37,"ffcf82")
