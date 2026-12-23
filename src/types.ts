@@ -1,3 +1,6 @@
+import type {LabelOptions} from './labels/policy';
+export type {LabelArea,LabelCategory,LabelNavigation,LabelOptions,LabelPoint} from './labels/policy';
+
 /** Geographic coordinates are always longitude first, in degrees. */
 export type LngLat = [longitude: number, latitude: number];
 export type Point = [x: number, y: number];
@@ -117,6 +120,8 @@ export interface MapOptions extends Destination {
   detailFade?:number;
   sun?: Sun;
   labels?: boolean;
+  /** Placement and priorities for Tiltshift's 3D captions. */
+  labelOptions?: LabelOptions;
   terrain?: boolean;
   /** Fetch measured sidewalk and lane markings at street scale. */
   streetDetail?: boolean;
