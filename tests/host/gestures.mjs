@@ -83,7 +83,8 @@ await session(async(browser,origin,family)=>{
     assert.ok(Math.abs(result.zoom)<.002&&Math.abs(result.pitch)<.01)
   }
 
-  await open('/world.html?local&view=-73.975,40.76,14,36,32,0')
+  // Low blocks. Over a tower the roof stays under the fingers instead.
+  await open('/world.html?local&view=-73.99,40.725,14,36,32,0')
   if(family==='chromium'){
     const input=await page.context().newCDPSession(page)
     const touch=(type,points)=>input.send('Input.dispatchTouchEvent',

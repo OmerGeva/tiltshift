@@ -25,6 +25,12 @@ await session(async(browser,_origin,family)=>{
     paths.length=held.length=0;
     const page=await browser.newPage(options);
     const errors=watch(page);
+    // The preview is the only canvas that lies outside of MapLibre.
+    await page.addInitScript(()=>{
+      window.veiled=false;
+      new MutationObserver(()=>{window.veiled||=!!document.querySelector('#map>div:not([class]) canvas[role=application]');})
+        .observe(document,{childList:true,subtree:true});
+    });
     await page.goto(site+path);
     return {page,errors};
   };
@@ -37,6 +43,7 @@ await session(async(browser,_origin,family)=>{
     let {page,errors}=await open(url);
     await taken(page);
     near(await camera(page),view.split(',').map(Number),1);
+    assert.equal(await page.evaluate(()=>window.veiled),true);
     await page.evaluate(()=>map.borough.whenIdle());
     const once=paths.filter(p=>/^\/tiles\/new-york\//.test(p));
     assert.deepEqual(once.filter((p,i)=>once.indexOf(p)!==i),[],'nothing in the city is read twice');
@@ -101,7 +108,9 @@ await session(async(browser,_origin,family)=>{
     for(const path of ['/world.html?instant=1&view=2.35,48.85,12,0,0','/world.html?instant=1&view=-73.98,40.75,9,0,0']){
       ({page,errors}=await open(path));
       await taken(page);
-      assert.equal(await page.evaluate(()=>window.firstView),undefined);
+      // The callback still runs, for whoever waits with a spinner.
+      assert.equal(await page.evaluate(()=>typeof window.firstView),'number');
+      assert.equal(await page.evaluate(()=>window.veiled),false);
       await page.close();
     }
     // A preview that fails leaves no trace.
