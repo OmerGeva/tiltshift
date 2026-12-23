@@ -30,7 +30,9 @@ const inCity=['vessel','bow-bridge','copley-square','domino-square','washington-
   'building-museum','haupt-garden','basilica','old-post-office','national-zoo',
   'healy-hall','meridian-hill','key-bridge','tidal-basin','st-johns-church',
   'russell-senate','pan-american-union','franciscan-monastery','union-market','bartholdi-fountain',
-  'douglass-bridge'];
+  'douglass-bridge','capitol-columns','sculpture-garden','nationals-park','audi-field',
+  'district-pier','kennedy-center','american-indian','portrait-gallery','holocaust-museum',
+  'capital-one-arena','reagan-building','arena-stage','institute-of-peace'];
 const sides={flatiron:{bearing:-166},'fenway-park':{lift:27},
   // A pool is a hole in the ground, so this one keeps its plaza and trees.
   memorial:{scene:[-1744,-2985],lift:47,bearing:205,reach:132},
