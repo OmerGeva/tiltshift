@@ -4,7 +4,7 @@ from art import (
     ashlar, brass, circle, floodlit, lit_stone, masonry, metal, rectangle, standing_seam,
     washed, window,
 )
-from details import doric, hip, pediment, roundel
+from details import archway, doric, flag, hip, pediment, roundel
 
 PLACE = {'name': 'Texas State Capitol',
  'at': [-97.74034552, 30.27467006],
@@ -34,7 +34,7 @@ def build(m):
             wall=m.walls(rectangle(x,y,w,d))[j]
             n=round((wall.length-1)/4.1)
             span=(wall.length-1)/n
-            for level in [3.2,9.6,16.1,h-.7]:
+            for level in [3.2,9.6,16.1,h-.7] if m.detail else [3.2,h-.7]:
                 wall.panel(wall.length/2,level,wall.length,.46,trim,.39)
             for i in range(n):
                 u=.5+span*(i+.5)
@@ -69,12 +69,21 @@ def build(m):
         face=m.wall((-18,-36.6),(18,-36.6)) if s<0 else m.wall((18,49.3),(-18,49.3))
         for i in [-1,1]:
             for x in (10.5,14.7):
-                for z in (4.1,10.9,17.7,24.2):
+                for z in (4.1,10.9,17.7,24.2) if m.detail else (4.1,17.7):
                     face.arch(18+i*x,z,2.5,4.3,shade,.15,6 if m.detail else 3)
-        face.arch(18,3.1,12,19.6,window("283b4a"),.15,14)
+        face.arch(18,3.1,12,18.2,window("283b4a"),.15,14)
         face.box(18,3.1,16.9,3.2,.88,trim,1.33)
         for x in (-8.15,-6.75,6.75,8.15):
-            doric(m,*face.xy(18+x,2.19),4,18.55,.83,trim,granite)
+            if m.detail:
+                doric(m,*face.xy(18+x,2.19),4,18.55,.83,trim,granite)
+            else:
+                m.column(*face.xy(18+x,2.19),4,.8,18.55,trim,5,.71)
+        if m.detail:
+            archway(face,18,15.18,5.74,.97,1.31,trim,drum,1.73)
+            for x in (-5.85,5.85):
+                face.box(18+x,3.9,.81,1.61,11.33,trim,1.19)
+            face.box(18,8.63,11.73,1.05,.64,trim,.62)
+            flag(m,*face.xy(18,3.0),35.67,8.56,1.22)
         face.box(18,22.5,19.35,3.3,1.67,trim,1.55)
         face.box(18,24.17,19.1,3,5.7,granite,1.5)
         for j in range(-2,3):
@@ -89,12 +98,12 @@ def build(m):
     for j in range(11):
         m.box(0,-46.6+j*.71,-3,12.4,.74,3.4+j*.319,"d2ae94",bottom=False)
     # Stacked circular galleries and a fluted metal cap.
-    n=32 if m.detail else 16
+    n=32 if m.detail else 12
     for z,r,h,c in [(29,15.7,9.65,granite),(38.65,16.45,1.15,trim),(39.8,12.65,11.55,drum),
                     (51.35,15.6,1.42,trim),(52.77,11.9,7.53,granite),(60.3,12.4,1.4,trim)]:
         m.column(0,0,z,r,h,c,n,cap=roof)
-    for j in range(16):
-        a=tau*j/16
+    for j in range(16 if m.detail else 12):
+        a=tau*j/(16 if m.detail else 12)
         x,y=14*cos(a),14*sin(a)
         m.column(x,y,39.8,.67,11.55,trim,8 if m.detail else 5,upper=.58,cap=False)
         if m.detail:
@@ -117,10 +126,10 @@ def build(m):
                 m.wire((r*cos(a),r*sin(a),z),(rr*cos(a),rr*sin(a),zz),.139,trim)
     m.column(0,0,74.35,3.65,1.09,trim,16)
     m.column(0,0,75.44,2.13,5.4,window("6b554b"),12)
-    for x,y in circle(0,0,2.62,8):
+    for x,y in circle(0,0,2.62,8 if m.detail else 4):
         m.column(x,y,75.44,.35,5.4,trim,5,cap=False)
     m.column(0,0,80.84,3.23,1.1,drum,12)
-    m.dome(0,0,81.94,2.81,3.28,trim,12,4)
+    m.dome(0,0,81.94,2.81,3.28,trim,12 if m.detail else 7,4 if m.detail else 2)
     m.column(0,0,85.21,1.03,6.22,washed("eadac3"),7,.27)
     for a in range(0,360,45):
         m.light(14*cos(radians(a)),14*sin(radians(a)),42,13,"ffd2a0")
