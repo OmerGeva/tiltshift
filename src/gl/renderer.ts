@@ -335,7 +335,11 @@ export class Renderer implements Scene.Engine {
     const cull=(on:boolean)=>{
       if(on===culling)return;
       culling=on;
-      if(on)gl.enable(gl.CULL_FACE);else gl.disable(gl.CULL_FACE);
+      if(on){
+        // Another layer in the host's context can leave either one reversed.
+        gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);
+        gl.enable(gl.CULL_FACE);
+      }else gl.disable(gl.CULL_FACE);
     };
     const fast=loc;
     if(programs?.general){
