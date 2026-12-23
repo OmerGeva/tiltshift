@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "austin/frost-bank-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The west edge faces Congress. The survey footprint combines the tower with lower buildings. The garage and shops share the replacement. The stepped shaft is measured at intervals. Curtain wall divisions, fins, night lighting and the intersecting blades of the crown are an interpretation.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 593735 (3/0_-1/47)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 457625 · 401 CONGRESS AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74263626, 30.26646017",
+      "use": "Used separate elevation slices through the east garage, low shops, shaft, chamfers and illuminated crown to find the centre of each stage.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dudapaine.com/featured-projects/workplace/frost-bank-tower/",
+      "terms": "reference-only",
+      "use": "Graduated massing, eleven-storey buff limestone base and layered blue glass crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dudapaine.com/project/frost-bank-tower/",
+      "terms": "reference-only",
+      "use": "Double-height entry arcade, transparent lobby and upper glass layers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architectmagazine.com/awards/al-design-awards/commendable-achievement-outdoor-frost-bank-tower_o/",
+      "terms": "reference-only",
+      "use": "Six-storey glass crown and layered lighting at the top of the building."
+    }
+  ]
+}

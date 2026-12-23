@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "austin/allens-boots",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The city outline joins most of a commercial block. Reference views center on the south end where the address and elevated sign coincide. Neighboring shops retain their stepped roofs. The unlettered sign, window divisions, awning and finishes are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 550179 (3/-2_-5/315)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 312009 · 1522 S CONGRESS AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097502b2 · local centre -97.75050462, 30.24854098",
+      "use": "Heights of the row of storefronts, deeper rear roofs and a compact band of high returns about 35 m south of center at the eastern street wall.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.allensboots.com/pages/about-us",
+      "terms": "reference-only",
+      "use": "Flagship address on South Congress under a large red boot-shaped sign."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=481112#page=10",
+      "terms": "reference-only",
+      "use": "Red silhouette projects above the storefront roofline."
+    }
+  ]
+}

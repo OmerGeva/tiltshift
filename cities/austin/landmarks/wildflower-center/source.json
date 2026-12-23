@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/wildflower-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The central complex includes the north and south halls, an angled teaching wing and the small observation tower. Laser heights and municipal envelopes anchor the composition. Arcades, planted margins, roof details, rain channels and the arrangement of the demonstration beds are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 270017 (3/-25_-18/21), 257772 (3/-25_-18/17), 190806 (3/-25_-18/13), 56249 (3/-25_-18/23)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 195663 · 4801 LA CROSSE AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097503a1 · local centre -97.8733861, 30.18583077",
+      "use": "2017 returns locate a 5 m wide observation tower on the west, a ridge at about 11 m across the north hall, a lower south range and a change of orientation in the northwest.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 across the central complex, local stations −40 to 40 m",
+      "use": "Level the inner court and leave the outer meadows on grade.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wildflower.org/visit/central-complex",
+      "terms": "reference-only",
+      "use": "Central courtyard, sandstone archways, aqueducts and corrugated metal roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wildflower.org/central-complex/observation-tower",
+      "terms": "reference-only",
+      "use": "The sandstone observation tower doubles as a cistern and carries plants at the top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/TX-01-AU56",
+      "terms": "reference-only",
+      "use": "Limestone masonry, water collection and groups of vernacular structures."
+    }
+  ]
+}

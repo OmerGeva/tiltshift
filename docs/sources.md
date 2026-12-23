@@ -4,7 +4,7 @@ The compiler reads the following public sources. The [credits and terms](../NOTI
 
 ## Model records
 
-Each city has a machine-readable register with links to the publisher, permission evidence, uses and SHA-256 fingerprints of the retained inputs. Open [New York](../cities/new-york/source.json), [Boston](../cities/boston/source.json) or [San Francisco](../cities/san-francisco/source.json). Table fingerprints identify the filtered exports used in this build. Where a compiler streams selected point returns the fingerprint covers the index or metadata indicated by its file name. It does not cover every remote point.
+Each city has a machine-readable register with links to the publisher, permission evidence, uses and SHA-256 fingerprints of the retained inputs. Open [New York](../cities/new-york/source.json), [Boston](../cities/boston/source.json), [San Francisco](../cities/san-francisco/source.json) or [Austin](../cities/austin/source.json). Table fingerprints identify the filtered exports used in this build. Where a compiler streams selected point returns the fingerprint covers the index or metadata indicated by its file name. It does not cover every remote point.
 
 Each named model has `cities/CITY/landmarks/ID/source.json`. A record distinguishes geographic data from factual checks and original design. The companion `tiles/CITY/landmarks/ID/source.json` binds those details to the recipe and both available levels of detail. A hash confirms a match to recorded bytes. Check the cited publisher terms separately. The map loads no source records while rendering.
 
@@ -38,6 +38,10 @@ npm run model -- lookup boston 0 0 0
 The last three values are tile X, tile Y and a zero-based building number. Count only building commands in the decoded full-detail tile. A multi-tier site can have several entries. These numbers belong to one pack version and can change on rebuild.
 
 Each entry is a `3/X_Y/NUMBER/source.json` file inside a compressed district archive under `sources/CITY/`. The city's index binds the archives to the source register, exact tile bytes and building counts. The compiler writes a record only when it reconstructs the same building command byte for byte. The map has no dependency on these archives at runtime.
+
+## Austin
+
+See the [Austin survey guide](data/austin.md) for geographic coverage, input review and the local rebuild sequence.
 
 ## Jersey City and nearby Hudson County
 

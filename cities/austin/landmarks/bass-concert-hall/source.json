@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "austin/bass-concert-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Bass occupies the southern end of the large performing arts footprint. Surveyed connected wings are included at lower detail. The glass bay arrangement, roof access covers, screen heights and enclosed bridge clearance are approximate. No lobby art or signage is reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 526275 (3/2_4/0)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a4 · local centre -97.73107028, 30.28662871",
+      "use": "The hall lies at the south end. Its glass entry terrace reads about 21 m, auditorium 30 m and tall stage house 34 m. The low cross wing is about 14 m and the connected north L rises to 26 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLIDs 63945805 and 63945828",
+      "use": "Keep the crossing over East 24th open and locate the complex west of Robert Dedman Drive.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.texasarchitects.org/wp-content/uploads/2018/07/TA10_03.04_Web-2.pdf#page=43",
+      "terms": "reference-only",
+      "use": "South-facing four-storey glass addition, visible balcony edges and fourth-floor terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pflugerarchitects.com/portfolio/bass-concert-hall/",
+      "terms": "reference-only",
+      "use": "UT Austin venue identity and renovation of the existing theatre."
+    }
+  ]
+}

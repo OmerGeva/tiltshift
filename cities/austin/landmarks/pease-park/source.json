@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/pease-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The spherical pavilion is sized to the planimetric circle between its two approaches. Steel meridians, oculus, woven hammock, planted slope and ramp heights are interpreted. The individual bars are sampled at both levels of detail.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 46848 · 1100 KINGSBURY ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-parks",
+      "record": "Parkland OBJECTID 150 · Pease District Park",
+      "use": "Locate Kingsbury Commons.",
+      "url": "https://datahub.austintexas.gov/d/v8hw-gz65",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 Miscellaneous OBJECTID 395660 and trails 260805, 301845, 397802",
+      "use": "12.5 m circular structure at the two paths. Locate both entries and the upper ramp to the southwest.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 · local surface along the west and south approaches",
+      "use": "Fit the raised path to the rising ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.texasarchitects.org/2022/07/06/yes-pease/",
+      "terms": "reference-only",
+      "use": "Two-level treehouse, radial steel structure about 40 feet wide and woven floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://peasepark.org/news/2021/2/2/kingsbury-commons-february-update",
+      "terms": "reference-only",
+      "use": "Angled exterior rebar, limestone seating and lights above the net."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinhomemag.com/pease-parks-new-look/",
+      "terms": "reference-only",
+      "use": "An elevated bridge approaches the upper level."
+    }
+  ]
+}

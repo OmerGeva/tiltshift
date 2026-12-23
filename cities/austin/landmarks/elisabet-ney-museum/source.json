@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/elisabet-ney-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "A stepped composition of the historic Formosa studio, reception room and retreat. The heights and tower location follow the roof survey. Limestone texture, fine trim, skylight, window divisions and landscape are interpreted. No sculpture is reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 1326800 (3/3_8/88)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 378608 · 304 E 44TH ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a2 · local centre -97.72627808, 30.30665579",
+      "use": "Reception roof around 5 m, central studio 6 m and northeast volume about 9 m. High returns cluster between x 2.3 and 6.4 m, y −6.8 and −2.8 m on the stair tower.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-trees",
+      "record": "Public trees beside walk 1010377, within 20 m of the studio",
+      "use": "Keep the approach open and thin the foreground crown beside the portico.",
+      "url": "https://datahub.austintexas.gov/d/wrik-xasw",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 walk 1010377",
+      "use": "Locate the entrance porch along the south garden path.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austintexas.gov/ney/about-elisabet-ney-museum",
+      "terms": "reference-only",
+      "use": "Two phases, side rooms, upper retreat, stone tower and roof access."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=362675#page=1",
+      "terms": "reference-only",
+      "use": "Rough limestone, flat roofs, entrance portico, lower reception wing on the left and stair tower on the right."
+    }
+  ]
+}
