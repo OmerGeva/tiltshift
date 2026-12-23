@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tiltshift · The world in miniature</title>
+<meta name="description" content="An open source 3D map for the web. Start with the world and land in New York, Boston or San Francisco.">
+<meta name="theme-color" content="#99c9f2">
+<link rel="icon" href="/mark.svg">
+<script>
+  // Settle the theme before the first paint.
+  let saved
+  try{saved=localStorage.getItem('bk-theme')}catch{}
+  const wanted=new URLSearchParams(location.search).get('theme')||saved
+  // Only the planet for this theme is needed at the start.
+  if(wanted?wanted==='night':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('night')
+  // The box opens once the planet is in place. Without scripts it is simply there.
+  document.documentElement.classList.add('wait')
+  const earth=document.createElement('link')
+  Object.assign(earth,{rel:'preload',as:'image',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'.webp'})
+  document.head.append(earth)
+</script>
+<link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/home.css">
+<link rel="modulepreload" href="/boroughkit.js">
+<link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
+<link rel="preload" href="/tiles/new-york/overview.bka" as="fetch" crossorigin>
+<link rel="preload" href="/tiles/new-york/terrain.bkh" as="fetch" crossorigin>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/home/">Tiltshift</a>
+  <nav aria-label="Main">
+    <a href="/home/license/">Buildings</a>
+    <a href="https://github.com/sridvijay/boroughkit">GitHub</a>
+  </nav>
+  <button id="theme" class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+  </button>
+</header>
+
+<main id="content">
+<section class="hero" id="hero">
+  <canvas class="planet" id="planet" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1>The world in&nbsp;miniature</h1>
+    <p class="lead">An open source 3D map for the web, from orbit down to the&nbsp;street.</p>
+    <div class="actions">
+      <a class="button" href="/" data-map>Open the map</a>
+      <a class="button quiet" href="#code">See the code</a>
+    </div>
+  </div>
+  <svg class="beam" id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop stop-opacity=".42"/><stop offset="1" stop-opacity=".03"/></linearGradient><linearGradient id="line" gradientUnits="userSpaceOnUse"><stop stop-opacity="1"/><stop offset="1" stop-opacity=".4"/></linearGradient></defs><path id="cone"/><path id="rays" pathLength="1"/><g id="pulse"><path pathLength="1"/><path pathLength="1"/></g></svg>
+  <div class="beacon" id="beacon" aria-hidden="true"><svg viewBox="-44 -44 88 88"><circle class="ping" r="15"/><circle class="dial" r="19" pathLength="1"/><circle r="9" stroke-opacity=".55"/><circle class="core" r="3.6"/></svg><p><b id="city">New York</b><small id="spot"></small></p></div>
+  <div class="stage" id="stage">
+    <div class="scene" id="hero-map"></div>
+    <p class="hint" id="hint" aria-hidden="true"></p>
+    <div class="picker" role="group" aria-label="Place">
+      <button type="button" id="prev" aria-label="Previous place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <output id="place" aria-live="polite">Flatiron Building</output>
+      <button type="button" id="next" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="landmarks" id="landmarks" aria-labelledby="landmarks-title">
+  <div class="intro">
+    <h2 id="landmarks-title">Landmarks, modeled one by one</h2>
+    <p><a href="/home/license/">See every building</a></p>
+  </div>
+  <div class="gallery" id="gallery">
+    <a class="tall" href="/?city=new-york&amp;place=chrysler"><span><img src="/home/stills/chrysler-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Chrysler Building</b></a>
+    <a href="/?city=boston&amp;place=fenway-park"><span><img src="/home/stills/fenway-park-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>Fenway Park</b></a>
+    <a class="tall" href="/?city=new-york&amp;place=empire-state"><span><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Empire State Building</b></a>
+    <a href="/?city=new-york&amp;place=oculus"><span><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>The Oculus</b></a>
+  </div>
+</section>
+
+<section class="code" id="code" aria-labelledby="code-title">
+  <div class="intro">
+    <h2 id="code-title">A few lines to a city</h2>
+    <p>Pick a step and the live map runs it.</p>
+  </div>
+  <div class="bench">
+    <div class="editor">
+      <div role="tablist" aria-label="Examples">
+        <button role="tab" id="tab-start" aria-controls="snippet" aria-selected="true" data-run="start">Start</button>
+        <button role="tab" id="tab-fly" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="fly">Fly</button>
+        <button role="tab" id="tab-night" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="night">Light</button>
+        <button role="tab" id="tab-libre" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="libre">MapLibre</button>
+      </div>
+      <pre id="snippet" role="tabpanel" aria-labelledby="tab-start" tabindex="0"><code></code></pre>
+      <p id="note"></p>
+    </div>
+    <div class="scene" id="code-map"></div>
+  </div>
+</section>
+
+<section class="extend" id="extend" aria-labelledby="extend-title">
+  <div class="intro">
+    <h2 id="extend-title">Add your own building</h2>
+    <p>Nine lines of Python draw this lighthouse. Bridges, trees and lamps work the same way.</p>
+  </div>
+  <div class="maker">
+    <div class="steps" id="steps"></div>
+    <div class="build" id="build"></div>
+  </div>
+  <ol class="commands">
+    <li><b>Create</b><p>Name it and place it on the map.</p><code>npm run model -- new new-york harbor-light "Harbor Light" -74.0139 40.7409 --invented</code></li>
+    <li><b>Check</b><p>Compile just your building.</p><code>npm run model -- check new-york harbor-light</code></li>
+    <li><b>Preview</b><p>See it in the city, day and night.</p><code>npm run model -- preview new-york harbor-light</code></li>
+  </ol>
+  <p class="more"><a href="https://github.com/sridvijay/boroughkit/blob/kit/docs/objects.md">Read the modeling guide</a></p>
+</section>
+
+<section class="closing">
+  <h2>Put a city on your page</h2>
+  <div class="command"><code>git clone https://github.com/sridvijay/boroughkit</code><button type="button" data-copy aria-label="Copy command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 1.5 2.3"/></svg></button></div>
+  <p class="more"><a href="https://github.com/sridvijay/boroughkit#readme">Read the setup guide</a></p>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="/home/">Tiltshift</a>
+  <nav aria-label="Footer">
+    <a href="/home/license/">Buildings</a>
+    <a href="/home/license/?view=data">Data sources</a>
+    <a href="https://github.com/sridvijay/boroughkit/blob/kit/docs/objects.md">Modeling guide</a>
+    <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
+  </nav>
+  <p><a href="/home/license/">MIT licensed</a>. Not for surveying or safety decisions. Globe made with Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston and DataSF.</p>
+</footer>
+<div id="said" class="sr" aria-live="polite"></div>
+<script type="module" src="/home/home.js"></script>
+</body>
+</html>

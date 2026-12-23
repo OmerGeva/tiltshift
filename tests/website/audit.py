@@ -1,0 +1,125 @@
+"""Audit what ships, then record the results for the license page.
+
+Every model is rebuilt from its recipe in a fresh interpreter that has no
+network and logs each file it opens. The result must equal the shipped bytes.
+--live also asks the publishers for the current license and building records.
+
+    PYTHON=.venv/bin/python; $PYTHON tests/website/audit.py --live
+"""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT/"tests/website/audit.json"
+sys.dont_write_bytecode = True
+# Records also cite DOITT numbers and ten-digit lot numbers. Skip both.
+BIN = r"(?<!DOITT )(?<!\d)\d{7}(?!\d)"
+
+
+def rebuild(city, id, out):
+    """Child process. Prints the project files read while the recipe runs."""
+    os.environ["BOROUGH_OUT"] = out
+    sys.path.insert(0, str(ROOT/"compiler"))
+    import landmarks
+    from common import City
+    place = City(city)
+    path = landmarks.recipe(place.path/"landmarks"/id)
+    seen = set()
+    library = tuple(str(Path(p).resolve()) for p in {sys.prefix, sys.base_prefix})
+
+    def hook(event, args):
+        if event.startswith("socket.") or event in ("subprocess.Popen", "os.system"):
+            raise RuntimeError("Blocked "+event)
+        if event == "open" and isinstance(args[0], (str, bytes)):
+            file = Path(os.fsdecode(args[0])).resolve()
+            if not str(file).startswith(library) and not str(file).startswith(str(Path(out).resolve())):
+                seen.add(str(file))
+    sys.addaudithook(hook)
+    sys.stdout = sys.stderr
+    landmarks.one(place, path)
+    files = sorted(os.path.relpath(f, ROOT) for f in seen if "__pycache__" not in f)
+    print(json.dumps(files), file=sys.__stdout__)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def get(url):
+    for wait in (1, 3, None):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return json.load(r)
+        except OSError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
+def model(record):
+    doc = json.loads(record.read_text())
+    city, id = doc["id"].split("/")
+    receipt = json.loads((ROOT/"tiles"/city/"landmarks"/id/"source.json").read_text())
+    shipped = receipt["build"]["sha256"]
+    with tempfile.TemporaryDirectory() as tmp:
+        run = subprocess.run([sys.executable, __file__, "--rebuild", city, id, tmp], capture_output=True, text=True)
+        if run.returncode:
+            raise SystemExit(f"{doc['id']}: {run.stderr[-1500:]}")
+        built = {name: sha(Path(tmp)/city/name) for name in shipped if (Path(tmp)/city/name).exists()}
+    opened = json.loads(run.stdout)
+    # The recipe itself must appear, or the log was not recording.
+    assert any(f.endswith((f"{id}/model.py", f"{id}/model.json")) for f in opened), doc["id"]
+    allowed = re.compile(rf"compiler/[a-z_]+\.py|cities/{city}/city\.json|cities/{city}/source\.json|cities/{city}/landmarks/{id}/(model\.(py|json)|source\.json)")
+    names = {m["id"]: m["name"] for m in json.loads((ROOT/"tiles"/city/"city.json").read_text())["landmarks"]}
+    return dict(id=doc["id"], name=names[id], description=doc["description"], checked=doc["checked"], license=doc["license"],
+                sources=doc["sources"], recipe=str(record.with_name(receipt["build"]["recipe"]).relative_to(ROOT)),
+                recipeSha256=sha(record.with_name(receipt["build"]["recipe"])), files=shipped,
+                onDisk=all(sha(ROOT/"tiles"/city/k) == v for k, v in shipped.items()),
+                rebuilt=built == shipped, recipeMatches=sha(record.with_name(receipt["build"]["recipe"])) == receipt["build"]["recipeSha256"],
+                otherInputs=[f for f in opened if not allowed.fullmatch(f)])
+
+
+def live(models, cities):
+    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in re.findall(BIN, s["record"])})
+    where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins))
+    rows = get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where)
+    grants = {}
+
+    def ask(item):
+        city, key, d = item
+        if "data.sf.gov" in d["url"]:
+            return city+"/"+key, get(d["termsUrl"]).get("licenseId")
+        if "data.boston.gov" in d["url"]:
+            return city+"/"+key, get(d["termsUrl"])["result"].get("license_id")
+        # NYC tables name no license of their own. The portal's FAQ governs them.
+        return city+"/"+key, get(d["metadata"]).get("provenance")
+    jobs = [(c, k, d) for c, sets in cities.items() for k, d in sets.items() if d.get("metadata") or "api/3" in d["termsUrl"]]
+    with ThreadPoolExecutor(4) as pool:
+        grants = dict(pool.map(ask, jobs))
+    return dict(date=date.today().isoformat(), cited=len(bins), buildings={r["bin"]: r for r in rows}, grants=grants)
+
+
+def main():
+    records = sorted((ROOT/"cities").glob("*/landmarks/*/source.json"))
+    with ThreadPoolExecutor(6) as pool:
+        models = list(pool.map(model, records))
+    cities = {p.parent.name: json.loads(p.read_text())["datasets"] for p in sorted((ROOT/"cities").glob("*/source.json"))}
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    doc = dict(date=date.today().isoformat(), models=models, cities=cities,
+               live=live(models, cities) if "--live" in sys.argv else old.get("live"))
+    OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False)+"\n")
+    for k in ("rebuilt", "onDisk", "recipeMatches"):
+        print(k, sum(m[k] for m in models), "of", len(models), [m["id"] for m in models if not m[k]])
+    print("other inputs", {m["id"]: m["otherInputs"] for m in models if m["otherInputs"]})
+    if doc["live"]:
+        print("buildings found", len(doc["live"]["buildings"]), "of", doc["live"]["cited"])
+        print("grants", {g: list(doc["live"]["grants"].values()).count(g) for g in set(doc["live"]["grants"].values())})
+
+
+if __name__ == "__main__":
+    if "--rebuild" in sys.argv:
+        rebuild(*sys.argv[2:5])
+    else:
+        main()
