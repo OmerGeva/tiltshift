@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "austin/q2-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Light trusses hold a dark wraparound roof above the open sides of a soccer bowl. The city surveys locate both field and stadium. Seating slopes, roof panel seams, lights and the ribbon of luxury boxes are simplified. The planted islands and seating courts illustrate the approach plazas. The turf and boards carry no marks or branding.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 1078367 (3/4_26/7)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 102448 · 10414 MC KALLA PL",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 Recreation Court/Ball Field OBJECTID 1167131",
+      "use": "Measured the orientation and extent of the turf rectangle separately from the wider canopy.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gensler.com/projects/project-austin-fc-stadium",
+      "terms": "reference-only",
+      "use": "Wide overhead canopy sheltering green seating with open corners, perimeter concourse and outdoor gathering areas."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "austin/st-edwards-main",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The campus street address is on the drive. The measured H-shaped structure and high rear tower locate the hall itself. The octagonal lantern, openings, turrets, gabled porch, stair proportions and masonry hues are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 22150 (3/-3_-9/6)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 67216 · 3001 S CONGRESS AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097502b4 · local centre -97.7550415, 30.22966037",
+      "use": "The centre ridge is 19 m above grade. Both projecting wings rise to 23–26 m. The rear tower concentrates the highest returns around x 1.0, y −8.6, reaching nearly 43 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Main_Building_%28St._Edward%27s_University%29",
+      "terms": "reference-only",
+      "use": "Collegiate Gothic wings, north limestone front with lancet and rectangular window groups, red doors and flared stairs, brick sides, turreted buttresses and octagonal upper bell stage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=250738#page=2",
+      "terms": "reference-only",
+      "use": "Historic masonry finishes and identity of the Main Building beside Holy Cross Hall."
+    }
+  ]
+}

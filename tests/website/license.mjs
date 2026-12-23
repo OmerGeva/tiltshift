@@ -13,10 +13,11 @@ for(const [key,grant] of Object.entries(live.grants)){
   if(!valid)throw Error('Unexpected live grant '+key+' '+grant);
 }
 
-const place={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco','washington-dc':'Washington, DC'};
+const place={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco',austin:'Austin','washington-dc':'Washington, DC'};
 // Plain summaries of each publisher's own terms, read on their sites.
 const terms={
   'CC-BY-4.0':['CC BY 4.0','Keep the attribution and indicate changes'],
+  'Austin-Open-Data':['Austin Open Data','Credit the City of Austin and the source department'],
   'NYC-Open-Data':['NYC Open Data','No restrictions on use'],
   'PDDL-1.0':['Public Domain Dedication','Commercial use allowed'],
   'US-Public-Domain':['U.S. public domain','Free to use'],
@@ -26,14 +27,15 @@ const terms={
 };
 const publishers={'data.cityofnewyork.us':'City of New York','data.boston.gov':'City of Boston','www.bostonplans.org':'City of Boston','data.sf.gov':'City of San Francisco',
   'www.census.gov':'U.S. Census Bureau','www.mass.gov':'MassGIS','noaa-nos-coastal-lidar-pds.s3.amazonaws.com':'NOAA'};
-const kinds=[[/footprint|bos-3d$|buildings$/,'Building shapes and heights'],[/-model$/,'Roof shapes'],[/pluto/,'Building age and size'],[/tree/,'Trees'],[/landcover/,'Lawns and tree cover'],
+const kinds=[[/^atx-surfaces$/,'Paths, pools, courts and paved surfaces'],[/^atx-addresses$/,'Site identification'],
+  [/footprint|bos-3d$|buildings$/,'Building shapes and heights'],[/-model$/,'Roof shapes'],[/pluto/,'Building age and size'],[/tree/,'Trees'],[/landcover/,'Lawns and tree cover'],
   [/sidewalk|curb|plaza/,'Sidewalks and plazas'],[/roadbed|centerline|-row$|median/,'Streets'],[/cooling|tanks/,'Rooftop details'],[/dem$/,'Terrain'],[/lidar|hudson/,'Roof, bridge and ground heights'],
   [/tiger/,'Roads, rail and water'],[/water|shore|pier|pool|-land$|boro/,'Water, shoreline and city limits'],[/park|play|field|green|trail/,'Parks and paths'],[/bike/,'Bike routes'],
   [/seat|furniture/,'Street furniture'],[/lamp|signal/,'Street lights and signals'],[/rail|station/,'Rail lines and stations']];
 const titles={'nyc-footprints':'Building Footprints','bos-furniture':'Park Features','bos-trees':'City Trees','bos-land':'City Boundary','bos-centerline':'Street Segments',
   'usgs-lidar':'3D Elevation Program lidar','usgs-dem':'3D Elevation Program terrain',hudson:'3D Elevation Program lidar, New Jersey',tiger:'TIGER/Line® 2025','nyc-lidar':'New York City lidar, 2017','hudson-2014':'New Jersey lidar, 2014',
   'nyc-tanks':'Drinking Water Tank Inspections','sf-fields':'Recreation Areas','sf-trail':'Park Paths'};
-const title=(key,d)=>titles[key]||d.name.replace(/^NYC Planimetric Database: /,'').replace(/ \(.*?\)$/,'').replace(/^U\.S\. Census Bureau /,'');
+const title=(key,d)=>titles[key]||(d.terms==='Austin-Open-Data'?d.name.split(' · ').at(-1):d.name).replace(/^NYC Planimetric Database: /,'').replace(/ \(.*?\)$/,'').replace(/^U\.S\. Census Bureau /,'');
 const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).map(([key,d])=>{
   const kind=kinds.find(k=>k[0].test(key)),host=new URL(d.url).hostname;
   if(d.terms==='CC-BY-4.0'){
@@ -42,7 +44,8 @@ const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).
       license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
   }
   if(!terms[d.terms]||!kind)throw Error('Describe dataset '+key);
-  return {key,city,name:title(key,d),by:publishers[host]||'U.S. Geological Survey',use:kind[1],license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
+  const by=d.terms==='Austin-Open-Data'?d.name.split(' · ')[0]:publishers[host]||'U.S. Geological Survey';
+  return {key,city,name:title(key,d),by,use:kind[1],license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
 }));
 
 // Names people could mistake for another building, with extra search words.

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/littlefield-home",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The main roof heights and centres of both towers come from the laser survey. The cupola, red sandstone trim, porch posts, slate pattern, iron crest, planting and rear pavilion are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 463671 (3/0_4/13)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 403312 · 302 W 24TH ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.74076619, 30.2881227",
+      "use": "Main roof plateau at 13–15 m. A tall front cluster at x −0.3, y −10.3 reaches 21 m. A shorter east turret around 7.1, −12.5 reaches 18 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLIDs 63942730 and 63945696",
+      "use": "Identify the West 24th and Whitis corner.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/LFH/",
+      "terms": "reference-only",
+      "use": "The university’s Littlefield Home address is 302 West 24th Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/TX-01-AU41.5",
+      "terms": "reference-only",
+      "use": "Deep red brick, sandstone and iron gallery, crested slate roofs and two distinct towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.texasarchitects.org/wp-content/uploads/2018/06/MayJune-1978.pdf#page=34",
+      "terms": "reference-only",
+      "use": "The larger front tower carries a cupola. A smaller conical turret stands to the right."
+    }
+  ]
+}

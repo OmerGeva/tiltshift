@@ -79,6 +79,7 @@ const cities={
   'new-york':{name:'New York',at:[-73.99,40.74]},
   boston:{name:'Boston',at:[-71.1,42.35]},
   'san-francisco':{name:'San Francisco',at:[-122.4,37.79]},
+  austin:{name:'Austin',at:[-97.74035,30.27467]},
   'washington-dc':{name:'Washington, DC',at:[-77.01,38.89]}
 }
 const tour=[
@@ -87,6 +88,7 @@ const tour=[
   ['new-york','oculus','The Oculus'],
   ['boston','fenway-park','Fenway Park'],
   ['san-francisco',null,'Financial District'],
+  ['austin','texas-state-capitol','Texas State Capitol'],
   ['washington-dc','us-capitol','United States Capitol'],
   ['new-york','empire-state','Empire State Building']
 ]
@@ -97,6 +99,12 @@ const heroNode=$('hero'),stage=$('stage')
 let stop=0,turn=0
 const hero=embed($('hero-map'),{city:'new-york',place:'flatiron',labels:true,
   ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
+
+// The credit line wraps as the city or viewport changes.
+const credits=$('hero-map').querySelector(':scope > div > div:last-child')
+if(credits)new ResizeObserver(()=>{
+  stage.style.setProperty('--credit-height',credits.offsetHeight+'px')
+}).observe(credits)
 
 const spot=city=>{
   const [lon,lat]=cities[city].at

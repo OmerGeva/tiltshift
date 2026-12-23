@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "austin/cota-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The city address represents the circuit as a whole. Laser peaks pinpoint the tower beside the amphitheater. The mast and flared canopy share a continuous family of ribs. Tube count, stair pitch, diagrid panels, colors, lighting and stage equipment are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 735324 (3/19_-29/23)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 136822 · 9201 CIRCUIT OF THE AMERICAS BLVD",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097514d4 · local centre -97.63792029, 30.13428483",
+      "use": "2017 returns in the amphitheater precinct. A cluster at 238.9 m locates the peak. Cross sections in 5 m steps resolve the red fan, inclined vertical ribs, deck overhang, sunshade and rising ground fronting the stage.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mirorivera.com/observation-tower",
+      "terms": "reference-only",
+      "use": "251-foot tower, layered steel lattice, helical stairs and glazed observation floor at 230 feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mirorivera.com/austin360-amphitheater",
+      "terms": "reference-only",
+      "use": "Connection of the red roof fan to the amphitheater stage."
+    }
+  ]
+}

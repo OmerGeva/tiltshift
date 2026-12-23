@@ -16,6 +16,14 @@ for(const city of await readdir('cities')){
 // A few buildings have one side everybody knows. The rest need nothing.
 // Trees hide a few others up close, so those use their view in the city.
 const inCity=['vessel','bow-bridge','copley-square','domino-square','washington-street',
+  'congress-avenue-bridge','pennybacker-bridge','pfluger-bridge','lamar-bridge','longhorn-dam',
+  'barton-springs-pool','texas-memorial-stadium','q2-stadium','cota-tower','zilker-park',
+  'zilker-botanical-garden','umlauf-museum','wildflower-center','mount-bonnell','mayfield-park',
+  'pease-park','waterloo-park','auditorium-shores','texas-state-cemetery','bergstrom-airport',
+  'disch-falk-field','myers-stadium','austin-motel','moonlight-tower',
+  'texas-state-capitol','paramount-theatre','moody-center','french-legation','saint-mary-cathedral',
+  'st-davids-church','st-edwards-main','littlefield-building','jones-center',
+  'allens-boots','antones','gregory-gym','moody-theater','thinkery','victory-grill','mohawk',
   'us-capitol','lincoln-memorial','jefferson-memorial','supreme-court','union-station',
   'national-cathedral','national-mall','reflecting-pool','dc-war-memorial','capitol-reflecting-pool',
   'air-and-space','national-gallery-west','national-gallery-east','hirshhorn','botanic-garden',
