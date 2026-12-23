@@ -1,3 +1,4 @@
+import {levels,mipmaps,side} from '../gl/foliage';
 import {clipTime} from '../gl/scene';
 import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
@@ -72,15 +73,22 @@ export class Kit {
   readonly programs:Programs;
   readonly crowds:Crowds;
   readonly linear:GPUSampler;
+  readonly foliage:GPUTexture;
   readonly ready:Promise<void>;
   constructor(readonly device:GPUDevice,quality:Quality,night=0) {
     this.programs=new Programs(device);
     this.crowds=new Crowds(device);
-    this.linear=device.createSampler({magFilter:'linear',minFilter:'linear'});
+    this.linear=device.createSampler({magFilter:'linear',minFilter:'linear',mipmapFilter:'linear'});
+    this.foliage=device.createTexture({size:[side,side],format:'r8unorm',mipLevelCount:levels,
+      usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
+    mipmaps().forEach((pixels,mipLevel)=>{
+      const width=side>>mipLevel;
+      device.queue.writeTexture({texture:this.foliage,mipLevel},pixels,{bytesPerRow:width},[width,width]);
+    });
     this.ready=Promise.all([this.crowds.pipeline,this.programs.warm(quality==='low'?1:4,
       {phase:night?2:1,plain:true,softness:quality==='high'?2:1})]).then(()=>{});
   }
-  destroy(){this.crowds.destroy();}
+  destroy(){this.crowds.destroy();this.foliage.destroy();}
 }
 
 export class Renderer implements Engine {
@@ -171,7 +179,8 @@ export class Renderer implements Engine {
         {binding:2,resource:(this.pages??this.empty).createView()},{binding:3,resource:shade.createView()},
         {binding:4,resource:this.compare},
         {binding:5,resource:(mirrored?this.mirror!.color:this.empty).createView()},{binding:6,resource:kit.linear},
-        {binding:7,resource:(this.land??this.empty).createView()}]});
+        {binding:7,resource:(this.land??this.empty).createView()},
+        {binding:8,resource:kit.foliage.createView()}]});
       this.groups.set(key,group);
     }
     return group;
@@ -222,9 +231,9 @@ export class Renderer implements Engine {
       });
     }
     this.meshes(pass,batches,mirror?mirrorPlanes(mirror):c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
+    const branches=programs.paint({shape:'object',holes:true,...look});
     this.calls+=view.crowd.draw(pass,programs.paint({shape:'object',...look}),
-      programs.paint({shape:'object',holes:true,...look}),
-      mirror?undefined:programs.paint({shape:'object',cull:'back',...look}));
+      mirror?branches:programs.paint({shape:'object',holes:true,cull:'back',...look}),branches);
     batches.forEach((batch,n)=>{
       if(!batch.panes)return;
       this.bindMesh(pass,batch,programs.paint({shape:batch.shape,mode:'pane',...look}));

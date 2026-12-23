@@ -1,11 +1,12 @@
 // Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.
 export interface Shading {uniforms:Record<string,string>;code:string}
 
-export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","groundOnly":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32","waterRegion":"vec4f"},code:`
+export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","groundOnly":"bool","treeDraw":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32","waterRegion":"vec4f"},code:`
 var<private> tinted:bool;
 var<private> transform:mat4x4f;
 var<private> instanced:bool;
 var<private> groundOnly:bool;
+var<private> treeDraw:bool;
 var<private> viewRight:vec3f;
 var<private> viewUp:vec3f;
 var<private> offset:vec3f;
@@ -45,6 +46,25 @@ var<private> N:vec3f;
 var<private> UV:vec4f;
 var<private> M:vec4f;
 var<private> color:vec4f;
+fn pigment(hue:f32,value:f32)->vec3f{
+  var baseLeaf:vec3f=vec3f(.194,.587,.559) + min(hue,10.) * vec3f(.04,.014, - .036);
+  if(hue == 11.){
+    baseLeaf=vec3f(.95,.585,.491);
+  }
+  if(hue == 12.){
+    baseLeaf=vec3f(.543,.289,.361);
+  }
+  if(hue == 13.){
+    baseLeaf=vec3f(.933,.541,.612);
+  }
+  if(hue == 14.){
+    baseLeaf=vec3f(.799,.837,.526);
+  }
+  if(hue == 15.){
+    baseLeaf=vec3f(.634,.483,.829);
+  }
+  return baseLeaf + vec3f(1.,.79,.36) * ((value - 8.) * .021);
+}
 fn vertex_main(){
   highlight=select(vec4f(0.),accent,tinted && normal.w == 0.);
   P=position + offset;
@@ -66,62 +86,141 @@ fn vertex_main(){
   if(instanced){
     var rot:mat2x2f=mat2x2f(orientation.x,orientation.y, - orientation.y,orientation.x);
     var p:vec3f=position;
-    M.y=modulo(instance.w,256.);
-    M.z=floor(instance.w / 256.);
-    if(M.x == 50. && M.w == 254.){
-      var spread:f32=.854 + .218 * fract(M.y * .382344);
-      if(M.z == 1. || M.z == 6.){
-        spread*=1.136;
+    if(treeDraw){
+      var tree:u32=u32(abs(instance.w));
+      var size:f32=(.12 + .04 * f32(tree & 31u)) * (1. + .095 * orientation.x);
+      var lift:f32=.05 * (f32((tree >> 5u) & 15u) - 6.) + .054 * orientation.y;
+      var taper:f32=.12 * (f32((tree >> 9u) & 15u) - 8.);
+      var rise:f32=.059 * (f32((tree >> 13u) & 7u) - 4.);
+      M.z=f32((tree >> 16u) & 15u);
+      M.y=4. + f32((tree >> 20u) & 7u) + 1.69 * orientation.y;
+      var proxy:bool=M.x == 50. && M.w >= 254.;
+      var tuft:bool=tree >= 8388608u;
+      if(M.x != 52.){
+        {let v=pigment(M.z,M.y);M.y=v.x;M.z=v.y;M.w=v.z;}
       }
-      if(M.z == 3. || M.z == 5.){
-        spread*=.852;
+      if(proxy){
+        var pine:bool=instance.w < 0.;
+        if(pine){
+          M.x=55.;
+        }
+        var radius:f32=(select(.46,.64,pine)) * size;
+        var halfHeight:f32=(select(.34,.41,pine)) * (1. - lift);
+        var height:f32=mix(radius,halfHeight,viewUp.z * viewUp.z);
+        var middle:f32=1. - halfHeight + .2 * rise;
+        P=vec3f(instance.xy,orientation.z + middle * instance.z + .14);
+        P+=instance.z * (viewRight * p.x * radius + viewUp * p.y * height + cross(viewRight,viewUp) * p.z);
+        N=(p.x * viewRight + p.y * viewUp) * .73 + vec3f(0.,0.,middle - .647) * 1.93;
+        {let v=p.xy;UV.x=v.x;UV.y=v.y;}
+        if(viewUp.z < 0.){
+          UV.y= - p.y;
+        }
+        UV.z=middle + viewUp.z * p.y * height;
+        UV.w= - .31 * instance.z;
+        clipPosition=transform * vec4f(P,1.);
+        return;
       }
-      P=vec3f(instance.xy,orientation.z + .635 * instance.z + .14);
-      P+=instance.z * (viewRight * p.x * spread + viewUp * p.y * spread + cross(viewRight,viewUp) * p.z);
-      clipPosition=transform * vec4f(P,1.);
-      return;
-    }
-    if(M.x == 50. && M.w > 254.){
-      var seed:f32=fract(M.y * .382344);
-      var spread:f32=.851 + .218 * seed;
-      if(M.z == 1. || M.z == 6.){
-        spread*=1.136;
+      var scale:f32=size * (select(select(1.33,2.12,M.x == 51.),2.36,M.x == 55.));
+      scale*=1. + taper * (p.z - .59);
+      var edge:f32=dot(p.xy,p.xy);
+      if(M.x == 52.){
+        scale=mix(clamp(size * 1.27,.82,1.53),scale,smoothstep(.003,.028,edge) * smoothstep(.12,.31,p.z));
+        lift*=smoothstep(.16,.47,p.z);
       }
-      if(M.z == 3. || M.z == 5.){
-        spread*=.852;
+      if(properties.w == 2.){
+        var joint:f32=metric.x / 16384.;
+        var branch:f32=metric.y / 16384. - 1.;
+        var irregular:f32=max(0.,taper) * branch;
+        var fall:f32=(select(1.016,1.083,tuft)) - .38 * rise - .476 * irregular;
+        p.z=joint + lift * (1. - joint) + (p.z - joint) * fall;
+        p.z+=rise * edge * 1.8;
+        scale*=1. + .33 * irregular;
+      }else {
+        p.z+=lift * min(1. - p.z,2.4 * p.z) + rise * edge * 9.;
       }
-      P=vec3f(instance.xy,orientation.z + .648 * instance.z + .14);
-      P+=instance.z * (viewRight * p.x * .376 * spread + viewUp * p.y * (.353 + .026 * seed));
-      {let v=p.xy;UV.x=v.x;UV.y=v.y;}
-      clipPosition=transform * vec4f(P,1.);
-      return;
-    }
-    if(M.x == 50. || M.x == 51. || M.x == 52. || M.x == 55.){
-      var seed:f32=fract(M.y * .382344);
-      var spread:f32=.858 + .215 * seed;
-      if(M.z == 1.){
-        spread*=1.146;
-      }else if(M.z == 2.){
-        spread*=1.074;
-      }else if(M.z == 3.){
-        spread*=.687 + .286 * (1. - p.z);
-      }else if(M.z == 4.){
-        spread*=1.044;
-      }else if(M.z == 5.){
-        spread*=.61 + .422 * p.z;
-      }else if(M.z == 6.){
-        spread*=1.226;
+      p.x*=scale;
+      p.y*=scale * (.93 + .075 * orientation.y);
+      var lean:f32=.034 * orientation.x + .004;
+      p.x+=max(0.,p.z - .06) * lean;
+      if(M.x != 52. && properties.w == 0.){
+        var xy:vec2f=rot * p.xy;
+        var toward:vec3f=cross(viewRight,viewUp);
+        if(dot(toward,vec3f(transform[0].w,transform[1].w,transform[2].w)) > 0.){
+          toward= - toward;
+        }
+        var width:f32=metric.x * (scale / 16384.);
+        var height:f32=metric.y * ((1. - lift) / 16384.);
+        if(M.x == 50. && rise <  - .2){
+          height=min(.92 * p.z,height + 1.04 * max(0.,.684 - p.z));
+          width*=.82;
+        }else if(M.x == 50.){
+          var flare:f32=.58 * taper + .23 * rise;
+          if(position.z > .768){
+            p.z+=height * .31 * flare;
+            height*=1. - .31 * flare;
+            width*=1. - .39 * flare;
+          }else if(edge > .0){
+            width*=1. + .15 * flare;
+            height*=1. + .31 * flare;
+          }
+        }
+        var sizeY:f32=mix(width,height,viewUp.z * viewUp.z);
+        var face:vec2f=normal.xy;
+        if(M.x == 50.){
+          if(orientation.x + position.y < 0.){
+            UV.x= - uv.x;
+          }
+          if(tuft){
+            UV.x+=2.;
+          }
+        }
+        var side:vec3f=viewRight * face.x + viewUp * face.y;
+        var dome:vec3f=viewRight * (face.x * width) + viewUp * (face.y * sizeY) + toward * (normal.z * width * .42);
+        P=vec3f(instance.xy,orientation.z + .14) + (vec3f(xy,p.z) + dome) * instance.z;
+        N=side * .738 + vec3f(xy,p.z - .647) * 2.07;
+        UV.z=p.z + dome.z;
+        if(viewUp.z < 0.){
+          UV.y= - uv.y;
+        }
+        UV.w=.265 * instance.z;
+        clipPosition=transform * vec4f(P,1.);
+        return;
       }
-      p.x*=spread;
-      p.y*=spread * (.871 + .193 * fract(M.y * .546));
-      if(M.z == 2.){
-        p.z+=.119 * max(0.,.51 - abs(.5 - p.z));
+      if(properties.w == 2.){
+        P=vec3f(instance.xy,orientation.z + .14) + vec3f(rot * p.xy,p.z) * instance.z;
+        N=vec3f(rot * normal.xy,normal.z);
+        if(transform[3].w == 1.){
+          {let v=rot * p.xy * (.14 * instance.z * abs(uv.x));P.x-=v.x;P.y-=v.y;}
+        }
+        UV.z=p.z;
+        UV.w=.134 * instance.z;
+        clipPosition=transform * vec4f(P,1.);
+        return;
       }
-      if(M.z == 6.){
-        p.z-=.219 * length(p.xy);
+      if(properties.w == 1.){
+        var root:f32=metric.y / 16384.;
+        root+=lift * (1. - root);
+        var stem:vec3f=vec3f(rot * vec2f(lean * (root - .06),0.),root);
+        var axis:vec3f=vec3f(rot * p.xy,p.z) - stem;
+        var side:vec3f=normalize(cross(axis,cross(viewRight,viewUp)) + vec3f(.00001));
+        var blade:vec2f=select(uv,vec2f(uv.x - uv.y,uv.x + uv.y) * .5,transform[3].w == 1.);
+        if(M.x == 51. && transform[3].w != 1.){
+          blade.x=.65 * uv.x + (select(.35, - .35,side.z < 0.));
+          UV.x=select(blade.x, - blade.x,side.z < 0.);
+        }
+        var width:f32=metric.x / 16384.;
+        var q:vec3f=stem + axis * (.5 + .54 * blade.y) + side * (width * scale * blade.x);
+        P=vec3f(instance.xy,orientation.z + .14) + q * instance.z;
+        N=side * blade.x * .74 + axis * 2.72 + vec3f(0.,0.,.738);
+        UV.z=q.z;
+        UV.w=.147 * instance.z;
+        clipPosition=transform * vec4f(P,1.);
+        return;
       }
-      p.x+=max(0.,p.z - .056) * (.108 * fract(M.y * .838) - .037);
-      p.z+=max(0.,.5 - abs(.5 - p.z)) * (.2 * seed - .096);
+      N.z*=scale;
+    }else {
+      M.y=modulo(instance.w,256.);
+      M.z=floor(instance.w / 256.);
     }
     {let v=instance.xy + (rot * p.xy) * instance.z;P.x=v.x;P.y=v.y;}
     P.z=p.z * instance.z + 0.14 + orientation.z;
@@ -498,6 +597,82 @@ fn ground(k:i32)->vec3f{
   }
   return vec3f(.922,.912,.871);
 }
+fn treeShadow(radius:f32)->f32{
+  var s:vec3f=(light * vec4f(P,1.)).xyz * .5 + .5;
+  var edge:f32=max(abs(s.x - .5),abs(s.y - .5));
+  if(edge >= .5 || s.z > 1. || s.z < 0.){
+    return 0.;
+  }
+  var depth:f32=max(span,1200.) / .775;
+  var d:f32=(s.z - sample_blockers(s.xy).r) * depth - texel * .38 * span;
+  return (1. - smoothstep(.408,.499,edge)) * (.34 * smoothstep(.52 * radius,1.65 * radius,d) + .57 * smoothstep(2.18 * radius,4.1 * radius,d));
+}
+fn treeColor(k:i32,v:vec3f)->vec3f{
+  var n:vec3f;var base:vec3f;
+  var lit:f32;var ambient:f32;
+  if(k == 52){
+    n=normalize(N + vec3f(.00001));
+    lit=smoothstep( - .28,.91,dot(n,sun));
+    var wood:f32=.947 + .047 * min(1.,M.z * .14) + .018 * (M.y - 8.) + .29 * UV.x;
+    base=vec3f(.561,.405,.295) * wood;
+    base*=.96 + .115 * smoothstep(.052,.19,UV.x);
+    base+=vec3f(.066,.039,.017) * (1. - smoothstep(.0,.106,abs(UV.x - .33)));
+    ambient=.703 + .3 * smoothstep(0.,.087,UV.y);
+  }else {
+    var q:vec2f=UV.xy;
+    var light:f32=.535;
+    var r:f32=dot(q,q);
+    if(UV.w > 0. || k == 55){
+      var st:vec2f=.25 + .25 * vec2f(q.x, - q.y);
+      if(k != 50){
+        st.y+=.5;
+      }
+      if(k == 51){
+        st.x+=.5;
+      }
+      if(UV.w < 0.){
+        st=vec2f(.5625,.741) + vec2f(.05, - .094) * q;
+      }
+      if(q.x > 1.){
+        q.x-=2.;
+      }
+      light=sample_foliage(st).r;
+      r=1.27 - light;
+    }
+    if(r > 1.){
+      discard;
+    }
+    var puff:f32=sqrt(max(0.,1. - dot(q,q)));
+    n=normalize(N + puff * v + vec3f(.00001));
+    var tip:f32=smoothstep(.29,1.,UV.z);
+    lit=smoothstep( - .376,.96,dot(n,sun));
+    var tint:f32=light - .548;
+    base=M.yzw + vec3f(1.,.52,.064) * (.247 * (tip - .47) + .169 * (puff - .55) + .465 * tint);
+    base+=vec3f(.131,.096,.06) * smoothstep(.61,.975,dot(n,sun));
+    ambient=.779 + .141 * tip + .101 * puff + .693 * tint;
+    if(k == 55){
+      var fresh:f32=.5 - .5 * UV.y;
+      ambient+=.36 * fresh - .154 + .36 * tint;
+      base+=vec3f(.183,.093, - .074) * fresh;
+    }
+  }
+  var shadow:f32=0.;
+  if(shadows){
+    shadow=treeShadow(select(abs(UV.w),.085,k == 52)) * (1. - smoothstep(3.4,5.,mpp)) * (1. - smoothstep(.8,1.,night));
+  }
+  var ao:f32=ambient * (1. - shadow * .059);
+  var lowSun:f32=1. - smoothstep(.22,.69,sun.z);
+  var sky:vec3f=mix(vec3f(.598,.604,.68),vec3f(.757,.809,.907),n.z * .5 + .5);
+  sky*=1. - vec3f(.195,.18,.149) * lowSun;
+  var direct:vec3f=mix(vec3f(.414,.339,.219),vec3f(.775,.445,.115),lowSun);
+  var day:vec3f=base * (sky + direct * lit * (1. - shadow)) * ao + vec3f(.012,.015,.018);
+  if(k == 52){
+    day+=base * (vec3f(.258,.164,.067) * lit + .121 * smoothstep(.61,.98,dot(n,v)));
+  }
+  var shadeColor:vec3f=select(vec3f(.135,.39,.526),vec3f(.176,.255,.398),k == 52);
+  var dark:vec3f=(base * shadeColor + vec3f(.015,.027,.071)) * (.772 + lit * .325 + max(0.,n.z) * .109) * ao;
+  return mix(day,dark,smoothstep(.0,.958,night)) + night * (1. - night) * 4. * (vec3f(.246,.081,.009) * lit * (1. - shadow) + vec3f(.01,.0,.05));
+}
 fn surfaceColor(v_in:vec3f)->vec4f{
   var v=v_in;
   var dx:vec3f=dpdx(P);var dy:vec3f=(-dpdy(P));
@@ -532,19 +707,11 @@ fn surfaceColor(v_in:vec3f)->vec4f{
     var footprint:f32=sqrt(max(dot(dx.xy,dx.xy),dot(dy.xy,dy.xy)));
     return vec4f(waterColor(k,v,dx.xy,footprint,river),select(254. / 255.,1.,soft == 0));
   }
+  if(treeDraw){
+    return vec4f(treeColor(k,v),1.);
+  }
   var var_:f32=M.y / 255.;
   var n:vec3f=normalize(N + vec3f(.00001));
-  if(k == 50 && M.w > 254.){
-    var r:f32=dot(UV.xy,UV.xy);
-    if(r > 1.){
-      discard;
-    }
-    var toward:vec3f=cross(viewRight,viewUp);
-    if(dot(toward,v) < 0.){
-      toward= - toward;
-    }
-    n=UV.x * viewRight + UV.y * viewUp + sqrt(max(0.,1. - r)) * toward;
-  }
   if(k >= 96){
     n=normalize(cross(dx,dy));
   }
@@ -630,51 +797,8 @@ fn surfaceColor(v_in:vec3f)->vec4f{
     }
   }else if(k < 48){
     base=roof(k - 40,var_,n);
-  }else if(k == 50 || k == 51 || k == 55){
-    var tip:f32=smoothstep(.32,1.,UV.y);
-    if(k == 50 && M.w > 254.){
-      tip=smoothstep(.32,1.,.648 + n.z * .351);
-    }
-    var seed:f32=fract(var_ * 31.753);
-    var grade:f32=var_ * .52 + .48 * tip;
-    var deep:vec3f=vec3f(.186,.548,.402);var pale:vec3f=vec3f(.643,.848,.409);
-    if(M.z == 1.){
-      pale=vec3f(.513,.785,.398);
-    }
-    if(M.z == 2.){
-      deep=vec3f(.341,.617,.302);
-      pale=vec3f(.722,.857,.372);
-    }
-    if(M.z == 3.){
-      deep=vec3f(.142,.468,.32);
-    }
-    if(M.z == 4. && seed > .47){
-      deep=vec3f(.873,.458,.499);
-      pale=vec3f(1.,.891,.814);
-    }
-    if(M.z == 5.){
-      pale=vec3f(.856,.862,.318);
-    }
-    if(M.z == 6.){
-      pale=vec3f(.68,.803,.486);
-    }
-    if(k == 55){
-      deep=vec3f(.148,.413,.384);
-      pale=vec3f(.379,.701,.483);
-    }
-    base=mix(deep,pale,grade);
-    if(k == 51){
-      base*=vec3f(.931,.963,.989);
-    }
-    ambient=.767 + .244 * tip;
-    var back:f32=pow(saturate(dot( - v,sun)),4.);
-    base+=vec3f(.042,.059,.013) * back;
-    var fine:f32=1. - smoothstep(.062,.247,mpp);
-    if(fine > .0){
-      base*=1. + fine * .086 * (noise2(P.xy * 4.6 + P.z * 2.2) - .52);
-    }
   }else if(k < 64){
-    base=select(select(vec3f(.337,.374,.391),vec3f(.788,.485,.26),k == 54),vec3f(.54,.393,.26),k == 52);
+    base=select(vec3f(.337,.374,.391),vec3f(.788,.485,.26),k == 54);
     if(k == 56){
       base=vec3f(1.,.952,.8);
       emissive=vec3f(1.3,1.08,.68);
@@ -941,7 +1065,7 @@ fn surfaceColor(v_in:vec3f)->vec4f{
   if(k >= 64 && k < 96){
     shadeColor=vec3f(.391,.442,.59);
   }
-  if(k == 3 || k == 4 || k == 5 || k == 50 || k == 51 || k == 55 || k == 87){
+  if(k == 3 || k == 4 || k == 5 || k == 87){
     shadeColor=vec3f(.135,.381,.502);
   }
   if(road || k == 20 || k == 22 || k == 24 || k == 25 || k == 26){
