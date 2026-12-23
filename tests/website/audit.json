@@ -12760,8 +12760,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/apple-fifth-avenue",
    "audited": "2026-12-23",
+   "id": "new-york/apple-fifth-avenue",
    "name": "Apple Fifth Avenue",
    "description": "Original glass pavilion and plaza. The cube is estimated 16 m out from the midpoint of the GM entrance along the surveyed block axis, with a nominal 10 m side. Paving, trees, pools, skylight grid, glass joints and door dimensions are approximate. A luminous disc and partial spiral suggest the descent below the map surface. No signage or logo.",
    "checked": "2026-12-23",
@@ -18518,6 +18518,77 @@
    "files": {
     "landmarks/perelman.bkm": "fe5e1da798b85e2d6df1c80cad29a61f63f1384f8ecd0e1c00e3af6bef205e3e",
     "landmarks/perelman-small.bkm": "6eb7cf58a0563f5acd0850040719737b59a02710ac429edc003db66a6d55f6ed"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/plaza-hotel",
+   "audited": "2026-12-23",
+   "name": "The Plaza Hotel",
+   "description": "Original interpretation of the Plaza at 768 Fifth Avenue. NYC footprint rotated to the street grid and simplified at the corners. The 279 ft survey height sets the upper envelope including poles. Main roof, courtyard, annex, recessed bays, gables, dormers, trim and lighting are estimates. Eighteen visible stories following the architectural account, with the penthouse simplified into the roof.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 519428, BIN 1035253",
+     "use": "NYC OTI outline, bearing, replacement and 279 ft roof envelope.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1012747504",
+     "use": "NYC DCP address and lot check, 19 reported floors including upper levels.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 519428, tile 3/2_5 building 60",
+     "use": "NYC OTI matched roof provenance of the replaced survey building only. No mesh imported.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://en.wikipedia.org/wiki/Plaza_Hotel",
+     "use": "Architectural account of story arrangement, white brick, marble base, domed corners, green tile, porch columns and upper arcade."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:New_York_-_Manhattan_-_Plaza_Hotel.jpg",
+     "use": "Twin east gables, projecting cornices and central arches."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:Plaza_Hotel_May_2010.JPG",
+     "use": "Park elevation roof rhythm and pale masonry."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:Plaza_Hotel_NYC.jpg",
+     "use": "Historical oblique view of turrets, poles and roof returns."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/plaza-hotel/model.py",
+   "recipeSha256": "c1b3a500fcc6c052a826b677359066dc9f5bc3a7d4ed29559453d2c97a622e30",
+   "files": {
+    "landmarks/plaza-hotel.bkm": "879482a9509c64e0297ffd4ee2395397f0fac48cd7e41f159a8c27521cb6e310",
+    "landmarks/plaza-hotel-small.bkm": "423385dfc005e77d9f888fa12c92e67d2e3cc5e9ee98bc08c4d683d859b30625"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -35025,7 +35096,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 200,
+  "cited": 201,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -35242,6 +35313,12 @@
     "name": "Solow Building",
     "construction_year": "1971",
     "height_roof": "671.92"
+   },
+   "1035253": {
+    "bin": "1035253",
+    "name": "Plaza Hotel",
+    "construction_year": "1907",
+    "height_roof": "279"
    },
    "1035335": {
     "bin": "1035335",
