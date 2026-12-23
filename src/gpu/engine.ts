@@ -1,7 +1,7 @@
 import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
 import {Ranges,clipPlanes} from '../gl/ranges';
-import {reflection} from '../gl/reflection';
+import {mirrorPlanes,reflection,type Reflection} from '../gl/reflection';
 import {lightMatrix,ShadowClock} from '../gl/light';
 import type {Batch,Engine,Frame,Output} from '../gl/scene';
 import {Mesh,UP,type Geometry} from '../mesh';
@@ -199,10 +199,10 @@ export class Renderer implements Engine {
     pass.setIndexBuffer(batch.indices,batch.format);
   }
   private scene(pass:GPURenderPassEncoder,view:Viewpoint,group:GPUBindGroup,batches:MeshBatch[],c:Camera,
-    look:Pick<Paint,'samples'|'clipped'|'phase'|'plain'|'softness'>,skipGround=false) {
+    look:Pick<Paint,'samples'|'clipped'|'phase'|'plain'|'softness'>,mirror?:Reflection) {
     const {programs}=this.kit;
     pass.setBindGroup(0,group);
-    if(!skipGround){
+    if(!mirror?.water){
       this.bindMesh(pass,this.ground,programs.paint({shape:'full',mode:'flat',...look}));
       pass.drawIndexed(6);this.calls++;
       batches.forEach((batch,n)=>{
@@ -216,9 +216,10 @@ export class Renderer implements Engine {
         this.calls+=2;this.triangles+=batch.count/3;
       });
     }
-    this.meshes(pass,batches,c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
+    this.meshes(pass,batches,mirror?mirrorPlanes(mirror):c.planes,({shape,holes,cover})=>programs.paint({shape,holes,paged:!!cover,...look}));
     this.calls+=view.crowd.draw(pass,programs.paint({shape:'object',...look}),
-      programs.paint({shape:'object',holes:true,...look}));
+      programs.paint({shape:'object',holes:true,...look}),
+      programs.paint({shape:'object',cull:mirror?'front':'back',...look}));
     batches.forEach((batch,n)=>{
       if(!batch.panes)return;
       this.bindMesh(pass,batch,programs.paint({shape:batch.shape,mode:'pane',...look}));
@@ -307,8 +308,13 @@ export class Renderer implements Engine {
       reflected.surface.set({...shared,transform:lens.matrix,eye:lens.eye,viewRight:lens.right,viewUp:lens.up,plane:mirror.plane,reflectance:-1,soft:0,height:b});
       reflected.crowd.select(encoder,lens,batches,pages);
       const pass=layer.begin(encoder,'reflection',mirror.water?[0,0,0,0]:[...sky,1]);
+      if(mirror.window){
+        // The window counts up from the bottom, the pass down from the top.
+        const [x0,y0,x1,y1]=mirror.window,left=Math.floor((x0*.5+.5)*a),top=Math.floor((.5-y1*.5)*b);
+        pass.setScissorRect(left,top,Math.min(a,Math.ceil((x1*.5+.5)*a))-left,Math.min(b,Math.ceil((.5-y0*.5)*b))-top);
+      }
       this.scene(pass,reflected,this.bind('mirror'),batches,lens,
-        {samples:layer.samples,clipped:true,phase,softness:0},mirror.water);
+        {samples:layer.samples,clipped:true,phase,softness:0},mirror);
       if(mirror.water)this.wires(pass,reflected,batches,lens,night,sky,layer);
       pass.end();
       if(night>.015)this.lights(encoder,reflected,lens,layer,night);

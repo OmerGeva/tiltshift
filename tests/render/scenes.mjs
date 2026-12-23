@@ -15,19 +15,25 @@ export const scenes={
   lights:['night','-73.98566,40.75332,17.6,64,31']
 };
 
-/** Serve builds side by side and open the same view of each. */
+/** Serve builds side by side and open the same view of each. The renderer is
+ * webgl2 or webgpu, or one for each build with a comma between them. */
 export async function open(dirs,renderer='webgl2') {
+  const kinds=dirs.map((_,i)=>renderer.split(',')[i]??renderer.split(',')[0]);
   const servers=await Promise.all(dirs.map(site=>new Promise(done=>{
     const s=server({site});s.listen(0,'127.0.0.1',()=>done(s));
   })));
   const browser=await chromium.launch({channel:process.env.CHANNEL,headless:!process.env.HEADED,args:['--enable-gpu','--ignore-gpu-blocklist',
     '--disable-background-timer-throttling',...process.platform==='darwin'?['--use-angle=metal']:[],
-    ...renderer==='webgpu'?['--enable-unsafe-webgpu']:[]]});
+    ...kinds.includes('webgpu')?['--enable-unsafe-webgpu']:[]]});
+  const urls=servers.map(s=>'http://127.0.0.1:'+s.address().port);
   async function view(url,screen,scene) {
+    const renderer=kinds[urls.indexOf(url)];
     const [theme,at]=scenes[scene],page=await browser.newPage(sizes[screen]);
     page.on('pageerror',e=>{console.error(e.message);process.exitCode=1;});
     await page.goto(url+'/world.html?local&'+new URLSearchParams({theme,view:at,...renderer==='webgpu'?{renderer}:{}}));
     await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles>0,null,{timeout:60000});
+    const backend=await page.evaluate(()=>map.tiltshift.backend);
+    if(backend!==renderer)throw Error('Asked for '+renderer+', got '+backend);
     // Faster shaders compile in the background once the first view is up.
     for(let i=0;i<8;i++){
       await page.evaluate(()=>{map.jumpTo({bearing:map.getBearing()+.01});return map.tiltshift.whenIdle();});
@@ -39,5 +45,5 @@ export async function open(dirs,renderer='webgl2') {
     await browser.close();
     for(const s of servers){s.close();s.closeAllConnections();}
   }
-  return {browser,urls:servers.map(s=>'http://127.0.0.1:'+s.address().port),view,close};
+  return {browser,urls,view,close};
 }

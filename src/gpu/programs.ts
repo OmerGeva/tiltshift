@@ -186,6 +186,8 @@ export interface Kind {
 }
 export interface Paint extends Kind {
   samples:number;
+  /** Sides that a closed shape never shows. A mirror swaps them. */
+  cull?:'back'|'front';
   /** Ground without depth, or glass panes over everything opaque. */
   mode?:'flat'|'pane';
   /** Day or night without a transition between them. */
@@ -230,6 +232,7 @@ export class Programs {
           color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},
           // Keep the receiver flag of the opaque surface behind each pane.
           alpha:{srcFactor:'zero',dstFactor:'one'}}}}]},
+      primitive:{cullMode:p.cull??'none'},
       multisample:{count:p.samples},
       depthStencil:{format:depthFormat,depthWriteEnabled:!mode,depthCompare:mode==='flat'?'always':'less-equal'}};
   }
@@ -321,7 +324,7 @@ export class Programs {
       }
       list.push(['cast '+shape+paged,this.caster({shape,paged})]);
     }
-    for(const p of [{shape:'full',mode:'flat',samples},{shape:'compact',mode:'flat',paged:true,samples},
+    for(const p of [{shape:'object',cull:'back',samples},{shape:'full',mode:'flat',samples},{shape:'compact',mode:'flat',paged:true,samples},
       {shape:'full',mode:'pane',samples}] as const)add(p);
     list.push(['present'+samples,this.full('present'+samples,presentCode(samples))]);
     await Promise.all(list.map(([key,descriptor])=>this.compile(key,descriptor)));
@@ -330,4 +333,4 @@ export class Programs {
   }
 }
 const generalize=({phase:_,plain:_p,softness:_s,...p}:Paint):Paint=>p;
-const paintKey=(p:Paint)=>`${p.phase??0}${+!!p.plain}${p.softness??''} paint ${p.shape} ${p.samples} ${p.mode??''}${p.paged?' paged':''}${p.holes?' holes':''}${p.clipped?' clipped':''}`;
+const paintKey=(p:Paint)=>`${p.phase??0}${+!!p.plain}${p.softness??''} paint ${p.shape} ${p.samples} ${p.mode??''}${p.paged?' paged':''}${p.holes?' holes':''}${p.clipped?' clipped':''}${p.cull??''}`;

@@ -1,3 +1,4 @@
+import {pagesWithWater} from '../gl/pools';
 import type {Batch} from '../gl/scene';
 import type {Geometry} from '../mesh';
 import type {MotionKey,Vec3} from '../types';
@@ -22,6 +23,7 @@ export class MeshBatch implements Batch {
   readonly instances:Geometry['instances'];
   readonly labels:Geometry['labels'];
   readonly water:Geometry['water'];
+  readonly pools?:Int32Array;
   readonly field:Geometry['field'];
   readonly vertices:GPUBuffer;
   readonly indices:GPUBuffer;
@@ -39,6 +41,7 @@ export class MeshBatch implements Batch {
     this.panes=mesh.paneIndices??0;
     this.count=indices.length-this.panes;
     this.clusters=clusters;this.groundIndices=mesh.groundIndices;
+    this.pools=pagesWithWater(mesh);
     this.instances=instances;this.labels=mesh.labels;this.water=water;this.field=field;
     this.holes=!compact&&hasKind(vertices,CROSSWALK);
     this.vertices=bufferOf(device,vertices,GPUBufferUsage.VERTEX);

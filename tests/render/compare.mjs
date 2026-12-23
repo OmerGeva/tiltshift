@@ -22,23 +22,47 @@ const measure=async ({frames,settle})=>{
   const from=window.from??={center:m.getCenter(),zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()};
   const path=i=>({center:[from.center.lng+.0011*Math.sin(i/6),from.center.lat+.0008*Math.sin(i/4)],
     zoom:from.zoom+.12*Math.sin(i/7),bearing:from.bearing+i,pitch:from.pitch});
-  // Have every tile of the path at hand first.
+  // Tiles arrive in any order. Note what each pose shows once it is complete,
+  // and draw that later, so that both builds have the same work.
+  const renderer=layer.renderer,render=renderer.render;
   if(settle){
-    for(let i=0;i<frames;i+=3){m.jumpTo(path(i));await layer.whenIdle();}
-    await new Promise(r=>setTimeout(r,500));
-    return;
+    const held=window.held=[];
+    renderer.render=function(frame){
+      // The cache may let go of a tile that a later turn draws again.
+      window.shown=frame.batches.map(b=>{b.destroy=()=>{};return [b,b.cover];});
+      return render.call(this,frame);
+    };
+    for(let i=0;i<frames;i++){
+      m.jumpTo(path(i));await layer.whenIdle();
+      held.push(window.shown);
+    }
+    delete renderer.render;
+    return held.map(list=>list.reduce((n,[b])=>n+b.count/3,0));
   }
   // A held gesture. Names follow the camera instead of being laid out anew.
   const still=m.isMoving;m.isMoving=()=>true;
-  const out=[];
+  const out=[],errors=[];
+  // A rejected frame takes no time at all, so an error must not pass.
+  // The host may have left an old error behind.
+  let code=device?0:gl.getError();
+  if(device)device.onuncapturederror=e=>errors.push(e.error.message);
   for(let i=-4;i<frames;i++){
     m.jumpTo(path(i));
+    const list=window.held[Math.max(0,i)];
+    renderer.render=function(frame){
+      for(const [b,cover] of list)if(b.cover!==cover)b.cover=cover;
+      return render.call(this,{...frame,batches:list.map(([b])=>b)});
+    };
     const a=performance.now();m.redraw();const b=performance.now();
     await wait();
     const c=performance.now(),s=layer.getStats();
     if(i>=0)out.push([c-a,b-a,s.drawCalls,s.triangles]);
   }
-  m.isMoving=still;
+  m.isMoving=still;delete renderer.render;
+  if(device)await device.queue.onSubmittedWorkDone();
+  else if(code=gl.getError())errors.push('WebGL error '+code);
+  await new Promise(r=>setTimeout(r,30));
+  if(errors.length)throw Error(errors.length+' failed frames: '+errors[0]);
   return out;
 };
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -51,14 +75,17 @@ function summary(runs) {
 const report={browser:browser.version(),renderer,frames,rounds,results:[]};
 for(const screen of screens)for(const scene of wanted){
   const samples=builds.map(()=>[]),pages=await Promise.all(urls.map(url=>view(url,screen,scene)));
-  for(const page of pages){await page.bringToFront();await page.evaluate(measure,{frames,settle:true});}
+  const scenery=[];
+  for(const page of pages){await page.bringToFront();scenery.push(await page.evaluate(measure,{frames,settle:true}));}
+  // Tiles off to the side may differ. More than that is another scene.
+  const apart=scenery[1]?Math.max(...scenery[0].map((n,i)=>Math.abs(n/scenery[1][i]-1))):0;
   for(let r=0;r<rounds;r++)for(let k=0;k<pages.length;k++){
     const i=r%2?pages.length-1-k:k;
     await pages[i].bringToFront();
     samples[i].push(await pages[i].evaluate(measure,{frames}));
   }
   const best=samples.map(summary);
-  const row={screen,scene};
+  const row={screen,scene,apart:+apart.toFixed(3)};
   builds.forEach(([name],i)=>{for(const k in best[i])row[name+' '+k]=+best[i][k].toFixed(2);});
   if(best[1])row.speedup=+(best[0].ms/best[1].ms).toFixed(2);
   report.results.push(row);
