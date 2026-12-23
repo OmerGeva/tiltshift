@@ -202,9 +202,13 @@ async function start(){
   scene=layer
   map.once('remove',controls.remove)
   // City credits can wrap onto several lines. Keep the selector above them.
-  const creditSize=new ResizeObserver(([entry])=>{
-    document.documentElement.style.setProperty('--credit-height',entry.target.offsetHeight+'px')
-    controls.refresh()
+  function fitCredits(node){
+    document.documentElement.style.setProperty('--credit-height',node.offsetHeight+'px')
+  }
+  const creditSize=new ResizeObserver(([{target}])=>{
+    fitCredits(target)
+    // Refresh the label observer outside this resize notification.
+    requestAnimationFrame(()=>{if(target.isConnected)controls.refresh()})
   })
   map.once('remove',()=>creditSize.disconnect())
   let credits,privateView=false
@@ -213,7 +217,9 @@ async function start(){
     if(credits)map.removeControl(credits)
     credits=new library.AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
     map.addControl(credits)
-    creditSize.observe($('map').querySelector('.maplibregl-ctrl-attrib'))
+    const node=$('map').querySelector('.maplibregl-ctrl-attrib')
+    fitCredits(node)
+    creditSize.observe(node)
     controls.refresh()
   }
   credit(region)

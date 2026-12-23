@@ -57,7 +57,9 @@ await session(async(browser,origin)=>{
     await page.locator('.answers').scrollIntoViewIfNeeded();await shot('7-answers');
     await page.click('#theme');
     assert.ok((await page.evaluate(()=>document.documentElement.classList.contains('night')))===(theme==='day'));
-    await page.goto(origin+'/home/license/#boston/fenway-park');await page.reload();await page.waitForSelector('#sheet[open]');
+    await page.goto(origin+'/home/license/#boston/fenway-park');
+    await page.waitForSelector('#sheet[open]');
+    await page.reload();await page.waitForSelector('#sheet[open]');
     const broken=await page.evaluate(async()=>(await Promise.all([...document.querySelectorAll('a')].map(a=>a.href.split('#')[0]).filter(u=>u.startsWith(location.origin)).map(async u=>(await fetch(u,{method:'HEAD'})).ok?'':u))).filter(Boolean));
     assert.deepEqual(broken,[]);assert.deepEqual(errors,[]);
     await page.close();
