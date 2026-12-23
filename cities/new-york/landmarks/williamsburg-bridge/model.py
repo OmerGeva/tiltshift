@@ -4,12 +4,11 @@ The tracks sit between the inner roadways. Two red paths run above them.
 from math import pi,sin,cos
 from art import ashlar,metal,lit,washed,lit_stone,rectangle
 from bridges import Deck,trestle,girder,suspension,lattice
-from transit import subway
 
 P=243.84
 K=442.2
 PLACE=dict(name="Williamsburg Bridge",group="bridge",order=27,angle=68.24,
-           at=[-73.97213840,40.71357306],view=[0,12,48,16.34,66,-123],
+           at=[-73.97213840,40.71357306],view=[0,12,48,17.52,49,-115],
            anchor=[0,P,106.15],detail=447,frame=616,
            replace=[[0,s*P,39.4,17.35] for s in (-1,1)]+[[0,s*K,50,46] for s in (-1,1)],
            clear=[[0,0,38.26,946]],outlineCut=[[0,53,49,2094]],
@@ -235,7 +234,13 @@ def roadway(m):
                 m.box(x,a,0,1.82,2.37,h-1.89,SEA)
                 if m.detail:m.box(x,a,h-4.1,2.99,3.71,2.86,SILVER)
     pathways(m)
-    subway(m,-1.728,122,lambda y:grade(y)+.14,8,"b8753c",2.94)
+    # Covered sections where the central tracks leave the open viaduct.
+    for y in (-920,1040):
+        for x in (-3.79,3.79):
+            d.slab(x,y-19,y+19,.32,4.88,4.9,BLUE)
+        d.slab(0,y-19,y+19,7.91,4.96,.53,SEA,SILVER)
+        for edge in (y-15,y+15):
+            m.box(0,edge,grade(edge),7.53,.32,4.53,"17232c")
 
 
 def build(m):
