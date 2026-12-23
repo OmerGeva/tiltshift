@@ -30,7 +30,7 @@ export async function open(dirs,renderer='webgl2') {
     const renderer=kinds[urls.indexOf(url)];
     const [theme,at]=scenes[scene],page=await browser.newPage(sizes[screen]);
     page.on('pageerror',e=>{console.error(e.message);process.exitCode=1;});
-    await page.goto(url+'/world.html?local&'+new URLSearchParams({theme,view:at,...renderer==='webgpu'?{renderer}:{}}));
+    await page.goto(url+'/world.html?local&'+new URLSearchParams({theme,view:at,renderer}));
     await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles>0,null,{timeout:60000});
     const backend=await page.evaluate(()=>map.tiltshift.backend);
     if(backend!==renderer)throw Error('Asked for '+renderer+', got '+backend);
