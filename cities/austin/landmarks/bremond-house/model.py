@@ -14,13 +14,14 @@ PLACE = {'name': 'John Bremond Jr. House',
  'anchor': [-0.4, 0.37, 17.32]}
 
 
-def pickets(m,wall,z,h,color,spacing=1.98,*,base=True):
+def pickets(m,wall,z,h,color,spacing=1.98,*,base=True,end=True):
     """Return rail, top rail and slim metal uprights."""
     wall.box(wall.length/2,z+h-.09,wall.length,.09,.105,color)
     if base:
         wall.box(wall.length/2,z+.18,wall.length,.064,.074,color)
     n=round(wall.length/spacing) if m.detail else 2
-    for j in range(max(n,1)+1):
+    # End shared runs with a single post at the junction.
+    for j in range(max(n,1)+int(end)):
         wall.box(j*wall.length/max(n,1),z,.084,.084,h,color)
 
 
@@ -98,7 +99,7 @@ def build(m):
                 a=i*pitch
                 b=a+pitch
                 g=m.wall(f.xy(a,-.13),f.xy(b,-.13))
-                pickets(m,g,z,1.05,iron,.51)
+                pickets(m,g,z,1.05,iron,.51,end=i==count-1 or (k==2 and i==0 and z<3))
                 if m.detail:
                     for j in range(5):
                         u=(j+.5)*pitch/5
@@ -118,7 +119,7 @@ def build(m):
     m.prism(band,12.48,14.37,slate,roof=high,cap="777977")
     for f in m.walls(high):
         f.box(f.length/2,14.24,f.length+.21,.28,.26,trim)
-        pickets(m,f,14.47,.61,iron,.73)
+        pickets(m,f,14.47,.61,iron,.73,end=False)
     for k,f in enumerate(m.walls(lower)):
         for j in range(3):
             s=f.length*(j+.5)/3
