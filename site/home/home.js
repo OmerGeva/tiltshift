@@ -78,7 +78,8 @@ function embed(node,options,hint){
 const cities={
   'new-york':{name:'New York',at:[-73.99,40.74]},
   boston:{name:'Boston',at:[-71.1,42.35]},
-  'san-francisco':{name:'San Francisco',at:[-122.4,37.79]}
+  'san-francisco':{name:'San Francisco',at:[-122.4,37.79]},
+  austin:{name:'Austin',at:[-97.74035,30.27467]}
 }
 const tour=[
   ['new-york','flatiron','Flatiron Building'],
@@ -86,9 +87,10 @@ const tour=[
   ['new-york','oculus','The Oculus'],
   ['boston','fenway-park','Fenway Park'],
   ['san-francisco',null,'Financial District'],
+  ['austin','texas-state-capitol','Texas State Capitol'],
   ['new-york','empire-state','Empire State Building']
 ]
-// San Francisco has streets and buildings, without an authored landmark yet.
+// The Financial District stop is a neighborhood view.
 const downtown={center:[-122.4009,37.7937],zoom:16.05,pitch:58,bearing:-32,altitude:20}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const heroNode=$('hero'),stage=$('stage')

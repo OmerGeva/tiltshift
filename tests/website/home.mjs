@@ -59,6 +59,13 @@ await session(async(browser,origin)=>{
     assert.equal(await page.textContent('#city'),'San Francisco');
     await page.waitForTimeout(3200);
     await shot('7-west');
+    await page.click('#next');
+    assert.equal(await page.textContent('#place'),'Texas State Capitol');
+    assert.equal(await page.textContent('#city'),'Austin');
+    assert.match(await page.getAttribute('[data-map]','href'),/city=austin&place=texas-state-capitol/);
+    await page.waitForLoadState('networkidle');
+    await shot('7-austin');
+    await page.click('#prev');
     await page.click('#prev');
     await page.waitForTimeout(3000);
     assert.equal(await page.textContent('#city'),'Boston');

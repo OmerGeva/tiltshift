@@ -7,7 +7,7 @@
   // These are the three files needed to start a city. Fetch them while the
   // browser is parsing the SDK. The SDK also works without these hints.
   const initialCity=new URLSearchParams(location.search).get('city')||'new-york'
-  if(['new-york','boston','san-francisco'].includes(initialCity)){
+  if(['new-york','boston','san-francisco','austin'].includes(initialCity)){
     for(const name of ['city.json','overview.bka','terrain.bkh']){
       const link=document.createElement('link')
       link.rel='preload'

@@ -38,6 +38,18 @@ await session(async(browser,origin)=>{
     await page.keyboard.press('Escape');assert.equal(await page.locator('#sheet[open]').count(),0);
     await page.fill('#search','zzz');assert.ok(await page.isVisible('#none'));await shot('4-none');await page.click('#clear');
     assert.equal(await cards(),Math.min(60,models));
+    await page.click('[data-city=austin]');
+    assert.equal(await page.textContent('#count'),'100 buildings');
+    await flat();
+    await page.fill('#search','Texas State Capitol');
+    assert.equal(await cards(),1);
+    await page.click('.card');await page.waitForSelector('#sheet[open]');
+    assert.equal(await page.textContent('#sheet-name'),'Texas State Capitol');
+    assert.match(await page.textContent('#record'),/City of Austin Watershed Protection Department/);
+    assert.match(await page.getAttribute('#record a.button','href'),/city=austin&place=texas-state-capitol/);
+    await shot('4-austin');
+    await page.keyboard.press('Escape');
+    await page.fill('#search','');
     await page.click('[data-city=boston]');
     assert.equal(await cards(),list.filter(b=>b.city==='boston').length);
     await page.click('[data-view=data]');await flat();await shot('5-data');
