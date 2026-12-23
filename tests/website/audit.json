@@ -8831,6 +8831,71 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/101-park-avenue",
+   "audited": "2026-12-23",
+   "name": "101 Park Avenue",
+   "description": "Original model of the angled office tower and Park Avenue plaza. Roof outlines and heights simplified from NYC survey tiers and aligned with the footprint. Estimated facade divisions, glass tones, entrance and stair proportions, planting, lighting and rooftop equipment. References used only for visual facts.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 531754, BIN 1036144",
+     "use": "Placement, street axes, lower envelope and roof height check (630.64 ft).",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1012950001",
+     "use": "Address, 46 floors and lot dimensions for plaza extent.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 531754, New York tile 3/2_2 building 139",
+     "use": "CityGML roof tiers from the registered survey tile, including setback corners, mechanical drum and east wing.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.101park.com/the-building/",
+     "terms": "reference-only",
+     "use": "Ten exposures, glass canopy, granite lobby, relative mullion spacing and exterior photographs of the sloping entrance."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:101park,_Manhattan.jpg",
+     "terms": "reference-only",
+     "use": "Dark reflective finish, projecting side blade and horizontal floor bands."
+    },
+    {
+     "kind": "reference",
+     "url": "https://apops.mas.org/pops/m050061/",
+     "terms": "reference-only",
+     "use": "Raised southwest plaza, handrail lighting and trees along East 40th Street."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/101-park-avenue/model.py",
+   "recipeSha256": "a49801269b57f28147bd6f2cc3258b59458448a50881799a045bccd7e648267f",
+   "files": {
+    "landmarks/101-park-avenue.bkm": "b8dee0b70555c607bcd0944c84be529377da0289ce10c5da401f2644bea473d3",
+    "landmarks/101-park-avenue-small.bkm": "3be1a76d43220398efc39b4c3e0e8f3125458d5b8c6edb4dd1ba25b45d27182d"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/11-hoyt",
    "name": "11 Hoyt",
@@ -10777,8 +10842,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/375-pearl-street",
    "audited": "2026-12-23",
+   "id": "new-york/375-pearl-street",
    "name": "375 Pearl Street",
    "description": "Intergate.Manhattan after renovation. Original geometry from the NYC footprint rotated to local axes, rounded to orthogonal wings. CityGML roof tiers 159.3, 163.2, 164.3 and 170.6 m above ground, with parapets close to the 171.65 m footprint height. Glazing divisions, bracing, entrances, cooling equipment, lighting and parapets estimated. No lettering or imported imagery.",
    "checked": "2026-12-23",
@@ -10977,6 +11042,80 @@
    "files": {
     "landmarks/388-bridge.bkm": "03fbf3adaf972c7715e92493fc4731bfe113b9cb83ad8e3987809d40e0bed039",
     "landmarks/388-bridge-small.bkm": "ab74a922aa3a63599e5a4b6ead4b7e291e8364e15d04c204a0e85ef7c61d680a"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/3eleven",
+   "audited": "2026-12-23",
+   "name": "3ELEVEN",
+   "description": "Original MIT geometry. NYC OTI footprint simplified to street axes, with NYC Planning PLUTO floor count. Survey roof at 194.2 m treated as occupied roof. Screen above it is an estimate allowing for the higher reported overall height. Wing depths, setbacks, bay spacing, pool deck, mechanical equipment and apartment lights are illustrative. References used for facts only.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 1294316, BIN 1091671 (3/-3_3/13)",
+     "use": "Position, street axes, L-shaped footprint, replacement mask and 637 ft roof datum.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1006750012",
+     "use": "60 floors for vertical rhythm.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://3elevennyc.com/wp-content/uploads/2022/07/building.jpg",
+     "use": "Contrasting double-height facade grids, projecting southern wing, recessed terrace and crown treatment."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://3elevennyc.com/wp-content/uploads/2022/07/img2_2.jpg",
+     "use": "Pool, planters, cabanas and river outlook."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://nyrej.com/img/stories/new/2022/09-13-2022/ODM/DouglastonDev-3Eleven-entry.jpg",
+     "use": "Dark projecting entrance canopy, glazed transoms and silver framing."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://us1.discourse-cdn.com/flex019/uploads/yimby/original/3X/0/8/0851c6158089448241eee4f09c124a8604995910.jpeg",
+     "use": "North corner setback, three podium bays across short end and pier colors."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://images.squarespace-cdn.com/content/v1/5a0e0fdf2278e7be052eaabf/1661377394403-ZF6QF3U44GQQM85S0OTI/image00001-4-scaled.jpeg",
+     "use": "Secondary view of north return and recessed neck above podium."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://newyorkyimby.com/2023/09/3eleven-completes-construction-at-601-west-29th-street-in-west-chelsea-manhattan.html",
+     "use": "Address, corner entrance, amenities and reported overall 695 ft versus municipal roof datum."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/3eleven/model.py",
+   "recipeSha256": "44c051dcb06828bcabf588303934b7dfbb4d2a446887c9be9d304f2251cc9fa1",
+   "files": {
+    "landmarks/3eleven.bkm": "e4e11442bc90d918ca4d1d77ddae001db59a52556bacf46fa6b760920bf0fa3c",
+    "landmarks/3eleven-small.bkm": "ca0284b03c04a971d5d983fef112e7156521bb8683adf3fd3194b38f1f417a1d"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -15730,6 +15869,83 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/international-building",
+   "audited": "2026-12-23",
+   "name": "International Building",
+   "description": "Original model of 630 Fifth Avenue including Palazzo d’Italia and International Building North, based on NYC OTI footprint and 3-D Building Model and DCP PLUTO lot data. Rounded survey outlines and setbacks, 156.4 m main roof. Bay spacing, 41-story floor divisions, plantings, mechanical equipment, finishes and light patterns are illustrative. Sculptures, reliefs and lettering omitted.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 382944, BIN 1083860",
+     "use": "Plan and orientation of the tower and both wings, Fifth Avenue recess, west chamfer and mask.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1012660001",
+     "use": "Shared commercial lot identification only. Its floor count covers a multi-building lot.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 382944, new-york/3/2_4/114",
+     "use": "Packed CityGML roof planes for tower, paired setbacks, garden wings and entrance hall.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://en.wikipedia.org/wiki/International_Building_(Rockefeller_Center)",
+     "use": "41-story tower, six-story wings at 626 and 636 Fifth Avenue, roof gardens, four-pier loggia and limestone with granite base."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:Rockefeller-Center3.jpg",
+     "use": "Narrow eastern tower face with paired windows and dark spandrels."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Mar_2022_02.jpg",
+     "use": "Southwest nine-story shoulder, storefronts and steel sash rhythm."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Mar_2022_51.jpg",
+     "use": "Chamfered west end, low retail frontage, garden parapet and corner windows."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Mar_2022_36.jpg",
+     "use": "Wing facade, central doorway and sixth floor setback."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/international-building/model.py",
+   "recipeSha256": "ad99b4936c89ed2826b0bcfcc7acdd770bc817a9d9252b5e831a9d22bb177544",
+   "files": {
+    "landmarks/international-building.bkm": "6951fec1242b142f2139f8d0bfed071723dfc396f90c95639f6647184bc977bd",
+    "landmarks/international-building-small.bkm": "b905606e83d6c893d1c983ac1e41b40e8972215a235717ffe12330737f177eaa"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/javits-federal-building",
    "name": "Jacob K. Javits Federal Building",
@@ -15999,8 +16215,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/long-lines-building",
    "audited": "2026-12-23",
+   "id": "new-york/long-lines-building",
    "name": "AT&T Long Lines Building",
    "description": "Original model of the windowless exchange. NYC Open Data sets the 60.2 by 36.7 m footprint, bearing and principal roof features. The nominal 162.6 m roof varies across the survey, simplified here to a recessed deck, 164.4 m shafts and 167.5 m screens. Bay profiles, grille depths, panel joints, entrances, rooftop equipment, dish positions and lighting are estimates.",
    "checked": "2026-12-23",
@@ -16427,8 +16643,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/marriott-marquis",
    "audited": "2026-12-23",
+   "id": "new-york/marriott-marquis",
    "name": "New York Marriott Marquis",
    "description": "Original model of the New York Marriott Marquis. NYC footprint and CityGML roof levels from generated record 3/1_4/81 define the block, wing lengths, rooftop enclosure and drum. Simplified setbacks, estimated bridge depths, room bays, mechanical details, glass and lighting. Original abstract screen design without lettering.",
    "checked": "2026-12-23",
@@ -18375,8 +18591,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/one-worldwide-plaza",
    "audited": "2026-12-23",
+   "id": "new-york/one-worldwide-plaza",
    "name": "One Worldwide Plaza",
    "description": "Original model based on NYC OTI footprints and 3-D Building Model, with NYC DCP PLUTO lot data. Rounded and symmetrized survey forms, including the 161 m corner setbacks and 237.7 m lantern tip. The footprint roof field (618.5 ft) describes the shoulder, so the crown follows CityGML. Bay spacing, story divisions, entrance details, dormers, finishes and lighting are illustrative.",
    "checked": "2026-12-23",
@@ -20335,6 +20551,68 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/three-bryant-park",
+   "audited": "2026-12-23",
+   "name": "Salesforce Tower (Three Bryant Park)",
+   "description": "Original model of Three Bryant Park and The Cubes. NYC Open Data defines both footprints, facade orientation and tower roof at 191.1 m. Both survey records have the same height. The western record is a separate retail annex, reconstructed at about 26 m using the engineer’s published description. Estimated crown, roof equipment, glass grid, mechanical band, lobby, retail offsets, plantings and illumination. No artwork or signage reproduced.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1087119 (DOITT 16489), BIN 1090617 (DOITT 1284627), tile 3/1_3/38 and 42",
+     "use": "Tower and annex placement, dimensions, orientation and separate survey masks. Tower roof 627 ft. Duplicate height on the annex discarded.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1009947501",
+     "use": "Block identity, 1095 Avenue of the Americas address and floor count check.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.mdeas.com/three-bryant-park",
+     "terms": "reference-only",
+     "use": "Check the green glazed facade, horizontal spandrels, pale two-level base, lobby and roof planting."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.skyscrapercenter.com/building/1095-avenue-of-the-americas/1936",
+     "terms": "reference-only",
+     "use": "Architectural height of 196.4 m as a check on the recessed rooftop enclosure above the survey roof."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.mdeas.com/the-cubes",
+     "terms": "reference-only",
+     "use": "Western retail volumes, staggered glass boxes, red glazing and plaza planters."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.gmsllp.com/the-cubes-win-gnycuc-outstanding-project-award-for-2014/",
+     "terms": "reference-only",
+     "use": "Verify the western annex at 120 West 42nd as a three-story retail building approximately 85 feet tall."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/three-bryant-park/model.py",
+   "recipeSha256": "45bd2a55a329a4f522298ef26af695ffc9fc127104627b07861681fa0fbe5c2c",
+   "files": {
+    "landmarks/three-bryant-park.bkm": "5acf22d8455a52a387359cdb365954335bd164a7d9952e23cc46d8b816b9204e",
+    "landmarks/three-bryant-park-small.bkm": "996f4e01f938b56675223a6dd4f88f427d34709b7d37440a2135810f1abd4f48"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/three-world-trade-center",
    "name": "3 World Trade Center",
@@ -20375,6 +20653,77 @@
    "files": {
     "landmarks/three-world-trade-center.bkm": "509ea720a1b3206be9fef41562389eaca58d4e9dd0e4f61d0705c5aa76d6bbff",
     "landmarks/three-world-trade-center-small.bkm": "bdcc4cafdfdc2f9d40125cb4d7b48599510dde4ce01a6577526432651e0753af"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/thurgood-marshall-courthouse",
+   "audited": "2026-12-23",
+   "name": "Thurgood Marshall United States Courthouse",
+   "description": "Original geometry. Simplified NYC footprint with three light courts, rounded back and projecting portico. Survey roof faces inform the shaft and shoulder. The GSA 590 ft height includes the finial. Roof slope, intermediate levels, bay rhythm, steps, column profiles and illumination are estimates.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 390889, BIN 1001677",
+     "use": "Position and rotation, irregular base, three courts and curved rear.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1001580061",
+     "use": "Federal lot, use, build year and floor count cross-check.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-model",
+     "record": "DOITT 390889 via 3/-2_-6.bkt building command 4",
+     "use": "Survey anchor for mask, 30–35 m base roofs, 117 m shoulder, narrower upper stage and 174.6 m upper datum.",
+     "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://origin-www.gsa.gov/real-estate/explore-historic-buildings/find-a-historic-federal-building/thurgood-marshall-us-courthouse-new-york-ny",
+     "terms": "reference-only",
+     "use": "GSA history and architectural description. Six-story base, three courts, square tower, 590 ft overall height, ten Corinthian entrance columns, corner urns and gilded pyramid with lantern."
+    },
+    {
+     "kind": "reference",
+     "url": "https://ww3.ca2.uscourts.gov/photos/photos/steps1.jpg",
+     "terms": "reference-only",
+     "use": "Courthouse stair photograph. Broad steps, stone cheek walls, tapered columns and landing."
+    },
+    {
+     "kind": "reference",
+     "url": "https://ixsor.com/images/thurgood-marshall-courthouse.jpg?v=brand6",
+     "terms": "reference-only",
+     "use": "Oblique portico photograph. Shaft joints, rusticated portal, entablature and inset upper windows."
+    },
+    {
+     "kind": "reference",
+     "url": "https://images.squarespace-cdn.com/content/v1/5d0e1f92156c470001eeb814/1566940098654-4UAHO3FKIWY9EZNADS8Y/ThurgoodMarshall4.jpg",
+     "terms": "reference-only",
+     "use": "Night views of upper stories. Arched openings beneath the setback, five bays between crown piers, ribbed pyramid, dormers and glowing lantern."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/thurgood-marshall-courthouse/model.py",
+   "recipeSha256": "0433f010029112529d551315c7e47d593b0530a88716e18468a79305db30625e",
+   "files": {
+    "landmarks/thurgood-marshall-courthouse.bkm": "8e1e28de70cf8663cae73fc974775c9787176b33ddbbb716611b1ca9afc8981b",
+    "landmarks/thurgood-marshall-courthouse-small.bkm": "8871b399e746880cc2a5ec52688e33d7733d0127429376dc7a8eef4346baa126"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -20957,8 +21306,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/waldorf-astoria",
    "audited": "2026-12-23",
+   "id": "new-york/waldorf-astoria",
    "name": "Waldorf Astoria New York",
    "description": "Original stepped masses and octagonal copper lanterns. NYC footprint rounded to a rectangle aligned with 49th Street. The survey roof datum sits just below the historical 625 ft tip. Courts, terrace heights, upper profiles, window counts, canopies and lighting are stylized estimates.",
    "checked": "2026-12-23",
@@ -32996,7 +33345,7 @@
    "audited": "2026-12-23",
    "id": "washington-dc/washington-monument",
    "name": "Washington Monument",
-   "description": "Two courses of marble beneath a stone pyramidion. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "description": "A lighter marble base, a narrow weathered band and a darker upper shaft beneath the pyramidion. Survey plan and elevations with estimated stone tones, joint spacing, details and lighting.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -33041,13 +33390,19 @@
      "url": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000035.pdf",
      "use": "Shaft rises 500 feet, tapering from about 55 to 34 feet, then a roughly 55-foot cap.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://parkplanning.nps.gov/showFile.cfm?projectID=31299&sfid=117266",
+     "use": "Two-foot marble courses, lighter stone below 150 feet and brown streaking in the six courses immediately above the break.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/washington-monument/model.py",
-   "recipeSha256": "9faa254ebf875796ee974adba630c3dda2df9191c50bf94a1be82a248f6cb8dc",
+   "recipeSha256": "e22e4897fb0f95aa27dcd51b34f98911b1e984a3d74e4bb0b5b4ad973f2daf62",
    "files": {
-    "landmarks/washington-monument.bkm": "9349d557a68a8cd0a6652bdc366a20346cb70d7ca9e9cb5ed0521f4152b877fb",
-    "landmarks/washington-monument-small.bkm": "22a9c3dca2d1f56097df363692cfbb1799a57b049750ed9f1990bd237ba61c93"
+    "landmarks/washington-monument.bkm": "b2eec90f786bce7bd71b967b39a3a365467cc40dd283806b54a83922d867d9dc",
+    "landmarks/washington-monument-small.bkm": "bae2f69134ffd2ac578d6befab5c8ad72f3ddae046a1aff77cdfd3ea2f3cd086"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -33055,8 +33410,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/washington-monument.zip",
-    "bytes": 9087,
-    "sha256": "8f7b48cccf50644df1c1019fb95dcb3518bee44fcfe70b61bc659ed96a54da79"
+    "bytes": 23908,
+    "sha256": "1035044017db2e85a67ea374e371189e821fecd2a835fb218794dcb6437741ac"
    }
   },
   {
@@ -35460,7 +35815,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 206,
+  "cited": 212,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -35565,6 +35920,11 @@
     "bin": "1001674",
     "construction_year": "1977",
     "height_roof": "584"
+   },
+   "1001677": {
+    "bin": "1001677",
+    "construction_year": "1933",
+    "height_roof": "544.33794801"
    },
    "1014387": {
     "bin": "1014387",
@@ -35731,6 +36091,12 @@
     "construction_year": "1968",
     "height_roof": "690.17"
    },
+   "1036144": {
+    "bin": "1036144",
+    "name": "101 Park Ave Offices",
+    "construction_year": "1982",
+    "height_roof": "630.64"
+   },
    "1036156": {
     "bin": "1036156",
     "name": "Chrysler Building",
@@ -35841,6 +36207,12 @@
     "construction_year": "1872",
     "height_roof": "25"
    },
+   "1083860": {
+    "bin": "1083860",
+    "name": "International Building",
+    "construction_year": "1932",
+    "height_roof": "511.42"
+   },
    "1083875": {
     "bin": "1083875",
     "name": "Secretariat Building",
@@ -35905,6 +36277,11 @@
     "name": "7 World Trade Center",
     "construction_year": "2003",
     "height_roof": "743.75"
+   },
+   "1087119": {
+    "bin": "1087119",
+    "construction_year": "1972",
+    "height_roof": "627"
    },
    "1087167": {
     "bin": "1087167",
@@ -36160,6 +36537,11 @@
     "construction_year": "2019",
     "height_roof": "750"
    },
+   "1090617": {
+    "bin": "1090617",
+    "construction_year": "1972",
+    "height_roof": "627"
+   },
    "1090646": {
     "bin": "1090646",
     "construction_year": "2022",
@@ -36209,6 +36591,11 @@
     "bin": "1091590",
     "construction_year": "2018",
     "height_roof": "1039"
+   },
+   "1091671": {
+    "bin": "1091671",
+    "construction_year": "2021",
+    "height_roof": "637"
    },
    "1091887": {
     "bin": "1091887",

@@ -270,8 +270,11 @@ async function start(){
     if(!place.value||pendingPlace||riding||choosing)return
     const spot=cities.find(r=>r.id===city.value)?.places.find(p=>p.id===place.value)
     if(!spot)return
-    const {x,y}=map.project(spot.center),box=map.getContainer()
-    if(x<0||x>box.clientWidth||y<0||y>box.clientHeight){
+    const box=map.getContainer(),base=map.project(spot.center)
+    const shown=([x,y])=>x>=0&&x<=box.clientWidth&&y>=0&&y<=box.clientHeight
+    // A view can look at a point high above the ground, like a tram cabin.
+    const aim=layer.viewFor(spot.id,city.value)
+    if(!shown([base.x,base.y])&&!shown(layer.project(aim.center,aim.altitude))){
       place.value=''
       refreshLabels()
     }

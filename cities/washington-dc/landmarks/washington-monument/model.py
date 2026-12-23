@@ -1,6 +1,7 @@
-"""Two courses of marble beneath a stone pyramidion."""
+"""Marble obelisk with a change of stone at the 150-foot level."""
 from math import tau
-from art import rectangle, circle, washed, floodlit, ashlar, metal, pavers
+from random import Random
+from art import rectangle, circle, washed, ashlar, metal, pavers
 
 PLACE = dict(
     name='Washington Monument',
@@ -15,16 +16,43 @@ PLACE = dict(
 )
 
 
-marble = floodlit("a39a88")
-top = floodlit("ada698")
+marble = washed("e3ded2")
+top = washed("d6d2ca")
+
+
+def section(course):
+    width = 16.77 - 6.31 * course / 250
+    return rectangle(0, 0, width, width)
+
+
+def point(ring, side, course, t):
+    a, b = ring[side - 1], ring[side]
+    x, y = (u + (v - u) * t for u, v in zip(a, b))
+    return x, y, course * .6096
 
 
 def build(m):
-    # The change in quarry is legible even from across the river.
-    for (z,w),(h,d),color in zip([(0,16.77),(45.72,14.87),(53.3,14.56)],
-                                 [(45.72,14.87),(53.3,14.56),(152.4,10.46)],
-                                 [marble,washed("e9deca"),floodlit("a49d90")]):
-        m.sides(rectangle(0,0,w,w),z,rectangle(0,0,d,d),h,color)
+    # Two-foot courses. The first six above the construction break have
+    # stronger brown streaking. Keep that narrow transition at map scale.
+    rng = Random(150)
+    for start, end, tones in (
+        (0, 75, (marble, washed("ded9cc"), washed("e6e1d7"))),
+        (75, 81, (washed("bfb3a6"), washed("bfaf9d"), washed("b5a799"))),
+        (81, 250, (washed("cecac1"), washed("d2cec6"), washed("c9c5bd"))),
+    ):
+        if not m.detail:
+            m.sides(section(start), start * .6096, section(end), end * .6096, tones[0])
+            continue
+        # Stagger joints and group neighboring blocks of similar color.
+        for i in range(start, end):
+            j = i + 1
+            low, high = section(i), section(j)
+            for side in range(4):
+                offset = .05 if (i + side) % 2 else -.05
+                cuts = [0, .2 + offset, .4 + offset, .6 + offset, .8 + offset, 1]
+                for left, right in zip(cuts, cuts[1:]):
+                    m.quad(point(low, side, i, left), point(low, side, i, right),
+                           point(high, side, j, right), point(high, side, j, left), rng.choice(tones))
     m.prism(rectangle(0,0,10.46,10.46),152.4,169.25,top,roof=rectangle(0,0,.18,.18))
     m.box(0,0,169.24,.22,.22,.075,metal("b9c3c8"))
     for w in m.walls(rectangle(0,0,10.68,10.68)):

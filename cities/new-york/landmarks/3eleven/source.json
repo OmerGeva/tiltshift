@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/3eleven",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry. NYC OTI footprint simplified to street axes, with NYC Planning PLUTO floor count. Survey roof at 194.2 m treated as occupied roof. Screen above it is an estimate allowing for the higher reported overall height. Wing depths, setbacks, bay spacing, pool deck, mechanical equipment and apartment lights are illustrative. References used for facts only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1294316, BIN 1091671 (3/-3_3/13)",
+      "use": "Position, street axes, L-shaped footprint, replacement mask and 637 ft roof datum.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1006750012",
+      "use": "60 floors for vertical rhythm.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://3elevennyc.com/wp-content/uploads/2022/07/building.jpg",
+      "use": "Contrasting double-height facade grids, projecting southern wing, recessed terrace and crown treatment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://3elevennyc.com/wp-content/uploads/2022/07/img2_2.jpg",
+      "use": "Pool, planters, cabanas and river outlook."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://nyrej.com/img/stories/new/2022/09-13-2022/ODM/DouglastonDev-3Eleven-entry.jpg",
+      "use": "Dark projecting entrance canopy, glazed transoms and silver framing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://us1.discourse-cdn.com/flex019/uploads/yimby/original/3X/0/8/0851c6158089448241eee4f09c124a8604995910.jpeg",
+      "use": "North corner setback, three podium bays across short end and pier colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/5a0e0fdf2278e7be052eaabf/1661377394403-ZF6QF3U44GQQM85S0OTI/image00001-4-scaled.jpeg",
+      "use": "Secondary view of north return and recessed neck above podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2023/09/3eleven-completes-construction-at-601-west-29th-street-in-west-chelsea-manhattan.html",
+      "use": "Address, corner entrance, amenities and reported overall 695 ft versus municipal roof datum."
+    }
+  ]
+}
