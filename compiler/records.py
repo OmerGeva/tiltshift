@@ -74,6 +74,11 @@ def describe(city, height_source, authority, ref, tile):
             surveys.append(("bos-3d", "Model_ID "+ref, "Building outline and vertical measurements."))
         else:
             surveys.append(("mass-buildings", "STRUCT_ID "+ref, "Regional outline, excluding archived and restricted rows."))
+    elif city == "washington-dc":
+        require(authority and height_source in ("flat", "assumed"), "Unexpected District building")
+        surveys.append(("dc-footprints", f"OBJECTID {ref}", "2023 roof outline and structure class."))
+        if height_source == "flat":
+            surveys.append(("dc-heights", f"OID_ORIG {ref}", "Median normalized roof elevation in metres."))
     elif city == "san-francisco":
         surveys.append(("sf-footprints", "Filtered row "+ref, "Outline and survey height. Zero-based CSV row in sf16_bldgid order."))
     else:

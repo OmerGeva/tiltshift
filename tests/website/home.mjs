@@ -70,7 +70,16 @@ await session(async(browser,origin)=>{
     const credits=await page.locator('#hero-map > div > div:last-child').boundingBox();
     assert.ok(picker.y+picker.height<credits.y,name+' controls cover the Austin credits');
     await shot('7-austin');
-    for(let i=0;i<=steps;i++)await page.click('#prev');
+    await page.click('#next');
+    assert.equal(await page.textContent('#city'),'Washington, DC');
+    assert.equal(await page.textContent('#place'),'United States Capitol');
+    await page.waitForTimeout(3000);
+    await shot('7-dc');
+    assert.match(await page.getAttribute('[data-map]','href'),/city=washington-dc&place=us-capitol/);
+    await page.waitForFunction(()=>document.querySelector('#hero-map').textContent.includes('Open Data DC'));
+    const dcCredit=await page.locator('#hero-map > div > div:last-child').boundingBox();
+    assert.ok(picker.y+picker.height<dcCredit.y,name+' controls cover the District credits');
+    for(let i=0;i<=steps+1;i++)await page.click('#prev');
     await page.waitForTimeout(3000);
     assert.equal(await page.textContent('#city'),'Boston');
     await shot('8-boston');

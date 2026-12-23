@@ -12,14 +12,18 @@ from common import City, RAW, city_arg
 from fetch import download
 
 
+def elevation_file(tile):
+    """Fetch a source raster without changing a compiled terrain grid."""
+    url = ("https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/"
+           f"current/{tile}/USGS_13_{tile}.tif")
+    return download(url, tile + ".tif")
+
+
 def interpolate(city, xx, yy):
     lon, lat = city.ll(xx, yy)
     heights = np.zeros_like(xx, dtype=float)
     for tile in city.config.get("elevation", []):
-        url = ("https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/"
-               f"current/{tile}/USGS_13_{tile}.tif")
-        path = download(url, tile+".tif")
-        with rasterio.open(path) as src:
+        with rasterio.open(elevation_file(tile)) as src:
             left, low, right, high = src.bounds
             use = (lon >= left) & (lon < right) & (lat >= low) & (lat < high)
             if not np.any(use):

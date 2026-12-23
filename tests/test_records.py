@@ -95,3 +95,12 @@ class SurveyRecords(unittest.TestCase):
             keys("new-york","flat",True,"1000000")
         with self.assertRaises(ValueError):
             keys("boston","unknown",True,"BOS-42")
+
+    def test_district_height_evidence_requires_an_observation(self):
+        flat = describe("washington-dc", "flat", True, "3216", "-1_1")
+        self.assertEqual([s[:2] for s in flat],
+                         [("dc-footprints","OBJECTID 3216"), ("dc-heights","OID_ORIG 3216")])
+        self.assertEqual(describe("washington-dc", "assumed", True, "3216", "-1_1"), flat[:1])
+        for source, municipal in (("height", True), ("flat", False)):
+            with self.assertRaisesRegex(ValueError, "Unexpected District building"):
+                describe("washington-dc", source, municipal, "3216", "-1_1")

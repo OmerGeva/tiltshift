@@ -79,7 +79,8 @@ const cities={
   'new-york':{name:'New York',at:[-73.99,40.74]},
   boston:{name:'Boston',at:[-71.1,42.35]},
   'san-francisco':{name:'San Francisco',at:[-122.4,37.79]},
-  austin:{name:'Austin',at:[-97.74035,30.27467]}
+  austin:{name:'Austin',at:[-97.74035,30.27467]},
+  'washington-dc':{name:'Washington, DC',at:[-77.01,38.89]}
 }
 const tour=[
   ['new-york','flatiron','Flatiron Building'],
@@ -88,6 +89,7 @@ const tour=[
   ['boston','fenway-park','Fenway Park'],
   ['san-francisco',null,'Financial District'],
   ['austin','texas-state-capitol','Texas State Capitol'],
+  ['washington-dc','us-capitol','United States Capitol'],
   ['new-york','empire-state','Empire State Building']
 ]
 // The Financial District stop is a neighborhood view.
