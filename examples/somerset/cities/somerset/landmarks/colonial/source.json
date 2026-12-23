@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "checked": "2026-12-23",
+  "id": "somerset/colonial",
+  "origin": "survey",
+  "license": "MIT",
+  "description": "Original procedural house. Roof edges estimated on the half-foot grid, with lidar returns near 37.0 and 37.4 m above datum and front grade near 29.7 m. Flat lawn, approximate eaves, rear and side openings, colors, landscaping and lights. Updated deck follows the aerial. Derivative product by Tiltshift contributors. NJ Office of Information Technology, Office of GIS 2025 aerial imagery was interpreted as simplified metric roof extents, orientation, deck, driveway, walkway and planting positions and combined with USGS lidar.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nj-ortho",
+      "record": "H8D9_SE, NJ State Plane EPSG:3424 around 493552 E, 611912 N (US survey feet), within 100 ft",
+      "use": "Roof plan, apparent bearing, placement and site features",
+      "url": "https://njogis-imagery.s3-us-west-2.amazonaws.com/2025/cog/H8D9_SE.tif",
+      "terms": "NJOGIS-2025",
+      "termsUrl": "https://geoapps.nj.gov/njgin/documents/NJGIN_Disclaimer.pdf",
+      "credit": "Derivative product by Tiltshift contributors. NJ Office of Information Technology, Office of GIS 2025 aerial imagery was interpreted as simplified metric roof extents, orientation, deck, driveway, walkway and planting positions and combined with USGS lidar."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NJ_NW6Co_2017 EPT nodes at depths 4–10 containing NJ State Plane points (493552,611912), (493580,611912), (493580,611889) at EPT z=42 m. Select returns within 90 ft east/west and 100 ft north/south of the first point.",
+      "use": "Estimate two main ridges, garage ridge, eaves and grade from local elevation profiles",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NJ_NW6Co_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://api.kartaview.org/2.0/photo/?sequenceId=11423561&sequenceIndex=3012",
+      "use": "© Grab and KartaView Contributors, CC BY-SA 4.0, 2022-09-08. Visual checks of window and door counts, gable and vent styles, porch posts, brick, siding and trim colors. Geometry and textures authored independently."
+    }
+  ]
+}

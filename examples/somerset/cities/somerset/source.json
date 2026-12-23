@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "checked": "2026-12-23",
+  "city": "somerset",
+  "scope": "Single-house study in Somerset, New Jersey. Lidar digest covers the EPT index.",
+  "datasets": {
+    "nj-ortho": {
+      "name": "NJ 2025 six-inch leaf-off orthophotography",
+      "url": "https://njogis-imagery.s3-us-west-2.amazonaws.com/2025/cog/H8D9_SE.tif",
+      "terms": "NJOGIS-2025",
+      "termsUrl": "https://geoapps.nj.gov/njgin/documents/NJGIN_Disclaimer.pdf",
+      "use": "Site placement and plan measurements",
+      "credit": "Derivative product by Tiltshift contributors. NJ Office of Information Technology, Office of GIS 2025 aerial imagery was interpreted as simplified metric roof extents, orientation, deck, driveway, walkway and planting positions and combined with USGS lidar.",
+      "sha256": {
+        "H8D9_SE.tif": "112332c5d59fd1ebe3384f78a748cf194897dc7fdc4bc100b0f08d444fdd5418"
+      }
+    },
+    "usgs-lidar": {
+      "name": "USGS 3DEP Northwest New Jersey six county survey 2017–18",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NJ_NW6Co_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Roof planes, front grade and relative elevations",
+      "sha256": {
+        "NJ_NW6Co_2017/ept.json": "38d791e6f99719be44b187147f52da81f7f6b7416367e52ead59d31fe4e19e36"
+      }
+    }
+  }
+}
