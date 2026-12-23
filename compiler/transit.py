@@ -96,14 +96,14 @@ def red_line(m, x, y, grade, n=6):
                 if m.detail:m.light(*point(10.68*s,sign*1.05,1.45),7.22,tint,True)
 
 
-def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02):
-    """A static stainless-steel consist with four door pairs per side.
+def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02,moving=False):
+    """A stainless-steel consist with four door pairs per side.
     Its long axis is +Y. Each car pitches to follow the local track.
     """
     shell=metal("cbd3dc")
     lower=metal("abb7c4")
     front="293443"
-    glasswork=warm("32455d")
+    glasswork=lit("ffe1a6") if moving else warm("32455d")
     for i in range(cars):
         mid=y+(i-(cars-1)/2)*18.345
         end=9.004
@@ -114,6 +114,9 @@ def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02):
             girder(m,p(u,v-span*.5,h),p(u,v+span*.5,h),w,d,tint)
         band(0,0,.764,17.994,2.693,.911,front)
         band(0,0,2.212,18.109,width,2.499,shell)
+        if moving and not m.detail:
+            band(0,0,2.568,18.05,width+.04,1.112,glasswork)
+            continue
         band(0,0,1.49,18.151,width+.019,.65,lower)
         band(0,0,2.568,18.05,width+.022,1.112,front)
         band(0,0,3.552,18.011,width-.237,.31,shell)
@@ -134,8 +137,8 @@ def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02):
                         band(u,(j-1)*4.377+s*.643,2.56,1.117,.058,.916,glasswork)
                 band(u,4.393,3.251,1.88,.045,.251,lit(marker))
                 band(u,7.881,2.532,.671,.08,.855,glasswork)
-        if i in (0,cars-1):
-            t=-1 if i==0 else 1
+        for t in (-1,1):
+            if i != (0 if t<0 else cars-1):continue
             band(0,t*end,2.227,.327,width+.046,2.664,front)
             band(0,t*(end+.166),2.52,.091,width-.19,1.137,glass("293747"))
             band(0,t*(end+.199),2.27,.097,.711,2.538,shell)
@@ -144,4 +147,4 @@ def subway(m,x,y,level,cars=10,marker="ffa446",width=3.02):
             for s in (-1,1):
                 c="fff1bc" if t<0 else "ef3623"
                 band(s*1.088,t*(end+.184),1.45,.071,.352,.273,lit(c))
-                m.light(*p(s*1.088,t*(end+.504),1.45),5.93,c,True)
+                if not moving:m.light(*p(s*1.088,t*(end+.504),1.45),5.93,c,True)
