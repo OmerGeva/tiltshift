@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "washington-dc/pentagon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original simplified exterior of the five concentric rings around the planted court. Approximate center and bearing estimated from the historic district description and Arlington context. Ring widths, roof pitches, windows, cross wings, paving, landscaping and lighting are illustrative. No surrounding campus buildings modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_51013_edges.zip, TLID 640732710 (Pentagon Access Rd)",
+      "use": "Check alignment and placement against the Arlington road network.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n39w078.tif, DC pack near the Pentagon, sampled at 50 m intervals",
+      "use": "Estimate ground variation for the foundations and courtyard.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/78b603e7-43ac-4bc9-b86d-7de4f2f487a8",
+      "use": "National Register nomination, sections 7 and 10. Approximate site, 921.6-foot sides, limestone, five-acre court, exterior window bands and rectangular colonnades.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://dhr.fr.virginia.gov/wp-content/uploads/2023/03/000-0072_The_Pentagon_Office_Complex_2023_Update_BI_NRHP_Final.pdf",
+      "use": "Historic district description, approximate placement and orientation of the exterior relative to the district.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/p/pentagon-9-11-footnotes.html",
+      "use": "Height of 71 feet and contrast between flat concrete roofs and sloped slate roofs over the inner and outer rings and ten transverse wings.",
+      "terms": "reference-only"
+    }
+  ]
+}
