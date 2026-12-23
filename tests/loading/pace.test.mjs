@@ -26,6 +26,22 @@ test('a quick link opens after a few tiles and a slow one closes it',()=>{
   for(let i=0;i<9;i++)pace.arrived(3000,27000);
   assert.equal(pace.window,2);
 });
+test('only a link that stays quick goes past eight transfers',()=>{
+  const pace=new Pace();
+  for(let i=0;i<5;i++)pace.arrived(90,27000);
+  assert.equal(pace.window,8);
+  for(let i=0;i<20;i++)pace.arrived(90,27000);
+  assert.equal(pace.window,24);
+  // The transfers now hold each other up, but none is late yet.
+  pace.arrived(200,27000);
+  assert.equal(pace.window,22);
+  for(let i=0;i<20;i++)pace.arrived(200,27000);
+  assert.equal(pace.window,8);
+  assert.equal(pace.roomy,true);
+  // 5 Mbps with 120 ms of latency, shared by eight.
+  for(const bytes of [27000,69000,14000,30000])pace.arrived(120+bytes/78,bytes);
+  assert.ok(pace.window<=8);
+});
 test('1.5 Mbps with 150 ms of latency never counts as quick',()=>{
   const pace=new Pace();
   for(const bytes of [27000,69000,14000,130000,30000,18000,90000])for(let i=0;i<4;i++)pace.arrived(150+bytes/187.5,bytes);
@@ -94,7 +110,7 @@ test('bytes from the browser cache and abandoned transfers are judged correctly'
     assert.equal(pace.roomy,false,'the log is full');
     performance.getEntriesByName=()=>[{startTime:performance.now(),encodedBodySize:27000,transferSize:27300}];
     for(let i=0;i<9;i++)pace.arrived(4,27000,'http://x/tile');
-    assert.equal(pace.window,8);
+    assert.ok(pace.window>=8);
   }finally{performance.getEntriesByName=real;}
   pace.stalled();pace.stalled();
   assert.equal(pace.roomy,false);
