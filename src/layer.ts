@@ -667,7 +667,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     let result;
     try{
       result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,groundOnly:s.groundOnly,night:this.night,
-        time:this.time,ambientTime:this.ambient.sample(c,batches,moving),aperture:0,focus:1,sun:this.options.sun});
+        time:this.time,ambientTime:this.ambient.sample(c,batches,map.isZooming()),aperture:0,focus:1,sun:this.options.sun});
     }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();
     this.triangles=result.triangles+1;this.calls=result.drawCalls+1;

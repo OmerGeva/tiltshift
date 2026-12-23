@@ -46,8 +46,8 @@ export class Ambient {
     this.timer=this.last=undefined;
     return this.seconds;
   }
-  sample(c:Camera,batches:Batch[],moving:boolean){
-    if(moving||document.hidden||this.reduced.matches||c.view.zoom<16.5)return this.pause();
+  sample(c:Camera,batches:Batch[],zooming:boolean){
+    if(zooming||document.hidden||this.reduced.matches||c.view.zoom<16.5)return this.pause();
     if(c!==this.camera){
       this.camera=c;
       this.visible.clear();
