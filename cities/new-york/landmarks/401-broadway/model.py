@@ -3,7 +3,7 @@ from art import ashlar, brick, glass, metal, rectangle, warm, window
 
 PLACE = dict(name="401 Broadway", at=[-74.002795, 40.71892], angle=-31,
              group="building", view=[0, 0, 54, 18.18, 52, -119],
-             anchor=[0, 3, 109], detail=66,
+             anchor=[0, 4, 106], detail=66,
              replace=[[-1, 0, 40, 13], [-15, 12, 13, 11]])
 
 STONE = ashlar("dfcdb0")
@@ -136,7 +136,7 @@ def build(m):
         (18, 71.8, 18, -3.1, -4.75),
         (20, 78.5, 16.1, -1.45, -3.1),
         (22, 85.5, 14.3, .65, -.95),
-        (24, 92.3, 12.5, 2.4, -.35),
+        (24, 89.4, 12.5, 2.4, -.35),
     ):
         n = 3 if floor == 0 else 11 if floor == 3 else 2
         front = [(-22.85, south)]
@@ -164,20 +164,44 @@ def build(m):
 
     address(m)
 
-    # Brick service tower and a shallow hipped metal cap.
-    tower = rectangle(-.25, 3.7, 19.8, 7)
-    m.prism(tower, 92.3, 103.8, BUFF, cap=False)
+    # The west return encloses a low roof with an L-shaped stair enclosure.
+    for wall in m.walls(ring):
+        wall.box(wall.length/2, 89.4, wall.length, .35, 1.25, BUFF, top=STONE)
+    m.prism([(-22.85, -.35), (-14.2, -.35), (-14.2, 3.4),
+             (-19.2, 3.4), (-19.2, 13.1), (-22.85, 13.1)],
+            89.4, 92.7, BUFF, cap="978f82")
+    m.box(-21.3, 3.15, 92.7, 3.1, 3.2, 3.2, BUFF, top=STONE, bottom=False)
+    m.box(.3, .87, 89.4, 3.15, 2.32, 4.65, BUFF, top=STONE, bottom=False)
+
+    # Survey cross sections put the eaves near 101 m and ridge at 105.7.
+    tower = rectangle(0, 4.1, 16.65, 6.2)
+    m.prism(tower, 89.4, 101, BUFF, cap=False)
     for side, wall in enumerate(m.walls(tower)):
-        if side == 2:
-            for i in range(9):
-                wall.panel(1.1+i*2.2, 92.9, 1.32, 10.1, SPANDREL, .09)
-            continue
-        bays = 5 if side % 2 == 0 else 2
+        bays = 6 if side % 2 == 0 else 2
+        pitch = wall.length/bays
         for i in range(bays):
-            s = (i+.5)*wall.length/bays
-            wall.arch(s, 93.2, 2.35, 9.5, SPANDREL, .08, 5)
-            for j in range(3):
-                wall.panel(s, 94+j*2.75, 1.52, 1.66, glass("354653"), .16)
-        wall.box(wall.length/2, 103.35, wall.length, .48, .45, STONE)
-    m.prism(tower, 103.8, 108.5, metal("816d63"), roof=rectangle(-.25, 3.7, 13, .45))
-    m.box(-20.8, 7, 92.3, 3.6, 11, 2.8, BUFF, top=ROOF, bottom=False)
+            s = (i+.5)*pitch
+            wall.panel(s, 91.2, 1.94, 8.7, brick("897366"), .08)
+            if side != 2:
+                for j in range(3):
+                    wall.panel(s, 91.7+j*2.82, 1.42, 1.72, glass("354653"), .16)
+            if m.detail:
+                for dx in (-.65, 0, .65):
+                    wall.arch(s+dx, 99.42, .61, .92, "725d50", .18, 4)
+                wall.box(s-pitch/2+.25, 99.25, .5, .45, 1.37, STONE, .1)
+        wall.box(wall.length/2, 100.62, wall.length, .42, .38, TRIM)
+    copper = metal("90746a")
+    seam = metal("594a46")
+    m.prism(rectangle(0, 4.1, 17.1, 6.62), 101, 105.55, copper,
+            roof=rectangle(0, 4.1, 10.6, .46))
+    m.box(0, 4.1, 105.55, 10.84, .59, .21, seam, bottom=False)
+    if m.detail:
+        for sign in (-1, 1):
+            for i in range(-11, 12):
+                x = i*.72
+                t = min(1, (8.55-abs(x))/3.25)
+                m.beam((x, 4.1+sign*3.31, 101),
+                       (x, 4.1+sign*(3.31-3.08*t), 101+4.55*t), .052, seam, 4)
+            for end in (-1, 1):
+                m.beam((end*8.55, 4.1+sign*3.31, 101),
+                       (end*5.3, 4.1+sign*.23, 105.55), .11, seam, 5)
