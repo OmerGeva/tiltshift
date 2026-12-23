@@ -11,6 +11,10 @@ crate-type = ["cdylib"]
 test = false
 doctest = false
 
+[features]
+# The encoder in ../encoder compiles the same model. It is never set here.
+enc = []
+
 [profile.release]
 opt-level = 3
 lto = "fat"

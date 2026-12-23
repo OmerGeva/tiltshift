@@ -8,6 +8,7 @@ use crate::fixtures::{Unit, fixture};
 use crate::heights::{Field, heights};
 use crate::math::{floor, hypot, length, max, min, round};
 use crate::mesh::{Layer, Mesh, Point, UP, dims, norm, norm_wall, pack};
+use crate::packed;
 use crate::unpack::unpack;
 
 const SIZES: [f64; 4] = [8192.0, 2048.0, 1024.0, 512.0];
@@ -408,6 +409,7 @@ fn page_id(x: f64, y: f64) -> u32 {
 pub fn decode<'a>(arena: &'a Arena, state: &'a State, masks: &[Mask], input: &'a [u8]) -> Option<Tile<'a>> {
     let bytes = match input.get(..4)? {
         b"BK02" | b"BP02" => unpack(arena, input)?,
+        b"BK03" | b"BP03" => packed::decode(input, state.prior?).ok()?.leak(),
         _ => input,
     };
     let overlay = match &bytes[..4] {
