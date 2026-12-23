@@ -209,8 +209,13 @@ await session(async(browser,_origin,family)=>{
       await page.close();
     },
     async 'tiles later than any patience arrive once'(){
-      let n=0;
-      const {page,errors,rule}=await open(url,path=>/\.bkt$/.test(path)&&++n>2?wait(13000):undefined);
+      const slow=new Set(),seen=new Set();
+      const {page,errors,rule}=await open(url,path=>{
+        if(!/\.bkt$/.test(path))return;
+        seen.add(path);
+        if(seen.size>2&&seen.size<=6)slow.add(path);
+        return slow.has(path)?wait(13000):undefined;
+      });
       await taken(page,30000);
       await page.evaluate(()=>map.borough.whenIdle());
       // A second request may start, but its answer must not be awaited.
