@@ -50,6 +50,8 @@ export interface Landmark extends View {
   position: Vec3;
   /** Optional time-keyed translation for a rigid model. */
   motion?: MotionKey[];
+  /** Reuse one car mesh along a closed path at fixed time intervals. */
+  consist?: [cars:number, intervalSeconds:number];
   radius: number;
   height: number;
   file: string;
