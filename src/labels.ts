@@ -213,13 +213,13 @@ export class Labels {
     }
     this.active=next;
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-    // Choose once per viewport. A wide screen can have more labels than
-    // the small atlas can hold and would evict its own text every frame.
-    const cache=labelLimit(c)<=34;
-    for(const p of next.values())this.paint(p,night,opacity,cache);
+    // A wide screen shows more names than the smallest atlas can hold and
+    // would evict its own text every frame. 2 MiB on a phone, up to 6 MiB.
+    this.atlas.limit=Math.max(this.atlas.limit,clamp(Math.ceil(labelLimit(c)*.28),8,24));
+    for(const p of next.values())this.paint(p,night,opacity);
     return changing;
   }
-  private paint(p:Placement,night:number,opacity:number,cache:boolean){
+  private paint(p:Placement,night:number,opacity:number){
     const ctx=this.ctx,role=p.anchor.role,road=role===0,dark=night>.53;
     ctx.save();
     ctx.globalAlpha=p.alpha*opacity*(road?.96:role===2?.85:1);
@@ -233,7 +233,7 @@ export class Labels {
     ctx.scale(p.size/16,p.size/16);
     // Only the ink is reused. Position, perspective, opacity, collision
     // and occlusion are evaluated against the current frame.
-    if(!cache||!this.atlas.draw(ctx,(dark?'d':'l')+role+p.text,p.inkWidth,t=>this.text(t,p,dark)))
+    if(!this.atlas.draw(ctx,(dark?'d':'l')+role+p.text,p.inkWidth,t=>this.text(t,p,dark)))
       this.text(ctx,p,dark);
     ctx.restore();
   }

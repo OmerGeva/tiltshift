@@ -9,7 +9,7 @@ import type { PageMask } from '../tiles/pages';
 import type { Quality, Vec3, MotionKey } from '../types';
 import { objectMesh } from '../objects';
 import { reflection } from './reflection';
-import {lightMatrix} from './light';
+import {lightMatrix,ShadowClock} from './light';
 import { Bloom, bloomShader } from './bloom';
 import { Instances } from './instances';
 import { Cables,cableVertex,cableFragment } from './wires';
@@ -19,25 +19,37 @@ type GL = WebGL2RenderingContext;
 export class Program {
   id: WebGLProgram;
   locations: Record<string,WebGLUniformLocation>={};
-  constructor(private gl:GL,vs:string,fs:string) {
+  private shaders:WebGLShader[]=[];
+  /** Programs created together also compile together, provided nobody asks
+   * for a result in between. The owner of a deferred one calls finish(). */
+  constructor(private gl:GL,vs:string,fs:string,deferred=false) {
     this.id=gl.createProgram()!;
     for (const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]] as const) {
       const shader=gl.createShader(type)!;
       gl.shaderSource(shader,source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader) || 'Shader failed');
       gl.attachShader(this.id,shader);
-      gl.deleteShader(shader);
+      this.shaders.push(shader);
     }
     gl.linkProgram(this.id);
+    if(!deferred)this.finish();
+  }
+  /** Report a failure and read the uniforms. This waits for the driver. */
+  finish() {
+    const {gl,shaders}=this;
+    if(!shaders.length)return;
+    for(const shader of shaders)
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader)||'Shader failed');
     if(!gl.getProgramParameter(this.id,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(this.id) || 'Link failed');
     for(let i=0;i<gl.getProgramParameter(this.id,gl.ACTIVE_UNIFORMS);i++) {
       const name=gl.getActiveUniform(this.id,i)!.name;
       this.locations[name]=gl.getUniformLocation(this.id,name)!;
     }
+    // Only a sound program gets here. A broken one throws every time.
+    for(const shader of shaders.splice(0))gl.deleteShader(shader);
   }
-  use() {this.gl.useProgram(this.id);return this.locations;}
-  destroy(){this.gl.deleteProgram(this.id);}
+  use() {this.finish();this.gl.useProgram(this.id);return this.locations;}
+  destroy(){for(const s of this.shaders)this.gl.deleteShader(s);this.gl.deleteProgram(this.id);}
 }
 
 
@@ -218,7 +230,7 @@ export class Renderer implements Scene.Engine {
   private rawDepth:WebGLSampler;
   private shadowSpan=256;
   private resolution:number;
-  private lastShadow='';
+  private shadowClock=new ShadowClock();
   private light=new Float32Array(16);
   private calls=0;
   private triangles=0;
@@ -230,7 +242,7 @@ export class Renderer implements Scene.Engine {
     camera:Camera;time:number;night:number;azimuth:number;altitude:number;
     near:WebGLTexture;far:WebGLTexture;pages?:Uint8Array;ids:number[];
   };
-  get refining(){return this.history.active;}
+  get refining(){return this.history.active||this.shadowClock.late;}
   constructor(public canvas:HTMLCanvasElement,public quality:Quality,context?:GL,fade?:number) {
     const gl=context??canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,
       powerPreference:'high-performance',preserveDrawingBuffer:false});
@@ -239,11 +251,11 @@ export class Renderer implements Scene.Engine {
     this.multi=gl.getExtension('WEBGL_multi_draw');
     this.history=new DetailHistory(gl,clamp(fade??(quality==='high'?0:190),0,1000));
     this.empty=texture(gl,1,1,gl.RGBA8,gl.NEAREST);
-    this.main=new Program(gl,vertex,fragment);
-    this.cast=new Program(gl,vertex,depth);
-    this.post=new Program(gl,fullScreen,post);
-    this.bloomProgram=new Program(gl,fullScreen,bloomShader);
-    this.lamps=new Program(gl,lightVS,lightFS);
+    this.main=new Program(gl,vertex,fragment,true);
+    this.cast=new Program(gl,vertex,depth,true);
+    this.post=new Program(gl,fullScreen,post,true);
+    this.bloomProgram=new Program(gl,fullScreen,bloomShader,true);
+    this.lamps=new Program(gl,lightVS,lightFS,true);
     this.lightsVAO=gl.createVertexArray()!;
     const m=new Mesh();
     for(const [x,y] of [[-200000,-200000],[200000,-200000],[200000,200000],[-200000,200000]])
@@ -426,14 +438,14 @@ export class Renderer implements Scene.Engine {
     this.sun=[Math.sin(azimuth)*Math.cos(altitude),Math.cos(azimuth)*Math.cos(altitude),Math.sin(altitude)];
     this.bindPages(batches,c);
     const useShadow=c.mpp<5&&night<1;
+    if(!useShadow)this.shadowClock.late=false;
     if(useShadow) {
       const width=Math.max(256,2**(Math.ceil(Math.log2(c.mpp*Math.max(c.width,c.height)*1.74)*2)/2));
       const grid=width/8;
       const pivot:Vec3=[Math.round(c.target[0]/grid)*grid,Math.round(c.target[1]/grid)*grid,Math.round(c.target[2]/grid)*grid];
-      const key=[azimuth,altitude,width,...pivot,+(c.mpp>.55),...batches.map(b=>b.id)].join(':')+pose;
-      if (key!==this.lastShadow) {
+      const place=[azimuth,altitude,width,...pivot,+(c.mpp>.55)].join(':')+pose;
+      if (this.shadowClock.due(place,batches,c)) {
         this.light=lightMatrix(pivot,this.sun,width,this.resolution);this.shadowSpan=width;
-        this.lastShadow=key;
         gl.viewport(0,0,this.resolution,this.resolution);
         gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadow);
         gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -570,7 +582,7 @@ export class Renderer implements Scene.Engine {
         gl.viewport(0,0,w,h);
         this.calls+=5;
       }
-      this.settled={camera:c,time:frame.time,night,azimuth,altitude,near,far,
+      if(!this.shadowClock.late)this.settled={camera:c,time:frame.time,night,azimuth,altitude,near,far,
         pages:batches.find(b=>b.cover)?.cover?.data,ids:batches.map(b=>b.id)};
       this.present(frame,post,near,far);
     }
@@ -641,6 +653,8 @@ export class Renderer implements Scene.Engine {
     gl.uniform1i(loc.pageLevel,-1);
     this.calls+=2;this.triangles+=batch.count/3;
   }
+  /** Fail here, before a frame depends on it. */
+  check(){for(const p of [this.main,this.cast,this.post,this.bloomProgram,this.lamps])p.finish();}
   destroy(){
     const gl=this.gl;
     if(this.pages)gl.deleteTexture(this.pages);
