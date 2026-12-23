@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/245-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model from NYC Open Data. The 110.5 by 51.7 m footprint sets the origin. Rounded CityGML levels of 35.7, 38.3, 187, 188.1, 188.2 and 197.9 m resolve the setbacks and screen beyond the single 186.7 m footprint height. Estimated bay spacing, lobby, colors, floor divisions, lighting and plant. Shows the renovated Park frontage without temporary construction or proposed roof landscaping.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 740003, BIN 1036205, base_bbl 1013010001",
+      "use": "Photogrammetric footprint center, rotation, podium dimensions and replacement mask. Roof field 612.43 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013010001",
+      "use": "245 Park Avenue address, 45 floors and single-building lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 740003, eight roof faces in new-york/3/2_3/34",
+      "use": "Local extents and elevations of podium, intermediate step, both wings and raised central roof screen from the packed CityGML survey.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2026/10/30/construction-update-245-park-avenue-kpf",
+      "terms": "reference-only",
+      "use": "Park Avenue views of the six-story podium, pale terracotta grid, screen panels and paired windows between bronze ribs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:245parkNYC.jpg",
+      "terms": "reference-only",
+      "use": "Historical upward view for the projecting central shaft, dark metal piers, reflective spandrels and recessed crown."
+    }
+  ]
+}

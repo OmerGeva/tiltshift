@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/300-madison",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model from NYC Open Data. Rounded the survey outlines and used the CityGML podium at 45.5 m, roof well at 157.5 m, screen at 164.7 m and plant tops at 169.1 and 169.3 m. The footprint file reports 162.9 m for the roof. Floor spacing, facade fins, corner recess, lighting and rooftop equipment are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1085972, DOITT 996719",
+      "use": "L-shaped outline, grid bearing and 534.4 ft roof height comparison.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012760058",
+      "use": "Match 300 Madison Avenue and check the 36-floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 996719, new-york 3/2_2/16, seven roof faces",
+      "use": "Survey anchor and replacement mask, podium and tower dimensions, eastern roof recess and plant heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gmsllp.com/portfolio/300-madison-avenue/",
+      "terms": "reference-only",
+      "use": "Corner views and elevated view of mirrored podium, pale spandrels and terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.newyorkitecture.com/300-madison-avenue/",
+      "terms": "reference-only",
+      "use": "Recessed corner doors, framed glass stack and illuminated fascia above shops."
+    },
+    {
+      "kind": "reference",
+      "url": "https://siny.org/project/300_madison_avenue/",
+      "terms": "reference-only",
+      "use": "Stainless steel spandrels and fins."
+    },
+    {
+      "kind": "reference",
+      "url": "https://karenseongarchitect.com/design-and-construction-2/design-and-construction/",
+      "terms": "reference-only",
+      "use": "Undulating pattern of curtain wall elements."
+    }
+  ]
+}

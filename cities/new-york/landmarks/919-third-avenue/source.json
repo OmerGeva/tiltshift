@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/919-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original steel and glass office tower. NYC footprints give a 178 m nominal roof and the outline. Matched NYC 3-D survey tiers used at 25.2, 180.2 and 190.9 m, squared and aligned to the footprint. PLUTO counts 46 floors versus 47 marketed stories. Estimated floor spacing, mechanical bands, lobby recess, canopy, glazing rhythm, rear facade, roof equipment and occupancy. Separate low corner structure retained.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1038577, DOITT 641481. Adjacent BIN 1085955 retained.",
+      "use": "Plan edges, orientation, roof height and replacement limits",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013290001, 919 3 AVENUE",
+      "use": "Address, geographic origin and floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 641481 via new-york/3/4_4/75",
+      "use": "Roof tiers and tower position from surveyed faces in full detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://slgreen.com/properties/919-third-avenue/",
+      "use": "Owner description and exterior gallery for marketed stories, dark steel and glass grid, paired mechanical bands, glazed entry and canopy."
+    }
+  ]
+}

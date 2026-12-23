@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/712-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Simplified NYC footprint and survey centroid. Tile 3/2_5 command 95 gives an estimated 34.2 by 21.7 m shaft, 20.3–24.4 m podium and stepped west wing to 58 m. Interpret the NYC roof field as parapet and the lidar estimate of 197.1 m as plant roof. Crown cuts, floor spacing, storefront proportions, stonework, equipment and occupancy are illustrative. No lettering or decorative artwork reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1077363, DOITT 713006, base_bbl 1012710038",
+      "use": "Centroid, orientation, simplified podium and mask. Roof field 636 ft (193.85 m).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012710038, MN, 712 5 AVENUE",
+      "use": "Confirm Manhattan site and address.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "District 0_1, tile 2_5, building 95 (BIN 1077363)",
+      "use": "Laser-derived step estimates for tower plan, podium, west wing and roof elevations. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/712_Fifth_Avenue",
+      "terms": "reference-only",
+      "use": "Facade materials, 8 and 10 bay arrangement, mechanical belts, loggia and frontages."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:712FifthNYC.jpg",
+      "terms": "reference-only",
+      "use": "Lower tower and north return, window rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:5th_Av_Jun_2021_243.jpg",
+      "terms": "reference-only",
+      "use": "Three arches and pilasters of the southern frontage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Coty_Building_on_Fifth_Avenue_(1).jpg",
+      "terms": "reference-only",
+      "use": "Five vertical glazed divisions and pale cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:5th_Avenue_-_panoramio_(8).jpg",
+      "terms": "reference-only",
+      "use": "Night contrast and sparse office lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Skyscraper_MOMA_(6217863416).jpg",
+      "terms": "reference-only",
+      "use": "Notched crown, central cross and pale marble grid."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/810-seventh",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model from NYC Open Data. PLUTO lot anchor and 41 stories, BUILDING footprint and orientation, CityGML tiers aligned to that perimeter with simplified corners. Main roof near 161.5 m, rear screen 167.5 m. West terraces combined at 51.3 m. Estimated facade spacing, lobby, canopy, mechanical grilles, equipment, colors and occupancy.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1024828, DOITT 456496",
+      "use": "Photogrammetric perimeter, orientation and 528.71 ft roof datum",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010240038, 1680 Broadway",
+      "use": "Lot anchor, address match and 41 stories",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 456496, new-york/3/1_5/7",
+      "use": "Roof outlines, terrace and crown elevations and survey replacement position",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.noahre.com/properties/810-seventh-avenue-51329802334",
+      "use": "Blockfront, lobby glazing and illuminated projecting canopy with four beams."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2015/08/nomura-research-institutes-midtown-digs-more-than-doubles-in-size/",
+      "use": "Front projecting glass bays, dark grid and screened crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://d1peybhdzdlrt4.cloudfront.net/assets/files/5255/810-seventh-avenue-1.jpg",
+      "use": "Rear service stack, solid cladding and setback appearance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/810_Seventh_Avenue",
+      "use": "Identification between 52nd and 53rd with Broadway at the back."
+    }
+  ]
+}

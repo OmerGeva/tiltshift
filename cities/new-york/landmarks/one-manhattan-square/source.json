@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/one-manhattan-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original rendering of the offset wings at 225 Cherry Street. NYC footprint rotated into local axes and rounded, with the 800 ft survey height assigned to the taller screen. PLUTO lists 72 floors versus 80 marketed stories. Floor spacing, crown step, mechanical levels, tilted panes, lighting and the extent and landscaping of the low podium are illustrative. NYC Open Data inputs retain their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1283684, BIN 1089771 (tile 3/0_-7, building 1)",
+      "use": "NYC OTI footprint vertices for center, rotation, stepped tower plan and replacement mask. Roof height 800 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1002487501",
+      "use": "NYC Planning lot address, 113 by 215 ft building dimensions and 72 floors to check plan and floor rhythm. Lot frontage and depth constrain estimated base.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://onemanhattansquare.com/building/",
+      "use": "Marketed story count, Cherry Street court and triple-height lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://onemanhattansquare.com/tour-one-manhattan-square/",
+      "use": "Address, bronze spandrels, alternating inclined glazing and landscaped amenities."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fieldcondition.com/blog/2021/9/1/construction-tour-one-manhattan-square",
+      "use": "Visual facts from bridge and street views: staggered crowns with open fins, twin ventilation belts, bronze folded base above storefront glass."
+    }
+  ]
+}

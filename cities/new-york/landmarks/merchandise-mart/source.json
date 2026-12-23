@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/merchandise-mart",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "35 Madison Avenue, marketed as 41 Madison. Original bronze and glass tower on the NYC footprint, with packed CityGML tiers aligned to the footprint and simplified to the street grid. The owner lists 42 floors versus 43 in PLUTO. Lobby plus 41 window rows, mullion rhythm, louver screen, roof equipment, entrance and room lights are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 662367, BIN 1016749",
+      "use": "Position, angle, plan, replacement mask and roof datum",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008550037",
+      "use": "35 Madison Avenue, single office building and 43 assessed floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 662367, pack 3/1_0 command 17",
+      "use": "CityGML roof tiers and north projection via decoded survey faces",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://leasemark.co/nyc/buildings/35-madison-avenue-manhattan",
+      "terms": "reference-only",
+      "use": "Address alias 35\u201341 Madison Avenue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://flatironnomad.nyc/history/fortyonemadison-the-new-york-merchandise-mart/",
+      "terms": "reference-only",
+      "use": "Merchandise Mart identity, black glass and brown aluminum, gridded facade and dark crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rudin.com/properties/office-spaces/41-madison-avenue",
+      "terms": "reference-only",
+      "use": "Owner floor count, plaza, lobby and exterior photo showing grouped bays, lower mechanical band and roof screen."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/15-central-park-west-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Broadway Tower only. NYC footprint centroid and street bearings, 506 ft nominal roof. Generalized CityGML terraces from the 25.4 m podium through the 139.2 m shoulder and 154.2 m roof to the 167.4 m screen. Interpretive shaft and bowed bays, storey spacing, parapets, openings, finishes and lights. Architect describes 35 stories, tile reports 37 levels including an uncertain treatment of the crown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1094320, BIN 1087510",
+      "use": "Centroid, rotation, Broadway retail outline, replacement and nominal roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1094320",
+      "use": "Tier outlines and elevations from new-york/3/1_6/92 including podium, terraces and crown screens.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1011147503",
+      "use": "Lot association and survey level count cross-check from generated building 3/1_6/92.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ramsa.com/expertise/project/15-central-park-west",
+      "use": "Broadway Tower identity, 35 stories, limestone, shops and silhouette seen from the park."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.slcearch.com/project/15-central-park-west/",
+      "use": "Separate park-facing House and Broadway retail below Tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturaldigest.com/story/sting-trudie-styler-new-york-city-penthouse",
+      "use": "Visual check of projecting glazed corner bays, parapets, open loggia and glazing rhythm."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/barclay-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original simplified massing from NYC Open Data. The 193.3 m footprint roof datum sits near the 194.4 m upper parapet in the city roof survey. The latter sets the 27.5 m podium, 169.4–169.5 m shoulders and 203.6 m screen. Plan vertices are rounded and aligned. Floor spacing, bay depths and divisions, entry grilles, stonework, rooftop equipment, lattice and occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1105835, BIN 1087947",
+      "use": "Site, street orientation, podium outline, replacement mask and 634.19 ft roof datum.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000880014",
+      "use": "10 Barclay Street identity and 58 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1105835, full tile 3/-3_-6 building 104",
+      "use": "Ten roof faces for setbacks, asymmetric wings, upper shaft and crown elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/15324_500x650.jpg",
+      "terms": "reference-only",
+      "use": "Stepped shoulders, blue glazing, pale piers, blank upper band and openwork crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.transparentcity.co/buildings/580-barclay-tower",
+      "terms": "reference-only",
+      "use": "Two exterior views of the Barclay frontage for the tall bronze grille portals, paired bays and projecting cornices."
+    }
+  ]
+}

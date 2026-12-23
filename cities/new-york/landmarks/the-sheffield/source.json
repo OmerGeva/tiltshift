@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/the-sheffield",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model based on NYC Open Data from OTI and City Planning. Footprint and aligned CityGML tiers simplified to a cruciform slab with 21 m podium, 139.6 m wings and rounded crown near the 493.02 ft roof record. Floor spacing, split of office and residential levels, glazing, rear elevations, club, screens, entrance and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 576816, BIN 1025450 (Sheffield)",
+      "use": "Site, alignment, footprint, roof height and replacement mask",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010477503, 322 WEST 57 STREET",
+      "use": "Address confirmation and 50-floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 576816, new-york/3/1_6/61",
+      "use": "Survey roof tiers, wing extents, podium and rounded mechanical crown from the city's matched roof faces",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://static.therealdeal.com/wp-content/uploads/2015/10/322-West-57th-Street.jpg",
+      "use": "Street view of dark brick, twin center windows, broad side ribbons, office grids and projecting wings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://assets.sothebyshomes.com/photos/a9cd47e3-2eaa-4476-98a2-e812288c4b46_1800x1200.jpg",
+      "use": "Oblique lobby view for stone surround, bronze mullions and canopy."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/eleven-times-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original glass tower based on NYC OTI footprint and CityGML roof tiers, aligned to the footprint with sub-metre offsets simplified. The 183.5 m parapet follows the roof planes (footprint height 598 ft, about 182.3 m). NYC DCP PLUTO confirms 40 floors. Estimated crystal lean, cornice rake, rounded podium, floor spacing, fins, display panels and rooftop equipment. No signage or artwork reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1105845, BIN 1087978",
+      "use": "Anchor, angle, L-shaped outline, replacement mask and 598 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010137501",
+      "use": "640 8 Avenue address, 40 floors and frontage",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1105845",
+      "use": "Tier outlines and elevations from roof faces in new-york tile 3/0_3, building 165",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fxcollaborative.com/projects/3/eleven-times-square/",
+      "terms": "reference-only",
+      "use": "Architect’s west and twilight photographs and description for the leaning glass, sloping crown, horizontal ribbons, spandrels and street orientation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/eleven-times-square/2192",
+      "terms": "reference-only",
+      "use": "Six-storey corner base, crystal and spine composition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.usmodernist.org/AN/AN-2009-12.pdf#page=10",
+      "terms": "reference-only",
+      "use": "North setback and westward rotation of the crystal."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyu.manifoldapp.org/read/building-42nd-street/section/8c497541-d950-496b-9197-6138c3fc6ba8",
+      "terms": "reference-only",
+      "use": "Projecting sunshades on the south facade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bluinfo.z13.web.core.windows.net/assets/files/11_Times_SQ_Datasheet_2021_fdb068a221f9-6c43e874d2fda10d1b8044bd85acc24b.pdf",
+      "terms": "reference-only",
+      "use": "640 Eighth Avenue alternate address."
+    }
+  ]
+}

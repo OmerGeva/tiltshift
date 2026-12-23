@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/interchem-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "1133 Avenue of the Americas. Original geometry aligned to the NYC footprint and rounded survey tiers. The 45 by 38 m shaft uses the 167.9 m CityGML rim above a 162.4 m deck (footprint height 548.44 ft or 167.2 m). Retail roofs at 7.5\u20137.6 m and side terraces near 39 m. Estimated floor spacing, side and rear bay counts, mechanical details, glazing, planting and lighting. Separate adjoining BIN 1080823 retained.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 727018, BIN 1080824, base BBL 1009960029",
+      "use": "NYC OTI footprint, alignment, plaza recess, replacement and roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009960029",
+      "use": "NYC DCP address match and 44 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 727018, new-york/3/1_3/75",
+      "use": "NYC OTI roof tiers and tower extent from matched CityGML faces in local survey tile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.durst.org/properties/1133-avenue-of-the-americas",
+      "use": "Location between 43rd and 44th, limestone, twelve vertical avenue bays, tall lobby, flanking shops, plaza planter and terraces from owner photos."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.durst.org/uploads/properties/4/marketing_flyer/1133_Leasing_Flyer_2021-05-17.pdf#page=1",
+      "use": "Cover photograph for the rectangular silhouette and recessed crown rhythm."
+    }
+  ]
+}
