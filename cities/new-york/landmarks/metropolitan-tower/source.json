@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/metropolitan-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Survey planes locate the angled tower above the 63 m podium and the stair equipment. The glazed surfaces, horizontal breaks and roof recesses are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 795904, BIN 1085969, nyc-buildings-000.csv line 41477",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 213.97 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 795904, 9 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010097501",
+      "use": "Check the building identity against the lot address (146 WEST 57 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Metropolitan_Tower_%28Manhattan%29",
+      "terms": "reference-only",
+      "use": "Sharp profile and near-black reflective glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://streeteasy.com/building/16855",
+      "terms": "reference-only",
+      "use": "Confirm name, address and façade material."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/1585-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Survey roof planes locate the western tower and lower stepped Broadway frontage. The cyan sloping roof rises to the reported architectural height. The ground panels and window rhythm are schematic, without corporate artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 540234, BIN 1076193, nyc-buildings-000.csv line 35516",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 201.17 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 540234, 30 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010197502",
+      "use": "Check the building identity against the lot address (1585 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://donnallyarchitects.com/project/1585-broadway/",
+      "terms": "reference-only",
+      "use": "Architect description of the three-part structure and visual check of the blue roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/1585_Broadway",
+      "terms": "reference-only",
+      "use": "Check the stepped massing, dark glass and contrasting bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/1585-broadway/1498",
+      "terms": "reference-only",
+      "use": "208.8 m architectural top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

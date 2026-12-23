@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/520-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The public footprint bounds the thin tower. The projected bay windows, upper balconies, setbacks and open crown are stylized. The top of the corner piers follows the survey height.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1262645, BIN 1090526, nyc-buildings-000.csv line 44504",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 238.05 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013757504",
+      "use": "Check the building identity against the lot address (520 PARK AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ramsa.com/expertise/project/520-park-avenue-0",
+      "terms": "reference-only",
+      "use": "Limestone cladding, orientation of bay windows and balconies high on the tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/520-park-avenue/14878",
+      "terms": "reference-only",
+      "use": "Check roof piers, window proportions and the deeper openings at the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

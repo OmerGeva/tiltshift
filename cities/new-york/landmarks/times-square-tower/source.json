@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/times-square-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The irregular four-corner plan and the 205, 210 and 222 m roof planes come from the city survey. Upper diagonal, metal strips and street panels are original simplifications, with no advertising artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 303329, BIN 1086069, nyc-buildings-000.csv line 41554",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 209.58 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 303329, 4 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009940001",
+      "use": "Check the building identity against the lot address (1459 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Times_Square_Tower",
+      "terms": "reference-only",
+      "use": "Building identity, scale, green glazing and the high triangular perimeter screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/new-york-times",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The survey places the tall newsroom block at the western edge. Published elevations distinguish the roof, screen and mast. White rods are grouped into legible bands, with estimated bracing, roof fans and lobby.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 996686, BIN 1087186, nyc-buildings-000.csv line 42150",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 230.12 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 996686, 17 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010127501",
+      "use": "Check the building identity against the lot address (620 8 AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fondazionerenzopiano.org/en/project/the-new-york-times-building/",
+      "terms": "reference-only",
+      "use": "Ceramic outer skin, glazing and street transparency."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fondazionerenzopiano.org/en/project/the-new-york-times-building.pdf#page=2",
+      "terms": "reference-only",
+      "use": "Separate roof, ceramic screen and antenna heights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

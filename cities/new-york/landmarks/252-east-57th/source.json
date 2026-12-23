@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/252-east-57th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The street footprint and architectural height are survey and architect checks. The concave glass runs, balcony strips, podium levels and changing depth of the bays are estimated. Raised slab edges follow the same profile as the glazing.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1281544, BIN 1090233, nyc-buildings-000.csv line 44339",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 210.62 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013307502",
+      "use": "Check the building identity against the lot address (252 EAST 57 STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/projects/252-east-57th-street/",
+      "terms": "reference-only",
+      "use": "SOM height of 700 ft, mixed-use podium and location of inverted bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gmsllp.com/252-east-57th-street/",
+      "terms": "reference-only",
+      "use": "Check the blue exterior, terrace rhythm and corner curves."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

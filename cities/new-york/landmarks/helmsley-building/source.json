@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/helmsley-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Surveyed lower wings and the offset upper lantern are joined by an illustrated office tower. Arches, clock, gilded details and cupola profile are estimated. The two road portals remain open through the base.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 690656, BIN 1036185, nyc-buildings-000.csv line 17766",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 144.27 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 690656, 32 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013000001",
+      "use": "Check the building identity against the lot address (230 PARK AVENUE).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/230-park-avenue",
+      "terms": "reference-only",
+      "use": "Terminal City identity and historic crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/planning/download/pdf/applicants/env-review/343-madison-ave/05-feis.pdf#page=14",
+      "terms": "reference-only",
+      "use": "Historical context and relationship to Park Avenue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

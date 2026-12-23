@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/trump-world-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The shaft follows the rectangular survey plan. The 72 floor divisions, bronze framing and shallow roof well are illustrative. The entrance canopy is simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 913221, BIN 1038909, nyc-buildings-000.csv line 18299",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 261.82 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 913221, 9 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013407501",
+      "use": "Check the building identity against the lot address (845 UNITED NATIONS PLAZA).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Trump_World_Tower",
+      "terms": "reference-only",
+      "use": "Location, height and 72 physical floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/building/trump-world-tower-manhattan-ny/281942759684760357/",
+      "terms": "reference-only",
+      "use": "Dark glass grid and understated metallic trim."
+    },
+    {
+      "kind": "reference",
+      "url": "https://streeteasy.com/building/trump-world-tower/60d",
+      "terms": "reference-only",
+      "use": "Canopy and recessed glazing at the foot of the tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}
