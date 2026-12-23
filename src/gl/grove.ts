@@ -71,7 +71,11 @@ type Emit=(group:number,data:Float32Array<ArrayBuffer>,from:number,to:number)=>v
 /** Group of a shape at a size on screen, or -1 when it is too small. */
 function level(kind:number,px:number,{threshold,tiny}:Limits) {
   if(px<1.4||kind===3&&px<4)return -1;
-  return kind>=3||px>=threshold?kind:kind?kind+8:px<tiny?13:px<11?11:8;
+  if(kind>=3||px>=threshold)return kind;
+  if(kind===2)return 10;
+  // A single pair of triangles serves both tiny broadleaves and conifers.
+  if(px<tiny||kind===1&&px<11)return 13;
+  return px<11?11:kind+8;
 }
 
 /** Emits runs of the instances that a camera or the sun can see. */
@@ -147,7 +151,7 @@ export class Picker {
   /** Shadow detail follows the light's footprint. It remains fixed within a
    * cached shadow cell through any pan or zoom. */
   shade({data,boxes}:Grove,kind:number,cover:PageMask|undefined,{pivot:[px,py],radius}:Sun,emit:Emit) {
-    const coarse=kind===0?12:kind+8,scale=this.limits.shadow;
+    const coarse=kind<2?12:kind+8,scale=this.limits.shadow;
     let group=-1,start=0,end=0;
     const run=(g:number,from:number,to:number)=>{
       if(g===group&&from===end){end=to;return;}

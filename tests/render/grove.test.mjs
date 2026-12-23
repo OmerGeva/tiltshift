@@ -19,7 +19,10 @@ function group(c,kind,v,cover) {
   if(Math.abs(dot(c.right))>c.width/(2*c.focal)*depth+pad||Math.abs(dot(c.up))>c.height/(2*c.focal)*depth+pad)return -1
   const px=h*c.focal/Math.max(depth,c.near)
   if(px<1.4||kind===3&&px<4)return -1
-  return kind>=3||px>=limits.threshold?kind:kind?kind+8:px<limits.tiny?13:px<11?11:8
+  if(kind>=3||px>=limits.threshold)return kind
+  if(kind===2)return 10
+  if(kind===1)return px<Math.max(11,limits.tiny)?13:9
+  return px<limits.tiny?13:px<11?11:8
 }
 const forest=(kind,n)=>{
   const a=new Float32Array(n*7),x=random()*2000-1000,y=random()*2000-1000
@@ -70,9 +73,33 @@ test('the sun gets the same casters as one at a time',()=>{
     for(let k=0;k<data.length;k+=7){
       const [x,y,h]=data.subarray(k)
       if(Math.abs(x-pivot[0])<=radius+h&&Math.abs(y-pivot[1])<=radius+h&&!pages.replaced(x,y))
-        want.push((kind>=3||h*16>radius?kind:kind?kind+8:12)+':'+list(data,k,k+7))
+        want.push((kind>=3||h*16>radius?kind:kind===2?10:12)+':'+list(data,k,k+7))
     }
     picker.shade(grove(data,kind),kind,pages,{pivot,radius},(g,a,from,to)=>got.push(...list(a,from,to).map(s=>g+':'+s)))
     assert.deepEqual(got.sort(),want.sort())
+  }
+})
+
+test('distant conifers fit the same tiny and shadow draws as the unclassified crowns they replace',()=>{
+  const camera=new Camera(city,{center:city.origin,zoom:15,bearing:0,pitch:0,altitude:0},390,844)
+  for(const tiny of [6.2,13.3]){
+    const picker=new Picker({...limits,tiny})
+    picker.aim(camera)
+    for(const kind of [0,1,2]){
+      const groups=[]
+      const emit=g=>groups.push(g)
+      for(const px of [4,9,16,40]){
+        // Set the ground so every crown centre is at camera target height.
+        const h=camera.mpp*px
+        const trees=grove(new Float32Array([0,0,h,0,1,0,-.53*h]),kind)
+        picker.view(camera,trees,kind,undefined,undefined,emit)
+        if(px===4)picker.shade(trees,kind,undefined,{pivot:[0,0,0],radius:400},emit)
+      }
+      assert.deepEqual(groups,[
+        [13,12,tiny===6.2?11:13,8,0],
+        [13,12,13,9,1],
+        [10,10,10,10,2]
+      ][kind])
+    }
   }
 })

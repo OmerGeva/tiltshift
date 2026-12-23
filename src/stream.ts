@@ -2,6 +2,7 @@ import {trailingCars} from './tiles/consist';
 import type {Camera} from './camera';
 import type { Geometry } from './mesh';
 import type { CityManifest, Landmark, Mask, Vec3 } from './types';
+import {prepareTrees} from './gl/species';
 import type { Batch, Engine } from './gl/scene';
 import { type Cell, coverage, limits, mobile, visibleCells, shownModels, modelAsset } from './tiles/spatial';
 import {compactView} from './quality';
@@ -588,7 +589,8 @@ export class Stream {
   draw(onPavement?:(batch:Batch,mesh:Geometry)=>void):Batch[] {
     const start=performance.now();
     while(this.uploads.length) {
-      const {job:{key,landmark},mesh}=this.uploads.shift()!;
+      const {job:{key,landmark,cell},mesh}=this.uploads.shift()!;
+      prepareTrees(mesh.instances,this.city.id,landmark,cell?.level);
       const batch=this.renderer.upload(mesh);
       if(onPavement&&key.startsWith('paint/'))onPavement(batch,mesh);
       batch.landmark=landmark;
