@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "austin/seaholm-power-plant",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The retired turbine hall and all five surveyed stacks form one place. Separate collections of high returns locate the chimneys north of the building. Glazed bays, pipes, reused shopfronts, fan equipment and stack rims are simplified. The water intake is outside this model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 418490 (3/-2_-1/6)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 221794 · 800 W CESAR CHAVEZ ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.75258299, 30.26659585",
+      "use": "Cross sections through the hall and rear bays. Clusters north of the supplied footprint locate three tall and two shorter freestanding stacks.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=124267#page=25",
+      "terms": "reference-only",
+      "use": "Cast concrete Art Moderne power hall, five vertical stacks, dated construction phases and industrial detailing."
+    }
+  ]
+}

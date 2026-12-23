@@ -16,6 +16,7 @@ await session(async(browser,_origin,family)=>{
   const site='http://127.0.0.1:'+app.address().port;
   try{
     for(const [url,city] of [['/map','new-york'],['/speed.html','new-york'],['/map?city=boston','boston'],
+      ['/map?city=austin&place=texas-state-capitol','austin'],
       ['/map?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york'],
       ['/map?city=boston&view=-73.9712,40.7736,16.65','boston'],
       ['/world.html?view=-71.0589,42.3601,16,50,0,0','boston'],['/world.html?place=flatiron','new-york']]){
@@ -30,6 +31,9 @@ await session(async(browser,_origin,family)=>{
       const expected=['/tiles/catalog.json',root+'city.json',root+'overview.bka'];
       expected.push('/maplibre-gl.mjs');
       if(url.startsWith('/map')){
+        const nav=await page.locator('nav').boundingBox();
+        const credits=await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+        assert.ok(nav.y+nav.height<credits.y,'landmark picker covers credits for '+url);
         assert.equal(new Set(parts).size,2,'one local grid and its complement for '+url);
         expected.push(...new Set(parts));
       }else expected.push(root+'terrain.bkh');

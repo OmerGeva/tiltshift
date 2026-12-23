@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "austin/texas-state-capitol",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Pink granite wings and a stepped rotunda. The main axes and limits follow the city footprint. Laser elevations separate the ridges, drum, cupola and lantern. The window pattern, stair, ribs and unfigured finial are original approximations.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 533822 (3/0_1/30)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74034552, 30.27467006",
+      "use": "Roof levels, centre of the rotunda and radius changes by elevation from building returns over the Capitol.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/texas-state-capitol/",
+      "terms": "reference-only",
+      "use": "Symmetrical Renaissance Revival composition, red granite, central arch, three-storey wings and cast iron dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tspb.texas.gov/prop/tc/tc-architecture/",
+      "terms": "reference-only",
+      "use": "Rotunda and overall vertical scale of the dome and lantern."
+    }
+  ]
+}

@@ -110,7 +110,7 @@ code{font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
 .beacon small{font-size:12.5px;font-weight:550;font-feature-settings:"tnum";opacity:.86}
 @keyframes ping{from{transform:scale(.5);opacity:.9}70%,to{transform:scale(2.7);opacity:0}}
 @keyframes turn{to{transform:rotate(1turn)}}
-.picker{position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;border-radius:14px;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px var(--glass),0 8px 28px #04102f45}
+.picker{position:absolute;z-index:2;left:50%;bottom:max(var(--picker-bottom,30px),calc(var(--credit-height,0px) + 8px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;align-items:center;border-radius:14px;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px var(--glass),0 8px 28px #04102f45}
 .picker button{display:grid;place-items:center;width:44px;height:44px;border-radius:14px}
 .picker svg{width:18px;height:18px}
 .picker output{width:164px;font-size:15px;text-align:center;font-weight:500;letter-spacing:-.01em}
@@ -258,7 +258,7 @@ footer p{grid-column:1/-1;max-width:62em;font-size:13.5px;color:var(--soft)}
   .bar{gap:16px}.bar nav{gap:20px}
   .hero{padding-top:92px;padding-bottom:150px}
   .stage{height:400px;margin-top:150px;border-radius:22px}
-  .picker{bottom:46px}
+  .picker{--picker-bottom:46px}
   .closing .command{width:100%}.command code{flex:1;font-size:13px;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after,:root{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

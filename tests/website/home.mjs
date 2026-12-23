@@ -59,7 +59,18 @@ await session(async(browser,origin)=>{
     assert.equal(await page.textContent('#city'),'San Francisco');
     await page.waitForTimeout(3200);
     await shot('7-west');
-    await page.click('#prev');
+    let steps=0;
+    while(await page.textContent('#city')!=='Austin'&&steps<6){await page.click('#next');steps++}
+    assert.equal(await page.textContent('#place'),'Texas State Capitol');
+    assert.equal(await page.textContent('#city'),'Austin');
+    assert.match(await page.getAttribute('[data-map]','href'),/city=austin&place=texas-state-capitol/);
+    await page.waitForFunction(()=>document.querySelector('#hero-map').textContent.includes('City of Austin'));
+    await page.waitForLoadState('networkidle');
+    const picker=await page.locator('.picker').boundingBox();
+    const credits=await page.locator('#hero-map > div > div:last-child').boundingBox();
+    assert.ok(picker.y+picker.height<credits.y,name+' controls cover the Austin credits');
+    await shot('7-austin');
+    for(let i=0;i<=steps;i++)await page.click('#prev');
     await page.waitForTimeout(3000);
     assert.equal(await page.textContent('#city'),'Boston');
     await shot('8-boston');
