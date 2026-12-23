@@ -4,7 +4,7 @@ from art import lit, metal
 
 PLACE = dict(name="AT&T Long Lines Building", at=[-74.00589234, 40.71653098],
              angle=-30.803, group="tower", detail=78, anchor=[0, 0, 167.5],
-             view=[0, 0, 87, 17.43, 55, 59], replace=[[0, 0, 8, 8]])
+             view=[0, 0, 87, 17.43, 55, -121], replace=[[0, 0, 8, 8]])
 
 GRANITE = "c2a48b"
 EDGE = "d4b89d"
