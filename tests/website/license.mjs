@@ -79,6 +79,15 @@ for(const m of models){
 }
 buildings.sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name));
 await writeFile(out+'buildings.json',JSON.stringify(buildings.map(({order,...b})=>b))+'\n');
+datasets.unshift(
+  {key:'worldcover',city:'us',name:'ESA WorldCover 10 m 2021 v200',by:'ESA WorldCover consortium',
+    use:'US land color from Copernicus Sentinel data',url:'https://doi.org/10.5281/zenodo.7254221',
+    license:'CC BY 4.0',terms:'https://creativecommons.org/licenses/by/4.0/',
+    allows:'Keep the ESA and Copernicus credit, link the license and note changes.'},
+  {key:'state-boundaries',city:'us',name:'TIGER/Line® state boundaries, 2025',by:'U.S. Census Bureau',
+    use:'US land cover extent',url:'https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html',
+    license:'Public domain',terms:'https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf',
+    allows:'Credit the U.S. Census Bureau as the source.'});
 await writeFile(out+'datasets.json',JSON.stringify(datasets)+'\n');
 
 const home=await readFile('site/home/index.html','utf8');
@@ -92,6 +101,7 @@ const software=[
   ['MapLibre GL JS, for world maps','BSD 3-Clause','Keep its notice','/maplibre-license.txt'],
   ['Geist, website font','SIL Open Font License','Keep its license. Don’t sell the font on its own','/home/font/OFL.txt'],
   ['Natural Earth, globe imagery','Public domain','Nothing','https://www.naturalearthdata.com/about/terms-of-use/'],
+  ['ESA WorldCover, US land color','CC BY 4.0','Keep the <a href="#land-cover">credit and license</a> and note changes','https://creativecommons.org/licenses/by/4.0/'],
   ['OpenStreetMap, optional live world layer','ODbL','Show the OpenStreetMap credit','https://www.openstreetmap.org/copyright']
 ];
 await writeFile(out+'index.html',`<!doctype html>
@@ -147,7 +157,8 @@ ${header}<main id="content">
     <div><dt>Can I use it in a paid product?</dt><dd>Yes. The MIT license permits commercial use of Tiltshift’s work. Each dataset keeps its own terms.</dd></div>
     <div><dt>Can I change the buildings?</dt><dd>You can edit and redistribute Tiltshift’s work under the MIT license. Check any separate rights in the building design, artwork or trademarks for your intended use.</dd></div>
     <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible. For Washington, DC, keep the survey credits included in the download and note any changes.</dd></div>
-    <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies that publish it for anyone to use. The data stays under each agency’s own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
+    <div id="land-cover"><dt>Can I share the US land color tiles?</dt><dd>Yes, including in paid products. Keep the <a class="text" href="https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/credits.txt">source credit</a>, link <a class="text" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and indicate changes. We clipped <a class="text" href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021</a> to US Census boundaries, reprojected, resampled and recolored it, made developed areas, water and missing data transparent, and created web tiles.<br><br>© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium</dd></div>
+    <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies and the ESA WorldCover consortium. Each dataset keeps its own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
     <div><dt>How do you use photos?</dt><dd>Photos help us check facts such as floor counts, materials and colors. We build simplified geometry without tracing photos or using them as textures. The Washington, DC models were made with AI assistance. Each model lists its sources.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>

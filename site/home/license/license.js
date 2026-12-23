@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id)
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
-const places={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco','washington-dc':'Washington, DC'}
+const places={us:'United States','new-york':'New York',boston:'Boston','san-francisco':'San Francisco','washington-dc':'Washington, DC'}
 const name=city=>places[city]||city.replace(/(^|-)(.)/g,(_,a,b)=>(a&&' ')+b.toUpperCase())
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const portrait=b=>`/home/license/portraits/${b.city}/${b.id}-${theme()}.webp`
@@ -50,7 +50,7 @@ function update(){
   const known=[...new Set(all.map(x=>x.city))]
   if(city&&!known.includes(city))city=''
   $('cities').innerHTML=view==='software'?'':['',...known].map(c=>`<button type="button" data-city="${esc(c)}" aria-pressed="${c===city}">${c?esc(name(c)):'All cities'}</button>`).join('')
-  found=city?matched.filter(x=>x.city===city):matched
+  found=city?matched.filter(x=>x.city===city||x.city==='us'):matched
   // An exact start of the name belongs at the top.
   if(words.length)found.sort((a,b)=>plain(b.name).startsWith(words[0])-plain(a.name).startsWith(words[0]))
   drawn=0

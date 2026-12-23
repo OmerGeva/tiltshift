@@ -25,6 +25,7 @@ struct Draw{offset:vec3f,page:i32}
 @group(0) @binding(4) var compare:sampler_comparison;
 @group(0) @binding(5) var mirrored:texture_2d<f32>;
 @group(0) @binding(6) var linear:sampler;
+@group(0) @binding(7) var coverImage:texture_2d<f32>;
 /** Discarding costs hidden surface removal on a tiled GPU. Leave it out of
  * every pipeline that never needs it. */
 override paged=false;
@@ -52,6 +53,7 @@ fn sample_blockers(p:vec2f)->vec4f{
   return vec4f(textureLoad(shade,clamp(vec2i(flipped(p)*vec2f(size)),vec2i(0),size-1),0));
 }
 fn sample_mirrorImage(p:vec2f)->vec4f{return textureSampleLevel(mirrored,linear,flipped(p),0.);}
+fn sample_coverImage(p:vec2f)->vec4f{return textureSampleLevel(coverImage,linear,p,0.);}
 ${surface.code
   .replace('if(replaced()){','if(paged&&replaced()){')
   .replace('if(reflectance < 0.){','if(clipped&&reflectance < 0.){')
@@ -221,7 +223,8 @@ export class Programs {
       {binding:3,visibility:fragment,texture:{sampleType:'depth'}},
       {binding:4,visibility:fragment,sampler:{type:'comparison'}},
       {binding:5,visibility:fragment,texture:{}},
-      {binding:6,visibility:fragment,sampler:{}}]});
+      {binding:6,visibility:fragment,sampler:{}},
+      {binding:7,visibility:fragment,texture:{}}]});
     this.layout=device.createPipelineLayout({bindGroupLayouts:[this.surfaceLayout]});
   }
   module(label:string,code:string) {

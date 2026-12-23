@@ -168,6 +168,7 @@ async function start(){
   const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
   const map=await createMap({
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
+    landCover:!query.has('local'),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
@@ -216,7 +217,9 @@ async function start(){
   function credit(region){
     creditSize.disconnect()
     if(credits)map.removeControl(credits)
-    credits=new library.AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
+    const customAttribution=attribution(region?[region]:[])
+    if(region&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
+    credits=new library.AttributionControl({compact:false,customAttribution})
     map.addControl(credits)
     const node=$('map').querySelector('.maplibregl-ctrl-attrib')
     fitCredits(node)
