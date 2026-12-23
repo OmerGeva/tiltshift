@@ -14,7 +14,7 @@ Start with [a working map](#run-the-examples), [install Tiltshift](#install-the-
 | Color a polyline by distance | [`addPolyline`](#draw-routes-and-neighborhoods) | [Scrub a route](http://localhost:4827/?example=route#code) |
 | Shade a neighborhood | [`highlightArea`](#draw-routes-and-neighborhoods) | [Adjust the wash](http://localhost:4827/?example=area#code) |
 | Replace the arrow | [`positionMarker`](#change-the-navigation-model) | [Swap the model](http://localhost:4827/?example=model#code) |
-| Fly, set the light or place a pin | [Camera and anchors](#move-the-camera-and-pin-a-point) | [Fly](http://localhost:4827/?example=fly#code) · [Light](http://localhost:4827/?example=night#code) · [Pin](http://localhost:4827/?example=libre#code) |
+| Fly, set the light or place a pin | [Camera and anchors](#move-the-camera-and-pin-a-point) | [Fly](http://localhost:4827/?example=fly#code) · [Light](http://localhost:4827/?example=night#code) |
 
 ## Run the examples
 

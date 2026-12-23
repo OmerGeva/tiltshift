@@ -4,7 +4,7 @@ function building(map, {color}) {
   const city = map.tiltshift
   const mark = city.highlightBuilding(
     'flatiron',
-    {color, opacity: 0.82}
+    {color, opacity: 0.5}
   )
   return mark
 }
@@ -119,12 +119,16 @@ export const examples={
     view:{center:[-73.9894,40.7411],zoom:16.34,bearing:28.8,pitch:29}},
   fly:{title:'Fly to a landmark',note:'Travel from the Flatiron Building to the Empire State Building by its catalog ID.',run:fly},
   night:{title:'Change the light',note:'Switch between day and night. The light changes across the whole page.',run:light},
-  libre:{title:'Pin a point above the street',note:'Anchor a regular MapLibre marker to a rooftop, 95 metres above local ground.',run:native,marker:true}
+  libre:{title:'Pin a point above the street',note:'Anchor a regular MapLibre marker to a rooftop, 95 metres above local ground.',run:native,marker:true,
+    // In the guide only. The landing page has no tab for it.
+    guide:true}
 }
 
 export const colors=['#ff6038','#146eff','#00a783','#8744ed','#e82776']
 export const modelFor=name=>name==='plane'?plane():name
-export const initial=()=>({color:colors[0],progress:.83,buildingOpacity:.34,model:'taxi',theme:'night'})
+// Coral gets lost among the lit windows, so night starts with blue.
+export const tint=theme=>colors[theme==='night'?1:0]
+export const initial=(theme='day')=>({color:tint(theme),progress:.83,buildingOpacity:.34,model:'taxi',theme:'night'})
 export const tiles='/tiles/'
 export const opening=(id,theme,base=tiles)=>({
   world:false,labels:false,theme,tiles:base,...(examples[id].view??{place:'flatiron'})
