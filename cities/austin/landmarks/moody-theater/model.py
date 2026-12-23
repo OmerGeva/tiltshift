@@ -7,7 +7,7 @@ PLACE = {'name': 'ACL Live at the Moody Theater and W Austin',
  'angle': -17.73,
  'group': 'building',
  'order': 28,
- 'view': [-7, 1, 60, 17.551, 54, -16.27],
+ 'view': [-7, 1, 60, 17.566, 48, 32.73],
  'detail': 67,
  'replace': [[-1.84, 1.68, 3, 3]],
  'anchor': [-12, 28, 145]}
