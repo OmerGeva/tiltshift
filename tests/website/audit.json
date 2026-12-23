@@ -12760,6 +12760,62 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/apple-fifth-avenue",
+   "audited": "2026-12-23",
+   "name": "Apple Fifth Avenue",
+   "description": "Original glass pavilion and plaza. The cube is estimated 16 m out from the midpoint of the GM entrance along the surveyed block axis, with a nominal 10 m side. Paving, trees, pools, skylight grid, glass joints and door dimensions are approximate. A luminous disc and partial spiral suggest the descent below the map surface. No signage or logo.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 385142, BIN 1036082, west projection vertices (-73.972892105255,40.763656114675) and (-73.972720112515,40.763891691954)",
+     "use": "Align plaza axis perpendicular to the west entrance face and measure from its midpoint.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-roadbed",
+     "record": "source_id 12350000217.0, east curb intersection with line from (-73.972806,40.763774) to (-73.973400,40.764025)",
+     "use": "Constrain plaza depth and estimate setback within the 34.5 m between the GM entrance and Fifth Avenue curb.",
+     "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.apple.com/newsroom/2019/09/apple-fifth-avenue-the-cube-is-back/",
+     "use": "Circular lift, steel spiral, linear fountains, 28 honey locusts, 18 raised mirrored lenses and 62 flush skylights."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://bcj.com/projects/retail/apple-store-fifth-avenue-new-york/",
+     "use": "Original 32 foot cube scale and relationship to plaza."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.fieldcondition.com/blog/2019/9/8/construction-update-apple-fifth-avenue",
+     "use": "Three full-height glass panels per facade and flanking reflecting pools."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/apple-fifth-avenue/model.py",
+   "recipeSha256": "d8eb8b4f279f06f70e36bc0bc46fc4a62910326d2e728206dd8dc54900e6e827",
+   "files": {
+    "landmarks/apple-fifth-avenue.bkm": "ec1b8e0f83ae597be34aec3d17f9a6289e1ff1573885470dbc42afeaad2fedaa",
+    "landmarks/apple-fifth-avenue-small.bkm": "f54060dac94205007b2f56df8b2584f8a2354b06e84b00d914200748fa9231d4"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/aro",
    "name": "ARO",
@@ -13624,8 +13680,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/bryant-park",
    "audited": "2026-12-23",
+   "id": "new-york/bryant-park",
    "name": "Bryant Park",
    "description": "Summer park west of the library. City park limits, tree inventory and structure footprints establish the layout. The central clearing follows the tree rows. Paths, flower beds, lawn edges, tree heights, furniture, lighting, pavilion and carousel canopy details are estimates. The fountain is a simplified massing of the historic basin.",
    "checked": "2026-12-23",
