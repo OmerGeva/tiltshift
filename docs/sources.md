@@ -182,4 +182,18 @@ For a model-only change with the pack already in place, use the [object workflow
 
 ## World at low zoom
 
-[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) land, countries, rivers, lakes, populated places and shaded relief. The color ramps, simulated city lights and atmosphere are original. See [world.py](../compiler/world.py) and [globe.py](../compiler/globe.py).
+The illustrated globe uses the same greens, sand colors and coastal blues as the regional map. Its source imagery shows a warmer season in each hemisphere. Snow, weather and city lights are not live observations.
+
+* **Surface color** · NASA Earth Observatory. [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/) by Reto Stöckli, NASA Goddard Space Flight Center. Tiltshift blends July 2004 in the north with January 2004 in the south between 12° S and 12° N. Local differences in color guide the painted terrain palette. We use elevation to shade the land and lighten high peaks.
+* **Lights** · NASA Earth Observatory. [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/), 3 km grayscale, by Joshua Stevens with Suomi NPP VIIRS data from Miguel Román, NASA Goddard Space Flight Center. We tint the lights and add a soft glow. Retain the NASA Earth Observatory credit for these two sources. See the [NASA guidelines](https://science.nasa.gov/earth/faq/). No endorsement is implied.
+* **Land and ocean elevations** · NOAA National Centers for Environmental Information. 2022. [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74). NOAA National Centers for Environmental Information. Accessed 23 December 2026. We use the 60 arc-second surface grid to shade slopes and color ocean depths. See the [dataset citation and CC0 dedication](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3Aetopo_2022/html).
+* **Shorelines and context** · [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), public domain. Land, lakes and Antarctic ice shelves at 1:10 million mask the raster. Country boundaries, rivers, places and fallback land and lake polygons use 1:110 million data.
+
+[globe.py](../compiler/globe.py) checks the source files against SHA-256 digests, reprojects them and writes WebP tiles for zoom levels 0 through 4. Each 1024-pixel image covers one 512-pixel map tile. [world.py](../compiler/world.py) builds the accompanying vector layer. The runtime reads both from the same tile store. The atmosphere and directional lighting are simulated.
+
+To rebuild just the overview, run the following from the project root in the compiler environment. Set `TILTSHIFT_OUT` to stage both outputs outside the active tile tree. The first run fetches the sources. Later runs can reuse the local cache.
+
+```sh
+python compiler/globe.py
+PYTHONPATH=compiler python -c 'from world import earth; earth()'
+```

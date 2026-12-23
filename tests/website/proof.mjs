@@ -85,6 +85,14 @@ await session(async(browser,origin)=>{
     assert.equal(await page.getAttribute('#land-cover a','href'),'https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/credits.txt');
     await page.goto(origin+'/home/license/?view=data&q=WorldCover');
     assert.match(await page.locator('#data tbody tr').innerText(),/CC BY 4.0/);
+    await page.goto(origin+'/home/license/?view=data&city=world');
+    await page.waitForSelector('#data tbody tr');
+    assert.equal(await page.locator('#data tbody tr').count(),4);
+    assert.match(await page.innerText('#data'),/Black Marble 2016/);
+    await page.goto(origin+'/home/license/#globe');
+    await page.waitForSelector('#software:visible');
+    assert.match(await page.innerText('#globe'),/NASA Earth Observatory/);
+    assert.equal(await page.getAttribute('#globe a','href'),'https://doi.org/10.25921/fd45-gt74');
     await page.goto(origin+'/home/license/#boston/fenway-park');
     await page.waitForSelector('#sheet[open]');
     await page.reload();await page.waitForSelector('#sheet[open]');
