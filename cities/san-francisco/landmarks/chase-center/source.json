@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "san-francisco/chase-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Chase Center. USGS laser survey for placement, scale and form. Estimated height reference 49 m. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Oval envelope and horizontal bands approximate the arena.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 2522.00, -910.00 m, radius 187 m",
+      "use": "Location, orientation and dimensions from the elevated structure within this area.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Chase_Center",
+      "use": "Identity and architectural context of Chase Center."
+    }
+  ]
+}
