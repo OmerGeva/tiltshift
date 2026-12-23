@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/8-spruce",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Setbacks come from the municipal roofs. The surface is an original low-resolution set of nonrepeating, sinusoidal folds over the measured volumes. The engineering references distinguish the stainless cladding and the brick school. Height includes screened equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1109927, BIN 1087485, nyc-buildings-000.csv line 42404",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 262.39 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1109927, 16 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001007502",
+      "use": "Check the building identity against the lot address (8 SPRUCE STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wsp.com/en-us/projects/8-spruce-street",
+      "terms": "reference-only",
+      "use": "Variation between storeys and shape of the poured slabs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.permasteelisagroup.com/historic-project/eight-spruce-street/",
+      "terms": "reference-only",
+      "use": "Undulating steel and window-wall construction."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/new-york-city/eight-spruce-street/699",
+      "terms": "reference-only",
+      "use": "Architectural top, 265.2 m."
+    },
+    {
+      "kind": "reference",
+      "url": "https://live8spruce.com/",
+      "terms": "reference-only",
+      "use": "Visual balance of lighter metal and darker folded bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.live8spruce.com/neighborhood/guides/the-history-of-8-spruce/",
+      "terms": "reference-only",
+      "use": "Stainless steel around recessed window strips."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

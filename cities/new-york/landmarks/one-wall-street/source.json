@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/one-wall-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The original tower occupies the north end. The long southern addition is lower, with a projecting upper volume. Heights, bends and setbacks use the building survey, with overall tower height checked against 654 feet. Facade folds and portals are interpretive.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 153416, BIN 1000815, nyc-buildings-000.csv line 75",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 200.52 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 153416, 53 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000237501",
+      "use": "Check the building identity against the lot address (1 WALL STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://onewallstreet.com/building/",
+      "terms": "reference-only",
+      "use": "Art Deco exterior and two-part building identity."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2029.pdf#page=11",
+      "terms": "reference-only",
+      "use": "Historic portion and details of the stone curtain."
+    },
+    {
+      "kind": "reference",
+      "url": "https://culturenow.org/site/1-wall-street",
+      "terms": "reference-only",
+      "use": "Height of the main tower and the later southern section."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscraper.org/residential-rising/featured-buildings/",
+      "terms": "reference-only",
+      "use": "Upper extension and conversion of the former headquarters."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/id/33401",
+      "terms": "reference-only",
+      "use": "Limestone folds and the proportions of individual openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

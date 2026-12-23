@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/8-carlisle",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Topped out and still being finished in December 2026. Use the public lot and surveyed height as checks against the reported 789 ft architectural top. The shaft inset, four-story base, panel spacing and stepped southwest crown are estimates. Temporary equipment is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1305105, BIN 1091905, nyc-buildings-000.csv line 45114",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 239.27 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000530012",
+      "use": "Check the building identity against the lot address (111 WASHINGTON STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.grubbproperties.com/news/grubb-properties-tops-out-link-apartments-8-carlisle",
+      "terms": "reference-only",
+      "use": "Developer confirmation of the topping out and street address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyc.urbanize.city/post/crown-takes-shape-64-story-residential-near-wtc",
+      "terms": "reference-only",
+      "use": "Four-story base and former 111 Washington address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2026/12/facade-installation-nears-pinnacle-of-8-carlisle-street-in-manhattans-financial-district.html",
+      "terms": "reference-only",
+      "use": "December 2026 status, 789 ft height, trapezoidal floor plate and steps at the southwest corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forum.newyorkyimby.com/t/new-york-8-carlisle-st-111-washington-st-789-ft-64-floors/225?page=9",
+      "terms": "reference-only",
+      "use": "Visual check of the corner and glass and metal colors during construction."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

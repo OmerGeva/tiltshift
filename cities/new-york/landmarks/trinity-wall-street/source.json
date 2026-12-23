@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/trinity-wall-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "Roof planes inform the nave, aisles, annex and east bell tower position. Published 281-foot tower height includes the cross. Lancets, pinnacles and clock surrounds are an original interpretation.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 687794, BIN 1001028, nyc-buildings-000.csv line 159",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 83.98 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 687794, 73 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000490001",
+      "use": "Check the building identity against the lot address (75 BROADWAY).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20200602/75-Broadway.pdf#page=14",
+      "terms": "reference-only",
+      "use": "Orientation along Wall Street and Gothic Revival character."
+    },
+    {
+      "kind": "reference",
+      "url": "https://old.skyscraper.org/EXHIBITIONS/WALL_STREET/trinity.php",
+      "terms": "reference-only",
+      "use": "Height and history of the present spire."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/billy_wilson/52592856540",
+      "terms": "reference-only",
+      "use": "Proportions of the east tower relative to the nave."
+    },
+    {
+      "kind": "reference",
+      "url": "https://blog.livedoor.jp/madoatnewyork-02/archives/1065303762.html",
+      "terms": "reference-only",
+      "use": "Clock, lancets and framing piers on the principal elevation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

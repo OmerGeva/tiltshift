@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/new-york-city-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The city envelope sets wing width, depth and the axis of the clock tower. The main cornice, stairs, small dome and window sizes are estimates. A gilded point marks the top, without figures or copied ornament.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 775731, BIN 1079146, nyc-buildings-000.csv line 37321",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 24.96 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 775731, 3 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001220001",
+      "use": "Check the building identity against the lot address (52 CHAMBERS STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/city-hall.page",
+      "terms": "reference-only",
+      "use": "Building identity, material and overall composition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1100/ny1161/data/ny1161data.pdf#page=3",
+      "terms": "reference-only",
+      "use": "Two principal floors, raised basement, wings, tower and cupola."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.iloveny.com/listing/city-hall/1676/",
+      "terms": "reference-only",
+      "use": "Stepped center and columns of the principal entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

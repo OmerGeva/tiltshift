@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/70-pine",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The roof survey places a slim tower east of the center of the irregular block. Its 952-foot architectural height includes the spire. The faceted podium, stepped fins, lantern tiers and metalwork are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 671705, BIN 1001007, nyc-buildings-000.csv line 138",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 249.26 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 671705, 47 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000417504",
+      "use": "Check the building identity against the lot address (66 PINE STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2441.pdf#page=1",
+      "terms": "reference-only",
+      "use": "Trapezoidal footprint, architectural height and exterior character."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dthcapital.com/properties/70-pine-street",
+      "terms": "reference-only",
+      "use": "Tiered crown and spire."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.perecredit.com/goldman-funds-395m-refinancing-for-new-yorks-70-pine-street/",
+      "terms": "reference-only",
+      "use": "Relative lengths of the mast and the glazed tip."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ladams-architect.com/consulting-70pinest",
+      "terms": "reference-only",
+      "use": "Crown piers and depth of the setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}

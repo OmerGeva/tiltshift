@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/new-york-stock-exchange",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-22",
+  "description": "The 1903 hall uses the mapped block and the higher roof plane over the center. Columns, glazing and the entrance bays reflect the public facade. The uncarved pediment, cornices and estimated skylight are original, without flags, signs or sculpture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 257850, BIN 1078981, nyc-buildings-000.csv line 37210",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 44.50 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 257850, 4 matched roof planes",
+      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000230019",
+      "use": "Check the building identity against the lot address (11 WALL STREET).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hoffarch.com/project/new-york-stock-exchange/",
+      "terms": "reference-only",
+      "use": "Distinguish the 1903 Broad Street building from the Wall Street tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/a7592662-8c96-46be-af44-ebf03e828d13/#page=2",
+      "terms": "reference-only",
+      "use": "Six Corinthian columns, rectangular side pilasters and large trading floor window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dnb.no/dnbnyheter/no/bors-og-marked/borsopptur-i-usa",
+      "terms": "reference-only",
+      "use": "Relationship of the columns to the dark glazing and projecting pediment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+    }
+  ]
+}
