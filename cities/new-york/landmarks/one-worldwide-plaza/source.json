@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/one-worldwide-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model based on NYC OTI footprints and 3-D Building Model, with NYC DCP PLUTO lot data. Rounded and symmetrized survey forms, including the 161 m corner setbacks and 237.7 m lantern tip. The footprint roof field (618.5 ft) describes the shoulder, so the crown follows CityGML. Bay spacing, story divisions, entrance details, dormers, finishes and lighting are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 565975, BIN 1076203",
+      "use": "Center, rotation, bowed entrances, podium perimeter and survey replacement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010400029",
+      "use": "Lot address, office use and 49-floor reference.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 565975, new-york/3/0_5/151",
+      "use": "Packed CityGML roof faces for setbacks, wings, upper octagon and copper roof profile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Worldwide_Plaza",
+      "use": "Address, published 237 m height, granite base, maize and rust brick, eight-sided copper roof and lantern."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:South_side_of_Worldwide_Plaza_bldgs_2008_jeh.jpg",
+      "use": "Pale upper bands, punched windows, vertical spandrels, copper seams, round dormers and framed lantern."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Worldwide_Plaza_(55283758213).jpg",
+      "use": "Terraced side wings, chamfered corners and retail base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Worldwide_Plaza.jpg",
+      "use": "Three entrance openings, paired sconces and contrasting stone bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Worldwide_Plaza_Sep_2021_37.jpg",
+      "use": "Curved stone facade and upper entrance glazing."
+    }
+  ]
+}
