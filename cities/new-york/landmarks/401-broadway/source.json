@@ -4,7 +4,7 @@
   "license": "MIT",
   "origin": "survey",
   "checked": "2026-12-23",
-  "description": "Original Art Deco loft model. NYC footprint and PLUTO identify the Walker Street corner. Simplified CityGML terraces and 108.5 m peak including the hip above the nominal 347 ft roof. Floor spacing, tower profile, masonry relief, colors and occupied rooms are estimates. Address panel hand-built in simple strokes, with estimated size and elevation.",
+  "description": "Original Art Deco loft model. NYC footprint and PLUTO identify the Walker Street corner. Simplified CityGML terraces and 2017 lidar ridge at 105.7 m consistent with the 347 ft roof. Floor spacing, tower detailing, masonry relief, colors and occupied rooms are estimates. Address panel hand-built in simple strokes, with estimated size and elevation.",
   "sources": [
     {
       "kind": "data",
@@ -56,6 +56,21 @@
       "terms": "reference-only",
       "url": "https://images1.cityfeet.com/i2/6_3CS6uVV5vWob28Qma9ycVftKRFxP6NUkyCgWveq14/110/401-broadway-new-york-photo-3-of-6.jpg",
       "use": "Dusk appearance of the address panel and upper windows."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 35 m each side of E 584222.38 N 4508033.43 (EPSG:6347), elevations 90\u2013135 m",
+      "use": "2017 NYC lidar. Roof slope, ridge, west penthouse and terrace heights relative to 18 ft grade. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/carters-view/archives/condominium-apartment-conversion-planned-401-broadway/654",
+      "use": "Pitched copper roof on the east-west wing."
     }
   ]
 }
