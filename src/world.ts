@@ -218,7 +218,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
         minzoom:index.minzoom,maxzoom:index.maxzoom,attribution:coverCredit(cover)
       });
       map.getSource<RasterTileSource>(coverId)!.hasTile=tile=>hasCover(index,tile.canonical);
-      const before=['bk-parks',layer.id+'-ink-start',layer.id].find(id=>map.getLayer(id));
+      // National parks include deserts and bare rock. Their green boundary
+      // fill stays underneath real cover, with water and roads on top.
+      const before=['bk-river',layer.id+'-ink-start',layer.id].find(id=>map.getLayer(id));
       const night:Expr=['==',['global-state','bk-night'],true];
       map.addLayer({id:coverId,type:'raster',source:coverId,minzoom:5,
         layout:{visibility:live?'visible':'none'},
