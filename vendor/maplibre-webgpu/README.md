@@ -4,7 +4,7 @@ An experimental build of [MapLibre GL JS](https://github.com/maplibre/maplibre-g
 
 * **Base** · upstream `main` at `09dcd1c14` (6.23.0, 18 December 2026).
 * **Changes** · `maplibre-webgpu.patch`, a `git format-patch` series on that commit. It is in `vendor/maplibre-webgpu` of the [Tiltshift repository](https://github.com/tiltshift-maps/tiltshift).
-* **License** · BSD-3-Clause, see `LICENSE.txt`. The notices in the bundles are intact.
+* **License** · BSD-3-Clause, see `LICENSE.txt`. The notices in the bundles are intact. `npm run build` adds the notices of the npm packages compiled into the bundles. They match those in the `maplibre-gl` package, checked against the lockfile at `09dcd1c14`. Check again after a rebuild.
 
 Rebuild the three files from a clean checkout:
 

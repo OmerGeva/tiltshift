@@ -26,7 +26,11 @@ Some surveys predate redevelopment. Heights, terrain, canopies, colors, lights a
 
 The world example can request live [OpenFreeMap](https://openfreemap.org/) tiles, including [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Those tiles are outside this repository. The OSM database is licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution and check database obligations before distributing extracts or changes. See the [attribution guidance](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines). The OpenMapTiles schema and design have [their own attribution terms](https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md). Set `world: false` to disable the default network source or use a provider for which you have rights.
 
-MapLibre GL JS is a separate, optional peer under [BSD-3-Clause](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt). The demo copies the package's notice to `dist/maplibre-license.txt`. Keep notices with redistributions. The optional WebGPU build in `dist/maplibre-webgpu` is a modified copy of [MapLibre GL JS 6.23.0](https://github.com/maplibre/maplibre-gl-js/tree/09dcd1c14) (commit `09dcd1c14`) under the same license. Its notice and a README on the changes are next to it. The standalone city scene does not load MapLibre.
+MapLibre GL JS is a separate, optional peer under [BSD-3-Clause](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt). The build writes its notice to `dist/maplibre-license.txt`, together with those of the packages compiled into it. Keep that file with redistributions. The optional WebGPU build in `dist/maplibre-webgpu` is a modified copy of [MapLibre GL JS 6.23.0](https://github.com/maplibre/maplibre-gl-js/tree/09dcd1c14) (commit `09dcd1c14`) under the same license. Its notices and a README on the changes are next to it. The standalone city scene does not load MapLibre.
+
+## Font
+
+The website uses a Latin subset of [Geist](https://github.com/vercel/geist-font) under the [SIL Open Font License 1.1](site/home/font/OFL.txt). Keep the license with the font. The font cannot be sold on its own.
 
 ## Triangulation
 
