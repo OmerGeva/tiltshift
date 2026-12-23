@@ -1,7 +1,7 @@
 import type {Region} from './catalog';
 
 // Separate from the city catalog. A new landmark never republishes this layer.
-const hosted='https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-1/';
+const hosted='https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/';
 
 export function coverRoot(option?:boolean|string){
   if(!option)return;

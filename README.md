@@ -43,4 +43,6 @@ Click a building to see its roof height. The result of `createMap` is a MapLibre
 
 For a [draggable first view on slow links](docs/loading/instant.md), import `createMap` from `tiltshift/instant`. The explorer uses this entry.
 
+For optional US land color, pass `landCover: true` to `createMap` or set `landCover` to your own tile directory URL. See [the layer setup](docs/host/web-sdk.md#us-land-cover) and [CC BY 4.0 attribution](NOTICE.md#us-land-cover).
+
 [Camera and navigation](docs/host/camera.md) · [Labels](docs/labels/README.md) · [Work in parallel](docs/parallel.md) · [Make an object](docs/objects.md) · [Modeling skill](.agents/skills/tiltshift-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)
