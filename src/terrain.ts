@@ -1,7 +1,16 @@
+export const outside=Symbol('unloaded elevation');
 export interface Relief {
+  /** Only the temporary decoder can see a partial grid. */
+  window?:[number,number,number,number];
   width:number; height:number; x:number; y:number; step:number;
   values:Int16Array;
   detail?:{scale:number; offsets:Map<number,Int16Array>};
+}
+
+export async function readRelief(bytes:ArrayBuffer) {
+  const raw=new Uint8Array(bytes)[0]===31?
+    await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():bytes;
+  return parseRelief(raw);
 }
 
 export function parseRelief(raw:ArrayBuffer):Relief {
@@ -47,8 +56,14 @@ function plane(a:Int16Array,k:number,w:number,dx:number,dy:number) {
     (dx+dy-1)*a[k+w+1]+(1-dx)*a[k+w]+(1-dy)*a[k+1];
 }
 
+function requireCell(window:NonNullable<Relief['window']>,x:number,y:number){
+  const [w,s,e,n]=window;
+  if(x<w||x>=e||y<s||y>=n)throw outside;
+}
+
 /** Split only this coarse cell at a finer interval. */
 export function cellStep(g:Relief,x:number,y:number) {
+  if(g.window)requireCell(g.window,x,y);
   if(!g.detail)return g.step;
   const i=Math.floor((x-g.x)/g.step),j=Math.floor((y-g.y)/g.step);
   return g.detail.offsets.has(j*g.width+i)?g.step/g.detail.scale:g.step;
@@ -57,6 +72,7 @@ export function cellStep(g:Relief,x:number,y:number) {
 /** The diagonal runs NW-SE. Use these same two planes when splitting surfaces. */
 export function groundAt(g:Relief|undefined,x:number,y:number) {
   if(!g)return 0;
+  if(g.window)requireCell(g.window,x,y);
   const u=Math.max(0,Math.min(g.width-1,(x-g.x)/g.step));
   const v=Math.max(0,Math.min(g.height-1,(y-g.y)/g.step));
   const i=Math.min(g.width-2,u|0),j=Math.min(g.height-2,v|0);

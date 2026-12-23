@@ -9,7 +9,7 @@ await session(async(browser,_origin,family)=>{
   const paths=[];
   const app=server();
   app.on('request',req=>{
-    if(/^\/tiles\/.*\.(json|bkh|bka)$/.test(req.url))paths.push(req.url);
+    if(/^\/(tiles|start)\/.*\.(json|bkh|bka)$/.test(req.url)||req.url==='/maplibre-gl.mjs')paths.push(req.url);
   });
   app.listen(0,'127.0.0.1');
   await once(app,'listening');
@@ -26,10 +26,32 @@ await session(async(browser,_origin,family)=>{
       await page.waitForFunction(id=>window.map?.borough?.city===id,city);
       await page.evaluate(()=>map.borough.whenIdle());
       const root='/tiles/'+city+'/';
-      assert.deepEqual(paths.slice().sort(),['/tiles/catalog.json',root+'city.json',root+'overview.bka',root+'terrain.bkh'].sort(),url);
+      const parts=paths.filter(p=>/^\/start\/[a-f0-9]{20}\.bkh$/.test(p));
+      const expected=['/tiles/catalog.json',root+'city.json',root+'overview.bka'];
+      expected.push('/maplibre-gl.mjs');
+      if(url==='/'||url.startsWith('/?')){
+        assert.equal(new Set(parts).size,2,'one local grid and its complement for '+url);
+        expected.push(...new Set(parts));
+      }else expected.push(root+'terrain.bkh');
+      assert.deepEqual(paths.slice().sort(),expected.sort(),url);
       assert.deepEqual(errors,[]);
       await page.close();
     }
+    // A wide view starts the world host directly, without any city hints.
+    const globe=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+    const worldErrors=watch(globe);
+    paths.length=0;
+    await globe.goto(site+'/?local&view=2.35,48.85,3,0,0,0');
+    await globe.waitForFunction(()=>window.map?.borough&&map.loaded());
+    assert.deepEqual(paths.slice().sort(),['/maplibre-gl.mjs','/tiles/catalog.json']);
+    assert.equal(await globe.locator('#city').inputValue(),'');
+    assert.equal(await globe.locator('nav').isVisible(),false);
+    assert.equal(new URL(globe.url()).searchParams.has('place'),false);
+    await globe.locator('#city').selectOption('boston');
+    await globe.waitForFunction(()=>map.borough.city==='boston'&&!map.isMoving());
+    assert.equal(await globe.locator('#place').inputValue(),'fenway-park');
+    assert.deepEqual(worldErrors,[]);
+    await globe.close();
     // A failed hint can retry. Changing cities must still abort an early
     // download after the region has taken over the request.
     const page=await browser.newPage();

@@ -2,7 +2,7 @@ import {narrow} from './tiles/clusters';
 import { decodeModel, decodeTile, decodeOverview } from './decode';
 import {Kernel} from './wasm';
 import type { Mask, Vec3 } from './types';
-import type {Relief} from './terrain';
+import {outside,type Relief} from './terrain';
 let terrain:Relief|undefined;
 let replaced=new Set<number>();
 interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3 }
@@ -24,10 +24,19 @@ async function load(url:string) {
   kernel=next;
 }
 
-self.onmessage = async ({data:{id,data,masks,position,grid,ways,overview,code}}:MessageEvent<Work>)=>{
+// A building or a road can project well beyond the edge of its home tile.
+// Retry only jobs that actually sampled a missing height, using the same bytes.
+const parked:Work[]=[];
+self.onmessage=({data}:MessageEvent<Work>)=>void decode(data);
+async function decode(job:Work) {
+  const {id,data,masks,position,grid,ways,overview,code}=job;
   if(code){void load(code);return;}
   try {
-    if(ways){terrain=grid;replaced=new Set(ways);kernel?.city(terrain,replaced);return;}
+    if(ways){
+      terrain=grid;replaced=new Set(ways);kernel?.city(terrain,replaced);
+      for(const held of parked.splice(0))void decode(held);
+      return;
+    }
     let raw=data;
     if (new Uint8Array(raw)[0]===31)raw=await gunzip(raw);
     let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
@@ -42,6 +51,9 @@ self.onmessage = async ({data:{id,data,masks,position,grid,ways,overview,code}}:
     if(mesh.wires)transfer.push(mesh.wires.buffer);
     self.postMessage({id,mesh},{transfer});
   } catch (error) {
-    self.postMessage({id,error:String(error)});
+    if(error===outside){
+      if(!parked.length)self.postMessage({expand:true});
+      parked.push(job);
+    }else self.postMessage({id,error:String(error)});
   }
-};
+}

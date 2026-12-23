@@ -3,20 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/mark.svg">
-<link rel="stylesheet" href="./maplibre-gl.css">
 <script type="importmap">{"imports":{"maplibre-gl":"./maplibre-gl.mjs"}}</script>
 <link rel="modulepreload" href="./instant/instant.js">
 <link rel="modulepreload" href="./instant/chunk.js">
-<script type="module">
-  import {startFiles} from './ui/startup.js'
-  // A free camera link can point anywhere in the world.
-  const q=new URLSearchParams(location.search)
-  const city=q.get('city')||'new-york'
-  // The explorer ignores a view that is not six numbers. Do the same.
-  const parts=q.get('view')?.split(',').map(Number)
-  const view=parts?.length===6&&parts.every(Number.isFinite)?parts:undefined
-  startFiles(!view&&['new-york','boston','san-francisco'].includes(city)?city:undefined,{view,preview:true})
-</script>
 <title>BoroughKit · New York</title>
 <link rel="stylesheet" href="/explore.css">
 <body>

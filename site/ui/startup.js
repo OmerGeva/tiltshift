@@ -2,12 +2,14 @@
 // preload again, even for an identical same-origin request.
 let files,ready
 // With a preview, the overview can wait until the visible city is complete.
-export function startFiles(city,{view,place,preview}={}){
+export function startFiles(city,{view,place,preview,windows,first,world}={}){
   // The page may collect these before the catalog has named a city.
-  const early=files=new Map()
+  ready=undefined
+  const early=files=new Map(),requests=new Map()
   const start=path=>{
     const controller=new AbortController()
-    const pending=fetch(path,{signal:controller.signal}).catch(()=>undefined)
+    requests.set(path,controller)
+    const pending=fetch(path,{signal:controller.signal}).then(r=>r.ok?r:undefined,()=>undefined)
     early.set(path,signal=>{
       if(signal?.aborted)controller.abort()
       else signal?.addEventListener('abort',()=>controller.abort(),{once:true})
@@ -16,9 +18,18 @@ export function startFiles(city,{view,place,preview}={}){
     return pending
   }
   const region=id=>{
-    for(const file of ['city.json','terrain.bkh',...preview?[]:['overview.bka']])start('/tiles/'+id+'/'+file)
+    const root='/tiles/'+id+'/'
+    start(root+'city.json')
+    if(!windows?.[id])start(root+'terrain.bkh')
+    if(!preview)start(root+'overview.bka')
+    const home=first?.[id]
+    if(home&&!view&&(!place||home.id===place)&&innerWidth>=360&&innerHeight>=600){
+      start(windows[id][0].core)
+      for(const file of home.files)start(root+file)
+    }
   }
-  const catalog=start('/tiles/catalog.json')
+  let redirected=false
+  const directory='/tiles/catalog.json',catalog=start(directory)
   if(city){
     if(/^[a-z0-9-]+$/.test(city))region(city)
   }else if(view||place){
@@ -26,10 +37,29 @@ export function startFiles(city,{view,place,preview}={}){
     ready=catalog.then(async response=>{
       if(!response?.ok)return
       const {cities}=await response.clone().json()
-      const found=cities.find(c=>view?covers(c,view):c.places.some(p=>p.id===place))
+      if(redirected)return
+      const found=view?regionAt(cities,view):cities.find(c=>c.places.some(p=>p.id===place))
       if(found&&/^[a-z0-9-]+$/.test(found.id))region(found.id)
+      else if(view)world?.()
     }).catch(()=>undefined)
   }
+  // A different city chosen while the scripts load owns the connection.
+  // Reuse the catalog, even if its request is still in progress.
+  return id=>{
+    redirected=true
+    for(const [path,controller] of requests){
+      if(path===directory)continue
+      controller.abort()
+      requests.delete(path)
+      early.delete(path)
+    }
+    view=place=undefined
+    if(/^[a-z0-9-]+$/.test(id))region(id)
+  }
+}
+
+export function regionAt(cities,view){
+  return cities.find(c=>covers(c,view))
 }
 
 function covers({origin,scale,bounds:[w,s,e,n],coverage},[lng,lat,zoom]){
