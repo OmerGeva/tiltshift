@@ -24,6 +24,9 @@ export interface Frame {
   batches:Batch[];
   /** Invalidate a settled image when its material overrides change. */
   paintRevision?:number;
+  /** Replace the projected land texture once, or clear it when changing city.
+   * The caller closes the bitmap after render returns. */
+  landCover?:ImageBitmap|null;
   night:number;
   time:number;
   sun?:Sun;
