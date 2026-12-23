@@ -26,7 +26,8 @@ aside{top:var(--top);right:var(--edge)}
 nav{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
 nav label{border-inline:1px solid #90909055;width:clamp(210px,calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px),265px)}
 #status{left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;padding:.8em 1.35em;font-weight:500}
-@media(max-width:510px){:root{--edge:12px;--h:44px}header strong{display:none}header label{border:0}}
+@media(max-width:510px){:root{--edge:12px;--h:44px}header strong{margin:0 8px 0 0}}
+@media(max-width:360px){aside{top:calc(var(--top) + var(--h) + 8px)}}
 @media(max-height:440px){:root{--edge:10px;--h:44px}#zoom{top:auto;bottom:var(--bottom);transform:none}}
 #map{isolation:isolate}
 #map .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right)}
