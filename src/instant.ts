@@ -1,6 +1,7 @@
 import {TiltshiftMap} from './index';
 import {Camera,mercator,spin} from './camera';
 import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
+import {tileURL} from './tiles/store';
 import {opening} from './opening';
 import {limits,mobile,modelAsset,openingCells,shownModels} from './tiles/spatial';
 import type {Head} from './stream';
@@ -155,7 +156,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
     const prime=(key:string,file:string)=>{
       const controller=new AbortController();
       request.signal.addEventListener('abort',()=>controller.abort(),{once:true});
-      const data=source.asset(source.root+file,controller.signal).then(r=>r.arrayBuffer());
+      const data=source.asset(tileURL(city,source.root,file),controller.signal).then(r=>r.arrayBuffer());
       data.catch(()=>{});
       head.set(key,{data,controller});
     };

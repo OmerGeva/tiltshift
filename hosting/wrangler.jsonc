@@ -1,0 +1,16 @@
+// tiltshiftmaps.com as static files. No Worker code runs. The tiles come from
+// their own bucket, see scripts/tiles.mjs. The old tile addresses lead to the
+// first release, which has every file in one folder.
+{
+  "name": "tiltshift-test",
+  "account_id": "bdc13f4444d49354abf4a8e14a6b9060",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": {"directory": "../.cache/site"},
+  "routes": [
+    {"pattern": "tiltshiftmaps.com", "custom_domain": true},
+    {"pattern": "www.tiltshiftmaps.com", "custom_domain": true}
+  ]
+}

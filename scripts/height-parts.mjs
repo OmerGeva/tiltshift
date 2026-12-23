@@ -120,7 +120,7 @@ export async function windows(){
     const [w,s,e,n]=choices[0].bounds;
     if(blocks.length&&modelAsset(first,camera).file===first.file&&view.zoom>=15&&
       x>w+1536&&x<e-1536&&y>s+1536&&y<n-1536)
-      output.first[city.id]={id:first.id,name:first.name,files:[first.file,...blocks.map(c=>c.key+'.bkt')]};
+      output.first[city.id]={id:first.id,name:first.name,files:[first.file,...blocks.map(c=>c.key+'.bkt')].map(f=>'/tiles/'+city.id+'/'+f)};
 
   }
   // Applications can inline this with their own bootstrap and serve the

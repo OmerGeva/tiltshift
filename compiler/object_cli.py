@@ -7,7 +7,7 @@ from pathlib import Path
 from datetime import date
 from provenance import audit, data_source, register
 
-from common import City, ROOT
+from common import City, ROOT, compact_json, place_links
 
 SLUG=r"[a-z0-9]+(?:-[a-z0-9]+)*"
 
@@ -94,6 +94,29 @@ def compile_one(city,obj,directory):
     return item
 
 
+def add(city,obj):
+    """Put one object into the local tiles and catalog, and nothing else.
+    The other packs stay byte for byte the same, so a release stays small."""
+    data=json.loads((city.out/"city.json").read_text())
+    before={m["id"]:m for m in data["landmarks"]}
+    root=city.out.parent
+    item=compile_one(city,obj,root)
+    if "overview" not in item:
+        (city.out/"landmarks"/f"{obj}-small.bkm").unlink(missing_ok=True)
+    (city.out/"source.json").write_bytes((city.path/"source.json").read_bytes())
+    data=json.loads((city.out/"city.json").read_text())
+    # The first object is also where the city opens.
+    data["home"]={k:data["landmarks"][0][k] for k in data["home"]}
+    write(city.out/"city.json",data)
+    path=root/"catalog.json"
+    catalog=json.loads(path.read_text())
+    entry=next(c for c in catalog["cities"] if c["id"]==city.id)
+    entry["home"]=data["home"]
+    entry["places"]=place_links(data["landmarks"])
+    path.write_bytes(compact_json(catalog)+b"\n")
+    print(("Updated " if obj in before else "Added ")+f"{city.id}/{obj} in {root}")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(required=True,dest="action")
@@ -104,7 +127,7 @@ def main():
     lookup_parser.add_argument("city", type=slug)
     for field in ("x","y","ordinal"):
         lookup_parser.add_argument(field, type=int)
-    for action in ("new","check","cite"):
+    for action in ("new","check","cite","add"):
         cmd=sub.add_parser(action)
         cmd.add_argument("city",type=slug)
         cmd.add_argument("id",type=slug)
@@ -118,7 +141,7 @@ def main():
             cmd.add_argument("dataset",type=slug)
             cmd.add_argument("record")
             cmd.add_argument("use")
-        else:
+        elif action=="check":
             cmd.add_argument("--out",type=Path,required=True)
     arg=parser.parse_args()
     try:
@@ -133,6 +156,8 @@ def main():
             start(city,arg.id,arg.name,arg.longitude,arg.latitude,arg.moving,arg.invented)
         elif arg.action=="cite":
             cite(city,arg.id,arg.dataset,arg.record,arg.use)
+        elif arg.action=="add":
+            add(city,arg.id)
         else:
             compile_one(city,arg.id,arg.out)
     except (KeyError,ValueError,OSError) as exc:

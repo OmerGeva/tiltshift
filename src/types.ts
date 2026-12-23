@@ -91,6 +91,8 @@ export interface CityManifest {
   home: View;
   landmarks: Landmark[];
   attribution: {name: string; href: string}[];
+  /** Where a published release keeps the files it shares with older ones. */
+  store?: import('./tiles/store').Store;
 }
 export interface Animation {
   /** Milliseconds. Zero jumps immediately. */

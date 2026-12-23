@@ -7,12 +7,13 @@ import {server} from './serve.mjs';
 
 const [action,city,id,...args]=process.argv.slice(2);
 const query=action==='lookup'||action==='sources';
-if(!query&&(!['new','check','preview','shots','cite'].includes(action)||!city||!id)){
+if(!query&&(!['new','check','preview','shots','cite','add'].includes(action)||!city||!id)){
   console.log('npm run model -- new CITY ID "Name" LONGITUDE LATITUDE [--moving] [--invented]\n'+
               'npm run model -- cite CITY ID DATASET "Record ID" "Use"\n'+
               'npm run model -- sources [--release] [--preview URL]\n'+
               'npm run model -- lookup CITY TILE_X TILE_Y ORDINAL\n'+
-              'npm run model -- check|preview|shots CITY ID');
+              'npm run model -- check|preview|shots CITY ID\n'+
+              'npm run model -- add CITY ID    put it in the local tiles, ready to publish');
   process.exit(action==='--help'?0:1);
 }
 if(!query&&![city,id].every(s=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)))throw Error('Use lowercase identifiers with dashes');
@@ -20,7 +21,7 @@ const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/pyth
 const python=process.env.PYTHON||(existsSync(venv)?venv:'python3');
 const tiles=resolve(process.env.TILTSHIFT_OUT||'tiles');
 const overlay=resolve('.cache','models',city||'',id||'');
-const build=query||['new','cite'].includes(action)?process.argv.slice(2):['check',city,id,'--out',overlay];
+const build=query||['new','cite','add'].includes(action)?process.argv.slice(2):['check',city,id,'--out',overlay];
 const task=spawnSync(python,['compiler/object_cli.py',...build],{stdio:'inherit'});
 if(task.error)throw task.error;
 if(task.status!==0)process.exit(task.status||1);

@@ -7,6 +7,7 @@ import {compactView} from './quality';
 import {CompressedCache} from './tiles/cache';
 import {Pace} from './tiles/pace';
 import {around} from './tiles/around';
+import {tileURL} from './tiles/store';
 import { Predictor } from './tiles/predictor';
 import { PageTable, selectResidents } from './tiles/pages';
 export { shownModels } from './tiles/spatial';
@@ -193,6 +194,7 @@ export class Stream {
       this.pump();this.invalidate();
     }
   }
+  private at(file:string){return tileURL(this.city,this.root,file);}
   /** The same file on its way for the other stream. */
   private shared(key:string):Early|undefined {
     const done=this.twin?.busy.get(key)?.done??this.twin?.ahead.get(key)?.done;
@@ -327,7 +329,7 @@ export class Stream {
       if(this.transit?.moving&&center&&cell.level===0&&c.mpp>mobile[1]&&!this.resident.has(key)){
         let cold=0;
         for(const sub of cell.children)if(!this.resident.has(sub.key))cold++;
-        if(cold>=3)this.add({key,url:this.root+key+'.bkt',priority:-110,cell});
+        if(cold>=3)this.add({key,url:this.at(key+'.bkt'),priority:-110,cell});
       }
       for(const sub of cell.children) this.request(sub,c,forecast);
       return;
@@ -335,7 +337,7 @@ export class Stream {
     if(forecast&&!center&&(priority>1||this.transit&&cell.level<=1))return;
     const rank=center?(forecast?-46:-100):forecast?priority-.93:
       !this.presented&&this.preview?.has(key)?-96:priority;
-    this.add({key,url:this.root+key+'.bkt',priority:rank,cell});
+    this.add({key,url:this.at(key+'.bkt'),priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
       const [w,s,e]=c.city.bounds;
@@ -346,7 +348,7 @@ export class Stream {
       const pad=height ? coverage(c.city)(3,Math.floor(x/512),Math.floor(y/512)).pad : 0;
       if(height && c.intersects(x,y,256+pad,height)){
         const extra='paint'+key.slice(1);
-        this.add({key:extra,url:this.root+extra+'.bkt',priority:6+priority,cell});
+        this.add({key:extra,url:this.at(extra+'.bkt'),priority:6+priority,cell});
         this.overlays.set(key,extra);
       }
     }
@@ -358,7 +360,7 @@ export class Stream {
     const other=file===m.overview?m.file:m.overview;
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
     const priority=(distance<1.8&&pp>35?-4:pp>33?.9:4.5)+distance*.24-Math.min(2,pp/220);
-    this.add({key,url:this.root+file,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
+    this.add({key,url:this.at(file),priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
     return [key,other?'m/'+other:''];
   }
   update(c:Camera,moving=false,destination?:Camera) {
@@ -440,7 +442,7 @@ export class Stream {
         if(this.resident.has(key)||this.cache.has(key)||this.failed.has(key)||this.ahead.has(key)||this.shared(key))continue;
         const controller=new AbortController();
         const done=(async()=>{
-          const response=await fetch(this.root+key+'.bkt',{priority:'low',signal:controller.signal});
+          const response=await fetch(this.at(key+'.bkt'),{priority:'low',signal:controller.signal});
           if(!response.ok)return;
           const data=await response.arrayBuffer();
           if(this.dead&&!this.lent||controller.signal.aborted)return;
