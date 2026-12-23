@@ -12911,6 +12911,112 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/ambient-west-side-north",
+   "audited": "2026-12-23",
+   "name": "West Side Yard · north train",
+   "description": "Original MIT six-car commuter train based on the West Side Yard miniature. Track center from NYC Railroad Line. Livery, windows, dimensions, depth, motion and stop times are illustrative. Timings are independent of real service.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Local street axis and storage track center at y = 58.5 m from the yard datum.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+     "use": "Eleventh Avenue bridge dividing the western and eastern yards."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-west-side-north/model.py",
+   "recipeSha256": "c2ac7c8809ffc4ef6309434d943d01efa0c2ca06f2b2a7bb4c1448eee29fba35",
+   "files": {
+    "landmarks/ambient-west-side-north.bkm": "29e3937a34871af98b09727b73539bbf7bb3f5d974de1cf70cb6f96713d29478",
+    "landmarks/ambient-west-side-north-small.bkm": "d3295de370bcb6bd101155fbadbc68bb0f0b23ad270799fed3962a413f52bf37"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/ambient-west-side-south",
+   "audited": "2026-12-23",
+   "name": "West Side Yard · south train",
+   "description": "Original MIT six-car commuter train based on the West Side Yard miniature. Track center from NYC Railroad Line. Livery, windows, dimensions, depth, motion and stop times are illustrative. Timings are independent of real service.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Local street axis and storage track center at y = 12.6 m from the yard datum.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3050/Amtrak-FRA%20Concrete%20Casing%20in%20Hudson%20Yards%20EA%20March%202013.pdf#page=30",
+     "use": "Eleventh Avenue bridge dividing the western and eastern yards."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-west-side-south/model.py",
+   "recipeSha256": "67a6923598bf96381ac2d8677471c20654c7dcb4edfd328e44c81508550e2e57",
+   "files": {
+    "landmarks/ambient-west-side-south.bkm": "5cabc36a39ec99886a37dedc20d83761ca064082dd6b509493b5d6cb21e05a2b",
+    "landmarks/ambient-west-side-south-small.bkm": "08dee031d3d48f13559ab02308f6e2c9d40b4cdce00832e10ca78ca870b4813a"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/americas-tower",
    "name": "Americas Tower",
@@ -15754,8 +15860,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/high-line",
    "audited": "2026-12-23",
+   "id": "new-york/high-line",
    "name": "The High Line",
    "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art.",
    "checked": "2026-12-23",
@@ -21699,10 +21805,10 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/west-side-yard",
+   "audited": "2026-12-23",
    "name": "West Side Yard",
-   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
+   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Twelve parked sets leave two clear tracks for independently animated commuter trains. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size. Level yard floor set 6.8 m below the map datum at the center. The bridge clearance, supports, portal depth and retaining walls are illustrative. Only the approach to the covered yard is modeled.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -21710,7 +21816,7 @@
      "kind": "data",
      "dataset": "nyc-rail",
      "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
-     "use": "Track centers and termini, orientation and rail mask.",
+     "use": "Local street axis and storage track center at y = 58.5 m from the yard datum.",
      "url": "https://data.cityofnewyork.us/d/anc7-97cy",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -21750,10 +21856,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/west-side-yard/model.py",
-   "recipeSha256": "4adfa6d25ebea1083d4b7afac4a69717d49374cfaf094ad27bcc232e7b5544f6",
+   "recipeSha256": "f652e9d1e8565aa5f620c173a668afe22ddfc1e87d0cb97a71a7bb84187b30f7",
    "files": {
-    "landmarks/west-side-yard.bkm": "53b43538111a5bd7b2282bbf0af3d8850ab4e1791d661a40b4fbc182bfec70f2",
-    "landmarks/west-side-yard-small.bkm": "a598abef399d111e9931867462f5c8ae06b30a3c9583e515da0aba8487057cea"
+    "landmarks/west-side-yard.bkm": "66598e7c8b32da687ded409fcfd378ee346a0eaaa9250789226bce7a8e64d0a3",
+    "landmarks/west-side-yard-small.bkm": "b3d64e4a9792da1d416fe36f04068aa7e74b0d88294acec51f2c2aedeb1bbf5c"
    },
    "onDisk": true,
    "rebuilt": true,
