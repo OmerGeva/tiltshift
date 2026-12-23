@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/"tests/website/audit.json"
 sys.dont_write_bytecode = True
+# Records also cite DOITT numbers and ten-digit lot numbers. Skip both.
+BIN = r"(?<!DOITT )(?<!\d)\d{7}(?!\d)"
 
 
 def rebuild(city, id, out):
@@ -80,7 +82,7 @@ def model(record):
 
 
 def live(models, cities):
-    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in re.findall(r"\d{7}", s["record"])})
+    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in re.findall(BIN, s["record"])})
     where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins))
     rows = get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where)
     grants = {}

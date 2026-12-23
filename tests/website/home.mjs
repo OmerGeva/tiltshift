@@ -26,6 +26,8 @@ await session(async(browser,origin)=>{
       .filter(f=>/\/tiles\/|\/boroughkit\.js$|\/earth-/.test(new URL(f.name).pathname)).reduce((sum,f)=>sum+f.encodedBodySize,0)/1000));
     assert.ok(total>700&&total<2200,'weight '+total);
     console.log(name,'first view',total,'KB');
+    // The box grows for a moment after it appears.
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#stage')).transform==='none');
     // A plain wheel over the map belongs to the page.
     await page.mouse.move(width/2,height*.75);
     if(width>500){

@@ -19,7 +19,8 @@ const terms={
   'PDDL-1.0':['Public Domain Dedication','Commercial use allowed'],
   'US-Public-Domain':['U.S. public domain','Free to use'],
   'MassGIS-Open':['MassGIS open data','Commercial use allowed'],
-  'NOAA-9306':['NOAA public survey','No access limits']
+  'NOAA-9306':['NOAA public survey','No access limits'],
+  'NOAA-4921':['NOAA public survey','No access limits']
 };
 const publishers={'data.cityofnewyork.us':'City of New York','data.boston.gov':'City of Boston','www.bostonplans.org':'City of Boston','data.sf.gov':'City of San Francisco',
   'www.census.gov':'U.S. Census Bureau','www.mass.gov':'MassGIS','noaa-nos-coastal-lidar-pds.s3.amazonaws.com':'NOAA'};
@@ -28,7 +29,7 @@ const kinds=[[/footprint|bos-3d$|buildings$/,'Building shapes and heights'],[/-m
   [/tiger/,'Roads, rail and water'],[/water|shore|pier|pool|-land$|boro/,'Water, shoreline and city limits'],[/park|play|field|green|trail/,'Parks and paths'],[/bike/,'Bike routes'],
   [/seat|furniture/,'Street furniture'],[/lamp|signal/,'Street lights and signals'],[/rail|station/,'Rail lines and stations']];
 const titles={'nyc-footprints':'Building Footprints','bos-furniture':'Park Features','bos-trees':'City Trees','bos-land':'City Boundary','bos-centerline':'Street Segments',
-  'usgs-lidar':'3D Elevation Program lidar','usgs-dem':'3D Elevation Program terrain',hudson:'3D Elevation Program lidar, New Jersey',tiger:'TIGER/Line® 2025','nyc-lidar':'New York City lidar, 2017',
+  'usgs-lidar':'3D Elevation Program lidar','usgs-dem':'3D Elevation Program terrain',hudson:'3D Elevation Program lidar, New Jersey',tiger:'TIGER/Line® 2025','nyc-lidar':'New York City lidar, 2017','hudson-2014':'New Jersey lidar, 2014',
   'nyc-tanks':'Drinking Water Tank Inspections','sf-fields':'Recreation Areas','sf-trail':'Park Paths'};
 const title=(key,d)=>titles[key]||d.name.replace(/^NYC Planimetric Database: /,'').replace(/ \(.*?\)$/,'').replace(/^U\.S\. Census Bureau /,'');
 const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).map(([key,d])=>{
@@ -41,12 +42,14 @@ const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).
 const clearer={'met-life-tower':['Met Life Clock Tower','Metropolitan Life Insurance Company Tower Madison Square']};
 
 const from={'nyc-footprints':'Position, outline and height','nyc-model':'Roof shape','bos-3d':'Position, outline and height','usgs-lidar':'Ground measurements'};
+// Building numbers, without the DOITT and lot numbers beside them.
+const bin=/(?<!DOITT )(?<!\d)\d{7}(?!\d)/g;
 const buildings=[];
 for(const m of models){
   const [city,id]=m.id.split('/');
   const manifest=JSON.parse(await readFile(`tiles/${city}/city.json`,'utf8')).landmarks.find(x=>x.id===id);
   for(const theme of ['day','night'])await access(`${out}portraits/${city}/${id}-${theme}.webp`);
-  const data=m.sources.filter(s=>s.kind==='data'),first=data[0].record.match(/\d{7}/)?.[0];
+  const data=m.sources.filter(s=>s.kind==='data'),first=data[0].record.match(bin)?.[0];
   const file=manifest.file,built=!/memorial/.test(id)&&data[0].dataset==='nyc-footprints'?live.buildings[first]?.construction_year:undefined;
   const [name,also]=clearer[id]||[m.name];
   buildings.push({id,city,name,order:manifest.order,find:[place[city],also,manifest.group,first,...data.map(s=>title(s.dataset,cities[city][s.dataset]))].filter(Boolean).join(' ')});
@@ -55,7 +58,7 @@ for(const m of models){
     name,city,height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
     file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/sridvijay/boroughkit/blob/kit/'+m.recipe,checked:audit.date,
     data:data.map(s=>{
-      const bins=s.dataset==='nyc-footprints'?s.record.match(/\d{7}/g):[];
+      const bins=s.dataset==='nyc-footprints'?(s.record.match(bin)||[]):[];
       const d=datasets.find(x=>x.key===s.dataset&&x.city===city);
       return {name:d.name,by:d.by,url:d.url,use:from[s.dataset]||d.use,license:d.license,allows:d.allows,terms:d.terms,
         records:bins.map(b=>['Building '+b,'https://data.cityofnewyork.us/resource/5zhs-2jue.json?bin='+b])};

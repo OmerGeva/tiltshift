@@ -1,6 +1,6 @@
 // Take a day and a night studio portrait of every building in the catalog.
 // CHANNEL=chrome node tests/website/portraits.mjs [ID ...]
-// New buildings need no setup. The model stands alone under studio lights that
+// New buildings rarely need setup. The model stands alone under studio lights that
 // exist only in this script. The camera, crop and backdrop follow its shape
 // and color. OUT=folder writes somewhere else for a trial.
 import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
@@ -14,6 +14,8 @@ for(const city of await readdir('cities')){
 }
 
 // A few buildings have one side everybody knows. The rest need nothing.
+// Trees hide a few others up close, so those use their view in the city.
+const inCity=['vessel','bow-bridge','copley-square','domino-square','washington-street'];
 const sides={flatiron:{bearing:-166},'fenway-park':{lift:27},
   // A pool is a hole in the ground, so this one keeps its plaza and trees.
   memorial:{scene:[-1744,-2985],lift:47,bearing:205,reach:132},
@@ -104,17 +106,21 @@ function compose({theme,tall,box,crop,hue,scene}){
 }
 
 let bytes=0,count=0;
+const failed=[];
 await session(async(browser,origin)=>{
   const worker=async()=>{
-    for(let job;job=jobs.shift();){
-      const [city,m,doc]=job,errors=[];
+    for(let job;job=jobs.shift();)await take(job).catch(e=>e.message.startsWith('No close crop')?take([...job,'view']):Promise.reject(e))
+      .catch(e=>failed.push(job[1].id+': '+e.message.split('\n')[0]));
+  };
+  const take=async job=>{
+      const [city,m,doc,again]=job,errors=[],view=again||inCity.includes(m.id);
       const page=await browser.newPage({viewport:{width:W,height:H}});
       page.on('pageerror',e=>errors.push(e.message));
-      const set=sides[m.id]||{},scene=!!set.scene;
+      const set=sides[m.id]||{},scene=!!(set.scene||view);
       await page.addInitScript(studio,{scene,x:m.position[0],y:m.position[1],near:m.radius*.9,far:m.radius*1.3+Math.min(m.height,m.radius*2)*.9});
       await page.route('**/tiles/'+city+'/**',route=>{
         const url=route.request().url();
-        if(url.endsWith('/city.json'))return route.fulfill({json:{...doc,landmarks:[m],...scene?{}:{overview:undefined,terrain:undefined,pavement:undefined,ceilings:undefined}}});
+        if(url.endsWith('/city.json'))return route.fulfill({json:{...doc,landmarks:view?doc.landmarks:[m],...scene?{}:{overview:undefined,terrain:undefined,pavement:undefined,ceilings:undefined}}});
         return scene||url.includes('/landmarks/')?route.continue():route.fulfill({status:404,body:''});
       });
       await page.goto(`${origin}/render.html?city=${city}&scale=2.7&locked`);
@@ -123,6 +129,19 @@ await session(async(browser,origin)=>{
       // Stand low beside a tower. Rise only as far as a wide roof needs.
       const lift=tall?0:set.lift??5,reach=size*2.1;
       const [lng,lat]=doc.origin.map((v,i)=>v+m.position[i]/doc.scale[i]);
+      if(view){
+        // Parks, bridges and stations have no single face. Show them in the
+        // city from the view their author chose.
+        for(const theme of ['day','night']){
+          await page.evaluate(async({id,night})=>{map.setLight(night);map.show(id,{duration:0});await map.whenIdle()},{id:m.id,night:+(theme==='night')});
+          const data=Buffer.from(await page.evaluate(compose,{theme,scene}),'base64');
+          bytes+=data.length;count++;
+          await writeFile(`${out}/${city}/${m.id}-${theme}.webp`,data);
+        }
+        if(errors.length)throw Error(m.id+' '+errors.join('\n'));
+        await page.close();
+        return;
+      }
       if(scene){
         const [x,y]=set.scene,d=set.reach,b=set.bearing*rad,at=(u,v)=>[doc.origin[0]+u/doc.scale[0],doc.origin[1]+v/doc.scale[1]],f=d*Math.cos(lift*rad);
         for(const theme of ['day','night']){
@@ -134,7 +153,7 @@ await session(async(browser,origin)=>{
         }
         if(errors.length)throw Error(m.id+' '+errors.join('\n'));
         await page.close();
-        continue;
+        return;
       }
       const flat=reach*Math.cos(lift*rad);
       let bearing=set.bearing??m.bearing;
@@ -196,7 +215,7 @@ await session(async(browser,origin)=>{
           if(box.crop)break;
           bearing=(set.bearing??m.bearing)+turn;shot.eye=place();box=await look('day');
         }
-        if(!box.crop)throw Error('No close crop for '+m.id);
+        if(!box.crop){await page.close();throw Error('No close crop for '+m.id)}
         const [ex,ey,ez]=shot.eye,t=shot.target,f=[(t[0]-ex)*doc.scale[0],(t[1]-ey)*doc.scale[1],t[2]-ez];
         const d=Math.hypot(...f),n=f.map(v=>v/d),l=Math.hypot(n[0],n[1]),right=[n[1]/l,-n[0]/l,0];
         const up=[-n[2]*n[0]/l,-n[2]*n[1]/l,l],half=Math.tan(shot.fieldOfView*rad/2),c=box.crop;
@@ -215,8 +234,8 @@ await session(async(browser,origin)=>{
       }
       if(errors.length)throw Error(m.id+' '+errors.join('\n'));
       await page.close();
-    }
   };
   await Promise.all([worker(),worker(),worker()]);
 });
 console.log(count,'portraits',(bytes/1e6).toFixed(1),'MB');
+if(failed.length){console.error(failed.join('\n'));process.exitCode=1}
