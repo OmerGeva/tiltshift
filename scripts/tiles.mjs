@@ -1,0 +1,194 @@
+#!/usr/bin/env node
+// Built tiles live outside Git. tiles.json names the exact release that this
+// commit needs, and every file is checked against its published hash.
+//   npm run tiles                  download what is missing or different
+//   npm run tiles -- check         compare the local folder with the release
+//   npm run tiles -- publish       upload what changed as a new release
+//   npm run tiles -- publish --dry-run
+import {spawnSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {existsSync} from 'node:fs'
+import {glob,mkdir,readFile,rename,stat,writeFile} from 'node:fs/promises'
+import {dirname,extname,join,resolve,sep} from 'node:path'
+import {fileURLToPath} from 'node:url'
+
+const root=resolve(process.env.TILTSHIFT_OUT||'tiles'),lock='tiles.json'
+const sha=data=>createHash('sha256').update(data).digest('hex')
+const types={'.json':'application/json','.geojson':'application/geo+json','.webp':'image/webp'}
+
+async function pool(items,n,work){
+  const queue=[...items]
+  await Promise.all(Array.from({length:n},async()=>{while(queue.length)await work(queue.shift())}))
+}
+/** Every file in the folder with its hash and size, in a fixed order. */
+async function local(){
+  const names=[],out={}
+  for await(const file of glob('**/*',{cwd:root}))
+    if(!file.split(/[\\/]/).some(p=>p.startsWith('.'))&&(await stat(join(root,file))).isFile())names.push(file.replaceAll('\\','/'))
+  names.sort()
+  const found=new Map()
+  await pool(names,32,async name=>{const data=await readFile(join(root,name));found.set(name,[sha(data),data.length])})
+  for(const name of names)out[name]=found.get(name)
+  return out
+}
+async function fetched(url){
+  for(let tries=1;;tries++){
+    try{
+      const response=await fetch(url,{signal:AbortSignal.timeout(60000)})
+      if(response.ok)return Buffer.from(await response.arrayBuffer())
+      if(response.status===404||tries===4)throw Object.assign(Error(url+' returned HTTP '+response.status),{final:true})
+    }catch(error){if(error.final||tries===4)throw error}
+    await new Promise(done=>setTimeout(done,500*2**tries))
+  }
+}
+/** The published list for this commit, checked against the hash in Git. A
+ * file is [hash, bytes, folder], and folder 0 is the usual one. */
+export async function release(){
+  const pin=JSON.parse(await readFile(lock,'utf8'))
+  const base=(process.env.TILTSHIFT_TILES_URL||pin.url).replace(/\/?$/,'/')+'p/'
+  const data=await fetched(base+pin.id+'.json')
+  if(sha(data)!==pin.index)throw Error('The published file list does not match '+lock)
+  const list=parse(data,pin.id)
+  for(const name of Object.keys(list.files))
+    if(!resolve(root,name).startsWith(root+sep))throw Error('Unsafe path '+name)
+  return {pin,...list,base}
+}
+// The first release was a plain list, with every file in its own folder. Later
+// ones write their own folder as null, since the hash of the list names it.
+export function parse(data,id){
+  const doc=JSON.parse(data)
+  return doc.version===2?{files:doc.files,folders:doc.folders.map(f=>f??id)}:{files:doc,folders:[id]}
+}
+export const placed=({files,folders},name)=>folders[files[name][2]??0]+'/'+name
+// The map reads these before or without a city.json, so every release has them.
+export const front=name=>!/^[a-z0-9-]+\/(\d+|paint|landmarks)\//.test(name)
+/** What the map needs to find the shared files of one city. The addresses are
+ * relative, so that a mirror of the whole bucket works too. */
+export function store({files,folders},id,city){
+  const names=Object.keys(files).filter(n=>n.startsWith(city+'/')&&!front(n)),count=new Map()
+  for(const n of names){const f=folders[files[n][2]??0];count.set(f,(count.get(f)??0)+1)}
+  const order=[...count.keys()].sort((a,b)=>count.get(b)-count.get(a)||(a<b?-1:1))
+  if(!order.length||order.length===1&&order[0]===id)return
+  const other={}
+  for(const n of names){const i=order.indexOf(folders[files[n][2]??0]);if(i)other[n.slice(city.length+1)]=i}
+  return {folders:order.map(f=>f===id?'./':`../../${f}/${city}/`),...order.length>1?{files:other}:{}}
+}
+// Added as text at the start, so a download can take out exactly this again.
+const prefix=(list,id,name)=>{
+  const found=/^([a-z0-9-]+)\/city\.json$/.exec(name),data=found&&store(list,id,found[1])
+  return data?`{"store":${JSON.stringify(data)},`:''
+}
+const wrap=(data,head)=>head?Buffer.concat([Buffer.from(head),data.subarray(1)]):data
+const unwrap=(data,head)=>head&&data.subarray(0,Buffer.byteLength(head)).equals(Buffer.from(head))?
+  Buffer.concat([Buffer.from('{'),data.subarray(Buffer.byteLength(head))]):data
+
+const compare=(want,have)=>({
+  need:Object.keys(want).filter(n=>have[n]?.[0]!==want[n][0]),
+  extra:Object.keys(have).filter(n=>!want[n])})
+
+async function pull(){
+  const {pin,files,folders,base}=await release(),{need,extra}=compare(files,await local())
+  const list={files,folders}
+  const bytes=need.reduce((sum,n)=>sum+files[n][1],0)
+  console.log(`Tiles ${pin.id} · ${need.length} of ${Object.keys(files).length} files to download · ${(bytes/1e6).toFixed(1)} MB`)
+  let done=0
+  await pool(need,48,async name=>{
+    const data=unwrap(await fetched(base+placed(list,name)),prefix(list,pin.id,name))
+    if(sha(data)!==files[name][0])throw Error('Wrong contents for '+name)
+    const file=join(root,name),part=file+'.'+process.pid+'.part'
+    await mkdir(dirname(file),{recursive:true})
+    await writeFile(part,data)
+    await rename(part,file)
+    if(++done%5000===0)console.log(done+' files')
+  })
+  // Local work may be here on purpose, so leave it and say so.
+  if(extra.length)console.log(`${extra.length} local files are not in this release, such as ${extra[0]}. Left in place.`)
+  console.log('Tiles are ready')
+}
+async function check(){
+  const {pin,files}=await release(),{need,extra}=compare(files,await local())
+  if(need.length||extra.length)throw Error(`${need.length} missing or changed and ${extra.length} extra files compared with ${pin.id}`)
+  console.log('Tiles match '+pin.id)
+}
+/** Publish only what changed since the pinned release. The new folder has the
+ * changed files and a small front, and leads to older folders for the rest. */
+async function publish(...flags){
+  const dry=flags.includes('--dry-run'),force=flags.includes('--allow-removals')
+  if(flags.some(f=>!['--dry-run','--allow-removals'].includes(f)))throw Error('Use publish [--dry-run] [--allow-removals]')
+  // Nothing without a complete source record may reach the public address.
+  if(existsSync('compiler/object_cli.py')){
+    const {status}=spawnSync(process.execPath,['scripts/model.mjs','sources','--release'],{stdio:'inherit'})
+    if(status)throw Error('The source check failed. Nothing was uploaded')
+  }
+  const have=await local(),names=Object.keys(have)
+  if(!have['catalog.json'])throw Error('No catalog.json in '+root)
+  const old=existsSync(lock)?await release():undefined
+  const removed=old?Object.keys(old.files).filter(n=>!have[n]):[]
+  if(removed.length&&!force)
+    throw Error(`${removed.length} files of ${old.pin.id} are missing here, such as ${removed[0]}. Run npm run tiles first, or add --allow-removals`)
+  const changed=names.filter(n=>old?.files[n]?.[0]!==have[n][0])
+  if(old&&!changed.length&&!removed.length){console.log('Nothing changed since '+old.pin.id);return}
+  const used=new Map()
+  const where=name=>front(name)||old?.files[name]?.[0]!==have[name][0]?null:old.folders[old.files[name][2]??0]
+  for(const n of names)used.set(where(n),(used.get(where(n))??0)+1)
+  const folders=[...used.keys()].sort((a,b)=>used.get(b)-used.get(a)||(String(a)<String(b)?-1:1))
+  const files=Object.fromEntries(names.map(n=>{const i=folders.indexOf(where(n));return [n,i?[...have[n],i]:have[n]]}))
+  const index=JSON.stringify({version:2,folders,files}),id=sha(index).slice(0,16),list=parse(index,id)
+  // Prepare the folder first. Then a failed upload can simply run again.
+  const stage=resolve('.cache/release',id),own=names.filter(n=>where(n)===null)
+  const same=own.filter(n=>!changed.includes(n)&&!/^[^/]+\/city\.json$/.test(n)),send=own.filter(n=>!same.includes(n))
+  await pool(own,32,async n=>{
+    const file=join(stage,n)
+    await mkdir(dirname(file),{recursive:true})
+    await writeFile(file,wrap(await readFile(join(root,n)),prefix(list,id,n)))
+  })
+  await writeFile(stage+'.json',index)
+  const size=(await Promise.all(send.map(n=>stat(join(stage,n))))).reduce((sum,s)=>sum+s.size,0)
+  console.log(`Release ${id} · ${names.length} files · ${changed.length} changed · ${send.length} to upload · ${(size/1e6).toFixed(2)} MB`)
+  for(const n of changed.slice(0,12))console.log('  '+n)
+  if(changed.length>12)console.log(`  and ${changed.length-12} more`)
+  const pin=JSON.stringify({version:1,id,index:sha(index),files:names.length,
+    bytes:names.reduce((sum,n)=>sum+have[n][1],0),url:old?.pin.url??'https://tiles.tiltshiftmaps.com/'},null,2)+'\n'
+  if(dry){console.log('Prepared in '+stage+'. Nothing was uploaded');return}
+  const target=`s3://${bucket}/p/`
+  if(same.length)await aws(['cp',target+old.pin.id+'/',target+id+'/','--recursive',
+    '--exclude','*',...include(same)])
+  for(const [type,group] of Map.groupBy(send,kind))
+    await aws(['cp',stage+'/',target+id+'/','--recursive','--exclude','*',...include(group),'--content-type',type,'--cache-control',forever])
+  // Read it all back as a visitor would. The list goes last and marks a
+  // complete release, and tiles.json never names an incomplete one.
+  const base=(process.env.TILTSHIFT_TILES_URL||JSON.parse(pin).url).replace(/\/?$/,'/')+'p/'
+  await pool(own,24,async n=>{
+    if(!(await fetched(base+id+'/'+n)).equals(await readFile(join(stage,n))))throw Error('The public copy differs for '+n)
+  })
+  await aws(['cp',stage+'.json',target+id+'.json','--content-type','application/json','--cache-control',forever])
+  if(sha(await fetched(base+id+'.json'))!==sha(index))throw Error('The public file list differs')
+  await writeFile(lock,pin)
+  console.log(`Published and verified ${base}${id}/\nCommit ${lock} with the model. The site shows it after the next deploy`)
+}
+const kind=name=>types[extname(name)]??'application/octet-stream'
+const forever='public, max-age=31536000, immutable'
+const bucket=process.env.TILTSHIFT_BUCKET||'tiltshift-tiles'
+const endpoint=process.env.TILTSHIFT_S3||'https://bdc13f4444d49354abf4a8e14a6b9060.r2.cloudflarestorage.com'
+/** Name whole folders where possible. City names never hold a wildcard. */
+const include=names=>{
+  let list=[...new Set(names.map(n=>n.startsWith('earth/')?'earth/*':n))]
+  // A rebuilt city would not fit on a command line. Its kinds of files do.
+  if(list.length>500)list=[...new Set(list.map(n=>'*'+extname(n)))]
+  return list.flatMap(n=>['--include',n])
+}
+function aws(args){
+  // The key stays in the AWS profile. This script never reads it.
+  const {status,error}=spawnSync('aws',['s3',...args,'--endpoint-url',endpoint,'--only-show-errors'],{stdio:'inherit',
+    env:{AWS_PROFILE:'tiltshift-r2',AWS_EC2_METADATA_DISABLED:'true',...process.env,AWS_REGION:'auto',
+      AWS_REQUEST_CHECKSUM_CALCULATION:'when_required',AWS_RESPONSE_CHECKSUM_VALIDATION:'when_required'}})
+  if(error?.code==='ENOENT')throw Error('Install the AWS CLI to upload. R2 uses the same protocol')
+  if(status)throw Error('The upload stopped. Run the command again')
+}
+if(import.meta.main??process.argv[1]===fileURLToPath(import.meta.url)){
+  const [command='pull',...args]=process.argv.slice(2),run={pull,check,publish}[command]
+  try{
+    if(!run)throw Error('Use pull, check or publish [--dry-run]')
+    await run(...args)
+  }catch(error){console.error(error.message);process.exitCode=1}
+}

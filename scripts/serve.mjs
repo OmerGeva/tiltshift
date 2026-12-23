@@ -9,12 +9,12 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'t
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4',
   '.woff2':'font/woff2','.ico':'image/x-icon','.webm':'video/webm'};
 const port=Number(process.env.PORT||4827),host=process.env.HOST||'127.0.0.1';
-export function server({tiles=resolve('tiles'),overlay}={}) { return http.createServer(async (req,res)=>{
+export function server({tiles=resolve('tiles'),overlay,site='dist'}={}) { return http.createServer(async (req,res)=>{
   try {
     const url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const loose=/^\/(tiles|media)\//.test(url);
     const layer=url.startsWith('/tiles/');
-    const base=layer?resolve(tiles):resolve(loose?'media':'dist');
+    const base=layer?resolve(tiles):resolve(loose?'media':site);
     let file=resolve(base,'.'+(loose?url.slice(url.indexOf('/',1)):url));
     if(!file.startsWith(base+sep)&&file!==base)throw Error();
     if(overlay && layer){

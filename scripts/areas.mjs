@@ -15,7 +15,7 @@ const areas=[
   ['website','Landing page and its stills',/^site\/home\//],
   ['ios','Swift package and Apple platform demos',/^(ios\/|Package\.swift$|Sources\/|Tests\/)/],
   ['story','Interactive article, demonstration and film',/^(site\/story\/|media\/|film\/|scripts\/film\/)/],
-  ['integration','Worktrees, build, distribution and shared tests',/^(scripts\/|package(-lock)?\.json$|tsconfig\.json|tests\/|\.github\/|\.agents\/|docs\/|[A-Z][A-Z._-]+$|\.git)/]
+  ['integration','Worktrees, build, distribution and shared tests',/^(scripts\/|package(-lock)?\.json$|tsconfig\.json|tests\/|\.github\/|\.agents\/|hosting\/|docs\/|[A-Z][A-Z._-]+$|\.git)/]
 ]
 export function describe(key){
   const [type,city,id,...extra]=key.split('/')

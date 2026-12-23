@@ -87,3 +87,9 @@ npm run preview
 For a review containing trusted object contributions, use `npm run preview -- --objects`. This compiles all recipes into a fresh directory under `.cache/`, writes one temporary catalog and serves it above the existing survey tiles. Restart this preview after edits. Individual previews and the released files stay intact.
 
 The review folder contains an uncommitted merge. Inputs and the base branch stay unchanged, even on conflicts. Use normal reviewed pull requests into `main` for the actual changes. After review, discard only the temporary combination with `git merge --abort` in the review checkout. Once each task is landed, remove its clean, unused checkout with `git worktree remove PATH` from the base. Branches remain available. No command here publishes work or changes repository visibility.
+
+## Built tiles
+
+`tiles.json` pins one tile release by the hash of its file list. `npm run tiles` downloads missing or changed files and checks each one. It never deletes extra local files. `npm run tiles -- check` compares without changing anything.
+
+Releases live in the `tiltshift-tiles` R2 bucket at `https://tiles.tiltshiftmaps.com/p/ID/`. A release never changes, so browsers and the CDN can keep it for a year. `npm run tiles -- publish` uploads only the files that changed, checks the public copy and then updates `tiles.json`. The new `city.json` leads to older releases for the rest, so keep all of them. `npm run site -- deploy` builds tiltshiftmaps.com against the pinned release. Follow [the publishing steps](../.agents/skills/tiltshift-model/references/publish.md).
