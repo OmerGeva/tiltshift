@@ -10,7 +10,10 @@
   // A free camera link can point anywhere in the world.
   const q=new URLSearchParams(location.search)
   const city=q.get('city')||'new-york'
-  startFiles(!q.has('view')&&['new-york','boston','san-francisco'].includes(city)?city:undefined)
+  // The explorer ignores a view that is not six numbers. Do the same.
+  const parts=q.get('view')?.split(',').map(Number)
+  const view=parts?.length===6&&parts.every(Number.isFinite)?parts:undefined
+  startFiles(!view&&['new-york','boston','san-francisco'].includes(city)?city:undefined,{view})
 </script>
 <title>BoroughKit · New York</title>
 <link rel="stylesheet" href="/explore.css">

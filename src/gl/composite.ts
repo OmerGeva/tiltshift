@@ -65,13 +65,14 @@ export class Composite implements Compositor {
   private frame?:ImageTarget;
   private previous?:ImageTarget;
   constructor(private gl:GL,region:Region){
-    this.program=new Program(gl,fullScreen,combine);
+    this.program=new Program(gl,fullScreen,combine,true);
     const {width:w,height:h}=region.coverage;
     this.coverage=texture(gl,w,h,gl.R8,gl.LINEAR);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,w,h,gl.RED,gl.UNSIGNED_BYTE,field(region));
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
   }
+  check(){this.program.finish();}
   target(w:number,h:number) {
     const back=this.previous;
     this.previous=this.frame;

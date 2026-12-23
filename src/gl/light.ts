@@ -1,5 +1,25 @@
-import {dot} from '../camera';
+import {dot,type Camera} from '../camera';
 import type {Vec3} from '../types';
+
+/** Late tiles arrive one at a time. Collect them for a few frames of a
+ * gesture instead of drawing the whole shadow map again for each one. The
+ * light's own footprint never waits. */
+export class ShadowClock {
+  private place='';
+  private content='';
+  private stamp=-Infinity;
+  private camera?:Camera;
+  late=false;
+  due(place:string,batches:{id:number}[],camera:Camera) {
+    const now=performance.now(),same=place===this.place,moving=camera!==this.camera;
+    const content=batches.map(b=>b.id).join(':');
+    this.late=false;this.camera=camera;
+    if(same&&content===this.content)return false;
+    if(same&&moving&&now-this.stamp<100){this.late=true;return false;}
+    this.place=place;this.content=content;this.stamp=now;
+    return true;
+  }
+}
 
 export function lightMatrix(point:Vec3,sun:Vec3,width:number,resolution:number) {
   const l=Math.hypot(sun[0],sun[1]);

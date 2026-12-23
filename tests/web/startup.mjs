@@ -16,7 +16,9 @@ await session(async(browser,_origin,family)=>{
   const site='http://127.0.0.1:'+app.address().port;
   try{
     for(const [url,city] of [['/','new-york'],['/speed.html','new-york'],['/?city=boston','boston'],
-      ['/?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york']]){
+      ['/?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york'],
+      ['/?city=boston&view=-73.9712,40.7736,16.65','boston'],
+      ['/world.html?view=-71.0589,42.3601,16,50,0,0','boston'],['/world.html?place=flatiron','new-york']]){
       paths.length=0;
       const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
       const errors=watch(page);
