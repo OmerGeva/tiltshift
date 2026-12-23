@@ -1,7 +1,6 @@
 import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
-import {addSigns} from './signs';
 import {darkLabels,labelInk} from './labels/type';
 import {coverCredit,coverIndex,hasCover} from './cover';
 import {rootURL,survey} from './catalog';
@@ -158,12 +157,6 @@ function planetLayers():LayerSpecification[] {
   road('secondary',8.25,['secondary','tertiary'],6.7,streetScale(lit('#a1abb3','#85676a'),lit('#a2acb4','#525873')));
   road('primary',6.4,['primary'],8.2,streetScale(lit('#999fa9','#986e60'),lit('#9da7b0','#5e5b6d')));
   road('express',5,['motorway','trunk'],10.7,streetScale(lit('#919ba6','#b67f60'),lit('#99a3ad','#685f6b')));
-  const art=['museum','gallery','theatre','arts_centre','library','cinema'];
-  const trees=['garden','park','zoo','national_park','nature_reserve','playground'];
-  const rail=['railway','station','bus_station','airport'];
-  const food=['cafe','bar','restaurant','pub','bakery'];
-  const play=['stadium','sports_centre','golf_course'];
-  const places=['attraction','monument','historic','castle','viewpoint','university','town_hall'];
   const floor:Expr=['coalesce',['get','render_height'],7];
   const layers:LayerSpecification[]=[...ground,...edges,...streets,
     {id:'bk-ferry',type:'line',...base('transportation'),minzoom:10,filter:types('ferry'),
@@ -185,35 +178,25 @@ function planetLayers():LayerSpecification[] {
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
       paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':tone('#58bcdf','#0c347a'),'text-halo-width':1}},
-    {id:'bk-poi',type:'symbol',...base('poi'),minzoom:13.4,
-      filter:['all',['has','name'],['step',['zoom'],types(...art,...places,...rail,...play),
-        15,types(...art,...places,...rail,...play,...trees,'hospital'),17,types(...art,...places,...rail,...play,...trees,'hospital',...food)]],
-      layout:{'text-field':key,'text-font':typeface,'text-size':12,'text-max-width':9,
-        'text-anchor':'top','text-offset':[0,1.03],'text-padding':10,'symbol-sort-key':rank,
-        'icon-image':['match',['get','class'],art,'bk-arts',trees,'bk-tree',rail,'bk-rail',
-          food,'bk-food',play,'bk-field','hospital','bk-care','bk-star'],'icon-size':.78,'icon-padding':8},
-      paint:{...textPaint,'text-halo-width':1.85,'text-color':['match',['get','class'],
-        trees,tone(...labelInk.park),art,tone('#63418f','#e0ceff'),food,tone('#87401d','#ffd0a3'),
-        rail,tone('#124885','#b5deff'),tone('#65365b','#ffe0ee')]}},
+    // Only park names from the POI feed. The city renderer owns model captions.
+    {id:'bk-park-names',type:'symbol',...base('poi'),minzoom:14,
+      filter:['all',['has','name'],types('park','national_park','nature_reserve')],
+      layout:{'text-field':key,'text-font':bold,'text-size':13,'text-max-width':12,
+        'text-padding':22,'symbol-sort-key':rank},
+      paint:{...textPaint,'text-color':tone(...labelInk.park),'text-halo-width':1.5}},
     {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:13,
       filter:['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
-        14,types('motorway','trunk','primary','secondary','tertiary'),
-        16,['!',types('path','service','transit','rail','ferry','track')]]],
+        15,types('motorway','trunk','primary','secondary','tertiary'),
+        17,types('motorway','trunk','primary','secondary','tertiary','minor','residential','unclassified','living_street')]],
       layout:{'text-field':['get','name'],'text-font':bold,
         'text-size':['interpolate',['linear'],['zoom'],12,10.8,14,11.6,16,13.1,18,15.5,20,17.1],
         'text-letter-spacing':.012,'text-keep-upright':true,'text-pitch-alignment':'viewport',
         'text-max-angle':22,'symbol-placement':'line',
         'symbol-sort-key':['match',['get','class'],['motorway','trunk'],0,['primary','secondary'],1,'tertiary',2,3],
-        'symbol-spacing':['interpolate',['linear'],['zoom'],12,445,16,301,19,284],'text-padding':7},
+        'symbol-spacing':['interpolate',['linear'],['zoom'],12,760,16,540,19,420],'text-padding':14},
       paint:{...textPaint,'text-color':tone(...labelInk.road),'text-halo-color':tone(...labelInk.roadHalo),'text-halo-width':1.25,
         'text-opacity':.96}},
-    {id:'bk-district-names',type:'symbol',...base('place'),minzoom:9,maxzoom:16,
-      filter:types('suburb','neighbourhood','quarter','island'),
-      layout:{'text-field':['upcase',key],'text-font':bold,'text-letter-spacing':.14,
-        'text-size':['interpolate',['linear'],['zoom'],11,11,15,14],
-        'symbol-sort-key':rank,'text-max-width':12,'text-padding':30},
-      paint:{...textPaint,'text-color':tone(...labelInk.district),'text-opacity':.85,'text-halo-width':1.4}},
-    {id:'bk-towns',type:'symbol',...base('place'),minzoom:5.3,maxzoom:14.4,
+    {id:'bk-towns',type:'symbol',...base('place'),minzoom:5.3,maxzoom:13,
       filter:['step',['zoom'],types('state','country'),7.45,types('state','town'),10,types('town','village','hamlet')],
       layout:{'text-field':key,'text-font':typeface,'text-size':['match',['get','class'],'town',13.4,'state',14,12],
         'text-padding':19,'symbol-sort-key':rank},paint:{...textPaint,'text-color':tone('#4f5565','#c1cbe1')}},
@@ -396,7 +379,6 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     }
     live=need;
     if(need&&source&&!map.getSource(planet)){
-      addSigns(map);
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
       map.addSource(space,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       // Only the ground passes through the survey mask. Keep every
