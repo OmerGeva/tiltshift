@@ -109,7 +109,7 @@ async function visit(step){
   $('city').textContent=cities[city].name
   spot(city)
   face(city)
-  document.querySelector('[data-map]').href='/?'+new URLSearchParams({city,...place?{place}:{},...theme()==='night'?{theme:'night'}:{}})
+  document.querySelector('[data-map]').href='/map?'+new URLSearchParams({city,...place?{place}:{},...theme()==='night'?{theme:'night'}:{}})
   try{
     await hero.ready
     if(mine!==turn)return

@@ -15,7 +15,7 @@ await session(async(browser,origin)=>{
     page.on('request',r=>{if(!r.url().startsWith(origin)&&/^http/.test(r.url()))external.push(r.url());});
     const shot=async label=>output&&page.screenshot({path:`${output}/${name}-${label}.png`});
     const began=Date.now();
-    await page.goto(origin+'/home/');
+    await page.goto(origin+'/');
     await page.waitForFunction(()=>!document.documentElement.classList.contains('wait'));
     console.log(name,'box opens',Date.now()-began,'ms');
     await page.waitForLoadState('networkidle');
@@ -80,7 +80,7 @@ await session(async(browser,origin)=>{
     const page=await browser.newPage(options),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await before?.(page);
-    await page.goto(origin+'/home/');
+    await page.goto(origin+'/');
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#stage')).opacity==='1',null,{timeout:9000});
     await page.waitForTimeout(4600);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' overflows');

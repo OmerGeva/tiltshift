@@ -31,7 +31,7 @@ await session(async(browser,_url,family)=>{
     };
     const page=await browser.newPage(phone);
     const errors=watch(page);
-    await page.goto(site+'/?local',{waitUntil:'commit'});
+    await page.goto(site+'/map?local',{waitUntil:'commit'});
     await page.waitForFunction(()=>!!document.getElementById('light')?.onclick);
     await page.locator('#light').click();
     await page.locator('#labels').click();
@@ -123,7 +123,7 @@ await session(async(browser,_url,family)=>{
           return fetch(path,init);
         };
       });
-      await page.goto(site+'/?local',{waitUntil:'commit'});
+      await page.goto(site+'/map?local',{waitUntil:'commit'});
       await page.waitForFunction(()=>window.originalCity&&document.getElementById('city')?.onchange);
       await page.locator('#city').selectOption('boston');
       assert.ok(await page.evaluate(()=>originalCity.aborted&&!nextCity.aborted));
@@ -150,7 +150,7 @@ await session(async(browser,_url,family)=>{
         else send();
       };
       const page=await browser.newPage(phone),errors=watch(page);
-      await page.goto(site+'/?place=edge&local',{waitUntil:'commit'});
+      await page.goto(site+'/map?place=edge&local',{waitUntil:'commit'});
       await page.locator('#status').waitFor({state:'hidden',timeout:7000});
       assert.equal(await page.locator('#map canvas[role="application"]').count(),1);
       assert.equal(await page.evaluate(()=>!!window.map?.borough),false);
@@ -167,7 +167,7 @@ await session(async(browser,_url,family)=>{
         new MutationObserver(()=>{window.preview||=!!document.querySelector('#map>div:not([class]) canvas[role="application"]');})
           .observe(document,{childList:true,subtree:true});
       });
-      await page.goto(site+'/?local&view='+view);
+      await page.goto(site+'/map?local&view='+view);
       await page.waitForFunction(()=>window.map?.borough?.city==='new-york');
       await page.evaluate(()=>map.borough.whenIdle());
       assert.equal(await page.evaluate(()=>window.preview),false);
@@ -190,7 +190,7 @@ await session(async(browser,_url,family)=>{
         send();
       };
       const page=await browser.newPage(phone),errors=watch(page);
-      await page.goto(site+'/?local',{waitUntil:'commit'});
+      await page.goto(site+'/map?local',{waitUntil:'commit'});
       await page.locator('#status').waitFor({state:'hidden'});
       if(scenario==='late model'){
         assert.ok(release,'the central tile can open without its landmark');

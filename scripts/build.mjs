@@ -27,6 +27,8 @@ await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',exte
   define:{__WORKER__:JSON.stringify(code)},banner});
 await cp('dist/mesh.bin','dist/instant/mesh.bin');
 await cp('site','dist',{recursive:true});
+// The landing page is the front page. The map is at /map.
+await cp('site/home/index.html','dist/index.html');
 // The small route entry must work without a map library or a worker.
 await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
 // Only the demo includes the Fifth Avenue sample geography.
@@ -51,11 +53,11 @@ for(const file of ['LICENSE.txt','README.md'])await cp('vendor/maplibre-webgpu/'
 const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
   define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
 const css=await readFile('site/explore.css','utf8');
-const index=await readFile('site/index.html','utf8');
+const page=await readFile('site/map.html','utf8');
 const sheet='<link rel="stylesheet" href="/explore.css">';
 const open='<script type="module" src="explore.js"></script>';
-if(!index.includes(sheet)||!index.includes(open)||/<\/style/i.test(css))throw Error('Invalid explorer entry');
-await writeFile('dist/index.html',index.replace(sheet,()=>'<style>'+css+'</style>')
+if(!page.includes(sheet)||!page.includes(open)||/<\/style/i.test(css))throw Error('Invalid explorer entry');
+await writeFile('dist/map.html',page.replace(sheet,()=>'<style>'+css+'</style>')
   .replace(open,()=>'<script>'+explorer.outputFiles[0].text+'</script>'));
 await prepareDelivery();
 const bytes=await readFile('dist/boroughkit.js');

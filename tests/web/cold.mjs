@@ -37,7 +37,7 @@ await session(async(browser,origin,family)=>{
       };
       requestAnimationFrame(draw);
     },name);
-    await page.goto((ORIGIN||origin)+'/?local&'+query,{waitUntil:'commit'});
+    await page.goto((ORIGIN||origin)+'/map?local&'+query,{waitUntil:'commit'});
     await page.waitForFunction(()=>window.marks?.idle,null,{timeout:90000});
     const result=await page.evaluate(()=>{
       const {first}=window.marks;

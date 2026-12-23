@@ -128,7 +128,7 @@ await session(async(browser,_origin,family)=>{
     await page.close();
 
     // The explorer keeps its own controls and the shared link.
-    ({page,errors}=await open('/?city=boston'));
+    ({page,errors}=await open('/map?city=boston'));
     await page.waitForFunction(()=>window.map?.borough?.city==='boston');
     await page.locator('#next').click();
     await page.waitForFunction(()=>new URLSearchParams(location.search).get('place')!==null&&!map.isMoving());
@@ -136,7 +136,7 @@ await session(async(browser,_origin,family)=>{
     await page.close();
     // Buttons pressed during the preview take effect once, afterwards.
     hold=true;
-    ({page,errors}=await open('/?city=boston'));
+    ({page,errors}=await open('/map?city=boston'));
     await page.locator('#status').waitFor({state:'hidden'});
     const first=await page.locator('#place').inputValue();
     await page.locator('#next').click();await page.locator('#light').click();

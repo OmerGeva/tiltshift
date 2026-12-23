@@ -27,7 +27,7 @@ test('serve the right representation after a build, an overlay, a range or a rev
       }).on('error',reject).end();
     });
   }
-  for(const path of ['/','/instant/chunk.js','/maplibre-gl.mjs','/tiles/catalog.json','/tiles/new-york/city.json']){
+  for(const path of ['/','/map','/instant/chunk.js','/maplibre-gl.mjs','/tiles/catalog.json','/tiles/new-york/city.json']){
     const raw=await read(path,'identity'),br=await read(path),gzip=await read(path,'br;q=0.5, gzip');
     assert.equal(br.headers['content-encoding'],'br',path);
     assert.equal(br.headers.vary,'Accept-Encoding');

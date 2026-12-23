@@ -1,6 +1,6 @@
 # Camera and navigation
 
-[Explore the map](http://localhost:4827/) or [take the Fifth Avenue drive](http://localhost:4827/navigation.html?play) after `npm start`. Switch to night, drag away from the car, then tap **Recenter**. Tap the route icon to see the whole trip or [open directly in overview](http://localhost:4827/navigation.html?overview).
+[Explore the map](http://localhost:4827/map) or [take the Fifth Avenue drive](http://localhost:4827/navigation.html?play) after `npm start`. Switch to night, drag away from the car, then tap **Recenter**. Tap the route icon to see the whole trip or [open directly in overview](http://localhost:4827/navigation.html?overview).
 
 ## Zoom
 

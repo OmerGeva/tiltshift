@@ -15,9 +15,9 @@ await session(async(browser,_origin,family)=>{
   await once(app,'listening');
   const site='http://127.0.0.1:'+app.address().port;
   try{
-    for(const [url,city] of [['/','new-york'],['/speed.html','new-york'],['/?city=boston','boston'],
-      ['/?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york'],
-      ['/?city=boston&view=-73.9712,40.7736,16.65','boston'],
+    for(const [url,city] of [['/map','new-york'],['/speed.html','new-york'],['/map?city=boston','boston'],
+      ['/map?city=boston&view=-73.9712,40.7736,16.65,52,28,0','new-york'],
+      ['/map?city=boston&view=-73.9712,40.7736,16.65','boston'],
       ['/world.html?view=-71.0589,42.3601,16,50,0,0','boston'],['/world.html?place=flatiron','new-york']]){
       paths.length=0;
       const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true});
@@ -29,7 +29,7 @@ await session(async(browser,_origin,family)=>{
       const parts=paths.filter(p=>/^\/start\/[a-f0-9]{20}\.bkh$/.test(p));
       const expected=['/tiles/catalog.json',root+'city.json',root+'overview.bka'];
       expected.push('/maplibre-gl.mjs');
-      if(url==='/'||url.startsWith('/?')){
+      if(url.startsWith('/map')){
         assert.equal(new Set(parts).size,2,'one local grid and its complement for '+url);
         expected.push(...new Set(parts));
       }else expected.push(root+'terrain.bkh');
@@ -41,7 +41,7 @@ await session(async(browser,_origin,family)=>{
     const globe=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
     const worldErrors=watch(globe);
     paths.length=0;
-    await globe.goto(site+'/?local&view=2.35,48.85,3,0,0,0');
+    await globe.goto(site+'/map?local&view=2.35,48.85,3,0,0,0');
     await globe.waitForFunction(()=>window.map?.borough&&map.loaded());
     assert.deepEqual(paths.slice().sort(),['/maplibre-gl.mjs','/tiles/catalog.json']);
     assert.equal(await globe.locator('#city').inputValue(),'');
@@ -69,7 +69,7 @@ await session(async(browser,_origin,family)=>{
         return send(path,init);
       };
     });
-    await page.goto(site+'/?local=1');
+    await page.goto(site+'/map?local=1');
     await page.waitForFunction(()=>window.held&&window.map?.borough?.covered);
     assert.equal(await page.evaluate(()=>window.catalogReads),2);
     await page.evaluate(()=>{map.jumpTo({center:[-71.0589,42.3601],zoom:16});});

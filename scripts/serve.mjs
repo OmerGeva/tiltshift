@@ -21,6 +21,8 @@ export function server({tiles=resolve('tiles'),overlay}={}) { return http.create
       const candidate=resolve(overlay,'.'+url.slice(6));
       if(candidate.startsWith(resolve(overlay)+sep) && (await stat(candidate).catch(()=>null))?.isFile())file=candidate;
     }
+    // Pages work without their extension, as on the public site.
+    if(!layer&&!extname(file)&&!await stat(file).catch(()=>null))file+='.html';
     if((await stat(file)).isDirectory())file+='/index.html';
     const {size,ino,mtimeMs}=await stat(file);
     const ext=extname(file);
