@@ -374,7 +374,7 @@ export class Stream {
     // Avoid competing with the central city block for bandwidth on a
     // cold mobile connection. A map and its featured model go first.
     const parallel=(this.started||this.pace.roomy)&&!this.transit?this.parallel:2;
-    while (this.busy.size<parallel && this.queue.length && this.uploads.length<10) {
+    while (this.busy.size<parallel && this.queue.length && this.uploads.length<Math.max(10,parallel)) {
       if(this.transit){
         // Allow only one district-sized transfer at a time. Leave
         // bandwidth for a landmark or a street under the fingers.

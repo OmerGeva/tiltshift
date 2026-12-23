@@ -1,3 +1,4 @@
+import {clipTime} from '../gl/scene';
 import { Camera, clamp, rad, displacement } from '../camera';
 import {Ranges,clipPlanes} from './ranges';
 import {DetailHistory} from './history';
@@ -275,7 +276,7 @@ export class Renderer implements Scene.Engine {
   private multi:WEBGL_multi_draw|null;
   private history:DetailHistory;
   private settled?:{
-    camera:Camera;paintRevision?:number;time:number;night:number;azimuth:number;altitude:number;
+    camera:Camera;paintRevision?:number;ambientTime?:number;time:number;night:number;azimuth:number;altitude:number;
     near:WebGLTexture;far:WebGLTexture;pages?:Uint8Array;ids:number[];
   };
   get refining(){return this.history.active||this.shadowClock.late;}
@@ -500,7 +501,7 @@ export class Renderer implements Scene.Engine {
     // Don't resubmit the city for every step of the same transition.
     const cache=this.settled;
     if(cache?.camera===c&&cache.paintRevision===frame.paintRevision&&this.target?.w===w&&this.target.h===h&&
-       cache.night===night&&cache.time===frame.time&&cache.azimuth===azimuth&&cache.altitude===altitude&&
+       cache.night===night&&cache.time===frame.time&&cache.ambientTime===frame.ambientTime&&cache.azimuth===azimuth&&cache.altitude===altitude&&
        cache.ids.length===batches.length&&batches.every((b,i)=>cache.ids[i]===b.id)&&
        cache.pages===batches.find(b=>b.cover)?.cover?.data) {
       this.present(frame,this.target,cache.near,cache.far);
@@ -509,7 +510,7 @@ export class Renderer implements Scene.Engine {
     this.settled=undefined;
     let pose='';
     for(const batch of batches)if(batch.motion){
-      batch.offset=displacement(batch.motion,frame.time);
+      batch.offset=displacement(batch.motion,clipTime(frame,batch,batch.motion));
       pose+=':'+batch.offset.join(',');
     }
     gl.enable(gl.DEPTH_TEST);
@@ -676,7 +677,7 @@ export class Renderer implements Scene.Engine {
         gl.viewport(0,0,w,h);
         this.calls+=5;
       }
-      if(!frame.groundOnly&&!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,time:frame.time,night,azimuth,altitude,near,far,
+      if(!frame.groundOnly&&!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,near,far,
         pages:batches.find(b=>b.cover)?.cover?.data,ids:batches.map(b=>b.id)};
       this.present(frame,post,near,far);
     }

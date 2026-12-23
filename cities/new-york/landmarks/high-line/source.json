@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/high-line",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-park",
+      "record": "NYC Parks M360, both property polygons",
+      "use": "Viaduct alignment, widths, southern terminus, Chelsea side spans and Spur.",
+      "url": "https://data.cityofnewyork.us/d/enfh-gkve",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-rail",
+      "record": "NYC Planimetric Railroad Line feat_code 2465, source_id 12246500294, 12246500077, 12246500270, 12246500125 and 12246500043",
+      "use": "Alignment around the West Side Yard and across West 30th Street.",
+      "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://dsrny.com/project/the-high-line",
+      "use": "Concrete plank paving interleaved with wild planting and reuse of the elevated railway."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archilovers.com/projects/136798/high-line-section-3.html",
+      "use": "Gansevoort balcony, timber seating steps at the square and extent of the Rail Yards section."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-roadbed",
+      "record": "NYC Planimetric Roadbed polygons intersecting WGS84 box (-74.011,40.738) to (-73.999,40.758)",
+      "use": "Omit support frames at street crossings, allowing 1.1 m clearance around surveyed roadbeds.",
+      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

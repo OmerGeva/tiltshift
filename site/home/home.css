@@ -62,7 +62,7 @@ main>section{padding-inline:max(var(--gutter),calc((100vw - 1240px)/2))}
 /* The planet runs past the box, then settles into the land below. */
 .planet{position:absolute;z-index:-1;inset:0;width:100%;height:100%;
   -webkit-mask:linear-gradient(#000 calc(100% - 200px),transparent);mask:linear-gradient(#000 calc(100% - 200px),transparent)}
-.lead{max-width:36em;margin:18px auto 0;font-size:clamp(17px,1.4vw,19px);color:var(--soft);letter-spacing:0}
+.lead{max-width:36em;margin:18px auto 0;font-size:clamp(17px,1.4vw,19px);color:var(--soft);letter-spacing:0;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .command{display:flex;align-items:center;min-width:0;max-width:100%;height:50px;padding-left:18px;border-radius:17px;background:var(--paper);box-shadow:var(--shadow)}
 .command code{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
