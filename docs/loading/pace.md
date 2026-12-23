@@ -13,6 +13,8 @@ The loader has two ways to behave during a gesture, and picks one from the downl
 
 These blocks can't be evicted while they are wanted, so the edge waits once the resident meshes reach the memory budget.
 
+Landmarks usually rank ahead of the blocks beneath them, and Manhattan shows more of them than the link has transfers. During a pan on a quick link they hold at most a third of the transfers while ground is waiting. A landmark may appear a little later so that the edge of the screen doesn't stay coarse.
+
 ## Around the screen
 
 After 240 ms at rest on a quick link, the loader fetches the compressed tiles that a drag of 0.7 screens in each direction would need. They stay compressed in memory and are decoded only when they come into view. One stop can start fetches until 256 kB on a phone or 1 MB on a larger screen has arrived. The two transfers in progress may go slightly over. A tile that comes into view waits at most a second for its early download, then asks again. Nothing is fetched ahead in a hidden tab or when the browser asks to save data.
