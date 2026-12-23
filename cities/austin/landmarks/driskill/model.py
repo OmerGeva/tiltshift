@@ -9,7 +9,7 @@ PLACE = {'name': 'The Driskill',
  'angle': -17.86,
  'group': 'building',
  'order': 5,
- 'view': [0, -3, 17, 18.3, 38, -10.14],
+ 'view': [0, -3, 17, 18.363, 41, 7.86],
  'detail': 67,
  'replace': [[-0.91, 1.82, 3, 3]],
  'anchor': [-16, 26, 51]}
