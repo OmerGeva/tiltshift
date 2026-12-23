@@ -35,7 +35,7 @@ createMap({ container: 'map', place: 'ID', tiles: 'https://tiles.tiltshiftmaps.c
 
 ## How a release works
 
-Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.com/p/ID/`, not in Git. A release never changes after it is published. A new one holds only the files that changed and a small set that every map opens first. Its `city.json` says which older release has each of the others. Old releases must stay, because newer ones read from them. Never delete or overwrite anything under `p/`.
+Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.com/p/ID/`, not in Git. A release never changes after it is published. A new one holds only the files that changed and a small set that every map opens first. Its `city.json` says which older release has each of the others. Old releases must stay, because newer ones read from them. Never delete or overwrite anything under `p/`. The same goes for `k/`, which has a smaller copy of every tile for browsers with the WebAssembly decoder. `npm run release` makes those by itself.
 
 ## The keys
 

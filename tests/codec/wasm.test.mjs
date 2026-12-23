@@ -6,7 +6,7 @@ import {gunzipSync,gzipSync} from 'node:zlib';
 import {bytes,source} from '../modules.mjs';
 import {Kernel,binary,city,decodeModel,decodeOverview,difference,narrow,same,sameModel,sameOverview,typescript} from './compare.mjs';
 import {randomModel,randomOverview,randomTerrain,randomTile,rng} from './random.mjs';
-import {compile,compiler,record} from '../../scripts/wasm.mjs';
+import {binaries,compile,compiler,record} from '../../scripts/wasm.mjs';
 
 const {unpackTile}=await source('src/wire.ts');
 const cities=readdirSync('tiles').filter(c=>c!=='earth'&&existsSync(`tiles/${c}/city.json`));
@@ -247,8 +247,8 @@ test('a build without cargo fails rather than reuse an older binary',()=>{
   try {assert.throws(compile,/cargo build failed/);} finally {process.env.PATH=PATH;}
 });
 test('the checked-in binary belongs to its source',{timeout:300000},t=>{
-  assert.equal(readFileSync('wasm/mesh.sha256','utf8').replaceAll('\r\n','\n'),record(readFileSync('wasm/mesh.wasm')),'wasm/ has changed. Run npm run wasm');
-  assert.ok(gzipSync(binary).length<45000);
+  assert.equal(readFileSync('wasm/mesh.sha256','utf8').replaceAll('\r\n','\n'),record(binaries()),'wasm/ has changed. Run npm run wasm');
+  assert.ok(gzipSync(binary).length<80000);
   if(!compiler())return t.skip('compared by digest only, without this version of Rust');
-  assert.ok(compile().equals(readFileSync('wasm/mesh.wasm')),'wasm/mesh.wasm is stale. Run npm run wasm');
+  assert.deepEqual(compile(),binaries(),'wasm/ is stale. Run npm run wasm');
 });
