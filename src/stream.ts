@@ -35,6 +35,7 @@ interface Rest {camera:Camera; budget:number[]; timer:number}
 const motionPauseMs=260; // milliseconds of stillness, including the gap between pinches
 const foregroundCutoff=.15;
 const earlyMs=1000; // longest wait for a nearby tile that is already on its way
+const quickReach=2; // how much farther to look along a pan on a quick link
 const restMs=240; // milliseconds at rest before fetching beyond the screen
 
 /** Tiles that were requested before there was a stream to ask for them. */
@@ -373,7 +374,7 @@ export class Stream {
     if(this.resident.has(key)||this.busy.has(key)||this.failed.has(key)||this.uploads.some(a=>a.job.key===key)) return;
     this.queue.push(job);
   }
-  private request(cell:Cell,c:Camera,forecast=false) {
+  private request(cell:Cell,c:Camera,forecast=false,edge=false) {
     const {x,y,key,priority}=cell;
     const center=Math.abs(x-c.target[0])<=cell.size*.5 && Math.abs(y-c.target[1])<=cell.size*.5;
     if(cell.children.length) {
@@ -385,11 +386,13 @@ export class Stream {
         for(const sub of cell.children)if(!this.resident.has(sub.key))cold++;
         if(cold>=3)this.add({key,url:this.tile(key),priority:-110,cell});
       }
-      for(const sub of cell.children) this.request(sub,c,forecast);
+      for(const sub of cell.children) this.request(sub,c,forecast,edge);
       return;
     }
-    if(forecast&&!center&&(priority>1||this.transit&&cell.level<=1))return;
-    const rank=center?(forecast?-46:-100):forecast?priority-.93:
+    const far=forecast&&!center&&priority>1;
+    if(far&&(!edge||this.transit)||forecast&&!center&&this.transit&&cell.level<=1)return;
+    // The rest of the incoming edge queues behind blocks as near on screen.
+    const rank=center?(forecast?-46:-100):far?priority+1:forecast?priority-.93:
       !this.presented&&this.preview?.has(key)?-96:priority;
     this.add({key,url:this.tile(key),priority:rank,cell});
     if(forecast)return;
@@ -421,7 +424,7 @@ export class Stream {
     if(this.workerFault)return;
     this.version++;
     const now=performance.now();
-    const lead=this.predictor.lead(c,moving,now);
+    const lead=this.predictor.lead(c,moving,now,this.pace.roomy?quickReach:1);
     const small=compactView(this.renderer.quality,c.width,c.height);
     const budget=small?mobile:limits;
     this.budget=(small?44:this.renderer.quality==='high'?310:112)*1024*1024;
@@ -442,7 +445,10 @@ export class Stream {
     if(next&&moving){
       // Give an approaching block an early slot, without fetching paint
       // for buildings we may pass between two frames.
-      for(const cell of visibleCells(next,budget))this.request(cell,next,true);
+      // A quick link has room for the whole edge that a pan is about to show.
+      // These blocks can't be evicted, so stop where the memory budget does.
+      const edge=roomy&&!destination&&this.gpuBytes<this.budget;
+      for(const cell of visibleCells(next,budget))this.request(cell,next,true,edge);
       for(const m of shownModels(next))this.model(m,next,2);
     }
     if(fast&&overview&&!roomy){
