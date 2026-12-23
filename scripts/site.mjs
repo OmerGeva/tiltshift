@@ -9,6 +9,7 @@ import {hash} from 'node:crypto'
 import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
 /** Point every page at the release. A whole file goes straight to the folder
@@ -51,7 +52,9 @@ export async function stage(out){
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
     `<script>__NEAR__=${JSON.stringify(near)}</script>\n<title>`))
-  console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files`)
+  // Last, since the copies must hold the final contents.
+  const small=await pack(out)
+  console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed`)
 }
 const run=(command,args)=>{
   const {status,error}=spawnSync(command,args,{stdio:'inherit'})
