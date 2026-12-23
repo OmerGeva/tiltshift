@@ -1,5 +1,6 @@
 import {colors,examples,initial,modelFor,opening,paint,snippet} from './examples.js'
 
+import {release} from './release.js'
 const $=id=>document.getElementById(id)
 const message=text=>{$('said').textContent=text}
 const requested=()=>new URLSearchParams(location.search).get('example')
@@ -12,13 +13,13 @@ export function playground({theme,setTheme,onReady}){
   let map,library,pending,overlay,version=0
 
   const setup=$('show-setup')
-  let full=false,tileRoot
+  let full=false
   setup.onclick=()=>{full=!full;code()}
   function code(){
     setup.hidden=active==='start'
     setup.setAttribute('aria-pressed',String(full))
     setup.textContent=full?'Show snippet':'Include setup'
-    paint(source,snippet(active,state,theme(),tileRoot,full?'js':'snippet'))
+    paint(source,snippet(active,state,theme(),release.tiles,full?'js':'snippet'))
     $('snippet').querySelector('pre').scrollTo(0,0)
   }
   function control(text,select){
@@ -152,11 +153,6 @@ export function playground({theme,setTheme,onReady}){
     }catch{getSelection().selectAllChildren(source);message('Code selected. Use Copy to copy it.')}
   }
   async function open(){
-    // The live map reads local files. Pasted setup works from a new app too.
-    fetch('/home/sdk/release.json').then(r=>r.json()).then(release=>{
-      tileRoot=release.tiles
-      if(full||active==='start')code()
-    }).catch(()=>{}) // Keep /tiles/ when developing without the release manifest.
     const css=document.createElement('link')
     css.rel='stylesheet';css.href='/maplibre-gl.css'
     const ready=new Promise((resolve,reject)=>{

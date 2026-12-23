@@ -28,7 +28,7 @@ try{
   const html=guide.split('```html\n').find(block=>block.startsWith('<!doctype html>')).split('```')[0]
   await writeFile(dir+'/index.html',html)
   await cp('tiles.json',dir+'/tiles.json')
-  const {tiles}=JSON.parse(await read('dist/home/sdk/release.json'))
+  const {release:{tiles}}=await import('../../dist/home/sdk/release.js')
 
   // Add Tiltshift to a map that already owns its style, using the guide.
   const attached=guide.split('```js\n').find(block=>block.startsWith('import { TiltshiftLayer }')).split('```')[0]

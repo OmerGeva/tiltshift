@@ -1,10 +1,10 @@
 import {examples,snippet} from './examples.js'
+import {release} from './release.js'
 
 async function read(path,as='text'){
   const response=await fetch(path)
   if(!response.ok)throw Error('Could not load '+path)
   if(as==='text')return response.text()
-  if(as==='json')return response.json()
   const js=new Blob([await response.arrayBuffer()],{type:'text/javascript'})
   return new Promise((resolve,reject)=>{
     const reader=new FileReader()
@@ -16,9 +16,9 @@ async function read(path,as='text'){
 
 // Keep the editable program above the embedded assets. Only tiles need a network.
 export async function download(id,state,theme){
-  const [sdk,libre,worker,css,release,notices]=await Promise.all([
+  const [sdk,libre,worker,css,license,notices]=await Promise.all([
     read('/map.js','module'),read('/maplibre-gl.mjs','module'),read('/maplibre-gl-worker.mjs','module'),
-    read('/maplibre-gl.css'),read('/home/sdk/release.json','json'),read('/maplibre-license.txt')
+    read('/maplibre-gl.css'),read('/home/sdk/license.txt'),read('/maplibre-license.txt')
   ])
   const code=snippet(id,state,theme,release.tiles,'html')
   const imports=JSON.stringify({imports:{'tiltshift':sdk,'maplibre-gl':libre}})
@@ -57,7 +57,7 @@ export async function download(id,state,theme){
     "  container.setAttribute('aria-busy', 'false')",
     '}',
     '</script>',
-    '<template id="licenses"><pre>'+(release.license+'\n'+notices).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></template>',
+    '<template id="licenses"><pre>'+(license+'\n'+notices).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></template>',
     '</html>'
   ].join('\n')
   const a=document.createElement('a')

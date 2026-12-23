@@ -62,7 +62,7 @@ details{padding:12px 0 0;border-top:1px solid var(--rule)}
 summary{font-weight:550;cursor:pointer}
 details p{margin-top:10px;color:var(--soft);line-height:1.6;overflow-wrap:anywhere}
 @media(max-width:840px){
-  :root{scroll-padding-top:124px}
+  :root{scroll-padding-top:102px}
   .guide{display:block}
   header{height:56px;gap:18px}
   aside{top:56px;z-index:5;max-height:calc(100svh - 56px);padding:0 var(--gutter);margin:0 calc(-1 * var(--gutter));background:var(--paper);border-bottom:1px solid var(--rule)}
@@ -72,7 +72,7 @@ details p{margin-top:10px;color:var(--soft);line-height:1.6;overflow-wrap:anywhe
   main{max-width:710px;margin:auto;padding-top:30px;font-size:16px}
   main>section{padding-block:32px}
   .deck{margin-top:12px}
-  .block pre{padding:14px;font-size:15px}
+  .block pre{padding:14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
   .code-heading{padding-inline:14px}
   .links{gap:14px}
   .links .button,.links a{font-size:14px}

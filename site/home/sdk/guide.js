@@ -1,4 +1,5 @@
 import {examples,initial,opening,paint,planeSource,snippet} from './examples.js'
+import {release} from './release.js'
 const $=id=>document.getElementById(id)
 const theme=()=>document.documentElement.classList.contains('night')?'night':'day'
 const links=[...document.querySelectorAll('#topics a')]
@@ -31,13 +32,17 @@ function sync(){
   current=links[i];current.setAttribute('aria-current','location')
   toggle.firstChild.textContent=current.textContent+' '
 }
-addEventListener('scroll',()=>{frame??=requestAnimationFrame(sync)},{passive:true})
+const syncSoon=()=>{frame??=requestAnimationFrame(sync)}
+addEventListener('scroll',syncSoon,{passive:true})
+new ResizeObserver(syncSoon).observe(document.querySelector('main'))
 sync()
 
+document.querySelector('[data-tiles]').textContent=release.tiles
+document.querySelector('[data-package]').textContent=release.package
 for(const pre of document.querySelectorAll('main pre')){
   const id=pre.dataset.recipe??pre.dataset.full
   const state=initial()
-  const text=id?snippet(id,state,'day',undefined,pre.hasAttribute('data-full')?'js':'snippet'):
+  const text=id?snippet(id,state,'day',release.tiles,pre.hasAttribute('data-full')?'js':'snippet'):
     pre.hasAttribute('data-mesh')?'const plane = '+planeSource()+'\n\nicon.update({model: plane})':
     pre.textContent
   const block=document.createElement('div'),bar=document.createElement('div'),label=document.createElement('span')
@@ -64,13 +69,6 @@ for(const pre of document.querySelectorAll('main pre')){
   if(!pre.dataset.lang)paint(code,text)
   pre.replaceChildren(code)
 }
-
-fetch('/home/sdk/release.json').then(r=>r.json()).then(release=>{
-  document.querySelector('[data-tiles]').textContent=release.tiles
-  for(const pre of document.querySelectorAll('pre[data-full]'))
-    paint(pre.querySelector('code'),snippet(pre.dataset.full,initial(),'day',release.tiles,'js'))
-  if(release.package)document.querySelector('[data-package]').textContent=release.package
-}).catch(()=>{document.querySelector('[data-tiles]').textContent='Use the id from tiles.json in https://tiles.tiltshiftmaps.com/p/ID/'})
 
 const save=$('download'),note=$('feedback'),defaultNote=note.textContent
 save.onclick=async()=>{
