@@ -1,7 +1,6 @@
 """100 Congress · Austin, Texas."""
 from art import (
     ashlar, brass, clear_glass, glass, lit_stone, metal, pavers, standing_seam, turf, warm,
-    window,
 )
 from architecture import arcade
 
@@ -110,7 +109,7 @@ def build(m):
                 level=z+t*pitch
                 if m.detail:
                     f.panel(f.length/2,level+.14,f.length,.28,granite,.056)
-                    f.row(count,level+.77,2.21,width*.791,lambda i: glasswork if (i*7+t*9+j*5)%11 in (0,4,7) else window("544f4b"),out=.08)
+                    f.row(count,level+.77,2.21,width*.791,lambda i: glasswork if (i*7+t*9+j*5)%11 in (0,4,7) else glass("544f4b"),out=.08)
                     f.panel(f.length/2,level+2.88,f.length,.12,metalwork,.12)
                 else:
                     f.panel(f.length/2,level+.74,f.length-.48,2.16,glasswork,.095)
