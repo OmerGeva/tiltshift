@@ -6,6 +6,28 @@ import {session,watch} from '../engine.mjs';
 await session(async(browser,origin,family)=>{
   const at=page=>page.url().slice(origin.length);
   await Promise.all([
+    (async()=>{
+      // A shared link shows the still and the film at their stated sizes.
+      const page=await browser.newPage();
+      await page.goto(origin+'/');
+      const tags=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map(m=>[m.getAttribute('property'),m.content])));
+      const local=url=>{assert.ok(url.startsWith('https://tiltshiftmaps.com/'),url);return origin+new URL(url).pathname;};
+      for(const kind of ['image','video']){
+        const url=local(tags['og:'+kind]),file=await page.request.get(url);
+        assert.equal(file.status(),200,url);
+        assert.equal(file.headers()['content-type'],tags[`og:${kind}:type`]);
+        // Headless Chromium may lack H.264. The film's size is read from its track header.
+        const size=kind==='image'?await page.evaluate(async src=>{
+          const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight];
+        },url):(bytes=>{
+          const at=bytes.indexOf('tkhd');
+          assert.ok(at>0&&bytes.indexOf('moov')<bytes.indexOf('mdat'),'the film starts before it has loaded');
+          return [bytes.readUInt32BE(at+80)/65536,bytes.readUInt32BE(at+84)/65536];
+        })(await file.body());
+        assert.deepEqual(size,[+tags[`og:${kind}:width`],+tags[`og:${kind}:height`]],kind);
+      }
+      await page.close();
+    })(),
     ...['?city=boston&place=fenway-park&theme=night','?place=chrysler','?view=-71.0589,42.3601,16.000,50.00,0.00,0.0&labels=0','?local&place=flatiron'].map(async query=>{
       const page=await browser.newPage(),errors=watch(page),old=new URLSearchParams(query);
       await page.goto(origin+'/'+query,{waitUntil:'commit'});
