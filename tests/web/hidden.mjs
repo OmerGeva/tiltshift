@@ -75,12 +75,7 @@ await session(async(browser,origin)=>{
       const {tiltshift}=map,set=tiltshift.setTime
       tiltshift.setTime=function(t){window.rideTime=t;return set.call(this,t)}
     })
-    // The map can deselect the tram on arrival, since its view looks at a cabin
-    // high above the place. This test only concerns the ride itself.
-    await page.evaluate(()=>{
-      document.getElementById('place').value='roosevelt-tram'
-      document.getElementById('ride').click()
-    })
+    await page.locator('#ride').click()
     await page.waitForFunction(()=>window.rideTime>1)
     const [before,after]=await away(page,()=>rideTime)
     const back=await page.evaluate(async()=>{
