@@ -3886,8 +3886,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/4-times-square",
    "audited": "2026-12-23",
+   "id": "new-york/4-times-square",
    "name": "4 Times Square",
    "description": "CityGML roof planes and municipal footprints establish the cylindrical Broadway-and-43rd corner drum (47.4 m), curved Broadway-and-42nd podium (39.4 m), 43rd Street podium (43.4 m), stepped north and west curtain-wall tiers (76.0, 80.7 and 116.3 m), pale stone southeast shoulder (158.3 m), rounded southwest glass tower shaft (197.5 m), four-drum mechanical crown with cantilevered blank sign armatures (215.2 m), 45-degree portal frame (247.2 m) and tiered broadcast mast to the 340.7 m tip. Mullion spacing, abstract display bands and night lighting are illustrative, with no logos or commercial lettering.",
    "checked": "2026-12-23",
@@ -11058,11 +11058,11 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/penn-1",
+   "audited": "2026-12-23",
    "name": "Penn 1",
-   "description": "The two upper rectangles and east podium follow the survey planes. The updated light line is schematic, and the thin aerial above the roof is estimated from exterior views. No rooftop branding.",
-   "checked": "2026-12-22",
+   "description": "Survey geometry establishes the site, setbacks, 12th-13th plant band, two glazed upper floors and separate west/east crown levels. The recessed east well, four-fan bank, west cooling unit and raised penthouse follow city records; minor ducts, dunnage bracing, rails, terrace planting and the coral/ice approximation of color-changing lights are estimated from current views. Blank sign backings only, with no lettering, logo or obsolete tall antenna.",
+   "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
     {
@@ -11078,7 +11078,7 @@
      "kind": "data",
      "dataset": "nyc-model",
      "record": "DOITT 205265, 11 matched roof planes",
-     "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+     "use": "Measured 46.30/53.57 m plant levels, 210.09-210.17 m roofs and terraces, 222.31 m west roof, 222.90 m east crown and 225.36 m penthouse; outlines of setbacks and the east well.",
      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
      "terms": "NYC-Open-Data",
      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -11096,7 +11096,7 @@
      "kind": "reference",
      "url": "https://en.wikipedia.org/wiki/One_Penn_Plaza",
      "terms": "reference-only",
-     "use": "Building name, stepped form, dark edges and roof aerial."
+     "use": "Building identity, 57 floors, three setbacks and the 12th-13th mechanical-floor sequence."
     },
     {
      "kind": "reference",
@@ -11108,14 +11108,53 @@
      "kind": "reference",
      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
      "terms": "reference-only",
-     "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+     "use": "2024 NYC OTI overhead visual check of roof outline, four-fan arrangement, central ducts and west dunnage frame; positions and dimensions come from city data, not image tracing."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.vno.com/office/property/one-penn-plaza/3311658/landing",
+     "terms": "reference-only",
+     "use": "Current owner specifications for floors 55-57, black mullions and color-changing crown lighting; current aerial and exterior views."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Upper_Eastern_Fa%C3%A7ade_of_Penn_1_in_2025.jpg",
+     "terms": "reference-only",
+     "use": "2025 elevated east-side view: open finned crown, blank sign-backing position, four-fan bank, ducts and colored night lines."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Penn_1_viewed_from_the_Empire_State_Building.jpg",
+     "terms": "reference-only",
+     "use": "Elevated dusk check of the east crown, recessed equipment roof and vertical/perimeter lighting."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Midtown_Manhattan_June_2026_40.jpg",
+     "terms": "reference-only",
+     "use": "Current daytime short-face check of two glazed upper floors below the open crown; no tall roof antenna."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Penn_1_(55558345870).jpg",
+     "terms": "reference-only",
+     "use": "Current west-side facade, projecting dark core, mechanical band and crown proportions."
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-cooling",
+     "record": "BIN 1014387; source_id 1212001400 and 1212001401.0",
+     "use": "Measured west cooling unit and four-fan east bank footprints on the surveyed roof levels.",
+     "url": "https://data.cityofnewyork.us/d/x748-37q7",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     }
    ],
    "recipe": "cities/new-york/landmarks/penn-1/model.py",
-   "recipeSha256": "e038d7e1ecfca45c64d4456fdf19328083a2d5571895888148f1af726115856d",
+   "recipeSha256": "afd607200fe5c7a77aff4d190e881c185a459dba89767cbae3baa1955dae22fb",
    "files": {
-    "landmarks/penn-1.bkm": "299fafb80f447c8ef15b134675c254f207b82a569957b398e914df11643380ad",
-    "landmarks/penn-1-small.bkm": "529ad23c3904f16ea8e4b4c713c29a6e007c3131f583ac7c15a71f52804a3bf3"
+    "landmarks/penn-1.bkm": "bfbff155da695fc3f9ac728fa62d549ffcf90e7dd7c035f1f6a29e8e62615b8e",
+    "landmarks/penn-1-small.bkm": "7641ab5b0ae1dc1a2d684e13b2d9ef427853dfb56a739a88d6986f50c452f68e"
    },
    "onDisk": true,
    "rebuilt": true,
