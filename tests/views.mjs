@@ -13,7 +13,7 @@ await session(async(browser,origin)=>{
     const [width,height]=sizes[size];
     const page=await browser.newPage({viewport:{width,height}});
     const errors=watch(page);
-    const cities=(process.env.CITIES||'new-york,boston,san-francisco').split(',');
+    const cities=(process.env.CITIES||'new-york,boston,san-francisco,austin').split(',');
     await page.goto((process.env.ORIGIN||origin)+'/render.html?city='+cities[0]+'&quality='+(process.env.QUALITY||'auto'));
     await page.waitForFunction(()=>window.map?.city);
     for (const city of cities) {

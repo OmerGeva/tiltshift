@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "austin/texas-state-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Survey envelope with a recessed west facade toward the Capitol grounds. Bay spacing, shelf depth, flag placement, stair details, roof equipment and tones are estimates. The entrance inscription and exterior art are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 683563 (3/0_1/11)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.73880212, 30.27273327",
+      "use": "The long flat perimeter reads about 15 m. Narrow rooftop volume x −6 to 5 m reaches 19 m across the middle forty metres, and 21 m over the plant.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Travis County 48453 TLID 63946367",
+      "use": "Orient the long east service side parallel to San Jacinto Boulevard.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tfc.texas.gov/divisions/facilities/prog/planning/TFC%20Facilities%20Master%20Plan%20Report.pdf#page=52",
+      "terms": "reference-only",
+      "use": "Pale pink-beige masonry, deep vertical recesses under a level roof, front steps and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tfc.texas.gov/divisions/facilities/prog/planning/TFC%20Facilities%20Master%20Plan%20Report112.pdf#page=52",
+      "terms": "reference-only",
+      "use": "Repetition of tall rectangular piers and horizontal bands above the entrance."
+    }
+  ]
+}

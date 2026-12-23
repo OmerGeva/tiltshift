@@ -17,6 +17,11 @@ for(const city of await readdir('cities'))for(const id of (await readdir(`cities
   assert.equal(await sha('tiles'+record.file.slice(6)),record.sha256,rerun);
   assert.equal(await sha(`cities/${city}/landmarks/${id}/${receipt.build.recipe}`),audit[city+'/'+id].recipeSha256,rerun);
   assert.equal(record.data.length+record.reading.length,receipt.sources.length,rerun);
+  for(const source of receipt.sources.filter(s=>s.terms==='CC-BY-4.0')){
+    assert.ok(record.data.some(d=>d.credit===source.credit&&d.terms===source.termsUrl&&d.url===source.url),rerun);
+    assert.equal(record.bundle.file,`/home/license/downloads/${city}/${id}.zip`,rerun);
+    assert.equal(await sha('site'+record.bundle.file),record.bundle.sha256,rerun);
+  }
   for(const theme of ['day','night'])await access(`site/home/license/portraits/${city}/${id}-${theme}.webp`);
 }
 assert.equal(list.length,models);
@@ -38,6 +43,18 @@ await session(async(browser,origin)=>{
     await page.keyboard.press('Escape');assert.equal(await page.locator('#sheet[open]').count(),0);
     await page.fill('#search','zzz');assert.ok(await page.isVisible('#none'));await shot('4-none');await page.click('#clear');
     assert.equal(await cards(),Math.min(60,models));
+    await page.click('[data-city=austin]');
+    assert.equal(await page.textContent('#count'),'100 buildings');
+    await flat();
+    await page.fill('#search','Texas State Capitol');
+    assert.equal(await cards(),1);
+    await page.click('.card');await page.waitForSelector('#sheet[open]');
+    assert.equal(await page.textContent('#sheet-name'),'Texas State Capitol');
+    assert.match(await page.textContent('#record'),/City of Austin Watershed Protection Department/);
+    assert.match(await page.getAttribute('#record a.button','href'),/city=austin&place=texas-state-capitol/);
+    await shot('4-austin');
+    await page.keyboard.press('Escape');
+    await page.fill('#search','');
     await page.click('[data-city=boston]');
     assert.equal(await cards(),list.filter(b=>b.city==='boston').length);
     await page.click('[data-view=data]');await flat();await shot('5-data');
@@ -45,7 +62,16 @@ await session(async(browser,origin)=>{
     await page.locator('.answers').scrollIntoViewIfNeeded();await shot('7-answers');
     await page.click('#theme');
     assert.ok((await page.evaluate(()=>document.documentElement.classList.contains('night')))===(theme==='day'));
-    await page.goto(origin+'/home/license/#boston/fenway-park');await page.reload();await page.waitForSelector('#sheet[open]');
+    await page.goto(origin+'/home/license/?city=washington-dc#washington-dc/smithsonian-castle');
+    await page.waitForSelector('#sheet[open]');
+    assert.match(await page.textContent('#record'),/MIT notice and survey credits/);
+    assert.match(await page.textContent('#record'),/third-party designs/);
+    assert.equal(await page.locator('#record a[download]').getAttribute('href'),'/home/license/downloads/washington-dc/smithsonian-castle.zip');
+    assert.ok(await page.locator('#record a[href="https://creativecommons.org/licenses/by/4.0/"]').count()>0);
+    await flat();await shot('8-credits');
+    await page.goto(origin+'/home/license/#boston/fenway-park');
+    await page.waitForSelector('#sheet[open]');
+    await page.reload();await page.waitForSelector('#sheet[open]');
     const broken=await page.evaluate(async()=>(await Promise.all([...document.querySelectorAll('a')].map(a=>a.href.split('#')[0]).filter(u=>u.startsWith(location.origin)).map(async u=>(await fetch(u,{method:'HEAD'})).ok?'':u))).filter(Boolean));
     assert.deepEqual(broken,[]);assert.deepEqual(errors,[]);
     await page.close();

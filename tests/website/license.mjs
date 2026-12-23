@@ -9,12 +9,15 @@ for(const m of models)if(!m.rebuilt||!m.onDisk||!m.recipeMatches||m.otherInputs.
 if(!live||Object.keys(live.buildings).length!==live.cited)throw Error('Building records are missing. Run the audit with --live');
 for(const [key,grant] of Object.entries(live.grants)){
   const [city,id]=key.split('/'),d=cities[city][id];
-  if(!(d.terms==='PDDL-1.0'?/^(odc-pddl|PDDL)$/.test(grant):grant==='official'))throw Error('Unexpected live grant '+key+' '+grant);
+  const valid=d.terms==='PDDL-1.0'?/^(odc-pddl|PDDL)$/.test(grant):grant===(d.terms==='CC-BY-4.0'?d.terms:'official');
+  if(!valid)throw Error('Unexpected live grant '+key+' '+grant);
 }
 
-const place={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco'};
+const place={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco',austin:'Austin','washington-dc':'Washington, DC'};
 // Plain summaries of each publisher's own terms, read on their sites.
 const terms={
+  'CC-BY-4.0':['CC BY 4.0','Keep the attribution and indicate changes'],
+  'Austin-Open-Data':['Austin Open Data','Credit the City of Austin and the source department'],
   'NYC-Open-Data':['NYC Open Data','No restrictions on use'],
   'PDDL-1.0':['Public Domain Dedication','Commercial use allowed'],
   'US-Public-Domain':['U.S. public domain','Free to use'],
@@ -24,18 +27,25 @@ const terms={
 };
 const publishers={'data.cityofnewyork.us':'City of New York','data.boston.gov':'City of Boston','www.bostonplans.org':'City of Boston','data.sf.gov':'City of San Francisco',
   'www.census.gov':'U.S. Census Bureau','www.mass.gov':'MassGIS','noaa-nos-coastal-lidar-pds.s3.amazonaws.com':'NOAA'};
-const kinds=[[/footprint|bos-3d$|buildings$/,'Building shapes and heights'],[/-model$/,'Roof shapes'],[/pluto/,'Building age and size'],[/tree/,'Trees'],[/landcover/,'Lawns and tree cover'],
+const kinds=[[/^atx-surfaces$/,'Paths, pools, courts and paved surfaces'],[/^atx-addresses$/,'Site identification'],
+  [/footprint|bos-3d$|buildings$/,'Building shapes and heights'],[/-model$/,'Roof shapes'],[/pluto/,'Building age and size'],[/tree/,'Trees'],[/landcover/,'Lawns and tree cover'],
   [/sidewalk|curb|plaza/,'Sidewalks and plazas'],[/roadbed|centerline|-row$|median/,'Streets'],[/cooling|tanks/,'Rooftop details'],[/dem$/,'Terrain'],[/lidar|hudson/,'Roof, bridge and ground heights'],
   [/tiger/,'Roads, rail and water'],[/water|shore|pier|pool|-land$|boro/,'Water, shoreline and city limits'],[/park|play|field|green|trail/,'Parks and paths'],[/bike/,'Bike routes'],
   [/seat|furniture/,'Street furniture'],[/lamp|signal/,'Street lights and signals'],[/rail|station/,'Rail lines and stations']];
 const titles={'nyc-footprints':'Building Footprints','bos-furniture':'Park Features','bos-trees':'City Trees','bos-land':'City Boundary','bos-centerline':'Street Segments',
   'usgs-lidar':'3D Elevation Program lidar','usgs-dem':'3D Elevation Program terrain',hudson:'3D Elevation Program lidar, New Jersey',tiger:'TIGER/Line® 2025','nyc-lidar':'New York City lidar, 2017','hudson-2014':'New Jersey lidar, 2014',
   'nyc-tanks':'Drinking Water Tank Inspections','sf-fields':'Recreation Areas','sf-trail':'Park Paths'};
-const title=(key,d)=>titles[key]||d.name.replace(/^NYC Planimetric Database: /,'').replace(/ \(.*?\)$/,'').replace(/^U\.S\. Census Bureau /,'');
+const title=(key,d)=>titles[key]||(d.terms==='Austin-Open-Data'?d.name.split(' · ').at(-1):d.name).replace(/^NYC Planimetric Database: /,'').replace(/ \(.*?\)$/,'').replace(/^U\.S\. Census Bureau /,'');
 const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).map(([key,d])=>{
   const kind=kinds.find(k=>k[0].test(key)),host=new URL(d.url).hostname;
+  if(d.terms==='CC-BY-4.0'){
+    if(live.grants[city+'/'+key]!==d.terms||!d.credit)throw Error('Missing live attribution for '+key);
+    return {key,city,name:d.name,by:d.credit.split(' — ')[0],use:d.use,credit:d.credit,
+      license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
+  }
   if(!terms[d.terms]||!kind)throw Error('Describe dataset '+key);
-  return {key,city,name:title(key,d),by:publishers[host]||'U.S. Geological Survey',use:kind[1],license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
+  const by=d.terms==='Austin-Open-Data'?d.name.split(' · ')[0]:publishers[host]||'U.S. Geological Survey';
+  return {key,city,name:title(key,d),by,use:kind[1],license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
 }));
 
 // Names people could mistake for another building, with extra search words.
@@ -51,16 +61,17 @@ for(const m of models){
   for(const theme of ['day','night'])await access(`${out}portraits/${city}/${id}-${theme}.webp`);
   const data=m.sources.filter(s=>s.kind==='data'),first=data[0].record.match(bin)?.[0];
   const file=manifest.file,built=!/memorial/.test(id)&&data[0].dataset==='nyc-footprints'?live.buildings[first]?.construction_year:undefined;
+  if(data.some(s=>s.terms==='CC-BY-4.0')&&!m.bundle)throw Error('Missing download credits for '+m.id);
   const [name,also]=clearer[id]||[m.name];
   buildings.push({id,city,name,order:manifest.order,find:[place[city],also,manifest.group,first,...data.map(s=>title(s.dataset,cities[city][s.dataset]))].filter(Boolean).join(' ')});
   await mkdir(out+'records/'+city,{recursive:true});
   await writeFile(`${out}records/${city}/${id}.json`,JSON.stringify({
-    name,city,height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
+    name,city,...(m.bundle?{bundle:m.bundle,description:m.description}:{}),height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
     file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/tiltshift-maps/tiltshift/blob/main/'+m.recipe,checked:m.audited||audit.date,
     data:data.map(s=>{
       const bins=s.dataset==='nyc-footprints'?(s.record.match(bin)||[]):[];
       const d=datasets.find(x=>x.key===s.dataset&&x.city===city);
-      return {name:d.name,by:d.by,url:d.url,use:from[s.dataset]||d.use,license:d.license,allows:d.allows,terms:d.terms,
+      return {name:d.name,by:d.by,url:d.url,use:d.credit?s.use:from[s.dataset]||d.use,...(d.credit?{credit:d.credit}:{}),license:d.license,allows:d.allows,terms:d.terms,
         records:bins.map(b=>['Building '+b,'https://data.cityofnewyork.us/resource/5zhs-2jue.json?bin='+b])};
     }),
     reading:m.sources.filter(s=>s.kind==='reference').map(s=>[new URL(s.url).hostname.replace(/^(www|en|s-media)\./,''),s.url])
@@ -76,7 +87,7 @@ const footer=home.slice(home.indexOf('<footer>'),home.indexOf('</footer>')+9);
 const mit=(await readFile('LICENSE','utf8')).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const software=[
   ['Tiltshift code and tools','MIT','Keep the MIT notice','https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE'],
-  ['Tiltshift building models','MIT','Keep the MIT notice','https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE'],
+  ['Original Tiltshift model work','MIT','Keep the MIT notice and any data credits','https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE'],
   ['Earcut, shape drawing','ISC','Included in the Tiltshift file','https://github.com/mapbox/earcut/blob/main/LICENSE'],
   ['MapLibre GL JS, for world maps','BSD 3-Clause','Keep its notice','/maplibre-license.txt'],
   ['Geist, website font','SIL Open Font License','Keep its license. Don’t sell the font on its own','/home/font/OFL.txt'],
@@ -89,7 +100,7 @@ await writeFile(out+'index.html',`<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Buildings and licenses · Tiltshift</title>
-<meta name="description" content="Browse every Tiltshift building. All of them are MIT licensed and ready for commercial use.">
+<meta name="description" content="Browse Tiltshift models, see how they were made and find the licenses and source credits for each one.">
 <meta name="theme-color" content="#f4f1ed">
 <link rel="icon" href="/mark.svg">
 <script>
@@ -105,8 +116,8 @@ await writeFile(out+'index.html',`<!doctype html>
 <body>
 ${header}<main id="content">
 <section class="top">
-  <h1>Every building is yours to use</h1>
-  <p class="lead">Put them in your app, your game or your client’s website. Every Tiltshift building is MIT licensed, free for commercial use and made from public records.</p>
+  <h1>Building models and licenses</h1>
+  <p class="lead">The MIT license covers Tiltshift’s original work, including commercial use. Open a model to see its data sources, credits and terms.</p>
 </section>
 
 <section class="desk" id="desk">
@@ -133,15 +144,15 @@ ${header}<main id="content">
 <section class="answers" aria-labelledby="answers-title">
   <h2 id="answers-title">Using Tiltshift at work</h2>
   <dl>
-    <div><dt>Can I use it in a paid product?</dt><dd>Yes. There are no fees, seats or usage limits.</dd></div>
-    <div><dt>Can I change the buildings?</dt><dd>Yes. Edit them, combine them with your own work and sell the result.</dd></div>
-    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible.</dd></div>
+    <div><dt>Can I use it in a paid product?</dt><dd>Yes. The MIT license permits commercial use of Tiltshift’s work. Each dataset keeps its own terms.</dd></div>
+    <div><dt>Can I change the buildings?</dt><dd>You can edit and redistribute Tiltshift’s work under the MIT license. Check any separate rights in the building design, artwork or trademarks for your intended use.</dd></div>
+    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible. For Washington, DC, keep the survey credits included in the download and note any changes.</dd></div>
     <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies that publish it for anyone to use. The data stays under each agency’s own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
-    <div><dt>How do you use photos?</dt><dd>For research. We look at public photos to learn things like the number of floors, the materials and the colors, then draw our own simplified version. The models contain no photos, and our modeling rules don’t allow tracing them or using them as textures. Open any building to see the pages we checked.</dd></div>
+    <div><dt>How do you use photos?</dt><dd>Photos help us check facts such as floor counts, materials and colors. We build simplified geometry without tracing photos or using them as textures. The Washington, DC models were made with AI assistance. Each model lists its sources.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>
   <details class="mit"><summary>Read the MIT License</summary><pre>${mit}</pre></details>
-  <p class="fine">General information, not legal advice.</p>
+  <p class="fine">This page explains Tiltshift’s licenses. It does not provide legal advice.</p>
 </section>
 </main>
 <dialog id="sheet" aria-labelledby="sheet-name"><div id="record"></div></dialog>

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/waterloo-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The canopy sits over the public survey envelope, facing the central lawn. The mesh samples the interleaving beams more closely over the stage and less densely at the edges. Truss sizes, crew rooms, entry steps and concert lighting are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 372423 · 1401 TRINITY ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-parks",
+      "record": "Parkland OBJECTID 12 · Waterloo Neighborhood Park",
+      "use": "Identify the northwestern portion of the park.",
+      "url": "https://datahub.austintexas.gov/d/v8hw-gz65",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 Miscellaneous 685371, walks 575585 and 492955, pavement 564580 and driveway 725366",
+      "use": "Survey envelope, orientation and position of the stage between the lawn, Trinity and the service lane.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 · profiles at offsets −55 to 15 m from the canopy",
+      "use": "Levels for the lower lawn, stairs and retaining wall.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nordenson.com/archive/moody-amphitheater-at-waterloo-greenway",
+      "terms": "reference-only",
+      "use": "Slender columns, aluminum weave and high-load stage trussing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/15387-moody-amphitheater-and-waterloo-greenway",
+      "terms": "reference-only",
+      "use": "Layered shade canopy, about 20,000 sq ft, on a 20 ft grid. One-story support wing and low roof profile."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.aisc.org/globalassets/modern-steel/archives/2022/september2022.pdf#page=43",
+      "terms": "reference-only",
+      "use": "Primary trusses at 20 foot intervals shelter a concrete platform."
+    }
+  ]
+}

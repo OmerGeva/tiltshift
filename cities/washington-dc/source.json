@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "city": "washington-dc",
+  "checked": "2026-12-23",
+  "scope": "Open Data DC vector surveys and numeric heights, filtered, projected and generalized by Tiltshift. Keep the District's credits and CC BY 4.0 terms with copies. Data available from U.S. Geological Survey, National Geospatial Program. Original models and code are MIT. This illustration includes estimates and historical observations. Unsuitable for critical use.",
+  "datasets": {
+    "dc-footprints": {
+      "name": "Building Footprints 2023",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Roof-line polygons, including courtyards, canopies and monuments. Matched by OBJECTID.",
+      "sha256": {
+        "dc-footprints.geojson": "ad87c37a3243f4b19b42e8bc7cac9a013298ea76b247e91e99ab4e4161f17530"
+      }
+    },
+    "dc-heights": {
+      "name": "2024 building height statistics",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Only the numeric roof statistics and identifiers. No multipatches. Some sites lack observations.",
+      "sha256": {
+        "dc-heights.json": "4e2c78153ff36b812e4e1b62f3fa3582579bb20c94fc2322fe50a1adc39d67ef"
+      }
+    },
+    "dc-places": {
+      "name": "Points of Interest",
+      "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Master Address Repository place names and points for site identification.",
+      "sha256": {
+        "dc-places.geojson": "9d2735ebcd73b1226d26f777897a220beeee9a52a4c7d8e0f56a6d2391e49f5c"
+      }
+    },
+    "dc-historic": {
+      "name": "Historic Landmarks",
+      "url": "https://www.arcgis.com/home/item.html?id=288a8c4db1b641b28748dbad958b5272",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of Planning — Historic Landmarks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Historic site names, designations and boundaries for identifying buildings and plazas.",
+      "sha256": {
+        "dc-historic.geojson": "f2924f3881d34205d6c3b709c98f1ecf5e6acaf17449a57e3598bb7e2faa312e"
+      }
+    },
+    "dc-water": {
+      "name": "Waterbodies",
+      "url": "https://www.arcgis.com/home/item.html?id=db65ff0038ed4270acb1435d931201cf",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Waterbodies. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Shorelines of rivers, lakes, reservoirs, pools and waterways.",
+      "sha256": {
+        "dc-water.geojson": "7fe0fef51c5a2e48c3895acc11dd766a93ff030d010e7f1477a2205392354c1b"
+      }
+    },
+    "dc-hydro": {
+      "name": "Hydrography Lines 2023",
+      "url": "https://www.arcgis.com/home/item.html?id=96ce9f448a3248aba6d2d4642d7fa4f0",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Hydrography Lines 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Visible dock and pier outlines, joined at the bank. Only the Dock or Pier class is used.",
+      "sha256": {
+        "dc-hydro.geojson": "b74920f2d569bcf0bd964f6937d77d80fc17ba8768829681f5ce5769995f0e96"
+      }
+    },
+    "dc-roads": {
+      "name": "Roads",
+      "url": "https://www.arcgis.com/home/item.html?id=e8299c86b4014f109fedd7e95ae20d52",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Roads. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Paved carriageways and curbs.",
+      "sha256": {
+        "dc-roads.geojson": "909c0fe1c8b5c848d45c0562879c9702906e5deb552737cc9e55ac7653e308a1"
+      }
+    },
+    "dc-centerlines": {
+      "name": "Roadway Functional Classification",
+      "url": "https://www.arcgis.com/home/item.html?id=6b05d209ce1f45f1b6c537fac8cec386",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, District Department of Transportation — Roadway Functional Classification. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Public street geometry, names, classes and reported lane dimensions.",
+      "sha256": {
+        "dc-centerlines.geojson": "74b6be381fb9854618b66fcf82ddc724f616f7c6b8a5140737c7a26350a1b996"
+      }
+    },
+    "dc-walks": {
+      "name": "Sidewalks",
+      "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Walkways, plazas and recreational paths, including the grounds of public buildings.",
+      "sha256": {
+        "dc-walks.geojson": "12c06dbab701e02a660ee538792e154ba121d9cf1b92362b198067e74ef44cea"
+      }
+    },
+    "dc-rail": {
+      "name": "Railroads",
+      "url": "https://www.arcgis.com/home/item.html?id=3c04e94c2a574061a5bbf25a5e7feb27",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Railroads. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Visible rail alignments.",
+      "sha256": {
+        "dc-rail.geojson": "68294c5f1e1fb714ef186ef7e930d792830e1ca52581a17212ad1ec282e2b6e2"
+      }
+    },
+    "dc-land-use": {
+      "name": "Existing Land Use",
+      "url": "https://www.arcgis.com/home/item.html?id=4dbc33ec9ee44e2092f23ea072501533",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Existing Land Use. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Selected estate and campus lots bound illustrative lawns beneath buildings and paths.",
+      "sha256": {
+        "dc-land-use.geojson": "5e23735e53902ba80d7c8550b7832c89ea3c0870a10c448c7876f663c51abff4"
+      }
+    },
+    "dc-parks": {
+      "name": "Parks and Recreation Areas",
+      "url": "https://www.arcgis.com/home/item.html?id=287eaa2ecbff4d699762bbc6795ffdca",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Department of Parks and Recreation — Parks and Recreation Areas. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Park property boundaries and names.",
+      "sha256": {
+        "dc-parks.geojson": "6521b7633e7497a927b1aa79327e2ea17efad85cec5d50c9e2827ae7fa7fee41"
+      }
+    },
+    "dc-nps": {
+      "name": "National Parks",
+      "url": "https://www.arcgis.com/home/item.html?id=14eb1c6b576940c7b876ebafb227febe",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, DC GIS — National Parks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Federal reservations and open space, with selected park labels.",
+      "sha256": {
+        "dc-nps.geojson": "2b226cd58b4beac96537c22a36cffe993c467c6637e20358df567ef2794ba16a"
+      }
+    },
+    "dc-fields": {
+      "name": "Recreation Fields",
+      "url": "https://www.arcgis.com/home/item.html?id=802512707609420fba8aee2bca52b453",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Recreation Fields. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Courts and playing fields.",
+      "sha256": {
+        "dc-fields.geojson": "60683baea41d787a08cff3b39acefa39db0f4177ecc8ab9041b1f018c53030ed"
+      }
+    },
+    "dc-bridges": {
+      "name": "Bridge and Tunnel Entrances",
+      "url": "https://www.arcgis.com/home/item.html?id=c1aa6234b4df416aa319dbb78bc3e184",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Bridge and Tunnel Entrances. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Bridge locations to associate road sections with elevated decks.",
+      "sha256": {
+        "dc-bridges.geojson": "9377f9a4c2cd865ec8d3f6ca23a0142c23a19d1602535a27b987f1b2d5de5d97"
+      }
+    },
+    "dc-capitol": {
+      "name": "Architect of the Capitol",
+      "url": "https://www.arcgis.com/home/item.html?id=d9e8c786c9694e47979ef71a5c2f1a7a",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, DC GIS — Architect of the Capitol. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Jurisdiction line used to suggest the lawn beneath the mapped Capitol grounds and paving.",
+      "sha256": {
+        "dc-capitol.geojson": "46d0b553b0cf436ad3ca95e1db1ec3a178559b3bcb71178e13aeb95fc0054eb2"
+      }
+    },
+    "dc-canopy": {
+      "name": "DC Trees",
+      "url": "https://www.arcgis.com/home/item.html?id=08bda06465a74cd59a6d4231d882588d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, District Department of Transportation — DC Trees. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Tree locations and estimated heights from the 2022 laser survey and municipal inventory.",
+      "sha256": {
+        "dc-canopy.geojson": "d8ceef443b5279670a63439fd01d0982d3acb57ff15d3b868b5857c6d56e1d2b"
+      }
+    },
+    "dc-trees": {
+      "name": "Urban Forestry Street Trees",
+      "url": "https://www.arcgis.com/home/item.html?id=f6c3c04113944f23a7993f2e603abaf2",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, District Department of Transportation — Urban Forestry Street Trees. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Tree position, diameter and species. Crown heights are illustrative.",
+      "sha256": {
+        "dc-trees.geojson": "bff0629d96d9121f8f43053f26a7e604e10a593bcee17350cc5087e3bd60f45a"
+      }
+    },
+    "dc-boundary": {
+      "name": "Washington DC Administrative Boundary",
+      "url": "https://www.arcgis.com/home/item.html?id=7241f6d500b44288ad983f0942b39663",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Washington DC Administrative Boundary. Adapted by Tiltshift. CC BY 4.0, supplied without warranty.",
+      "use": "Coverage field and District boundary check.",
+      "sha256": {
+        "dc-boundary.geojson": "6f71c4b0e68784fbd3df0d3a9098c3da7fc648ed96f24c43cdc68057607ad3d0"
+      }
+    },
+    "tiger": {
+      "name": "U.S. Census Bureau TIGER/Line 2025",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+      "use": "Arlington County roads, rail and park context for the Virginia ends of the Potomac crossings.",
+      "sha256": {
+        "tl_2025_51013_edges.zip": "13d9133137be097f2e9e19af635a29ca9d0b55e0134cec1dd36a2c7e360f7277",
+        "tl_2025_51_arealm.zip": "e6dd8086cc7f69fc6cda6c2a14b4e6da5fb590e7fb0b77d5d35b884109ecff9b"
+      }
+    },
+    "usgs-dem": {
+      "name": "USGS 3DEP one third arc second DEM",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Resampled topography at a 32 m spacing.",
+      "sha256": {
+        "n39w077.tif": "809857ebfe90c87bb2f8be6ef664f6f1725394ba08b78a50c4a59293c86ad2cc",
+        "n39w078.tif": "8c67738d7c829e9f408958b61fb2526df94a645d89805389c248dac84a9f3d18"
+      }
+    }
+  }
+}

@@ -85,7 +85,9 @@ function embed(node,options,hint){
 const cities={
   'new-york':{name:'New York',at:[-73.99,40.74]},
   boston:{name:'Boston',at:[-71.1,42.35]},
-  'san-francisco':{name:'San Francisco',at:[-122.4,37.79]}
+  'san-francisco':{name:'San Francisco',at:[-122.4,37.79]},
+  austin:{name:'Austin',at:[-97.74035,30.27467]},
+  'washington-dc':{name:'Washington, DC',at:[-77.01,38.89]}
 }
 const tour=[
   ['new-york','flatiron','Flatiron Building'],
@@ -93,15 +95,23 @@ const tour=[
   ['new-york','oculus','The Oculus'],
   ['boston','fenway-park','Fenway Park'],
   ['san-francisco',null,'Financial District'],
+  ['austin','texas-state-capitol','Texas State Capitol'],
+  ['washington-dc','us-capitol','United States Capitol'],
   ['new-york','empire-state','Empire State Building']
 ]
-// San Francisco has streets and buildings, without an authored landmark yet.
+// The Financial District stop is a neighborhood view.
 const downtown={center:[-122.4009,37.7937],zoom:16.05,pitch:58,bearing:-32,altitude:20}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const heroNode=$('hero'),stage=$('stage')
 let stop=0,turn=0
 const hero=embed($('hero-map'),{city:'new-york',place:'flatiron',labels:true,
   ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
+
+// The credit line wraps as the city or viewport changes.
+const credits=$('hero-map').querySelector(':scope > div > div:last-child')
+if(credits)new ResizeObserver(()=>{
+  stage.style.setProperty('--credit-height',credits.offsetHeight+'px')
+}).observe(credits)
 
 const spot=city=>{
   const [lon,lat]=cities[city].at
@@ -285,6 +295,7 @@ fetch('/home/make/model.py').then(r=>r.ok?r.text():Promise.reject(Error('recipe'
     watch.disconnect();pick(0)
     timer=setInterval(()=>{
       if(touched||chosen===parts.length-1)return clearInterval(timer)
+      if(document.hidden)return
       pick(++chosen)
     },1300)
   },{threshold:.35}).observe(build)

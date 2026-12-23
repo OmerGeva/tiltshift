@@ -18,6 +18,15 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # together with its primary evidence and credit, outside an object-only PR.
 GOV = "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
 BOS = "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+AUSTIN_TERMS = "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+# Only these layers were reviewed. Other municipal feeds can carry different terms.
+AUSTIN_INPUTS = {
+    "atx-buildings": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+    "atx-surfaces": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+    "atx-addresses": "https://datahub.austintexas.gov/d/9s7j-tygf",
+    "atx-parks": "https://datahub.austintexas.gov/d/v8hw-gz65",
+    "atx-trees": "https://datahub.austintexas.gov/d/wrik-xasw",
+}
 GRANTS = {
     "US-Public-Domain": {
         "rockyweb.usgs.gov": GOV,
@@ -96,7 +105,17 @@ def register(city):
             text(item,'name')
             text(item,'use',8)
             parsed = url(item)
-            grant = GRANTS.get(text(item,'terms'),{}).get(parsed.hostname)
+            if text(item, "terms") == "CC-BY-4.0":
+                from dc_sources import LICENSE, SURVEYS
+                layer = SURVEYS.get(key)
+                require(city.name == "washington-dc" and layer and item["url"] == layer.url,
+                        f"Unreviewed District layer {key}")
+                require(item.get("credit") == layer.credit, f"Missing District credit for {key}")
+                grant = LICENSE
+            elif item["terms"] == "Austin-Open-Data" and city.name == "austin" and item["url"] == AUSTIN_INPUTS.get(key):
+                grant = AUSTIN_TERMS
+            else:
+                grant = GRANTS.get(item["terms"], {}).get(parsed.hostname)
             require(grant, f"Unreviewed grant or publisher for {key}")
             if parsed.hostname in ('data.boston.gov','data.sf.gov'):
                 grant += parsed.path.rsplit('/',1)[1]
@@ -113,8 +132,11 @@ def register(city):
 
 def data_source(datasets, key, record, use):
     require(isinstance(key,str) and key in datasets, f"Unknown dataset {key}")
-    return dict(kind='data',dataset=key,record=record,use=use,
-                **{k:datasets[key][k] for k in ('url','terms','termsUrl')})
+    fields = ("url", "terms", "termsUrl")
+    if datasets[key]["terms"] == "CC-BY-4.0":
+        fields += ("credit",)
+    return dict(kind="data", dataset=key, record=record, use=use,
+                **{k: datasets[key][k] for k in fields})
 
 
 def validate(doc, name, datasets):

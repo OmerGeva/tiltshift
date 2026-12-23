@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/austin-motel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The pool court and four motel buildings follow surveyed outlines. Recessed doors and terraces step up the hill. Arch spacing, sign proportions, umbrellas and paving are interpreted. The blank red roadside silhouette omits lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 570041 (3/-2_-4/115), 550766 (3/-2_-4/112), 507945 (3/-2_-4/113), 506614 (3/-2_-4/110)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 116051 · 1220 S CONGRESS AVE",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3, 3097424d4 · local centre -97.74920972, 30.25161557",
+      "use": "Survey distinguishes long, narrow flanking room wings on rising ground from the low poolside lobby.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 In Ground Pool OBJECTID 579246",
+      "use": "Location, diagonal axis and profile of the kidney-shaped basin.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 over the motel block",
+      "use": "Stepped grade from street to west court.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bunkhousehotels.com/austin-motel/about",
+      "terms": "reference-only",
+      "use": "Roadside hotel with pool bar and mid-century guest wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://login.bunkhousehotels.com/austin-motel/wp-content/uploads/sites/11/2023/07/Austin-Motel-Private-Events.pdf#page=2",
+      "terms": "reference-only",
+      "use": "Cream walls, arches, striped bar and bright pool furniture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austintexas.org/austin-insider-blog/blog/post/historic-hotels-in-austin/",
+      "terms": "reference-only",
+      "use": "Neon roadside sign."
+    }
+  ]
+}

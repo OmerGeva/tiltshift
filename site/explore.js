@@ -201,11 +201,25 @@ async function start(){
   const layer=map.tiltshift
   scene=layer
   map.once('remove',controls.remove)
+  // City credits can wrap onto several lines. Keep the selector above them.
+  function fitCredits(node){
+    document.documentElement.style.setProperty('--credit-height',node.offsetHeight+'px')
+  }
+  const creditSize=new ResizeObserver(([{target}])=>{
+    fitCredits(target)
+    // Refresh the label observer outside this resize notification.
+    requestAnimationFrame(()=>{if(target.isConnected)controls.refresh()})
+  })
+  map.once('remove',()=>creditSize.disconnect())
   let credits,privateView=false
   function credit(region){
+    creditSize.disconnect()
     if(credits)map.removeControl(credits)
     credits=new library.AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
     map.addControl(credits)
+    const node=$('map').querySelector('.maplibregl-ctrl-attrib')
+    fitCredits(node)
+    creditSize.observe(node)
     controls.refresh()
   }
   credit(region)
@@ -228,9 +242,12 @@ async function start(){
     if(riding){stopRide();return}
     await layer.whenIdle()
     if(!layer.landmarks.some(l=>l.id===place.value&&l.motion))return
-    const start=performance.now()
+    let elapsed=0,last
     const step=t=>{
-      const f=Math.max(0,Math.min(1,(t-start)/14000))
+      // Frames stop in a background tab. Continue from the same spot after.
+      if(last!==undefined)elapsed+=Math.min(120,t-last)
+      last=t
+      const f=Math.min(1,elapsed/14000)
       const {altitude,...v}=layer.setTime(f*14).viewFor('roosevelt-tram',city.value)
       map.jumpTo({...v,bearing:v.bearing+51*f*f*(3-2*f),elevation:altitude})
       if(f<1)riding=requestAnimationFrame(step)
