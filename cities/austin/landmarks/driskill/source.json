@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "austin/driskill",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The Sixth Street arcade, canted corners, raised entry and contrasting 1930 tower are built as separate volumes within the consolidated city outline. Cornices, parapets, lanterns, trim and individual bays are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 548940 (3/0_0/5)",
+      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 291850 · 604 BRAZOS ST",
+      "use": "Address match for the site. A point can represent the entrance to a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74165861, 30.26824782",
+      "use": "Separated the low rear arcade, the west wing of the annex, the mechanical screen and the central raised roofs over the hotel.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=443500#page=1",
+      "terms": "reference-only",
+      "use": "Richardsonian Romanesque massing with graduated round arches, five-storey original hotel, high western bays and two-storey eastern arcade of the 1930 addition."
+    }
+  ]
+}
