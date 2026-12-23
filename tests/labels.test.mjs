@@ -43,3 +43,37 @@ test('vertical names stay legible through small bearing reversals',()=>{
   assert.equal(overlaps(road,{...road,x:12}),true);
   assert.equal(overlaps(road,{...road,x:22,y:30,c:1,s:0}),true);
 });
+
+test('label ink is reused, bounded and released even when a row wraps',async()=>{
+  const {LabelAtlas}=await source('src/labels/atlas.ts');
+  const atlas=new LabelAtlas(),images=[];
+  let paints=0,draws=0;
+  const ownerDocument={createElement(){
+    const canvas={getContext:()=>({canvas,setTransform(){},resetTransform(){},clearRect(){}})};
+    images.push(canvas);
+    return canvas;
+  }};
+  const target={canvas:{ownerDocument},drawImage(image,x,y,w,h){
+    assert.ok(x>=0&&x+w<=image.width&&y+h<=image.height);
+    draws++;
+  }};
+  const draw=(name,width=150)=>atlas.draw(target,name,width,()=>paints++);
+  assert.ok(draw('day 5th Ave')&&draw('day 5th Ave'));
+  assert.equal(paints,1);
+  assert.equal(draws,2);
+  assert.ok(draw('night 5th Ave'));
+  assert.equal(paints,2);
+  for(let i=0;i<200;i++)assert.ok(draw('street '+i));
+  assert.ok(images.reduce((n,image)=>n+4*image.width*image.height,0)<=2*1024*1024);
+  const before=paints;
+  assert.ok(draw('day 5th Ave'));
+  assert.equal(paints,before+1);
+  assert.equal(draw('oversize',900),false);
+  assert.equal(draw('tall',Infinity),false);
+  atlas.clear();
+  assert.ok(images.every(image=>image.width===0));
+  assert.ok(draw('another city'));
+  atlas.clear();
+  assert.equal(atlas.draw({canvas:{ownerDocument:{createElement:()=>({getContext:()=>null})}}},
+    'no surface',120,()=>assert.fail()),false);
+});

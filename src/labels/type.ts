@@ -20,12 +20,15 @@ export function street(text:string,city:string) {
   return short.replace(/\b(\d{1,3})\b(?= (?:St|Ave)\b)/g,ordinal);
 }
 
+export function roadStart(rank:number) {
+  return rank>=178?13.45:rank>=150?14.74:15.61;
+}
+
 /** Type grows with the apparent zoom at its anchor, including depth at
  * high pitch. No threshold switches the point size or the font weight. */
 export function roadType(rank:number,zoom:number) {
   const major=rank>=150;
-  const wide=rank>=178;
-  const start=wide?13.45:major?14.74:15.61;
+  const start=roadStart(rank);
   const size=mix(major?11.5:11,major?17.4:16.5,ramp(13.8,20.2,zoom));
   return {size,opacity:ramp(start,start+1.02,zoom),repeat:mix(485,320,ramp(14,18,zoom))};
 }
