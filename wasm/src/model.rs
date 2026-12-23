@@ -122,7 +122,7 @@ pub fn decode<'a>(arena: &'a Arena, state: &'a State, origin: Vec3, input: &[u8]
         }
         let [p, q, t] = corners;
         m.drape = flat;
-        m.face(p, q, t, s & !128);
+        m.face(p, q, t, s);
         m.drape = false;
         if m.broken { return None; }
     }
