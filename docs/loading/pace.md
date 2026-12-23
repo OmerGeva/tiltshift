@@ -5,7 +5,7 @@ The loader has two ways to behave during a gesture, and picks one from the downl
 - **On a slow link** it keeps the wire for what is under the fingers. See the [Central Park checks](park.md).
 - **On a quick link** it requests everything the view needs while the map is still moving.
 
-[pace.ts](../../src/tiles/pace.ts) holds the number of transfers that can share the link. A tile of at least 12 kB that arrives on time adds one, up to eight. A tile that is late, or given up on, halves it, down to two. Files from the browser cache do not count. Six or more counts as quick. "On time" is 120 ms plus the size at about 1.6 Mbps, so a 1.5 Mbps connection with 150 ms of latency never qualifies. The city overview gives an early estimate where the browser exposes resource timing.
+[pace.ts](../../src/tiles/pace.ts) holds the number of transfers that can share the link. A tile of at least 12 kB that arrives on time adds one, up to eight. Past that, each one within 80 ms plus its size at 3.2 Mbps adds two, up to 24, and any other takes two away again, down to eight. A tile that is late, or given up on, halves it, down to two. Files from the browser cache do not count. Six or more counts as quick. "On time" is 120 ms plus the size at about 1.6 Mbps, so a 1.5 Mbps connection with 150 ms of latency never qualifies. The city overview gives an early estimate where the browser exposes resource timing.
 
 ## Ahead of a pan
 
