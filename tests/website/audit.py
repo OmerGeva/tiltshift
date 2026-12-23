@@ -10,7 +10,7 @@ the same. A different kind of computer can round a few coordinates differently.
 """
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -93,19 +93,69 @@ def live(models, cities):
     where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins))
     rows = get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where)
     grants = {}
+    sys.path.insert(0, str(ROOT/"compiler"))
+    from dc_sources import SURVEYS
 
     def ask(item):
         city, key, d = item
+        if city == "washington-dc" and d["terms"] == "CC-BY-4.0":
+            layer = SURVEYS[key]
+            if d["url"] != layer.url or d.get("credit") != layer.credit:
+                raise ValueError("Unreviewed District citation for "+key)
+            layer.check_metadata(get(layer.metadata))
+            return city+"/"+key, "CC-BY-4.0"
         if "data.sf.gov" in d["url"]:
             return city+"/"+key, get(d["termsUrl"]).get("licenseId")
         if "data.boston.gov" in d["url"]:
             return city+"/"+key, get(d["termsUrl"])["result"].get("license_id")
         # NYC tables name no license of their own. The portal's FAQ governs them.
         return city+"/"+key, get(d["metadata"]).get("provenance")
-    jobs = [(c, k, d) for c, sets in cities.items() for k, d in sets.items() if d.get("metadata") or "api/3" in d["termsUrl"]]
+    jobs = [(c, k, d) for c, sets in cities.items() for k, d in sets.items() if d.get("metadata")
+            or "api/3" in d["termsUrl"] or d["terms"] == "CC-BY-4.0"]
     with ThreadPoolExecutor(4) as pool:
         grants = dict(pool.map(ask, jobs))
     return dict(date=date.today().isoformat(), cited=len(bins), buildings={r["bin"]: r for r in rows}, grants=grants)
+
+
+def credit_bundle(model):
+    """Keep the model and the required survey credits together on download."""
+    credits = {s["dataset"]: s for s in model["sources"] if s.get("terms") == "CC-BY-4.0"}
+    if not credits:
+        return
+    city, name = model["id"].split("/")
+    if not model["rebuilt"] or not model["onDisk"] or not model["recipeMatches"] or model["otherInputs"]:
+        raise ValueError("Unverified model "+model["id"])
+    root = ROOT/"tiles"/city
+    path = ROOT/"site/home/license/downloads"/city/(name+".zip")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        model["name"], "",
+        "The MIT license covers Tiltshift’s rights in the original model work.",
+        "It does not grant rights in third-party designs, artwork or trademarks.",
+        "Keep LICENSE and these credits with copies. Indicate any changes you make.",
+        "Tiltshift used the public survey records in source.json to build simplified geometry.",
+        "The data providers do not endorse this model.", "",
+    ]
+    public = {s["dataset"] for s in model["sources"] if s.get("terms") == "US-Public-Domain"}
+    if "usgs-dem" in public:
+        lines.extend(["Data available from U.S. Geological Survey, National Geospatial Program.", ""])
+    if "tiger" in public:
+        lines.extend(["Regional data from the U.S. Census Bureau, TIGER/Line 2025.", ""])
+    for source in credits.values():
+        lines.extend([source["credit"], source["url"], source["termsUrl"], ""])
+    # Use fixed metadata so checking the same release keeps the same archive.
+    with zipfile.ZipFile(path, "w") as archive:
+        def put(filename, data):
+            archive.writestr(zipfile.ZipInfo(filename), data)
+        for file, checksum in model["files"].items():
+            if file not in (f"landmarks/{name}.bkm", f"landmarks/{name}-small.bkm") or sha(root/file) != checksum:
+                raise ValueError("Unexpected file for "+model["id"])
+            put(Path(file).name, (root/file).read_bytes())
+        put("source.json", (root/"landmarks"/name/"source.json").read_bytes())
+        put("LICENSE", (ROOT/"LICENSE").read_bytes())
+        put("CREDITS.txt", "\n".join(lines).encode())
+    model["bundle"] = dict(file="/"+path.relative_to(ROOT/"site").as_posix(),
+                           bytes=path.stat().st_size, sha256=sha(path))
 
 
 def main():
@@ -117,6 +167,8 @@ def main():
     cities = {p.parent.name: json.loads(p.read_text())["datasets"] for p in sorted((ROOT/"cities").glob("*/source.json"))}
     doc = dict(date=date.today().isoformat(), models=models, cities=cities,
                live=live(models, cities) if "--live" in sys.argv else old.get("live"))
+    for entry in models:
+        credit_bundle(entry)
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False)+"\n")
     for k in ("rebuilt", "onDisk", "recipeMatches"):
         print(k, sum(m[k] for m in models), "of", len(models), [m["id"] for m in models if not m[k]])

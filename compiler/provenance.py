@@ -96,7 +96,15 @@ def register(city):
             text(item,'name')
             text(item,'use',8)
             parsed = url(item)
-            grant = GRANTS.get(text(item,'terms'),{}).get(parsed.hostname)
+            if text(item, "terms") == "CC-BY-4.0":
+                from dc_sources import LICENSE, SURVEYS
+                layer = SURVEYS.get(key)
+                require(city.name == "washington-dc" and layer and item["url"] == layer.url,
+                        f"Unreviewed District layer {key}")
+                require(item.get("credit") == layer.credit, f"Missing District credit for {key}")
+                grant = LICENSE
+            else:
+                grant = GRANTS.get(item["terms"], {}).get(parsed.hostname)
             require(grant, f"Unreviewed grant or publisher for {key}")
             if parsed.hostname in ('data.boston.gov','data.sf.gov'):
                 grant += parsed.path.rsplit('/',1)[1]
@@ -113,8 +121,11 @@ def register(city):
 
 def data_source(datasets, key, record, use):
     require(isinstance(key,str) and key in datasets, f"Unknown dataset {key}")
-    return dict(kind='data',dataset=key,record=record,use=use,
-                **{k:datasets[key][k] for k in ('url','terms','termsUrl')})
+    fields = ("url", "terms", "termsUrl")
+    if datasets[key]["terms"] == "CC-BY-4.0":
+        fields += ("credit",)
+    return dict(kind="data", dataset=key, record=record, use=use,
+                **{k: datasets[key][k] for k in fields})
 
 
 def validate(doc, name, datasets):

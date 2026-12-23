@@ -1,4 +1,4 @@
-"""Official geographic layers for the three example packs.
+"""Official geographic layers for the example packs.
 
 Download just the selected columns. The state structures file is large so
 we clip it with a bounding box in the Massachusetts state plane.
@@ -8,6 +8,7 @@ COUNTIES = {
     "nyc":"36005 36047 36061 36081 36085 36119 36059 34003 34017 34013 34039 34031 34023 34025",
     "bos":"25025 25021 25017 25009",
     "sf":"06075 06041 06001 06081 06013",
+    "dc":"51013",  # Arlington roads continue the District’s Potomac crossings.
 }
 
 def tiger(code,theme):

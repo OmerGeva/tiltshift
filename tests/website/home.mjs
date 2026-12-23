@@ -59,6 +59,12 @@ await session(async(browser,origin)=>{
     assert.equal(await page.textContent('#city'),'San Francisco');
     await page.waitForTimeout(3200);
     await shot('7-west');
+    await page.click('#next');
+    assert.equal(await page.textContent('#city'),'Washington, DC');
+    assert.equal(await page.textContent('#place'),'United States Capitol');
+    await page.waitForTimeout(3000);
+    await shot('7-dc');
+    await page.click('#prev');
     await page.click('#prev');
     await page.waitForTimeout(3000);
     assert.equal(await page.textContent('#city'),'Boston');

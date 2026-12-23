@@ -4,7 +4,7 @@ The compiler reads the following public sources. The [credits and terms](../NOTI
 
 ## Model records
 
-Each city has a machine-readable register with links to the publisher, permission evidence, uses and SHA-256 fingerprints of the retained inputs. Open [New York](../cities/new-york/source.json), [Boston](../cities/boston/source.json) or [San Francisco](../cities/san-francisco/source.json). Table fingerprints identify the filtered exports used in this build. Where a compiler streams selected point returns the fingerprint covers the index or metadata indicated by its file name. It does not cover every remote point.
+Each city has a machine-readable register with links to the publisher, permission evidence, uses and SHA-256 fingerprints of the retained inputs. Open [New York](../cities/new-york/source.json), [Boston](../cities/boston/source.json), [San Francisco](../cities/san-francisco/source.json) or [Washington, DC](../cities/washington-dc/source.json). Table fingerprints identify the filtered exports used in this build. Where a compiler streams selected point returns the fingerprint covers the index or metadata indicated by its file name. It does not cover every remote point.
 
 Each named model has `cities/CITY/landmarks/ID/source.json`. A record distinguishes geographic data from factual checks and original design. The companion `tiles/CITY/landmarks/ID/source.json` binds those details to the recipe and both available levels of detail. A hash confirms a match to recorded bytes. Check the cited publisher terms separately. The map loads no source records while rendering.
 
@@ -97,6 +97,40 @@ The deep check decodes all building commands and validates every archive entry. 
 | water | [xgse-mjer](https://data.sf.gov/d/xgse-mjer) |
 | row | [h8n7-e4ns](https://data.sf.gov/d/h8n7-e4ns) |
 
+## Washington, DC
+
+The [District register](../cities/washington-dc/source.json) lists the 19 [Open Data DC](https://opendata.dc.gov/) layers, their publishers, the fields and selections used, and the fingerprints of the reviewed inputs. Each District record carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Keep the credits in the map, the register and the individual source records. The original recipes and code are MIT. The District data retains its own terms.
+
+This pack covers a 16.384 by 14.336 km frame around central Washington. Building coverage stops at the District survey. The Census edges and landmarks add context in Arlington at the west ends of the crossings. Two USGS 3DEP tiles supply the 32 m terrain grid. The [layer definitions](../compiler/dc_sources.py) identify the exact Open Data DC items and ArcGIS layers.
+
+* **Buildings.** The compiler checks the feature class and capture date when joining the 2023 roof polygons to the 2024 summary table by `OBJECTID` and `OID_ORIG`. It uses the normalized median height when available. Only attributes are requested from the 3D service. The illustrated landmarks replace selected background buildings. Each replacement cites a full-detail tile and command number.
+* **Streets and water.** Road polygons, walkways, functional classes, bridge entrances, rail and waterbodies supply the street and shoreline detail. Continuous dock outlines are closed at the landward end. Incomplete and self-crossing fragments are excluded.
+* **Grounds and trees.** Park and federal reservation polygons, Capitol grounds, recreation fields and ten selected estate and campus parcels provide ground cover. The forest layer uses spaced peaks from the 2022 tree survey, with separate municipal street tree records. Extra plantings in the landmark recipes are illustrative.
+* **Landmarks.** The landmarks include visitor attractions, civic architecture, historic sites, parks, venues and bridges. Some campuses are represented by one building. Heights, ornament, plantings and lighting vary in precision. The scene combines several survey years.
+
+### Build the District pack locally
+
+Use the repository's Python 3.13 environment with [cartography dependencies](../compiler/requirements.txt). Start with the other packs and catalog in `tiles/` for a full local source check. The first fetch needs several GB of cache space. It reuses files in the raw cache. The prepare step checks the fingerprints before indexing. If an upstream file changes, compare the new survey and terms to the reviewed inputs before updating the register. The separate `python compiler/washington.py register` command replaces the register after a source review.
+
+```sh
+python compiler/washington.py fetch
+python compiler/washington.py prepare
+python compiler/pack.py washington-dc --jobs 3
+python compiler/atlas.py washington-dc
+python compiler/counts.py washington-dc
+python compiler/optimize.py washington-dc --jobs 3
+python compiler/bounds.py washington-dc
+python compiler/records.py washington-dc --jobs 3
+python compiler/records.py washington-dc --verify
+npm run model -- sources
+python compiler/landmarks.py washington-dc
+python compiler/washington.py catalog
+npm run model -- sources --release
+CITIES=washington-dc npm run test:tiles
+```
+
+For a model-only change with the pack already in place, use the [object workflow](objects.md). For example, `npm run model -- shots washington-dc us-capitol` renders four angles and lighting conditions. `npm run model -- preview washington-dc us-capitol` serves a temporary interactive preview on loopback.
+
 ## Analyze Boston
 
 [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/).
@@ -113,6 +147,7 @@ The deep check decodes all building commands and validates every archive entry. 
 * NYC · 36005 36047 36061 36081 36085 36119 36059 34003 34017 34013 34039 34031 34023 34025
 * BOS · 25025 25021 25017 25009
 * SF · 06075 06041 06001 06081 06013
+* DC · 51013 (Arlington County approaches, edges and state landmarks)
 
 ## World at low zoom
 

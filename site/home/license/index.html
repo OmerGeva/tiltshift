@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Buildings and licenses · Tiltshift</title>
-<meta name="description" content="Browse every Tiltshift building. All of them are MIT licensed and ready for commercial use.">
+<meta name="description" content="Browse Tiltshift models, see how they were made and find the licenses and source credits for each one.">
 <meta name="theme-color" content="#f4f1ed">
 <link rel="icon" href="/mark.svg">
 <script>
@@ -22,6 +22,7 @@
 <header class="bar">
   <a class="brand" href="/">Tiltshift</a>
   <nav aria-label="Main">
+    <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/" aria-current="page">Buildings</a>
     <a href="https://github.com/tiltshift-maps/tiltshift">GitHub</a>
   </nav>
@@ -33,8 +34,8 @@
 
 <main id="content">
 <section class="top">
-  <h1>Every building is yours to use</h1>
-  <p class="lead">Put them in your app, your game or your client’s website. Every Tiltshift building is MIT licensed, free for commercial use and made from public records.</p>
+  <h1>Building models and licenses</h1>
+  <p class="lead">The MIT license covers Tiltshift’s original work, including commercial use. Open a model to see its data sources, credits and terms.</p>
 </section>
 
 <section class="desk" id="desk">
@@ -52,7 +53,7 @@
   <div id="software" hidden>
     <table><thead><tr><th>Component</th><th>License</th><th>Commercial use</th><th>What you need to do</th></tr></thead><tbody>
     <tr><th scope="row">Tiltshift code and tools</th><td data-label="License"><a href="https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice</td></tr>
-    <tr><th scope="row">Tiltshift building models</th><td data-label="License"><a href="https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice</td></tr>
+    <tr><th scope="row">Original Tiltshift model work</th><td data-label="License"><a href="https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE">MIT</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep the MIT notice and any data credits</td></tr>
     <tr><th scope="row">Earcut, shape drawing</th><td data-label="License"><a href="https://github.com/mapbox/earcut/blob/main/LICENSE">ISC</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Included in the Tiltshift file</td></tr>
     <tr><th scope="row">MapLibre GL JS, for world maps</th><td data-label="License"><a href="/maplibre-license.txt">BSD 3-Clause</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep its notice</td></tr>
     <tr><th scope="row">Geist, website font</th><td data-label="License"><a href="/home/font/OFL.txt">SIL Open Font License</a></td><td data-label="Commercial use">Yes</td><td data-label="To do">Keep its license. Don’t sell the font on its own</td></tr>
@@ -67,11 +68,11 @@
 <section class="answers" aria-labelledby="answers-title">
   <h2 id="answers-title">Using Tiltshift at work</h2>
   <dl>
-    <div><dt>Can I use it in a paid product?</dt><dd>Yes. There are no fees, seats or usage limits.</dd></div>
-    <div><dt>Can I change the buildings?</dt><dd>Yes. Edit them, combine them with your own work and sell the result.</dd></div>
-    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible.</dd></div>
+    <div><dt>Can I use it in a paid product?</dt><dd>Yes. The MIT license permits commercial use of Tiltshift’s work. Each dataset keeps its own terms.</dd></div>
+    <div><dt>Can I change the buildings?</dt><dd>You can edit and redistribute Tiltshift’s work under the MIT license. Check any separate rights in the building design, artwork or trademarks for your intended use.</dd></div>
+    <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible. For Washington, DC, keep the survey credits included in the download and note any changes.</dd></div>
     <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies that publish it for anyone to use. The data stays under each agency’s own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
-    <div><dt>How do you use photos?</dt><dd>For research. We look at public photos to learn things like the number of floors, the materials and the colors, then draw our own simplified version. The models contain no photos, and our modeling rules don’t allow tracing them or using them as textures. Open any building to see the pages we checked.</dd></div>
+    <div><dt>How do you use photos?</dt><dd>Photos help us check facts such as floor counts, materials and colors. We build simplified geometry without tracing photos or using them as textures. The Washington, DC models were made with AI assistance. Each model lists its sources.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>
   <details class="mit"><summary>Read the MIT License</summary><pre>MIT License
@@ -95,19 +96,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
-  <p class="fine">General information, not legal advice.</p>
+  <p class="fine">This page explains Tiltshift’s licenses. It does not provide legal advice.</p>
 </section>
 </main>
 <dialog id="sheet" aria-labelledby="sheet-name"><div id="record"></div></dialog>
 <footer>
   <a class="brand" href="/">Tiltshift</a>
   <nav aria-label="Footer">
+    <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/">Buildings</a>
     <a href="/home/license/?view=data">Data sources</a>
     <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/docs/objects.md">Modeling guide</a>
     <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
   </nav>
-  <p><a href="/home/license/">MIT licensed</a>. Not for surveying or safety decisions. Globe made with Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston and DataSF.</p>
+  <p><a href="/home/license/">Licenses and credits</a>. Not for surveying or safety decisions. Globe made with Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston and DataSF. Adapted from <a href="https://opendata.dc.gov/">Open Data DC</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </footer>
 <div id="said" class="sr" aria-live="polite"></div>
 <script type="module" src="/home/license/license.js"></script>

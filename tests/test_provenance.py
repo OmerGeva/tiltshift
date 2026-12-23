@@ -164,3 +164,33 @@ class SourceTests(unittest.TestCase):
             provenance(self.folder)
         self.save(self.record|dict(sources=[self.record['sources'][0],ref]))
         provenance(self.folder)
+
+    def test_district_grant_is_specific_to_the_reviewed_layer(self):
+        from dc_sources import SURVEYS, LICENSE
+        from provenance import validate
+        layer = SURVEYS["dc-places"]
+        row = dict(self.entry, name=layer.name, url=layer.url, terms="CC-BY-4.0",
+                   termsUrl=LICENSE, credit=layer.credit)
+        def save(path, key, entry):
+            doc = dict(version=1, city=path.name, checked="2026-12-23", datasets={key:entry},
+                       scope="Reviewed geographic inputs for the District")
+            path.mkdir(exist_ok=True)
+            (path/"source.json").write_text(json.dumps(doc))
+            return register(path)
+
+        dc = self.city.parent/"washington-dc"
+        table = save(dc, "dc-places", row)
+        item = data_source(table, "dc-places", "OBJECTID 542", "Location check")
+        self.assertEqual(item["credit"], layer.credit)
+        validate(dict(self.record, sources=[item]), self.record["id"], table)
+        item.pop("credit")
+        with self.assertRaisesRegex(ValueError, "rights must match"):
+            validate(dict(self.record, sources=[item]), self.record["id"], table)
+        for path, key, change in [
+                (self.city, "dc-places", {}),
+                (dc, "dc-unknown", {}),
+                (dc, "dc-places", {"url":SURVEYS["dc-footprints"].url}),
+                (dc, "dc-places", {"credit":"ArcGIS"}),
+                (dc, "dc-places", {"termsUrl":layer.url})]:
+            with self.subTest(key=key, change=change), self.assertRaises(ValueError):
+                save(path, key, row | change)
