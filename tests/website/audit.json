@@ -8831,8 +8831,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/101-park-avenue",
    "audited": "2026-12-23",
+   "id": "new-york/101-park-avenue",
    "name": "101 Park Avenue",
    "description": "Original model of the angled office tower and Park Avenue plaza. Roof outlines and heights simplified from NYC survey tiers and aligned with the footprint. Estimated facade divisions, glass tones, entrance and stair proportions, planting, lighting and rooftop equipment. References used only for visual facts.",
    "checked": "2026-12-23",
@@ -11049,8 +11049,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/3eleven",
    "audited": "2026-12-23",
+   "id": "new-york/3eleven",
    "name": "3ELEVEN",
    "description": "Original MIT geometry. NYC OTI footprint simplified to street axes, with NYC Planning PLUTO floor count. Survey roof at 194.2 m treated as occupied roof. Screen above it is an estimate allowing for the higher reported overall height. Wing depths, setbacks, bay spacing, pool deck, mechanical equipment and apartment lights are illustrative. References used for facts only.",
    "checked": "2026-12-23",
@@ -15869,8 +15869,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/international-building",
    "audited": "2026-12-23",
+   "id": "new-york/international-building",
    "name": "International Building",
    "description": "Original model of 630 Fifth Avenue including Palazzo d’Italia and International Building North, based on NYC OTI footprint and 3-D Building Model and DCP PLUTO lot data. Rounded survey outlines and setbacks, 156.4 m main roof. Bay spacing, 41-story floor divisions, plantings, mechanical equipment, finishes and light patterns are illustrative. Sculptures, reliefs and lettering omitted.",
    "checked": "2026-12-23",
@@ -20324,6 +20324,59 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/the-met",
+   "audited": "2026-12-23",
+   "name": "The Metropolitan Museum of Art",
+   "description": "Original miniature of The Met Fifth Avenue. Rotated and simplified the NYC footprint including the park projection and end pavilions, using the reported roof height for the main block. Wing heights, galleries, glazing, terrace levels, planting and lighting are artistic estimates. The campus spans 307 metres. Repeated skylights, portico relief and fountain courts add detail beyond the usual single-building size budget.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 120474, BIN 1083810 (tile 3/4_8 building 59)",
+     "use": "Site, orientation, perimeter and 87.77 ft roof datum.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press-releases/the-great-hall-of-the-metropolitan-museum-of-art-2010-general-information",
+     "use": "Limestone and three arches flanked by paired columns."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/press",
+     "use": "Facade photograph for the steps and twin fountain arrangement."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.metmuseum.org/zh/perspectives/opening-of-the-mets-new-david-h-koch-plaza",
+     "use": "Granite, tree allees and shaded seating."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250422/1000-Fifth-Avenue-and-Central-Park.pdf#page=104",
+     "use": "Presence of roof lights, terraces and varied roof volumes only."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/the-met/model.py",
+   "recipeSha256": "6a64a44de1e05dc0539afd71fca7c9ca3fccee55e210db6ae358b8e7dce651d9",
+   "files": {
+    "landmarks/the-met.bkm": "1dca6f79aa26abc5eaf5d5bfe295cdc8fef71a7df479c520e7de581af233105d",
+    "landmarks/the-met-small.bkm": "13df70290e67a036fb48682fe421747afb1c4edd79481bb0c956c88a51731529"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/the-paxton",
    "name": "The Paxton",
@@ -20551,8 +20604,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/three-bryant-park",
    "audited": "2026-12-23",
+   "id": "new-york/three-bryant-park",
    "name": "Salesforce Tower (Three Bryant Park)",
    "description": "Original model of Three Bryant Park and The Cubes. NYC Open Data defines both footprints, facade orientation and tower roof at 191.1 m. Both survey records have the same height. The western record is a separate retail annex, reconstructed at about 26 m using the engineer’s published description. Estimated crown, roof equipment, glass grid, mechanical band, lobby, retail offsets, plantings and illumination. No artwork or signage reproduced.",
    "checked": "2026-12-23",
@@ -20660,8 +20713,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/thurgood-marshall-courthouse",
    "audited": "2026-12-23",
+   "id": "new-york/thurgood-marshall-courthouse",
    "name": "Thurgood Marshall United States Courthouse",
    "description": "Original geometry. Simplified NYC footprint with three light courts, rounded back and projecting portico. Survey roof faces inform the shaft and shoulder. The GSA 590 ft height includes the finial. Roof slope, intermediate levels, bay rhythm, steps, column profiles and illumination are estimates.",
    "checked": "2026-12-23",
@@ -35815,7 +35868,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 212,
+  "cited": 213,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36200,6 +36253,11 @@
     "bin": "1083346",
     "construction_year": "1973",
     "height_roof": "711"
+   },
+   "1083810": {
+    "bin": "1083810",
+    "name": "The Metropolitan Museum",
+    "height_roof": "87.77"
    },
    "1083837": {
     "bin": "1083837",
