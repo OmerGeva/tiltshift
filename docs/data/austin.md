@@ -22,7 +22,10 @@ The register restricts the grant to those particular datasets and URLs.
 - The second planimetry layer supplies paths, courts, large pools, airfield
   pavement and docks. Central districts have additional sidewalk, roadbed and
   parking detail. For a few landmarks, individual surface records identify
-  open-sided structures missing from the building table. Austin Technology
+  open-sided structures missing from the building table. The circuit asphalt
+  joins court IDs 453154, 514670, 532050, 553197 and 736439 to deck IDs
+  524731, 695031, 579121, 689724 and 681503. White edge lines, the green
+  infield and the 15 m verge are illustrative. Austin Technology
   Services address points help identify sites. A street address may fall at
   an entry or inside a much larger property.
 - Austin Parks and Recreation supplies park boundaries. Austin Climate Action
@@ -32,6 +35,12 @@ The register restricts the grant to those particular datasets and URLs.
   Travis County, plus area landmarks for Texas. Only the airport, state
   grounds and campus selections contribute additional green areas. Street
   widths and crossing levels are estimates. No sea-level plane is drawn.
+  At four reaches of the Colorado River (HYDROID 110486153696), the
+  [bank pass](../../compiler/austin_banks.py) compares two-metre cells of
+  USGS classified ground and water against the Census outline. Only nearby
+  patches connected to the existing shoreline are used. The water surface
+  follows the relief grid. Banks, lake levels and the channel below the dam
+  are estimates, especially in the gaps between survey returns.
 - U.S. Geological Survey 3DEP terrain is sampled at 32 m. Named models use
   selected 2017 TX Central B1 survey sheets where indicated in their own
   records. The same sheets supply high-vegetation maxima missing from the
@@ -72,7 +81,7 @@ npm run model -- sources --release
 
 The fetcher pages the municipal exports in fixed windows, deduplicates building
 features by OBJECTID during indexing, and checks the USGS file list. The canopy
-stage downloads the selected compressed point clouds on demand and verifies
+and bank stages download the selected compressed point clouds on demand and verify
 their individual fingerprints. The catalog step replaces only the Austin entry.
 For recipe-only edits, use the object workflow in [the model guide](../objects.md).
 Keep generated tiles, point clouds and screenshot caches out of the source tree's

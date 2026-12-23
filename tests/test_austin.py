@@ -51,6 +51,41 @@ class Austin(unittest.TestCase):
         data[:, 3] = 2
         self.assertEqual(list(undergrowth(Cloud(data, 0, 0), [], [])), [])
 
+    def test_river_refinement_needs_observations(self):
+        import numpy as np
+        import shapely as sh
+        from austin_banks import refine
+
+        bounds = 0,0,240,200
+        channel = sh.box(-20,60,260,140)
+        layers = np.zeros((2,100,120),dtype=bool)
+        # A missing swath in the centre must never erase a span of river.
+        layers[0, :39, 11:46] = True
+        self.assertTrue(refine(channel,bounds,layers).equals(channel))
+        layers[1, 39:82, 11:46] = True
+        layers[1, 1:10, 91:114] = True
+        fixed = refine(channel,bounds,layers)
+        self.assertTrue(fixed.is_valid)
+        self.assertFalse(fixed.contains(sh.Point(55,66)))
+        self.assertTrue(fixed.contains(sh.Point(55,150)))
+        self.assertTrue(fixed.contains(sh.Point(140,79)))
+        self.assertFalse(fixed.contains(sh.Point(205,12)))
+
+    def test_joined_circuit_has_white_edge_and_infield(self):
+        import shapely as sh
+        from austin import circuit_ground
+
+        track = sh.box(0,0,320,140).difference(sh.box(24,24,296,116))
+        seam = sh.box(149,-1,162,25)
+        ground = list(circuit_ground([track.difference(seam),track.intersection(seam)]))
+        asphalt = sh.union_all([p for k,p in ground if k=='curb'])
+        line = sh.union_all([p for k,p in ground if k=='paint'])
+        grass = sh.union_all([p for k,p in ground if k=='lawn'])
+        self.assertTrue(asphalt.contains(sh.Point(152,12)))
+        self.assertTrue(grass.contains(sh.Point(152,70)))
+        self.assertTrue(asphalt.covers(line))
+        self.assertLess(asphalt.intersection(grass).area, .1)
+
     def test_airport_apron_does_not_overlap_green_infield(self):
         import shapely as sh
         from austin import airport_lawns

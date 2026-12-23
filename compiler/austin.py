@@ -10,6 +10,7 @@ import re
 import shapely as sh
 from shapely.geometry import shape
 
+from austin_banks import RIVER, refine_river
 from austin_inputs import DIR, fetch
 from common import City, FOOT, OUTPUT, RAW, compact_json, place_links
 from provenance import digest, register, require
@@ -33,7 +34,7 @@ def verify_inputs(city):
     for group in register(city.path).values():
         for filename, expected in group['sha256'].items():
             if filename.startswith('laser/'):
-                # Optional sheets are checked before use in austin_canopy.
+                # The banks and canopy stages check each sheet before use.
                 continue
             path = RAW/filename
             require(path.is_file() and digest(path) == expected,
@@ -94,12 +95,38 @@ def airport_lawns(airports, runways):
             yield key, field.difference(paved)
 
 
+# The 2023 survey groups the circuit and the kart course with ball courts.
+# The four main segments stop at the surveyed deck boundaries.
+CIRCUIT = {453154, 514670, 532050, 553197, 736439}
+CIRCUIT_DECKS = {524731, 695031, 579121, 689724, 681503}
+
+
+def circuit_ground(surfaces):
+    """Join only the pavement in the surveyed footprint. Estimates, in metres."""
+    if not surfaces:
+        return
+    asphalt = sh.union_all(surfaces, grid_size=.03).buffer(.32).buffer(-.32).simplify(.18)
+    for p in parts(asphalt):
+        yield 'curb', p
+        yield 'paint', p.buffer(-.61).difference(p.buffer(-1.00))
+        # Fitted green infields and an illustrative verge. Leave service
+        # courts inside the small rings unfilled.
+        for ring in p.interiors:
+            interior = sh.Polygon(ring)
+            if interior.area > 10000:
+                yield 'lawn', interior
+    shoulder = sh.union_all([sh.Polygon(p.exterior) for p in parts(asphalt)])
+    yield 'lawn', shoulder.buffer(15, quad_segs=3).difference(shoulder)
+
+
 def ground(city):
     db = Index(city,'streets',write=True)
     # Inland hydrology, never the sea-level plane. Split long river reaches before tiling.
     frame = sh.box(*city.bounds)
     water = []
     for g, r in shape_file(city,tiger('48453','areawater')[1],['FULLNAME','HYDROID']):
+        if r['HYDROID']==RIVER:
+            g = refine_river(city,g)
         for part in parts(g):
             for piece in parts(part.intersection(frame)):
                 water.append(piece)
@@ -125,12 +152,18 @@ def ground(city):
 
     bridges=[]
     runways=[]
+    circuit=[]
     for key in ['surfaces','paths']:
         for r in records(key):
             a=r['properties']
             feature = a['FEATURE']
             p=project(city,shape(r['geometry']))
+            if feature=='Recreation Court/Ball Field' and a['OBJECTID'] in CIRCUIT:
+                circuit.append(p)
+                continue
             if feature=='Bridge':
+                if a['OBJECTID'] in CIRCUIT_DECKS:
+                    circuit.append(p)
                 bridges.append(p)
                 continue
             if feature == 'Airport Runway/Taxiway':
@@ -139,6 +172,8 @@ def ground(city):
                 if feature=='In Ground Pool' and p.area<95:
                     continue
                 area(db,SURFACES[feature],p,identifier=a['OBJECTID'],tol=.13)
+    for kind, shape_part in circuit_ground(circuit):
+        area(db,kind,shape_part,feature='circuit',tol=.06 if kind=='paint' else .18)
     for key, field in airport_lawns(airports, runways):
         area(db, 'lawn', field, identifier=key, tol=.18)
     decks=sh.STRtree(bridges)

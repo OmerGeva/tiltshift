@@ -104,7 +104,7 @@ def fetch():
 
 
 
-# Evidence for selected hand-built objects and vegetation. These sheets never supply a
+# Evidence for selected hand-built objects, river banks and vegetation. These sheets never supply a
 # building height or a coordinate for the citywide background extrusions.
 LAS_ROOT = ('https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/'
             'USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/')
