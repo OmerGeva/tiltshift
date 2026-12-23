@@ -60,13 +60,14 @@ def festoon(m,a,b,sag=.47,n=12,tint="ffe0a3"):
                 m.light(x,y,z-.15,3.1,tint,True)
 
 
-def pickets(m,wall,z,h,color,spacing=1.98,*,base=True):
+def pickets(m,wall,z,h,color,spacing=1.98,*,base=True,end=True):
     """Return rail, top rail and slim metal uprights."""
     wall.box(wall.length/2,z+h-.09,wall.length,.09,.105,color)
     if base:
         wall.box(wall.length/2,z+.18,wall.length,.064,.074,color)
     n=round(wall.length/spacing) if m.detail else 2
-    for j in range(max(n,1)+1):
+    # End shared runs with a single post at the junction.
+    for j in range(max(n,1)+int(end)):
         wall.box(j*wall.length/max(n,1),z,.084,.084,h,color)
 
 
@@ -100,7 +101,7 @@ def build(m):
         m.cap([(4,-9),(11,-14),(27,-15),(28,11),(4,11)],.25,setts("b8996e"))
     m.box(6.31,-8.74,-3.42,13.32,6.72,5.06,timber,top="d19b67")
     pickets(m,m.wall((12.97,-5.34),(-.28,-5.34)),1.64,1.17,iron)
-    pickets(m,m.wall((12.97,-12.07),(12.97,-5.34)),1.64,1.17,iron)
+    pickets(m,m.wall((12.97,-12.07),(12.97,-5.34)),1.64,1.17,iron,end=False)
     for j in range(11):
         m.box(8.97,-1.29-.37*j,-1.95,2,.41,1.12+.24*j,timber,top="ba8256")
     # The canopy swings diagonally into the corner at the south end.
