@@ -201,11 +201,19 @@ async function start(){
   const layer=map.tiltshift
   scene=layer
   map.once('remove',controls.remove)
+  // City credits can wrap onto several lines. Keep the selector above them.
+  const creditSize=new ResizeObserver(([entry])=>{
+    document.documentElement.style.setProperty('--credit-height',entry.target.offsetHeight+'px')
+    controls.refresh()
+  })
+  map.once('remove',()=>creditSize.disconnect())
   let credits,privateView=false
   function credit(region){
+    creditSize.disconnect()
     if(credits)map.removeControl(credits)
     credits=new library.AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
     map.addControl(credits)
+    creditSize.observe($('map').querySelector('.maplibregl-ctrl-attrib'))
     controls.refresh()
   }
   credit(region)
