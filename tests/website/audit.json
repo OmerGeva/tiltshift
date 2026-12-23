@@ -15754,8 +15754,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/high-line",
    "audited": "2026-12-23",
+   "id": "new-york/high-line",
    "name": "The High Line",
    "description": "Original elevated park from NYC Parks M360 and the NYC Planimetric Railroad Line. Simplified and joined survey sections in a rotated local grid. Widths between boundaries, deck elevation and descent, steel bents, retained rails, planting, furniture, overlook and lighting are illustrative estimates. The continuous multi-kilometre deck, repeated support frames and gardens account for the larger mesh. Excludes the separate Moynihan Connector and public art.",
    "checked": "2026-12-23",
@@ -30477,10 +30477,10 @@
    }
   },
   {
-   "audited": "2026-12-23",
    "id": "washington-dc/lincoln-memorial",
+   "audited": "2026-12-23",
    "name": "Lincoln Memorial",
-   "description": "A Doric peristyle framing the open east chamber. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+   "description": "A Doric peristyle framing the open east chamber. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting. The stair landings follow the generalized relief. Flutes, wreaths, swags, roof seams, tripod urns and the seated figure are original, simplified interpretations. The figure is brought forward and the pedestal shortened for visibility at map pitch. Inscriptions omitted.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -30529,13 +30529,34 @@
      "url": "https://en.wikipedia.org/wiki/Lincoln_Memorial",
      "use": "Marble temple, thirty-six perimeter columns and seated 1922 Lincoln inside the central chamber.",
      "terms": "reference-only"
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-dem",
+     "record": "n39w078.tif, DC pack terrain grid along the east approach, 20–56 m east of the memorial center",
+     "use": "Fit the stair flights and intermediate landing to the existing relief.",
+     "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nps.gov/linc/learn/historyculture/exterior-features.htm",
+     "use": "Doric colonnade dimensions, two additional entrance columns, wreaths, garlands and pink Tennessee marble tripods.",
+     "terms": "reference-only"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nps.gov/linc/learn/historyculture/statue.htm",
+     "use": "Seated figure, draped chair, height and contrasting poses of the hands.",
+     "terms": "reference-only"
     }
    ],
    "recipe": "cities/washington-dc/landmarks/lincoln-memorial/model.py",
-   "recipeSha256": "b0a8633e733d7ba72c566be44a9f9eea72c1079dc0106f03ca136958c07f5dc6",
+   "recipeSha256": "2e57af6326e0cf47380d34d02a88d9433ffc9ce197a6a09c9d436b746e3de677",
    "files": {
-    "landmarks/lincoln-memorial.bkm": "1d05cf109424642b02e00ffb6c99eacd462fe99957b43ea00182cd44d18eaf2b",
-    "landmarks/lincoln-memorial-small.bkm": "0d98de932a5bcd913506d7fdbd14f416a4ebe43e2b2da59a28eccfee6e721233"
+    "landmarks/lincoln-memorial.bkm": "fbda85922f1eff30f934aac56d03dbbe7b407dd2045a30c88fe79177aca502e7",
+    "landmarks/lincoln-memorial-small.bkm": "e9b498a1daf24b53af518c57019bc2982758506def057fb743fa70732f9525b3"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -30543,8 +30564,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/lincoln-memorial.zip",
-    "bytes": 12310,
-    "sha256": "337589ec20c85707c3454d394d091adc62d64b11eb6e20e418fdf2c62e62153c"
+    "bytes": 20708,
+    "sha256": "4b20feddb9d1a27d9d5b94bb2870dc756e0163be48ae603d05e0b876390d20c4"
    }
   },
   {
@@ -32299,10 +32320,10 @@
    }
   },
   {
-   "audited": "2026-12-23",
    "id": "washington-dc/reflecting-pool",
+   "audited": "2026-12-23",
    "name": "Lincoln Memorial Reflecting Pool",
-   "description": "The Lincoln pool, east end recesses and granite coping. Site positions from District surveys. Vertical dimensions are illustrative. Water follows the local terrain surface to avoid a visible seam with the walks. Original interpretation with approximate details, colors and lighting.",
+   "description": "The Lincoln pool, east end recesses and granite coping. Site positions from District surveys. Vertical dimensions are illustrative. Water follows the local terrain surface to avoid a visible seam with the walks. Original interpretation with approximate details, colors and lighting. Shaded water margins, granite joints, lights, seating and their spacing are stylized at map scale.",
    "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
@@ -32344,10 +32365,10 @@
     }
    ],
    "recipe": "cities/washington-dc/landmarks/reflecting-pool/model.py",
-   "recipeSha256": "ac9963f26b500e86f8c20442f72618177200924074ac5012b10454b62d00289f",
+   "recipeSha256": "c1af3e592a541c107ef3e8578d5fec00de1905083afda78308e9d0dd805b7ccd",
    "files": {
-    "landmarks/reflecting-pool.bkm": "859efa3d730ed7ebc9774be157b442673ca60f3707b0d87dd265754a2398f2f9",
-    "landmarks/reflecting-pool-small.bkm": "fdb0ef7547a74ffffad69f6982d842c3308844dd3a02406c00ea63816234558e"
+    "landmarks/reflecting-pool.bkm": "5b2a6a609c34ee09b25947fce6baf4d6e3cea3fb68ffa3b5c7ab592e3e565666",
+    "landmarks/reflecting-pool-small.bkm": "359d7186e38c9797b0ee7b39bcc3d031ba575bae8efe6f27c243ca71e378791e"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32355,8 +32376,8 @@
    "otherInputs": [],
    "bundle": {
     "file": "/home/license/downloads/washington-dc/reflecting-pool.zip",
-    "bytes": 7995,
-    "sha256": "fec59fba9b684d221ae0589aec3a6f52d1122552ca1c896c4fdcd12b3ecf180f"
+    "bytes": 10069,
+    "sha256": "f97daa5de536311f2e0079c0362b26d78ffb1d57e0fcc5518034f341a16fe30f"
    }
   },
   {
