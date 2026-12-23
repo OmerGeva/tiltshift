@@ -1,10 +1,12 @@
 // Each row is a separate canvas so adding a name only changes a small
-// source bitmap. Eight rows at 2x resolution use at most 2 MiB of pixels.
-const width=1024,height=64,limit=8;
+// source bitmap. A row at 2x resolution uses 256 KiB of pixels.
+const width=1024,height=64;
 interface Row {ctx:CanvasRenderingContext2D; left:number; names:string[]}
 interface Print {image:HTMLCanvasElement; x:number; w:number}
 
 export class LabelAtlas {
+  /** Rows to fill before the oldest is reused. */
+  limit=8;
   private rows:Row[]=[];
   private cursor=0;
   private prints=new Map<string,Print>();
@@ -24,7 +26,7 @@ export class LabelAtlas {
       if(!Number.isFinite(w)||w>width)return false;
       let row=this.rows[this.cursor];
       if(row&&row.left+w>width){
-        this.cursor=(this.cursor+1)%limit;
+        this.cursor=(this.cursor+1)%this.limit;
         row=this.rows[this.cursor];
         if(row){
           for(const name of row.names)this.prints.delete(name);

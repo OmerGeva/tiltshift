@@ -11,7 +11,14 @@
 document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
 </script>
 <script type="module">
-import {createMap} from './map.js'
+import {startFiles} from './ui/startup.js'
+const q=new URLSearchParams(location.search)
+const view=q.get('view')?.split(',').map(Number)
+startFiles(view?undefined:q.get('city'),{view,place:q.get('place')})
+</script>
+<script type="module">
+import {createMap,loadCatalog} from './map.js'
+import {initialCatalog} from './ui/startup.js'
 import * as library from 'maplibre-gl'
 const params=new URLSearchParams(location.search)
 window.lib=library
@@ -22,7 +29,7 @@ if(params.has('view')){
   const [x,y,zoom,pitch=0,bearing=0,elevation=0]=params.get('view').split(',').map(Number)
   Object.assign(options,{center:[x,y],zoom,pitch,bearing,elevation})
 }
-const m=window.map=await createMap(options)
+const m=window.map=await createMap({...options,catalog:await initialCatalog(loadCatalog)})
 m.on('error',e=>console.error(e.error?.message||e))
 m.addControl(new library.NavigationControl({visualizePitch:true}))
 </script></html>

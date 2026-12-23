@@ -2,7 +2,7 @@ import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
 import {Ranges,clipPlanes} from '../gl/ranges';
 import {reflection} from '../gl/reflection';
-import {lightMatrix} from '../gl/light';
+import {lightMatrix,ShadowClock} from '../gl/light';
 import type {Batch,Engine,Frame,Output} from '../gl/scene';
 import {Mesh,UP,type Geometry} from '../mesh';
 import {compactView} from '../quality';
@@ -106,13 +106,13 @@ export class Renderer implements Engine {
   private ranges=new Ranges();
   private resolution:number;
   private light:Float32Array=new Float32Array(16);
-  private lastShadow='';
+  private shadowClock=new ShadowClock();
   private shadowSpan=256;
   private sun:Vec3=[-.517,.403,.755];
   private calls=0;
   private triangles=0;
   private settled?:{camera:Camera;time:number;night:number;azimuth:number;altitude:number;pages?:Uint8Array;ids:number[]};
-  get refining(){return this.history.active;}
+  get refining(){return this.history.active||this.shadowClock.late;}
   get sceneDepth(){return this.target?.depth;}
   get sceneLight(){return {sun:this.sun,matrix:this.light,shadow:this.shade};}
 
@@ -277,6 +277,7 @@ export class Renderer implements Engine {
     this.place(batches);
     const {main,mirror:reflected,sun}=this.views,pages=this.pages??this.empty;
     const useShadow=c.mpp<5&&night<1;
+    if(!useShadow)this.shadowClock.late=false;
     if(useShadow)this.shadows(encoder,sun,batches,c,[azimuth,altitude].join(':'),pose);
     if(this.target?.w!==w||this.target.h!==h){
       this.target?.destroy();this.bloom?.destroy();this.bloom=undefined;
@@ -327,7 +328,7 @@ export class Renderer implements Engine {
       this.bloom.render(encoder,target.color);
       this.calls+=5;
     }
-    this.settled={camera:c,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
+    if(!this.shadowClock.late)this.settled={camera:c,time:frame.time,night,azimuth,altitude,pages:cover,ids:batches.map(b=>b.id)};
     this.show(encoder,frame,target,output);
     return {drawCalls:this.calls,triangles:this.triangles};
   }
@@ -335,9 +336,7 @@ export class Renderer implements Engine {
     const width=Math.max(256,2**(Math.ceil(Math.log2(c.mpp*Math.max(c.width,c.height)*1.74)*2)/2));
     const grid=width/8;
     const pivot:Vec3=[Math.round(c.target[0]/grid)*grid,Math.round(c.target[1]/grid)*grid,Math.round(c.target[2]/grid)*grid];
-    const key=[angle,width,...pivot,+(c.mpp>.55),...batches.map(b=>b.id)].join(':')+pose;
-    if(key===this.lastShadow)return;
-    this.lastShadow=key;
+    if(!this.shadowClock.due([angle,width,...pivot,+(c.mpp>.55)].join(':')+pose,batches,c))return;
     const m=this.light=lightMatrix(pivot,this.sun,width,this.resolution),k=width*.5;
     this.shadowSpan=width;
     view.surface.set({transform:m,bounds:c.city.bounds,viewRight:[k*m[0],k*m[4],k*m[8]],viewUp:[k*m[1],k*m[5],k*m[9]]});

@@ -1,0 +1,34 @@
+/** Learns how much the connection can carry from the tiles that arrive.
+ * A slow link keeps the foreground to itself during a gesture. A quick one
+ * should fill the edge of the screen while the finger is still moving. */
+export class Pace {
+  /** Transfers that can share the link without holding each other up. */
+  window=3;
+  get roomy(){return this.window>=6;}
+  arrived(ms:number,bytes:number,url='') {
+    const entry=latest(url);
+    // The browser stops recording once its log is full. Without a record
+    // of this transfer, assume that an instant answer was a cached one.
+    if(entry&&entry.startTime>=performance.now()-ms-5?cached(entry):ms<20)return;
+    // One round trip and a share of about 1.6 Mbps per transfer.
+    const due=120+bytes/200;
+    if(ms>2*due)this.window=Math.max(2,this.window>>1);
+    // A tiny file says something about latency, and nothing about bandwidth.
+    else if(ms<=due&&bytes>=12000)this.window=Math.min(8,this.window+1);
+  }
+  /** A transfer was given up on because it took too long. */
+  stalled(){this.window=Math.max(2,this.window>>1);}
+  /** Start from the city's own files, if the browser will tell. */
+  seed(url:string) {
+    if(!globalThis.location)return;
+    const entry=latest(new URL(url,location.href).href);
+    if(!entry?.transferSize||cached(entry)||entry.encodedBodySize<30000)return;
+    // Three files share the link, so this is a low estimate.
+    if(entry.encodedBodySize/Math.max(1,entry.responseEnd-entry.responseStart)>400)this.window=6;
+  }
+}
+
+const latest=(url:string)=>performance.getEntriesByName(url).at(-1) as PerformanceResourceTiming|undefined;
+/** The body came from the browser's own cache, perhaps after a short
+ * check with the server. That says nothing about the link. */
+const cached=(entry?:PerformanceResourceTiming)=>!!entry&&entry.encodedBodySize>0&&entry.transferSize<entry.encodedBodySize;

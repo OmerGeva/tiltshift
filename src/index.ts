@@ -78,6 +78,7 @@ export class BoroughMap {
     this.surface.append(this.canvas,this.overlay,this.credit);
     this.ready=this.setCity(options.city??'new-york',options);
     this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
+    this.renderer.check();
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(node);

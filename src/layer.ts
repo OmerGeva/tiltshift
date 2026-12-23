@@ -449,17 +449,28 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
       if(s?.region!==this.region)this.enter(s?.region);
       this.cover(!!s?.full&&!!(this.request||this.stream||this.data));
     }
-    if(!this.data&&!this.stream)return;
+    if(!this.data&&!this.stream){this.warm(gl,map,host);return;}
     // The files of the city can arrive before its shaders are compiled.
     if(host&&!this.kit)return;
     if(!host)begin(gl);
     try {
       this.paint(gl,map,moving,host);
     } catch(error) {
-      this.release();this.cover(false);this.report(error as Error);
+      // A renderer whose shaders failed must not serve the next attempt.
+      this.release();this.renderer?.destroy();this.renderer=undefined;
+      this.cover(false);this.report(error as Error);
     } finally {
       if(!host)end(gl);
     }
+  }
+  private warmed?:AbortController;
+  /** Compile WebGL shaders while the city's own files are on the way. */
+  private warm(gl:GL,map:Host,host?:HostFrame) {
+    if(host||this.pass||!this.request||!this.region||this.warmed===this.request)return;
+    this.warmed=this.request;
+    begin(gl);
+    // A failure surfaces with the first frame that needs the renderer.
+    try{this.setup(gl,map,this.region);}catch{}finally{end(gl);}
   }
   /** The renderer and compositor for the graphics API of the host. */
   private setup(gl:GL,map:Host,region:Region) {
@@ -477,7 +488,9 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     if(this.data) {
       const {city,root,overview,bytes}=this.data;
       this.data=undefined;
-      const renderer=this.setup(gl,map,this.region!);
+      const renderer=this.pass&&this.renderer||this.setup(gl,map,this.region!);
+      if(renderer instanceof Renderer)renderer.check();
+      if(this.pass instanceof Composite)this.pass.check();
       this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
       this.stream.terrainBytes=bytes;
       this.dispatchEvent(new Event('region'));

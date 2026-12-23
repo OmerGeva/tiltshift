@@ -43,7 +43,7 @@
     "model": "node scripts/model.mjs",
     "work": "node scripts/work.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "npm run build && node --test tests/*.test.mjs tests/codec/*.test.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs tests/codec/*.test.mjs tests/loading/*.test.mjs",
     "test:browser": "node tests/refinement.mjs && node tests/retention.mjs && node tests/continuity.mjs",
     "test:mobile": "node tests/mobile.mjs",
     "wasm": "node scripts/wasm.mjs",
