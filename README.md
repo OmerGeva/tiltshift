@@ -1,26 +1,46 @@
 # Tiltshift
 
-A 3D map for the web. Start with a world map, then zoom into buildings, gardens and streets in New York, Boston and San Francisco. You can host the city files yourself.
+A 3D map for the web. Start with the world, then zoom into buildings, gardens and streets in New York, Boston and San Francisco.
 
-The built city files are not in Git. After cloning, run `npm run tiles` to download the release named in `tiles.json` (about 214 MB). The build and tests need it.
+## Try the Web SDK
+
+From this checkout, use Node.js 22.16 or later. The city files live outside Git. The second command downloads the release pinned in [tiles.json](tiles.json).
 
 ```sh
 npm ci
+npm run tiles
 npm start
 ```
 
-Open [the map](http://localhost:4827/map) or [try the drive](http://localhost:4827/navigation.html?play). To use the SDK, give the container a height, include MapLibre's CSS and serve the `tiles` folder. Or set `tiles` to a published release such as `https://tiles.tiltshiftmaps.com/p/ID/`, with the `id` from `tiles.json`.
+Open the [live examples](http://localhost:4827/#code), change a color or model and choose **Download HTML**. Open the saved file in a browser. The editable example comes first, followed by the bundled SDK, MapLibre and licenses. The file loads its city tiles online.
+
+**[Web SDK guide](docs/host/web-sdk.md)** · [Interactive reference](http://localhost:4827/home/sdk/) · [Explore the map](http://localhost:4827/map) · [Try the drive](http://localhost:4827/navigation.html?play)
+
+## Add it to your app
+
+[Install the package from this checkout](docs/host/web-sdk.md#install-the-package), give the container a height, and serve the tile directory at `/tiles/` or use the [hosted tile root](docs/host/web-sdk.md#serve-the-tiles).
+
+```html
+<div id="map" style="height: 480px"></div>
+```
 
 ```js
 import { createMap } from 'tiltshift'
-const map = await createMap({ container: 'map', place: 'flatiron', tiles: '/tiles/' })
-map.tiltshift.setTheme('night')
+import 'maplibre-gl/dist/maplibre-gl.css'
+
+const map = await createMap({
+  container: 'map',
+  place: 'flatiron',
+  tiles: '/tiles/',
+  world: false
+})
+
+map.tiltshift.popover('flatiron')
+map.tiltshift.inspectBuildings()
 ```
 
+Click a building to see its roof height. The result of `createMap` is a MapLibre map. Use `map.tiltshift` to [highlight buildings](docs/host/web-sdk.md#pick-and-highlight-buildings), [draw routes and neighborhoods](docs/host/web-sdk.md#draw-routes-and-neighborhoods) or [swap the navigation model](docs/host/web-sdk.md#change-the-navigation-model). Omit `world: false` to include the external world basemap.
+
 For a [draggable first view on slow links](docs/loading/instant.md), import `createMap` from `tiltshift/instant`. The explorer uses this entry.
-
-Serve `dist/mesh.bin` beside the SDK for the faster tile decoder. A strict CSP also needs `'wasm-unsafe-eval'` for it. The map works without either, though the browser may log an error.
-
-The result is a MapLibre map. The world style uses an external tile service by default. Set `world: false` for the included overview and city packs.
 
 [Camera and navigation](docs/host/camera.md) · [Labels](docs/labels/README.md) · [Work in parallel](docs/parallel.md) · [Make an object](docs/objects.md) · [Modeling skill](.agents/skills/tiltshift-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)
