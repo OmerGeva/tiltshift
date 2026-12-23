@@ -5,7 +5,7 @@ import math
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("TILTSHIFT_PROJECT", Path(__file__).resolve().parents[1])).resolve()
 CACHE = Path(os.environ.get("TILTSHIFT_CACHE", ROOT / ".cache"))
 RAW = CACHE / "raw"
 OUTPUT = Path(os.environ.get("TILTSHIFT_OUT", ROOT / "tiles"))

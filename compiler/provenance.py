@@ -112,6 +112,12 @@ def register(city):
                         f"Unreviewed District layer {key}")
                 require(item.get("credit") == layer.credit, f"Missing District credit for {key}")
                 grant = LICENSE
+            elif item["terms"] == "NJOGIS-2025":
+                require(city.name == "somerset" and key == "nj-ortho" and
+                        item["url"] == "https://njogis-imagery.s3-us-west-2.amazonaws.com/2025/cog/H8D9_SE.tif",
+                        "Unreviewed NJ imagery")
+                text(item, "credit", 24)
+                grant = "https://geoapps.nj.gov/njgin/documents/NJGIN_Disclaimer.pdf"
             elif item["terms"] == "Austin-Open-Data" and city.name == "austin" and item["url"] == AUSTIN_INPUTS.get(key):
                 grant = AUSTIN_TERMS
             else:
@@ -133,7 +139,7 @@ def register(city):
 def data_source(datasets, key, record, use):
     require(isinstance(key,str) and key in datasets, f"Unknown dataset {key}")
     fields = ("url", "terms", "termsUrl")
-    if datasets[key]["terms"] == "CC-BY-4.0":
+    if datasets[key]["terms"] in ("CC-BY-4.0", "NJOGIS-2025"):
         fields += ("credit",)
     return dict(kind="data", dataset=key, record=record, use=use,
                 **{k: datasets[key][k] for k in fields})
