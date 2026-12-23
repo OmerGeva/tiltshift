@@ -1,11 +1,11 @@
 ---
-name: boroughkit-model
-description: Add or refine a building, landmark, park, bridge, sculpture, vehicle or animated map object in a BoroughKit city. Use for original geometry, placement, lighting, animation, source.json provenance review, detail levels and visual checks. For edits to the streaming engine or worldwide style, use the SDK code directly.
+name: tiltshift-model
+description: Add or refine a building, landmark, park, bridge, sculpture, vehicle or animated map object in a Tiltshift city. Use for original geometry, placement, lighting, animation, source.json provenance review, detail levels and visual checks. For edits to the streaming engine or worldwide style, use the SDK code directly.
 ---
 
-# Build a BoroughKit object
+# Build a Tiltshift object
 
-Work from the root of a BoroughKit checkout. A contribution lives in **one folder** at `cities/<city>/landmarks/<id>/`. Give independent contributors separate checkouts or worktrees and nonoverlapping object IDs. If you have no assigned checkout, run `npm run work -- start object/CITY/ID TASK --install` at the root and move to the printed directory. See [parallel development](../../../docs/parallel.md). Find the existing folder before creating a new one. The name shown on the map is independent of the lowercase slug.
+Work from the root of a Tiltshift checkout. A contribution lives in **one folder** at `cities/<city>/landmarks/<id>/`. Give independent contributors separate checkouts or worktrees and nonoverlapping object IDs. If you have no assigned checkout, run `npm run work -- start object/CITY/ID TASK --install` at the root and move to the printed directory. See [parallel development](../../../docs/parallel.md). Find the existing folder before creating a new one. The name shown on the map is independent of the lowercase slug.
 
 ## Establish the site
 

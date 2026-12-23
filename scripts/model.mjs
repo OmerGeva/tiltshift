@@ -18,7 +18,7 @@ if(!query&&(!['new','check','preview','shots','cite'].includes(action)||!city||!
 if(!query&&![city,id].every(s=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)))throw Error('Use lowercase identifiers with dashes');
 const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python';
 const python=process.env.PYTHON||(existsSync(venv)?venv:'python3');
-const tiles=resolve(process.env.BOROUGH_OUT||'tiles');
+const tiles=resolve(process.env.TILTSHIFT_OUT||'tiles');
 const overlay=resolve('.cache','models',city||'',id||'');
 const build=query||['new','cite'].includes(action)?process.argv.slice(2):['check',city,id,'--out',overlay];
 const task=spawnSync(python,['compiler/object_cli.py',...build],{stdio:'inherit'});

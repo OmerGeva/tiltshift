@@ -19,14 +19,14 @@ await session(async(browser,origin,family)=>{
   const corner={center:[-73.957326,40.795306],zoom:14.213,pitch:46,bearing:-70.485};
   const open=async()=>{
     await page.goto(origin+'/world.html?view=-73.9662,40.787,15.4,52,3');
-    await page.waitForFunction(()=>window.map?.borough?.covered&&map.borough.city);
-    await page.evaluate(()=>map.borough.whenIdle());
+    await page.waitForFunction(()=>window.map?.tiltshift?.covered&&map.tiltshift.city);
+    await page.evaluate(()=>map.tiltshift.whenIdle());
   };
   const move=pose=>page.evaluate(async pose=>{
     const rendered=map.once('render');
     map.jumpTo(pose);
     await rendered;
-    return {covered:map.borough.covered,world:!!map.getSource('bk-planet')};
+    return {covered:map.tiltshift.covered,world:!!map.getSource('bk-planet')};
   },pose);
   const installed=()=>page.evaluate(()=>!!map.getSource('bk-planet'));
   await open();
@@ -52,7 +52,7 @@ await session(async(browser,origin,family)=>{
   await move(corner);
   assert.deepEqual(await move(paris),{covered:false,world:true});
   await page.waitForFunction(()=>map.isSourceLoaded('bk-planet'));
-  assert.equal(await page.evaluate(()=>map.borough.city),undefined);
+  assert.equal(await page.evaluate(()=>map.tiltshift.city),undefined);
   // The survey can cover the entire viewport before a single local
   // pixel exists. Keep the previous map until its replacement arrives.
   let release;
@@ -62,16 +62,16 @@ await session(async(browser,origin,family)=>{
     await route.continue();
   });
   await move(inside);
-  await page.waitForFunction(()=>map.borough.covered&&map.borough.getStats().pending);
+  await page.waitForFunction(()=>map.tiltshift.covered&&map.tiltshift.getStats().pending);
   await page.waitForTimeout(950);
-  assert.equal(await page.evaluate(()=>map.borough.city),undefined);
+  assert.equal(await page.evaluate(()=>map.tiltshift.city),undefined);
   assert.notEqual(await page.evaluate(()=>map.getLayoutProperty('bk-houses','visibility')),'none',
     'world disappeared before local ground arrived');
   await page.evaluate(()=>{map.easeTo({center:[-73.973,40.775],duration:3000,essential:true});});
   release();
   await page.waitForFunction(()=>map.getLayoutProperty('bk-houses','visibility')==='none');
   const hidden=await page.evaluate(()=>{
-    const stats=map.borough.getStats();
+    const stats=map.tiltshift.getStats();
     return {moving:map.isMoving(),ground:stats.overview||stats.groundTiles>0};
   });
   assert.deepEqual(hidden,{moving:true,ground:true});

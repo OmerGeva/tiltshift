@@ -2,7 +2,7 @@ import type {ExpressionSpecification as Expr,FilterSpecification,LayerSpecificat
   Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {addSigns} from './signs';
 import {rootURL,survey} from './catalog';
-import type {BoroughLayer} from './layer';
+import type {TiltshiftLayer} from './layer';
 import type {Theme} from './types';
 
 /** An OpenMapTiles-compatible TileJSON URL or vector source, e.g. PMTiles.
@@ -32,7 +32,7 @@ function sky(theme:Theme):SkySpecification {
 }
 
 export function worldStyle(tiles?:string,theme:Theme='day'):StyleSpecification {
-  return {version:8,name:'BoroughKit',projection:{type:'globe'},sky:sky(theme),
+  return {version:8,name:'Tiltshift',projection:{type:'globe'},sky:sky(theme),
     light:{anchor:'map',position:[1.3,308,39],color:'#fff7e8',intensity:.35},
     state:{'bk-night':{default:theme==='night'}},transition:{duration:380,delay:0},
     sources:{[relief]:{type:'raster',tileSize:512,maxzoom:4,tiles:[reliefURL(tiles,theme)]},
@@ -188,7 +188,7 @@ function planetLayers():LayerSpecification[] {
 }
 
 /** Only the stock style is managed. Nothing mutates a caller's style. */
-export function bindWorld(map:Host,layer:BoroughLayer,source:WorldSource,labels=true,tiles?:string) {
+export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,labels=true,tiles?:string) {
   const layers=planetLayers();
   let live=false,scheduled=false,started=false;
   let retireTimer=0,edgeTimer=0,deadline=0;

@@ -48,7 +48,7 @@ function earlyMenu(id,placeId){
   const known=home&&(!placeId||home.id===placeId)
   place.closest('nav').hidden=!known
   if(known)place.replaceChildren(new Option(home.name,home.id))
-  document.title=(known?home.name:city.selectedOptions[0]?.text||'Map')+' · BoroughKit'
+  document.title=(known?home.name:city.selectedOptions[0]?.text||'Map')+' · Tiltshift'
 }
 if(opening)city.value=opening
 else{
@@ -94,7 +94,7 @@ function updateURL(){
   history.replaceState(null,'','?'+search)
   drive.href='/navigation.html?'+new URLSearchParams({back:search.toString(),...(night?{theme:'night'}:{}),
     ...(query.has('local')?{local:''}:{})})
-  document.title=(place.selectedOptions[0]?.text||city.selectedOptions[0].text)+' · BoroughKit'
+  document.title=(place.selectedOptions[0]?.text||city.selectedOptions[0].text)+' · Tiltshift'
 }
 
 // Reuse the attribution published with each city manifest.
@@ -191,7 +191,7 @@ async function start(){
   const library=await import('maplibre-gl')
   drag.abort()
   window.map=map
-  const layer=map.borough
+  const layer=map.tiltshift
   let credits,privateView=false
   function credit(region){
     if(credits)map.removeControl(credits)

@@ -6,7 +6,7 @@ import {source,bytes,json} from './modules.mjs';
 
 const env=process.env;
 const {parseRelief,groundAt}=await source('src/terrain.ts');
-const root=(env.BOROUGH_OUT||'tiles')+'/new-york/';
+const root=(env.TILTSHIFT_OUT||'tiles')+'/new-york/';
 const grid=parseRelief(bytes(root+'terrain.bkh'));
 const [x,y,z]=json(root+'city.json').landmarks.find(p=>p.id==='flatiron').position;
 const deck=z+groundAt(grid,x,y)+87.24,theta=-29.12*Math.PI/180;
@@ -23,7 +23,7 @@ await session(async(browser,origin,family)=>{
     await page.goto((env.ORIGIN||origin)+'/navigation.html?theme='+theme+'&from=79');
     await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'));
     const tally=await page.evaluate(async probes=>{
-      const b=map.borough,cv=map.getCanvas(),gl=cv.getContext('webgl2');
+      const b=map.tiltshift,cv=map.getCanvas(),gl=cv.getContext('webgl2');
       const frames=[],rows=[],w=cv.width,h=cv.height;
       for(let i=0;i<66;i++) {
         const result=await new Promise((resolve,reject)=>{

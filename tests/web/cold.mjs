@@ -23,7 +23,7 @@ await session(async(browser,origin,family)=>{
       const marks=window.marks={};
       const draw=()=>{
         const now=Math.round(performance.now());
-        const b=window.map?.borough,s=b?.getStats();
+        const b=window.map?.tiltshift,s=b?.getStats();
         if(b)marks.host??=now;
         const preview=!b&&document.getElementById('status')?.hidden&&document.querySelector('#map canvas[role="application"]');
         if(preview||s?.groundTiles||s?.overview)marks.first??=now;
@@ -45,7 +45,7 @@ await session(async(browser,origin,family)=>{
       const sum=list=>list.reduce((n,r)=>n+r.encodedBodySize,0);
       const finished=entries.filter(r=>r.responseEnd>0&&r.responseEnd<=first);
       return {...window.marks,bytesCompleteAtFirst:sum(finished),bytesAtIdle:sum(entries),
-        gl:map.borough.renderer.gl.getError(),errors:map.borough.getStats().errors};
+        gl:map.tiltshift.renderer.gl.getError(),errors:map.tiltshift.getStats().errors};
     });
     console.log(JSON.stringify({name,family,bps:network?.downloadThroughput??null,rtt:network?.latency??null,...result}));
     assert.deepEqual(errors,[]);

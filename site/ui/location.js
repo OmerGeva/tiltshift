@@ -22,7 +22,7 @@ export function addLocation(map,slot,notify,{GeolocateControl,Marker}){
     binding=undefined
     marker.remove()
     if(map.getLayer(id)){
-      map.borough.drape([])
+      map.tiltshift.drape([])
       map.removeLayer(id)
       map.removeSource(id)
     }
@@ -43,7 +43,7 @@ export function addLocation(map,slot,notify,{GeolocateControl,Marker}){
         'circle-opacity':.14,'circle-stroke-width':1.2,'circle-stroke-opacity':.45,
         'circle-stroke-color':['case',['global-state','bk-night'],'#85dfff','#168bff']
       }})
-      map.borough.drape(id)
+      map.tiltshift.drape(id)
     }
   }
   control.on('geolocate',({coords})=>{
@@ -54,7 +54,7 @@ export function addLocation(map,slot,notify,{GeolocateControl,Marker}){
     confidence(center,accuracy)
     marker.setLngLat(center).setRotation(directed?heading:0)
     if(binding)binding.update({showHeading:directed})
-    else binding=map.borough.positionMarker(marker.addTo(map),{showHeading:directed})
+    else binding=map.tiltshift.positionMarker(marker.addTo(map),{showHeading:directed})
   })
   control.on('trackuserlocationend',()=>queueMicrotask(()=>{if(!active())clear()}))
   control.on('error',e=>{

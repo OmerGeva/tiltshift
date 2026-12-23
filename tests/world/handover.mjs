@@ -31,7 +31,7 @@ await session(async(browser,_origin,family)=>{
     if(path)await page.goto(site+path);
     return {page,errors,rule};
   }
-  const taken=(page,timeout=9000)=>page.waitForFunction(()=>window.map?.borough,null,{timeout});
+  const taken=(page,timeout=9000)=>page.waitForFunction(()=>window.map?.tiltshift,null,{timeout});
   const wait=ms=>new Promise(done=>setTimeout(done,ms));
   const gate=test=>{let go;const opened=new Promise(done=>{go=done;});return {on:path=>test.test(path)?opened:undefined,go};};
   const library=/maplibre-gl\.mjs$/;
@@ -77,7 +77,7 @@ await session(async(browser,_origin,family)=>{
       await page.locator('#city').selectOption('new-york');
       await page.locator('#plus').click();
       g.go();
-      await page.waitForFunction(()=>window.map?.borough?.city==='new-york'&&!map.isMoving(),null,{timeout:15000});
+      await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york'&&!map.isMoving(),null,{timeout:15000});
       assert.deepEqual(errors,[]);
       await page.close();
     },
@@ -100,8 +100,8 @@ await session(async(browser,_origin,family)=>{
         const {createMap,loadCatalog}=await import('/instant/instant.js');
         const catalog=await loadCatalog(),city='new-york';
         const maps=await Promise.all([createMap({container:'a',catalog,city,terrain:false,streetDetail:false}),createMap({container:'b',catalog,city})]);
-        await Promise.all(maps.map(m=>m.borough.whenIdle()));
-        return maps.map(m=>[!!m.borough.stream.city.relief,!!m.borough.stream.city.pavement]);
+        await Promise.all(maps.map(m=>m.tiltshift.whenIdle()));
+        return maps.map(m=>[!!m.tiltshift.stream.city.relief,!!m.tiltshift.stream.city.pavement]);
       });
       assert.deepEqual(found,[[false,false],[true,true]]);
       assert.deepEqual(errors,[]);
@@ -118,7 +118,7 @@ await session(async(browser,_origin,family)=>{
       });
       await page.goto(site+url);
       await taken(page);
-      await page.evaluate(()=>map.borough.whenIdle());
+      await page.evaluate(()=>map.tiltshift.whenIdle());
       assert.deepEqual(errors,[]);
       await page.close();
     },
@@ -127,12 +127,12 @@ await session(async(browser,_origin,family)=>{
       const held=[];
       const {page,rule}=await open(url,path=>/overview\.bka$/.test(path)&&down?'fail':slow&&/\.bkt$/.test(path)?new Promise(done=>{held.push(done);}):undefined);
       await taken(page);
-      await page.waitForFunction(()=>map.borough.getStats().errors>0);
+      await page.waitForFunction(()=>map.tiltshift.getStats().errors>0);
       slow=true;
       await page.evaluate(()=>{map.jumpTo({center:[-73.95,40.8]});});
       await page.waitForTimeout(500);
       const ink=()=>page.evaluate(()=>{
-        const c=map.borough.overlay,data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        const c=map.tiltshift.overlay,data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
         let n=0;for(let i=3;i<data.length;i+=4)n+=data[i]>0;
         return n;
       });
@@ -141,7 +141,7 @@ await session(async(browser,_origin,family)=>{
       await page.evaluate(()=>dispatchEvent(new Event('online')));
       // The held tiles use every connection that the browser allows.
       slow=false;for(const go of held)go();
-      await page.waitForFunction(()=>map.borough.stream.resident.has('overview'));
+      await page.waitForFunction(()=>map.tiltshift.stream.resident.has('overview'));
       assert.ok(rule.paths.filter(p=>/overview/.test(p)).length>=3);
       await page.close();
     },
@@ -149,7 +149,7 @@ await session(async(browser,_origin,family)=>{
       let seed=7;
       const {page,errors,rule}=await open(url,path=>/\.bk[tm]$/.test(path)?wait(3500*(.4+(seed=seed*16807%2147483647)/2147483647)):undefined);
       await taken(page,40000);
-      await page.evaluate(()=>map.borough.whenIdle());
+      await page.evaluate(()=>map.tiltshift.whenIdle());
       const files=rule.paths.filter(p=>/^\/tiles\/new-york\//.test(p));
       assert.deepEqual(files.filter((p,i)=>files.indexOf(p)!==i),[]);
       assert.deepEqual(errors,[]);
@@ -158,13 +158,13 @@ await session(async(browser,_origin,family)=>{
     async 'a new theme keeps every name with reduced motion'(){
       const {page}=await open('/world.html?theme=day&view='+view,undefined,{reducedMotion:'reduce'});
       await taken(page);
-      await page.evaluate(()=>map.borough.whenIdle());
+      await page.evaluate(()=>map.tiltshift.whenIdle());
       const counts=await page.evaluate(async()=>{
-        const l=map.borough.labels,fade=l.fade,out=[];
+        const l=map.tiltshift.labels,fade=l.fade,out=[];
         l.fade=function(...a){const r=fade.apply(this,a);out.push([...this.active.values()].filter(p=>p.alpha>.02).length);return r;};
         const before=[...l.active.values()].filter(p=>p.alpha>.02).length;
-        map.borough.setTheme('night');
-        await map.borough.whenIdle();
+        map.tiltshift.setTheme('night');
+        await map.tiltshift.whenIdle();
         l.fade=fade;
         return [before,...out];
       });
@@ -196,7 +196,7 @@ await session(async(browser,_origin,family)=>{
       const lost=await page.evaluate(async()=>{
         const find=()=>document.querySelector('.maplibregl-canvas');
         while(!find())await new Promise(requestAnimationFrame);
-        const early=!window.map?.borough,ext=find().getContext('webgl2').getExtension('WEBGL_lose_context');
+        const early=!window.map?.tiltshift,ext=find().getContext('webgl2').getExtension('WEBGL_lose_context');
         ext.loseContext();
         await new Promise(done=>setTimeout(done,300));
         ext.restoreContext();
@@ -204,7 +204,7 @@ await session(async(browser,_origin,family)=>{
       });
       assert.ok(lost,'lost before the handover');
       await taken(page,20000);
-      await page.waitForFunction(()=>map.borough.getStats().groundTiles>0);
+      await page.waitForFunction(()=>map.tiltshift.getStats().groundTiles>0);
       assert.equal(await page.locator('.maplibregl-canvas').count(),1);
       await page.close();
     },
@@ -217,7 +217,7 @@ await session(async(browser,_origin,family)=>{
         return slow.has(path)?wait(13000):undefined;
       });
       await taken(page,30000);
-      await page.evaluate(()=>map.borough.whenIdle());
+      await page.evaluate(()=>map.tiltshift.whenIdle());
       // A second request may start, but its answer must not be awaited.
       const spent=await page.evaluate(()=>performance.now());
       assert.ok(spent<21000,'idle after '+Math.round(spent)+' ms');
@@ -228,7 +228,7 @@ await session(async(browser,_origin,family)=>{
     async 'a preview without tiles shares its downloads'(){
       const {page,errors,rule}=await open(url,path=>/\.bkt$/.test(path)?wait(6500):undefined);
       await taken(page,20000);
-      await page.waitForFunction(()=>map.borough.getStats().groundTiles>0);
+      await page.waitForFunction(()=>map.tiltshift.getStats().groundTiles>0);
       const at=await page.evaluate(()=>performance.now());
       assert.ok(at<10000,'city after '+Math.round(at)+' ms');
       const files=rule.paths.filter(p=>/\.bkt$/.test(p)&&!p.includes('paint'));
@@ -239,8 +239,8 @@ await session(async(browser,_origin,family)=>{
     async 'the map lets go of the preview'(){
       const {page}=await open(url);
       await taken(page);
-      await page.evaluate(()=>map.borough.whenIdle());
-      await page.waitForFunction(()=>!map.borough.stream.trailing&&!map.borough.stream.twin);
+      await page.evaluate(()=>map.tiltshift.whenIdle());
+      await page.waitForFunction(()=>!map.tiltshift.stream.trailing&&!map.tiltshift.stream.twin);
       await page.close();
     },
     async 'an early press on location works later'(){

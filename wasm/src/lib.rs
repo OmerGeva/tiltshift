@@ -1,4 +1,4 @@
-//! Tile decoder and mesh builder for the BoroughKit worker. This file is the
+//! Tile decoder and mesh builder for the Tiltshift worker. This file is the
 //! edge to src/wasm.ts: raw addresses become slices here and nowhere else.
 //!
 //! The host calls `setup` and `start` once for a city, then `reserve` and one

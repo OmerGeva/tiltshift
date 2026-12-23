@@ -25,7 +25,7 @@ const folder=resolve(dirname(main),basename(main)+'-work')
 const opt=process.argv.slice(2)
 const install=opt.includes('--install')
 const [command='list',...args]=opt.filter(v=>v!=='--install')
-const base=()=>rev(process.env.BOROUGH_BASE||'kit')
+const base=()=>rev(process.env.TILTSHIFT_BASE||'main')
 
 function changed(from,to,local=false){
   // Treat a rename as edits to both source and destination.
@@ -63,9 +63,9 @@ function setup(path,models){
 
 function add(area,name,at){
   if(!name||!slug.test(name))throw Error('Name the task in lowercase with single dashes')
-  const branch='bk/'+area+'/'+name
+  const branch='ts/'+area+'/'+name
   const path=resolve(folder,area)
-  const previous=trees().find(t=>t.path===path||t.branch?.startsWith('bk/'+area+'/'))
+  const previous=trees().find(t=>t.path===path||t.branch?.startsWith('ts/'+area+'/'))
   if(previous)throw Error('Area already in use by '+previous.branch+' at '+previous.path)
   if(existsSync(path))throw Error('Path exists. Left untouched at '+path)
   run(root,'git','worktree','add','--quiet','--no-track','-b',branch,path,at)
@@ -107,7 +107,7 @@ function mainCommand(){
     case 'list':
     case 'status':
       if(command==='list')for(const [area,title] of listAreas())console.log(area.padEnd(18)+title)
-      for(const {branch,path} of trees())if(branch?.startsWith('bk/'))console.log(branch+'  '+path)
+      for(const {branch,path} of trees())if(branch?.startsWith('ts/'))console.log(branch+'  '+path)
       break
     case 'start':return start()
     case 'check':return check(current,true)

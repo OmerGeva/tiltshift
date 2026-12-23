@@ -38,7 +38,7 @@ export function routeLayers(map) {
       paint:{'line-color':color,'line-width':['interpolate',['exponential',1.55],['zoom'],
         10,2*width,15,3.5*width,17,5.45*width,19,11.3*width,21,22*width]}})
   }
-  map.borough.drape(ids)
+  map.tiltshift.drape(ids)
 }
 
 // The road width is an upper limit. Local sidewalk geometry can reduce
@@ -50,7 +50,7 @@ export function cursor(map,driver,Marker) {
   el.setAttribute('aria-label','Simulated position')
   const marker=new Marker({element:el,anchor:'center',subpixelPositioning:true,
     pitchAlignment:'viewport',rotationAlignment:'map'}).setLngLat(at(driver.position)).addTo(map)
-  return map.borough.positionMarker(marker,{follow:driver,maxWidth:6.1})
+  return map.tiltshift.positionMarker(marker,{follow:driver,maxWidth:6.1})
 }
 
 // Paint the same centreline and camera before the map library, workers and

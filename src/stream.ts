@@ -109,7 +109,7 @@ export class Stream {
     if(this.pavement && this.pavement.length!==(e-w)*(n-s)/(512*512))
       throw Error('Invalid pavement index');
     const url=workerURL || URL.createObjectURL(new Blob([__WORKER__],{type:'text/javascript'}));
-    this.worker=new Worker(url,{name:'BoroughKit mesh decoder'});
+    this.worker=new Worker(url,{name:'Tiltshift mesh decoder'});
     const fault=(key:string,message:string)=>{
       if(this.dead)return;
       this.workerFault=true;
@@ -200,7 +200,7 @@ export class Stream {
   }
   private fail(key:string,message:string) {
     this.failed.add(key);
-    this.error(new Error('BoroughKit '+key+' – '+message));
+    this.error(new Error('Tiltshift '+key+' – '+message));
   }
   private async fetch(req:Pending) {
     const {job,controller,id}=req;

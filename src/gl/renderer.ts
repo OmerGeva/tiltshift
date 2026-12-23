@@ -257,7 +257,7 @@ export class Renderer implements Scene.Engine {
   constructor(public canvas:HTMLCanvasElement,public quality:Quality,context?:GL,fade?:number) {
     const gl=context??canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,
       powerPreference:'high-performance',preserveDrawingBuffer:false});
-    if (!gl) throw Error('BoroughKit requires WebGL 2.');
+    if (!gl) throw Error('Tiltshift requires WebGL 2.');
     this.gl=gl;
     this.multi=gl.getExtension('WEBGL_multi_draw');
     this.parallel=gl.getExtension('KHR_parallel_shader_compile');

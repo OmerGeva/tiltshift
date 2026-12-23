@@ -56,7 +56,7 @@ for(const m of models){
   await mkdir(out+'records/'+city,{recursive:true});
   await writeFile(`${out}records/${city}/${id}.json`,JSON.stringify({
     name,city,height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
-    file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/sridvijay/boroughkit/blob/kit/'+m.recipe,checked:audit.date,
+    file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/tiltshift-maps/tiltshift/blob/main/'+m.recipe,checked:audit.date,
     data:data.map(s=>{
       const bins=s.dataset==='nyc-footprints'?(s.record.match(bin)||[]):[];
       const d=datasets.find(x=>x.key===s.dataset&&x.city===city);
@@ -75,8 +75,8 @@ const header=home.slice(home.indexOf('<a class="skip"'),home.indexOf('<main')).r
 const footer=home.slice(home.indexOf('<footer>'),home.indexOf('</footer>')+9);
 const mit=(await readFile('LICENSE','utf8')).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const software=[
-  ['Tiltshift code and tools','MIT','Keep the MIT notice','https://github.com/sridvijay/boroughkit/blob/kit/LICENSE'],
-  ['Tiltshift building models','MIT','Keep the MIT notice','https://github.com/sridvijay/boroughkit/blob/kit/LICENSE'],
+  ['Tiltshift code and tools','MIT','Keep the MIT notice','https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE'],
+  ['Tiltshift building models','MIT','Keep the MIT notice','https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE'],
   ['Earcut, shape drawing','ISC','Included in the Tiltshift file','https://github.com/mapbox/earcut/blob/main/LICENSE'],
   ['MapLibre GL JS, for world maps','BSD 3-Clause','Keep its notice','/maplibre-license.txt'],
   ['Natural Earth, globe imagery','Public domain','Nothing','https://www.naturalearthdata.com/about/terms-of-use/'],

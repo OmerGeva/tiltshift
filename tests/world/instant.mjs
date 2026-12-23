@@ -35,8 +35,8 @@ await session(async(browser,_origin,family)=>{
     return {page,errors};
   };
   const release=()=>{hold=false;for(const go of held.splice(0))go();};
-  const taken=page=>page.waitForFunction(()=>window.map?.borough);
-  const camera=page=>page.evaluate(()=>{const v=map.borough.getView();return [...v.center,v.zoom,v.pitch,v.bearing];});
+  const taken=page=>page.waitForFunction(()=>window.map?.tiltshift);
+  const camera=page=>page.evaluate(()=>{const v=map.tiltshift.getView();return [...v.center,v.zoom,v.pitch,v.bearing];});
   const near=(a,b,e)=>a.forEach((n,i)=>assert.ok(Math.abs(n-b[i])<(i<2?e*1e-5:e*.01),`${a} is not ${b}`));
   try{
     // Without a gesture, the same view and one download of everything.
@@ -44,7 +44,7 @@ await session(async(browser,_origin,family)=>{
     await taken(page);
     near(await camera(page),view.split(',').map(Number),1);
     assert.equal(await page.evaluate(()=>window.veiled),true);
-    await page.evaluate(()=>map.borough.whenIdle());
+    await page.evaluate(()=>map.tiltshift.whenIdle());
     const once=paths.filter(p=>/^\/tiles\/new-york\//.test(p));
     assert.deepEqual(once.filter((p,i)=>once.indexOf(p)!==i),[],'nothing in the city is read twice');
     assert.equal(await page.locator('#map canvas').count(),await page.evaluate(()=>document.querySelectorAll('#map .maplibregl-canvas-container canvas').length),'the preview is gone');
@@ -55,13 +55,13 @@ await session(async(browser,_origin,family)=>{
     hold=true;
     ({page,errors}=await open(url));
     await page.waitForFunction(()=>window.firstView);
-    assert.equal(await page.evaluate(()=>!!window.map?.borough),false);
+    assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false);
     await page.mouse.move(200,400);await page.mouse.down();
     for(let i=1;i<=12;i++)await page.mouse.move(200-i*8,400+i*10);
     // The finger stays down. Everything arrives, and nothing may change.
     release();
     await page.waitForTimeout(1500);
-    assert.equal(await page.evaluate(()=>!!window.map?.borough),false,'a held gesture is not interrupted');
+    assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false,'a held gesture is not interrupted');
     await page.mouse.move(100,524);await page.waitForTimeout(200);await page.mouse.up();
     await taken(page);
     const [lng,lat,zoom,pitch,bearing]=await camera(page),start=view.split(',').map(Number);
@@ -84,7 +84,7 @@ await session(async(browser,_origin,family)=>{
       await page.evaluate(()=>{
         window.jumps=[];let last;
         const read=()=>{
-          const v=window.map?.borough?.getView?.();
+          const v=window.map?.tiltshift?.getView?.();
           if(v&&last)jumps.push(Math.hypot((v.center[0]-last[0])*84000,(v.center[1]-last[1])*111000));
           last=v?.center;requestAnimationFrame(read);
         };
@@ -92,7 +92,7 @@ await session(async(browser,_origin,family)=>{
       });
       const start=Date.now();
       let swipes=0;
-      while(!await page.evaluate(()=>!!window.map?.borough)){
+      while(!await page.evaluate(()=>!!window.map?.tiltshift)){
         assert.ok(Date.now()-start<12000,'constant swiping keeps the map away');
         const d=swipes++%2?1:-1;
         await touch('touchStart',420);
@@ -124,12 +124,12 @@ await session(async(browser,_origin,family)=>{
     });
     await page.goto(site+url);
     await taken(page);
-    assert.equal((await page.evaluate(()=>map.borough.whenIdle())).errors,0);
+    assert.equal((await page.evaluate(()=>map.tiltshift.whenIdle())).errors,0);
     await page.close();
 
     // The explorer keeps its own controls and the shared link.
     ({page,errors}=await open('/map?city=boston'));
-    await page.waitForFunction(()=>window.map?.borough?.city==='boston');
+    await page.waitForFunction(()=>window.map?.tiltshift?.city==='boston');
     await page.locator('#next').click();
     await page.waitForFunction(()=>new URLSearchParams(location.search).get('place')!==null&&!map.isMoving());
     assert.equal(await page.locator('#status').isHidden(),true);
@@ -141,7 +141,7 @@ await session(async(browser,_origin,family)=>{
     const first=await page.locator('#place').inputValue();
     await page.locator('#next').click();await page.locator('#light').click();
     release();
-    await page.waitForFunction(()=>window.map?.borough&&document.body.classList.contains('night'));
+    await page.waitForFunction(()=>window.map?.tiltshift&&document.body.classList.contains('night'));
     assert.equal(await page.evaluate(first=>{const p=document.getElementById('place');return p.options[p.selectedIndex-1]?.value===first;},first),true);
     assert.deepEqual(errors,[]);
     await page.close();

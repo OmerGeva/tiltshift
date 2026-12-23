@@ -7,7 +7,7 @@ import {server} from './serve.mjs'
 
 const args=process.argv.slice(2)
 if(args.some(a=>a!=='--objects'))throw Error('Use npm run preview [-- --objects]')
-const tiles=resolve(process.env.BOROUGH_OUT||'tiles')
+const tiles=resolve(process.env.TILTSHIFT_OUT||'tiles')
 let overlay
 if(args.includes('--objects')){
   const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
@@ -16,7 +16,7 @@ if(args.includes('--objects')){
   const directory=await mkdtemp('.cache/preview-')
   overlay=resolve(directory,'tiles')
   execFileSync(python,['compiler/assemble.py','--out',overlay],{stdio:'inherit',env:{
-    ...process.env,BOROUGH_OUT:tiles,BOROUGH_CACHE:resolve(directory,'cache')
+    ...process.env,TILTSHIFT_OUT:tiles,TILTSHIFT_CACHE:resolve(directory,'cache')
   }})
 }
 await import('./build.mjs')

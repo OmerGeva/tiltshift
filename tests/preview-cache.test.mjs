@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {server} from '../scripts/serve.mjs';
 
 test('a preview revalidates rebuilt models but leaves the tile cache active',async t=>{
-  const tiles=await mkdtemp(join(tmpdir(),'boroughkit-preview-'));
+  const tiles=await mkdtemp(join(tmpdir(),'tiltshift-preview-'));
   t.after(()=>rm(tiles,{recursive:true,force:true}));
   const host=server({tiles});
   await new Promise((ok,fail)=>host.once('error',fail).listen(0,'127.0.0.1',ok));

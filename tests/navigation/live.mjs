@@ -11,9 +11,9 @@ export async function live(page,origin,family){
   await page.route(paint,async r=>{await gate;await r.continue()})
   try{
     await page.goto(origin+'/navigation.html?local&fixes=1&from=124',{waitUntil:'domcontentloaded'})
-    await page.waitForFunction(()=>window.trip&&document.body.classList.contains('interactive')&&map.borough.getStats().groundTiles>0)
+    await page.waitForFunction(()=>window.trip&&document.body.classList.contains('interactive')&&map.tiltshift.getStats().groundTiles>0)
     await page.evaluate(()=>{
-      const b=map.borough,p=b.pointer
+      const b=map.tiltshift,p=b.pointer
       const widths=window.widths=[p.style.maxWidth]
       function read(){
         widths.push(p.style.maxWidth)
@@ -30,10 +30,10 @@ export async function live(page,origin,family){
   assert.ok(widths.some(w=>w>4.4&&w<6.1))
   assert.ok(widths.every((w,i)=>!i||w>=widths[i-1]))
   const result=await page.evaluate(async()=>{
-    const {follow,marker,model}=map.borough.pointer
+    const {follow,marker,model}=map.tiltshift.pointer
     const from=trip.junction-15
     trip.seek(from)
-    await map.borough.whenIdle()
+    await map.tiltshift.whenIdle()
     let last=from,n=0,maxError=0,maxStep=0,hidden=0,backwards=0
     const read=()=>{
       if(trip.position===last)return
@@ -80,8 +80,8 @@ export async function live(page,origin,family){
     for(const d of [-124,-56,0,40,79]){
       const state=await page.evaluate(async d=>{
         trip.seek(trip.junction+d)
-        await map.borough.whenIdle()
-        const b=map.borough,p=b.pointer
+        await map.tiltshift.whenIdle()
+        const b=map.tiltshift,p=b.pointer
         const [x,y]=b.project(trip.at(trip.position),.18)
         const free=[...document.querySelectorAll('nav,section,.back')].every(el=>{
           const rect=el.getBoundingClientRect()
@@ -101,7 +101,7 @@ export async function live(page,origin,family){
   }
   await page.emulateMedia({reducedMotion:'reduce'})
   const cleanup=await page.evaluate(()=>{
-    const b=map.borough,{marker,follow}=b.pointer
+    const b=map.tiltshift,{marker,follow}=b.pointer
     follow.update(100).track(100,{timestamp:500}).track(110,{timestamp:600})
     const immediate=follow.position===110&&!follow.frame
     follow.destroy()

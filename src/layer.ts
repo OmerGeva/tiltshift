@@ -50,7 +50,7 @@ function camera(map:Host,city:Loaded['city'],view:View) {
 /** MapLibre owns the canvas, controls, picking of normal layers, and camera.
  * The detailed city is a single composited layer with its own depth buffer.
  * Hosts can draw lines, points, icons and controls over it as usual. */
-export class BoroughLayer extends EventTarget implements CustomLayerInterface {
+export class TiltshiftLayer extends EventTarget implements CustomLayerInterface {
   readonly id:string;
   readonly type='custom';
   readonly renderingMode='2d';
@@ -99,7 +99,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
 
   constructor(private options:LayerOptions={}) {
     super();
-    this.id=options.id??'boroughkit';
+    this.id=options.id??'tiltshift';
     this.root=rootURL(options.tiles);
     this.theme=options.theme??'day';
     this.night=+(this.theme==='night');
@@ -107,7 +107,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     this.ready=Promise.resolve(options.catalog??loadCatalog(this.root));
     this.ready.then(catalog=>{this.directory=catalog;this.move();},this.report);
     this.overlay.setAttribute('aria-hidden','true');
-    this.overlay.className='borough-labels';
+    this.overlay.className='tiltshift-labels';
     // A GPU crash clears this canvas too, possibly after the map is back.
     this.overlay.addEventListener('contextrestored',this.invalidate);
     this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
@@ -211,7 +211,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
   onAdd(map:Host,_gl?:GL|null,...rest:unknown[]) {
     // A worker restart may replace the host style without a GL loss.
     if(this.map===map)this.detach(map,true);
-    if(this.map)throw Error('A BoroughLayer belongs to one map');
+    if(this.map)throw Error('A TiltshiftLayer belongs to one map');
     map.off('remove',this.dispose);
     map.on('remove',this.dispose);
     this.map=map;
@@ -303,7 +303,7 @@ export class BoroughLayer extends EventTarget implements CustomLayerInterface {
     const settings={...camera,elevation:altitude,duration,essential:options.essential};
     if(!duration)map.jumpTo(settings);
     else {
-      if(spans>.6||far)map.flyTo({...settings,curve:1.2,easing:ease},{boroughDestination:view});
+      if(spans>.6||far)map.flyTo({...settings,curve:1.2,easing:ease},{tiltshiftDestination:view});
       else map.easeTo(settings);
       if(map.isMoving()&&!far)this.destination=view;
     }

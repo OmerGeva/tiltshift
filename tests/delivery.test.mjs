@@ -9,7 +9,7 @@ import {brotliDecompressSync,gunzipSync} from 'node:zlib';
 import {server} from '../scripts/serve.mjs';
 
 test('serve the right representation after a build, an overlay, a range or a revalidation',async t=>{
-  const overlay=await mkdtemp(join(tmpdir(),'boroughkit-delivery-'));
+  const overlay=await mkdtemp(join(tmpdir(),'tiltshift-delivery-'));
   t.after(()=>rm(overlay,{force:true,recursive:true}));
   const app=server({overlay});
   app.listen(0,'127.0.0.1');

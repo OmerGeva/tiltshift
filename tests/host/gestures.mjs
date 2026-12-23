@@ -6,13 +6,13 @@ await session(async(browser,origin,family)=>{
   const errors=watch(page)
   const open=async path=>{
     await page.goto((process.env.ORIGIN||origin)+path)
-    await page.waitForFunction(()=>!!(window.map?.borough?.city||window.map?.city))
+    await page.waitForFunction(()=>!!(window.map?.tiltshift?.city||window.map?.city))
     await page.evaluate(async()=>{
-      const b=map.borough||map
+      const b=map.tiltshift||map
       await b.whenIdle()
       window.current=()=>b.getView()
       window.wheel=async(x,y,count,delta,ctrl=true)=>{
-        const el=map.borough?map.getCanvas():map.canvas
+        const el=map.tiltshift?map.getCanvas():map.canvas
         const done=new Promise((resolve,reject)=>{
           const timeout=setTimeout(()=>reject(Error('gesture never settled')),3500)
           const off=map.on('moveend',()=>{
@@ -37,7 +37,7 @@ await session(async(browser,origin,family)=>{
     const result=await page.evaluate(async scene=>{
       if(scene)map.jumpTo({center:[-73.975,40.76],altitude:0,zoom:14,pitch:36,bearing:32})
       else map.setPadding({left:52,top:43,bottom:91,right:12})
-      const b=map.borough||map
+      const b=map.tiltshift||map
       await b.whenIdle()
       const p=[131,310],ll=map.unproject(p)
       let slip=0
@@ -63,7 +63,7 @@ await session(async(browser,origin,family)=>{
   for(const place of ['edge','flatiron','200-clarendon','fenway-park']){
     await open('/world.html?local&place='+place)
     const result=await page.evaluate(async()=>{
-      const b=map.borough,c=b.camera,p=[195,422]
+      const b=map.tiltshift,c=b.camera,p=[195,422]
       const h=b.zoomAnchor(p)?.height??0
       const z=c.target[2]+h,k=h/(c.eye[2]-c.target[2])
       const [x,y]=c.framing.scale.map((scale,i)=>c.target[i]+k*(c.eye[i]-c.target[i])/scale)
@@ -113,7 +113,7 @@ await session(async(browser,origin,family)=>{
     // from the zoom on the subject held between the fingers.
     await open('/world.html?local&view=-73.975,40.76,14,36,32,0')
     const height=await page.evaluate(()=>{
-      window.facade=map.borough.zoomAnchor([131,310])
+      window.facade=map.tiltshift.zoomAnchor([131,310])
       return facade?.height
     })
     assert.ok(height>1)

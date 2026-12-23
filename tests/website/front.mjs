@@ -10,10 +10,10 @@ await session(async(browser,origin,family)=>{
       const page=await browser.newPage(),errors=watch(page),old=new URLSearchParams(query);
       await page.goto(origin+'/'+query,{waitUntil:'commit'});
       await page.waitForURL(url=>url.pathname==='/map');
-      await page.waitForFunction(()=>window.map?.borough);
+      await page.waitForFunction(()=>window.map?.tiltshift);
       const now=new URL(page.url()).searchParams;
       for(const [key,value] of old)if(key!=='view')assert.equal(now.get(key),value,query);
-      if(old.has('view'))assert.equal(await page.evaluate(()=>map.borough.city),'boston');
+      if(old.has('view'))assert.equal(await page.evaluate(()=>map.tiltshift.city),'boston');
       assert.deepEqual(errors,[]);
       await page.close();
     }),
@@ -28,7 +28,7 @@ await session(async(browser,origin,family)=>{
       for(const link of links.filter(l=>l.startsWith(origin)))assert.equal((await page.request.get(link)).status(),200,link);
       await page.click('[data-map]');
       await page.waitForURL(url=>url.pathname==='/map');
-      await page.waitForFunction(()=>window.map?.borough);
+      await page.waitForFunction(()=>window.map?.tiltshift);
       assert.deepEqual(errors,[]);
       await page.click('header a');
       await page.waitForURL(origin+'/');
@@ -38,7 +38,7 @@ await session(async(browser,origin,family)=>{
       // The drive returns to the map, not to the landing page.
       const page=await browser.newPage(),errors=watch(page);
       await page.goto(origin+'/map?city=new-york&place=chrysler');
-      await page.waitForFunction(()=>window.map?.borough&&new URLSearchParams(location.search).get('place')==='chrysler');
+      await page.waitForFunction(()=>window.map?.tiltshift&&new URLSearchParams(location.search).get('place')==='chrysler');
       await page.click('#drive');
       await page.waitForURL(/navigation/);
       await page.waitForFunction(()=>/place=chrysler/.test(document.querySelector('.back').href));

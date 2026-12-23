@@ -10,7 +10,7 @@ await session(async(browser,origin,family)=>{
     await page.goto((process.env.ORIGIN||origin)+'/navigation.html?from=97&theme='+theme);
     await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'));
     const result=await page.evaluate(async()=>{
-      const b=map.borough,cv=map.getCanvas(),gl=cv.getContext('webgl2');
+      const b=map.tiltshift,cv=map.getCanvas(),gl=cv.getContext('webgl2');
       const w=cv.width,h=cv.height;
       const {Marker}=await import('maplibre-gl');
       const probe=direction=>{

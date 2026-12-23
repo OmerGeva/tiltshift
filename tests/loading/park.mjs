@@ -34,11 +34,11 @@ await session(async(browser,origin,family)=>{
   await page.goto((ORIGIN||origin)+'/world.html?view=-73.9744,40.7736,16.65,52,28,0&theme='+THEME,
     {waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>{
-    const s=window.map?.borough?.getStats();
+    const s=window.map?.tiltshift?.getStats();
     return s&&(s.overview||s.groundTiles);
   });
   const initial=await page.evaluate(()=>{
-    const layer=map.borough;
+    const layer=map.tiltshift;
     const frames=window.framesSeen=[];
     let last=0,gesture=0,touch;
     map.on('movestart',()=>gesture++);
@@ -90,10 +90,10 @@ await session(async(browser,origin,family)=>{
   await pinch(.063,.39,45);
   await page.waitForFunction(()=>!map.isMoving());
   const {frames,settle,after,backend,gl}=await page.evaluate(async()=>{
-    const start=performance.now(),after=await map.borough.whenIdle();
-    const backend=map.borough.backend??'webgl2';
+    const start=performance.now(),after=await map.tiltshift.whenIdle();
+    const backend=map.tiltshift.backend??'webgl2';
     return {frames:window.framesSeen,settle:Math.round(performance.now()-start),after,backend,
-      gl:backend==='webgpu'?null:map.borough.renderer.gl.getError()};
+      gl:backend==='webgpu'?null:map.tiltshift.renderer.gl.getError()};
   });
   const moving=frames.filter(f=>f.moving);
   const input=moving.filter(f=>f.input!==null);

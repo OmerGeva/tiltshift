@@ -23,7 +23,7 @@ function merge(a:View,b:Partial<View>):View {
           bearing:b.bearing??a.bearing,altitude:b.altitude??a.altitude};
 }
 
-export class BoroughMap {
+export class TiltshiftMap {
   readonly ready:Promise<this>;
   readonly canvas=document.createElement('canvas');
   private readonly surface=document.createElement('div');

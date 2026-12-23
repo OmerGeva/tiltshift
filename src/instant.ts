@@ -1,4 +1,4 @@
-import {BoroughMap} from './index';
+import {TiltshiftMap} from './index';
 import {Camera,mercator,spin} from './camera';
 import {coverageAt,loadCatalog,local,openRegion,rootURL,solid,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
 import {opening} from './opening';
@@ -67,7 +67,7 @@ export async function createMap({onFirstView,terrainWindows,...options}:InstantO
       }finally{clearTimeout(timer);}
     }
   }catch(error){
-    console.warn('BoroughKit starts without a preview.',error);
+    console.warn('Tiltshift starts without a preview.',error);
     preview?.close();preview=undefined;
   }
   let map:Map|undefined;
@@ -78,7 +78,7 @@ export async function createMap({onFirstView,terrainWindows,...options}:InstantO
     await preview?.quiet();
     const current=preview&&{...preview.display,...pose(preview.controls.getView())};
     map=await createMap({...options,catalog,...current},preview);
-    await preview?.settle(map).catch(error=>console.warn('BoroughKit cuts the handover short.',error));
+    await preview?.settle(map).catch(error=>console.warn('Tiltshift cuts the handover short.',error));
     tell();check();
     return map;
   }catch(error){map?.remove();throw error;}
@@ -171,9 +171,9 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   }).catch(()=>{});
   const seed=source.city.then(({city,bytes})=>({city,extra:bytes}));
   seed.catch(()=>{});
-  let map:BoroughMap;
+  let map:TiltshiftMap;
   try {
-    map=new BoroughMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,
+    map=new TiltshiftMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,
       theme,adaptivePitch},{city:seed,head});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 
@@ -204,20 +204,20 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   const display={theme:theme??'day',labels:labels!==false};
   let next:Map|undefined,live:Map|undefined;
   const controls:FirstView={
-    getView:()=>live?.borough.getView()??map.getView(),
+    getView:()=>live?.tiltshift.getView()??map.getView(),
     onMove:fn=>map.on('move',fn),
     zoomBy(delta){if(live)live.zoomTo(live.getZoom()+delta);else map.zoomBy(delta);},
     resetNorth(){if(live)live.resetNorth();else map.flyTo({bearing:0},{duration:450});},
     setTheme(value){
       display.theme=value;
-      map.setTheme(value,{duration:360});next?.borough.setTheme(value,{duration:360});
+      map.setTheme(value,{duration:360});next?.tiltshift.setTheme(value,{duration:360});
     },
     setLabels(on){
       display.labels=on;
-      map.setLabels(on);next?.borough.setLabels(on);
+      map.setLabels(on);next?.tiltshift.setLabels(on);
     },
     show(id){
-      if(live){live.borough.show(id,{city:region.id});return;}
+      if(live){live.tiltshift.show(id,{city:region.id});return;}
       const place=region.places.find(m=>m.id===id);
       if(!place)throw Error('Unknown place '+id);
       const {clientWidth:w,clientHeight:h}=box;
@@ -283,9 +283,9 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
      * city can also go straight to the map. */
     async settle(host:Map) {
       next=host;
-      if(host.borough.getTheme()!==display.theme)host.borough.setTheme(display.theme,{duration:0});
-      host.borough.setLabels(display.labels);
-      const start=performance.now(),layer=host.borough;
+      if(host.tiltshift.getTheme()!==display.theme)host.tiltshift.setTheme(display.theme,{duration:0});
+      host.tiltshift.setLabels(display.labels);
+      const start=performance.now(),layer=host.tiltshift;
       const follow=()=>host.jumpTo(pose(map.getView()));
       const loaded=()=>{const s=layer.getStats();return s.groundTiles>0&&!s.pending;};
       let caught=false,synced=0;

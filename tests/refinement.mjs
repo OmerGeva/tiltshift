@@ -12,14 +12,14 @@ await session(async(browser,origin,family)=>{
     const block=new Promise(r=>allow=r);
     await page.route('**/landmarks/flatiron.bkm',async r=>{await block;await r.continue();});
     await page.goto((env.ORIGIN||origin)+(host?'/world.html':'/render.html')+'?place=flatiron&city=new-york&hide&local&quality=auto&theme='+(env.THEME||'night'));
-    await page.waitForFunction(()=>window.map?.borough||window.map?.city);
+    await page.waitForFunction(()=>window.map?.tiltshift||window.map?.city);
     await page.waitForFunction(()=>{
-      const b=map.borough||map;
+      const b=map.tiltshift||map;
       return b.stream?.busy.has('m/landmarks/flatiron.bkm') && b.getStats().pending===1 && !b.renderer.refining;
     });
     await page.evaluate(async()=>{
-      const b=map.borough||map;
-      const cv=map.borough?map.getCanvas():b.renderer.gl.canvas;
+      const b=map.tiltshift||map;
+      const cv=map.tiltshift?map.getCanvas():b.renderer.gl.canvas;
       const canvas=document.createElement('canvas');
       const w=canvas.width=104,h=canvas.height=192;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -31,7 +31,7 @@ await session(async(browser,origin,family)=>{
         for(let i=0;i<y.length;i++)y[i]=(data[4*i]+2*data[4*i+1]+data[4*i+2])*.25;
         trace.push({y,t:performance.now(),anim:b.renderer.refining});
       }
-      if(map.borough){
+      if(map.tiltshift){
         map.on('render',capture);
       }else{
         const render=b.renderer.render.bind(b.renderer);
@@ -41,9 +41,9 @@ await session(async(browser,origin,family)=>{
       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     });
     allow();
-    await page.evaluate(()=>(map.borough||map).whenIdle());
+    await page.evaluate(()=>(map.tiltshift||map).whenIdle());
     const result=await page.evaluate(()=>{
-      const b=map.borough||map;
+      const b=map.tiltshift||map;
       const start=trace[0].y,end=trace.at(-1).y;
       const roi=[];
       for(let i=0;i<start.length;i++)if(Math.abs(start[i]-end[i])>12)roi.push(i);

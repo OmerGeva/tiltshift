@@ -3,7 +3,7 @@
 An experimental build of [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js). `npm run build` copies `bundle` to `dist/maplibre-webgpu`. Only pages that ask for WebGPU load it. The default map keeps using the `maplibre-gl` package from npm.
 
 * **Base** · upstream `main` at `09dcd1c14` (6.23.0, 18 December 2026).
-* **Changes** · `maplibre-webgpu.patch`, a `git format-patch` series on that commit. It is in `vendor/maplibre-webgpu` of the [BoroughKit repository](https://github.com/sridvijay/boroughkit).
+* **Changes** · `maplibre-webgpu.patch`, a `git format-patch` series on that commit. It is in `vendor/maplibre-webgpu` of the [Tiltshift repository](https://github.com/tiltshift-maps/tiltshift).
 * **License** · BSD-3-Clause, see `LICENSE.txt`. The notices in the bundles are intact.
 
 Rebuild the three files from a clean checkout:
@@ -11,8 +11,8 @@ Rebuild the three files from a clean checkout:
 ```sh
 git clone https://github.com/maplibre/maplibre-gl-js.git
 cd maplibre-gl-js
-git switch -c boroughkit/webgpu 09dcd1c14
-git am /path/to/boroughkit/vendor/maplibre-webgpu/maplibre-webgpu.patch
+git switch -c tiltshift/webgpu 09dcd1c14
+git am /path/to/tiltshift/vendor/maplibre-webgpu/maplibre-webgpu.patch
 npm ci --ignore-scripts
 npm run codegen
 npm run build-prod

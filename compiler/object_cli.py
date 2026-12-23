@@ -79,7 +79,7 @@ def compile_one(city,obj,directory):
     path=recipe(src)
     base=city.out/"city.json"
     if not base.is_file():
-        raise ValueError(f"Missing base map at {base}. Select the matching tiles with BOROUGH_OUT.")
+        raise ValueError(f"Missing base map at {base}. Select the matching tiles with TILTSHIFT_OUT.")
     data=json.loads(base.read_text())
     city.out=directory/city.id
     city.out.mkdir(parents=True,exist_ok=True)

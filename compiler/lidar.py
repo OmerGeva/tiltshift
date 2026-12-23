@@ -31,7 +31,7 @@ geographic = Transformer.from_crs(3857,4326,always_xy=True)
 def request(url):
     if not hasattr(thread, 'client'):
         session = requests.Session()
-        session.headers['User-Agent'] = "BoroughKit/0.1 offline EPT reader"
+        session.headers['User-Agent'] = "Tiltshift/0.1 offline EPT reader"
         session.mount('https://', HTTPAdapter(max_retries=Retry(
             total=4, backoff_factor=1.3, status_forcelist=(429, 500, 502, 503, 504))))
         thread.client = session

@@ -6,9 +6,9 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(os.environ.get("BOROUGH_CACHE", ROOT / ".cache"))
+CACHE = Path(os.environ.get("TILTSHIFT_CACHE", ROOT / ".cache"))
 RAW = CACHE / "raw"
-OUTPUT = Path(os.environ.get("BOROUGH_OUT", ROOT / "tiles"))
+OUTPUT = Path(os.environ.get("TILTSHIFT_OUT", ROOT / "tiles"))
 FOOT = 1200 / 3937  # US survey foot
 RAW.mkdir(parents=True, exist_ok=True)
 

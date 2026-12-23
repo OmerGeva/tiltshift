@@ -63,4 +63,4 @@ export async function testServer() {
   return {url:'http://127.0.0.1:'+s.address().port,close:()=>{s.close();s.closeAllConnections();}};
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)
-  server().listen(port,host,()=>console.log(`BoroughKit at http://${host}:${port}`));
+  server().listen(port,host,()=>console.log(`Tiltshift at http://${host}:${port}`));

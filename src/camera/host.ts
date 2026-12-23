@@ -1,5 +1,5 @@
 import {LngLat as Position,type Map as Host,type MapOptions} from 'maplibre-gl';
-import type {BoroughLayer} from '../layer';
+import type {TiltshiftLayer} from '../layer';
 import {clamp,rad,spin} from '../camera';
 import type {Point,View} from '../types';
 import {northing,offset,shifted,type Lens} from './anchor';
@@ -21,7 +21,7 @@ type Proposed=Parameters<NonNullable<MapOptions['transformCameraUpdate']>>[0];
 
 interface Pivot {
   point:Point; view:View; opticalZoom:number;
-  anchor:ReturnType<BoroughLayer['zoomAnchor']>;
+  anchor:ReturnType<TiltshiftLayer['zoomAnchor']>;
 }
 
 function reuse(a:Pivot|undefined,b:View,p:Point){
@@ -35,7 +35,7 @@ function reuse(a:Pivot|undefined,b:View,p:Point){
 /** MapLibre continues each gesture from its *proposed* camera. Its rendered
  * camera can have a different pitch. Transfer only the difference between
  * their two ground rays, leaving its own pan/rotation/inertia intact. */
-function adjuster(map:Host,layer:BoroughLayer,profile:Perspective,first:View,point:Point,screen:Lens,saved?:Pivot) {
+function adjuster(map:Host,layer:TiltshiftLayer,profile:Perspective,first:View,point:Point,screen:Lens,saved?:Pivot) {
   const retained=reuse(saved,first,point);
   const anchor=retained?.anchor??layer.zoomAnchor(point);
   const optical=(retained?.opticalZoom??anchor?.opticalZoom??first.zoom)-first.zoom;
@@ -78,9 +78,9 @@ function adjuster(map:Host,layer:BoroughLayer,profile:Perspective,first:View,poi
   return {update,pivot,raised:!!anchor};
 }
 
-/** Adapt only user zooms and BoroughKit's named flights. No second camera,
+/** Adapt only user zooms and Tiltshift's named flights. No second camera,
  * event interception, private handler access or animation after moveend. */
-export function bindCamera(map:Host,layer:BoroughLayer,options:MapOptions){
+export function bindCamera(map:Host,layer:TiltshiftLayer,options:MapOptions){
   const profile=new Perspective();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const aroundWheel=typeof options.scrollZoom==='object'&&options.scrollZoom.around==='center';
@@ -117,9 +117,9 @@ export function bindCamera(map:Host,layer:BoroughLayer,options:MapOptions){
   map.on('touchend',()=>{fingers=false;});
   map.on('touchcancel',()=>{fingers=false;});
   map.on('movestart',event=>{
-    if('boroughDestination' in event){
+    if('tiltshiftDestination' in event){
       profile.reset();
-      flight=flightPitch(lens(map),last,event.boroughDestination as View);
+      flight=flightPitch(lens(map),last,event.tiltshiftDestination as View);
     }
   });
   map.on('zoomstart',e=>{

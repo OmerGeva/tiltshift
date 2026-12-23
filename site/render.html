@@ -18,11 +18,11 @@
     }
   }
 </script>
-<title>BoroughKit · Render surface</title>
+<title>Tiltshift · Render surface</title>
 <style>body{margin:0}main{width:100vw;height:100dvh}</style>
 <main id="surface"></main>
 <script type="module">
-import {BoroughMap} from './boroughkit.js'
+import {TiltshiftMap} from './tiltshift.js'
 const p=new URLSearchParams(location.search)
 const quality=p.get('quality') || 'high'
 const options={container:'#surface',city:p.get('city')||'new-york',quality,labels:p.has('labels'),
@@ -31,7 +31,7 @@ if(p.has('scale'))options.pixelRatio=Number(p.get('scale'))
 if(p.has('place'))options.place=p.get('place')
 if(p.has('worker'))options.workerURL='./worker.js'
 if(p.has('flat'))options.terrain=false
-const map=window.map=new BoroughMap(options)
+const map=window.map=new TiltshiftMap(options)
 if(p.has('play') && p.has('place')){
   await map.ready
   const model=map.landmarks.find(m=>m.id===p.get('place'))

@@ -2,7 +2,7 @@
 // The host's declarations use the GeoJSON namespace even when an app
 // opts out of automatic ambient types. The standalone scene stays separate.
 import {Map as HostMap,LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
-import {BoroughLayer,type LayerOptions} from './layer';
+import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {bindCamera} from './camera/host';
 import {profile} from './camera/perspective';
@@ -11,7 +11,7 @@ import {opening} from './opening';
 import {orbitLayer} from './gl/orbit';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
-export {BoroughLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
+export {TiltshiftLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
 export type {PositionBinding,MarkerOptions as PositionMarkerOptions} from './layer';
 export type {WorldSource};
 export {RouteCamera,type RouteFrame,type FollowFrame} from './camera/route';
@@ -32,7 +32,7 @@ export interface Options extends MapOptions, LayerOptions {
   beforeId?:string;
   /** Experimental. 'webgpu' needs a MapLibre build with a WebGPU backend, see
    * docs/webgpu.md. WebGL 2 takes over without one, without a suitable GPU,
-   * and when the device is lost. Read `map.borough.backend` for the outcome. */
+   * and when the device is lost. Read `map.tiltshift.backend` for the outcome. */
   renderer?:'webgl2'|'webgpu';
   /** Frame touch, wheel and control zooms by ground span. Enabled unless
    * the caller supplies transformCameraUpdate or requests a fixed angle. */
@@ -42,7 +42,7 @@ export interface Options extends MapOptions, LayerOptions {
 /** The part of the MapLibre fork that upstream does not have yet. It hangs
  * on the class because bundlers reject a name the npm package lacks. */
 type DeviceSource={requestWebGPUDevice?:(features?:GPUFeatureName[])=>Promise<GPUDevice|null>};
-export type Map=LibreMap&{readonly borough:BoroughLayer};
+export type Map=LibreMap&{readonly tiltshift:TiltshiftLayer};
 
 /** Resolve when callers can safely add regular MapLibre sources and layers. */
 export async function createMap(options:Options):Promise<Map>;
@@ -73,14 +73,14 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   const map=(preview?preview.around(make):make()) as Map;
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
-  const layer=new BoroughLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,
+  const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,
     id,catalog:directory,onError});
   layer.preview=preview;
-  Object.defineProperty(map,'borough',{value:layer});
+  Object.defineProperty(map,'tiltshift',{value:layer});
   // Without its shaders the city goes back to WebGL, as after a lost device.
   if(device)layer.addEventListener('gpuerror',e=>{
     e.preventDefault();
-    console.warn('BoroughKit continues with WebGL 2.',(e as CustomEvent).detail);
+    console.warn('Tiltshift continues with WebGL 2.',(e as CustomEvent).detail);
     device.destroy();
   });
   const lens=()=>{

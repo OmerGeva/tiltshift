@@ -47,7 +47,7 @@ export function partition(grid,bounds,header){
   return [split(true),split(false)];
 }
 export async function windows(){
-  const root=process.env.BOROUGH_OUT||'tiles';
+  const root=process.env.TILTSHIFT_OUT||'tiles';
   const input=file=>readFile(root+'/'+file).catch(e=>{if(e.code!=='ENOENT')throw e;});
   const catalog=await input('catalog.json');
   const output={windows:{},first:{}};

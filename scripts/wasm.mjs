@@ -31,13 +31,13 @@ export function compiler() {
 export const record=code=>sources()+' source\n'+createHash('sha256').update(code).digest('hex')+' mesh.wasm\n';
 export function compile() {
   // Paths of this checkout must not leak into the binary.
-  const target=join(tmpdir(),'boroughkit-wasm-'+createHash('sha256').update(root).digest('hex').slice(0,12));
+  const target=join(tmpdir(),'tiltshift-wasm-'+createHash('sha256').update(root).digest('hex').slice(0,12));
   const {RUSTFLAGS,CARGO_ENCODED_RUSTFLAGS,...env}=process.env;
   const {status,signal,error}=spawnSync('cargo',['build','--release','--locked','--offline','--quiet','--target-dir',target],
     {cwd:root,stdio:'inherit',env:{...env,CARGO_INCREMENTAL:'0',RUSTUP_AUTO_INSTALL:'0'}});
   // No status means that cargo never ran or was stopped. An older build may be there.
   if(status!==0)throw Error('cargo build failed: '+(error?.message??signal??'exit '+status));
-  return readFileSync(join(target,TARGET,'release/boroughkit_mesh.wasm'));
+  return readFileSync(join(target,TARGET,'release/tiltshift_mesh.wasm'));
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)) {

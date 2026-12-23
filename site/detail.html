@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#122034">
 <link rel="icon" href="./mark.svg">
-<title>Edge · BoroughKit</title>
+<title>Edge · Tiltshift</title>
 <style>
   *{box-sizing:border-box}
   body{font:550 14px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#fff;background:#122034;margin:0}
@@ -45,13 +45,13 @@
 <button id="next" aria-label="Next view"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 </nav>
 <script type="module">
-import {BoroughMap} from './boroughkit.js'
+import {TiltshiftMap} from './tiltshift.js'
 import {portraits} from './portraits.js'
 const views=portraits.edge, url=new URL(location.href)
 let index=Math.max(0,views.findIndex(v=>v.id===url.searchParams.get('view')))
 let night=url.searchParams.get('theme')==='night'
 const get=id=>document.getElementById(id)
-const map=window.map=new BoroughMap({container:'#scene',quality:'high',theme:night?'night':'day',place:'edge',labels:false,interactive:false})
+const map=window.map=new TiltshiftMap({container:'#scene',quality:'high',theme:night?'night':'day',place:'edge',labels:false,interactive:false})
 await map.ready
 function show(i){
   index=(i+views.length)%views.length

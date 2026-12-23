@@ -1,4 +1,4 @@
-import {BoroughMap} from '/boroughkit.js'
+import {TiltshiftMap} from '/tiltshift.js'
 import {aim,createPlanet,locate} from '/home/planet.js'
 
 const $=id=>document.getElementById(id)
@@ -68,7 +68,7 @@ function embed(node,options,hint){
     clearTimeout(hintTimer)
     hintTimer=setTimeout(()=>hint.classList.remove('on'),900)
   },{capture:true,passive:true})
-  const map=new BoroughMap({container:node,theme:theme(),...options})
+  const map=new TiltshiftMap({container:node,theme:theme(),...options})
   map.on('error',e=>console.error(e))
   maps.push(map)
   return map
@@ -238,7 +238,7 @@ wake()
 const other=()=>theme()==='night'?'day':'night'
 const samples={
   start:{
-    code:()=>`<i>import</i> { BoroughMap } <i>from</i> <s>'boroughkit/scene'</s>\n\n<i>const</i> map = <i>new</i> <u>BoroughMap</u>({\n  container: <s>'#map'</s>,\n  city: <s>'new-york'</s>,\n  place: <s>'one-world-trade-center'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\n<i>await</i> map.ready`,
+    code:()=>`<i>import</i> { TiltshiftMap } <i>from</i> <s>'tiltshift/scene'</s>\n\n<i>const</i> map = <i>new</i> <u>TiltshiftMap</u>({\n  container: <s>'#map'</s>,\n  city: <s>'new-york'</s>,\n  place: <s>'one-world-trade-center'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\n<i>await</i> map.ready`,
     note:'The city files are static. Any web server can send them.',
     run:async map=>{
       if(map.city!=='new-york')await map.setCity('new-york',{place:'one-world-trade-center'})
@@ -259,7 +259,7 @@ const samples={
     run:async(map,next)=>setTheme(next)
   },
   libre:{
-    code:()=>`<i>import</i> { createMap } <i>from</i> <s>'boroughkit'</s>\n<i>import</i> <s>'maplibre-gl/dist/maplibre-gl.css'</s>\n\n<i>const</i> map = <i>await</i> <u>createMap</u>({\n  container: <s>'map'</s>,\n  place: <s>'flatiron'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\nmap.borough.<u>setTheme</u>(<s>'night'</s>)`,
+    code:()=>`<i>import</i> { createMap } <i>from</i> <s>'tiltshift'</s>\n<i>import</i> <s>'maplibre-gl/dist/maplibre-gl.css'</s>\n\n<i>const</i> map = <i>await</i> <u>createMap</u>({\n  container: <s>'map'</s>,\n  place: <s>'flatiron'</s>,\n  tiles: <s>'/tiles/'</s>\n})\n\nmap.tiltshift.<u>setTheme</u>(<s>'night'</s>)`,
     note:'Use this one for a world map, your own layers and markers. <a href="/world.html?place=flatiron">Open the world map</a>'
   }
 }

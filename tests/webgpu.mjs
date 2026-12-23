@@ -17,8 +17,8 @@ await session(async(browser,origin,family)=>{
   };
   const open=(view,theme,setup)=>visit('/world.html?local&hide&theme='+theme+'&view='+view,setup);
   const idle=async page=>{
-    await page.waitForFunction(()=>window.map?.borough?.getStats().groundTiles>0,null,{timeout:60000});
-    await page.evaluate(()=>map.borough.whenIdle());
+    await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles>0,null,{timeout:60000});
+    await page.evaluate(()=>map.tiltshift.whenIdle());
   };
   // A page without navigator.gpu gets the WebGL renderer from the same build.
   const hide=()=>Object.defineProperty(navigator,'gpu',{value:undefined});
@@ -31,8 +31,8 @@ await session(async(browser,origin,family)=>{
   });
   for(const [theme,view] of views){
     const a=await open(view,theme,hide),b=await open(view,theme);
-    assert.equal(await a.page.evaluate(()=>map.borough.backend),'webgl2');
-    assert.equal(await b.page.evaluate(()=>map.borough.backend),'webgpu');
+    assert.equal(await a.page.evaluate(()=>map.tiltshift.backend),'webgl2');
+    assert.equal(await b.page.evaluate(()=>map.tiltshift.backend),'webgpu');
     const [x,y]=[await pixels(a.page),await pixels(b.page)];
     assert.equal(x.length,y.length);
     let sum=0,far=0;
@@ -51,7 +51,7 @@ await session(async(browser,origin,family)=>{
     for(const {page,errors} of [a,b]){
       await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'));
       const all=await pixels(page);
-      const [x,y,w,hidden]=await page.evaluate(()=>[...map.borough.project(trip.at(trip.position),.18),
+      const [x,y,w,hidden]=await page.evaluate(()=>[...map.tiltshift.project(trip.at(trip.position),.18),
         map.getCanvas().width,document.querySelector('.vehicle').style.visibility==='hidden']);
       assert.equal(hidden,false);
       const crop=[],r=24;
@@ -72,7 +72,7 @@ await session(async(browser,origin,family)=>{
     const page=await browser.newPage({viewport:{width:700,height:600}}),errors=watch(page);
     if(setup)await page.addInitScript(setup);
     await page.goto(origin+'/world.html?theme=day&view=-75.163,39.952,14.5,50,10');
-    await page.waitForFunction(()=>window.map?.borough&&map.getSource('bk-planet')&&map.areTilesLoaded());
+    await page.waitForFunction(()=>window.map?.tiltshift&&map.getSource('bk-planet')&&map.areTilesLoaded());
     await page.evaluate(()=>new Promise(r=>{map.once('idle',r);map.triggerRepaint();}));
     names.push(await pixels(page));
     assert.deepEqual(errors,[]);
@@ -87,7 +87,7 @@ await session(async(browser,origin,family)=>{
     page.on('request',r=>{if(!r.url().startsWith(origin)&&/^http/.test(r.url()))remote.push(r.url());});
     await page.goto(origin+'/world.html?view='+views[1][1]);
     await idle(page);
-    assert.equal(await page.evaluate(()=>map.borough.backend),'webgpu');
+    assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu');
     assert.deepEqual(remote,[]);
     await page.close();
   }
@@ -112,10 +112,10 @@ await session(async(browser,origin,family)=>{
     const {page,errors}=await open(views[3][1],'day');
     for(const [city,center] of [['new-york',[-73.98966,40.74132]],['san-francisco',[-122.4,37.79]]]){
       await page.evaluate(center=>map.jumpTo({center}),center);
-      await page.waitForFunction(city=>map.borough.city===city,city);
+      await page.waitForFunction(city=>map.tiltshift.city===city,city);
       await idle(page);
       const {mask,size}=await page.evaluate(()=>{
-        const {pages}=map.borough.renderer,[w,s,e,n]=map.borough.stream.city.bounds;
+        const {pages}=map.tiltshift.renderer,[w,s,e,n]=map.tiltshift.stream.city.bounds;
         return {mask:[pages.width,pages.height],size:[(e-w)/512,(n-s)/512]};
       });
       assert.deepEqual(mask,size,'The tile mask belongs to another city');
@@ -128,20 +128,20 @@ await session(async(browser,origin,family)=>{
     const {page}=await open(views[0][1],'day',()=>{
       GPUDevice.prototype.createComputePipelineAsync=()=>Promise.reject(Error('simulated compiler failure'));
     });
-    assert.deepEqual(await page.evaluate(()=>[map.borough.backend,map.borough.getStats().errors]),['webgl2',0]);
+    assert.deepEqual(await page.evaluate(()=>[map.tiltshift.backend,map.tiltshift.getStats().errors]),['webgl2',0]);
     await page.close();
     // On a device of the host's own, the layer reports it and settles.
     const own=await browser.newPage({viewport:{width:700,height:600}});
     await own.addInitScript(()=>{GPUDevice.prototype.createComputePipelineAsync=()=>Promise.reject(Error('simulated compiler failure'));});
     await own.goto(origin+'/world.html?local&hide&view=-30,30,3,0,0');
     const stats=await own.evaluate(async()=>{
-      const [{BoroughLayer},{Map,requestWebGPUDevice}]=await Promise.all([import('./map.js'),import('maplibre-gl')]);
+      const [{TiltshiftLayer},{Map,requestWebGPUDevice}]=await Promise.all([import('./map.js'),import('maplibre-gl')]);
       const el=document.body.appendChild(document.createElement('div'));
       el.style.cssText='position:fixed;inset:0';
       const host=new Map({container:el,webgpuDevice:await requestWebGPUDevice(),center:[-73.98966,40.74132],zoom:16,
         style:{version:8,sources:{},layers:[]}});
       await host.once('style.load');
-      const layer=new BoroughLayer({tiles:'/tiles/'});
+      const layer=new TiltshiftLayer({tiles:'/tiles/'});
       host.addLayer(layer);
       const {errors}=await layer.whenIdle();
       return {errors,backend:layer.backend,covered:layer.covered};
@@ -153,18 +153,18 @@ await session(async(browser,origin,family)=>{
   if(family==='chromium'){
     const {page}=await visit('/world.html?local&view='+views[1][1]);
     const ink=()=>page.evaluate(()=>{
-      const cv=document.querySelector('.borough-labels'),copy=document.createElement('canvas');
+      const cv=document.querySelector('.tiltshift-labels'),copy=document.createElement('canvas');
       copy.width=cv.width;copy.height=cv.height;
       const c=copy.getContext('2d');c.drawImage(cv,0,0);
       return c.getImageData(0,0,copy.width,copy.height).data.filter((v,i)=>i%4===3&&v>20).length;
     });
     const before=await ink();
     assert.ok(before>500,'No street names');
-    await page.evaluate(()=>{window.wiped=0;document.querySelector('.borough-labels').addEventListener('contextrestored',()=>wiped++);});
+    await page.evaluate(()=>{window.wiped=0;document.querySelector('.tiltshift-labels').addEventListener('contextrestored',()=>wiped++);});
     const cdp=await browser.newBrowserCDPSession();
     const {processInfo}=await cdp.send('SystemInfo.getProcessInfo');
     process.kill(processInfo.find(x=>x.type==='GPU').id,'SIGKILL');
-    await page.waitForFunction(()=>map.borough.backend==='webgl2');
+    await page.waitForFunction(()=>map.tiltshift.backend==='webgl2');
     await page.waitForFunction(()=>wiped);
     await page.waitForTimeout(300);
     await idle(page);
@@ -179,26 +179,26 @@ await session(async(browser,origin,family)=>{
   };
   const {page}=await open(views[0][1],'night',grab);
   await page.evaluate(()=>device.destroy());
-  await page.waitForFunction(()=>map.borough.backend==='webgl2');
+  await page.waitForFunction(()=>map.tiltshift.backend==='webgl2');
   await idle(page);
   const after=await pixels(page);
   assert.ok(after.some((v,i)=>i%4!==3&&v>150),'No city after the device was lost');
-  console.log(family,'device loss continues with',await page.evaluate(()=>map.borough.backend));
+  console.log(family,'device loss continues with',await page.evaluate(()=>map.tiltshift.backend));
   await page.close();
   // The drive goes on after the loss, with its route, arrow and camera mode.
   const drive=(await visit('/navigation.html?local',grab)).page;
   await drive.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'));
-  const state=()=>drive.evaluate(()=>{const b=map.borough;return {backend:b.backend,mode:trip.mode,route:!!map.getLayer('path')&&!!b.surface?.result,
-    arrow:!!b.pointer?.model,labels:document.querySelectorAll('.borough-labels').length};});
+  const state=()=>drive.evaluate(()=>{const b=map.tiltshift;return {backend:b.backend,mode:trip.mode,route:!!map.getLayer('path')&&!!b.surface?.result,
+    arrow:!!b.pointer?.model,labels:document.querySelectorAll('.tiltshift-labels').length};});
   assert.deepEqual(await state(),{backend:'webgpu',mode:'follow',route:true,arrow:true,labels:1});
   await drive.evaluate(()=>{trip.play();device.destroy();});
-  await drive.waitForFunction(()=>map.borough.backend==='webgl2');
+  await drive.waitForFunction(()=>map.tiltshift.backend==='webgl2');
   const metres=await drive.evaluate(()=>trip.position);
   await drive.waitForFunction(m=>trip.position>m+3,metres);
   await drive.evaluate(()=>trip.stop());
   await idle(drive);
   assert.deepEqual(await state(),{backend:'webgl2',mode:'follow',route:true,arrow:true,labels:1});
-  assert.equal(await drive.evaluate(()=>{const b=map.borough;map.remove();return !b.pointer&&!b.anchors&&!b.map;}),true);
+  assert.equal(await drive.evaluate(()=>{const b=map.tiltshift;map.remove();return !b.pointer&&!b.anchors&&!b.map;}),true);
   console.log(family,'the drive continues after the loss');
   await drive.close();
 });

@@ -15,8 +15,8 @@ await session(async(browser,origin,family)=>{
   })
   await page.goto((process.env.ORIGIN||origin)+'/map?local&place=flatiron')
   const settle=async()=>{
-    await page.waitForFunction(()=>window.map?.borough?.city&&!map.isMoving())
-    await page.evaluate(()=>map.borough.whenIdle())
+    await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
+    await page.evaluate(()=>map.tiltshift.whenIdle())
   }
   const locate=page.locator('#locate button')
   const supply=heading=>page.evaluate(heading=>fix({
@@ -28,13 +28,13 @@ await session(async(browser,origin,family)=>{
   await supply(0)
   await settle()
   const info=()=>page.evaluate(()=>{
-    const p=map.borough.pointer
+    const p=map.tiltshift.pointer
     return {heading:p?.style.showHeading??false,angle:p?.marker.getRotation()??0,
-      located:!!p?.model,under:!!map.getLayer('current-accuracy')&&!!map.borough.surface?.result,
+      located:!!p?.model,under:!!map.getLayer('current-accuracy')&&!!map.tiltshift.surface?.result,
       private:!decodeURIComponent(location.search+document.querySelector('#drive').href).includes('40.741825')}
   })
   assert.deepEqual(await info(),{heading:true,angle:0,located:true,under:true,private:true})
-  await page.evaluate(()=>{window.first=map.borough.pointer.model})
+  await page.evaluate(()=>{window.first=map.tiltshift.pointer.model})
   await supply(134)
   await settle()
   assert.equal((await info()).angle,134)
@@ -42,7 +42,7 @@ await session(async(browser,origin,family)=>{
   await supply(null)
   await settle()
   assert.deepEqual(await info(),{heading:false,angle:0,located:true,under:true,private:true})
-  assert.ok(await page.evaluate(()=>first===map.borough.pointer.model))
+  assert.ok(await page.evaluate(()=>first===map.tiltshift.pointer.model))
   await locate.click()
   await settle()
   assert.equal(await page.evaluate(()=>window.cleared),1)
@@ -71,7 +71,7 @@ await session(async(browser,origin,family)=>{
   }
   await page.evaluate(()=>{map.jumpTo({center:[-73.975,40.76],bearing:-22,pitch:36,zoom:14})})
   await settle()
-  const before=await page.evaluate(()=>map.borough.getView())
+  const before=await page.evaluate(()=>map.tiltshift.getView())
   for(const [id,z] of [['plus',16],['minus',14]]){
     await page.evaluate(id=>{document.getElementById(id).click();document.getElementById(id).click()},id)
     await settle()
@@ -79,7 +79,7 @@ await session(async(browser,origin,family)=>{
   }
   assert.ok(Math.abs(await page.evaluate(()=>map.getPitch())-before.pitch)<.01)
   await page.locator('#city').selectOption('boston')
-  await page.waitForFunction(()=>map.borough.city==='boston')
+  await page.waitForFunction(()=>map.tiltshift.city==='boston')
   await settle()
   assert.match(page.url(),/city=boston/)
   assert.equal(await page.evaluate(()=>map.getCanvas().getContext('webgl2').getError()),0)
@@ -88,7 +88,7 @@ await session(async(browser,origin,family)=>{
   assert.ok(await page.evaluate(()=>document.body.classList.contains('night')))
   await page.locator('.back').click()
   await settle()
-  assert.equal(await page.evaluate(()=>map.borough.city),'boston')
+  assert.equal(await page.evaluate(()=>map.tiltshift.city),'boston')
   assert.equal(await page.evaluate(()=>requests),0)
   assert.deepEqual(errors,[])
   console.log(family,'location, accuracy, privacy, zoom, touch targets and return from replay')

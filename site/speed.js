@@ -50,13 +50,13 @@ async function start(){
     theme:night?'night':'day',quality:['low','high'].includes(q.get('quality'))?q.get('quality'):'auto',interactive:false}
   if(q.has('renderer'))opts.renderer=q.get('renderer')
   let map
-  if(scene)map=new (await import('./boroughkit.js')).BoroughMap(opts)
+  if(scene)map=new (await import('./tiltshift.js')).TiltshiftMap(opts)
   else {
     const {createMap,loadCatalog}=await import('./map.js')
     map=await createMap({...opts,catalog:await initialCatalog(loadCatalog)})
   }
   window.map=map
-  const renderer=map.borough||map
+  const renderer=map.tiltshift||map
   await renderer.ready
   const waitStart=performance.now()
   for(;;){

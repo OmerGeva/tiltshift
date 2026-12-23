@@ -24,7 +24,7 @@ def download(url, name, params=None):
     for attempt in range(5):
         try:
             with requests.get(url, params=params, stream=True, timeout=(20, 240),
-                              headers={"User-Agent": "BoroughKit/0.1 open city compiler"}) as r:
+                              headers={"User-Agent": "Tiltshift/0.1 open city compiler"}) as r:
                 if r.status_code == 404 and name.startswith(("BOS_", "plan-BOS_")):
                     print(f"{name}: no survey file for grid cell, using state footprints", flush=True)
                     return None

@@ -4,7 +4,7 @@ Give each contributor one job and a directory. A Git worktree gives them an inde
 
 ## Start two jobs
 
-From the default `kit` checkout, with Node 22.16+ and npm installed, run the following.
+From the default `main` checkout, with Node 22.16+ and npm installed, run the following.
 
 ```sh
 npm run work -- start labels road-spacing --install
@@ -12,9 +12,9 @@ npm run work -- start loading slow-pan --install
 npm run work -- status
 ```
 
-Open the two printed folders in separate sessions. If the repo is named `boroughkit`, they are `../boroughkit-work/labels` and `../boroughkit-work/loading`. The first branch is `bk/labels/road-spacing`. Starting a second task in an occupied area leaves the existing checkout untouched. `status` lists local assignments. Separate machines need to coordinate branch and area names.
+Open the two printed folders in separate sessions. If the repo is named `tiltshift`, they are `../tiltshift-work/labels` and `../tiltshift-work/loading`. The first branch is `ts/labels/road-spacing`. Starting a second task in an occupied area leaves the existing checkout untouched. `status` lists local assignments. Separate machines need to coordinate branch and area names.
 
-The command starts from local `kit` without fetching or switching the current checkout. Set `BOROUGH_BASE` to another reviewed commit or branch if needed. Use the same value for checks and combined reviews. The optional `--install` runs a locked npm install with lifecycle scripts disabled. Model work also uses uv and a local Python 3.13 interpreter with the pinned object dependencies. Without `--install`, use your normal checkout setup. See [objects](objects.md) for the Python commands. Keep `BOROUGH_OUT` and `BOROUGH_CACHE` unset for standard isolated previews.
+The command starts from local `main` without fetching or switching the current checkout. Set `TILTSHIFT_BASE` to another reviewed commit or branch if needed. Use the same value for checks and combined reviews. The optional `--install` runs a locked npm install with lifecycle scripts disabled. Model work also uses uv and a local Python 3.13 interpreter with the pinned object dependencies. Without `--install`, use your normal checkout setup. See [objects](objects.md) for the Python commands. Keep `TILTSHIFT_OUT` and `TILTSHIFT_CACHE` unset for standard isolated previews.
 
 ## Who owns what
 
@@ -71,14 +71,14 @@ npm run model -- shots boston fenway-park
 npm run model -- preview boston fenway-park
 ```
 
-Use [the modeling skill](../.agents/skills/boroughkit-model/SKILL.md) for new objects and animation. Each contributor checks in only that object’s source folder. Shared files under `tiles/` are release outputs. A new city definition also needs a corresponding ground pack before object previews can run there.
+Use [the modeling skill](../.agents/skills/tiltshift-model/SKILL.md) for new objects and animation. Each contributor checks in only that object’s source folder. Shared files under `tiles/` are release outputs. A new city definition also needs a corresponding ground pack before object previews can run there.
 
 ## Review together
 
 Check the diffs, including model scripts, before executing contributed code. Have each contributor commit intended changes on their task branch. From the base checkout, combine at least two local branches.
 
 ```sh
-npm run work -- combine trial bk/labels/road-spacing bk/loading/slow-pan --install
+npm run work -- combine trial ts/labels/road-spacing ts/loading/slow-pan --install
 # In the printed review checkout
 npm test
 npm run preview
@@ -86,4 +86,4 @@ npm run preview
 
 For a review containing trusted object contributions, use `npm run preview -- --objects`. This compiles all recipes into a fresh directory under `.cache/`, writes one temporary catalog and serves it above the existing survey tiles. Restart this preview after edits. Individual previews and the released files stay intact.
 
-The review folder contains an uncommitted merge. Inputs and the base branch stay unchanged, even on conflicts. Use normal reviewed pull requests into `kit` for the actual changes. After review, discard only the temporary combination with `git merge --abort` in the review checkout. Once each task is landed, remove its clean, unused checkout with `git worktree remove PATH` from the base. Branches remain available. No command here publishes work or changes repository visibility.
+The review folder contains an uncommitted merge. Inputs and the base branch stay unchanged, even on conflicts. Use normal reviewed pull requests into `main` for the actual changes. After review, discard only the temporary combination with `git merge --abort` in the review checkout. Once each task is landed, remove its clean, unused checkout with `git worktree remove PATH` from the base. Branches remain available. No command here publishes work or changes repository visibility.

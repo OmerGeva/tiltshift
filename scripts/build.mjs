@@ -17,7 +17,7 @@ await writeFile('dist/worker.js',banner.js+'\n'+code);
 await writeFile('dist/mesh.bin',gzipSync(await readFile('wasm/mesh.wasm'),{level:9}));
 // The WebGPU renderer is a file of its own. Only a map that uses it loads it.
 const gpu={name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'./webgpu.js',external:true}))};
-for(const [entry,file] of [['index','boroughkit'],['map','map'],['gpu/index','webgpu']])
+for(const [entry,file] of [['index','tiltshift'],['map','map'],['gpu/index','webgpu']])
   await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',plugins:[gpu],
   define:{__WORKER__:JSON.stringify(code)},banner});
 // A draggable city first and MapLibre later. The three parts share one
@@ -37,7 +37,7 @@ export const ground=${JSON.stringify(await driveGround())};`);
 // Deliver the first map in the HTML response. Both 3D imports stay lazy.
 // esbuild escapes script-closing tags, including ones in survey labels.
 const replay=await build({...common,entryPoints:['dist/replay.js'],write:false,format:'esm',
-  external:['boroughkit','maplibre-gl'],supported:{'inline-script':true}});
+  external:['tiltshift','maplibre-gl'],supported:{'inline-script':true}});
 const html=await readFile('site/navigation.html','utf8');
 const tag='<script type="module" src="./replay.js"></script>';
 if(!html.includes(tag))throw Error('Missing navigation entry');
@@ -60,5 +60,5 @@ if(!page.includes(sheet)||!page.includes(open)||/<\/style/i.test(css))throw Erro
 await writeFile('dist/map.html',page.replace(sheet,()=>'<style>'+css+'</style>')
   .replace(open,()=>'<script>'+explorer.outputFiles[0].text+'</script>'));
 await prepareDelivery();
-const bytes=await readFile('dist/boroughkit.js');
-console.log(`BoroughKit ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);
+const bytes=await readFile('dist/tiltshift.js');
+console.log(`Tiltshift ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);

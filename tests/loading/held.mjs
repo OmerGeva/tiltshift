@@ -18,21 +18,21 @@ await session(async(browser,origin,family)=>{
     }
   };
   await page.goto(origin+'/world.html?view=-73.9744,40.7736,16.65,52,28,0');
-  await page.waitForFunction(()=>window.map?.borough?.city);
-  await page.evaluate(()=>map.borough.whenIdle());
+  await page.waitForFunction(()=>window.map?.tiltshift?.city);
+  await page.evaluate(()=>map.tiltshift.whenIdle());
   await send('touchStart',158);
   await pinch(158,28);
   await page.waitForFunction(()=>map.getZoom()<14.35&&map.isMoving());
   // Waiting for MapLibre idle would require lifting both fingers.
   await page.waitForFunction(()=>{
-    const s=map.borough.getStats();
+    const s=map.tiltshift.getStats();
     return !s.pending&&!s.overview&&!s.refining&&s.groundTiles>0;
   },null,{timeout:5000});
   assert.equal(await page.evaluate(()=>map.isMoving()),true);
   await pinch(28,158);
   await send('touchEnd');
   await page.waitForFunction(()=>!map.isMoving());
-  const final=await page.evaluate(()=>map.borough.whenIdle());
+  const final=await page.evaluate(()=>map.tiltshift.whenIdle());
   assert.equal(final.errors,0);
   assert.equal(final.pending,0);
   assert.equal(final.overview,false);
@@ -42,7 +42,7 @@ await session(async(browser,origin,family)=>{
   await pinch(158,28);
   await page.waitForFunction(()=>map.isMoving());
   await page.evaluate(()=>{
-    const stream=map.borough.stream;
+    const stream=map.tiltshift.stream;
     window.resumed=false;
     const update=stream.update.bind(stream);
     map.remove();

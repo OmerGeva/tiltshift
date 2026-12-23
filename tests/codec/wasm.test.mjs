@@ -234,11 +234,11 @@ test('the SDK points at the module beside it, and the package ships it',()=>{
   const {files,exports}=JSON.parse(readFileSync('package.json','utf8'));
   assert.ok(files.includes('dist/mesh.bin')&&exports['./mesh.bin']==='./dist/mesh.bin');
   assert.ok(gunzipSync(readFileSync('dist/mesh.bin')).equals(binary));
-  for(const name of ['map','boroughkit']) {
+  for(const name of ['map','tiltshift']) {
     // Bundlers look for this exact form.
     assert.match(readFileSync(`dist/${name}.js`,'utf8'),/new URL\("\.\/mesh\.bin",import\.meta\.url\)/);
   }
-  for(const name of ['map','boroughkit','worker'])assert.match(readFileSync(`dist/${name}.js`,'utf8'),/Copyright \(c\) \d+, Mapbox/);
+  for(const name of ['map','tiltshift','worker'])assert.match(readFileSync(`dist/${name}.js`,'utf8'),/Copyright \(c\) \d+, Mapbox/);
 });
 
 test('a build without cargo fails rather than reuse an older binary',()=>{

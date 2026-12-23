@@ -43,14 +43,14 @@ await session(async(browser,_url,family)=>{
     await page.locator('#plus').click();
     await page.locator('#labels').click();
     await page.waitForTimeout(550);
-    assert.equal(await page.evaluate(()=>!!window.map?.borough),false);
+    assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false);
     wait=false;
     for(const send of hold)send();
-    await page.waitForFunction(()=>window.map?.borough?.city==='new-york'&&!map.isMoving());
-    const stats=await page.evaluate(()=>map.borough.whenIdle());
+    await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york'&&!map.isMoving());
+    const stats=await page.evaluate(()=>map.tiltshift.whenIdle());
     assert.equal(stats.errors,0);
     assert.ok(stats.groundTiles>0);
-    assert.equal(await page.evaluate(()=>map.borough.getTheme()),'night');
+    assert.equal(await page.evaluate(()=>map.tiltshift.getTheme()),'night');
     assert.ok(await page.evaluate(()=>map.getZoom()>18.5));
     assert.equal(await page.locator('#labels').getAttribute('aria-pressed'),'true');
     const only=requests.filter(p=>/^\/(tiles|start)\/|^\/maplibre-gl\.mjs$/.test(p));
@@ -66,7 +66,7 @@ await session(async(browser,_url,family)=>{
     // Exercise the actual worker across the height boundary. Two jobs
     // share one expansion and match an ordinary unsplit decode byte for byte.
     const same=await page.evaluate(async()=>{
-      const city=map.borough.stream.city,grid=city.relief;
+      const city=map.tiltshift.stream.city,grid=city.relief;
       const cases=[{file:'3/0_0.bkt'},{
         file:'landmarks/flatiron.bkm',position:city.landmarks.find(m=>m.id==='flatiron').position
       }];
@@ -128,11 +128,11 @@ await session(async(browser,_url,family)=>{
       await page.locator('#city').selectOption('boston');
       assert.ok(await page.evaluate(()=>originalCity.aborted&&!nextCity.aborted));
       assert.equal(await page.locator('#place').inputValue(),'fenway-park');
-      assert.equal(await page.evaluate(()=>!!window.map?.borough),false);
+      assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false);
       wait=false;
       for(const send of pending)send();
-      await page.waitForFunction(()=>window.map?.borough?.city==='boston');
-      await page.evaluate(()=>map.borough.whenIdle());
+      await page.waitForFunction(()=>window.map?.tiltshift?.city==='boston');
+      await page.evaluate(()=>map.tiltshift.whenIdle());
       assert.equal(paths.filter(p=>p==='/tiles/catalog.json').length,1);
       assert.equal(paths.filter(p=>p==='/tiles/boston/city.json').length,1);
       assert.ok(!paths.includes('/tiles/new-york/overview.bka'));
@@ -153,13 +153,13 @@ await session(async(browser,_url,family)=>{
       await page.goto(site+'/map?place=edge&local',{waitUntil:'commit'});
       await page.locator('#status').waitFor({state:'hidden',timeout:7000});
       assert.equal(await page.locator('#map canvas[role="application"]').count(),1);
-      assert.equal(await page.evaluate(()=>!!window.map?.borough),false);
+      assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false);
       hold=false;
       for(const send of pending)send();
-      await page.waitForFunction(()=>window.map?.borough?.city==='new-york');
+      await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york');
       const view=await page.evaluate(async()=>{
-        await map.borough.whenIdle();
-        const v=map.borough.getView();
+        await map.tiltshift.whenIdle();
+        const v=map.tiltshift.getView();
         return [...v.center,v.zoom,v.pitch,v.bearing,v.altitude].join(',');
       });
       await page.addInitScript(()=>{
@@ -168,8 +168,8 @@ await session(async(browser,_url,family)=>{
           .observe(document,{childList:true,subtree:true});
       });
       await page.goto(site+'/map?local&view='+view);
-      await page.waitForFunction(()=>window.map?.borough?.city==='new-york');
-      await page.evaluate(()=>map.borough.whenIdle());
+      await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york');
+      await page.evaluate(()=>map.tiltshift.whenIdle());
       assert.equal(await page.evaluate(()=>window.preview),false);
       assert.deepEqual(errors,[]);
       await page.close();
@@ -197,12 +197,12 @@ await session(async(browser,_url,family)=>{
         release();
       }
       if(scenario==='stalled complement')await page.locator('#place').selectOption('one-world-trade-center');
-      await page.waitForFunction(()=>window.map?.borough?.city==='new-york'&&!map.isMoving());
-      const stats=await page.evaluate(()=>map.borough.whenIdle());
+      await page.waitForFunction(()=>window.map?.tiltshift?.city==='new-york'&&!map.isMoving());
+      const stats=await page.evaluate(()=>map.tiltshift.whenIdle());
       assert.equal(stats.errors,0,scenario);
       assert.ok(stats.groundTiles>0,scenario);
       assert.equal(files.filter(p=>p.endsWith('/terrain.bkh')).length,scenario==='late model'?0:1,scenario);
-      assert.equal(await page.evaluate(()=>map.borough.renderer.gl.getError()),0,scenario);
+      assert.equal(await page.evaluate(()=>map.tiltshift.renderer.gl.getError()),0,scenario);
       if(scenario==='stalled complement')assert.ok(await page.evaluate(()=>map.getCenter().lat<40.72));
       assert.deepEqual(errors,[],scenario);
       await page.close();

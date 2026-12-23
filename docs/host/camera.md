@@ -8,14 +8,14 @@ Look at a region and the camera levels out so north and the street grid are easy
 
 A pinch follows the midpoint of the two fingers. When they land on a modeled landmark, the host uses the same height field that checks label visibility. It solves for the ground target behind the visible point on the building. This happens once per new pivot and needs no GPU readback. Ordinary street gestures use the map's ground plane. A two-finger tilt sets a new preference. Reverse a zoom to retrace the curve.
 
-`createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.borough.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `boroughkit/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
+`createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.tiltshift.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `tiltshift/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
 
 ## Show the route while the map loads
 
-Use `boroughkit/route` on its own for a first view. It needs only your coordinates and the size of the map in CSS pixels. It works on a server and in a browser without a canvas, tile server or map library.
+Use `tiltshift/route` on its own for a first view. It needs only your coordinates and the size of the map in CSS pixels. It works on a server and in a browser without a canvas, tile server or map library.
 
 ```js
-import {RouteCamera, routeProjector} from 'boroughkit/route'
+import {RouteCamera, routeProjector} from 'tiltshift/route'
 
 function preview(coordinates, width, height, metres) {
   const route = new RouteCamera(coordinates)
@@ -28,7 +28,7 @@ function preview(coordinates, width, height, metres) {
 
 Draw `line` and `fix` in SVG or on a canvas. Recompute the view and projection after a resize. For an overview use `route.overview(frame)`. The preview assumes a flat surface. Terrain, buildings and shadows arrive with the full map.
 
-Load `const {createMap, RouteFollower} = await import('boroughkit')` when ready. Start `createMap` with the same centre, zoom, pitch and bearing as `view`. Reuse `route` with the follower and use the same padding and distance. See [the drive](../navigation/replay.md) for the handoff, data sources and slow-connection test.
+Load `const {createMap, RouteFollower} = await import('tiltshift')` when ready. Start `createMap` with the same centre, zoom, pitch and bearing as `view`. Reuse `route` with the follower and use the same padding and distance. See [the drive](../navigation/replay.md) for the handoff, data sources and slow-connection test.
 
 ## Follow a route
 
@@ -36,7 +36,7 @@ Supply a longitude/latitude polyline from your router. Each update takes distanc
 
 ```js
 import {Marker} from 'maplibre-gl'
-import {RouteCamera, RouteFollower} from 'boroughkit'
+import {RouteCamera, RouteFollower} from 'tiltshift'
 
 function guide(map, coordinates) {
   const route = new RouteCamera(coordinates)
@@ -45,7 +45,7 @@ function guide(map, coordinates) {
   })
   const marker = new Marker({anchor: 'center', subpixelPositioning: true})
     .setLngLat(route.pointAt(0)).addTo(map)
-  const shape = map.borough.positionMarker(marker, {follow: driver, maxWidth: 6.1})
+  const shape = map.tiltshift.positionMarker(marker, {follow: driver, maxWidth: 6.1})
   return {
     fix(metres, timestamp, speed) { driver.track(metres, {timestamp, speed}) },
     seek(metres) { driver.update(metres) },
@@ -71,11 +71,11 @@ Use `update(metres, {speed})` to seek, reset the fix clock, move backwards, or r
 
 - `RouteCamera` is the geometry only. Use `distanceAt(index)` for an original vertex, `pointAt` and `bearingAt` for the arrow, and `viewAt` or `overview` for a camera pose. Input coordinates should trace the road. Consecutive duplicate points are fine.
 - `RouteFollower` looks further ahead at speed. It opens up a bend before the car turns and leaves space for the exit. At arrival the car moves towards the centre. It emits `modechange` on entry into `follow`, `free` or `overview`. A drag or scroll releases the camera. Keep sending progress in every mode. Recentring tracks the moving car during the transition. When the car is on screen, the camera levels out before rotating and keeps the car on a direct screen path. `overview({duration: 0})` skips the flight. Read `transitioning` while a flight is in progress.
-- Add the usual GeoJSON source and line layers to MapLibre. Pass their IDs in paint order to `map.borough.drape(['rim', 'edge', 'path'])` to place them below buildings. See [the replay](../../site/navigation.js) for line progress, themes and a complete example.
+- Add the usual GeoJSON source and line layers to MapLibre. Pass their IDs in paint order to `map.tiltshift.drape(['rim', 'edge', 'path'])` to place them below buildings. See [the replay](../../site/navigation.js) for line progress, themes and a complete example.
 
 ## Position and width
 
-A map supports one active position model and any number of regular `map.borough.anchor(marker)` pins. The 3D arrow borrows the city's light and depth. Its short rounded outline fits both a maximum width in metres and a maximum size in CSS pixels (31 by default). Choose a safe maximum for the vehicle at the centre of your route. It defaults to 4.4 m. Call `shape.update({maxWidth})` when the provider reports a different limit.
+A map supports one active position model and any number of regular `map.tiltshift.anchor(marker)` pins. The 3D arrow borrows the city's light and depth. Its short rounded outline fits both a maximum width in metres and a maximum size in CSS pixels (31 by default). Choose a safe maximum for the vehicle at the centre of your route. It defaults to 4.4 m. Call `shape.update({maxWidth})` when the provider reports a different limit.
 
 Where local pavement is available, the layer checks the rotated outline against sidewalks and traffic islands. It reuses the meshes as they arrive and requests no extra tiles. The follower samples the adjacent 28 m in both directions to ease through a narrow stretch. The current position is checked separately on each draw. A tighter limit applies immediately. Extra space revealed by a late tile opens over 240 ms. While waiting for pavement the model is capped at 4.4 m or the supplied maximum, whichever is smaller.
 

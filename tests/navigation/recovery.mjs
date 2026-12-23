@@ -11,14 +11,14 @@ async function recovery(browser,origin,family,sparse){
   await page.goto((process.env.ORIGIN||origin)+'/navigation.html?theme=night&local'+(sparse?'&fixes=1':''))
   await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready'))
   const result=await page.evaluate(async sparse=>{
-    const b=map.borough,gl=map.getCanvas().getContext('webgl2'),ext=gl.getExtension('WEBGL_lose_context')
+    const b=map.tiltshift,gl=map.getCanvas().getContext('webgl2'),ext=gl.getExtension('WEBGL_lose_context')
     if(!ext)return null
     const samples=[],problems=[]
     map.on('error',e=>problems.push(e.error.message))
     const next=()=>new Promise(requestAnimationFrame)
     const snapshot=()=>samples.push({
       city:b.city,route:!!map.getLayer('path')&&!!b.surface?.result,
-      marker:!!b.pointer?.model,canvases:document.querySelectorAll('.borough-labels').length,
+      marker:!!b.pointer?.model,canvases:document.querySelectorAll('.tiltshift-labels').length,
       host:!!map.getLayer(b.id),mode:trip.mode,glError:gl.getError()
     })
     const waitForMotion=async from=>{

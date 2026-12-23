@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>Fifth Avenue · BoroughKit</title>
+<title>Fifth Avenue · Tiltshift</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
 {
@@ -17,7 +17,7 @@
   const version=retry?'?retry='+Date.now():''
   // ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
   const host=url.searchParams.get('renderer')==='webgpu'?'./maplibre-webgpu/':'./'
-  const imports={boroughkit:'./map.js'+version,'maplibre-gl':host+'maplibre-gl.mjs'+version}
+  const imports={tiltshift:'./map.js'+version,'maplibre-gl':host+'maplibre-gl.mjs'+version}
   const loader=document.createElement('script')
   loader.type='importmap'
   loader.textContent=JSON.stringify({imports})

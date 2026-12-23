@@ -8,7 +8,7 @@ import {branchArea,describe,owner,violations} from '../scripts/areas.mjs'
 
 test('object and city ownership is precise, including untracked sources and outputs',()=>{
   const area='object/new-york/flatiron'
-  assert.equal(branchArea('bk/'+area+'/cornice'),area)
+  assert.equal(branchArea('ts/'+area+'/cornice'),area)
   assert.equal(owner('cities/new-york/city.json'),'city/new-york')
   assert.equal(owner('cities/new-york/landmarks/flatiron/source.json'),area)
   assert.equal(violations(area,[
@@ -30,10 +30,10 @@ test('object and city ownership is precise, including untracked sources and outp
 })
 
 test('two independent folders combine in a third checkout without editing the base',()=>{
-  const dir=mkdtempSync(join(tmpdir(),'boroughkit work '))
+  const dir=mkdtempSync(join(tmpdir(),'tiltshift work '))
   const root=join(dir,'project'),area=join(dir,'project-work')
   const exec=(cwd,cmd,...args)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:'pipe',env:{
-    ...process.env,BOROUGH_BASE:'kit',GIT_CONFIG_GLOBAL:process.platform==='win32'?'NUL':'/dev/null',
+    ...process.env,TILTSHIFT_BASE:'main',GIT_CONFIG_GLOBAL:process.platform==='win32'?'NUL':'/dev/null',
     GIT_AUTHOR_NAME:'Fixture',GIT_COMMITTER_NAME:'Fixture',GIT_AUTHOR_EMAIL:'fixture@example.invalid',
     GIT_COMMITTER_EMAIL:'fixture@example.invalid'
   }}).trim()
@@ -42,7 +42,7 @@ test('two independent folders combine in a third checkout without editing the ba
   try{
     mkdirSync(join(root,'scripts'),{recursive:true})
     for(const name of ['work.mjs','areas.mjs'])cpSync(resolve('scripts',name),join(root,'scripts',name))
-    git(root,'init','--quiet','--initial-branch=kit')
+    git(root,'init','--quiet','--initial-branch=main')
     git(root,'add','scripts')
     git(root,'commit','-qm','Seed')
     const base=git(root,'rev-parse','HEAD')
@@ -59,7 +59,7 @@ test('two independent folders combine in a third checkout without editing the ba
       git(path,'commit','-qm',id)
     }
     const east=join(area,'object/test/east')
-    const br=items.map(id=>'bk/object/test/'+id+'/demo')
+    const br=items.map(id=>'ts/object/test/'+id+'/demo')
     writeFileSync(join(east,'surprise.txt'),'x')
     assert.throws(()=>task(east,'check'),/outside/)
     assert.throws(()=>task(root,'combine','pair',...br),/Uncommitted/)
@@ -71,7 +71,7 @@ test('two independent folders combine in a third checkout without editing the ba
     assert.equal(git(preview,'rev-parse','HEAD'),base)
     assert.equal(git(root,'status','--porcelain'),'')
     assert.equal(git(east,'status','--porcelain'),'')
-    assert.match(task(root,'status'),/bk\/review\/pair\/preview/)
+    assert.match(task(root,'status'),/ts\/review\/pair\/preview/)
     assert.throws(()=>task(root,'start','labels','../bad'),/lowercase/)
   }finally{rmSync(dir,{force:true,recursive:true})}
 })

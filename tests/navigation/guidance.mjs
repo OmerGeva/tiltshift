@@ -13,9 +13,9 @@ await session(async(browser,origin,family)=>{
   const mode=()=>page.evaluate(()=>trip.mode)
   const control=id=>page.locator('#'+id).click()
   const finish=()=>page.waitForFunction(()=>!trip.transitioning)
-  const settle=()=>page.evaluate(()=>map.borough.whenIdle())
+  const settle=()=>page.evaluate(()=>map.tiltshift.whenIdle())
   const footprints=(canopy=false)=>page.evaluate(async canopy=>{
-    const b=map.borough,gl=map.getCanvas().getContext('webgl2')
+    const b=map.tiltshift,gl=map.getCanvas().getContext('webgl2')
     const {tile,crop}=b.pointer.model,body=new Uint8Array(tile.w*tile.h*4)
     const mask=()=>{
       const prior=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING)
@@ -93,7 +93,7 @@ await session(async(browser,origin,family)=>{
   await finish()
   await settle()
   const visibility=await page.evaluate(async()=>{
-    const {marker,model,follow}=map.borough.pointer,states=[]
+    const {marker,model,follow}=map.tiltshift.pointer,states=[]
     follow.release()
     for(const d of [3,21,30,36,51,60]){
       // Keep the correct heading on the cross street while the camera
@@ -116,7 +116,7 @@ await session(async(browser,origin,family)=>{
   // right edge, then hide it behind buildings for part of the rotation.
   for(const button of ['recenter','overview']){
     const samples=await page.evaluate(async button=>{
-      const b=map.borough,points=[]
+      const b=map.tiltshift,points=[]
       const read=()=>{
         const [x,y]=b.project(trip.at(0),.18)
         const hidden=document.querySelector('.vehicle').style.visibility==='hidden'
@@ -147,13 +147,13 @@ await session(async(browser,origin,family)=>{
   await page.waitForTimeout(225)
   await page.mouse.up()
   await page.waitForFunction(()=>trip.mode==='free'&&!map.isMoving())
-  const free=await page.evaluate(()=>map.borough.getView())
+  const free=await page.evaluate(()=>map.tiltshift.getView())
   await page.waitForFunction(d=>trip.position>d+5,initial)
-  assert.deepEqual(await page.evaluate(()=>map.borough.getView()),free)
+  assert.deepEqual(await page.evaluate(()=>map.tiltshift.getView()),free)
   await control('recenter')
   await finish()
   assert.equal(await mode(),'follow')
-  const [x,y]=await page.evaluate(()=>map.borough.project(trip.at(trip.position)))
+  const [x,y]=await page.evaluate(()=>map.tiltshift.project(trip.at(trip.position)))
   assert.ok(x>120&&x<260&&y>400&&y<555)
   await control('overview')
   await page.waitForTimeout(100)
@@ -183,9 +183,9 @@ await session(async(browser,origin,family)=>{
   try{
     await page.goto((process.env.ORIGIN||origin)+'/navigation.html?local&overview&from=22',
       {waitUntil:'domcontentloaded'})
-    await page.waitForFunction(()=>window.trip&&document.body.classList.contains('interactive')&&map.borough.getStats().pending>0)
+    await page.waitForFunction(()=>window.trip&&document.body.classList.contains('interactive')&&map.tiltshift.getStats().pending>0)
     assert.equal(await mode(),'overview')
-    assert.ok(await page.evaluate(()=>map.borough.getStats().overview&&!document.body.classList.contains('ready')))
+    assert.ok(await page.evaluate(()=>map.tiltshift.getStats().overview&&!document.body.classList.contains('ready')))
     await control('play')
     await page.waitForFunction(()=>trip.position>trip.junction-21)
     await control('play')

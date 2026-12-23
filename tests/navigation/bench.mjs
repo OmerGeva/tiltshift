@@ -24,7 +24,7 @@ await session(async(browser,origin,family)=>{
     await page.addInitScript(()=>{
       performance.setResourceTimingBufferSize(2000)
       const measure=()=>{
-        const b=window.map?.borough,stats=b?.getStats()
+        const b=window.map?.tiltshift,stats=b?.getStats()
         if(!window.planAt&&document.body?.classList.contains('planned'))window.planAt=performance.now()
         if(!window.readyAt&&stats?.frames&&document.body.classList.contains('interactive')){
           window.readyAt=performance.now()
@@ -35,7 +35,7 @@ await session(async(browser,origin,family)=>{
     await page.goto(site+'/navigation.html?theme='+theme+'&from=58&fixes='+FIXES+'&play',{waitUntil:'domcontentloaded'})
     await page.waitForFunction(()=>window.readyAt)
     const result=await page.evaluate(async ms=>{
-      const b=map.borough,start=trip.position,frames=[]
+      const b=map.tiltshift,start=trip.position,frames=[]
       let old=start,hidden=0,missing=0,slip=0,reverse=0
       const read=()=>{
         if(trip.position===old)return

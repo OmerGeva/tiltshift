@@ -20,7 +20,7 @@ BIN = r"(?<!DOITT )(?<!\d)\d{7}(?!\d)"
 
 def rebuild(city, id, out):
     """Child process. Prints the project files read while the recipe runs."""
-    os.environ["BOROUGH_OUT"] = out
+    os.environ["TILTSHIFT_OUT"] = out
     sys.path.insert(0, str(ROOT/"compiler"))
     import landmarks
     from common import City

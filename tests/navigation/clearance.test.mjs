@@ -8,7 +8,7 @@ import {camera,direction,junction} from '../../dist/navigation.js'
 const {decodeTile}=await source('src/decode.ts')
 const {pointerMesh}=await source('src/gl/pointer/mesh.ts')
 const {STRIDE}=await source('src/mesh.ts')
-const root=(process.env.BOROUGH_OUT||'tiles')+'/new-york/'
+const root=(process.env.TILTSHIFT_OUT||'tiles')+'/new-york/'
 const city=json(root+'city.json'),{origin,scale}=city
 const {StreetClearance}=await source('src/camera/clearance.ts')
 const street=new StreetClearance(),batches=[]

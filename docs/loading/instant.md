@@ -1,11 +1,11 @@
 # The first view
 
-`boroughkit/instant` exports a `createMap` with the same options and result as
-`boroughkit`. It draws the city with BoroughKit's own renderer first, then
+`tiltshift/instant` exports a `createMap` with the same options and result as
+`tiltshift`. It draws the city with Tiltshift's own renderer first, then
 downloads MapLibre and hands over. The promise resolves after the handover.
 
 ```js
-import {createMap} from 'boroughkit/instant'
+import {createMap} from 'tiltshift/instant'
 const map=await createMap({container:'map',city:'new-york',
   onFirstView(view){
     spinner.remove()
@@ -25,7 +25,7 @@ zoomIn.onclick=()=>map.zoomIn()
 - **No preview** below zoom 12, for a custom `style`, WebGPU, or any host
   option the preview does not know. The view must fit inside the survey.
   A steep named shot can let the farthest tenth of the screen wait for
-  world tiles. Other views near the boundary start with `boroughkit`.
+  world tiles. Other views near the boundary start with `tiltshift`.
   So does a preview that fails.
   `onFirstView` then runs without a controller right before the promise resolves.
 - **Cost.** There are two WebGL contexts until the handover, and the complete
@@ -84,7 +84,7 @@ draggable preview or visible host ground. `model` is the end of the selected
 model download. `host` records when the full map API becomes available.
 `idle` requires ground with no queued local refinement. The byte fields
 sum completed encoded response bodies and exclude partial transfers.
-`map.borough.getStats()` counts logical binary data across the handover,
+`map.tiltshift.getStats()` counts logical binary data across the handover,
 including bytes served out of HTTP cache. These answer different questions.
 
 `node tests/web/opening.mjs` exercises early controls, delayed models and

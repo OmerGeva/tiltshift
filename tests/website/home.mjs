@@ -23,7 +23,7 @@ await session(async(browser,origin)=>{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' overflows');
     await shot('1-hero');
     const total=await page.evaluate(()=>Math.round(performance.getEntriesByType('resource')
-      .filter(f=>/\/tiles\/|\/boroughkit\.js$|\/earth-/.test(new URL(f.name).pathname)).reduce((sum,f)=>sum+f.encodedBodySize,0)/1000));
+      .filter(f=>/\/tiles\/|\/tiltshift\.js$|\/earth-/.test(new URL(f.name).pathname)).reduce((sum,f)=>sum+f.encodedBodySize,0)/1000));
     assert.ok(total>700&&total<2200,'weight '+total);
     console.log(name,'first view',total,'KB');
     // The box grows for a moment after it appears.

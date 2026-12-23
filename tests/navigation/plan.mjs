@@ -50,7 +50,7 @@ async function handoff(page,origin,family,query,rotate){
         return x<r.left-16||x>r.right+16||y<r.top-16||y>r.bottom+16
       })
       return {x,y,clear,blue:color[2]>color[0]+70&&color[3]===255,
-        map:!!window.map?.borough,distance:document.querySelector('#distance').innerText,
+        map:!!window.map?.tiltshift,distance:document.querySelector('#distance').innerText,
         night:document.body.classList.contains('night')}
     })
     assert.ok(!prior.map&&prior.blue&&prior.clear,JSON.stringify(prior))
@@ -58,7 +58,7 @@ async function handoff(page,origin,family,query,rotate){
   }finally{unblock()}
   await page.waitForFunction(()=>window.trip&&document.body.classList.contains('ready')&&!document.getElementById('plan'))
   const next=await page.evaluate(()=>({
-    point:map.borough.project(trip.at(trip.position),.18),
+    point:map.tiltshift.project(trip.at(trip.position),.18),
     distance:document.querySelector('#distance').innerText
   }))
   const slip=Math.hypot(next.point[0]-prior.x,next.point[1]-prior.y)

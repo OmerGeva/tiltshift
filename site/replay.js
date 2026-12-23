@@ -95,7 +95,7 @@ if(!film){
   window.addEventListener('resize',sketch)
 }
 async function start(){
-  const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('boroughkit'),import('maplibre-gl')])
+  const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('tiltshift'),import('maplibre-gl')])
   const map=window.map=await createMap({container:'map',renderer:p.get('renderer')||undefined,tiles:'/tiles/',quality:film?'high':'auto',
     theme:night?'night':'day',labels:false,world:film||p.has('local')?false:undefined,interactive:!film,
     ...camera.viewAt(position,{...options,width:innerWidth,height:innerHeight}),
@@ -189,7 +189,7 @@ async function replay({map,driver}){
   $('recenter').onclick=()=>driver.follow()
   $('theme').onclick=()=>{
     night=!night;colors()
-    map.borough.setTheme(night?'night':'day')
+    map.tiltshift.setTheme(night?'night':'day')
     progress=-1
     display()
   }
@@ -214,7 +214,7 @@ async function replay({map,driver}){
   // A usable first frame can precede detailed facades by seconds. Let
   // someone steer immediately, even if a single detail tile stalls.
   function showControls(){
-    const {frames,errors}=map.borough.getStats()
+    const {frames,errors}=map.tiltshift.getStats()
     if(!frames){
       if(errors&&!plan.querySelector('button'))offline()
       return
@@ -238,6 +238,6 @@ async function replay({map,driver}){
     }
   }
   map.on('render',showControls)
-  await map.borough.whenIdle()
+  await map.tiltshift.whenIdle()
   document.body.classList.add('ready')
 }
