@@ -1,7 +1,7 @@
 // Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.
 export interface Shading {uniforms:Record<string,string>;code:string}
 
-export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
+export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32","waterRegion":"vec4f"},code:`
 var<private> tinted:bool;
 var<private> transform:mat4x4f;
 var<private> instanced:bool;
@@ -29,6 +29,7 @@ var<private> span:f32;
 var<private> soft:i32;
 var<private> texel:f32;
 var<private> time:f32;
+var<private> waterRegion:vec4f;
 var<private> position:vec3f;
 var<private> normal:vec4f;
 var<private> properties:vec4f;
@@ -126,6 +127,9 @@ fn vertex_main(){
   if(M.x < .5){
     clipPosition.z+=.0000017 * clipPosition.w;
   }
+  if(M.x == 1. || M.x == 2. || M.x == 13. || M.x == 31. || M.x == 68.){
+    M.x= - M.x;
+  }
 }
 fn replaced()->bool{
   if(pageLevel < 0){
@@ -170,7 +174,7 @@ fn box2(uv:vec2f,ext:vec2f,aa:vec2f)->f32{
   var d:vec2f=smoothstep(ext - aa,ext + aa,abs(uv));
   return (1. - d.x) * (1. - d.y);
 }
-fn coverage(normal:vec3f,lit:f32)->f32{
+fn coverage(normal:vec3f,lit:f32,water:bool)->f32{
   var s:vec3f=(light * vec4f(P,1.)).xyz * .5 + .5;
   var edge:f32=max(abs(s.x - .5),abs(s.y - .5));
   if(edge >= .5 || s.z > 1. || s.z < 0.){
@@ -180,7 +184,7 @@ fn coverage(normal:vec3f,lit:f32)->f32{
   var depth:f32=max(span,1200.) / .775;
   var bias:f32=texel * (.147 + .64 * (1. - lit)) * span / depth;
   s.z-=bias;
-  if(soft == 0){
+  if(soft == 0 || water){
     var t:vec2f=vec2f(texel * .82,texel * .39);
     var u:vec2f=vec2f( - t.y,t.x);
     var c:f32=sample_shade(vec3f(s.xy + t,s.z)) + sample_shade(vec3f(s.xy - t,s.z)) + sample_shade(vec3f(s.xy + u,s.z)) + sample_shade(vec3f(s.xy - u,s.z));
@@ -210,6 +214,80 @@ fn coverage(normal:vec3f,lit:f32)->f32{
     lightSum+=sample_shade(vec3f(s.xy + delta,s.z + dot(slope,delta)));
   }
   return (1. - lightSum / f32(samples)) * fade;
+}
+fn crest(p:vec2f,right:vec2f,footprint:f32)->f32{
+  var cell:vec2f=vec2f(p.x + .43 * floor(p.y),p.y);
+  var seed:f32=hash(floor(cell));
+  var delta:vec2f=fract(cell) - .5 - .434 * (fract(seed * vec2f(73.65,41.36)) - .5);
+  var f:vec2f=vec2f(dot(delta,right),dot(delta,vec2f( - right.y,right.x)));
+  var pulse:f32=.5 + .5 * sin(time * .97 + seed * 42.);
+  var x:f32=f.x / (.073 + .154 * pulse);
+  var drift:f32=f.y + .047 * (pulse - .5);
+  var d:f32=drift + (.081 * fract(seed * 8.) - .056) * x * x + .008 * x;
+  var aa:f32=max(.002,.058 * footprint);
+  var fade:f32=smoothstep(.36,.85,seed) * (.17 + .83 * pulse);
+  var line:f32=1. - smoothstep( - aa,aa,abs(d) - .019 * (1. - x * x));
+  var light:f32=fade * max(0.,1. - x * x * x * x);
+  var echo:f32=1. - smoothstep( - aa,aa,abs(d + .055 - .011 * x) - .011 + .054 * (x + .42) * (x + .42));
+  var spark:vec2f=abs(vec2f(f.x - .023,.48 * drift));
+  var star:f32=1. - smoothstep(.029 - aa,.056 + aa,spark.x + spark.y + 112. * spark.x * spark.y);
+  return (line + .68 * echo * step(.68,seed) + star * step(.951,seed)) * light;
+}
+fn waterColor(k:i32,v:vec3f,dx:vec2f,footprint:f32,river:bool)->vec3f{
+  var p:vec2f=mat2x2f(.857,.515, - .515,.857) * P.xy;
+  var bed:f32=noise2(p * vec2f(.00593,.01142));
+  var swell:f32=noise2(p * vec2f(.045,.089) + vec2f(.042,.096) * time + bed * 2.5);
+  var bend:f32=(swell - .5) * 2.;
+  var fine:f32=1. - smoothstep(.246,.696,footprint);
+  var inland:f32=select(smoothstep(.35,3.,P.z),0.,k == 1);
+  var mud:f32=saturate((P.x - waterRegion.x) * waterRegion.z) * (1. - inland);
+  var reach:f32=1. - smoothstep(.72,2.67,footprint);
+  var shallows:f32=mix(.46,smoothstep(.17,.87,bed + .034 * bend),.31 + .69 * reach);
+  var deep:vec3f=mix(vec3f(.094,.44,.692),vec3f(.045,.493,.631),inland);
+  var pale:vec3f=mix(vec3f(.162,.641,.779),vec3f(.14,.75,.657),inland);
+  var silt:vec3f=mix(vec3f(.506,.364,.222),vec3f(.678,.503,.315),shallows);
+  var body:vec3f=mix(mix(deep,pale,shallows),silt,mud);
+  if(k == 13){
+    body=vec3f(.151,.732,.823);
+  }
+  if(k == 68){
+    body=M.yzw / 255.;
+    if(waterRegion.w > 0.){
+      var basin:vec2f=(P.xy - waterRegion.xy) * waterRegion.w;
+      basin.y=(basin.y - .18 * basin.x) * 2.19;
+      var depth:f32=dot(basin,basin) + bend * .08;
+      var clear:vec3f=mix(vec3f(.023,.289,.702),vec3f(.121,.825,.778),smoothstep(.015,1.13,depth));
+      body=mix(clear,body,smoothstep(2.4,6.4,depth));
+    }
+  }
+  var shadow:f32=0.;
+  if(shadows){
+    shadow=coverage(vec3f(0.,0.,1.),sun.z,true) * (1. - smoothstep(3.4,5.,mpp)) * (1. - smoothstep(.8,1.,night));
+  }
+  var grazing:f32=1. - abs(v.z);
+  var c:vec3f=mix(body,body * vec3f(.21,.272,.448) + vec3f(.01,.017,.077),night);
+  c=mix(c,horizon,.031 + .55 * grazing * grazing);
+  c+=vec3f(.022,.029,.03) * bend * (1. - .64 * night) * reach;
+  c*=1. - shadow * vec3f(.38,.296,.217);
+  if(reflectance > 0. && river){
+    var pool:f32=select(0.,1.,k == 68 || k == 13);
+    var ripple:f32=fine * sin(p.y * 1.21 + .85 * sin(p.x * .53 + time * .37) + 2.4 * bend - time);
+    var warp:vec2f=(vec2f(.26,.51) * bend + vec2f(.112,.49) * ripple) * (.008 + .012 * fine) * (1. - .46 * pool);
+    var image_:vec4f=sample_mirrorImage(fragCoord.xy / resolution + warp);
+    var weight:f32=reflectance * (.251 + .351 * grazing + .207 * night) * (1. - .28 * pool);
+    var level:f32=1. - smoothstep(1.,4.,abs(P.z - plane.z));
+    c+=level * weight * (image_.rgb * vec3f(.77,.942,1.) - image_.a * c);
+  }
+  var right:vec2f=normalize(dx + vec2f(.000001,0.));
+  var shine:f32=0.;
+  if(fine > 0.){
+    shine=crest(P.xy / 10.,right,footprint) * fine;
+  }
+  if(fine < 1. && reach > 0.){
+    shine+=crest(P.xy / 31.,right,footprint * .323) * reach * .84 * (1. - fine);
+  }
+  c+=vec3f(.798,.789,.711) * shine * (1. - .754 * night) * (1. - .69 * shadow);
+  return c;
 }
 fn stone(k:i32,tint:f32)->vec3f{
   var base:vec3f;
@@ -350,12 +428,6 @@ fn facade(family:i32,compact:bool,n:vec3f,v:vec3f,metres:f32,widths:vec3f,uvWidt
   }
 }
 fn ground(k:i32)->vec3f{
-  if(k == 1 || k == 2 || k == 13){
-    return select(vec3f(.329,.712,.842),vec3f(.377,.784,.891),k == 13);
-  }
-  if(k == 31){
-    return vec3f(.325,.672,.653);
-  }
   if(k == 3){
     return vec3f(.70,.827,.561);
   }
@@ -421,7 +493,8 @@ fn ground(k:i32)->vec3f{
   }
   return vec3f(.922,.912,.871);
 }
-fn fragment_main(){
+fn surfaceColor(v_in:vec3f)->vec4f{
+  var v=v_in;
   var dx:vec3f=dpdx(P);var dy:vec3f=(-dpdy(P));
   var uvWidths:vec2f=fwidth(UV.xy);
   var metres:f32=1. / (cssFocal * fragCoord.w);
@@ -429,7 +502,7 @@ fn fragment_main(){
     discard;
   }
   var side:f32=dot(vec3f(P.xy,1.),plane);
-  var k:i32=i32(M.x + .5);
+  var k:i32=i32(abs(M.x) + .5);
   var pane:bool=k == 111;
   var silvered:bool=k == 112;
   if(pane || silvered){
@@ -440,7 +513,7 @@ fn fragment_main(){
     k=64;
   }
   var river:bool=dot(plane.xy,plane.xy) < .1;
-  var water:bool=k == 1 || k == 2 || k == 13 || k == 31 || k == 68;
+  var water:bool=M.x < 0.;
   if(reflectance < 0.){
     if(river){
       if(water || P.z <= plane.z + .15 || (k < 32 && k != 15 && k != 19)){
@@ -450,9 +523,12 @@ fn fragment_main(){
       discard;
     }
   }
+  if(water){
+    var footprint:f32=sqrt(max(dot(dx.xy,dx.xy),dot(dy.xy,dy.xy)));
+    return vec4f(waterColor(k,v,dx.xy,footprint,river),select(254. / 255.,1.,soft == 0));
+  }
   var var_:f32=M.y / 255.;
   var n:vec3f=normalize(N + vec3f(.00001));
-  var v:vec3f=normalize(eye - P);
   if(k == 50 && M.w > 254.){
     var r:f32=dot(UV.xy,UV.xy);
     if(r > 1.){
@@ -754,11 +830,6 @@ fn fragment_main(){
     if(k == 67){
       emissive=vec3f(1.06,.735,.365) * .82;
     }
-    if(k == 68){
-      base*=.906;
-      glaze=.262;
-      emissive=base * .135;
-    }
     if(k == 69){
       emissive=base * .54;
       ambient=1.07;
@@ -846,7 +917,7 @@ fn fragment_main(){
   }
   var shadow:f32=0.;
   if(shadows && lit > 0.){
-    shadow=coverage(n,lit) * (1. - smoothstep(3.4,5.,mpp)) * (1. - smoothstep(.8,1.,night));
+    shadow=coverage(n,lit,false) * (1. - smoothstep(3.4,5.,mpp)) * (1. - smoothstep(.8,1.,night));
   }
   var ao:f32=ambient * (1. - shadow * .059);
   var dusk:f32=night * (1. - night) * 4.;
@@ -865,12 +936,6 @@ fn fragment_main(){
   if(k >= 64 && k < 96){
     shadeColor=vec3f(.391,.442,.59);
   }
-  if(k == 1 || k == 2 || k == 13){
-    shadeColor=vec3f(.085,.215,.42);
-  }
-  if(k == 31){
-    shadeColor=vec3f(.12,.307,.42);
-  }
   if(k == 3 || k == 4 || k == 5 || k == 50 || k == 51 || k == 55 || k == 87){
     shadeColor=vec3f(.135,.381,.502);
   }
@@ -884,30 +949,6 @@ fn fragment_main(){
   }
   var c:vec3f=mix(day,dark,smoothstep(.0,.958,nightMix));
   c+=emissive * smoothstep(.23,.964,night);
-  if(water){
-    var grazing:f32=(1. - abs(v.z)) * (select(1.,.72,k == 31));
-    var q:vec2f=P.xy + vec2f(.26,.11) * time;
-    var scale:f32=1. / (1. + mpp * 1.64);
-    var longwave:f32=2. * noise2(q * .022) - 1.;
-    var uvw:vec2f=mat2x2f(.84,.542, - .542,.84) * q;
-    var a:f32=2. * noise2(uvw * vec2f(.083,.312) + longwave) - 1.;
-    var b:f32=2. * noise2(uvw * vec2f(.251,.873) + vec2f(.22, - .52) * time) - 1.;
-    var wave:f32=sin(a * 3.2 + b * 1.59 + longwave);
-    var r:f32=wave * .59 + b * .32 * scale + longwave * .21;
-    var sparkle:f32=smoothstep(.837,1.,wave) * smoothstep(.42,.99,b);
-    c+=vec3f(.102,.242,.197) * grazing * grazing * (1. - night * .77) * (select(1.,.34,k == 68));
-    var rippleFade:f32=(1. - .95 * smoothstep(.4,4.,mpp)) * (select(1.,.534,k == 31));
-    c+=vec3f(.042,.067,.071) * rippleFade * (.59 * r * scale + .56 * longwave) * (1. - night * .65);
-    c+=vec3f(.34,.38,.31) * rippleFade * sparkle * scale * (1. - night * .94);
-    if(reflectance > 0. && river){
-      var warp:vec2f=vec2f(b * .28 + .12 * longwave,r) * (.0029 + .0062 * scale);
-      var uv:vec2f=fragCoord.xy / resolution + warp;
-      var image_:vec4f=sample_mirrorImage(uv);
-      var reflectionWeight:f32=reflectance * (.373 + .376 * grazing + .14 * night) * (select(1.,.627,k == 68));
-      var level:f32=1. - smoothstep(1.,4.,abs(P.z - plane.z));
-      c+=level * reflectionWeight * (image_.rgb * vec3f(.793,.937,1.) - image_.a * c);
-    }
-  }
   if(silvered){
     var ray:vec3f=reflect( - v,n);
     var skyLight:vec3f=skyColor(ray,horizon,sun,night);
@@ -919,13 +960,23 @@ fn fragment_main(){
     c=mix(c,image * vec3f(.85,.925,1.),reflectance * (.49 - .12 * night));
   }
   c+=dusk * (vec3f(.246,.081,.009) * lit * (1. - shadow) + vec3f(.01,.0,.05));
-  if(highlight.a > 0. && k >= 32 &&  ! water){
+  if(highlight.a > 0. && k >= 32){
     var luma:f32=dot(c,vec3f(.2126,.7152,.0722));
     var edgeLight:f32=pow(1. - min(1.,abs(dot(v,n))),3.);
     var coat:vec3f=highlight.rgb * (.53 + .52 * luma + .22 * lit * (1. - shadow) + .11 * night);
     coat+=c * .12 + vec3f(.12 * edgeLight) + emissive * night * .24;
     c=mix(c,coat,highlight.a);
   }
+  var receiver:bool=(k < 32 || deck || k == 93 || k == 95) && n.z > .52;
+  var alpha:f32=select(1.,0.,receiver && reflectance >= 0.);
+  if(pane){
+    alpha=.133 + .355 * pow(max(0.,1. - abs(dot(n,v))),2.7);
+  }
+  return vec4f(c,alpha);
+}
+fn fragment_main(){
+  var v:vec3f=normalize(eye - P);
+  var surface:vec4f=surfaceColor(v);
   var range:f32=distance(eye,P);
   var mist:f32=smoothstep(haze.x,haze.y,range) * (.712 - .118 * night);
   mist=mix(mist,1.,smoothstep(haze.y * 1.13,haze.y * 2.71 + 388.,range));
@@ -936,11 +987,7 @@ fn fragment_main(){
   var edge:vec2f=min(P.xy - bounds.xy,bounds.zw - P.xy);
   var dissolve:f32=1. - smoothstep(0.,min(1200.,max(84.,mpp * 68.)),min(edge.x,edge.y));
   var fog:vec3f=select(horizon,skyColor( - v,horizon,sun,night),farEnd > 0.);
-  var receiver:bool=(k < 32 || deck || k == 93 || k == 95) &&  ! water && n.z > .52;
-  color=vec4f(mix(c,fog,max(mist,dissolve)),select(1.,0.,receiver && reflectance >= 0.));
-  if(pane){
-    color.a=.133 + .355 * pow(max(0.,1. - abs(dot(n,v))),2.7);
-  }
+  color=vec4f(mix(surface.rgb,fog,max(mist,dissolve)),surface.a);
 }`};
 
 export const sky:Shading={uniforms:{"center":"vec3f","east":"vec3f","north":"vec3f","horizon":"vec3f","sun":"vec3f","night":"f32"},code:`
@@ -1012,10 +1059,38 @@ fn tangent(axis:vec2f,z:f32,ray:vec3f)->vec3f{
   var a:f32=at(st - pixel * axis);var b:f32=at(st + pixel * axis);
   return select(vec3f(axis * b / focal,0.) + ray * (b - z),vec3f(axis * a / focal,0.) + ray * (z - a),abs(a - z) < abs(b - z));
 }
-fn fragment_main(){
-  var texelColor:vec4f=sample_image(st);
-  var raw:vec3f=texelColor.rgb;
-  var z:f32=at(st);
+fn land(uv:vec2f,z:f32,reach:f32)->f32{
+  var a:f32=sample_image(uv).a;
+  if(a > .99){
+    return 0.;
+  }
+  return (1. - a) * (1. - smoothstep(reach,reach * 1.63,abs(at(uv) - z)));
+}
+fn bank(u:vec2f,v:vec2f,z:f32,reach:f32)->f32{
+  var sum:f32=land(st + u,z,reach) + land(st - u,z,reach) + land(st + v,z,reach) + land(st - v,z,reach);
+  return min(1.,sum * .63);
+}
+fn shore(c_in:vec3f,z:f32)->vec3f{
+  var c=c_in;
+  var scale:f32=clamp(2.65 * focal / z,1.38,22.);
+  var reach:vec2f=pixel * scale * vec2f(1.,.76);
+  var dz:f32=scale * z / focal;
+  var outer:f32=bank(vec2f(reach.x,0.),vec2f(0.,reach.y),z,1.4 + 1.97 * dz);
+  var rim:f32=bank(vec2f(pixel.x,0.) * 1.72,vec2f(0.,pixel.y) * 1.61,z,1.67 + 3.3 * z / focal);
+  if(rim + outer == 0.){
+    return c;
+  }
+  var middle:f32=bank(reach * .44,reach * vec2f( - .44,.44),z,1.4 + 1.04 * dz);
+  var light:vec3f=mix(vec3f(.343,.945,.833),vec3f(1.,.845,.552),smoothstep( - .078,.082,c.r - c.g));
+  light=mix(light,vec3f(.104,.408,.506),night);
+  c=mix(c,light,.157 * outer + .245 * middle);
+  return mix(c,mix(vec3f(.821,1.,.949),light,night),.575 * rim);
+}
+fn shadeSurface(raw_in:vec3f,z:f32,blur:f32,water:bool)->vec3f{
+  var raw=raw_in;
+  if(water && blur <= .55){
+    return mix(shore(raw,z),raw,smoothstep(.08,.55,blur));
+  }
   var ray:vec3f=vec3f((st - .5) / pixel / focal,1.);
   var n:vec3f=normalize(cross(tangent(vec2f(0,1),z,ray),tangent(vec2f(1,0),z,ray)));
   var r:f32=clamp(radius * focal / z,4.,64.);
@@ -1024,7 +1099,6 @@ fn fragment_main(){
   var occlusion:f32=0.;
   var bokeh:vec3f=raw;
   var weight:f32=1.;
-  var blur:f32=clamp(abs(1. - focus / z) * aperture,0.,46.);
   for(var i:i32=0;i < 24;i++){
     if(i >= taps){
       break;
@@ -1047,8 +1121,20 @@ fn fragment_main(){
     }
   }
   raw=mix(raw,bokeh / weight,smoothstep(.55,1.9,blur));
+  if(water){
+    return raw;
+  }
   var ao:f32=min(.43,1.37 * occlusion / f32(taps)) * (1. - smoothstep(orbit * 1.42 + 41.,orbit * 3.71 + 115.,z));
   raw*=1. - ao * vec3f(1.,.916,.724) * (1. - night * .34);
+  return raw;
+}
+fn fragment_main(){
+  var texelColor:vec4f=sample_image(st);
+  var raw:vec3f=texelColor.rgb;
+  var z:f32=at(st);
+  var blur:f32=clamp(abs(1. - focus / z) * aperture,0.,46.);
+  var water:bool=abs(texelColor.a - 254. / 255.) < .00195;
+  raw=shadeSurface(raw,z,blur,water);
   if(night > .07){
     var bloom:vec3f=sample_halo(st).rgb * .239 + sample_aura(st).rgb * .471;
     var lum:f32=max(raw.r,max(raw.g,raw.b));
@@ -1056,7 +1142,7 @@ fn fragment_main(){
   }
   var vignette:f32=dot(st - .5,st - .5);
   raw*=1.017 - .115 * vignette;
-  color=vec4f(refine(raw,z),select(1.,texelColor.a,keepSurface));
+  color=vec4f(refine(raw,z),select(1.,texelColor.a,keepSurface &&  ! water));
 }`};
 
 export const lamps:Shading={uniforms:{"street":"bool","camera":"mat3x3f","eye":"vec3f","scale":"vec2f","clip":"vec2f","pixel":"vec2f","opacity":"f32"},code:`

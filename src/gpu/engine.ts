@@ -3,6 +3,7 @@ import {clamp,displacement,rad,type Camera} from '../camera';
 import {FadeClock} from '../gl/history';
 import {Ranges,clipPlanes} from '../gl/ranges';
 import {mirrorPlanes,reflection,type Reflection} from '../gl/reflection';
+import {waterRegion} from '../gl/water';
 import {lightMatrix,ShadowClock} from '../gl/light';
 import type {Batch,Engine,Frame,Output} from '../gl/scene';
 import {Mesh,UP,type Geometry} from '../mesh';
@@ -310,7 +311,8 @@ export class Renderer implements Engine {
                     .99-.754*night+.055*dusk-.187*low];
     // On small screens use the sky and ripple model directly.
     const mirror=!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
-    const shared={light:this.light,sun:this.sun,night,time:frame.time,bounds:c.city.bounds,mpp:c.mpp,cssFocal:c.focal,
+    const shared={light:this.light,sun:this.sun,night,time:frame.time,waterRegion:waterRegion(c.city),
+      bounds:c.city.bounds,mpp:c.mpp,cssFocal:c.focal,
       detail:clamp(1.4-c.mpp*.94,0,1),horizon:sky,haze:c.haze,farEnd:c.shot?.visibility?c.far:0,
       texel:1/this.resolution,shadows:useShadow,span:this.shadowSpan,hasCover:!!this.land};
     const phase=night===0?1 as const:night===1&&!useShadow?2 as const:undefined;
