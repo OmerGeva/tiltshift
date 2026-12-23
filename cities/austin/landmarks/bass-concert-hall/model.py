@@ -84,13 +84,14 @@ def storefront(m, wall, s, z, w, h, count, trim, pane, *, entry=(), out=.075):
     wall.box(s,z+h,w+.19,.32,.13,trim,out+.057)
 
 
-def pickets(m,wall,z,h,color,spacing=1.98,*,base=True):
+def pickets(m,wall,z,h,color,spacing=1.98,*,base=True,end=True):
     """Return rail, top rail and slim metal uprights."""
     wall.box(wall.length/2,z+h-.09,wall.length,.09,.105,color)
     if base:
         wall.box(wall.length/2,z+.18,wall.length,.064,.074,color)
     n=round(wall.length/spacing) if m.detail else 2
-    for j in range(max(n,1)+1):
+    # End shared runs with a single post at the junction.
+    for j in range(max(n,1)+int(end)):
         wall.box(j*wall.length/max(n,1),z,.084,.084,h,color)
 
 
@@ -165,7 +166,7 @@ def build(m):
                     if (j+int(z*.21))%4==0:
                         f.panel(s,z-3.87,pitch-.3,3.21,glass("abc6cb"),.15)
         f.box(f.length/2,20.39,f.length+.32,.67,.48,bright)
-        pickets(m,f,20.88,1.16,dark,1.63)
+        pickets(m,f,20.88,1.16,dark,1.63,end=k==1)
     f=m.wall((-26.29,-103.07),(5.26,-103.07))
     storefront(m,f,15.76,1.06,24.12,4.43,12,dark,glass("405e70"),entry=(1,2,5,6,9,10))
     canopy(m,f,15.77,5.22,33.66,4.71,steel,bright)
