@@ -1,5 +1,5 @@
 import {rad,spin} from './camera';
-import {parseRelief} from './terrain';
+import {readRelief} from './terrain';
 import type {Map as Host} from 'maplibre-gl';
 import type {Stream} from './stream';
 import type {CityManifest,Landmark,LngLat,Point,View} from './types';
@@ -61,17 +61,14 @@ export function openRegion(base:string,region:Region,signal:AbortSignal,terrain:
   if(files)arrivals.delete(region);
   const binary=async(file?:string)=>file?(await get(root+file,signal,files)).arrayBuffer():undefined;
   const manifest=get(root+'city.json',signal,files).then(r=>r.json()) as Promise<CityManifest>;
-  return {root,manifest,city:read(),overview:()=>binary(region.overview)};
+  return {root,manifest,city:read(),overview:()=>binary(region.overview),
+    asset:(path:string,abort=signal)=>get(path,abort,files)};
   async function read(){
     const [city,heights]:[CityManifest,ArrayBuffer|undefined]=await Promise.all([
       manifest,binary(terrain?region.terrain:undefined)
     ]);
     if(city.version!==1||city.id!==region.id)throw Error('Unsupported city manifest');
-    if(heights){
-      const raw=new Uint8Array(heights)[0]===31?
-        await new Response(new Blob([heights]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():heights;
-      city.relief=parseRelief(raw);
-    }
+    if(heights)city.relief=await readRelief(heights);
     if(!streetDetail)city.pavement=undefined;
     return {city,bytes:heights?.byteLength??0};
   }

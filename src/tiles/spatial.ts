@@ -72,6 +72,36 @@ export function visibleCells(c:Camera,budget=limits):Cell[] {
   return cells;
 }
 
+/** Rank blocks by how much of the opening screen lands on them. A street
+ * corner can fill more of the screen than a nearer block behind the camera.
+ * Limit this to the first frame. The moving camera has its own predictor. */
+export function openingCells(c:Camera,budget=mobile) {
+  const leaves=(cells:Cell[]):Cell[]=>cells.flatMap(cell=>cell.children.length?leaves(cell.children):[cell]);
+  const cells=leaves(visibleCells(c,budget));
+  const weight=new Map<Cell,number>();
+  for(let i=0;i<5;i++)for(let j=0;j<7;j++){
+    const [x,y]=c.ground([(i+.5)*c.width/5,(j+.5)*c.height/7]);
+    const cell=cells.find(a=>Math.abs(a.x-x)<=a.size*.5&&Math.abs(a.y-y)<=a.size*.5);
+    if(cell)weight.set(cell,(weight.get(cell)??0)+1);
+  }
+  const ordered=[...weight.keys()].sort((a,b)=>weight.get(b)!-weight.get(a)!);
+  const group:Cell[]=[];
+  let total=0;
+  for(const cell of ordered){
+    group.push(cell);
+    total+=weight.get(cell)!;
+    if(total>=32||group.length===4)break;
+  }
+  return group;
+}
+
+/** Keep the warm request and the renderer on the same level of detail. */
+export function modelAsset(m:Landmark,c:Camera){
+  const [x,y,z]=m.position;
+  const pp=Math.max(m.radius,m.height*.245)*c.focal/Math.max(c.near,c.depth(x,y,z+m.height*.43));
+  const file=m.overview&&pp<(m.detail||57)?m.overview:m.file;
+  return {file,pp};
+}
 export function shownModels(c:Camera):Landmark[] {
   return c.city.landmarks.filter(m=>{
     const [x,y,z]=m.position;

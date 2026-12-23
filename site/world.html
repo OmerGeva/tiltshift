@@ -22,7 +22,7 @@ startFiles(view?undefined:q.get('city'),{view,place:q.get('place'),preview:q.has
 <script type="module">
 import {initialCatalog} from './ui/startup.js'
 const params=new URLSearchParams(location.search)
-// ?instant shows the city before MapLibre has loaded, see docs/instant.md.
+// ?instant shows the city before MapLibre has loaded, see docs/loading/instant.md.
 const {createMap,loadCatalog}=await import(params.has('instant')?'./instant/instant.js':'./map.js')
 const options={container:'map',renderer:params.get('renderer')||undefined,theme:params.get('theme')||'day',city:params.get('city')||undefined,
   place:params.get('place')||undefined,labels:!params.has('hide'),world:params.has('local')?false:undefined,

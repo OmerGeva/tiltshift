@@ -2,7 +2,7 @@ import type {Camera} from './camera';
 import type { Geometry } from './mesh';
 import type { CityManifest, Landmark, Mask, Vec3 } from './types';
 import type { Batch, Engine } from './gl/scene';
-import { type Cell, coverage, limits, mobile, visibleCells, shownModels } from './tiles/spatial';
+import { type Cell, coverage, limits, mobile, visibleCells, shownModels, modelAsset } from './tiles/spatial';
 import {compactView} from './quality';
 import {CompressedCache} from './tiles/cache';
 import {Pace} from './tiles/pace';
@@ -27,7 +27,7 @@ export interface Job {
 }
 interface Resident { batch:Batch; frame:number }
 interface Pending {job:Job; controller:AbortController; id:number; sent:number; done?:Promise<void>}
-interface Decoded {id:number;mesh?:Geometry;error?:string}
+interface Decoded {id:number;mesh?:Geometry;error?:string;expand?:boolean}
 interface Transit {moving?:Camera; until:number; timer:number}
 interface Early {done:Promise<void>; controller?:AbortController; patience?:number}
 interface Rest {camera:Camera; budget:number[]; timer:number}
@@ -37,7 +37,10 @@ const earlyMs=1000; // longest wait for a nearby tile that is already on its way
 const restMs=240; // milliseconds at rest before fetching beyond the screen
 
 /** Tiles that were requested before there was a stream to ask for them. */
-export type Head=Map<string,{data:Promise<ArrayBuffer|undefined>;controller:AbortController}>;
+export interface Head extends Map<string,{data:Promise<ArrayBuffer|undefined>;controller:AbortController}> {
+  focus?:string;
+  elevations?:{bounds:[number,number,number,number];finish:()=>Promise<void>};
+}
 
 export class Stream {
   private predictor=new Predictor();
@@ -64,6 +67,8 @@ export class Stream {
   private table:PageTable;
   private dead=false;
   private workerFault=false;
+  private presented=false;
+  private reveal?:number;
   private cells:Cell[]=[];
   private models:[string,string][]=[];
   private lastCells:Cell[]=[];
@@ -77,9 +82,13 @@ export class Stream {
   private twin?:Stream;
   private trailing?:AbortController;
   cache=new CompressedCache(3*1024*1024);
-  modelBytes=0;
+  // The preview and host can read the same city concurrently. Account for
+  // arrivals once, even when a response finishes after the handoff.
+  private received={models:0,tiles:0};
+  private overviewBytes=0;
   terrainBytes=0;
-  tileBytes=0;
+  get modelBytes(){return this.received.models;}
+  get tileBytes(){return this.received.tiles+this.overviewBytes;}
   get bytes(){return this.modelBytes+this.terrainBytes+this.tileBytes;}
   gpuBytes=0;
   get pending(){return this.queue.length+this.busy.size+this.uploads.length;}
@@ -90,7 +99,8 @@ export class Stream {
     if(preview)this.module=undefined;
     for(const [key,{data,controller}] of preview??[])this.ahead.set(key,{controller,patience:8000,done:data.then(bytes=>{
       if(!bytes||this.dead&&!this.lent)return;
-      this.tileBytes+=bytes.byteLength;
+      if(key.startsWith('m/'))this.received.models+=bytes.byteLength;
+      else this.received.tiles+=bytes.byteLength;
       this.cache.remember(key,bytes);
     }).catch(()=>{})});
     this.table=new PageTable(city.bounds);
@@ -100,9 +110,24 @@ export class Stream {
       throw Error('Invalid pavement index');
     const url=workerURL || URL.createObjectURL(new Blob([__WORKER__],{type:'text/javascript'}));
     this.worker=new Worker(url,{name:'BoroughKit mesh decoder'});
-    this.worker.postMessage({grid:city.relief,ways:city.landmarks.flatMap(l=>l.replaceWays??[])});
+    const fault=(key:string,message:string)=>{
+      if(this.dead)return;
+      this.workerFault=true;
+      for(const {controller} of this.busy.values())controller.abort();
+      this.busy.clear();this.messages.clear();this.queue=[];
+      this.fail(key,message);
+      this.invalidate();
+    };
+    const partial=preview?.elevations;
+    const send=(window?:[number,number,number,number])=>this.worker.postMessage({
+      grid:window?{...city.relief,window}:city.relief,ways:city.landmarks.flatMap(l=>l.replaceWays??[])});
+    send(partial?.bounds);
     if (!workerURL) URL.revokeObjectURL(String(url));
-    this.worker.onmessage=({data:{id,mesh,error}}:MessageEvent<Decoded>)=>{
+    this.worker.onmessage=({data:{id,mesh,error,expand}}:MessageEvent<Decoded>)=>{
+      if(expand&&partial){
+        partial.finish().then(()=>{if(!this.dead)send();},e=>fault('terrain',String(e)));
+        return;
+      }
       const req=this.messages.get(id);
       if (!req) return;
       const key=req.job.key;
@@ -117,13 +142,7 @@ export class Stream {
       this.accelerate();
       this.invalidate();
     };
-    this.worker.onerror=(e)=>{
-      this.workerFault=true;
-      for(const {controller} of this.busy.values()) controller.abort();
-      this.busy.clear();this.messages.clear();this.queue=[];
-      this.fail('worker',e.message||'Unable to launch mesh decoder. Check workerURL and CSP.');
-      this.invalidate();
-    };
+    this.worker.onerror=e=>fault('worker',e.message||'Unable to launch mesh decoder. Check workerURL and CSP.');
     this.maskBounds=city.landmarks.flatMap(m=>m.masks).map(mask=>{
       const xs=mask.ring.map(p=>p[0]),ys=mask.ring.map(p=>p[1]);
       return {mask,bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
@@ -137,7 +156,7 @@ export class Stream {
     const key='overview',id=++this.id;
     const job={key,url:this.root+this.city.overview,priority:-101};
     const pending={id,job,sent:performance.now(),controller:new AbortController()};
-    this.tileBytes+=overview.byteLength;
+    this.overviewBytes+=overview.byteLength;
     this.pace.seed(job.url);
     this.messages.set(id,pending);
     this.busy.set(key,pending);
@@ -152,6 +171,7 @@ export class Stream {
       return data?this.backdrop(data):this.fallback();
     });
     this.cache=other.cache;other.lent=true;
+    this.received=other.received;
     this.twin=other;other.twin=this;
     this.pace.window=Math.max(this.pace.window,other.pace.window);
   }
@@ -213,14 +233,14 @@ export class Stream {
         let given=false;
         data=await (other?Promise.race([load(),other.then(bytes=>{given=true;return bytes;})]):load());
         if(given)own.abort();
-        if(this.dead&&this.lent)this.cache.remember(job.key,data);
-        if(this.dead||controller.signal.aborted)return;
+        if(this.dead&&!this.lent||controller.signal.aborted)return;
         if(!given){
           this.pace.arrived(performance.now()-start,data.byteLength,url);
-          if(job.landmark)this.modelBytes+=data.byteLength;
-          else this.tileBytes+=data.byteLength;
+          if(job.landmark)this.received.models+=data.byteLength;
+          else this.received.tiles+=data.byteLength;
           this.cache.remember(job.key,data);
         }
+        if(this.dead)return;
       }
       this.messages.set(id,req);
       this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position},[data]);
@@ -313,7 +333,8 @@ export class Stream {
       return;
     }
     if(forecast&&!center&&(priority>1||this.transit&&cell.level<=1))return;
-    const rank=center?(forecast?-46:-100):forecast?priority-.93:priority;
+    const rank=center?(forecast?-46:-100):forecast?priority-.93:
+      !this.presented&&this.preview?.has(key)?-96:priority;
     this.add({key,url:this.root+key+'.bkt',priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
@@ -331,14 +352,13 @@ export class Stream {
     }
   }
   private model(m:Landmark,c:Camera,penalty=0):[string,string] {
-    const [x,y,z]=m.position;
-    const pp=Math.max(m.radius,m.height*.245)*c.focal/Math.max(c.near,c.depth(x,y,z+m.height*.43));
-    const file=m.overview && pp<(m.detail||57) ? m.overview:m.file;
+    const [x,y]=m.position;
+    const {file,pp}=modelAsset(m,c);
     const key='m/'+file;
     const other=file===m.overview?m.file:m.overview;
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
     const priority=(distance<1.8&&pp>35?-4:pp>33?.9:4.5)+distance*.24-Math.min(2,pp/220);
-    this.add({key,url:this.root+file,priority:priority+penalty,position:m.position,landmark:m.id});
+    this.add({key,url:this.root+file,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
     return [key,other?'m/'+other:''];
   }
   update(c:Camera,moving=false,destination?:Camera) {
@@ -417,15 +437,15 @@ export class Stream {
         const cell=list.shift();
         if(!cell)return;
         const {key}=cell;
-        if(this.resident.has(key)||this.cache.has(key)||this.failed.has(key)||this.ahead.has(key))continue;
+        if(this.resident.has(key)||this.cache.has(key)||this.failed.has(key)||this.ahead.has(key)||this.shared(key))continue;
         const controller=new AbortController();
         const done=(async()=>{
           const response=await fetch(this.root+key+'.bkt',{priority:'low',signal:controller.signal});
           if(!response.ok)return;
           const data=await response.arrayBuffer();
-          if(this.dead||controller.signal.aborted)return;
+          if(this.dead&&!this.lent||controller.signal.aborted)return;
           left-=data.byteLength;
-          this.tileBytes+=data.byteLength;
+          this.received.tiles+=data.byteLength;
           this.cache.remember(key,data);
         })().catch(()=>undefined).finally(()=>{
           if(this.ahead.get(key)?.controller===controller)this.ahead.delete(key);
@@ -444,6 +464,21 @@ export class Stream {
   }
   pin() {for(const key of this.wanted)this.pinned.add(key);}
   unpin(){this.pinned.clear();}
+  // The first picture has no earlier geometry to blend with. Present the
+  // subject and its street together so neither fades in over an empty space.
+  // A slow or missing part can only hold the first usable block for 200 ms.
+  private showFirst(ground:number){
+    if(!this.preview||this.presented)return true;
+    if(!ground)return false;
+    for(const key of this.preview.keys()){
+      if(!this.wanted.has(key)||this.resident.has(key)||this.failed.has(key))continue;
+      this.reveal??=window.setTimeout(()=>{this.presented=true;this.invalidate();},200);
+      return false;
+    }
+    clearTimeout(this.reveal);
+    this.presented=true;
+    return true;
+  }
   private uploaded(key:string): Batch|undefined {
     const item=this.resident.get(key);
     if(item){item.frame=this.version;return item.batch;}
@@ -466,6 +501,7 @@ export class Stream {
     if(this.uploads.length)this.invalidate();
     const {active:selected,partial,missing}=selectResidents(this.cells,this.lastCells,key=>this.resident.has(key));
     this.refining=missing;
+    if(!this.showFirst(selected.length))return [];
     this.lastCells=selected;this.groundTiles=selected.length;
     const overview=missing?this.uploaded('overview'):undefined;
     this.overview=!!overview;
@@ -509,6 +545,7 @@ export class Stream {
   }
   destroy(){
     this.dead=true;this.trailing?.abort();this.trailing=undefined;
+    clearTimeout(this.reveal);
     const {twin}=this;
     // Downloads that the other stream may be waiting for run to their end.
     if(!this.lent||!twin||twin.dead)this.hangUp();

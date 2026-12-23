@@ -83,7 +83,7 @@ async function open(key){
   const b=buildings.find(x=>x.city+'/'+x.id===key)
   if(!b)return
   const r=await load(`/home/license/records/${key}.json`)
-  const map='/?'+new URLSearchParams({city:b.city,place:b.id,...theme()==='night'?{theme:'night'}:{}})
+  const map='/map?'+new URLSearchParams({city:b.city,place:b.id,...theme()==='night'?{theme:'night'}:{}})
   const about=[name(b.city),r.built&&'Built '+r.built,r.height+' m tall'].filter(Boolean).join(' · ')
   $('record').innerHTML=`<div class="shot"><img src="${esc(portrait(b))}" alt="${esc(b.name)}" width="800" height="960"></div>
   <div class="facts">

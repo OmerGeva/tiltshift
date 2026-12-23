@@ -108,6 +108,25 @@ await session(async(browser,origin,family)=>{
     await pair(0,0,-3)
     const tilt=await page.evaluate(()=>current())
     assert.ok(Math.abs(v.zoom-tilt.zoom)<.01&&tilt.pitch>v.pitch+8)
+
+    // Repeat over a high facade, where the host's ground zoom differs
+    // from the zoom on the subject held between the fingers.
+    await open('/world.html?local&view=-73.975,40.76,14,36,32,0')
+    const height=await page.evaluate(()=>{
+      window.facade=map.borough.zoomAnchor([131,310])
+      return facade?.height
+    })
+    assert.ok(height>1)
+    await pair(4,1,2)
+    const drift=await page.evaluate(()=>{
+      const v=current()
+      // 100 px between the fingers at first, 196 px after twelve steps.
+      const target=facade.at([143,334],v,facade.opticalZoom+Math.log2(196/100),v.altitude)
+      const a=map.project(v.center),b=map.project(target.center)
+      return {pitch:v.pitch,zoom:Math.abs(target.zoom-v.zoom),pixels:Math.hypot(a.x-b.x,a.y-b.y)}
+    })
+    console.log(family,'pinch on facade',drift)
+    assert.ok(drift.pitch>42&&drift.zoom<.01&&drift.pixels<.5,JSON.stringify(drift))
   }
   await page.emulateMedia({reducedMotion:'reduce'})
   const reduced=await page.evaluate(async()=>{

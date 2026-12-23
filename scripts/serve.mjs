@@ -4,6 +4,7 @@ import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {extname,resolve,sep} from 'node:path';
 import {createGzip} from 'node:zlib';
+import {brotli,encodings} from './delivery.mjs';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.geojson':'application/geo+json','.css':'text/css','.json':'application/json',
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4',
   '.woff2':'font/woff2','.ico':'image/x-icon','.webm':'video/webm'};
@@ -24,26 +25,34 @@ export function server({tiles=resolve('tiles'),overlay}={}) { return http.create
     if(!layer&&!extname(file)&&!await stat(file).catch(()=>null))file+='.html';
     if((await stat(file)).isDirectory())file+='/index.html';
     const {size,ino,mtimeMs}=await stat(file);
-    const ext=extname(file),etag='"'+ino+'-'+size+'-'+mtimeMs+'"';
+    const ext=extname(file);
+    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+    const text=/\.(html|css|m?js|(?:geo)?json|svg)$/.test(file);
+    const accept=encodings(req.headers['accept-encoding']);
+    const packed=text&&!range&&accept.br?await brotli(file,size):undefined;
+    const encoding=packed?'br':text&&!range&&accept.gzip?'gzip':'';
+    const etag='"'+ino+'-'+size+'-'+mtimeMs+'-'+encoding+'"';
+    if(text)res.setHeader('Vary','Accept-Encoding');
     res.setHeader('Content-Type',mime[ext]||'application/octet-stream');
     res.setHeader('ETag',etag);
     // A recipe can change without changing the asset URL. Revalidate the
     // model and its manifest together, leaving the regional tile cache alone.
     const model=layer&&(ext==='.json'||ext==='.bkm');
-    res.setHeader('Cache-Control',loose&&!overlay&&!model?'private, max-age=60':'no-cache');
+    const hashed=/^\/start\/[a-f0-9]{20}\.bkh$/.test(url);
+    res.setHeader('Cache-Control',hashed?'private, max-age=31536000, immutable':
+      loose&&!overlay&&!model?'private, max-age=60':'no-cache');
     res.setHeader('Accept-Ranges','bytes');
     if(req.headers['if-none-match']===etag){res.writeHead(304).end();return;}
-    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
     const start=range?+range[1]:0,end=range?.[2]?Math.min(+range[2],size-1):size-1;
     if (start>end){res.writeHead(416).end();return;}
     if(range){res.statusCode=206;res.setHeader('Content-Range',`bytes ${start}-${end}/${size}`);}
-    const zip=!range && /gzip/.test(req.headers['accept-encoding']||'') && /\.(html|css|m?js|(?:geo)?json|svg)$/.test(file);
-    if(zip){res.setHeader('Content-Encoding','gzip');res.setHeader('Vary','Accept-Encoding');}
-    else res.setHeader('Content-Length',end-start+1);
+    if(encoding)res.setHeader('Content-Encoding',encoding);
+    if(encoding!=='gzip')res.setHeader('Content-Length',packed?.length??end-start+1);
     if(req.method==='HEAD'){res.end();return;}
+    if(packed){res.end(packed);return;}
     const source=createReadStream(file,{start,end});
     res.once('close',()=>source.destroy());source.on('error',()=>res.destroy());
-    (zip?source.pipe(createGzip()):source).pipe(res);
+    (encoding==='gzip'?source.pipe(createGzip()):source).pipe(res);
   } catch {res.writeHead(404).end('Not found');}
 });
 }
