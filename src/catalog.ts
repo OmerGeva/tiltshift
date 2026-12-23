@@ -84,21 +84,24 @@ function distances(r:Region){
   if(cached)return cached;
   const {width,height,values}=r.coverage,[w,s,e,n]=r.bounds;
   const raw=atob(values);
+  // The compiler leaves two cells of padding at the last roof. Continue
+  // that ramp inland from a cut, then restore the unsurveyed cells to zero.
+  const edge=Math.round(255*fadeInset/range);
   const depth=Uint8Array.from(raw,v=>{
     const d=v.charCodeAt(0);
-    return d===255?255:Math.round(d/2);
+    return d===0?edge:d===255?255:Math.round(d/2);
   });
   // Two chamfer sweeps continue the ramp through saturated cells.
   const step=Math.round(255*(e-w)/width/range),diagonal=Math.round(step*Math.SQRT2);
   for(const dir of [1,-1]){
     for(let k=dir>0?0:depth.length-1;k>=0&&k<depth.length;k+=dir){
-      if(!depth[k])continue;
       const prev=k-width*dir;
       if(prev<0||prev>=depth.length||k%width===0||k%width===width-1)continue;
       depth[k]=Math.min(depth[k],Math.min(depth[k-dir],depth[prev])+step,
         Math.min(depth[prev-1],depth[prev+1])+diagonal);
     }
   }
+  for(let k=0;k<depth.length;k++)if(!raw.charCodeAt(k))depth[k]=0;
   // Give landmarks close to the edge (including bridge approaches)
   // room to be fully opaque at street scale. Never extend the survey.
   const floor=Math.ceil(255*(fadeInset+cell+margin)/range);
@@ -131,10 +134,11 @@ export function local(r:Region,p:LngLat):Point {
 // extra margin starts the world source before the first exposed pixel.
 export function coverageBand(zoom:number):Point {
   const near=ease(clamp((zoom-12)/2.25,0,1));
-  // Mix over several blocks in an overview. Pull the narrow close-up
-  // blend inside the data fringe so the last empty strip stays invisible.
-  const width=mix(9*cell,cell,near);
-  return [fadeInset/range,(fadeInset+width)/range];
+  // At street scale leave one cell of sparse shoreline out. Round the
+  // original .32 threshold down to a byte on the doubled range so the
+  // last surveyed roofs stay opaque after filtering.
+  const close=Math.floor(.32*255/2)/255;
+  return [mix(fadeInset,cell,near)/range,mix((fadeInset+9*cell)/range,close,near)];
 }
 export const solidAt=(zoom:number)=>coverageBand(zoom)[1]+margin/range;
 export function coverageAt(r:Region,x:number,y:number) {
@@ -144,6 +148,36 @@ export function coverageAt(r:Region,x:number,y:number) {
   const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;
   const bytes=field(r),k=i+j*width;
   return ((bytes[k]*(1-a)+bytes[k+1]*a)*(1-b)+(bytes[k+width]*(1-a)+bytes[k+width+1]*a)*b)/255;
+}
+
+// A narrow inlet in the survey can slip between the nine quick probes.
+// Check the perimeter at half-cell intervals and all the texture samples
+// inside the projected viewport before putting the world map to sleep.
+export function solidFootprint(r:Region,corners:Point[],limit:number) {
+  const [w,s,e,n]=r.bounds,{width,height}=r.coverage;
+  const dx=(e-w)/width,dy=(n-s)/height,bytes=field(r);
+  let bottom=n,top=s;
+  for(let i=0;i<4;i++){
+    const [x,y]=corners[i],[u,v]=corners[(i+1)%4];
+    bottom=Math.min(bottom,y);top=Math.max(top,y);
+    const steps=Math.ceil(2*Math.max(Math.abs(u-x)/dx,Math.abs(v-y)/dy));
+    for(let j=1;j<steps;j++)
+      if(coverageAt(r,x+(u-x)*j/steps,y+(v-y)*j/steps)<limit)return false;
+  }
+  for(let row=Math.ceil((bottom-s)/dy-.5);row<height;row++){
+    const y=s+(row+.5)*dy;
+    if(y>top)break;
+    let left=e,right=w;
+    for(let i=0;i<4;i++){
+      const [x0,y0]=corners[i],[x1,y1]=corners[(i+1)%4];
+      if((y0>y)===(y1>y))continue;
+      const x=x0+(x1-x0)*(y-y0)/(y1-y0);
+      left=Math.min(left,x);right=Math.max(right,x);
+    }
+    for(let col=Math.ceil((left-w)/dx-.5);col<=(right-w)/dx-.5;col++)
+      if(bytes[row*width+col]<limit*255)return false;
+  }
+  return true;
 }
 
 /** A very small directory lets us reject a city before requesting any of it.
@@ -169,7 +203,9 @@ export function survey(map:Host,cities:Region[],inset=0) {
       const v=coverageAt(r,...local(r,p));
       min=Math.min(v,min);max=Math.max(v,max);
     }
-    if(max>0)return {region:r,full:min>=solidAt(zoom)&&zoom>=11.7};
+    const limit=solidAt(zoom);
+    if(max>0)return {region:r,full:min>=limit&&zoom>=11.7&&
+      solidFootprint(r,[0,2,8,6].map(i=>local(r,probes![i])),limit)};
   }
 }
 

@@ -29,7 +29,9 @@ for(const d of datasets)d.text=plain([d.name,d.by,d.use,d.license,name(d.city)].
 
 const query=new URLSearchParams(location.search)
 const views=['buildings','data','software']
-let view=views.includes(query.get('view'))?query.get('view'):'buildings',city=query.get('city')||'',found=[],drawn=0
+// The growing gallery would push a direct link to the credit off screen.
+const initialView=location.hash==='#land-cover'?'software':'buildings'
+let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('city')||'',found=[],drawn=0
 $('search').value=query.get('q')||''
 
 const card=b=>`<button type="button" class="card" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></button>`
@@ -111,4 +113,9 @@ sheet.onclose=()=>history.replaceState(null,'',location.pathname+location.search
 addEventListener('hashchange',()=>attempt(location.hash.slice(1)))
 const start=location.hash.slice(1)
 update()
-if(start)attempt(start)
+if(start==='land-cover'){
+  // The web font can reflow the table after the browser follows the fragment.
+  await new Promise(requestAnimationFrame)
+  await document.fonts.ready
+  if(location.hash==='#land-cover')$(start).scrollIntoView({behavior:'instant'})
+}else if(start)attempt(start)

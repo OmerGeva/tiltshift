@@ -63,3 +63,28 @@ test('edge landmarks keep their detail without expanding outside coverage',()=>{
     }
   }
 });
+
+test('the published survey leaves the opposite bank open and keeps enclosed parks',()=>{
+  const ny=cities.find(c=>c.id==='new-york');
+  const [start,end]=coverageBand(14);
+  const depth=point=>coverageAt(ny,...local(ny,point));
+  assert.ok(depth([-74.012,40.782])<start,'West New York needs world streets');
+  assert.ok(depth([-73.967,40.78])>end,'keep Central Park');
+  assert.ok(depth([-74.03,40.743])>end,'keep surveyed Hoboken');
+});
+
+test('a cut beside a surveyed roof fades at overview scale and stays solid up close',()=>{
+  const r=strip(),{width}=r.coverage;
+  const bytes=Buffer.from(r.coverage.values,'base64');
+  // The compiler trims an unsurveyed bank right up to the last roof.
+  for(let j=0;j<r.coverage.height;j++)bytes.fill(0,j*width,j*width+10);
+  r.coverage.values=bytes.toString('base64');
+  const depth=x=>coverageAt(r,(x+.5)*cell,2.5*cell);
+  const [start,end]=coverageBand(12);
+  assert.equal(depth(9),0);
+  assert.ok(depth(10)>start&&depth(10)<end);
+  assert.ok(depth(10)>=solidAt(16));
+  // On the other bank, a roof just over the catalog's .32 threshold
+  // spans two cells. Quantization must not push it into the fade.
+  assert.ok(depth(width-1-1.93)>=coverageBand(16)[1]);
+});

@@ -79,16 +79,5 @@ export async function initialCatalog(loadCatalog){
   const pending=files
   files=undefined
   await ready
-  const catalog=await loadCatalog(undefined,undefined,pending)
-  // Only the site has this tile-specific index. The SDK accepts any catalog.
-  if(typeof __SURVEY_GAPS__!=='undefined'&&!new URLSearchParams(location.search).has('local')){
-    for(const {id,coverage} of catalog.cities){
-      const gaps=__SURVEY_GAPS__[id]
-      if(!gaps||gaps.width!==coverage.width||gaps.height!==coverage.height)continue
-      const data=atob(coverage.values).split('')
-      for(const [start,end] of gaps.runs)data.fill('\0',start,end)
-      coverage.values=btoa(data.join(''))
-    }
-  }
-  return catalog
+  return loadCatalog(undefined,undefined,pending)
 }
