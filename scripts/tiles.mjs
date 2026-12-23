@@ -85,6 +85,9 @@ const wrap=(data,head)=>head?Buffer.concat([Buffer.from(head),data.subarray(1)])
 const unwrap=(data,head)=>head&&data.subarray(0,Buffer.byteLength(head)).equals(Buffer.from(head))?
   Buffer.concat([Buffer.from('{'),data.subarray(Buffer.byteLength(head))]):data
 
+/** A file the way its release serves it. */
+export const served=({pin,...list},name,data)=>wrap(data,prefix(list,pin.id,name))
+
 const compare=(want,have)=>({
   need:Object.keys(want).filter(n=>have[n]?.[0]!==want[n][0]),
   extra:Object.keys(have).filter(n=>!want[n])})

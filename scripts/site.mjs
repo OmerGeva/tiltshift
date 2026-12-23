@@ -5,9 +5,11 @@
 //   npm run site -- serve      build, then look at it on this computer
 //   npm run site -- deploy     build, then put it live
 import {spawnSync} from 'node:child_process'
+import {hash} from 'node:crypto'
 import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
+import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {placed,release} from './tiles.mjs'
+import {placed,release,served} from './tiles.mjs'
 
 /** Point every page at the release. A whole file goes straight to the folder
  * that has it. A code sample, marked up as <s>'/tiles/'</s>, stays as it is. */
@@ -15,8 +17,26 @@ export function address(text,list,base,id){
   return text.replace(/(?<!<s>)(["'`])\/tiles\/([\w./-]*)/g,(_,quote,path)=>
     quote+base+(list.files[path]?placed(list,path):id+'/'+path))
 }
+/** A first visit has no connection to the tile host yet. Copy what the map
+ * opens with next to the page, and say which address each copy stands for.
+ * Of the opening tiles that is the landmark and its block. The map can ask for
+ * the others again, and only finds them in the cache at their own address. */
+export async function nearby(out,found){
+  const {pin,base}=found,near={}
+  const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const first=JSON.parse(await readFile('dist/start/first.json','utf8'))
+  const names=['catalog.json',...cities.map(c=>c.id+'/city.json'),
+    ...Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace(/^\/tiles\//,'')))]
+  for(const name of names){
+    const data=served(found,name,await readFile('tiles/'+name))
+    const file='/start/'+hash('sha256',data).slice(0,20)+extname(name)
+    await writeFile(out+file,data)
+    near[base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))]=file
+  }
+  return {host:base+pin.id+'/catalog.json',files:near}
+}
 export async function stage(out){
-  const {pin,files,folders,base}=await release(),list={files,folders}
+  const found=await release(),{pin,files,folders,base}=found,list={files,folders}
   await rm(out,{recursive:true,force:true})
   await cp('dist',out,{recursive:true,filter:f=>!/^dist[\\/]types([\\/]|$)/.test(f)})
   for(const file of ['NOTICE.md','hosting/_headers','hosting/_redirects'])await cp(file,out+'/'+file.split('/').pop())
@@ -27,6 +47,10 @@ export async function stage(out){
     await writeFile(out+'/'+file,next)
     changed++
   }
+  const near=await nearby(out,found),page=out+'/map.html',html=await readFile(page,'utf8')
+  if(!html.includes('<title>'))throw Error('Missing map page title')
+  await writeFile(page,html.replace('<title>',()=>
+    `<script>__NEAR__=${JSON.stringify(near)}</script>\n<title>`))
   console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files`)
 }
 const run=(command,args)=>{

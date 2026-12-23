@@ -91,7 +91,7 @@ void main(){
   color=vec4(mix(ground,sky,smoothstep(1.-edge,1.+edge,d)),1.);
 }`
 
-export function createPlanet(canvas,{theme}){
+export function createPlanet(canvas,{theme},changed=()=>{}){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!gl)return null
   const program=gl.createProgram()
@@ -111,16 +111,19 @@ export function createPlanet(canvas,{theme}){
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(name==='day'?[116,198,237,255]:[16,40,66,255]))
     gl.uniform1i(at[name+'Map'],i)
   })
-  const load=name=>loads[name]??=(async()=>{
+  // A quarter of the pixels is enough to start from afar. The full picture
+  // follows and replaces it before or soon after the planet is close.
+  const load=name=>loads[name]??=put(name,'-small').then(()=>{put(name,'').then(changed,()=>{})},()=>put(name,''))
+  const put=async(name,size)=>{
     const image=new Image()
-    image.src='/home/earth-'+name+'.webp'
+    image.src='/home/earth-'+name+size+'.webp'
     await image.decode()
     gl.activeTexture(gl.TEXTURE0+slots.indexOf(name));gl.bindTexture(gl.TEXTURE_2D,textures[name])
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
     gl.generateMipmap(gl.TEXTURE_2D)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE)
-  })()
+  }
 
   let width=1,height=1,ratio=1,view={x:0,y:0,radius:1,lat:0,lon:0},night=+(theme==='night'),ready=0
   const resize=()=>{
