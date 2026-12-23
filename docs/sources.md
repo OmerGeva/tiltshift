@@ -39,6 +39,31 @@ The last three values are tile X, tile Y and a zero-based building number. Count
 
 Each entry is a `3/X_Y/NUMBER/source.json` file inside a compressed district archive under `sources/CITY/`. The city's index binds the archives to the source register, exact tile bytes and building counts. The compiler writes a record only when it reconstructs the same building command byte for byte. The map has no dependency on these archives at runtime.
 
+## US land cover
+
+The optional web layer uses the [ESA WorldCover 10 m 2021 v200 classification](https://doi.org/10.5281/zenodo.7254221), by Zanaga et al. (2022). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) permits commercial use, adaptation and redistribution with credit. Retain the [attribution and changes](../compiler/us_cover_credits.txt), including the license link, and indicate further changes. See [ESA’s instructions](https://esa-worldcover.org/en/data-access).
+
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+
+The compiler reads 205 [public source grids](https://registry.opendata.aws/esa-worldcover-vito/) with [recorded SHA-256 checksums](../compiler/us_cover_sources.json). It clips to the 50 states and Washington, DC using the [2025 Census TIGER/Line® state boundaries](https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html). Alaska includes both sides of the date line. Eight source cells touching waters or small outlying islands in northwestern Hawaii are absent from the source archive and retain the underlying map. The boundaries are for visualization and land cover reflects 2021, so small shoreline features or recent development may differ.
+
+The [compiler](../compiler/us_cover.py) samples at pixel centers in Web Mercator, assigns a custom palette, and leaves built-up areas, permanent water and missing data transparent. Lower zooms use the most common class in each group of four pixels. The 3D renderer uses small versions projected into each local survey, with separate sizes for compact displays. A single palette supplies both themes.
+
+With the pinned compiler dependencies and a current city catalog, run the following from the repository root. Start with an empty output directory when inputs or the palette change. Running again with the same inputs resumes completed blocks.
+
+```sh
+python compiler/us_cover.py .cache/cover --fetch --catalog tiles/catalog.json --jobs 6
+PYTHONPATH=compiler python tests/test_us_cover.py
+PYTHONPATH=compiler python tests/data/verify_cover.py .cache/cover
+node scripts/land-cover.mjs .cache/cover
+```
+
+Only publish the contents of `.cache/cover/tiles/` with the attribution intact. The source rasters, intermediate files and build records stay offline. The web layer has its own release path, independent of the normal city packs.
+
+For the Tiltshift bucket, choose a fresh release name, update the credit file and use `node scripts/land-cover.mjs .cache/cover --publish cover/us-2021-v200/RELEASE`. The publisher uploads only the indexed PNGs, city images, credit file and manifests. It writes the national index last. Leave existing releases immutable.
+
+For a complete readback check, export the release prefix with S3 ListObjectsV2 and the query `Contents[].[Key,Size,ETag]` to a JSON array. Run `node scripts/land-cover.mjs .cache/cover --verify cover/us-2021-v200/RELEASE listing.json`. The verifier compares file sizes and single-part ETags against the checked local files and rejects missing or extra keys. Run `PYTHONPATH=compiler python tests/data/verify_cover.py .cache/cover --public https://tiles.tiltshiftmaps.com/cover/us-2021-v200/RELEASE/` to check sample PNGs and browser access for each state and DC. Point the SDK and notices at that release only after verification.
+
 ## Austin
 
 See the [Austin survey guide](data/austin.md) for geographic coverage, input review and the local rebuild sequence.
