@@ -82,8 +82,42 @@ def fetch():
         futures=[hub_pool.submit(hub,t) for t in queries]
         futures += [pool.submit(block,t) for t in tasks()]
         for f in concurrent.futures.as_completed(futures): f.result()
+    lidar_index()
     for code,layer in (("48453","edges"),("48453","areawater")):
         download(*tiger(code, layer))
     download("https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n31w098/USGS_13_n31w098.tif","n31w098.tif")
 
-if __name__ == '__main__': fetch()
+
+
+# Evidence for selected hand-built objects. These sheets never supply a
+# building height or a coordinate for the citywide background extrusions.
+LAS_ROOT = ('https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/'
+            'USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/')
+SHEETS = ('3097424d1 3097424d2 3097424d3 3097424d4 3097433a1 3097433a2 3097433a3 '
+          '3097433a4 3097433c1 3097433c2 3097433c3 3097433c4 3097511a1').split()
+
+
+def sheet_name(key):
+    return f'USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_{key}_LAS_2019.laz'
+
+
+def lidar_index():
+    """Record the selection, independent of changing HTML and download times."""
+    import re
+    listing = download(LAS_ROOT, 'austin-tx-central-b1.html').read_text()
+    available = set(re.findall(r'href="([^"/]+\.laz)"', listing))
+    selected = [sheet_name(k) for k in SHEETS]
+    if not set(selected) <= available:
+        raise ValueError("Missing a TX Central B1 lidar sheet")
+    (DIR/'laser-sheets.txt').write_text(''.join(f'{name}\n' for name in selected))
+
+
+def laser(key):
+    if key not in SHEETS:
+        raise ValueError('Unregistered sheet')
+    (RAW/'laser').mkdir(exist_ok=True)
+    return download(LAS_ROOT+sheet_name(key), 'laser/'+sheet_name(key))
+
+
+if __name__ == '__main__':
+    fetch()
