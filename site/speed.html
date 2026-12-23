@@ -8,17 +8,12 @@
 <script>
 const params=new URLSearchParams(location.search)
 if(!params.has('scene')){
-  for(const [rel,href] of [['stylesheet','./maplibre-gl.css'],['modulepreload',params.get('renderer')==='webgpu'?'./maplibre-webgpu/maplibre-gl.mjs':'./maplibre-gl.mjs'],['modulepreload','./map.js']]){
-    const l=document.createElement('link')
-    l.rel=rel;l.href=href
-    document.head.append(l)
-  }
+  const l=document.createElement('link')
+  l.rel='stylesheet';l.href='./maplibre-gl.css'
+  document.head.append(l)
 }
 </script>
-<script>
-// ?renderer=webgpu loads the experimental MapLibre build, see docs/webgpu.md.
-document.write(`<script type="importmap">{"imports":{"maplibre-gl":"./${new URLSearchParams(location.search).get('renderer')==='webgpu'?'maplibre-webgpu/':''}maplibre-gl.mjs"}}<\/script>`)
-</script>
+<script src="./ui/host.js" data-preload></script>
 <script type="module">
   import {startFiles} from './ui/startup.js'
   if(!params.has('scene'))startFiles('new-york')

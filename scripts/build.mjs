@@ -62,6 +62,15 @@ const open='<script type="module" src="explore.js"></script>';
 if(!page.includes(sheet)||!page.includes(open)||/<\/style/i.test(css))throw Error('Invalid explorer entry');
 await writeFile('dist/map.html',page.replace(sheet,()=>'<style>'+css+'</style>')
   .replace(open,()=>'<script>'+explorer.outputFiles[0].text+'</script>'));
+// Each page picks its MapLibre build before the modules load. Inline, so
+// that a slow link does not wait for one more file.
+const host=await build({...common,entryPoints:['site/ui/host.js'],write:false,supported:{'inline-script':true}});
+for(const name of ['map','navigation','speed','world']){
+  const file='dist/'+name+'.html',html=await readFile(file,'utf8');
+  const tag=/<script src="\.\/ui\/host\.js"( data-preload)?><\/script>/;
+  if(!tag.test(html))throw Error('Missing host choice in '+name);
+  await writeFile(file,html.replace(tag,(_,preload='')=>'<script'+preload+'>'+host.outputFiles[0].text+'</script>'));
+}
 await prepareDelivery();
 const bytes=await readFile('dist/tiltshift.js');
 console.log(`Tiltshift ${bytes.length} B · ${gzipSync(bytes).length} B gzip (TypeScript decoder included)`);

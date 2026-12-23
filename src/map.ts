@@ -9,6 +9,7 @@ import {profile} from './camera/perspective';
 import {loadCatalog,type Handover} from './catalog';
 import {opening} from './opening';
 import {orbitLayer} from './gl/orbit';
+import {patient,wantsGPU,type Backend} from './backend';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
 export {TiltshiftLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
@@ -30,10 +31,11 @@ export interface Options extends MapOptions, LayerOptions {
   world?:WorldSource;
   /** Optional ID of the first host layer above the city. */
   beforeId?:string;
-  /** Experimental. 'webgpu' needs a MapLibre build with a WebGPU backend, see
-   * docs/webgpu.md. WebGL 2 takes over without one, without a suitable GPU,
-   * and when the device is lost. Read `map.tiltshift.backend` for the outcome. */
-  renderer?:'webgl2'|'webgpu';
+  /** 'auto' uses WebGPU on desktops and WebGL 2 on phones and tablets. WebGPU
+   * needs a MapLibre build with that backend, see docs/webgpu.md. WebGL 2
+   * takes over without one, without a suitable GPU, and when the device is
+   * lost. Read `map.tiltshift.backend` for the outcome. */
+  renderer?:Backend;
   /** Frame touch, wheel and control zooms by ground span. Enabled unless
    * the caller supplies transformCameraUpdate or requests a fixed angle. */
   adaptivePitch?:boolean;
@@ -53,7 +55,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme='day',catalog,id,onError,
     world=OPENFREEMAP,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const [directory,device]=await Promise.all([catalog??loadCatalog(tiles),
-    renderer==='webgpu'?(HostMap as DeviceSource).requestWebGPUDevice?.():undefined]);
+    wantsGPU(renderer)?patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined]);
   const el=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!el)throw Error('Map container not found');
   const {view}=opening(directory,city,place,!!host.center,el);

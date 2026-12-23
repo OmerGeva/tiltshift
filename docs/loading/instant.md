@@ -22,13 +22,13 @@ zoomIn.onclick=()=>map.zoomIn()
   replaces the image under a finger.
 - **A slow link.** If no tile has arrived after five seconds, MapLibre starts
   next to the preview and shares its downloads.
-- **No preview** below zoom 12, for a custom `style`, WebGPU, or any host
+- **No preview** below zoom 12, for a custom `style`, or any host
   option the preview does not know. The view must fit inside the survey.
   A steep named shot can let the farthest tenth of the screen wait for
   world tiles. Other views near the boundary start with `tiltshift`.
   So does a preview that fails.
   `onFirstView` then runs without a controller right before the promise resolves.
-- **Cost.** There are two WebGL contexts until the handover, and the complete
+- **Cost.** There are two graphics contexts until the handover, and the complete
   MapLibre map is ready somewhat later than without a preview on a quick link.
   Location and custom host controls wait for the returned map.
 
