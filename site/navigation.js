@@ -20,9 +20,18 @@ for(let i=0;i<=16;i++){
 }
 coordinates.push(...road.slice(8))
 export const camera=new RouteCamera(coordinates)
-export const junction=camera.distanceAt(15)
+const corner=15
+export const junction=camera.distanceAt(corner)
 export const length=camera.length
 export const route={type:'Feature',properties:{name:'Fifth Avenue'},geometry:{type:'LineString',coordinates}}
+const fifth={name:'5th Avenue',from:0,to:corner}
+const east={name:'East 22nd Street',from:corner,to:coordinates.length-1}
+export function guidance(before){
+  return {
+    navigation:{coordinates,current:before?fifth:east,next:before?east:undefined},
+    destination:{name:'Destination',center:coordinates.at(-1)}
+  }
+}
 export const at=metres=>camera.pointAt(metres)
 export const direction=metres=>camera.bearingAt(metres,8)
 

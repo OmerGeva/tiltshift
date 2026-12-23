@@ -1,26 +1,36 @@
 import {Camera,clamp,mix} from './camera';
 import type {Batch} from './gl/scene';
-import type {Label} from './mesh';
-import type {Landmark} from './types';
+import type {Landmark,Point} from './types';
 import {groundAt} from './terrain';
 import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
 import {face,ramp,roadStart,roadType,street,upright} from './labels/type';
 import {LabelAtlas} from './labels/atlas';
-import {overlaps,type Box} from './labels/collision';
+import {LabelHistory} from './labels/continuity';
+import {offset,RouteLabels} from './labels/route';
+import {clearance,obstacles,overlaps,type Box} from './labels/collision';
+import {category,landmarkLimit,modelStart,parkStart,points,priority,type Caption,type LabelOptions} from './labels/policy';
 
-interface Caption extends Label {z?:number; id?:string}
 interface Placement extends Box {
-  key:string; anchor:Caption; text:string; inkWidth:number; size:number; angle:number;
-  opacity:number; alpha:number; repeat:number; score:number;
+  key:string; anchor:Caption; text:string; inkWidth:number; size:number; angle:number; turn?:number;
+  opacity:number; alpha:number; repeat:number; tier:number; score:number; limited:boolean;
 }
 interface Metric {width:number; inkWidth:number; text:string}
 
-const labelLimit=(c:Camera)=>clamp(Math.ceil(c.width*c.height/15300),10,86);
+const labelLimit=(c:Camera)=>{
+  const space=mix(27000,15300,ramp(13,16,c.view.zoom));
+  return clamp(Math.ceil(c.width*c.height/space),9,86);
+};
 
 const maxPerspective=1.6;
 const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':'-.12px';
-const keyFor=(a:Caption)=>a.id??(a.role+' '+a.text+' '+Math.round(a.x/6)+' '+Math.round(a.y/6));
+// A key always refers to one world anchor. Snapping to a coarse grid can
+// move the ink of a fully opaque label when two tiles trade places.
+const keyFor=(a:Caption)=>a.id?(a.facade?a.id+'@face':a.id):a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
+// Follow the actual heading while fading, even beyond the upright range.
+const aligned=(angle:number,last:number)=>Math.cos(angle-last)<0?angle+(angle<0?Math.PI:-Math.PI):angle;
+const conflicts=(p:Placement,q:Placement)=>overlaps(p,q)||
+  p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<Math.max(p.repeat,q.repeat);
 
 function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
   const end:[number,number,number]=[x,y,groundAt(c.city.relief,x,y)+(a.z??1.6)];
@@ -35,7 +45,8 @@ function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
   const [x,y,z]=m.anchor??[m.position[0],m.position[1],m.height];
   const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
-  return {id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:300+Math.min(260,m.height),text:m.name};
+  return {id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
+    text:m.name,group:m.group,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
 }
 
 export class Labels {
@@ -50,7 +61,13 @@ export class Labels {
   // names it chose last follow the camera in every one of them.
   private held:Placement[]=[];
   private work?:Generator<void,Placement[]>;
-  private begun=0;
+  private options:LabelOptions={};
+  private preferred=new Set<string>();
+  private areas:Box[]=[];
+  private marker?:Box;
+  private extra?:Caption[];
+  private route?:RouteLabels;
+  private incumbents=new LabelHistory();
   private laid=0;
   private slice=0;
   private catchUp?:ReturnType<typeof setTimeout>;
@@ -58,6 +75,13 @@ export class Labels {
   private reduce=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   constructor(private canvas:HTMLCanvasElement) {
     this.ctx=canvas.getContext('2d')!;
+  }
+  configure(options:LabelOptions={}) {
+    if(this.fading)this.halt();
+    this.options=options;
+    this.preferred=new Set(options.preferredLandmarks);
+    this.areas=obstacles(options.safeAreas??[]);
+    this.extra=undefined;this.route=undefined;this.work=undefined;this.laid=0;
   }
   pick(x:number,y:number) {
     for(const p of this.active.values()){
@@ -68,7 +92,7 @@ export class Labels {
     this.ctx.resetTransform();
     this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
   }
-  private forget(){this.work=undefined;this.held=[];this.laid=0;}
+  private forget(){this.work=undefined;this.held=[];this.laid=0;this.extra=undefined;this.route=undefined;this.incumbents.keep([]);}
   private halt(){
     cancelAnimationFrame(this.animation);this.animation=0;
     clearTimeout(this.catchUp);this.catchUp=undefined;
@@ -98,16 +122,62 @@ export class Labels {
     }
     return cached;
   }
+  /** A moving position marker can change without a new 3D frame. */
+  reserve(point?:Point,size=0) {
+    const last=this.marker;
+    if(!point||!Number.isFinite(point[0])){
+      this.marker=undefined;
+      return !!last;
+    }
+    const [x,y]=point,r=size*.7;
+    if(last&&x===last.x&&y===last.y&&r===last.w)return false;
+    this.marker={x,y,w:r,h:r,c:1,s:0};
+    return true;
+  }
+  private room(p:Box) {
+    let gap=this.marker?clearance(p,this.marker):15;
+    const span=p.w+p.h+15;
+    for(const area of this.areas){
+      // Most labels are far from every control. Skip the rotated box
+      // test when even its circumscribed square misses the fade band.
+      if(Math.abs(p.x-area.x)>area.w+span||Math.abs(p.y-area.y)>area.h+span)continue;
+      gap=Math.min(gap,clearance(p,area));
+      if(gap<=0)return 0;
+    }
+    if(this.route?.covers(p))return 0;
+    return gap>=15?1:ramp(0,15,gap);
+  }
   private candidate(c:Camera,a:Caption,list:Placement[],alternate=false) {
     const road=a.role===0,park=a.role===1,district=a.role===2;
-    if(road&&c.view.zoom<12.7)return;
     const [x,screenY]=c.project(a.x,a.y,a.z??.24);
     if(!Number.isFinite(x)||x<0||screenY<0||x>c.width||screenY>c.height+25)return;
-    const y=screenY-(a.id?24:0);
+    if(a.guide){
+      const {text,width,inkWidth}=this.measure(a),key=keyFor(a);
+      const size=13,w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32+10,h=14;
+      const [u,v]=offset(c,a,w,h,this.route!.radius);
+      const edge=Math.min(u-w,c.width-u-w,v-h,c.height-v-h);
+      if(!(edge>2))return;
+      const p:Placement={key,anchor:a,text,inkWidth,size,x:u,y:v,w,h,c:1,s:0,angle:0,
+        opacity:1,alpha:this.active.get(key)?.alpha??0,repeat:Infinity,
+        tier:a.guide==='next'?5:a.destination?4:3,score:0,limited:false};
+      p.opacity=ramp(2,19,edge)*this.room(p);
+      if(p.opacity<.006)return;
+      const distance=Math.hypot(u/c.width-.5,v/c.height-.5);
+      p.score=p.opacity*45-distance*65+
+        (this.incumbents.has(key)?36*ramp(.12,.8,p.opacity):0)-(a.guide==='next'?a.rank*9:0);
+      list.push(p);
+      return;
+    }
+    const kind=category(a),weight=this.options.priorities?.[kind]??1;
+    const destination=a.destination||a.id!==undefined&&this.options.destination===a.id;
+    const pinned=destination||a.id!==undefined&&this.preferred.has(a.id);
+    if(!destination&&weight<=0)return;
+    const dot=a.id||a.destination;
+    const y=screenY-(dot?24:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
     const key=keyFor(a),last=this.active.get(key);
-    let opacity=1,size=14,angle=0,repeat=720;
+    let opacity=1,size=14,angle=0,repeat=Infinity;
     if(road){
       const type=roadType(a.rank,zoom);
       if(!type.opacity)return;
@@ -117,58 +187,80 @@ export class Labels {
       size=type.size;repeat=type.repeat;
       opacity=type.opacity*(1-ramp(1.16,1.88,depth/c.distance));
     }else if(park){
-      size=mix(12,16,ramp(14,19,zoom));
-      opacity=ramp(a.rank<100?15.1:13.45,a.rank<100?16.15:14.7,zoom);
+      size=mix(a.rank>=120?14:12,16,ramp(13,18,zoom));
+      const start=parkStart(a.rank);
+      opacity=ramp(start,start+1.05,zoom);
     }else if(district){
-      size=mix(12,16,ramp(10,15,zoom));
-      opacity=(1-ramp(14.55,16.3,zoom))*ramp(a.rank<100?12:10,a.rank<100?13:11.3,zoom);
+      size=mix(11,14,ramp(11,15,zoom));
+      const start=a.rank<100?12.35:a.rank<150?11.8:10.25;
+      opacity=(1-ramp(14.25,15.35,zoom))*ramp(start,start+1,zoom);
     }else{
       size=mix(12,16.2,ramp(12,19.5,zoom));
-      opacity=ramp(a.rank<430?12.42:10.8,a.rank<430?13.8:12,zoom)*(1-ramp(1.2,2.34,depth/c.distance));
+      const start=modelStart(a,kind);
+      opacity=pinned?1:ramp(start,start+1.2,zoom)*(1-ramp(1.2,2.34,depth/c.distance));
     }
     if(opacity<.006)return;
     const {text,width,inkWidth}=this.measure(a);
-    const w=width*size/32,h=size*.57;
+    const w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
     const padX=Math.abs(w*cos)+Math.abs(h*sin),padY=Math.abs(w*sin)+Math.abs(h*cos);
-    const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-padY-12);
-    opacity*=ramp(-5,18,edge);
+    const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?20:padY));
+    opacity*=ramp(2,22,edge);
     if(opacity<.006)return;
+    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:w+(road?13:9),h:dot?21:h+(road?11:8),
+      c:cos,s:sin,size,opacity,angle,repeat,alpha:last?.alpha??0,
+      tier:destination?2:pinned?1:0,score:0,limited:kind==='landmark'&&!pinned};
+    p.opacity*=this.room(p);
+    if(p.opacity<.006)return;
     const distance=Math.hypot((x/c.width-.5),y/c.height-.5);
-    const score=a.rank-distance*62+opacity*28+(last&&last.alpha>.02?48:0)-(alternate?12:0);
-    list.push({text,inkWidth,key,anchor:a,x,y,w:w+(road?13:9),h:h+(road?11:8),c:cos,s:sin,size,opacity,
-      angle,repeat,alpha:last?.alpha??0,score});
+    const base=pinned?0:priority(a,kind,zoom)*clamp(weight,0,2);
+    p.score=base-distance*56+p.opacity*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0)-(a.facade?35:0);
+    list.push(p);
   }
   private *plan(c:Camera,batches:Batch[]):Generator<void,Placement[]>{
     const candidates:Placement[]=[];
-    for(const m of shownModels(c))
-      if(m.group!=='detail')this.candidate(c,caption(c,m,batches),candidates);
+    if(this.route)for(const a of this.route.names)this.candidate(c,a,candidates);
+    for(const a of this.extra??=points(c.city,this.options))this.candidate(c,a,candidates);
+    for(const m of shownModels(c)){
+      if(this.route&&!this.preferred.has(m.id)&&m.id!==this.options.destination)continue;
+      if(m.group==='detail'&&m.id!==this.options.destination&&!this.preferred.has(m.id))continue;
+      const a=caption(c,m,batches);
+      this.candidate(c,a,candidates);
+      // Close up, a tower's roof can leave the screen well before its
+      // facade does. Keep the same horizontal anchor for both choices.
+      if(c.view.zoom>16&&!m.motion&&a.z&&a.z>65&&(m.group==='tower'||m.group==='building'))
+        this.candidate(c,{...a,z:a.z*.48,facade:true},candidates);
+    }
     // Even the closest point on the ground has a limited zoom boost.
     // Reject whole classes of minor roads before sampling the terrain.
     const maxZoom=c.view.zoom+Math.log2(maxPerspective);
     let n=0;
     for(const b of batches)for(const a of b.labels) {
       if(!(++n&15)&&performance.now()>this.slice)yield;
-      if(a.role===0&&maxZoom<=roadStart(a.rank))continue;
+      if(this.route&&(a.role!==0||a.rank<178))continue;
+      if(a.role===0&&maxZoom<=roadStart(a.rank)||a.role===1&&maxZoom<=parkStart(a.rank))continue;
       if(b.cover?.replaced(a.x,a.y))continue;
-      this.candidate(c,a,candidates);
-      if(!a.run||c.view.zoom<16.45)continue;
+      this.candidate(c,this.incumbents.match(a),candidates);
+      if(this.route||!a.run||c.view.zoom<16.45)continue;
       for(const bound of a.run) {
         if(Math.abs(bound)<23)continue;
         const x=a.x+bound*.58*Math.cos(a.angle),y=a.y+bound*.58*Math.sin(a.angle);
-        this.candidate(c,{...a,x,y},candidates,true);
+        this.candidate(c,this.incumbents.match({...a,x,y}),candidates,true);
       }
     }
-    candidates.sort((a,b)=>b.score-a.score);
+    // Even a maximum category weight or an incumbent bonus must not
+    // displace guidance, an explicit destination, or a preferred model.
+    candidates.sort((a,b)=>b.tier-a.tier||b.score-a.score);
     const used:Placement[]=[];
-    const cap=labelLimit(c);
+    const cap=this.route?5:labelLimit(c);
+    let available=landmarkLimit(cap,c.view.zoom);
     for(const p of candidates){
       if(used.length>=cap)break;
       if(performance.now()>this.slice)yield;
-      if(used.some(q=>overlaps(p,q)||(p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<p.repeat)))continue;
+      if(p.limited&&!available||used.some(q=>conflicts(p,q)))continue;
       const a=p.anchor;
-      if(a.role!==2 && c.view.pitch>7&&blocked(c,batches,a))continue;
-      if(a.role===0&&c.view.pitch>18) {
+      if(!a.guide&&a.role!==2&&c.view.pitch>7&&blocked(c,batches,a))continue;
+      if(a.role===0&&!a.guide&&c.view.pitch>18) {
         // Sample along the baseline, so a caption can settle on a clear
         // stretch of street instead of running up the corner of a tower.
         const ux=Math.cos(a.angle),uy=Math.sin(a.angle);
@@ -180,28 +272,39 @@ export class Labels {
            blocked(c,batches,a,a.x+ux*half,a.y+uy*half))continue;
       }
       used.push(p);
+      if(p.limited)available--;
     }
     return used;
   }
+  private retain(names:Placement[]){
+    this.held=names;
+    this.incumbents.keep(names);
+  }
   private layout(c:Camera,batches:Batch[]){
     this.work=undefined;this.slice=Infinity;
-    this.held=this.plan(c,batches).next().value as Placement[];
+    this.retain(this.plan(c,batches).next().value as Placement[]);
     this.laid=performance.now();
     return this.held;
   }
   /** The current names in their current place, and a share of the search. */
   private track(c:Camera,batches:Batch[]){
     const now=performance.now();
-    if(!this.work&&now-this.laid>80){this.work=this.plan(c,batches);this.begun=now;}
+    if(!this.work&&now-this.laid>65)this.work=this.plan(c,batches);
     if(this.work){
-      this.slice=now-this.begun>200?Infinity:now+.25;
+      // No unbounded catch-up frame during a gesture, even on a slow CPU.
+      this.slice=now+.32;
       const step=this.work.next();
-      if(step.done){this.work=undefined;this.held=step.value;this.laid=now;}
+      if(step.done){this.work=undefined;this.retain(step.value);this.laid=now;}
     }
     const used:Placement[]=[];
     for(const {anchor} of this.held){
-      const m=anchor.id?c.city.landmarks.find(l=>l.id===anchor.id):undefined;
-      this.candidate(c,m?.motion?caption(c,m,batches):anchor,used);
+      const i=used.length;
+      this.candidate(c,anchor.moving?caption(c,anchor.moving,batches):anchor,used);
+      // The search can be several frames old. Test the actual screen boxes
+      // again, in priority order, rather than painting an old arrangement.
+      if(used.length>i)for(let j=0;j<i;j++){
+        if(conflicts(used[i],used[j])){used.pop();break;}
+      }
     }
     return used;
   }
@@ -211,6 +314,11 @@ export class Labels {
     this.halt();
     if(this.city!==c.city.id){
       this.active.clear();this.metrics.clear();this.atlas.clear();this.city=c.city.id;this.forget();
+    }
+    const {navigation,destination}=this.options;
+    if(navigation){
+      this.route??=new RouteLabels(c.city,navigation,typeof destination==='object'?destination:undefined);
+      this.route.project(c);
     }
     const track=moving&&this.laid>0;
     let used=track?this.track(c,batches):this.layout(c,batches);
@@ -241,24 +349,58 @@ export class Labels {
     const next=new Map<string,Placement>();
     let changing=false;
     const hidden=new Set<Placement>();
-    for(const p of used){
-      if(!p.alpha)hidden.add(p);
-      p.alpha+=clamp(p.opacity-p.alpha,-step,step);
-      if(Math.abs(p.alpha-p.opacity)>.001)changing=true;
-      next.set(p.key,p);
-    }
-    for(const [key,p] of this.active) {
+    // Departing names follow the same projection and keep-out rules until
+    // they are gone. A replacement waits its turn, even after a reversal.
+    for(const p of used)next.set(p.key,p);
+    const leaving:Placement[]=[];
+    for(const [key,p] of this.active){
       if(next.has(key)||p.alpha<=step)continue;
-      p.alpha-=step;
       const a=p.anchor;
       const [x,y]=c.project(a.x,a.y,a.z??.24);
       if(!Number.isFinite(x)||x<0||x>c.width||y<0||y>c.height)continue;
-      p.x=x;p.y=y-(a.id?24:0);
-      if(a.role===0){
+      p.x=x;p.y=y-(a.id||a.destination?24:0);
+      if(a.guide){
+        [p.x,p.y]=offset(c,a,p.w,p.h,this.route?.radius??9);
+        if(!Number.isFinite(p.x))continue;
+      }else if(a.role===0){
         const q=c.project(a.x+Math.cos(a.angle)*6,a.y+Math.sin(a.angle)*6,.24);
-        if(Number.isFinite(q[0]))p.angle=upright(Math.atan2(q[1]-y,q[0]-x),p.angle);
+        if(Number.isFinite(q[0]))p.angle=aligned(Math.atan2(q[1]-y,q[0]-x),p.angle);
+        p.c=Math.cos(p.angle);p.s=Math.sin(p.angle);
       }
-      next.set(key,p);changing=true;
+      p.alpha=Math.min(p.alpha-step,this.room(p));
+      // Two old names can converge faster than either fades during a pinch.
+      // Spend the remaining padding on a short fade before their ink meets.
+      for(const q of next.values()){
+        if(!q.alpha)continue;
+        const gap=clearance(p,q);
+        if(gap>=4)continue;
+        const slack=a.guide||q.anchor.guide?0:a.id||a.destination||q.anchor.id||q.anchor.destination?5:10;
+        p.alpha=Math.min(p.alpha,ramp(-slack,4,gap));
+        if(!p.alpha)break;
+      }
+      if(p.alpha<=0)continue;
+      next.set(key,p);leaving.push(p);changing=true;
+    }
+    for(const p of used){
+      // Crossing vertical at speed can reverse a street's reading order.
+      // Keep drawing the old direction until it is invisible, including
+      // when the camera stops halfway through the handoff.
+      if(p.alpha&&p.anchor.role===0&&!p.anchor.guide){
+        const last=this.active.get(p.key);
+        const target=p.turn??p.angle;
+        if(last&&Math.cos(target-last.angle)<0){
+          p.alpha=Math.max(0,p.alpha-2*step);
+          p.turn=p.alpha?target:undefined;
+          p.angle=p.alpha?aligned(target,last.angle):target;
+          changing=true;continue;
+        }
+      }
+      if(!p.alpha){
+        hidden.add(p);
+        if(leaving.some(q=>conflicts(p,q)))continue;
+      }
+      p.alpha+=clamp(p.opacity-p.alpha,-step,step);
+      if(Math.abs(p.alpha-p.opacity)>.001)changing=true;
     }
     this.active=next;
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
@@ -269,6 +411,7 @@ export class Labels {
     const tone=night>.53?'d':'l',until=performance.now()+1.2;
     let fresh=0;
     for(const p of next.values()){
+      if(!p.alpha)continue;
       if(hidden.has(p)&&Number.isFinite(p.inkWidth)&&!this.atlas.has(tone+p.anchor.role+p.text)&&
          fresh++&&performance.now()>until){p.alpha=0;changing=true;continue;}
       this.paint(p,night,opacity);
@@ -280,7 +423,19 @@ export class Labels {
     ctx.save();
     ctx.globalAlpha=p.alpha*opacity*(road?.96:role===2?.85:1);
     ctx.translate(p.x,p.y);ctx.rotate(p.angle);
-    if(p.anchor.id) {
+    if(p.anchor.guide){
+      const current=p.anchor.guide==='current';
+      ctx.fillStyle=current?(dark?'#172943':'#ffffff'):(dark?'#93cdff':'#104b9e');
+      ctx.strokeStyle=dark?'#0c213d':'#12335d38';
+      ctx.lineWidth=1;
+      ctx.beginPath();ctx.roundRect(-p.w,-p.h,p.w*2,p.h*2,p.h);ctx.fill();ctx.stroke();
+      ctx.fillStyle=current?(dark?'#e3f1ff':'#163568'):(dark?'#0c2348':'#fff');
+      ctx.scale(p.size/16,p.size/16);
+      ctx.font=face(role);ctx.letterSpacing=spacing(role);
+      ctx.fillText(p.text,0,0);
+      ctx.restore();return;
+    }
+    if(p.anchor.id||p.anchor.destination) {
       ctx.fillStyle=dark?'#ffd488':'#394762';
       ctx.strokeStyle=dark?'#192741':'#fff';
       ctx.lineWidth=1.8;

@@ -16,10 +16,10 @@ import {groundAt} from './terrain';
 import {metresPerPixel} from './camera/anchor';
 import {StreetClearance} from './camera/clearance';
 import type {RouteFollower} from './camera/follower';
-import type {Animation,Landmark,LngLat,MapOptions,Point,Stats,Theme,View} from './types';
+import type {Animation,Landmark,LngLat,LabelOptions,MapOptions,Point,Stats,Theme,View} from './types';
 
 export interface LayerOptions extends Pick<MapOptions,
-  'tiles'|'workerURL'|'quality'|'detailFade'|'sun'|'terrain'|'streetDetail'|'labels'|'theme'> {
+  'tiles'|'workerURL'|'quality'|'detailFade'|'sun'|'terrain'|'streetDetail'|'labels'|'labelOptions'|'theme'> {
   id?:string;
   catalog?:Catalog;
   onError?:(error:Error)=>void;
@@ -104,6 +104,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.theme=options.theme??'day';
     this.night=+(this.theme==='night');
     this.showLabels=options.labels!==false;
+    this.labels.configure(options.labelOptions);
     this.ready=Promise.resolve(options.catalog??loadCatalog(this.root));
     this.ready.then(catalog=>{this.directory=catalog;this.move();},this.report);
     this.overlay.setAttribute('aria-hidden','true');
@@ -265,6 +266,10 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.dispatchEvent(new Event('theme'));
     this.invalidate();return this;
   }
+  /** Replace the 3D caption policy. Does not change host style layers. */
+  setLabelOptions(options?:LabelOptions) {
+    this.labels.configure(options);this.invalidate();return this;
+  }
   setLabels(on:boolean) {
     this.showLabels=on;
     this.dispatchEvent(new CustomEvent('labels',{detail:on}));this.invalidate();return this;
@@ -398,8 +403,17 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   prerender(gl:GL,args?:unknown) {
     const host=webgpu(args);
+    const frames=this.frames;
     this.prepare(gl,host);
     this.steer(gl,host);
+    const {camera:c,pointer}=this;
+    if(c&&this.showLabels&&this.alpha>.75){
+      const ll=pointer?.marker.getLngLat().wrap().toArray();
+      const moved=this.labels.reserve(ll&&c.project(...toLocal(c.city,ll)),pointer?.style.size);
+      // In overview the marker moves across an otherwise static map.
+      if(moved||this.frames!==frames)
+        this.labels.draw(c,this.visible,this.night,this.alpha,this.settle,this.moving||moved&&this.frames===frames);
+    }
     this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full,host,this.gpu?.Capture);
   }
   /** Draw the position model for this frame, on either graphics API. */
@@ -530,7 +544,6 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       const labelWidth=Math.round(c.width*ratio),labelHeight=Math.round(c.height*ratio);
       if(this.overlay.width!==labelWidth)this.overlay.width=labelWidth;
       if(this.overlay.height!==labelHeight)this.overlay.height=labelHeight;
-      this.labels.draw(c,batches,this.night,this.alpha,this.settle,moving);
     } else this.labels.clear();
   }
   private inside=(p:LngLat)=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95;

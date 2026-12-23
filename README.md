@@ -23,4 +23,4 @@ Serve `dist/mesh.bin` beside the SDK for the faster tile decoder. A strict CSP a
 
 The result is a MapLibre map. The world style uses an external tile service by default. Set `world: false` for the included overview and city packs.
 
-[Camera and navigation](docs/host/camera.md) · [Work in parallel](docs/parallel.md) · [Make an object](docs/objects.md) · [Modeling skill](.agents/skills/tiltshift-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)
+[Camera and navigation](docs/host/camera.md) · [Labels](docs/labels/README.md) · [Work in parallel](docs/parallel.md) · [Make an object](docs/objects.md) · [Modeling skill](.agents/skills/tiltshift-model/SKILL.md) · [MIT](LICENSE) · [Sources and credits](NOTICE.md)

@@ -1,5 +1,7 @@
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
+import {labelAreas} from './ui/label-areas.js'
+import {placesFor} from './ui/places.js'
 
 const $=id=>document.getElementById(id)
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
@@ -94,7 +96,7 @@ function updateURL(){
   history.replaceState(null,'','?'+search)
   drive.href='/navigation.html?'+new URLSearchParams({back:search.toString(),...(night?{theme:'night'}:{}),
     ...(query.has('local')?{local:''}:{})})
-  document.title=(place.selectedOptions[0]?.text||city.selectedOptions[0].text)+' · Tiltshift'
+  document.title=(place.value?place.selectedOptions[0].text:city.selectedOptions[0].text)+' · Tiltshift'
 }
 
 // Reuse the attribution published with each city manifest.
@@ -126,30 +128,28 @@ async function start(){
   const region=viewpoint.center?at:cities.find(c=>c.id===(requested||preferred))||
     cities.find(c=>c.places.some(l=>l.id===placeId))||cities.find(c=>c.id==='new-york')||cities[0]
   let selected=requested?undefined:placeId
-  if(at&&!at.places.some(p=>p.id===selected)){
-    // A shared camera can have a stale city or no associated landmark.
-    let nearest=200
-    for(const p of at.places){
-      const d=Math.hypot(...p.center.map((v,i)=>(v-viewpoint.center[i])*at.scale[i]))
-      if(d<nearest){nearest=d;selected=p.id}
-    }
-  }
+  // A shared camera does not imply selection of a nearby address.
+  if(at&&!at.places.some(p=>p.id===selected))selected=undefined
   // A shared camera can be anywhere. Don't imply the selected city
   // supplied the data when the user opens a worldwide view.
   const world=new Option('World','')
   world.disabled=world.hidden=true
   city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)))
   city.value=region?.places.length?region.id:''
-  function populate(id){
+  function populate(id,browsing=false){
     const choices=cities.find(r=>r.id===city.value)?.places.filter(l=>l.group!=='detail'||l.id===id)??[]
     place.closest('nav').hidden=!choices.length
-    place.replaceChildren(...choices.map(l=>new Option(l.name,l.id)))
-    place.value=choices.find(l=>l.id===id)?.id||choices[0]?.id||''
+    const prompt=new Option('Explore landmarks','')
+    prompt.disabled=prompt.hidden=true
+    place.replaceChildren(prompt,...choices.map(l=>new Option(l.name,l.id)))
+    place.value=choices.find(l=>l.id===id)?.id||(browsing?'':choices[0]?.id||'')
   }
-  populate(selected)
+  populate(selected,!!viewpoint.center)
   const step=amount=>{
-    if(!place.length)return
-    place.selectedIndex=(place.selectedIndex+amount+place.length)%place.length
+    const n=place.length-1
+    if(n<1)return
+    const start=place.selectedIndex||(amount>0?0:1)
+    place.selectedIndex=(start-1+amount+n)%n+1
     place.onchange()
   }
   let pendingPlace=false
@@ -161,13 +161,19 @@ async function start(){
   const drag=new AbortController()
   for(const type of ['pointerdown','wheel','keydown'])
     $('map').addEventListener(type,()=>{touched=true},{capture:true,passive:true,signal:drag.signal})
+  let scene
+  const policy=()=>({places:placesFor(city.value),destination:place.value||undefined,safeAreas:controls.areas})
+  const refreshLabels=()=>scene?.setLabelOptions(policy())
+  const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
   const map=await createMap({
-    container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,
+    container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,labelOptions:policy(),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
       if(!first)return
       status.hidden=true
+      scene=first
+      refreshLabels()
       styleControls(first)
       north(first.getView().bearing)
       first.onMove(v=>{touched=true;north(v.bearing)})
@@ -180,6 +186,7 @@ async function start(){
         if(pendingPlace){notify('Opening '+city.selectedOptions[0].text+'…');return}
         notify('')
         viewpoint={}
+        refreshLabels()
         first.show(place.value)
       }
       $('next').onclick=()=>step(1)
@@ -192,11 +199,14 @@ async function start(){
   drag.abort()
   window.map=map
   const layer=map.tiltshift
+  scene=layer
+  map.once('remove',controls.remove)
   let credits,privateView=false
   function credit(region){
     if(credits)map.removeControl(credits)
     credits=new library.AttributionControl({compact:false,customAttribution:attribution(region?[region]:[])})
     map.addControl(credits)
+    controls.refresh()
   }
   credit(region)
   $('locate').onclick=null
@@ -208,7 +218,7 @@ async function start(){
     if(button.isConnected&&!button.disabled&&!locating())button.click()
   })()
   const compass=()=>north(map.getBearing())
-  let riding,clickTimer
+  let riding,clickTimer,choosing=false
   const stopRide=()=>{
     cancelAnimationFrame(riding)
     riding=undefined
@@ -235,14 +245,25 @@ async function start(){
     if(event.geolocateSource)privateView=true
     if(event.originalEvent||event.geolocateSource)stopRide()
   })
+  function clearDistantPlace(){
+    if(!place.value||pendingPlace||riding||choosing)return
+    const spot=cities.find(r=>r.id===city.value)?.places.find(p=>p.id===place.value)
+    if(!spot)return
+    const {x,y}=map.project(spot.center),box=map.getContainer()
+    if(x<0||x>box.clientWidth||y<0||y>box.clientHeight){
+      place.value=''
+      refreshLabels()
+    }
+  }
   map.on('moveend',event=>{
+    clearDistantPlace()
     // A location fix should never turn into a share link.
     if(riding||privateView||event.geolocateSource||locating())return
     viewpoint=layer.getView()
     updateURL()
   })
   if(touched)viewpoint=layer.getView()
-  compass();updateURL()
+  clearDistantPlace();compass();updateURL()
   styleControls(layer)
   $('north').onclick=()=>map.resetNorth({duration:450})
   // Continue a burst of taps from its intended zoom. A finger, wheel or
@@ -260,7 +281,11 @@ async function start(){
     stopRide()
     viewpoint={}
     privateView=false
-    layer.setTime(0).show(place.value,{city:city.value})
+    refreshLabels()
+    // A second choice can synchronously finish the previous flight.
+    choosing=true
+    try{layer.setTime(0).show(place.value,{city:city.value})}
+    finally{choosing=false}
     updateURL()
   }
   city.onchange=()=>{populate();go()}
@@ -279,11 +304,11 @@ async function start(){
   layer.addEventListener('region',()=>{
     credit(catalog.cities.find(r=>r.id===layer.city))
     if(layer.city&&city.value!==layer.city&&cities.some(r=>r.id===layer.city)&&!map.isMoving()){
-      city.value=layer.city;populate();updateURL()
+      city.value=layer.city;populate(undefined,true);refreshLabels();updateURL()
     }
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
-  if(pendingPlace){notify('');go()}
+  if(pendingPlace){pendingPlace=false;notify('');go()}
   replay()
   if(!status.hidden){
     // A style can render its background while the regional files are
