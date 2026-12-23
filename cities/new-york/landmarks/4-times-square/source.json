@@ -3,14 +3,14 @@
   "id": "new-york/4-times-square",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The roof survey guides the tower shoulders, central core and roof levels. The mast reaches the published tip height. Structural lattice, screen gradients and individual spandrels are illustrative. No logos or commercial artwork.",
+  "checked": "2026-12-23",
+  "description": "CityGML roof planes and municipal footprints establish the cylindrical Broadway-and-43rd corner drum (47.4 m), curved Broadway-and-42nd podium (39.4 m), 43rd Street podium (43.4 m), stepped north and west curtain-wall tiers (76.0, 80.7 and 116.3 m), pale stone southeast shoulder (158.3 m), rounded southwest glass tower shaft (197.5 m), four-drum mechanical crown with cantilevered blank sign armatures (215.2 m), 45-degree portal frame (247.2 m) and tiered broadcast mast to the 340.7 m tip. Mullion spacing, abstract display bands and night lighting are illustrative, with no logos or commercial lettering.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 895105, BIN 1085682, nyc-buildings-000.csv line 41299",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 224.64 m.",
+      "use": "Position, bearing, street-level plan with curved northwest and southwest corners, replacement centroid and 224.64 m survey roof height.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 895105, 32 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "use": "Setback elevations (39.4, 43.4, 47.4, 76.0, 80.7, 116.3, 158.3 and 197.5 m), curved southwest shaft corner, crown drums and sign-frame projections (215.2 m), 45-degree portal frame (247.2 m) and mast platforms (259.9, 275.1, 290.6, 305.2 and 328.8 m).",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,8 +28,17 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 1009950005",
-      "use": "Check the building identity against the lot address (1472 BROADWAY).",
+      "use": "Confirm 1472 Broadway / 151 West 42nd Street lot dimensions (208.46 by 256.27 ft), 51 total stories and 2016 alteration year.",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1085682, source IDs 1212001312, 1212001314 and 1212001315",
+      "use": "Positions of the three rooftop cooling units flanking the central penthouse on the 215.2 m crown deck.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
@@ -37,19 +46,43 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/4_Times_Square",
       "terms": "reference-only",
-      "use": "Broadcast mast, building identity and Times Square frontage."
+      "use": "Dual glass-and-masonry elevations, eight-story cylindrical corner screen with five window rows, three-story retail base, 42nd Street lobby portal, four rooftop sign frames and mast antenna tiers."
     },
     {
       "kind": "reference",
       "url": "https://www.skyscrapercenter.com/building/4-times-square/907",
       "terms": "reference-only",
-      "use": "Antenna tip height of 340.7 m."
+      "use": "48 usable stories, 246.5 m architectural crown height and 340.7 m antenna tip height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fxcollaborative.com/projects/39/4-times-square/",
+      "terms": "reference-only",
+      "use": "Architect notes on interlocking setback massing, curtain-wall versus masonry contrast and crown composition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.durst.org/properties/One-Five-One",
+      "terms": "reference-only",
+      "use": "151 West 42nd Street renovated entrance portal and planted setback terraces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:4_Times_Square",
+      "terms": "reference-only",
+      "use": "Daytime multi-angle visual check of granite piers, curved southwest glass shaft, ribbed crown corner drums, sign-truss armatures and radome mast; no logos or lettering reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:4_Times_Square_at_night",
+      "terms": "reference-only",
+      "use": "Nighttime visual check of cylindrical corner display, Broadway sign boards, lit crown gallery, floodlit portal frame and aviation beacons."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 NYC OTI overhead visual check of the site, east lot line and rooftop layout in its block."
     }
   ]
 }
