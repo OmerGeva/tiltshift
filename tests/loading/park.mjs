@@ -6,7 +6,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {writeFile} from 'node:fs/promises';
 import {session,watch} from '../engine.mjs';
 
-const {BPS='187500',RTT='150',THEME='day',VIEW='390,844,3',OUT,ORIGIN}=process.env;
+const {BPS='187500',RTT='150',CPU='1',THEME='day',VIEW='390,844,3',OUT,ORIGIN}=process.env;
 const [width,height,deviceScaleFactor]=VIEW.split(',').map(Number);
 await session(async(browser,origin,family)=>{
   assert.equal(family,'chromium','The touch replay uses Chromium input and network emulation');
@@ -27,6 +27,7 @@ await session(async(browser,origin,family)=>{
     if(job)job.canceled=canceled;
   });
   await cdp.send('Network.enable');
+  if(+CPU>1)await cdp.send('Emulation.setCPUThrottlingRate',{rate:+CPU});
   await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
   await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:+RTT,
     downloadThroughput:+BPS,uploadThroughput:187500,connectionType:'cellular4g'});
@@ -104,7 +105,7 @@ await session(async(browser,origin,family)=>{
   const jobs=[...requests.values()];
   const sum=list=>list.reduce((n,j)=>n+j.bytes,0);
   const canceled=jobs.filter(j=>j.canceled);
-  const summary={theme:THEME,backend,bps:+BPS,latency:+RTT,initialPending:initial.pending,
+  const summary={theme:THEME,backend,cpu:+CPU,bps:+BPS,latency:+RTT,initialPending:initial.pending,
     frames:moving.length,inputFrames:input.length,p95:pct(gaps,.95),p99:pct(gaps,.99),worst:pct(gaps,1),
     inputToRenderP95:pct(input.map(f=>f.input),.95),missing:frames.filter(f=>!f.ground).length,
     centerDetail:moving.filter(f=>f.level>=0).length,centerDistrictOrBetter:moving.filter(f=>f.level>=1).length,

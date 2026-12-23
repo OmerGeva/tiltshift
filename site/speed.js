@@ -1,3 +1,5 @@
+import {initialCatalog} from './ui/startup.js'
+
 const get=id=>document.getElementById(id)
 const [stats,progress,run,status,other]=['stats','progress','run','status','other'].map(get)
 const q=new URLSearchParams(location.search),scene=q.has('scene')
@@ -47,8 +49,13 @@ async function start(){
   const opts={container:get('map'),city:'new-york',...view(path[0]),labels:!q.has('hide'),
     theme:night?'night':'day',quality:['low','high'].includes(q.get('quality'))?q.get('quality'):'auto',interactive:false}
   if(q.has('renderer'))opts.renderer=q.get('renderer')
-  const map=window.map=scene?new (await import('./boroughkit.js')).BoroughMap(opts):
-    await (await import('./map.js')).createMap(opts)
+  let map
+  if(scene)map=new (await import('./boroughkit.js')).BoroughMap(opts)
+  else {
+    const {createMap,loadCatalog}=await import('./map.js')
+    map=await createMap({...opts,catalog:await initialCatalog(loadCatalog)})
+  }
+  window.map=map
   const renderer=map.borough||map
   await renderer.ready
   const waitStart=performance.now()
