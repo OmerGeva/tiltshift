@@ -7,7 +7,7 @@ import {limits,mobile,modelAsset,openingCells,shownModels} from './tiles/spatial
 import type {Head} from './stream';
 import {compactView} from './quality';
 import {staging,type HeightWindow} from './tiles/elevations';
-import type {CityManifest,LngLat,Point,Theme,View} from './types';
+import type {CityManifest,LabelOptions,LngLat,Point,Theme,View} from './types';
 import type {Map,Options} from './map';
 
 export {loadCatalog};
@@ -19,6 +19,7 @@ export interface FirstView {
   resetNorth():void;
   setTheme(theme:Theme):void;
   setLabels(on:boolean):void;
+  setLabelOptions(options?:LabelOptions):void;
   show(place:string):void;
 }
 export interface InstantOptions extends Options {
@@ -31,7 +32,7 @@ export interface InstantOptions extends Options {
 
 // The preview understands these. A map with any other option starts as usual,
 // so that it never shows a camera or a style the real one would not.
-const known=new Set<string>(['container','tiles','workerURL','quality','detailFade','sun','terrain','streetDetail','labels','theme',
+const known=new Set<string>(['container','tiles','workerURL','quality','detailFade','sun','terrain','streetDetail','labels','labelOptions','theme',
   'catalog','id','onError','world','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
   'attributionControl','onFirstView'] satisfies (keyof InstantOptions)[]);
 const patience=5000; // milliseconds before MapLibre loads next to a slow preview
@@ -142,7 +143,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   const part=options.terrain!==false&&region.terrain&&!options.workerURL&&view.zoom>=15&&
     windows?.[region.id]?.find(({bounds:[w,s,e,n]})=>x>w+margin&&x<e-margin&&y>s+margin&&y<n-margin);
   const source=openRegion(rootURL(options.tiles),region,request.signal,!part&&options.terrain!==false,options.streetDetail!==false);
-  const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,theme,adaptivePitch}=options;
+  const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,adaptivePitch}=options;
   // The block in the middle can travel together with the elevations.
   const head:Head=new Map();
   if(part){
@@ -174,7 +175,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   seed.catch(()=>{});
   let map:TiltshiftMap;
   try {
-    map=new TiltshiftMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,
+    map=new TiltshiftMap({container:veil,city:region.id,...view,tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,
       theme,adaptivePitch},{city:seed,head});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 
@@ -202,7 +203,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
     while(!closed&&(fingers.size||busy()&&performance.now()<end))await wait(30);
   };
 
-  const display={theme:theme??'day',labels:labels!==false};
+  const display={theme:theme??'day',labels:labels!==false,labelOptions};
   let next:Map|undefined,live:Map|undefined;
   const controls:FirstView={
     getView:()=>live?.tiltshift.getView()??map.getView(),
@@ -216,6 +217,10 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
     setLabels(on){
       display.labels=on;
       map.setLabels(on);next?.tiltshift.setLabels(on);
+    },
+    setLabelOptions(value){
+      display.labelOptions=value;
+      map.setLabelOptions(value);next?.tiltshift.setLabelOptions(value);
     },
     show(id){
       if(live){live.tiltshift.show(id,{city:region.id});return;}
@@ -286,6 +291,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
       next=host;
       if(host.tiltshift.getTheme()!==display.theme)host.tiltshift.setTheme(display.theme,{duration:0});
       host.tiltshift.setLabels(display.labels);
+      if(display.labelOptions!==labelOptions)host.tiltshift.setLabelOptions(display.labelOptions);
       const start=performance.now(),layer=host.tiltshift;
       const follow=()=>host.jumpTo(pose(map.getView()));
       const loaded=()=>{const s=layer.getStats();return s.groundTiles>0&&!s.pending;};

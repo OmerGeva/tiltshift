@@ -9,7 +9,7 @@ import {Perspective,placeFlight,profile} from './camera/perspective';
 import {scenePivot} from './camera/anchor';
 import {sceneScale} from './quality';
 import { Stream,traffic,type Head } from './stream';
-import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, MapOptions, Point, Stats, Theme, View, Sun, Lighting, Shot } from './types';
+import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, LabelOptions, MapOptions, Point, Stats, Theme, View, Sun, Lighting, Shot } from './types';
 export type * from './types';
 
 /** @internal City data that is already on its way. */
@@ -73,6 +73,7 @@ export class TiltshiftMap {
     this.theme=options.theme??'day';
     this.dark=+(this.theme==='night');
     this.enabled=options.labels!==false;
+    this.labels.configure(options.labelOptions);
     this.surface.style.cssText='width:100%;height:100%;position:relative;overflow:hidden;isolation:isolate;';
     for (const c of [this.canvas,this.overlay]) c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;';
     this.overlay.style.pointerEvents='none';
@@ -335,6 +336,8 @@ export class TiltshiftMap {
     this.invalidate();
     return this;
   }
+  /** Replace the caption policy. Omit options to restore defaults. */
+  setLabelOptions(options?:LabelOptions){this.labels.configure(options);this.invalidate();return this;}
   setLabels(on:boolean){this.enabled=on;this.invalidate();return this;}
   setTheme(theme:Theme,animation:Animation={}){
     this.theme=theme;

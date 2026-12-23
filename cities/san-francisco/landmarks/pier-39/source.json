@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "san-francisco/pier-39",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Pier 39. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Northern pier buildings only. The base map retains the other structures.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 298,1073 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/0_7/4, san-francisco/3/0_7/5, san-francisco/3/0_7/7, san-francisco/3/0_7/8",
+      "use": "Building location, orientation, survey shell and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 482.44, 3849.67 m, radius 155 m",
+      "use": "Height and silhouette estimates from local returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Pier_39",
+      "use": "Identity and architectural context of Pier 39."
+    }
+  ]
+}

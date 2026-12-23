@@ -21,7 +21,7 @@ export function street(text:string,city:string) {
 }
 
 export function roadStart(rank:number) {
-  return rank>=178?13.45:rank>=150?14.74:15.61;
+  return rank>=178?12.68:rank>=150?13.36:15.61;
 }
 
 /** Type grows with the apparent zoom at its anchor, including depth at
