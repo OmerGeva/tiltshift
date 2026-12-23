@@ -83,7 +83,7 @@ def fetch():
         futures += [pool.submit(block,t) for t in tasks()]
         for f in concurrent.futures.as_completed(futures): f.result()
     lidar_index()
-    for code,layer in (("48453","edges"),("48453","areawater")):
+    for code,layer in (("48453","edges"),("48453","areawater"),("48","arealm")):
         download(*tiger(code, layer))
     download("https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n31w098/USGS_13_n31w098.tif","n31w098.tif")
 

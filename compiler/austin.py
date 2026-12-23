@@ -98,6 +98,11 @@ def ground(city):
         wooded = r['park_type'] in ('Greenbelt','Nature Preserve')
         area(db,'wood' if wooded else 'park',p,r['location_name'],identifier=r['objectid'],tol=.28)
 
+    # Municipal park inventories omit state land and university grounds.
+    for g,r in shape_file(city,tiger('48','arealm')[1],['MTFCC','AREAID']):
+        if r['MTFCC'] in ('K2165','K2540','K2457'):
+            area(db,'lawn',g.intersection(frame),identifier=r['AREAID'],tol=.3)
+
     bridges=[]
     for key in ['surfaces','paths']:
         for r in records(key):
