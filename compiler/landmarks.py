@@ -221,9 +221,9 @@ def one(city, path):
         entry["anchor"]=[*world(x,y),z]
     if "consist" in meta:
         count, interval = meta["consist"]
-        path = meta.get("motion", [])
-        if (not id.startswith("ambient-") or not path or path[0][0] != 0 or
-                path[0][1:] != path[-1][1:] or not isinstance(count, int) or
+        route = meta.get("motion", [])
+        if (not id.startswith("ambient-") or not route or route[0][0] != 0 or
+                route[0][1:] != route[-1][1:] or not isinstance(count, int) or
                 not 2 <= count <= 16 or not 0 < interval*(count-1) < path[-1][0]):
             raise ValueError("A consist needs 2–16 cars spaced within one closed ambient loop")
         entry["consist"] = [count, interval]
