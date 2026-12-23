@@ -109,6 +109,29 @@ Save this as `index.html` in that directory.
 
 Serve the app on localhost. For example, if Python 3 is installed, run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory. Open [your map](http://127.0.0.1:8000/) and click another building. Keep this direct `node_modules` setup local. For deployment, bundle your app or copy the runtime files you use to your public assets directory.
 
+## US land cover
+
+Pass `landCover: true` to `createMap` to use Tiltshift’s public US web tiles. No API key is needed. Omit the option or pass `false` to skip the layer. A string selects your own copy of the release. The hosted explorer enables it by default. Its `?local` mode disables both the external world map and the land color layer.
+
+```js
+const map = await createMap({
+  container: 'map',
+  center: [-122.4785, 37.8181],
+  zoom: 13.6,
+  pitch: 46,
+  bearing: 65,
+  landCover: true
+})
+```
+
+The stock style draws color beneath roads and water. In 3D cities, a projected texture fills unclassified ground. A custom MapLibre style keeps control of its own basemap. A `TiltshiftLayer` on an existing map uses only the city texture. The optional color layer is independent of `world`, which selects the vector basemap. For a completely self-hosted map, use `world: false` or your own source and set both `tiles` and `landCover` to local directories.
+
+[ESA WorldCover](https://doi.org/10.5281/zenodo.7254221) shows land cover in 2021. The [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) allows commercial use. Keep the [attribution, license and change notice](../../NOTICE.md#us-land-cover) visible through a map credit. If you disable the normal attribution control, add `map.tiltshift.landCoverAttribution` to your own credits along with any other required sources.
+
+The [release directory](https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/index.json) is independent of the 3D catalog. The 1024-pixel indexed PNG files use XYZ coordinates and zooms 4–12. Overzoom the last level. `index.json` lists populated tiles in `rows[z][y]` as inclusive pairs of x coordinates. Skip absent rows and gaps between pairs. `cities.json` lists the two image sizes and geographic transform for each supported 3D survey.
+
+To host a copy, [build the web assets](../sources.md#us-land-cover) and serve the resulting `tiles/` directory under a versioned URL, including `credits.txt`, `index.json`, `cities.json` and `cities/`. Allow cross-origin GET requests if the tile server has a different origin. The client fetches just the visible national tiles or a matching city image. The raw source files stay off the web server.
+
 ## Use an existing MapLibre map
 
 When your map already owns its style, add a `TiltshiftLayer` directly. Use that instance for all calls in this guide.
