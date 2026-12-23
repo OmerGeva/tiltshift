@@ -79,6 +79,7 @@ const software=[
   ['Tiltshift building models','MIT','Keep the MIT notice','https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE'],
   ['Earcut, shape drawing','ISC','Included in the Tiltshift file','https://github.com/mapbox/earcut/blob/main/LICENSE'],
   ['MapLibre GL JS, for world maps','BSD 3-Clause','Keep its notice','/maplibre-license.txt'],
+  ['Geist, website font','SIL Open Font License','Keep its license. Don’t sell the font on its own','/home/font/OFL.txt'],
   ['Natural Earth, globe imagery','Public domain','Nothing','https://www.naturalearthdata.com/about/terms-of-use/'],
   ['OpenStreetMap, optional live world layer','ODbL','Show the OpenStreetMap credit','https://www.openstreetmap.org/copyright']
 ];
