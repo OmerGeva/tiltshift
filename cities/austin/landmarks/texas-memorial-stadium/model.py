@@ -24,7 +24,7 @@ def fascia(m,plan,z,h,tint,out=.10):
         face.panel(face.length/2,z,face.length,h,tint,out)
 
 
-def rake(m, near, far, z, h, color, concrete, *, rows=14, aisles=6, base=-3, portals=True):
+def rake(m, near, far, z, h, color, concrete, *, rows=14, aisles=6, base=-3, portals=True, ends=(True, True)):
     """Stepped seating between two concourse edges, with radial aisles."""
     a,b=near
     c,d=far
@@ -43,8 +43,10 @@ def rake(m, near, far, z, h, color, concrete, *, rows=14, aisles=6, base=-3, por
         m.quad((*left,low),(*right,low),(*v,top),(*u,top),tier)
     m.quad((*a,base),(*b,base),(*b,z),(*a,z),concrete)
     m.quad((*c,base),(*d,base),(*d,h),(*c,h),concrete)
-    for p,q in ((a,c),(b,d)):
-        m.quad((*p,base),(*q,base),(*q,h),(*p,z),concrete)
+    # Adjacent sections share the internal divider.
+    for show,(p,q) in zip(ends,((a,c),(b,d))):
+        if show:
+            m.quad((*p,base),(*q,base),(*q,h),(*p,z),concrete)
     if not m.detail or not aisles:
         return
     width=max(hypot(b[0]-a[0],b[1]-a[1]),hypot(d[0]-c[0],d[1]-c[1]))
@@ -109,7 +111,7 @@ def build(m):
     b=[(-74,-76),(-44,-96),(44,-96),(74,-76),(74,70),(52,109),(-52,109),(-74,70)]
     for i,(near,far) in enumerate(zip(edges(a),edges(b))):
         rake(m,near,far,4.03,21.54,"d08b5f" if i%2 else "d59b71",concrete,
-             rows=25,aisles=[3,7,3,12,4,9,4,12][i])
+             rows=25,aisles=[3,7,3,12,4,9,4,12][i],ends=(False, False))
     # Distinct upper sideline stands. The west side carries a press box and roof.
     for s in (-1,1):
         x=s*88.6
@@ -144,7 +146,7 @@ def build(m):
     for i,(near,far) in enumerate([([(68,66),(49,98)],[(104,83),(69,132)]),
                                      ([(49,98),(-49,98)],[(69,132),(-69,132)]),
                                      ([(-49,98),(-68,66)],[(-69,132),(-104,83)])]):
-        rake(m,near,far,25.23,43.33,"d2aa90",concrete,rows=19,aisles=10 if i==1 else 4,base=18.7)
+        rake(m,near,far,25.23,43.33,"d2aa90",concrete,rows=19,aisles=10 if i==1 else 4,base=18.7,ends=(i==0,i==2))
     arcade(m,rectangle(0,137.24,151.43,16.8),13.5,stone,window("494644"),bay=8.6,arch=True,sides=[2])
     facade(m,rectangle(0,137.24,151.43,16.8),13.5,37.1,glass("58575a"),cream,bay=7.4,pier=2.6,
            floors=4,belt=2.6,rail=stone,cap="b3a897",crown=cream)
