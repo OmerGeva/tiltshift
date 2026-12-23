@@ -102,6 +102,36 @@ export function coverageAt(r:Region,x:number,y:number) {
   return ((bytes[k]*(1-a)+bytes[k+1]*a)*(1-b)+(bytes[k+width]*(1-a)+bytes[k+width+1]*a)*b)/255;
 }
 
+// A narrow inlet in the survey can slip between the nine quick probes.
+// Check the perimeter at half-cell intervals and all the texture samples
+// inside the projected viewport before putting the world map to sleep.
+export function solidFootprint(r:Region,corners:Point[],limit:number) {
+  const [w,s,e,n]=r.bounds,{width,height}=r.coverage;
+  const dx=(e-w)/width,dy=(n-s)/height,bytes=field(r);
+  let bottom=n,top=s;
+  for(let i=0;i<4;i++){
+    const [x,y]=corners[i],[u,v]=corners[(i+1)%4];
+    bottom=Math.min(bottom,y);top=Math.max(top,y);
+    const steps=Math.ceil(2*Math.max(Math.abs(u-x)/dx,Math.abs(v-y)/dy));
+    for(let j=1;j<steps;j++)
+      if(coverageAt(r,x+(u-x)*j/steps,y+(v-y)*j/steps)<limit)return false;
+  }
+  for(let row=Math.ceil((bottom-s)/dy-.5);row<height;row++){
+    const y=s+(row+.5)*dy;
+    if(y>top)break;
+    let left=e,right=w;
+    for(let i=0;i<4;i++){
+      const [x0,y0]=corners[i],[x1,y1]=corners[(i+1)%4];
+      if((y0>y)===(y1>y))continue;
+      const x=x0+(x1-x0)*(y-y0)/(y1-y0);
+      left=Math.min(left,x);right=Math.max(right,x);
+    }
+    for(let col=Math.ceil((left-w)/dx-.5);col<=(right-w)/dx-.5;col++)
+      if(bytes[row*width+col]<limit*255)return false;
+  }
+  return true;
+}
+
 /** A very small directory lets us reject a city before requesting any of it.
  * Check the whole frustum, so the opposite bank can enter first during a pan. */
 export function survey(map:Host,cities:Region[],inset=0) {
@@ -125,7 +155,9 @@ export function survey(map:Host,cities:Region[],inset=0) {
       const v=coverageAt(r,...local(r,p));
       min=Math.min(v,min);max=Math.max(v,max);
     }
-    if(max>0)return {region:r,full:min>=solid+.033&&zoom>=11.7};
+    const limit=solid+.033;
+    if(max>0)return {region:r,full:min>=limit&&zoom>=11.7&&
+      solidFootprint(r,[0,2,8,6].map(i=>local(r,probes![i])),limit)};
   }
 }
 
