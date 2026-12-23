@@ -22,6 +22,8 @@ export interface Output {readonly w:number;readonly h:number}
 export interface Frame {
   camera:Camera;
   batches:Batch[];
+  /** A cold tile contains both streets and buildings. Show its surface first. */
+  groundOnly?:boolean;
   /** Invalidate a settled image when its material overrides change. */
   paintRevision?:number;
   /** Replace the projected land texture once, or clear it when changing city.

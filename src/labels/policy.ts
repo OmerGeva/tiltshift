@@ -80,3 +80,46 @@ export function points(city:CityManifest,options:LabelOptions){
   if(!options.navigation&&typeof options.destination==='object')add(options.destination,3);
   return list;
 }
+
+interface RoadCandidate {
+  anchor:Caption;text:string;x:number;y:number;score:number;
+}
+
+function corridor(city:string,text:string){
+  // East and West are separate captions, but share one slot across the grid.
+  return city==='new-york'?text.replace(/^[EW] (?=\d+(?:st|nd|rd|th) St$)/,''):text;
+}
+
+// Use the visible span as a proxy for a through street. Counting samples
+// would favour detailed tiles and short approaches with many segments.
+export function rankRoads(city:string,candidates:RoadCandidate[]){
+  const spans=new Map<string,{left:number;right:number;top:number;bottom:number}>();
+  for(const p of candidates)if(p.anchor.role===0){
+    const name=corridor(city,p.text);
+    const b=spans.get(name);
+    if(!b)spans.set(name,{left:p.x,right:p.x,top:p.y,bottom:p.y});
+    else{
+      b.left=Math.min(b.left,p.x);b.right=Math.max(b.right,p.x);
+      b.top=Math.min(b.top,p.y);b.bottom=Math.max(b.bottom,p.y);
+    }
+  }
+  for(const p of candidates)if(p.anchor.role===0){
+    const name=corridor(city,p.text);
+    const b=spans.get(name)!;
+    const span=Math.hypot(b.right-b.left,b.bottom-b.top);
+    const crossing=city==='new-york'&&/^[EW] (14th|23rd|34th|42nd|57th|72nd|79th|86th|96th|110th|116th|125th) St$/.test(p.text);
+    p.score+=(crossing?42:0)+28*ramp(65,340,span)-18*(1-ramp(0,120,span));
+  }
+}
+
+export function roomForRoad(city:string,roads:RoadCandidate[],p:RoadCandidate,limit:number){
+  if(roads.length>=limit)return false;
+  const name=corridor(city,p.text);
+  let parallel=0;
+  for(const q of roads){
+    if(name===corridor(city,q.text)||Math.hypot(p.x-q.x,p.y-q.y)<100)return false;
+    // Test world headings, so turning the camera doesn't change the grid.
+    if(Math.abs(Math.sin(p.anchor.angle-q.anchor.angle))<.5)parallel++;
+  }
+  return parallel<Math.ceil(limit/2);
+}

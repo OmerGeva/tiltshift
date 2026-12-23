@@ -104,6 +104,8 @@ export function modelAsset(m:Landmark,c:Camera){
 }
 export function shownModels(c:Camera):Landmark[] {
   return c.city.landmarks.filter(m=>{
+    // A route can span kilometres even when each car is only two pixels wide.
+    if(m.consist&&c.view.zoom<15.5)return false;
     const [x,y,z]=m.position;
     const top=groundAt(c.city.relief,x,y)+z+m.height;
     return c.intersects(x,y,m.radius,top) &&

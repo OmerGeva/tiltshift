@@ -2,6 +2,7 @@ import {clamp,ease,mix,rad,spin} from './camera';
 import {readRelief} from './terrain';
 import type {Map as Host} from 'maplibre-gl';
 import type {Stream} from './stream';
+import type {cityCover} from './cover';
 import type {CityManifest,Landmark,LngLat,Point,View} from './types';
 
 export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
@@ -42,7 +43,7 @@ export async function loadCatalog(root?:string,signal?:AbortSignal,initial?:Init
 
 export interface Loaded {root:string; city:CityManifest; overview?:ArrayBuffer; bytes:number;
   /** The preview of this city, and the overview that it may still wait for. */
-  from?:Stream; late?:Promise<ArrayBuffer|undefined>; request?:AbortController}
+  from?:Stream; late?:Promise<ArrayBuffer|undefined>; request?:AbortController; cover?:ReturnType<typeof cityCover>}
 export interface Handover {region:Region; data:Promise<Loaded>}
 
 export async function loadRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean,

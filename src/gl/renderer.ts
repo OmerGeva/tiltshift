@@ -517,7 +517,7 @@ export class Renderer implements Scene.Engine {
     gl.enable(gl.DEPTH_TEST);
     this.sun=[Math.sin(azimuth)*Math.cos(altitude),Math.cos(azimuth)*Math.cos(altitude),Math.sin(altitude)];
     this.bindPages(batches,c);
-    const useShadow=c.mpp<5&&night<1;
+    const useShadow=!frame.groundOnly&&c.mpp<5&&night<1;
     if(!useShadow)this.shadowClock.late=false;
     if(useShadow) {
       const width=Math.max(256,2**(Math.ceil(Math.log2(c.mpp*Math.max(c.width,c.height)*1.74)*2)/2));
@@ -573,12 +573,13 @@ export class Renderer implements Scene.Engine {
     }
     // On small screens use the sky and ripple model directly. The extra
     // reflected view otherwise compiles a second pipeline during a pan.
-    const mirror=post&&!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
+    const mirror=post&&!frame.groundOnly&&!compactView(quality,c.width,c.height)&&reflection(c,batches,quality==='high');
     const fast=post&&quality!=='high'&&!c.shot&&(night===0||night===1)?this.phase(night,!!mirror):undefined;
     const general=!fast||batches.some(b=>b.count&&paged(b))?this.main:undefined;
     const uniforms=(program:Program)=>{
       const l=program.use();
       gl.uniformMatrix4fv(l.transform,false,c.matrix);
+      gl.uniform1i(l.groundOnly,+!!frame.groundOnly);
       gl.uniformMatrix4fv(l.light,false,this.light);
       gl.uniform3fv(l.eye,c.eye);
       gl.uniform3fv(l.sun,this.sun);
@@ -678,7 +679,7 @@ export class Renderer implements Scene.Engine {
         gl.viewport(0,0,w,h);
         this.calls+=5;
       }
-      if(!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,near,far,
+      if(!frame.groundOnly&&!this.shadowClock.late)this.settled={camera:c,paintRevision:frame.paintRevision,ambientTime:frame.ambientTime,time:frame.time,night,azimuth,altitude,near,far,
         pages:batches.find(b=>b.cover)?.cover?.data,ids:batches.map(b=>b.id)};
       this.present(frame,post,near,far);
     }

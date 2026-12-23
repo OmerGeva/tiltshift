@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
 import {readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual} from 'node:util'
+import {checkInstalled} from './installed.mjs'
 
 const started=Date.now(),dry=process.argv.includes('--dry-run')
 const say=text=>console.log(`\n${String(Math.round((Date.now()-started)/1000)).padStart(3)} s · ${text}`)
@@ -120,6 +121,8 @@ let prepared=false
 try{
   const branch=dry?undefined:await prepare()
   prepared=!dry
+  // Main may have brought a new library. Find out before the long part.
+  await checkInstalled()
   // Start from the pinned release. Everything else counts as a change.
   await node('scripts/tiles.mjs')
   await node('scripts/model.mjs','sources')

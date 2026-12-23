@@ -93,6 +93,14 @@ function captions(options){
   return labels;
 }
 
+test('survey districts are opt-in and leave space for parks',()=>{
+  const district={x:0,y:0,role:2,text:'Midtown',rank:170,angle:0};
+  const park={...district,role:1,text:'Green',rank:120};
+  const names=(options,labels)=>captions(options).layout(view(14),[{labels}]).map(p=>p.text);
+  assert.deepEqual(names(undefined,[district,park]),['Green']);
+  assert.deepEqual(names({priorities:{district:1}},[district]),['MIDTOWN']);
+});
+
 test('building detail is earned by proximity, with room for stations and selected places',()=>{
   const landmarks=[model('plain','tower',0,0),model('station','station',0,240),model('venue','sport',0,-240,1)];
   const l=captions();

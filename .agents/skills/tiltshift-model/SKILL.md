@@ -76,6 +76,12 @@ The data rules below still apply to every coordinate, outline and height.
 - For movement, add ordered `motion=[[seconds,dx,dy,dz], ...]` on the object. At least two keys. Make the moving part its own object and keep wires, trees, point lights and draped faces on the stationary part. Use emissive surfaces on the traveler. Samples hold at the endpoints. Check both endpoints and the middle.
 - Inspect nearby examples or `compiler/art.py` for the exact calls. Prefer an existing material over an engine edit. For a new city or a survey gap, document the coverage needed separately from the object.
 
+## Night windows at both detail levels
+
+- Treat `window()` and `warm()` as lights. Both illuminate the entire face, even with a dark daytime tint. Use `glass()` for dark panes. Keep most bays dark and vary the occupied rooms by floor, bay and facade with a deterministic pattern.
+- Keep the same occupied bays when `m.detail` is false. To save triangles, merge dark panes and retain small individual lit panels, or use `curtain()` for procedural room lighting. Never replace a row of rooms with a full-width emissive strip or wrap a whole occupied floor in a glowing box. Reserve continuous lighting for intentional features such as signs or architectural accents.
+- Check the night and wide shots against neighboring buildings. In preview, orbit to see the broad faces and zoom through the detail switch at night. If a facade turns into bright horizontal stripes, a solid glowing wall or a sudden jump in brightness, fix it and repeat the check before release.
+
 ## Validate in isolation
 
 ```sh
