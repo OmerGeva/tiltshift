@@ -98,6 +98,12 @@ let stop=0,turn=0
 const hero=embed($('hero-map'),{city:'new-york',place:'flatiron',labels:true,
   ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
 
+// The credit line wraps as the city or viewport changes.
+const credits=$('hero-map').querySelector(':scope > div > div:last-child')
+if(credits)new ResizeObserver(()=>{
+  stage.style.setProperty('--credit-height',credits.offsetHeight+'px')
+}).observe(credits)
+
 const spot=city=>{
   const [lon,lat]=cities[city].at
   $('spot').textContent=`${Math.abs(lat).toFixed(2)}° N\u2002${Math.abs(lon).toFixed(2)}° W`
