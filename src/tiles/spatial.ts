@@ -96,10 +96,13 @@ export function openingCells(c:Camera,budget=mobile) {
 }
 
 /** Keep the warm request and the renderer on the same level of detail. */
-export function modelAsset(m:Landmark,c:Camera){
+export function modelAsset(m:Landmark,c:Camera,compact=false){
   const [x,y,z]=m.position;
   const pp=Math.max(m.radius,m.height*.245)*c.focal/Math.max(c.near,c.depth(x,y,z+m.height*.43));
-  const file=m.overview&&pp<(m.detail||57)?m.overview:m.file;
+  // A small screen keeps the light model for longer, except for a landmark
+  // under the middle of the map. The opening preview asks for that one in full.
+  const later=compact&&Math.hypot(c.target[0]-x,c.target[1]-y)>=Math.max(m.radius,140);
+  const file=m.overview&&pp<(m.detail||57)*(later?2:1)?m.overview:m.file;
   return {file,pp};
 }
 export function shownModels(c:Camera):Landmark[] {
