@@ -9815,8 +9815,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/217-fifth-avenue",
    "audited": "2026-12-23",
+   "id": "new-york/217-fifth-avenue",
    "name": "217 Fifth Avenue",
    "description": "Park Slope five-story shop and apartments. Oriented rectangle follows the photogrammetric footprint. Roof elevation above grade is 57.59 feet. Floor spacing, brick color, sash, storefront glazing, cornice and lighting are illustrative.",
    "checked": "2026-12-23",
@@ -15154,6 +15154,62 @@
    "files": {
     "landmarks/grand-central.bkm": "7072fd786dd7803acfdbb147ef246b71135d43148499b5c0f62e59a6f26914c0",
     "landmarks/grand-central-small.bkm": "7c9537c86427f847ae0aa71c257de764410bf088704837d670ec939329da98fa"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/grand-madison",
+   "audited": "2026-12-23",
+   "name": "The Grand Madison · 225 Fifth Avenue",
+   "description": "The Grand Madison, formerly the Brunswick Building. Manhattan 217 Fifth Avenue falls in its 213–231 Fifth Avenue range. Outer walls and the open courtyard follow the municipal footprint. The survey roof is 164 feet. Setbacks, individual floor heights, ornament, window dimensions, colors and night occupancy are estimated.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1087263, DOITT 814160",
+     "use": "Exterior and courtyard rings, orientation, survey mask and 164-foot roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pluto",
+     "record": "BBL 1008567502, Manhattan",
+     "use": "Primary address 225 Fifth Avenue, 13 stories and 1907 construction year.",
+     "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf#page=93",
+     "use": "Factual descriptions of bay counts, paired windows, limestone base, balconies, arches and cornice."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20240305/225-5th-Avenue.pdf",
+     "use": "Street views for the red brick, contrasting stonework and relative prominence of the cornice."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://geosearch.planninglabs.nyc/v2/search?text=217%205th%20Avenue%2C%20Manhattan%2C%20NY",
+     "use": "Address alias checked against BIN 1087263."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/grand-madison/model.py",
+   "recipeSha256": "0a6b7dc5d4bb727a694a7a60a2d0c60c8185025c430a6635f3ae34cdfe88eeb1",
+   "files": {
+    "landmarks/grand-madison.bkm": "e7c975913e99814eef06d89a27b698d104097826347dc92ba47b6f601aadcd30",
+    "landmarks/grand-madison-small.bkm": "51274631f5595d490e010caa89af55a8207560b86aa97304b1ea5fd4e5e5112f"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -34839,7 +34895,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 196,
+  "cited": 197,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -35278,6 +35334,11 @@
     "bin": "1087239",
     "construction_year": "2006",
     "height_roof": "741"
+   },
+   "1087263": {
+    "bin": "1087263",
+    "construction_year": "1907",
+    "height_roof": "164"
    },
    "1087268": {
     "bin": "1087268",
