@@ -30,6 +30,7 @@ const streets=vector([
   ['transportation',[9,0,4096,10,8192,0],'motorway']
 ]);
 const roof=vector([['building',[9,0,0,26,8192,0,0,8192,8191,0,15]]]);
+const together=Buffer.concat([streets,roof]);
 const rgb=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
 
 await session(async(browser,origin,family)=>{
@@ -44,40 +45,56 @@ await session(async(browser,origin,family)=>{
     }});
     const zoom=+url.split('/').at(-3);
     requests.push(zoom);
-    await (zoom<13?ground:buildings).promise;
-    await route.fulfill({contentType:'application/x-protobuf',body:zoom<13?streets:roof});
+    await (zoom===13?buildings:ground).promise;
+    await route.fulfill({contentType:'application/x-protobuf',body:zoom===14?together:zoom===13?roof:streets});
   });
-  const pixels=()=>page.evaluate(async()=>{
+  // Observe the first complete grid in the render callback itself. When
+  // roofs and roads travel together a later screenshot could miss it.
+  const observe=()=>page.evaluate(()=>{
     const canvas=map.getCanvas(),copy=document.createElement('canvas');
     copy.width=canvas.width;copy.height=canvas.height;
     const ctx=copy.getContext('2d',{willReadFrequently:true});
-    await new Promise(resolve=>{
-      map.once('render',()=>{ctx.drawImage(canvas,0,0);resolve();});
+    const pixels=()=>{
+      ctx.drawImage(canvas,0,0);
+      return [140,200,260].map(y=>Array.from(ctx.getImageData(257,y,1,1).data.slice(0,3)));
+    };
+    const first=()=>{
+      if(!map.isSourceLoaded('bk-planet'))return;
+      map.off('render',first);
+      window.firstGrid=pixels();
+    };
+    map.on('render',first);
+    window.nextGrid=()=>new Promise(resolve=>{
+      map.once('render',()=>resolve(pixels()));
       map.triggerRepaint();
     });
-    return [140,200,260].map(y=>Array.from(ctx.getImageData(257,y,1,1).data.slice(0,3)));
   });
-  for(const theme of ['day','night']){
+  // Centre the camera on the motorway in each grid. At z12 roofs use
+  // a separate z13 request. At z14 they arrive in the street tile.
+  for(const [zoom,lat] of [[12.29,39.943436462],[14.3,39.951858927]])for(const theme of ['day','night']){
     requests.length=0;
     ground=Promise.withResolvers();buildings=Promise.withResolvers();
-    // Centre the camera on the motorway at y=1551.5 in the z12 grid.
-    await page.goto(origin+'/world.html?hide&view=-75.163,39.943436462,12.29,0,0&theme='+theme);
+    await page.goto(origin+'/world.html?hide&view=-75.163,'+lat+','+zoom+',0,0&theme='+theme);
     await page.waitForFunction(()=>window.map?.getSource?.('bk-planet'));
     if(webgpu)assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu');
     assert.equal(await page.evaluate(()=>!!map.getSource('bk-blocks')),false);
+    await observe();
     ground.resolve();
-    await page.waitForFunction(()=>map.getSource('bk-blocks')&&map.isSourceLoaded('bk-planet'));
-    assert.equal(requests[0],12);
-    const [water,road,grass]=await pixels();
+    await page.waitForFunction(()=>window.firstGrid);
+    assert.equal(requests[0],Math.floor(zoom));
+    assert.equal(await page.evaluate(()=>!!map.getSource('bk-blocks')),zoom<13);
+    const [water,road,grass]=await page.evaluate(()=>window.firstGrid);
     const night=theme==='night';
     assert.ok(rgb(water,night?[12,52,122]:[88,188,223])<=3,'water '+water);
     assert.ok(rgb(grass,night?[32,99,101]:[183,217,145])<=3,'grass '+grass);
-    assert.ok(rgb(road,night?[182,127,96]:[145,155,166])<=15,'road '+road);
+    // At z14.3 the motorway is 1.3/3 of the way to the close-up palette.
+    const surface=zoom<13?(night?[182,127,96]:[145,155,166]):(night?[148,113,101]:[148,158,169]);
+    assert.ok(rgb(road,surface)<=3,'road '+road);
     buildings.resolve();
     await page.waitForFunction(()=>map.loaded()&&map.areTilesLoaded());
-    const [house]=await pixels();
+    const [house]=await page.evaluate(()=>window.nextGrid());
     assert.ok(rgb(house,water)>15,'buildings never appeared');
-    console.log(family,theme,{water,road,grass,house});
+    console.log(family,theme,zoom,{water,road,grass,house});
   }
 
   // The explorer must not dismiss the loader on the empty background
