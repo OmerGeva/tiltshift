@@ -100,3 +100,35 @@ test('the far edge queues behind blocks that are as near on screen',()=>offline(
   assert.ok(far.length);
   for(const job of far)assert.equal(job.priority,job.cell.priority+1);
 }));
+
+/** Start transfers from a queue where every landmark outranks the ground. */
+function started({sweeping,ground=20,focus=0,window=12}){
+  return offline(run=>{
+    const {stream}=run({window,steps:1});
+    stream.busy.clear();stream.uploads=[];
+    stream.started=true;stream.parallel=window;stream.sweeping=sweeping;
+    const jobs=(n,name,priority,cell)=>Array.from({length:n},(_,i)=>({key:name+i,url:name+i,priority,cell}));
+    stream.queue=[...jobs(focus,'m/focus',-98),...jobs(20,'m/',-4),...jobs(ground,'3/',1,{level:3}),...jobs(9,'paint/',7,{level:3})];
+    stream.pump();
+    const keys=[...stream.busy.keys()],count=name=>keys.filter(k=>k.startsWith(name)).length;
+    return {models:count('m/'),ground:count('3/'),paint:count('paint/')};
+  });
+}
+test('landmarks leave most of the link to the ground during a pan',()=>{
+  assert.deepEqual(started({sweeping:true}),{models:4,ground:8,paint:0});
+  assert.deepEqual(started({sweeping:false}),{models:12,ground:0,paint:0});
+});
+test('landmarks use the whole link once no ground waits',()=>{
+  assert.deepEqual(started({sweeping:true,ground:3}),{models:9,ground:3,paint:0});
+  assert.deepEqual(started({sweeping:true,ground:0}),{models:12,ground:0,paint:0});
+});
+test('the landmark that the view opened with keeps its place',()=>{
+  assert.deepEqual(started({sweeping:true,focus:6}),{models:6,ground:6,paint:0});
+});
+test('only a pan on a quick link holds landmarks back',()=>{
+  offline(run=>{
+    assert.equal(run({window:8}).stream.sweeping,true);
+    assert.equal(run({window:3}).stream.sweeping,false);
+    assert.equal(run({window:8,destination:at(0,3000)}).stream.sweeping,false);
+  });
+});

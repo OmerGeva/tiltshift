@@ -50,6 +50,8 @@ export class Stream {
   private ahead=new Map<string,Early>();
   private rest?:Rest;
   private parallel=6;
+  /** The camera moves on a link that is quick enough to fill the edge. */
+  private sweeping=false;
   private transit?:Transit;
   private resident=new Map<string,Resident>();
   private busy=new Map<string,Pending>();
@@ -361,11 +363,26 @@ export class Stream {
           for(const {job} of this.busy.values())if(job.cell&&job.cell.level<=1)return;
         }
       }
-      const job=this.queue.shift()!;
+      const job=this.next();
       const req:Pending={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
       this.busy.set(job.key,req);
       req.done=this.fetch(req);
     }
+  }
+  /** A dense city has more landmarks in view than transfers. During a pan
+   * they may hold a third of the link while the ground beneath them waits,
+   * or the edge of the screen stays coarse. */
+  private next():Job {
+    const model=(job:Job)=>job.key.startsWith('m/');
+    if(this.sweeping&&model(this.queue[0])&&this.queue[0].priority>-50){
+      let models=0;
+      for(const {job} of this.busy.values())if(model(job))models++;
+      if(models>=Math.max(2,Math.floor(this.parallel/3))){
+        const ground=this.queue.findIndex(job=>job.cell&&!job.key.startsWith('paint/'));
+        if(ground>0)return this.queue.splice(ground,1)[0];
+      }
+    }
+    return this.queue.shift()!;
   }
   private add(job:Job) {
     const {key}=job;
@@ -433,6 +450,7 @@ export class Stream {
     // Hold work back during a gesture only if the link can't carry it.
     const roomy=this.pace.roomy;
     this.parallel=roomy?this.pace.window:fast?3:6;
+    this.sweeping=roomy&&moving&&!destination;
     this.prioritize(small&&overview&&lead&&!roomy?c:undefined,now);
     this.cache.limit=(small?3:12)*1024*1024;
     this.wander(moving?undefined:c,budget);
