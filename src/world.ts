@@ -17,6 +17,10 @@ const reliefURL=(tiles:string|undefined,theme:Theme)=>new URL(rootURL(tiles),doc
 const tone=(day:string,night:string):Expr=>['case',['==',['global-state','bk-night'],true],night,day];
 const land=tone('#f4f1ed','#20283c'),ocean=tone('#74c6ed','#102842');
 
+function lightScale<T extends string|number>(a:T,b:T,c:T,d:T,e:T):Expr {
+  return ['interpolate',['linear'],['number',['global-state','bk-light']],0,a,.25,b,.5,c,.75,d,1,e];
+}
+
 // Use the same dusk tint as gl/shaders.ts on unshaded map surfaces.
 // Evaluate the curve when the style is built. MapLibre interpolates
 // these stops for each layer as the light changes.
@@ -29,7 +33,7 @@ function lit(day:string,night:string):Expr {
     });
     return 'rgb('+rgb.join(',')+')';
   };
-  return ['interpolate',['linear'],['number',['global-state','bk-light']],0,day,.25,stop(.25),.5,stop(.5),.75,stop(.75),1,night];
+  return lightScale(day,stop(.25),stop(.5),stop(.75),night);
 }
 // Keep the globe palette through the Natural Earth zoom levels.
 const groundColor=lit('#f4f0e7','#324a77');
@@ -267,14 +271,21 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       // National parks include deserts and bare rock. Their green boundary
       // fill stays underneath real cover, with water and roads on top.
       const before=['bk-river',layer.id+'-ink-start',layer.id].find(id=>map.getLayer(id));
-      const night:Expr=['==',['global-state','bk-night'],true];
+      // Match WorldCover's tree green (#89c180) to the lit canopy
+      // on each side. Nearby trees cast deeper shadows. At dusk the
+      // ground warms and loses saturation before the night blue arrives.
       map.addLayer({id:coverId,type:'raster',source:coverId,minzoom:5,
         layout:{visibility:live?'visible':'none'},
         paint:{
           'raster-fade-duration':180,
           'raster-opacity':['interpolate',['linear'],['zoom'],5,0,6.5,.78,10,.92],
-          'raster-brightness-max':['case',night,.34,1],
-          'raster-hue-rotate':['case',night,44,0]
+          'raster-brightness-max':['interpolate',['linear'],['zoom'],
+            13,lightScale(1,1,.86,.61,.4),14.5,lightScale(.89,.93,.79,.57,.38)],
+          'raster-hue-rotate':lightScale(0,-20,-12,60,72),
+          'raster-saturation':lightScale(0,-.26,-.52,-.36,.53),
+          'raster-brightness-max-transition':{duration:0},
+          'raster-hue-rotate-transition':{duration:0},
+          'raster-saturation-transition':{duration:0}
         }},before);
     }).catch(error=>{
       retryAt=performance.now()+30000;
@@ -359,7 +370,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   // when names change, rotate or resize, never for each frame of a fade.
   let previous:TiltshiftLayer['captions']|undefined,signature='';
   const reserve=()=>{
-    if(!live)return;
+    if(!live||!source)return;
     const list=layer.captions;
     if(list===previous)return;
     previous=list;
