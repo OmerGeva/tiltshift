@@ -49,6 +49,16 @@ for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
   await cp('node_modules/maplibre-gl/dist/'+file,'dist/'+file);
 }
 await writeFile('dist/maplibre-license.txt',await mapNotices());
+// The downloadable examples carry their own code and notices. A file://
+// document needs an absolute URL for the same tile release as this build.
+const pin=JSON.parse(await readFile('tiles.json','utf8'));
+const {name,version}=JSON.parse(await readFile('package.json','utf8'));
+const license=(await Promise.all(['LICENSE','NOTICE.md'].map(file=>readFile(file,'utf8')))).join('\n');
+// Fill the code samples before fragment navigation. Inserting a long URL
+// after layout would move the selected topic on narrow screens.
+const release={tiles:new URL('p/'+pin.id+'/',pin.url).href,package:name+'-'+version+'.tgz'};
+await writeFile('dist/home/sdk/release.js','export const release='+JSON.stringify(release)+';\n');
+await writeFile('dist/home/sdk/license.txt',license);
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
 await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
 // The WebGPU build bundles the same packages under the same license texts.

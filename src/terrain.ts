@@ -9,7 +9,7 @@ export interface Relief {
 
 export async function readRelief(bytes:ArrayBuffer) {
   const raw=new Uint8Array(bytes)[0]===31?
-    await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():bytes;
+    await new Response(new Response(bytes).body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():bytes;
   return parseRelief(raw);
 }
 
