@@ -21587,6 +21587,62 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/west-side-yard",
+   "audited": "2026-12-23",
+   "name": "West Side Yard",
+   "description": "Original MIT miniature of the exposed western storage yard. NYC rail segments joined and straightened along the street grid. Parked commuter trains are a static illustration. Car dimensions, livery, lighting, service paths, ballast, stops and tie spacing are stylized estimates. The repeated cars and trackwork across a two-block yard account for added detail mesh size.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Railroad Line, feat_code 2440, storage tracks between W 30th and W 33rd streets west of 11th Avenue and east of 12th Avenue",
+     "use": "Track centers and termini, orientation and rail mask.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1084717 and 1084715",
+     "use": "Clearance for existing service buildings.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.hydc.org/mta-rail-yards",
+     "terms": "reference-only",
+     "use": "Site limits and LIRR storage use."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:West_Side_Yard_from_High_Line.jpg",
+     "terms": "reference-only",
+     "use": "General layout and open track beds."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_trains_seen_from_the_High_Line_01.jpg",
+     "terms": "reference-only",
+     "use": "Appearance of parked trains and roofs."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/west-side-yard/model.py",
+   "recipeSha256": "2c7f85f9d14989db800491bdf676468974465d3e2d53e4019944c41199cc4caa",
+   "files": {
+    "landmarks/west-side-yard.bkm": "ad12bdfa933892274372bc431d93dc7c0983111c536f6e9dc6e052bfb0927967",
+    "landmarks/west-side-yard-small.bkm": "d52a4b328519de5c7fc90e7e853f9ceaa283ce2ec3598541f2ed6b42ae08f616"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/williamsburg-bridge",
    "name": "Williamsburg Bridge",
@@ -33088,8 +33144,8 @@
    }
   },
   {
-   "id": "washington-dc/us-capitol",
    "audited": "2026-12-23",
+   "id": "washington-dc/us-capitol",
    "name": "United States Capitol",
    "description": "The Capitol’s two chamber wings and ribbed iron dome. Generalized survey plan. Heights estimated from architectural facts and proportions. Simplified 1863 finial, terrace levels, approaches and lateral roofs. Surrounding groves are illustrative, not a tree inventory. Original interpretation with approximate details, colors and lighting. Close detail exceeds the usual budget to retain the 36-bay drum, stone screens, west terrace arcades and glazed roofs across both wings. Roof divisions, lanterns and masonry spacing are illustrative.",
    "checked": "2026-12-23",
@@ -35886,7 +35942,7 @@
  },
  "live": {
   "date": "2026-12-23",
-  "cited": 213,
+  "cited": 215,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -36299,6 +36355,14 @@
     "bin": "1084455",
     "construction_year": "1988",
     "height_roof": "753.42"
+   },
+   "1084715": {
+    "bin": "1084715",
+    "height_roof": "23"
+   },
+   "1084717": {
+    "bin": "1084717",
+    "height_roof": "23"
    },
    "1084771": {
     "bin": "1084771",
