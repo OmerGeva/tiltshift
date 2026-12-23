@@ -126,5 +126,6 @@ export async function windows(){
   // Applications can inline this with their own bootstrap and serve the
   // hashed grids beside the same release of the city files.
   await writeFile('dist/start/windows.json',JSON.stringify(output.windows));
+  await writeFile('dist/start/first.json',JSON.stringify(output.first));
   return output;
 }

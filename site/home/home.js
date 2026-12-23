@@ -20,7 +20,7 @@ function paintTheme(){
     a.href=url.href
   })
   document.querySelector('[data-drive]').href='/navigation.html'+(night?'?theme=night':'')
-  if(night)for(const day of document.querySelectorAll('.gallery img:only-of-type')){
+  if(night&&!root.classList.contains('early'))for(const day of document.querySelectorAll('.gallery img:only-of-type')){
     const dark=day.cloneNode()
     dark.className='dark'
     dark.src=day.getAttribute('src').replace('-day','-night')
@@ -39,7 +39,14 @@ paintTheme()
 $('theme').onpointerenter=()=>planet?.load(theme()==='night'?'day':'night').catch(()=>{})
 $('theme').onclick=()=>setTheme(theme()==='night'?'day':'night')
 
-const scrolled=()=>root.classList.toggle('scrolled',scrollY>12)
+// The pictures below wait until the map has opened or somebody scrolls, since
+// browsers fetch them early and they would hold up the opening.
+function showStills(){
+  if(!root.classList.contains('early'))return
+  root.classList.remove('early')
+  paintTheme()
+}
+const scrolled=()=>{if(root.classList.toggle('scrolled',scrollY>12))showStills()}
 addEventListener('scroll',scrolled,{passive:true})
 scrolled()
 
@@ -134,7 +141,7 @@ $('prev').onclick=()=>visit(-1)
 
 // Opening shot. The globe approaches, a beacon lights New York and the box
 // opens on the ground there. Later city changes turn the globe.
-const planet=createPlanet($('planet'),{theme:theme()})
+const planet=createPlanet($('planet'),{theme:theme()},()=>wake())
 const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2
 const settle=t=>1-(1-t)**4
 const blend=(a,b,t)=>a+(b-a)*t
@@ -183,6 +190,7 @@ function land(){
   opened=true
   root.classList.remove('wait')
   if(!still&&turn===0)hero.ready.then(()=>{if(turn===0)hero.show('flatiron',{duration:3600})}).catch(()=>{})
+  hero.ready.then(()=>hero.whenIdle()).then(showStills,showStills)
 }
 function render(now){
   frame=0
