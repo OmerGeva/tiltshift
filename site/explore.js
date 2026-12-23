@@ -112,16 +112,6 @@ function attribution(cities){
   return [...links.values()]
 }
 
-// MapLibre names its worker only once it runs. Asking for both together saves
-// two round trips. These are the addresses that the imports ask for later.
-function fetchLibrary(){
-  const link=document.createElement('link')
-  link.rel='modulepreload'
-  link.href='./maplibre-gl.mjs'
-  document.head.append(link)
-  fetch('./maplibre-gl-worker.mjs?v='+__MAPLIBRE__).catch(()=>{})
-}
-
 async function start(){
   const {createMap,loadCatalog}=await import('./instant/instant.js')
   // Only the host uses this sheet. The first renderer can start compiling
@@ -179,7 +169,7 @@ async function start(){
     container:'map',catalog,quality:'auto',theme:night?'night':'day',labels,labelOptions:policy(),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
-    attributionControl:false,terrainWindows:windows,onComplete:fetchLibrary,onFirstView(first){
+    attributionControl:false,terrainWindows:windows,onFirstView(first){
       if(!first)return
       status.hidden=true
       scene=first

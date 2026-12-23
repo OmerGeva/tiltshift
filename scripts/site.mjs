@@ -19,7 +19,7 @@ export function address(text,list,base,id){
 }
 /** A first visit has no connection to the tile host yet. Copy what the map
  * opens with next to the page, and say which address each copy stands for. */
-async function nearby(out,found){
+export async function nearby(out,found){
   const {pin,base}=found,near={}
   const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'))
   const first=JSON.parse(await readFile('dist/start/first.json','utf8'))

@@ -26,10 +26,6 @@ export interface InstantOptions extends Options {
   /** The preview can be dragged. With no preview, runs without an argument
    * right before the host map is returned. */
   onFirstView?:(view?:FirstView)=>void;
-  /** The opening view has all of its tiles, or takes too long. The module of
-   * the full map is requested next, and MapLibre after that. A page that knows
-   * where MapLibre and its worker are can request them now. */
-  onComplete?:()=>void;
   /** Optional matched elevation partitions keyed by survey ID. */
   terrainWindows?:Record<string,HeightWindow[]>;
 }
@@ -38,25 +34,19 @@ export interface InstantOptions extends Options {
 // so that it never shows a camera or a style the real one would not.
 const known=new Set<string>(['container','tiles','workerURL','quality','detailFade','sun','terrain','streetDetail','labels','labelOptions','theme',
   'catalog','id','onError','world','city','place','beforeId','adaptivePitch','center','zoom','pitch','bearing','elevation',
-  'attributionControl','onFirstView','onComplete'] satisfies (keyof InstantOptions)[]);
+  'attributionControl','onFirstView'] satisfies (keyof InstantOptions)[]);
 const patience=5000; // milliseconds before MapLibre loads next to a slow preview
 const wait=(ms:number)=>new Promise<void>(done=>setTimeout(done,ms));
 const frame=()=>new Promise<number>(requestAnimationFrame);
 
 /** Like createMap, with a draggable city on screen before MapLibre has been
  * downloaded. The promise resolves once MapLibre has taken over. */
-export async function createMap({onFirstView,onComplete,terrainWindows,...options}:InstantOptions):Promise<Map> {
+export async function createMap({onFirstView,terrainWindows,...options}:InstantOptions):Promise<Map> {
   const catalog=options.catalog??await loadCatalog(options.tiles);
   let preview:Preview|undefined,late=false;
   // Two import paths in flight can download MapLibre twice on mobile WebKit.
   let pending:Promise<typeof import('./map')>|undefined;
-  const library=()=>{
-    if(!pending){
-      pending=import('./map');
-      try{onComplete?.();}catch(error){console.warn('Tiltshift ignores an error in onComplete.',error);}
-    }
-    return pending;
-  };
+  const library=()=>pending??=import('./map');
   let told=false,fault:{error:unknown}|undefined;
   const tell=(controller?:FirstView)=>{
     if(told)return;

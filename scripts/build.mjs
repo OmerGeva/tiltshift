@@ -29,7 +29,11 @@ await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',exte
 await cp('dist/mesh.bin','dist/instant/mesh.bin');
 await cp('site','dist',{recursive:true});
 // The landing page is the front page. The map is at /map.
-await cp('site/home/index.html','dist/index.html');
+// Its styles travel with it, so the first words need no second request.
+const home=await readFile('site/home/index.html','utf8'),look=await readFile('site/home/home.css','utf8');
+const link='<link rel="stylesheet" href="/home/home.css">';
+if(!home.includes(link)||/<\/style/i.test(look))throw Error('Invalid landing page');
+await writeFile('dist/index.html',home.replace(link,()=>'<style>'+look+'</style>'));
 // The small route entry must work without a map library or a worker.
 await build({...common,entryPoints:['src/route.ts'],outfile:'dist/route.js',format:'esm'});
 // Only the demo includes the Fifth Avenue sample geography.
@@ -64,7 +68,7 @@ await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
 // The WebGPU build bundles the same packages under the same license texts.
 await writeFile('dist/maplibre-webgpu/LICENSE.txt',await mapNotices('vendor/maplibre-webgpu/LICENSE.txt'));
 const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
-  define:{__TERRAIN__:JSON.stringify(await windows()),__MAPLIBRE__:JSON.stringify(JSON.parse(await readFile('node_modules/maplibre-gl/package.json','utf8')).version)},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
+  define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
 const css=await readFile('site/explore.css','utf8');
 const page=await readFile('site/map.html','utf8');
 const sheet='<link rel="stylesheet" href="/explore.css">';

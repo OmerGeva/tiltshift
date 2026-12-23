@@ -33,14 +33,15 @@
   // Only the planet for this theme is needed at the start.
   if(wanted?wanted==='night':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('night')
   // The box opens once the planet is in place. Without scripts it is simply there.
-  document.documentElement.classList.add('wait')
+  document.documentElement.classList.add('wait','early')
   const earth=document.createElement('link')
-  Object.assign(earth,{rel:'preload',as:'image',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'.webp'})
+  Object.assign(earth,{rel:'preload',as:'image',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'-small.webp'})
   document.head.append(earth)
 </script>
 <link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home/home.css">
 <script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","tiltshift":"/map.js"}}</script>
+<link rel="modulepreload" href="/home/planet.js">
 <link rel="modulepreload" href="/tiltshift.js">
 <link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
 <link rel="preload" href="/tiles/new-york/overview.bka" as="fetch" crossorigin>
