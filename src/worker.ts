@@ -9,8 +9,9 @@ interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; 
 
 /** BK03 or BP03, which decode.ts can't read. A model can be a BM03. */
 const packed=(data:ArrayBuffer)=>/^B[KP]03/.test(String.fromCharCode(...new Uint8Array(data.slice(0,4))));
-const gunzip=(data:BlobPart)=>
-  new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+// Blob.stream() opens a blob:null URL in local-file WebKit workers.
+const gunzip=(data:ArrayBuffer)=>
+  new Response(new Response(data).body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 // TypeScript builds every mesh until the module has loaded. It carries on in
 // an old browser, under a CSP without 'wasm-unsafe-eval' or if the file can't
 // be fetched. The stream says when a download won't hold up the map.
@@ -56,6 +57,8 @@ async function decode(job:Work) {
     const transfer=[mesh.vertices,mesh.indices.buffer,...mesh.instances.map(a=>a.buffer)];
     if(mesh.clusters)transfer.push(mesh.clusters.buffer);
     if(mesh.field)transfer.push(mesh.field.values.buffer);
+    if(mesh.field?.owners)transfer.push(mesh.field.owners.buffer);
+    if(mesh.field?.spans)transfer.push(mesh.field.spans.buffer);
     if(mesh.water)transfer.push(mesh.water.buffer);
     if(mesh.wires)transfer.push(mesh.wires.buffer);
     self.postMessage({id,mesh},{transfer});

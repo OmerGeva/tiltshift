@@ -72,10 +72,19 @@ export function narrow(mesh:Geometry){
     if(n<count*.97||n<=65535&&count>65535){
       const buffer=new Uint32Array(vertices);
       let dst=0;
-      for(let i=0;i<count;i++)if(used[i]){
+      for(let i=0;i<count;i++){
+        const keep=used[i];
         used[i]=dst;
+        if(!keep)continue;
         if(i!==dst)for(let j=0;j<stride;j++)buffer[dst*stride+j]=buffer[i*stride+j];
         dst++;
+      }
+      // A discarded endpoint maps to the next live vertex. The end of
+      // the last range can be one past the final vertex.
+      const spans=mesh.field?.spans;
+      if(spans)for(let i=4;i<spans.length;i+=6){
+        spans[i]=used[spans[i]]??n;
+        spans[i+1]=used[spans[i+1]]??n;
       }
       mesh.vertices=vertices.slice(0,n*stride*4);
       for(let i=0;i<indices.length;i++)indices[i]=used[indices[i]];

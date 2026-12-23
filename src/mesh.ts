@@ -105,7 +105,8 @@ export class Mesh {
         if((p<cut&&q>cut)||(p>cut&&q<cut)){
           const t=(cut-p)/(q-p);
           const lerp=(k:number)=>this.f[8*a+k]+(this.f[8*b+k]-this.f[8*a+k])*t;
-          const i=this.vertex(lerp(0),lerp(1),z,UP,this.i[8*a+4],lerp(5),lerp(6),
+          const normal=UP|(this.i[8*a+3]&0xff000000);
+          const i=this.vertex(lerp(0),lerp(1),z,normal,this.i[8*a+4],lerp(5),lerp(6),
             (this.i[8*a+7]&65535)/16,this.i[8*a+7]>>>20);
           left.push(i);right.push(i);
         }
@@ -178,7 +179,10 @@ export class Mesh {
   face(a:Vec3,b:Vec3,c:Vec3,material:number) {
     const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2];
     const x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2];
-    const n=norm(v*z-w*y,w*x-u*z,u*y-v*x);
+    // Preserve the model's drape flag in the spare normal byte. A building
+    // tint should leave its pedestrian plaza and street furniture untouched.
+    const n=norm(v*z-w*y,w*x-u*z,u*y-v*x)|((material&128)<<23);
+    material&=~128;
     const first=this.vertex(...a,n,material);
     this.tri(first,this.vertex(...b,n,material),this.vertex(...c,n,material));
     if((material&255)===88){
@@ -297,8 +301,14 @@ export class Mesh {
     }
     if(water.length)return new Float32Array(water);
   }
+  get vertexCount(){return this.length/8;}
+  highest(first:number) {
+    let top=-Infinity;
+    for(let i=8*first+2;i<this.length;i+=8)top=Math.max(top,this.f[i]);
+    return top;
+  }
   get indexCount(){return this.count;}
-  finish(field?:'building'|'model'|'overview'): Geometry {
+  finish(field?:'building'|'model'|'overview',spans?:Float32Array<ArrayBuffer>): Geometry {
     const water=this.wet&&field!=='overview'?this.water():undefined;
     // Distant roofs share their edges with walls. At this size there's no
     // need to send texture coordinates, normals or dimensions for each vertex.
@@ -326,7 +336,7 @@ export class Mesh {
       }
     }
     return {vertices,indices,water,compact:this.compact,paneIndices:indices.length-opaque,
-      field:field&&field!=='overview'?heights(vertices,indices.subarray(0,opaque),field==='model'):undefined,
+      field:field&&field!=='overview'?heights(vertices,indices.subarray(0,opaque),field==='model',spans):undefined,
       instances:this.objects.map(a=>new Float32Array(a)),labels:this.labels,buildings:this.buildings};
   }
 }

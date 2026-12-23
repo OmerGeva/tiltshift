@@ -96,6 +96,7 @@ fn bin<'a>(
 /// are wanted. A vertex takes `wide` quads, its position first.
 pub fn finish<'a>(
     arena: &'a Arena, verts: &'a mut [Quad], wide: usize, tris: &[[u32; 3]], area: Option<([f64; 2], f64)>,
+    spans: &mut [[f32; 6]],
 ) -> Packed<'a> {
     let count = verts.len() / wide;
     let used = arena.slice::<u32>(count);
@@ -116,10 +117,15 @@ pub fn finish<'a>(
         if (n as f64) < count as f64 * 0.97 || (n <= 65535 && count > 65535) {
             let mut to = 0;
             for (i, slot) in used.iter_mut().enumerate() {
-                if *slot == 0 { continue; }
+                let keep = *slot != 0;
                 *slot = to as u32;
+                if !keep { continue; }
                 for k in 0..wide { verts[to * wide + k] = verts[i * wide + k]; }
                 to += 1;
+            }
+            // Even discarded endpoints move to the next live vertex.
+            for span in spans {
+                for i in &mut span[4..] { *i = used.get(*i as usize).copied().unwrap_or(n as u32) as f32; }
             }
             kept = n;
             remap = used;

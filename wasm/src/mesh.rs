@@ -83,6 +83,8 @@ pub struct Mesh<'a> {
     pub tris: Buf<'a, [u32; 3]>,
     pub objects: [Buf<'a, [f32; 7]>; 7],
     pub buildings: u32,
+    /// Anchor, seed, top and a half-open vertex range per survey building.
+    pub spans: Buf<'a, [f32; 6]>,
     /// Polygons of the recursive split. Never shrinks.
     poly: Buf<'a, Corner>,
     rows: [Buf<'a, u32>; 2],
@@ -109,6 +111,7 @@ impl<'a> Mesh<'a> {
             tris,
             objects: core::array::from_fn(|_| Buf::new(arena)),
             buildings: 0,
+            spans: Buf::new(arena),
             poly,
             rows: [buf(), buf()],
             // Last, so that it can grow in place.
@@ -341,7 +344,8 @@ impl<'a> Mesh<'a> {
             let (p, q) = (self.rest(a.id), self.rest(b.id));
             let word = |k: usize| (mix(f32::from_bits(p[k]) as f64, f32::from_bits(q[k]) as f64) as f32).to_bits();
             // The height loses its fraction, as it does in TypeScript.
-            self.put(at, UP, [p[0], word(1), word(2), p[3] & 0xfff0_ffff])
+            let normal = UP | (self.normal(a.id) & 0xff00_0000);
+            self.put(at, normal, [p[0], word(1), word(2), p[3] & 0xfff0_ffff])
         };
         Corner::new(id, x as f32 as f64, y as f32 as f64)
     }
@@ -404,7 +408,9 @@ impl<'a> Mesh<'a> {
     pub fn face(&mut self, a: Vec3, b: Vec3, c: Vec3, material: u32) -> u32 {
         let [u, v, w] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
         let [x, y, z] = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-        let n = norm(v * z - w * y, w * x - u * z, u * y - v * x);
+        // Keep the model drape flag in normal.w for the selection shader.
+        let n = norm(v * z - w * y, w * x - u * z, u * y - v * x) | ((material & 128) << 23);
+        let material = material & !128;
         let first = self.plain(a[0], a[1], a[2], n, material);
         let second = self.plain(b[0], b[1], b[2], n, material);
         let third = self.plain(c[0], c[1], c[2], n, material);

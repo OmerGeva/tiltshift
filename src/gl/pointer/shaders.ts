@@ -39,6 +39,8 @@ void main(){
   world=base+mix(p,ball,bead)*scale.x;
   finish=material;
   forward=mix(position.y,dot(heading*disk.xy,tilt.xy)*disk.z*.5,bead);
+  // The model uses the dot's three spare channels for its vertex color.
+  if(material>=3.){plane=disk.xy;forward=disk.z;}
   vec4 clip=camera*vec4(world,1.);
   gl_Position=vec4((clip.xy-crop.xy*clip.w)/crop.zw,clip.zw);
 }`;
@@ -89,6 +91,16 @@ void main(){
     return;
   }
   vec3 N=normalize(n),V=normalize(eye-world);
+  if(finish>=3.){
+    if(dot(N,V)<0.)N=-N;
+    vec3 paint=vec3(plane,forward);
+    float lightness=.62+.24*N.z+.31*key*max(0.,dot(N,sun))+.06*night;
+    float shine=pow(max(0.,dot(N,normalize(V+sun))),22.);
+    float edge=pow(1.-max(0.,dot(N,V)),3.);
+    vec3 lit=paint*lightness+vec3(.78,.9,1.)*(.09*edge+.32*shine*key);
+    color=vec4(finish>3.5?paint:lit,1.);
+    return;
+  }
   float sky=.5+.5*N.z;
   float fresnel=pow(1.-max(0.,dot(N,V)),3.);
   float diffuse=max(0.,dot(N,sun));
