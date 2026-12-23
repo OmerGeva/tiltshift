@@ -24,7 +24,7 @@ const inCity=['vessel','bow-bridge','copley-square','domino-square','washington-
   'texas-state-capitol','paramount-theatre','moody-center','french-legation','saint-mary-cathedral',
   'st-davids-church','st-edwards-main','littlefield-building','jones-center',
   'allens-boots','antones','gregory-gym','moody-theater','thinkery','victory-grill','mohawk',
-  'us-capitol','lincoln-memorial','jefferson-memorial','supreme-court','union-station',
+  'us-capitol','white-house','lincoln-memorial','jefferson-memorial','supreme-court','union-station',
   'national-cathedral','national-mall','reflecting-pool','dc-war-memorial','capitol-reflecting-pool',
   'air-and-space','national-gallery-west','national-gallery-east','hirshhorn','botanic-garden',
   'building-museum','haupt-garden','basilica','old-post-office','national-zoo',

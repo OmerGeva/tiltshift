@@ -110,7 +110,7 @@ This pack covers a 16.384 by 14.336 km frame around central Washington. Building
 * **Buildings.** The compiler checks the feature class and capture date when joining the 2023 roof polygons to the 2024 summary table by `OBJECTID` and `OID_ORIG`. It uses the normalized median height when available. Only attributes are requested from the 3D service. The illustrated landmarks replace selected background buildings. Each replacement cites a full-detail tile and command number.
 * **Streets and water.** Road polygons, walkways, functional classes, bridge entrances, rail and waterbodies supply the street and shoreline detail. Continuous dock outlines are closed at the landward end. Incomplete and self-crossing fragments are excluded.
 * **Grounds and trees.** Park and federal reservation polygons, Capitol grounds, recreation fields and ten selected estate and campus parcels provide ground cover. The forest layer uses spaced peaks from the 2022 tree survey, with separate municipal street tree records. Extra plantings in the landmark recipes are illustrative.
-* **Landmarks.** The landmarks include visitor attractions, civic architecture, historic sites, parks, venues and bridges. Some campuses are represented by one building. Heights, ornament, plantings and lighting vary in precision. The scene combines several survey years.
+* **Landmarks.** The landmarks include visitor attractions, civic architecture, historic sites, parks, venues and bridges. Some campuses are represented by one building. Heights, ornament, plantings and lighting vary in precision. The White House follows the 2023 survey, including the East Wing as it stood then. The scene combines several survey years.
 
 ### Build the District pack locally
 
