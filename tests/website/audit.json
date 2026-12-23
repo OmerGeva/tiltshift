@@ -12911,6 +12911,50 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/ambient-manhattan-express",
+   "audited": "2026-12-23",
+   "name": "Manhattan Bridge subway",
+   "description": "Original MIT moving subway car repeated 10 times. Shares the coordinate frame and measured deck profile of the Manhattan Bridge model. Center spacing, speed, livery, endpoint screens and timing are illustrative. Each rigid car follows the grade at its midpoint. No real-time service data.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-lidar",
+     "record": "20170504_985195.copc.laz, 20170504_985197.copc.laz, class 17 along the crossing and returns over the supports",
+     "use": "Match the deck elevation profile of the existing bridge model.",
+     "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+     "terms": "NOAA-9306",
+     "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Elevated Manhattan Bridge rail segments between the two approach portals",
+     "use": "Track axis inherited from the existing bridge model.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nyc.gov/html/dot/html/infrastructure/manhattan-bridge.shtml",
+     "terms": "reference-only",
+     "use": "Bridge span context for the inherited grade profile."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-manhattan-express/model.py",
+   "recipeSha256": "b17ff97bd9ea41e9a5da42ba45cf56178195b2915852d1d2fce5b70c457d919c",
+   "files": {
+    "landmarks/ambient-manhattan-express.bkm": "abbf6412013469eddcbc40550e1b8826e576224ce110b89d3d7573804cb93f07",
+    "landmarks/ambient-manhattan-express-small.bkm": "66c27a5e87933f3111f404aa84b1060b5b6b7a5da5984557830cb0e8cc545498"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/ambient-west-side-north",
    "name": "West Side Yard · north train",
@@ -13010,6 +13054,50 @@
    "files": {
     "landmarks/ambient-west-side-south.bkm": "5cabc36a39ec99886a37dedc20d83761ca064082dd6b509493b5d6cb21e05a2b",
     "landmarks/ambient-west-side-south-small.bkm": "08dee031d3d48f13559ab02308f6e2c9d40b4cdce00832e10ca78ca870b4813a"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/ambient-williamsburg-express",
+   "audited": "2026-12-23",
+   "name": "Williamsburg Bridge subway",
+   "description": "Original MIT moving subway car repeated 8 times. Shares the coordinate frame and measured deck profile of the Williamsburg Bridge model. Center spacing, speed, livery, endpoint screens and timing are illustrative. Each rigid car follows the grade at its midpoint. No real-time service data.",
+   "checked": "2026-12-23",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-lidar",
+     "record": "20170504_992197.copc.laz, 20170504_990197.copc.laz, class 17 along the crossing and returns over the supports",
+     "use": "Match the deck elevation profile of the existing bridge model.",
+     "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+     "terms": "NOAA-9306",
+     "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-rail",
+     "record": "Elevated rail segments on the Williamsburg Bridge above the East River",
+     "use": "Track axis inherited from the existing bridge model.",
+     "url": "https://data.cityofnewyork.us/d/anc7-97cy",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.nyc.gov/html/dot/html/infrastructure/williamsburg-bridge.shtml",
+     "terms": "reference-only",
+     "use": "Bridge span context for the inherited grade profile."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/ambient-williamsburg-express/model.py",
+   "recipeSha256": "a2251cc6a41bc272b831d52bf9b91718a76ca194455c05b8e35ba53e6d1db1ab",
+   "files": {
+    "landmarks/ambient-williamsburg-express.bkm": "3e55740d71415dd93d4ca35f1890db12a15784a0dc0be721d158362d6370f061",
+    "landmarks/ambient-williamsburg-express-small.bkm": "de567f8b72c812d0d6c550d6af720f68d8b58c54c6b9ca40c7b687c803f4df1a"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -16827,11 +16915,11 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/manhattan-bridge",
+   "audited": "2026-12-23",
    "name": "Manhattan Bridge",
-   "description": "An original double-deck suspension model with cable saddles, arched latticework, a pair of rail tracks on each side, and simplified approaches. The river axis uses the lower tower steel and the Canal Street portal. The steel heights and roadway crown follow the point cloud. Train and light details are illustrative.",
-   "checked": "2026-12-22",
+   "description": "An original double-deck suspension model with cable saddles, arched latticework, a pair of rail tracks on each side, and simplified approaches. The river axis uses the lower tower steel and the Canal Street portal. The steel heights and roadway crown follow the point cloud. Light details are illustrative. The separately animated train passes behind illustrative approach screens that conceal the loop reset. The full-length viaducts, twin towers, cables and latticework exceed the single-building size guidelines in both detail levels.",
+   "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
     {
@@ -16875,10 +16963,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/manhattan-bridge/model.py",
-   "recipeSha256": "0dd909172ef830b7515827ad0f4d8d1ea8acfdea0d5eae6ac86ddc11c33eae44",
+   "recipeSha256": "cd94f0f4d33d4d713e33970ed70080e5cd53b805c43a425d854fc521e7297d18",
    "files": {
-    "landmarks/manhattan-bridge.bkm": "8fedb2bbb34c2579c0ebf227db1cd2c80cfb1a443965530838816ef85809d9f5",
-    "landmarks/manhattan-bridge-small.bkm": "c4a36176c3c8e80add24b293b2224986dd246e72c848e1029e878e34021abeef"
+    "landmarks/manhattan-bridge.bkm": "609b753361d9904370467483f325a2e551ac43e1d72549f40f5f2574deb48c1c",
+    "landmarks/manhattan-bridge-small.bkm": "f5eec7060fe573dd8877d94112c46df00b590220beb9b3f825e90dc2d1fe8689"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -21989,11 +22077,11 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "new-york/williamsburg-bridge",
+   "audited": "2026-12-23",
    "name": "Williamsburg Bridge",
-   "description": "Original suspension span with open steelwork, elevated cycle and foot paths, a central track pair and illustrated train. Public street centerlines set out the split paths. Deck grades and cable curves interpolate between measured points.",
-   "checked": "2026-12-22",
+   "description": "Original suspension span with open steelwork, elevated cycle and foot paths, a central track pair and central rail corridor. Public street centerlines set out the split paths. Deck grades and cable curves interpolate between measured points. The separately animated train passes behind illustrative approach screens that conceal the loop reset. The full-length viaducts, twin towers, cables and latticework exceed the single-building size guidelines in both detail levels.",
+   "checked": "2026-12-23",
    "license": "MIT",
    "sources": [
     {
@@ -22052,10 +22140,10 @@
     }
    ],
    "recipe": "cities/new-york/landmarks/williamsburg-bridge/model.py",
-   "recipeSha256": "75b730c0f928552bb41283f325ce615bcc529a414c6729d4c8ed908f6bea5ff9",
+   "recipeSha256": "9c7643249ffadbfd5c250cb4e94bcbc0acc9ae7a87875dc55fceb3c1c4ddf79e",
    "files": {
-    "landmarks/williamsburg-bridge.bkm": "a28e4aa995a60687703ab6d1d11da39772b3ca8e72febee21626b9c66cddf36a",
-    "landmarks/williamsburg-bridge-small.bkm": "95a24a577b2131d13af9677fd792384e5dfadad9015d56176129c780ec0007ea"
+    "landmarks/williamsburg-bridge.bkm": "854bd9cc726930efd1c541c3281430b5046fc1b2815e3a5b1b7c518182321a6c",
+    "landmarks/williamsburg-bridge-small.bkm": "4a347583f948623825f3ff28c94197ea6c30188143d438782c7c6fbffc44f399"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -32237,8 +32325,8 @@
    }
   },
   {
-   "id": "washington-dc/pentagon",
    "audited": "2026-12-23",
+   "id": "washington-dc/pentagon",
    "name": "The Pentagon",
    "description": "Original simplified exterior of the five concentric rings around the planted court. Approximate center and bearing estimated from the historic district description and Arlington context. Ring widths, roof pitches, windows, cross wings, paving, landscaping and lighting are illustrative. No surrounding campus buildings modeled.",
    "checked": "2026-12-23",
