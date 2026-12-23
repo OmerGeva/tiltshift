@@ -4,7 +4,7 @@ import type {Landmark,Point} from './types';
 import {groundAt} from './terrain';
 import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
-import {darkLabels,face,labelInk,parkDepthLimit,ramp,roadStart,roadType,street,upright} from './labels/type';
+import {darkLabels,face,labelInk,labelDepthLimit,ramp,roadStart,roadType,street,upright} from './labels/type';
 import {LabelAtlas} from './labels/atlas';
 import {LabelHistory} from './labels/continuity';
 import {offset,RouteLabels} from './labels/route';
@@ -177,7 +177,7 @@ export class Labels {
     const dot=a.id||a.destination;
     const y=screenY-(dot?24:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
-    if(kind==='park'&&!pinned&&depth>parkDepthLimit*c.distance)return;
+    if(!pinned&&depth>labelDepthLimit*c.distance)return;
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
     const key=keyFor(a),last=this.active.get(key);
     let strength=1,size=14,angle=0,repeat=Infinity;

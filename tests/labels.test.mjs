@@ -93,7 +93,7 @@ function captions(options){
   return labels;
 }
 
-test('tilted views keep nearby parks and explicitly selected distant parks',()=>{
+test('tilted views hide distant captions except selected destinations',()=>{
   const pose={center:city.origin,zoom:15,pitch:65,bearing:0,altitude:0};
   const camera=new Camera(city,pose,1100,720);
   const park={x:0,y:camera.distance*.25,role:1,text:'Near',rank:145,angle:0};
@@ -101,6 +101,9 @@ test('tilted views keep nearby parks and explicitly selected distant parks',()=>
   const labels=[park,far];
   const l=captions();
   assert.deepEqual(l.layout(camera,[{labels}]).map(p=>p.text),['Near']);
+  const tower=model('Tower','tower',0,far.y,1);
+  const skyline=new Camera({...city,landmarks:[tower]},pose,1100,720);
+  assert.deepEqual(l.layout(skyline,[]),[]);
   const landmark=model('Gardens','park',0,far.y,1);
   const c=new Camera({...city,landmarks:[landmark]},pose,1100,720);
   assert.deepEqual(l.layout(c,[]),[]);
