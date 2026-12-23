@@ -137,6 +137,7 @@ ${header}<main id="content">
     <div><dt>Can I change the buildings?</dt><dd>Yes. Edit them, combine them with your own work and sell the result.</dd></div>
     <div><dt>What do I need to include?</dt><dd>Keep the MIT notice with copies of Tiltshift, and leave the map’s data credits visible.</dd></div>
     <div><dt>Where does the map data come from?</dt><dd>City, state and federal agencies that publish it for anyone to use. The data stays under each agency’s own terms, linked under <button type="button" class="text" data-go="data">Map data</button>.</dd></div>
+    <div><dt>How do you use photos?</dt><dd>For research. We look at public photos to learn things like the number of floors, the materials and the colors, then draw our own simplified version. The models contain no photos, and our modeling rules don’t allow tracing them or using them as textures. Open any building to see the pages we checked.</dd></div>
     <div><dt>What about building names and logos?</dt><dd>Some are trademarks of their owners. The MIT license doesn’t cover trademarks, so check with the owner before featuring one in advertising or on merchandise.</dd></div>
   </dl>
   <details class="mit"><summary>Read the MIT License</summary><pre>${mit}</pre></details>
