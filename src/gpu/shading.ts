@@ -1,7 +1,7 @@
 // Generated from src/gl by scripts/wgsl.mjs. Edit the GLSL and run it again.
 export interface Shading {uniforms:Record<string,string>;code:string}
 
-export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
+export const surface:Shading={uniforms:{"tinted":"bool","transform":"mat4x4f","instanced":"bool","viewRight":"vec3f","viewUp":"vec3f","offset":"vec3f","eye":"vec3f","sun":"vec3f","night":"f32","detail":"f32","haze":"vec2f","farEnd":"f32","horizon":"vec3f","pageLevel":"i32","bounds":"vec4f","reflectance":"f32","plane":"vec3f","resolution":"vec2f","hasCover":"bool","mpp":"f32","cssFocal":"f32","shadows":"bool","light":"mat4x4f","span":"f32","soft":"i32","texel":"f32","time":"f32"},code:`
 var<private> tinted:bool;
 var<private> transform:mat4x4f;
 var<private> instanced:bool;
@@ -20,6 +20,7 @@ var<private> bounds:vec4f;
 var<private> reflectance:f32;
 var<private> plane:vec3f;
 var<private> resolution:vec2f;
+var<private> hasCover:bool;
 var<private> mpp:f32;
 var<private> cssFocal:f32;
 var<private> shadows:bool;
@@ -532,6 +533,16 @@ fn fragment_main(){
     base=vec3f(.817,.781,.727);
   }else if(k < 32){
     base=ground(k);
+    if(k == 0 && hasCover){
+      var local:vec2f=(P.xy - bounds.xy) / (bounds.zw - bounds.xy);
+      var edge:vec2f=min(local,1. - local);
+      if(min(edge.x,edge.y) >= 0.){
+        var cover:vec4f=sample_coverImage(vec2f(local.x,1. - local.y));
+        base=base * (1. - cover.a) + cover.rgb;
+        var variation:f32=noise2(P.xy * .031) - .48;
+        base+=cover.a * vec3f(.072,.052,.031) * variation * (1. - smoothstep(7.,22.,mpp));
+      }
+    }
     if(k == 3 || k == 5){
       var meadow:f32=noise2(P.xy * .031) - .48;
       base+=vec3f(.137,.079,.043) * meadow * (.24 + .76 * smoothstep(.47,4.,mpp)) * (1. - smoothstep(7.,22.,mpp));
