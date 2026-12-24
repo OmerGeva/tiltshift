@@ -555,6 +555,13 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       found={drives:(region.access??[]).map(a=>driveway(region,a,streets)),hidden:[...hidden]};
       if(found.drives.every(d=>d.properties.joined))fits.set(id,found);
     }
+    // The new filter reaches the tiles in the next frame. Wait until they
+    // have dropped the old building, then let its neighbors cover the lot.
+    const near=fitted!==undefined&&id===fitted&&map.getZoom()>=14;
+    if(!near)apart=false;
+    else if(fresh)fresh=false;
+    else if(!apart)apart=map.isSourceLoaded(planet);
+    layer.setWorldDepth(near&&apart);
     if(id===fitted||id!==undefined&&!found)return;
     fitted=id&&fits.has(id)?id:undefined;
     // New data draws a frame, and a frame leads back here.
@@ -565,13 +572,13 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     }
     const hidden=found?.hidden??[];
     if(hidden.join()===without)return;
-    without=hidden.join();
+    without=hidden.join();fresh=true;
     for(const entry of layers)if('source-layer' in entry&&entry['source-layer']==='building'){
       const own=entry.filter as FilterSpecification;
       map.setFilter(entry.id,hidden.length?['all',own,['!',['in',['id'],['literal',hidden]]]] as FilterSpecification:own);
     }
   };
-  let without='',drawn='[]';
+  let without='',drawn='[]',fresh=false,apart=false;
   const reserve=()=>{
     if(!live||!source)return;
     // The horizon can need world tiles even when the city already labels
