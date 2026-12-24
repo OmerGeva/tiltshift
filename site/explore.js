@@ -1,3 +1,4 @@
+import {isNight} from './ui/theme.js'
 import {somerset} from './ui/somerset.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
@@ -24,7 +25,7 @@ let redirect=startFiles(opening,{
   // would make some phones download it twice.
   world:()=>import('./instant/map.js').catch(()=>{})
 })
-let night=query.get('theme')==='night',labels=query.get('labels')!=='0'
+let night=isNight(query),labels=query.get('labels')!=='0'
 let noticeTimer
 function notify(text){
   const output=$('notice')
@@ -91,7 +92,7 @@ function updateURL(){
     const {center,zoom,pitch,bearing,altitude}=viewpoint
     search.set('view',[...center.map(n=>n.toFixed(6)),zoom.toFixed(3),pitch.toFixed(2),bearing.toFixed(2),altitude.toFixed(1)].join(','))
   }
-  if(night)search.set('theme','night')
+  if(!night)search.set('light','')
   if(!labels)search.set('labels','0')
   if(query.has('local'))search.set('local','')
   if(query.has('renderer'))search.set('renderer',query.get('renderer'))
