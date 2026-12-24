@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "paris/eiffel-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Eiffel Tower on a flat plaza. Published 125 m square base, platforms at 57, 115 and 276 m, 330 m antenna tip. Estimated 43 degree rotation, leg taper, truss spacing, arch curves, roof details and plaza edge. Original amber accents. The close mesh exceeds 17 KB because all four open trusses have solid outer diagonals, secondary bracing and lift guides. Thin lines alone lost the lattice against the live city. The distance mesh substitutes flat diagonal strips and omits fine railings.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "eiffel-position",
+      "record": "Q243 revision 2582517712, P625 statement 9FC2F889-8A5B-47C7-B4DA-90C6A6562137 (IGN reference).",
+      "use": "WGS84 center of tower and plaza.",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q243.json?revision=2582517712",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.toureiffel.paris/fr/le-monument/chiffres-cle",
+      "use": "SETE. Overall width, platform elevations, four pillars and current height including antenna."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX=48.8568,2.2922,48.8598,2.29675&WIDTH=800&HEIGHT=800&FORMAT=image/jpeg",
+      "use": "IGN Géoplateforme, ORTHOIMAGERY.ORTHOPHOTOS, viewed 2026-12-24, flight date unknown. North-up view shows diagonal square, four stone bases, greenish perimeter roof and recessed red roof on southwest side. Visual reference only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "use": "Daytime views and history. Open web ironwork, decorative arches, lift paths and stacked upper galleries."
+    }
+  ]
+}
