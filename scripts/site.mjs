@@ -131,6 +131,7 @@ export async function shareIndex(out,files){
 
 export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
+  await writeFile('.cache/authorship.json','{}')
   await rm(out,{recursive:true,force:true})
   await cp('dist',out,{recursive:true,filter:f=>!/^dist[\\/]types([\\/]|$)/.test(f)})
   for(const file of ['NOTICE.md','hosting/_headers','hosting/_redirects','hosting/robots.txt'])await cp(file,out+'/'+file.split('/').pop())
@@ -201,8 +202,14 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       const {server}=await import('./serve.mjs')
       const site=server({site:out}).listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+site.address().port+'/'))
     }
-    if(action==='deploy')run('npx',['wrangler@4.176.0','deploy','--config','hosting/wrangler.jsonc',
-      // Automation has a token instead of a person's login.
-      ...process.env.CLOUDFLARE_API_TOKEN?[]:['--profile','tiltshift']])
+    if(action==='deploy'){
+      const {prepareLedger,previousHead,recordLive}=await import('./authorship.mjs')
+      const ledger=await prepareLedger(await previousHead())
+      await writeFile(out+'/authorship-deployment.txt',ledger.release.id)
+      run('npx',['wrangler@4.176.0','deploy','--config','hosting/wrangler.jsonc',
+        // Automation has a token instead of a person's login.
+        ...process.env.CLOUDFLARE_API_TOKEN?[]:['--profile','tiltshift']])
+      await recordLive(ledger)
+    }
   }catch(error){console.error(error.message);process.exitCode=1}
 }

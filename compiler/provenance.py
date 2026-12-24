@@ -14,6 +14,10 @@ from urllib.parse import urlsplit
 from common import OUTPUT, ROOT, place_links
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+# A Wikidata position is cited by item revision and P625 statement. The
+# contributor checks its origin and the actual bytes before recording the hash.
+WIKIDATA = re.compile(r"https://www\.wikidata\.org/wiki/Special:EntityData/(Q[1-9][0-9]*)\.json\?revision=([1-9][0-9]*)")
+STATEMENT = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}(?:\s.*)?")
 # These grants were checked for the named publishers. Add a new publisher
 # together with its primary evidence and credit, outside an object-only PR.
 GOV = "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -112,6 +116,12 @@ def register(city):
                         f"Unreviewed District layer {key}")
                 require(item.get("credit") == layer.credit, f"Missing District credit for {key}")
                 grant = LICENSE
+            elif item["terms"] == "CC0-1.0":
+                entity = WIKIDATA.fullmatch(item["url"])
+                require(entity and isinstance(item.get("sha256"), dict) and
+                        set(item["sha256"]) == {entity[1]+".json"},
+                        f"Pin a Wikidata item revision and its QID.json fingerprint for {key}")
+                grant = "https://www.wikidata.org/wiki/Wikidata:Licensing"
             elif item["terms"] == "NJOGIS-2025":
                 require(city.name == "somerset" and key == "nj-ortho" and
                         item["url"] == "https://njogis-imagery.s3-us-west-2.amazonaws.com/2025/cog/H8D9_SE.tif",
@@ -138,6 +148,13 @@ def register(city):
 
 def data_source(datasets, key, record, use):
     require(isinstance(key,str) and key in datasets, f"Unknown dataset {key}")
+    if datasets[key]["terms"] == "CC0-1.0":
+        entity = WIKIDATA.fullmatch(datasets[key]["url"])
+        require(entity, "Expected a pinned Wikidata item")
+        prefix = f"{entity[1]} revision {entity[2]}, P625 statement "
+        require(isinstance(record, str) and record.startswith(prefix) and
+                STATEMENT.fullmatch(record[len(prefix):]),
+                f"Use {prefix}<statement UUID> from that revision")
     fields = ("url", "terms", "termsUrl")
     if datasets[key]["terms"] in ("CC-BY-4.0", "NJOGIS-2025"):
         fields += ("credit",)

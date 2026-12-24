@@ -1,0 +1,137 @@
+// Production only. Run in the trusted checkout, never in the model build.
+import {execFileSync} from 'node:child_process'
+import {gunzipSync} from 'node:zlib'
+import {createHash,randomUUID} from 'node:crypto'
+import {readFile,writeFile} from 'node:fs/promises'
+import {liveRelease} from './release-check.mjs'
+
+const origin='https://tiltshiftmaps.com'
+const repo='repos/tiltshift-maps/tiltshift'
+const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim()
+const git=(...args)=>run('git',...args)
+const json=async path=>JSON.parse(await readFile(path,'utf8'))
+const sha=data=>createHash('sha256').update(data).digest('hex')
+const download=async url=>{
+  const r=await fetch(url,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)})
+  if(!r.ok)throw Error(url+' returned '+r.status)
+  return r
+}
+
+// Use GitHub's merged commit IDs. Old imported pull numbers have been reused.
+// The release workflow may wrap the real GitHub merge in a second merge.
+export function pullIndex(){
+  const lines=run('gh','api','--paginate',repo+'/pulls?state=closed&per_page=100','--jq',
+    '.[]|select(.merged_at!=null)|[.merge_commit_sha,.number,.user.id]')
+  return new Map(lines.split('\n').filter(Boolean).map(line=>{
+    const [commit,pr,user]=JSON.parse(line)
+    return [commit,{pr,identity:user?'github:'+user:null,evidence:'pull'}]
+  }))
+}
+
+export function contributions(since,until,pulls){
+  const result=new Map()
+  const order=new Map(git('rev-list','--first-parent',until).split('\n').map((id,i)=>[id,i]))
+  for(const id of Object.values(since))if(!order.has(id))throw Error('Missing deployment ancestor. Use a full main checkout.')
+  const log=git('log','--first-parent','--diff-merges=first-parent','--reverse',
+    '--format=@%H %P','--name-only','--no-renames',until,'--','cities/*/landmarks/*','examples/*/cities/*/landmarks/*')
+  let commit,parents,credits
+  for(const line of log.split('\n')){
+    if(line.startsWith('@')){
+      ;[commit,...parents]=line.slice(1).trim().split(' ')
+      credits=null
+      continue
+    }
+    const match=/^(?:examples\/[^/]+\/)?cities\/([^/]+\/landmarks\/[^/]+)\/(.+)$/.exec(line)
+    if(!match||/^(sources?\.json|lot\.json|README\.md)$/.test(match[2]))continue
+    const key=match[1].replace('/landmarks/','/')
+    if(since[key]&&order.get(commit)>=order.get(since[key]))continue
+    if(!credits){
+      let hits=pulls.has(commit)?[commit]:[]
+      if(!hits.length&&parents.length===2)
+        hits=git('rev-list',parents[1],'^'+parents[0]).split('\n').filter(c=>pulls.has(c))
+      credits=hits.map(c=>({...pulls.get(c),commit:c}))
+      if(!credits.length){
+        const user=run('gh','api',repo+'/commits/'+commit,'--jq','.author.id // empty')
+        credits=[{identity:user?'github:'+user:null,pr:null,commit,evidence:'commit'}]
+      }
+    }
+    if(!result.has(key))result.set(key,new Map())
+    for(const credit of credits)result.get(key).set(credit.commit,credit)
+  }
+  return result
+}
+
+// Hash what ships. Ignore changes to credits, camera, tile paths and gzip.
+export function fingerprint(entry,hashes,lot){
+  const {position,masks,motion,detail,angle}=entry
+  return sha(JSON.stringify({position,masks,motion,detail,angle,hashes,
+    ground:lot?.ground,replace:lot?.replace,driveway:lot?.driveway,origin:lot?.origin}))
+}
+
+export async function inventory(credits){
+  const models=[]
+  async function add(city,read,lot){
+    for(const entry of city.landmarks){
+      const model=city.id+'/'+entry.id
+      const hashes=[]
+      for(const path of [entry.file,entry.overview].filter(Boolean)){
+        if(!/^landmarks\/[a-z0-9-]+\.bkm$/.test(path))throw Error('Unexpected mesh path '+path)
+        hashes.push(sha(gunzipSync(await read(path))))
+      }
+      models.push({model,fingerprint:fingerprint(entry,hashes,lot),authors:[...credits.get(model)?.values()??[]]})
+    }
+  }
+  for(const {id} of (await json('tiles/catalog.json')).cities){
+    const root='tiles/'+id+'/'
+    await add(await json(root+'city.json'),p=>readFile(root+p))
+  }
+  const lots=await json('site/ui/lots.json')
+  for(const {tiles,lot} of lots){
+    if(!/^https:\/\/tiles\.tiltshiftmaps\.com\/examples\/[a-f0-9]+\/$/.test(tiles))throw Error('Unexpected lot URL')
+    const root=tiles+lot.id+'/'
+    const city=await (await download(root+'city.json')).json()
+    if(city.id!==lot.id||city.landmarks.length!==1||city.landmarks[0].id!==lot.place.id)throw Error('Lot mismatch')
+    await add(city,async p=>Buffer.from(await (await download(root+p)).arrayBuffer()),lot)
+  }
+  if(!models.length||new Set(models.map(m=>m.model)).size!==models.length)throw Error('Check model inventory')
+  return {models,lots:lots.map(l=>l.tiles)}
+}
+
+export async function prepareLedger(previous){
+  const revision=git('rev-parse','HEAD')
+  if(previous.id&&!/^[a-f0-9]{40}$/.test(previous.revision))throw Error('Invalid ledger head')
+  const credits=contributions(previous.since??{},revision,pullIndex())
+  const {models,lots}=await inventory(credits)
+  const {id:tiles}=await json('tiles.json')
+  const bearer='Bearer '+randomUUID()+randomUUID()
+  const release={id:randomUUID(),parent:previous.id??'',revision,tiles,models,proof:sha(bearer)}
+  // Private Worker bundle. Never copy into the static site directory.
+  await writeFile('.cache/authorship.json',JSON.stringify(release),{mode:0o600})
+  return {release,bearer,lots}
+}
+
+export async function previousHead(){
+  const r=await fetch(origin+'/api/authorship/head',{cache:'no-store',redirect:'error'})
+  if(r.status===404)return {}
+  if(!r.ok)throw Error('Cannot read production ledger head')
+  return r.json()
+}
+
+export async function recordLive({release,bearer,lots}){
+  const code=await readFile('.cache/site/instant/chunk.js','utf8')
+  const text=async path=>download(origin+path).then(r=>r.text()).catch(()=>'')
+  for(let attempt=0;attempt<30;attempt++){
+    if(await liveRelease([],{id:release.tiles,code,text,lots})&&
+       (await text('/authorship-deployment.txt'))===release.id){
+      const result=await fetch(origin+'/api/authorship/commit',{method:'POST',
+        headers:{Authorization:bearer},redirect:'error',signal:AbortSignal.timeout(30000)}).catch(()=>null)
+      if(result?.ok&&(await result.json()).id===release.id){
+        console.log('Recorded production model history '+release.id)
+        return
+      }
+      if(result?.status===409)throw Error('Ledger changed during deploy. Rebuild from current main.')
+    }
+    await new Promise(done=>setTimeout(done,2000))
+  }
+  throw Error('Production could not be verified and recorded. Check the live site and retry.')
+}

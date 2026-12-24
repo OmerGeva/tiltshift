@@ -165,6 +165,39 @@ class SourceTests(unittest.TestCase):
         self.save(self.record|dict(sources=[self.record['sources'][0],ref]))
         provenance(self.folder)
 
+    def test_wikidata_positions(self):
+        from provenance import validate
+        url = "https://www.wikidata.org/wiki/Special:EntityData/Q183536.json?revision=2585473906"
+        row = dict(name="Tokyo Tower", terms="CC0-1.0", use="WGS84 position",
+                   termsUrl="https://www.wikidata.org/wiki/Wikidata:Licensing",
+                   url=url, sha256={"Q183536.json": "a"*64})
+
+        def check(**changes):
+            doc = dict(version=1, city=self.city.name, checked="2025-12-01",
+                       scope="Single position for a standalone tower",
+                       datasets={"tower-position":dict(row, **changes)})
+            (self.city/"source.json").write_text(json.dumps(doc))
+            return register(self.city)
+
+        table = check()
+        record = "Q183536 revision 2585473906, P625 statement 988DEFF7-9FB3-4065-AD2D-BD4F8FBDD4ED"
+        src = data_source(table, "tower-position", record, "WGS84 center")
+        validate(dict(self.record, sources=[src]), self.record["id"], table)
+        for bad in (record.replace("Q183536", "Q243"), record.replace("2585473906", "1"),
+                    record.replace("P625", "P2048"), record[:-1], "A general reference"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "P625 statement"):
+                validate(dict(self.record, sources=[dict(src, record=bad)]), self.record["id"], table)
+
+        for change in (dict(url=url.split("?")[0]), dict(url=url+"#fragment"),
+                       dict(url=url.replace(".org/", ".org.example.com/")),
+                       dict(url=url.replace("Q183536", "P625")),
+                       dict(url=url.replace("2585473906", "0")),
+                       dict(termsUrl="https://www.wikidata.org/"),
+                       dict(sha256={"Q243.json": "a"*64}), dict(sha256={"Q183536.json": "bad"}),
+                       dict(sha256=dict(row["sha256"], extra="a"*64))):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check(**change)
+
     def test_district_grant_is_specific_to_the_reviewed_layer(self):
         from dc_sources import SURVEYS, LICENSE
         from provenance import validate

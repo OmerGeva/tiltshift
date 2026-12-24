@@ -98,7 +98,24 @@ function styleControls(scene){
     colors();updateURL()
   }
 }
+// Load the selected model's public credit history independently of drawing.
+// A late response from the previous selection must never replace this one.
+let creditKey,creditRequest
+function loadCredits(){
+  const key=city.value&&place.value?city.value+'/'+place.value:''
+  if(!window.map||key===creditKey||!['tiltshiftmaps.com','www.tiltshiftmaps.com'].includes(location.hostname))return
+  creditKey=key
+  creditRequest?.abort()
+  window.map.modelHistory=null
+  if(!key)return
+  creditRequest=new AbortController()
+  fetch('/api/models/'+key+'/history',{signal:creditRequest.signal,priority:'low'})
+    .then(response=>response.ok?response.json():null)
+    .then(data=>{if(key===creditKey&&data?.model===key)window.map.modelHistory=data})
+    .catch(()=>{}) // The map must also work offline and before the first import.
+}
 function updateURL(){
+  loadCredits()
   ride.hidden=place.value!=='roosevelt-tram'
   const search=new URLSearchParams()
   if(city.value)search.set('city',city.value)
