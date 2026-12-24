@@ -10,7 +10,8 @@ Our code, recipes and models are MIT. Anyone may use, change and sell them, and 
 | --- | --- |
 | U.S. federal data (USGS, Census, NOAA) | Yes. Public domain. Keep the credit |
 | City open data in the register (NYC Open Data, DataSF, Boston PDDL, MassGIS) | Yes. Keep the credit and any stated conditions |
-| A government dataset not in `cities/CITY/source.json` | Only after a separate data review adds it to the register |
+| Wikidata CC0 [P625 positions](../../../../docs/sources.md#wikidata-positions) | Check the original source. Pin the revision, hash and statement for placement in the lot PR. Exclude restricted imports. |
+| Government data missing from the register | Include supported inputs in a standalone lot PR after checking the grant. Review new publishers and shared pack additions separately. |
 | CC0 or public domain measurements | Yes, after confirming the publisher really holds the rights |
 | News, Wikipedia, an architect's page, photos, street imagery | Facts only, such as a floor count or facade material. `kind: reference`, `terms: reference-only`. Never trace, measure pixels or copy text |
 | CC BY data | Not without a data review. Credit must stay with every copy |

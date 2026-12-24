@@ -2,7 +2,7 @@
 
 ## Prepare the review
 
-Inspect the views and commit only the object folder. Replace this example with what you changed and observed. The latest non-merge commit touching the featured model supplies the summary and optional review notes. Include only checks you performed. Put the evidence and known estimates in `source.json`.
+Inspect the views. Commit only the object folder for a city pack, or the model folder and its own city and source JSON files for a [standalone lot](lot.md). Replace this example with what you changed and observed. The latest non-merge commit touching the featured model supplies the summary and optional review notes. Include only checks you performed. Put the evidence and known estimates in `source.json`.
 
 ```sh
 npm run work -- check                        # add object/CITY/ID if the branch has another name
