@@ -4,11 +4,11 @@ import {chromium} from 'playwright'
 import {hash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {server} from './serve.mjs'
-import {somerset} from '../site/ui/somerset.js'
+import {homes} from './homes.mjs'
 
 // The first eight presets span each city. Named places already have catalog art.
 const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-if(!cities.some(c=>c.id==='somerset'))cities.push(somerset())
+for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
 const wanted=new Set(process.argv.slice(2))
 const records='hosting/still-models.json'
 const models=JSON.parse(await readFile(records))
@@ -22,8 +22,9 @@ async function capture(){
   while(jobs.length){
     const {id,places}=jobs.pop(),dir='hosting/shares/'+id
     await mkdir(dir,{recursive:true})
-    if(id==='somerset')await page.route('**/tiles/somerset/**',async route=>{
-      const url=route.request().url().replace(/^.*\/tiles\//,somerset().tiles)
+    const home=homes().find(h=>h.id===id)
+    if(home)await page.route('**/tiles/'+id+'/**',async route=>{
+      const url=route.request().url().replace(/^.*\/tiles\//,home.tiles)
       await route.fulfill({response:await route.fetch({url})})
     })
     await page.goto('http://127.0.0.1:'+host.address().port+'/render?locked&city='+id)
@@ -47,7 +48,7 @@ try{
   await Promise.all(Array.from({length:Math.min(3,jobs.length)},capture))
   for(const key of wanted){
     const [city,id]=key.split('/')
-    if(city!=='somerset')models[key]=hash('sha256',await readFile('tiles/'+city+'/landmarks/'+id+'.bkm')).slice(0,16)
+    if(!homes().some(h=>h.id===city))models[key]=hash('sha256',await readFile('tiles/'+city+'/landmarks/'+id+'.bkm')).slice(0,16)
   }
   await writeFile(records,JSON.stringify(models,null,2)+'\n')
 }finally{await browser.close();host.close()}

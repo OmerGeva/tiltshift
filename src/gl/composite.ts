@@ -1,5 +1,5 @@
 import type {Camera} from '../camera';
-import {coverageBand,field,type Region} from '../catalog';
+import {compact,coverageBand,field,type Region} from '../catalog';
 import type {Compositor} from './scene';
 import {waterMark} from './water';
 import {rippleShader} from './ripples';
@@ -13,7 +13,7 @@ precision highp float;
 in vec2 st;
 out vec4 color;
 uniform highp sampler2D image,coverage,ink,zbuf;
-uniform bool drape,hasDepth;
+uniform bool drape,hasDepth,lot;
 uniform vec2 clip,band;
 uniform vec3 vertical;
 uniform vec2 span,shift;
@@ -43,7 +43,14 @@ void main(){
   }
   // Continue the city's aerial perspective across the last strip at the
   // horizon, where a single screen pixel can span several street blocks.
-  alpha=opacity*max(alpha,1.-smoothstep(.105,.204,-ray.z));
+  // A single lot leaves the horizon to the world. Its ground carries no
+  // alpha, so the house and trees stay solid where the lawn fades out.
+  // Flat paving fades with the lawn. The world continues the driveway.
+  if(lot){
+    if(hasDepth&&z<clip.y*.999&&abs(scene.a-${waterMark})>.00195)
+      alpha=max(alpha,scene.a*smoothstep(.16,.34,z*ray.z-origin.z));
+  }else alpha=max(alpha,1.-smoothstep(.105,.204,-ray.z));
+  alpha*=opacity;
   if(paint){
     // The depth of the visible pavement gives a position along our ray.
     // Project that position vertically into the host's flat line texture.
@@ -67,7 +74,7 @@ export class Composite implements Compositor {
   private coverage:WebGLTexture;
   private frame?:ImageTarget;
   private previous?:ImageTarget;
-  constructor(private gl:GL,region:Region){
+  constructor(private gl:GL,private region:Region){
     this.program=new Program(gl,fullScreen,combine,true);
     const {width:w,height:h}=region.coverage;
     this.coverage=texture(gl,w,h,gl.R8,gl.LINEAR);
@@ -93,7 +100,7 @@ export class Composite implements Compositor {
     gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     const u=this.program.use();
     gl.uniform1i(u.drape,+(!!ink&&!!zbuf));
-    gl.uniform1i(u.hasDepth,+!!zbuf);
+    gl.uniform1i(u.hasDepth,+!!zbuf);gl.uniform1i(u.lot,+compact(this.region));
     if(ink){
       gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,ink);
     }
@@ -108,7 +115,7 @@ export class Composite implements Compositor {
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.frame.color);
     gl.uniform1i(u.image,0);
     const {offset,scale}=c.framing!;
-    gl.uniform4fv(u.limits,c.city.bounds);
+    gl.uniform4fv(u.limits,this.region.bounds);
     gl.uniform2f(u.span,c.width/c.focal,c.height/c.focal);
     gl.uniform2f(u.shift,offset[0]/c.focal,-offset[1]/c.focal);
     gl.uniform3f(u.origin,c.target[0]+(c.eye[0]-c.target[0])/scale[0],
@@ -116,7 +123,7 @@ export class Composite implements Compositor {
     for(const key of ['right','up','forward'] as const){
       const v=c[key];gl.uniform3f(u[key],v[0]/scale[0],v[1]/scale[1],v[2]);
     }
-    gl.uniform2fv(u.band,coverageBand(c.view.zoom));
+    gl.uniform2fv(u.band,coverageBand(c.view.zoom,this.region));
     gl.uniform1f(u.opacity,opacity);
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
   }

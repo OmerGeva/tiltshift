@@ -106,7 +106,7 @@ function covered(region:Region,view:View,width:number,height:number,top=0) {
   if(!(view.zoom>=12&&view.zoom<=21.5&&view.pitch<=70&&view.altitude>=0&&view.altitude<=650))return false;
   const flat={...region,relief:undefined,landmarks:[]} as unknown as CityManifest;
   const c=lens(flat,view,width,height);
-  const probes:Point[]=[],limit=solidAt(view.zoom);
+  const probes:Point[]=[],limit=solidAt(view.zoom,region);
   for(const x of [0,.5,1])for(const y of [top,.5,1]){
     const p=c.ground([x*width,y*height] as Point);
     if(!p.every(Number.isFinite)||coverageAt(region,p[0],p[1])<limit)return false;
