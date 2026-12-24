@@ -45,7 +45,7 @@ export const ground=${JSON.stringify(await driveGround())};`);
 // Deliver the first map in the HTML response. Both 3D imports stay lazy.
 // esbuild escapes script-closing tags, including ones in survey labels.
 const replay=await build({...common,entryPoints:['dist/replay.js'],write:false,format:'esm',
-  external:['tiltshift','maplibre-gl'],supported:{'inline-script':true}});
+  external:['@tiltshift-maps/sdk','maplibre-gl'],supported:{'inline-script':true}});
 const html=await readFile('site/navigation.html','utf8');
 const tag='<script type="module" src="./replay.js"></script>';
 if(!html.includes(tag))throw Error('Missing navigation entry');
@@ -59,11 +59,10 @@ await writeFile('dist/maplibre-license.txt',await mapNotices());
 // The downloadable examples carry their own code and notices. A file://
 // document needs an absolute URL for the same tile release as this build.
 const pin=JSON.parse(await readFile('tiles.json','utf8'));
-const {name,version}=JSON.parse(await readFile('package.json','utf8'));
 const license=(await Promise.all(['LICENSE','NOTICE.md'].map(file=>readFile(file,'utf8')))).join('\n');
 // Fill the code samples before fragment navigation. Inserting a long URL
 // after layout would move the selected topic on narrow screens.
-const release={tiles:new URL('p/'+pin.id+'/',pin.url).href,package:name+'-'+version+'.tgz'};
+const release={tiles:new URL('p/'+pin.id+'/',pin.url).href};
 await writeFile('dist/home/sdk/release.js','export const release='+JSON.stringify(release)+';\n');
 await writeFile('dist/home/sdk/license.txt',license);
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});

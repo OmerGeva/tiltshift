@@ -19,6 +19,16 @@ Afterwards open the printed link and look at the model in day and night. Report 
 
 To try everything without publishing, use `npm run release -- --dry-run` in a scratch clone, since it also changes the shared files.
 
+## From GitHub
+
+The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workflows/release.yml) does the same for one pull request, including one from a fork. No keys or checkout are needed. It takes longer, since GitHub builds the models again.
+
+1. Read the recipes in the pull request.
+2. Choose **Run workflow** and enter the number of the pull request. The first job builds without any key.
+3. When it is done, look at the portraits in the `release` file on the run page. Then approve the second job, which uploads, merges, deploys and checks the live site.
+
+Only the reviewers of the `release` environment can approve. The second job never runs a recipe. It accepts only the files these models can have and refuses the build if the pull request or the models on `main` changed. Then start a new run. If only the deploy failed, use **Re-run failed jobs**.
+
 ## If it stops
 
 Fix the cause and run it again. Repeating it is safe.
@@ -46,6 +56,8 @@ Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.
 | Workers R2 Storage Bucket Item Write, on `tiltshift-tiles` only | Uploading tiles |
 | Workers Scripts Write, Account Settings Read | Deploying the site |
 | Workers Routes Write, on tiltshiftmaps.com | Deploying the site |
+
+**On GitHub**, the workflow uses the secrets `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `CLOUDFLARE_API_TOKEN`.
 
 **On a maintainer's computer**, the AWS profile `tiltshift-r2` and the Wrangler profile `tiltshift` are used instead.
 

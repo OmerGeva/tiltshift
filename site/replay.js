@@ -96,7 +96,7 @@ if(!film){
   window.addEventListener('resize',sketch)
 }
 async function start(){
-  const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('tiltshift'),import('maplibre-gl')])
+  const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl')])
   const before=junction-position>1
   const map=window.map=await createMap({container:'map',renderer:p.get('renderer')||undefined,tiles:'/tiles/',quality:film?'high':'auto',
     theme:night?'night':'day',labels:!film,labelOptions:film?undefined:guidance(before),world:film||p.has('local')?false:undefined,interactive:!film,

@@ -19,7 +19,6 @@ function paintTheme(){
     else url.searchParams.delete('theme')
     a.href=url.href
   })
-  document.querySelector('[data-drive]').href='/navigation.html'+(night?'?theme=night':'')
   if(night&&!root.classList.contains('early'))for(const day of document.querySelectorAll('.gallery img:only-of-type')){
     const dark=day.cloneNode()
     dark.className='dark'
@@ -49,6 +48,18 @@ function showStills(){
 const scrolled=()=>{if(root.classList.toggle('scrolled',scrollY>12))showStills()}
 addEventListener('scroll',scrolled,{passive:true})
 scrolled()
+
+$('copy-prompt').onclick=async()=>{
+  const prompt=$('model-prompt'),label=$('copy-prompt').querySelector('span')
+  try{
+    await navigator.clipboard.writeText(prompt.textContent)
+    label.textContent='Copied!'
+    setTimeout(()=>{label.textContent='Copy prompt'},1800)
+  }catch{
+    prompt.closest('details').open=true
+    getSelection().selectAllChildren(prompt)
+  }
+}
 
 for(const button of document.querySelectorAll('[data-copy]'))button.onclick=async()=>{
   const code=button.previousElementSibling

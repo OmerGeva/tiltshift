@@ -1,7 +1,8 @@
+import {ElevatedRoute} from './camera/elevated';
 import {Ripples} from './gl/ripples';
 import {Ambient} from './camera/ambient';
 import {compactView,sceneScale} from './quality';
-import {cityCover,coverCredit,coverRoot} from './cover';
+import {cityCover,coverCredit,coverRoot,dataCredit} from './cover';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
 import {GroundOverlays,range,type PolylineOptions,type Polyline,type AreaOptions,type Area,type Path,type Boundary} from './overlays/ground';
@@ -87,6 +88,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private buildings=new BuildingPaint(()=>this.invalidate());
   private draped?:{ids:string[];before?:string};
   private anchors?:Anchors;
+  private elevated=new Set<ElevatedRoute>();
   private streets=new StreetClearance();
   private pointer?:{marker:Marker;style:MarkerStyle;model?:PositionModel;binding:AnchorOptions;
     follow?:RouteFollower;limit:number;widening?:boolean;remove:()=>void};
@@ -154,6 +156,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   get catalog(){return this.directory;}
   get city(){return this.stream?.city.id;}
+  /** Show this HTML credit if you manage your own attribution control or map. */
+  readonly dataAttribution=dataCredit;
   /** Include this HTML credit if you manage your own attribution control. */
   get landCoverAttribution(){return this.landRoot&&coverCredit(this.landRoot);}
   /** The graphics API of the host map, once the layer is on it. */
@@ -208,6 +212,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.ambient.pause();
     this.request?.abort();this.request=undefined;
     this.landRequest?.abort();this.landRequest=undefined;
+    for(const route of this.elevated)route.release();
     this.stream?.destroy();this.stream=undefined;
     this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
@@ -307,6 +312,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     if(this.map){this.detach(this.map,false);return;}
     this.stopInspect?.();this.closePopover();
     this.buildings.clear();
+    this.elevated.clear();
     this.ground?.destroy();this.ground=undefined;
     this.draped=undefined;
     this.pointer?.remove();
@@ -374,6 +380,29 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       if(map.isMoving()&&!far)this.destination=view;
     }
     return this;
+  }
+  /** Deck coordinates are [longitude, latitude, metres above landmark base].
+   * Advance the 3D arrow in metres along the route. */
+  addElevatedRoute(landmark:string,coordinates:Path){
+    const route=new ElevatedRoute(landmark,coordinates.map(([lng,lat,z])=>{
+      if(!Number.isFinite(z))throw RangeError('Expected a deck height');
+      return [lng,lat,z];
+    }));
+    this.elevated.add(route);
+    this.invalidate();
+    return {
+      elevation:(metres:number)=>route.elevation(range(metres,0,route.trip.length,'Route distance'),this.stream?.city),
+      update:(metres:number)=>{
+        range(metres,0,route.trip.length,'Route distance');
+        route.update(metres);
+        this.invalidate();
+      },
+      remove:()=>{
+        this.elevated.delete(route);
+        route.release();
+        this.invalidate();
+      }
+    };
   }
   private orderGround=(manual=this.draped)=>{
     const map=this.host();
@@ -679,6 +708,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     }
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
+    const scene=this.elevated.size?batches.slice():batches;
+    for(const route of this.elevated)route.draw(this.renderer!,s.city,scene);
     const wait=!this.full&&!this.alpha&&this.worldGround&&(this.worldGround==='loading'||s.groundOnly||s.refining);
     if(wait||!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
     const light=this.lighting;
@@ -696,7 +727,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const landCover=s.takeLand();
     let result;
     try{
-      result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,groundOnly:s.groundOnly,night:this.night,
+      result=this.renderer!.render({camera:c,batches:scene,output,paintRevision,landCover,groundOnly:s.groundOnly,night:this.night,
         time:this.time,ambientTime:this.ambient.sample(c,batches,map.isZooming()),aperture:0,focus:1,sun:this.options.sun});
     }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();

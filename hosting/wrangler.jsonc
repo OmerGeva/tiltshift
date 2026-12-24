@@ -1,5 +1,5 @@
 // tiltshiftmaps.com as static files. Worker code runs only for scripts, styles
-// and the city lists, which it sends in a smaller form. Those requests count
+// and the city lists, which it sends in a smaller form, and for visit counts. Those requests count
 // towards the Workers plan. The tiles come from their own bucket, see scripts/tiles.mjs. The old tile addresses lead to the
 // first release, which has every file in one folder.
 {
@@ -16,7 +16,7 @@
   "assets": {
     "directory": "../.cache/site",
     "binding": "ASSETS",
-    "run_worker_first": ["/*.js", "/*.mjs", "/*.css", "/start/*.json"]
+    "run_worker_first": ["/*.js", "/*.mjs", "/*.css", "/start/*.json", "/hello/*"]
   },
   "routes": [
     {"pattern": "tiltshiftmaps.com", "custom_domain": true},

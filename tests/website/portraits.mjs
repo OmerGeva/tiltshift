@@ -70,14 +70,17 @@ function studio({x,y,near,far,scene}){
         c*=1.-.40*night;
         c+=night*(vec3(.34,.40,.78)*lit*base*.55+vec3(.42,.36,.80)*pow(1.-abs(dot(v,n)),5.)*.16);
         c+=emissive*1.06*smoothstep(.23,.964,night);`],
-      ...scene?[]:[['color=vec4(mix(c,fog,max(mist,dissolve)),receiver&&reflectance>=0.?0.:1.);',
-       'color=k==0?vec4(0.,0.,0.,shadow*mix(.34,.5,night)*(1.-smoothstep('+near.toFixed(1)+','+far.toFixed(1)+',distance(P.xy,vec2('+x.toFixed(2)+','+y.toFixed(2)+'))))):vec4(c,1.);'],
-      ['if(pane)color.a=','if(pane)color.a=.0+']]
+      ...scene?[]:[['float alpha=receiver&&reflectance>=0.?0.:1.;',
+       'float alpha=1.;if(k==0){c=vec3(0.);alpha=shadow*mix(.34,.5,night)*(1.-smoothstep('+near.toFixed(1)+','+far.toFixed(1)+',distance(P.xy,vec2('+x.toFixed(2)+','+y.toFixed(2)+'))));}'],
+      ['color=vec4(mix(surface.rgb,fog,max(mist,dissolve)),surface.a);','color=surface;']]
     ]);
     else if(scene);
     else if(source.includes('uniform vec3 center')&&source.includes('horizon'))
       source=source.replace(/color\s*=\s*vec4\([^;]*;/,'color=vec4(0.);');
     else if(source.includes('uniform bool keepSurface'))source=swap(source,[
+      // Keep the contact shadow for the opacity. A soft edge is not water.
+      ['vec3 shadeSurface(','float ao=0.;\nvec3 shadeSurface('],['float ao=min(','ao=min('],
+      ['bool water=abs(','bool water=false&&abs('],
       ['color=vec4(refine(raw,z),keepSurface?texelColor.a:1.);',
        'float a=texelColor.a;color=vec4(raw,max(a,(1.-a)*ao*1.1));']
     ]);
@@ -142,6 +145,11 @@ await session(async(browser,origin)=>{
       });
       await page.goto(`${origin}/render.html?city=${city}&scale=2.7&locked`);
       await page.waitForFunction(()=>window.map?.city).catch(()=>{throw Error(m.id+' '+errors.join('\n'))});
+      // Buildings wait for the first streets, and the studio has none.
+      if(!scene)await page.evaluate(()=>{
+        if(map.stream?.groundOnly===undefined)throw Error('The loader changed. Let the building through without streets');
+        map.stream.groundOnly=false;
+      });
       const slim=m.height/(m.radius*2),tall=slim>.8,size=Math.max(m.height,m.radius*1.7),rad=Math.PI/180;
       // Stand low beside a tower. Rise only as far as a wide roof needs.
       const lift=tall?0:set.lift??5,reach=size*2.1;
@@ -213,7 +221,7 @@ await session(async(browser,origin)=>{
         return {crop,middle:(left+right)/720,x0:cols.findIndex(wide)/360,x1:(cols.findLastIndex(wide)+1)/360,y0:rows.findIndex(any)/432,y1:(rows.findLastIndex(any)+1)/432,warm:r/b,pale:pale/all};
       },{shot,theme,sun:[bearing+180+48,tall?30:44]});
       let box=await look('day');
-      if(!(box.x1>box.x0))throw Error('Nothing drawn for '+m.id+' '+errors.join('\n'));
+      if(box.x0<0||!(box.x1>box.x0))throw Error('Nothing drawn for '+m.id+' '+errors.join('\n'));
       // A tower seen square on looks flat. Turn it until a corner shows.
       if(slim>1.7&&!set.bearing)for(const turn of [-30,30]){
         const before=[bearing,box];

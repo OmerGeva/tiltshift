@@ -1,7 +1,7 @@
 // Compile the public entry as an app would, with library checks enabled.
 import {Marker} from 'maplibre-gl'
-import {RouteCamera, routeProjector, type Point} from 'tiltshift/route'
-import {createMap, RouteFollower, type LabelOptions, type NavigationOBJ, type PositionBinding, type FollowMode, type RouteFix} from 'tiltshift'
+import {RouteCamera, routeProjector, type Point} from '@tiltshift-maps/sdk/route'
+import {createMap, RouteFollower, type LabelOptions, type NavigationOBJ, type PositionBinding, type FollowMode, type RouteFix} from '@tiltshift-maps/sdk'
 
 export async function guide(container:HTMLElement, coordinates:number[][]) {
   const route=new RouteCamera(coordinates)

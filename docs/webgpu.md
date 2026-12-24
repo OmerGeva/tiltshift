@@ -23,11 +23,11 @@ A bundler needs an alias and the worker of the same build. With Vite:
 
 ```js
 // vite.config.js
-export default {resolve: {alias: [{find: /^maplibre-gl$/, replacement: 'tiltshift/maplibre-webgpu/maplibre-gl.mjs'}]}}
+export default {resolve: {alias: [{find: /^maplibre-gl$/, replacement: '@tiltshift-maps/sdk/maplibre-webgpu/maplibre-gl.mjs'}]}}
 
 // Before the first map
 import {setWorkerUrl} from 'maplibre-gl'
-import worker from 'tiltshift/maplibre-webgpu/maplibre-gl-worker.mjs?worker&url'
+import worker from '@tiltshift-maps/sdk/maplibre-webgpu/maplibre-gl-worker.mjs?worker&url'
 setWorkerUrl(worker)
 ```
 

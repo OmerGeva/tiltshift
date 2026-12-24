@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:04.330
+How would you shrink a city
+without moving a single corner?
+
+00:00:04.590 --> 00:00:07.340
+Gzip spots repeated bytes and says,
+
+00:00:07.340 --> 00:00:10.240
+“Go back six places and copy four.”
+
+00:00:10.760 --> 00:00:13.030
+Brotli can also use the last two bytes
+
+00:00:13.030 --> 00:00:15.150
+to predict what’s likely next.
+
+00:00:15.720 --> 00:00:19.050
+But move one wall,
+and those bytes can change.
+
+00:00:20.120 --> 00:00:23.320
+Tiltshift reads the actual
+building outline.
+
+00:00:23.680 --> 00:00:25.700
+Start with three corners.
+
+00:00:25.700 --> 00:00:28.910
+Turn ninety degrees,
+then line up with the first.
+
+00:00:29.020 --> 00:00:32.710
+Here, that puts us three
+grid steps too far east.
+
+00:00:33.050 --> 00:00:35.930
+So we send the turn and the correction.
+
+00:00:36.450 --> 00:00:39.340
+The decoder lands exactly on the corner.
+
+00:00:40.120 --> 00:00:43.860
+An L shape?
+We predict one edge at a time.
+
+00:00:44.180 --> 00:00:46.070
+We can reuse a neighbor’s corner,
+
+00:00:46.070 --> 00:00:48.880
+or just send the horizontal
+and vertical steps.
+
+00:00:49.530 --> 00:00:53.390
+A shared model lets common
+choices cost fewer bits.
+
+00:00:53.970 --> 00:00:57.590
+In Washington,
+we beat gzip by thirty-six percent
+
+00:00:57.590 --> 00:00:59.760
+and Brotli by thirty-one.

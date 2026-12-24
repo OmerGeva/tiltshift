@@ -38,7 +38,6 @@ new ResizeObserver(syncSoon).observe(document.querySelector('main'))
 sync()
 
 document.querySelector('[data-tiles]').textContent=release.tiles
-document.querySelector('[data-package]').textContent=release.package
 for(const pre of document.querySelectorAll('main pre')){
   const id=pre.dataset.recipe??pre.dataset.full
   const state=initial()
@@ -92,7 +91,7 @@ light.onclick=()=>{
 }
 
 async function show(){
-  const {createMap}=await import('tiltshift')
+  const {createMap}=await import('@tiltshift-maps/sdk')
   const init=opening('popover',theme())
   const frame=()=>{
     const {clientHeight:h,clientWidth:w}=$('preview')

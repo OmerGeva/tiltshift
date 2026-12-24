@@ -2,15 +2,15 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tiltshift · Beautiful open source maps</title>
-<meta name="description" content="A hyper-performant, open source SDK for putting the world in your product, in 3D.">
+<title>Tiltshift · Beautiful, fast, immersive maps</title>
+<meta name="description" content="The world in 3D, open-sourced &amp; built for the web.">
 <meta name="theme-color" content="#99c9f2">
 <link rel="canonical" href="https://tiltshiftmaps.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiltshift">
 <meta property="og:url" content="https://tiltshiftmaps.com/">
-<meta property="og:title" content="Tiltshift · Beautiful open source maps">
-<meta property="og:description" content="A hyper-performant, open source SDK for putting the world in your product, in 3D.">
+<meta property="og:title" content="Tiltshift · Beautiful, fast, immersive maps">
+<meta property="og:description" content="The world in 3D, open-sourced &amp; built for the web.">
 <meta property="og:image" content="https://tiltshiftmaps.com/home/share/still.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,10 @@
 <meta property="og:video:width" content="1280">
 <meta property="og:video:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/mark.svg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/mark.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script>
   // The map used to open here. Send its shared links on.
   if(/[?&](city|place|view|local)\b/.test(location.search))location.replace('/map'+location.search+location.hash)
@@ -40,7 +43,7 @@
 </script>
 <link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home/home.css">
-<script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","tiltshift":"/map.js"}}</script>
+<script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","@tiltshift-maps/sdk":"/map.js"}}</script>
 <link rel="modulepreload" href="/home/planet.js">
 <link rel="modulepreload" href="/tiltshift.js">
 <link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
@@ -49,11 +52,11 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/">Tiltshift</a>
+  <a class="brand" href="/">tiltshift</a>
   <nav aria-label="Main">
-    <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/">Buildings</a>
-    <a href="https://github.com/tiltshift-maps/tiltshift">GitHub</a>
+    <a href="/home/sdk/">SDK</a>
+    <a href="/home/faq/">FAQ</a>
   </nav>
   <button id="theme" class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -65,8 +68,20 @@
 <section class="hero" id="hero">
   <canvas class="planet" id="planet" aria-hidden="true"></canvas>
   <div class="copy">
-    <h1>Beautiful open source&nbsp;maps</h1>
-    <p class="lead">A hyper-performant, open source SDK for putting the world in your product, in&nbsp;3D.</p>
+    <button class="contribute" type="button" popovertarget="model-help">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path fill="#1456be" d="m14 12 8-3v10l-8 4-2-7Z"/>
+        <path fill="#85c5ff" d="M2 9 8 4l6 8v11L2 18.5Z"/>
+        <path fill="#0d398a" d="M6 20v-6.5l4 1.5v6.5Z"/>
+        <path fill="#287aff" d="M.4 9.5 8 4l8-3.2 7.6 9.6-9 3.8L8 6.1l-6.4 4.6Z"/>
+        <path fill="#1049ac" d="M.4 9.5 8 4l6.6 8.2v2L8 6.1l-6.4 4.6Z"/>
+        <path fill="#cdefff" d="m16.5 15 3-1.4v3.2l-3 1.4Z"/>
+      </svg>
+      Want to add your neighborhood?
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>
+    </button>
+    <h1>Beautiful, fast, immersive&nbsp;maps</h1>
+    <p class="lead">The world in 3D, <span style="white-space:nowrap">open-sourced</span> &amp; built for the web.</p>
     <div class="actions">
       <a class="button" href="/map" data-map>Open the map</a>
       <a class="button quiet" href="#code">Try the Web SDK</a>
@@ -96,6 +111,17 @@
     <a class="tall" href="/map?city=new-york&amp;place=empire-state"><span><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Empire State Building</b></a>
     <a href="/map?city=new-york&amp;place=oculus"><span><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>The Oculus</b></a>
   </div>
+  <div popover id="model-help" role="dialog" aria-labelledby="model-title">
+    <button type="button" popovertarget="model-help" popovertargetaction="hide" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="model-title">Want to add your neighborhood?</h2>
+    <p>Start with one building. Paste the prompt into your coding agent to add or improve it, then review the previews before submitting.</p>
+    <p>We strongly recommend <strong>Astra 6.3</strong> or <strong>Opus 5.6</strong>.</p>
+    <button class="button" type="button" id="copy-prompt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 5a3 3 0 0 0-2-1H7a3 3 0 0 0-3 3v6a3 3 0 0 0 1 2"/></svg><span aria-live="polite">Copy prompt</span></button>
+    <details>
+      <summary>View prompt</summary>
+      <p id="model-prompt">Help me contribute a building to https://github.com/tiltshift-maps/tiltshift. Ask for its name, address and any changes I want. Fork and clone the repo if needed, branch from main, read AGENTS.md and follow $tiltshift-model (.agents/skills/tiltshift-model/SKILL.md). Run npm run setup, confirm city coverage and check for an existing model. Add or improve it using permitted sources, document them, run the model checks and show me day and night previews. Wait for my approval, then open a pull request containing only the building’s folder. Do not merge or deploy.</p>
+    </details>
+  </div>
 </section>
 
 <section class="code" id="code" aria-labelledby="code-title">
@@ -107,7 +133,7 @@
     <div role="tablist" aria-label="Examples">
       <button role="tab" id="tab-start" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>Start</button>
       <button role="tab" id="tab-highlight" aria-controls="snippet" aria-selected="true" data-run="highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l10-5v18M14 11l6 2v8M2 21h20M8 10v1m3-2v1m-3 4v1m3-2v1"/></svg>Buildings</button>
-      <button role="tab" id="tab-route" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 5.5H16a3.25 3.25 0 0 1 0 6.5H8a3.25 3.25 0 0 0 0 6.5h9.5M20 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z"/></svg>Routes</button>
+      <button role="tab" id="tab-route" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 5.5H16a3.25 3.25 0 0 1 0 6.5H8a3.25 3.25 0 0 0 0 6.5h9.5M20 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5z"/></svg>Navigation</button>
       <button role="tab" id="tab-model" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l7-17 7 17-7-4zM12 3v13"/></svg>3D marker</button>
       <button role="tab" id="tab-popover" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="popover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12h5"/></svg>Inspect</button>
       <button role="tab" id="tab-area" aria-controls="snippet" aria-selected="false" tabindex="-1" data-run="area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l10-4 8 6-3 10-11 2zM8 10l5-2 3 3-2 5-4 1z"/></svg>Areas</button>
@@ -166,19 +192,23 @@
 
 <section class="closing">
   <h2>Put a city on your page</h2>
-  <div class="command"><code>git clone https://github.com/tiltshift-maps/tiltshift</code><button type="button" data-copy aria-label="Copy command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 1.5 2.3"/></svg></button></div>
-  <p class="more"><a href="https://github.com/tiltshift-maps/tiltshift#readme">Read the setup guide</a></p>
+  <p class="credit">Tiltshift builds on <a href="https://maplibre.org/maplibre-gl-js/docs/">MapLibre GL JS</a>.</p>
+  <div class="install-options">
+    <div class="command"><code>npm install @tiltshift-maps/sdk</code><button type="button" data-copy aria-label="Copy npm install command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 1.5 2.3"/></svg></button></div>
+    <a class="button" href="https://github.com/tiltshift-maps/tiltshift">View on GitHub</a>
+  </div>
+  <p class="more"><a href="/home/sdk/#install">Read the setup guide</a> <a href="https://www.npmjs.com/package/@tiltshift-maps/sdk">View on npm</a></p>
 </section>
 </main>
 
 <footer>
-  <a class="brand" href="/">Tiltshift</a>
+  <a class="brand" href="/">tiltshift</a>
   <nav aria-label="Footer">
     <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/">Buildings</a>
+    <a href="/home/faq/">FAQ</a>
     <a href="/home/license/?view=data">Data sources</a>
     <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/docs/objects.md">Modeling guide</a>
-    <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
   </nav>
   <p><a href="/home/license/">Licenses and credits</a>. Not for surveying or safety decisions. <a href="/home/license/#globe">Globe data</a> from NASA Earth Observatory, NOAA ETOPO and Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston, DataSF and the City of Austin. Adapted from <a href="https://opendata.dc.gov/">Open Data DC</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </footer>

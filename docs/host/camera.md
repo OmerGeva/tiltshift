@@ -8,7 +8,7 @@ Look at a region and the camera levels out so north and the street grid are easy
 
 A pinch follows the midpoint of the two fingers. When they land on a modeled landmark, the host uses the same height field that checks label visibility. It solves for the ground target behind the visible point on the building. This happens once per new pivot and needs no GPU readback. Ordinary street gestures use the map's ground plane. A two-finger tilt sets a new preference. Reverse a zoom to retrace the curve.
 
-`createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.tiltshift.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `tiltshift/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
+`createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.tiltshift.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `@tiltshift-maps/sdk/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
 
 ## Rotate and tilt
 
@@ -18,10 +18,10 @@ Safari also turns the map with a two-finger twist. Chrome and Firefox on a Mac d
 
 ## Show the route while the map loads
 
-Use `tiltshift/route` on its own for a first view. It needs only your coordinates and the size of the map in CSS pixels. It works on a server and in a browser without a canvas, tile server or map library.
+Use `@tiltshift-maps/sdk/route` on its own for a first view. It needs only your coordinates and the size of the map in CSS pixels. It works on a server and in a browser without a canvas, tile server or map library.
 
 ```js
-import {RouteCamera, routeProjector} from 'tiltshift/route'
+import {RouteCamera, routeProjector} from '@tiltshift-maps/sdk/route'
 
 function preview(coordinates, width, height, metres) {
   const route = new RouteCamera(coordinates)
@@ -34,7 +34,7 @@ function preview(coordinates, width, height, metres) {
 
 Draw `line` and `fix` in SVG or on a canvas. Recompute the view and projection after a resize. For an overview use `route.overview(frame)`. The preview assumes a flat surface. Terrain, buildings and shadows arrive with the full map.
 
-Load `const {createMap, RouteFollower} = await import('tiltshift')` when ready. Start `createMap` with the same centre, zoom, pitch and bearing as `view`. Reuse `route` with the follower and use the same padding and distance. See [the drive](../navigation/replay.md) for the handoff, data sources and slow-connection test.
+Load `const {createMap, RouteFollower} = await import('@tiltshift-maps/sdk')` when ready. Start `createMap` with the same centre, zoom, pitch and bearing as `view`. Reuse `route` with the follower and use the same padding and distance. See [the drive](../navigation/replay.md) for the handoff, data sources and slow-connection test.
 
 ## Follow a route
 
@@ -42,7 +42,7 @@ Supply a longitude/latitude polyline from your router. Each update takes distanc
 
 ```js
 import {Marker} from 'maplibre-gl'
-import {RouteCamera, RouteFollower} from 'tiltshift'
+import {RouteCamera, RouteFollower} from '@tiltshift-maps/sdk'
 
 function guide(map, coordinates) {
   const route = new RouteCamera(coordinates)

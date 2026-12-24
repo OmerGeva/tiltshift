@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.305
+Would you draw every branch
+of a tree that’s five pixels tall?
+
+00:00:04.760 --> 00:00:07.740
+Up close, we spend a hundred
+and ninety-one triangles
+
+00:00:07.740 --> 00:00:09.570
+on this broadleaf tree.
+
+00:00:10.050 --> 00:00:11.550
+As the camera pulls back,
+
+00:00:11.550 --> 00:00:14.240
+we estimate how tall it
+looks on your screen.
+
+00:00:15.020 --> 00:00:16.570
+Less room for detail?
+
+00:00:16.570 --> 00:00:19.750
+Switch to forty-eight
+triangles. Then eight.
+
+00:00:20.260 --> 00:00:23.280
+At five pixels,
+two triangles are enough.
+
+00:00:23.280 --> 00:00:25.800
+They form a rectangle facing the camera.
+
+00:00:25.910 --> 00:00:29.350
+A transparent leaf texture
+gives it back its silhouette.
+
+00:00:30.110 --> 00:00:32.030
+Streetlights have another trick.
+
+00:00:32.030 --> 00:00:34.570
+We store one shape and reuse it.
+
+00:00:34.950 --> 00:00:38.420
+Each copy just needs details
+like position and size.
+
+00:00:38.420 --> 00:00:40.200
+Benches work the same way.
+
+00:00:40.280 --> 00:00:43.030
+Once a bench gets smaller
+than four pixels across,
+
+00:00:43.030 --> 00:00:44.880
+we skip it entirely.
+
+00:00:45.060 --> 00:00:47.280
+So what changed in Central Park?
+
+00:00:47.280 --> 00:00:49.720
+We replayed the same camera path.
+
+00:00:49.800 --> 00:00:51.660
+Same number of visible trees.
+
+00:00:51.660 --> 00:00:54.890
+Sixty-seven percent
+fewer tree triangles.
+
+00:00:54.970 --> 00:00:57.720
+Both versions held
+sixty frames a second.
+
+00:00:57.720 --> 00:00:59.890
+The new one has room to spare.

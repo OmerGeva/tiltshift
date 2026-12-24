@@ -4,14 +4,25 @@
 // request, deploys tiltshiftmaps.com and checks the result.
 //   npm run release                 needs the keys in scripts/r2.mjs
 //   npm run release -- --dry-run    stop before anything leaves this computer
+// The Release workflow on GitHub splits this in two, so that a recipe never
+// runs on a machine that has a key.
+//   npm run release -- --build FOLDER --pull NUMBER      build, without a key
+//   npm run release -- --publish FOLDER --pull NUMBER    take that build live
 import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
 import {readFile,readdir,rm} from 'node:fs/promises'
-import {isDeepStrictEqual} from 'node:util'
+import {isDeepStrictEqual,parseArgs} from 'node:util'
+import {accept,save} from './handoff.mjs'
 import {checkInstalled} from './installed.mjs'
 
-const started=Date.now(),dry=process.argv.includes('--dry-run')
+const {values:{'dry-run':dry=false,build:made,publish:take,pull}}=parseArgs({options:{
+  'dry-run':{type:'boolean'},build:{type:'string'},publish:{type:'string'},pull:{type:'string'}}})
+if([dry,made,take].filter(Boolean).length>1||!!pull!==!!(made||take)||pull&&!/^[1-9]\d*$/.test(pull)){
+  console.error('Use npm run release [-- --dry-run | --build FOLDER --pull NUMBER | --publish FOLDER --pull NUMBER]')
+  process.exit(1)
+}
+const started=Date.now()
 const say=text=>console.log(`\n${String(Math.round((Date.now()-started)/1000)).padStart(3)} s · ${text}`)
 // A recipe is code. It never runs with a key in its environment.
 const bare=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(AWS_|CLOUDFLARE_|GH_|GITHUB_)/.test(k)))
@@ -60,12 +71,20 @@ async function leftovers(){
 }
 /** Bring the branch up to date and make sure it holds model folders only. */
 async function prepare(){
-  const branch=git('branch','--show-current')
-  if(!branch||branch==='main')throw Error('Commit the model on its own branch first')
   if(git('status','--porcelain'))throw Error('Commit or remove local changes first')
-  read('gh','auth','status')
-  await (await import('./r2.mjs')).ready()
-  git('fetch','--quiet','origin','main')
+  let branch=git('branch','--show-current')
+  if(!made)await (await import('./r2.mjs')).ready()
+  if(pull){
+    // This also works for a fork. Nothing from the pull request runs before
+    // the check below, and the scripts then are the ones on main.
+    branch='release-'+pull
+    git('fetch','--quiet','origin','main',`+refs/pull/${pull}/head:refs/pull/${pull}`)
+    git('checkout','--quiet','-B',branch,'refs/pull/'+pull)
+  }else{
+    if(!branch||branch==='main')throw Error('Commit the model on its own branch first')
+    read('gh','auth','status')
+    git('fetch','--quiet','origin','main')
+  }
   // An earlier try may have left its release here. This one starts over.
   const base=git('merge-base','HEAD','origin/main')
   git('restore','--source',base,'--staged','--worktree','--',...shared)
@@ -73,13 +92,19 @@ async function prepare(){
   git('merge','--quiet','--no-edit','origin/main')
   const other=git('diff','--name-only','origin/main','HEAD').split('\n').filter(f=>f&&!/^cities\/[^/]+\/landmarks\/[^/]+\//.test(f))
   if(other.length)throw Error('A release holds model folders only. Move these to another pull request:\n'+other.join('\n'))
+  // A link could lead the publishing job to a file outside the checkout.
+  const links=git('ls-tree','-r','HEAD','--','cities').split('\n').filter(l=>!/^100(644|755) blob /.test(l))
+  if(links.length)throw Error('A release holds plain files only:\n'+links.join('\n'))
   return branch
 }
+/** What a build depends on. Other work can reach main in the meantime. */
+const inputs=()=>git('rev-parse',...['tiles.json','cities','compiler','tests/website','site/home/license'].map(f=>'HEAD:'+f)).replaceAll('\n',' ')
+const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
+const python=process.env.PYTHON||(existsSync(venv)?venv:'python3')
 async function page(models){
   await run(bare,'npm','run','--silent','build')
-  const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
   await Promise.all([
-    run(bare,process.env.PYTHON||(existsSync(venv)?venv:'python3'),'tests/website/audit.py','--live','--changed'),
+    run(bare,python,'tests/website/audit.py','--live','--changed'),
     node('tests/website/portraits.mjs',...models.map(m=>m[1]))
   ])
   await node('tests/website/license.mjs')
@@ -89,6 +114,14 @@ async function merge(branch,names){
   git('add','--',...shared)
   if(git('diff','--cached','--name-only'))git('commit','--quiet','-m','Release '+names)
   const head=git('rev-parse','HEAD')
+  if(pull){
+    // One push puts the merge on main, or fails if main moved. GitHub then
+    // marks the pull request as merged. A fork's own branch stays as it is.
+    const commit=git('commit-tree',head+'^{tree}','-p','origin/main','-p',head,'-m',`Merge pull request #${pull}`,'-m','Add '+names)
+    try{git('push','--quiet','origin',commit+':refs/heads/main')}
+    catch(error){throw Error(error.message+'\nIf main changed in the meantime, run this again')}
+    return
+  }
   git('push','--quiet','--set-upstream','origin','HEAD:refs/heads/'+branch)
   if(!Number(read('gh','pr','list','--head',branch,'--json','number','--jq','length')))
     read('gh','pr','create','--head',branch,'--base','main','--title','Add '+names,
@@ -117,8 +150,34 @@ async function live(models){
   }
   for(const [city,model] of models)console.log(`${site}/map?city=${city}&place=${model}\n${site}/home/license/#${city}/${model}`)
 }
+async function deploy(models,back){
+  say('Deploying')
+  git('fetch','--quiet','origin','main')
+  git('checkout','--quiet','--detach','origin/main')
+  try{
+    await run(process.env,process.execPath,'scripts/site.mjs','deploy')
+    await live(models)
+  }finally{git('checkout','--quiet',back)}
+  say('Live')
+}
+const merged=()=>{
+  git('fetch','--quiet','origin','main',`+refs/pull/${pull}/head:refs/pull/${pull}`)
+  return !spawnSync('git',['merge-base','--is-ancestor','refs/pull/'+pull,'origin/main']).status
+}
+/** The deploy failed after the merge, and this run repeats it. */
+async function again(){
+  const {models}=JSON.parse(await readFile(take+'/release.json','utf8'))
+  if(!models.every(m=>m.length===2&&m.every(s=>/^[a-z0-9-]+$/.test(s))))throw Error('Unexpected model name in the build')
+  git('checkout','--quiet','--detach','origin/main')
+  await node('scripts/tiles.mjs')
+  await deploy(models,'HEAD')
+}
 let prepared=false
-try{
+async function main(){
+  if(pull&&merged()){
+    if(made)throw Error(`Pull request ${pull} is already merged`)
+    return again()
+  }
   const branch=dry?undefined:await prepare()
   prepared=!dry
   // Main may have brought a new library. Find out before the long part.
@@ -127,29 +186,33 @@ try{
   await node('scripts/tiles.mjs')
   await node('scripts/model.mjs','sources')
   await leftovers()
-  const models=await pending(),names=models.map(m=>m[1]).join(', ')
+  const models=await pending(),names=models.map(m=>m[1]).join(', '),from=pull&&inputs()
   if(!models.length)throw Error('Every model here is already live')
-  say('Building '+names)
-  for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
-  say(dry?'Making the license page':'Uploading the tiles and making the license page')
-  // The upload is not visible to anyone until tiles.json is on main.
-  const work=await Promise.allSettled([page(models),run(dry?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...dry?['--dry-run']:[])])
-  const failed=work.find(w=>w.status==='rejected')
-  if(failed)throw failed.reason
-  if(dry)say('Ready. Nothing left this computer')
-  else{
-    say('Merging')
-    await merge(branch,names)
-    say('Deploying')
-    git('fetch','--quiet','origin','main')
-    git('checkout','--quiet','--detach','origin/main')
-    try{
-      await run(process.env,process.execPath,'scripts/site.mjs','deploy')
-      await live(models)
-    }finally{git('checkout','--quiet',branch)}
-    say('Live')
+  if(take){
+    say('Checking the build of '+names)
+    await accept(take,models,from)
+    if((await pending()).length)throw Error('The build does not match its recipes')
+    await run(bare,python,'tests/website/audit.py','--bundles')
+    await node('tests/website/license.mjs')
+    say('Uploading the tiles')
+    await run(process.env,process.execPath,'scripts/tiles.mjs','publish')
+  }else{
+    say('Building '+names)
+    for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
+    const local=dry||made
+    say(local?'Making the license page':'Uploading the tiles and making the license page')
+    // The upload is not visible to anyone until tiles.json is on main.
+    const work=await Promise.allSettled([page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[])])
+    const failed=work.find(w=>w.status==='rejected')
+    if(failed)throw failed.reason
+    if(made)await save(made,models,from)
+    if(local)return say('Ready. Nothing was published')
   }
-}catch(error){
+  say('Merging')
+  await merge(branch,names)
+  await deploy(models,branch)
+}
+try{await main()}catch(error){
   // Keep what was made so far in a commit. The next try replaces it.
   if(prepared){
     git('add','--',...shared)
