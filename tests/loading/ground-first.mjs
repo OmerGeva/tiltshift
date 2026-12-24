@@ -38,7 +38,7 @@ await session(async(browser,origin,family)=>{
   const errors=watch(page);
   let ground,buildings;
   const vegetation=Promise.withResolvers();
-  await page.route('**/cover/**/index.json',async route=>{
+  await page.route('https://cover.tiltshiftmaps.com/index.json',async route=>{
     await vegetation.promise;
     await route.fulfill({json:{version:1,tileSize:1024,minzoom:4,maxzoom:12,rows:{}}});
   });
@@ -126,7 +126,7 @@ await session(async(browser,origin,family)=>{
     await (central?tiles:neighbours).promise;
     await route.continue();
   });
-  await page.route('**/cover/**/cities.json',async route=>{
+  await page.route('https://cover.tiltshiftmaps.com/cities.json',async route=>{
     await index.promise;
     await route.fulfill({json:{}});
   });
