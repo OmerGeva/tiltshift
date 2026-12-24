@@ -31,9 +31,10 @@ class Stations(unittest.TestCase):
 
     def test_platforms_merge_only_nearby(self):
         out = merge([('23 St', -73.9928, 40.7429, '', {'eb6800'}), ('23 St', -73.9930, 40.7429, '', {'f6bc26'}),
-                     ('23 St', -73.9969, 40.7450, '', {'0062cf'})])
+                     ('23 St', -73.9924, 40.7429, '', {'f6bc26'}), ('23 St', -73.9969, 40.7450, '', {'0062cf'})])
         self.assertEqual(out, [['23 St', -73.9969, 40.745, {'0062cf'}],
-                               ['23 St', -73.9929, 40.7429, {'eb6800', 'f6bc26'}]])
+                               ['23 St', -73.9928, 40.7429, {'eb6800', 'f6bc26'}]],
+                         'a real platform marks the station, not the average')
 
     def test_neighbors_with_one_name_stay_apart(self):
         # Rector St on the R and on the 1 are 49 m apart, without a transfer.

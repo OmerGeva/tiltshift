@@ -162,6 +162,20 @@ test('subway stops hold their place, leave room for streets and defer to modeled
   assert.ok(count>=3&&count<=6,`${count} stops on a phone`);
 });
 
+test('a stop is never drawn over a building',()=>{
+  const l=captions({places:[{name:'23 St',kind:'station',center:city.origin}]});
+  // One 60 m block, 40 m on a side.
+  const block=(x,y)=>({labels:[],field:{x:x-20,y:y-20,step:4,width:10,height:10,top:60,
+    values:new Uint16Array(100).fill(600)}});
+  const names=(pitch,zoom,batch)=>l.layout(new Camera(city,{center:city.origin,zoom,pitch,bearing:0,altitude:0},900,700),
+    [batch]).map(p=>p.text);
+  for(const zoom of [16.2,17,18]){
+    assert.deepEqual(names(50,zoom,block(0,-45)),[],'behind a tower at '+zoom);
+    assert.deepEqual(names(50,zoom,block(0,45)),['23 St'],'in front of a tower at '+zoom);
+    assert.deepEqual(names(0,zoom,block(0,0)),[],'under a roof at '+zoom);
+  }
+});
+
 test('a name selected at an intermediate zoom settles with the same contrast',()=>{
   const l=captions(),batches=[{labels:[{x:0,y:0,role:1,text:'Fort Reno',rank:139,angle:0}]}];
   const at=zoom=>l.layout(view(zoom),batches);

@@ -123,8 +123,9 @@ def away(lon, lat, x, y):
 
 
 def merge(points, near=300):
-    """Average the platforms of one station and collect their colors. Many New York stations share a
-    name, some a block apart, so the complex and the distance matter as well."""
+    """Join the platforms of one station and collect their colors. Many New
+    York stations share a name, some a block apart, so the complex and the
+    distance matter as well."""
     groups = []
     for name, lon, lat, hub, colors in sorted(points, key=lambda p: p[:4]):
         for g in groups:
@@ -135,8 +136,14 @@ def merge(points, near=300):
                 break
         else:
             groups.append(((name, hub), [(lon, lat)], set(colors)))
-    return [[name, *(round(sum(p[k] for p in ps)/len(ps), 5) for k in (0, 1)), colors]
-            for (name, _), ps, colors in groups]
+    out = []
+    for (name, _), ps, colors in groups:
+        # The average of a large station can be inside a building. Use the
+        # platform closest to it, which is usually under a street.
+        x, y = (sum(p[k] for p in ps) / len(ps) for k in (0, 1))
+        lon, lat = min(ps, key=lambda p: away(*p, x, y))
+        out.append([name, round(lon, 5), round(lat, 5), colors])
+    return out
 
 
 def main():

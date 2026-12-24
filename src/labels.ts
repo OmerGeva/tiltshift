@@ -2,7 +2,7 @@ import {Camera,clamp,mix} from './camera';
 import type {Batch} from './gl/scene';
 import type {Landmark,Point} from './types';
 import {groundAt} from './terrain';
-import {hit} from './visibility';
+import {covered,hit} from './visibility';
 import {shownModels} from './tiles/spatial';
 import {darkLabels,face,labelInk,labelDepthLimit,ramp,roadStart,roadType,street,upright} from './labels/type';
 import {LabelAtlas} from './labels/atlas';
@@ -41,6 +41,7 @@ function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
   for(const b of batches){
     if(!b.field || (a.id&&b.landmark===a.id))continue;
     if(hit(b.field,c.eye,end,1,b.offset)<.998)return true;
+    if(a.stop&&covered(b.field,...end,b.offset))return true;
   }
   return false;
 }
@@ -285,9 +286,9 @@ export class Labels {
       if(a.stop&&!stops)continue;
       const overviewRoad=overview&&a.role===0;
       if(overviewRoad&&!roomForRoad(this.city,roads,p,roadCap))continue;
-      // From above the rooftops a stop marks its block, not its stairs.
-      // Among towers that holds until the view is down to a few streets.
-      const hidden=!a.guide&&a.role!==2&&!(a.stop&&c.view.zoom<17.5)&&c.view.pitch>7&&blocked(c,batches,a);
+      // A stop belongs on the street, so not even an overhead view may
+      // draw it on a roof.
+      const hidden=!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
       if(hidden&&!(overviewRoad&&c.view.pitch>18))continue;
       if(a.role===0&&!a.guide&&c.view.pitch>18) {
         // Sample along the baseline, so a caption can settle on a clear
@@ -332,6 +333,8 @@ export class Labels {
     }
     const used:Placement[]=[];
     for(const {anchor} of this.held){
+      // There are only a few stops. A tower can cross one between searches.
+      if(anchor.stop&&blocked(c,batches,anchor))continue;
       const i=used.length;
       this.candidate(c,anchor.moving?caption(c,anchor.moving,batches):anchor,used);
       // The search can be several frames old. Test the actual screen boxes
