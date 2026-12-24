@@ -68,3 +68,21 @@ test('keep the survey order and all visible discs as a phone turns',()=>{
     }
   }
 })
+
+test('a low sun on the first frame or after a lighting change keeps distant casters',async t=>{
+  const {Stream}=await source('src/stream.ts')
+  const camera=phone({center:[-73.990086,40.740681],zoom:17.802,bearing:-138,pitch:54,altitude:0})
+  const before={Worker:globalThis.Worker,window:globalThis.window}
+  t.after(()=>Object.assign(globalThis,before))
+  globalThis.window=globalThis
+  globalThis.Worker=class{postMessage(){}terminate(){}}
+  t.mock.method(globalThis,'fetch',()=>new Promise(()=>{}))
+  const renderer={quality:'auto',sceneLight:{sun:[0,0,1]}}
+  const stream=new Stream(renderer,city,'/',()=>{},e=>{throw e},'worker.js')
+  t.after(()=>stream.destroy())
+  for(const [altitude,wanted] of [[undefined,true],[9,true],[51,false],[19,true],[30,false]]){
+    camera.sunAltitude=altitude
+    stream.update(camera,false)
+    assert.equal(stream.models.some(([file])=>file.includes('high-line')),wanted,'sun '+altitude)
+  }
+})

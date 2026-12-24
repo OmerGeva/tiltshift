@@ -481,7 +481,7 @@ export class Stream {
     this.add({key,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
     return [key,other?'m/'+other:''];
   }
-  update(c:Camera,moving=false,destination?:Camera) {
+  update(c:Camera & {sunAltitude?:number},moving=false,destination?:Camera) {
     if(this.workerFault)return;
     this.version++;
     const now=performance.now();
@@ -501,8 +501,9 @@ export class Stream {
     this.cells=visibleCells(c,budget);
     this.wanted.clear();this.queue=[];
     // A low custom sun can throw a shadow beyond the two-height margin.
-    // Keep the square selection there, as for views with reflections.
-    const trim=small&&(this.renderer.sceneLight?.sun[2]??1)>=.5;
+    // Use the incoming view, never the renderer's previous light. Without
+    // that angle, keep the original square just as for reflected views.
+    const trim=small&&(c.sunAltitude??0)>=30;
     this.models=shownModels(c,trim).map(m=>this.model(m,c,small));
     this.overlays.clear();
     for(const cell of this.cells)this.request(cell,c);
