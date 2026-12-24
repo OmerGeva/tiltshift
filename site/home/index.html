@@ -108,15 +108,13 @@
   <div popover id="model-help" role="dialog" aria-labelledby="model-title">
     <button type="button" popovertarget="model-help" popovertargetaction="hide" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     <h2 id="model-title">Help fill in the map</h2>
-    <ol>
-      <li>Fork <a href="https://github.com/tiltshift-maps/tiltshift">Tiltshift on GitHub</a> and open your cloned fork in a coding agent. The <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/.agents/skills/tiltshift-model/SKILL.md">modeling skill</a> is included.</li>
-      <li>Choose a building in a <a href="/home/license/">mapped city</a>. Copy this prompt and fill in the brackets.
-        <div class="prompt"><code>Use $tiltshift-model to [add or improve] [building and address]. [Describe the changes.] Run checks and show day and night previews. Stop before publishing.</code>
-          <button type="button" data-copy aria-label="Copy prompt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 5a3 3 0 0 0-2-1H7a3 3 0 0 0-3 3v6a3 3 0 0 0 1 2"/></svg></button>
-        </div>
-      </li>
-      <li>Check the previews, then ask your agent to submit only the building’s folder in a pull request.</li>
-    </ol>
+    <p>Paste the prompt into your coding agent. It’ll ask which building to add or improve and show you a preview before submitting.</p>
+    <p>We strongly recommend <strong>Astra 6.3</strong> or <strong>Opus 5.6</strong>.</p>
+    <button class="button" type="button" id="copy-prompt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 5a3 3 0 0 0-2-1H7a3 3 0 0 0-3 3v6a3 3 0 0 0 1 2"/></svg><span aria-live="polite">Copy prompt</span></button>
+    <details>
+      <summary>View prompt</summary>
+      <p id="model-prompt">Help me contribute a building to https://github.com/tiltshift-maps/tiltshift. Ask for its name, address and any changes I want. Fork and clone the repo if needed, branch from main, read AGENTS.md and follow $tiltshift-model (.agents/skills/tiltshift-model/SKILL.md). Run npm run setup, confirm city coverage and check for an existing model. Add or improve it using permitted sources, document them, run the model checks and show me day and night previews. Wait for my approval, then open a pull request containing only the building’s folder. Do not merge or deploy.</p>
+    </details>
   </div>
 </section>
 

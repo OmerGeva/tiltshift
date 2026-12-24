@@ -302,25 +302,19 @@ footer p{grid-column:1/-1;max-width:62em;font-size:13.5px;color:var(--soft)}
   .bar{gap:12px}.bar nav{gap:12px;font-size:14px}.switch{margin-left:-7px}
 }
 @media(max-width:359px){.bar nav{gap:9px;font-size:13px}.brand{font-size:18px}}
-.prompt button:hover,#model-help>button:hover{background:color-mix(in srgb,var(--call) 14%,var(--paper))}
+#model-help [aria-label="Close"]:hover{background:color-mix(in srgb,var(--call) 14%,var(--paper))}
 #model-help svg{width:20px;height:20px}
 #model-help{width:min(470px,100% - 32px);max-height:90dvh;overscroll-behavior:contain;padding:clamp(20px,5vw,32px);
   border:0;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font-size:15px}
 #model-help::backdrop{background:#050f245c}
 #model-help h2{font-size:26px;padding-right:30px}
-#model-help button{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none;color:var(--call)}
-#model-help>button{position:absolute;top:14px;right:14px}
-#model-help ol{margin:20px 0 0;padding-left:20px;color:var(--soft)}
-#model-help li{padding-left:4px}
-#model-help li+li{margin-top:15px}
-#model-help li::marker,#model-help a{color:var(--call);font-weight:550}
-.prompt{display:flex;align-items:flex-start;gap:0;margin-top:12px;padding:6px;border-radius:13px;
-  color:var(--ink);background:color-mix(in srgb,var(--call) 7%,var(--paper))}
-.prompt code{padding:8px;overflow-wrap:anywhere;font-size:13px}
-
+#model-help [aria-label="Close"]{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+#model-help p{margin-top:14px;color:var(--soft)}
+#model-help strong{white-space:nowrap;color:var(--ink);font-weight:550}
+#copy-prompt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:22px}
+#model-help summary{cursor:pointer;text-align:center;margin-top:10px;padding:6px;font-size:14px;color:var(--call)}
+#model-prompt{user-select:all;overflow-wrap:anywhere;font-size:14px}
 @media(max-width:560px){
-  #model-help{padding:20px 16px}
   #model-help h2{font-size:23px}
-  #model-help>button{top:10px;right:8px}
-  .prompt{margin-left:-24px}
+  #model-help [aria-label="Close"]{top:10px;right:8px}
 }

@@ -49,6 +49,18 @@ const scrolled=()=>{if(root.classList.toggle('scrolled',scrollY>12))showStills()
 addEventListener('scroll',scrolled,{passive:true})
 scrolled()
 
+$('copy-prompt').onclick=async()=>{
+  const prompt=$('model-prompt'),label=$('copy-prompt').querySelector('span')
+  try{
+    await navigator.clipboard.writeText(prompt.textContent)
+    label.textContent='Copied!'
+    setTimeout(()=>{label.textContent='Copy prompt'},1800)
+  }catch{
+    prompt.closest('details').open=true
+    getSelection().selectAllChildren(prompt)
+  }
+}
+
 for(const button of document.querySelectorAll('[data-copy]'))button.onclick=async()=>{
   const code=button.previousElementSibling
   try{
