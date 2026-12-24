@@ -63,7 +63,9 @@ export function landmarkAnchor(c:Camera,point:Point,height:number) {
     width/2+(framing?.offset[0]??0),c.height/2+(framing?.offset[1]??0)]};
   const [east,north]=offset(lens,point,c.view,c.distance,height);
   const [sx,sy]=framing?.scale??[1,1];
-  const x=c.target[0]+east/sx,y=c.target[1]+north/sy,z=c.target[2]+height;
+  const x=c.target[0]+east/sx,y=c.target[1]+north/sy;
+  // The host supplies the target elevation in its own vertical frame.
+  const z=c.target[2]+height+(framing?.datum??0);
   const opticalZoom=c.view.zoom-Math.log2(1-height/(c.eye[2]-c.target[2]));
   const latitudeScale=sy*Math.cos(c.view.center[1]*rad);
   const base=focal*metresPerPixel(city.origin[1],0);

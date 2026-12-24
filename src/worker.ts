@@ -1,11 +1,14 @@
 import {narrow} from './tiles/clusters';
+import {shareCorners,shift,type Geometry} from './mesh';
 import { decodeModel, decodeTile, decodeOverview } from './decode';
 import {Kernel} from './wasm';
-import type { Mask, Vec3 } from './types';
-import {outside,type Relief} from './terrain';
+import type { Mask, Point, Vec3 } from './types';
+import {level,outside,type Relief} from './terrain';
 let terrain:Relief|undefined;
 let replaced=new Set<number>();
-interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3 }
+/** One lot of several in a scene. It has its own origin and ground level. */
+interface Site {at?:Point;level:number}
+interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3; site?:Site }
 
 /** BK03 or BP03, which decode.ts can't read. A model can be a BM03. */
 const packed=(data:ArrayBuffer)=>/^B[KP]03/.test(String.fromCharCode(...new Uint8Array(data.slice(0,4))));
@@ -33,7 +36,7 @@ async function load(url:string) {
 const parked:Work[]=[];
 self.onmessage=({data}:MessageEvent<Work>)=>void decode(data);
 async function decode(job:Work) {
-  const {id,data,masks,position,grid,ways,overview,code}=job;
+  const {id,data,masks,position,grid,ways,overview,code,site}=job;
   if(code){void load(code);return;}
   try {
     if(ways){
@@ -43,6 +46,14 @@ async function decode(job:Work) {
     }
     let raw=data;
     if (new Uint8Array(raw)[0]===31)raw=await gunzip(raw);
+    if(site){
+      const ground=level([{x:0,y:0,level:site.level}]);
+      const mesh=position?decodeModel(raw,position,ground):decodeTile(raw,undefined,ground);
+      narrow(mesh);
+      if(position)shareCorners(mesh);else shift(mesh,site.at!);
+      send(id,mesh);
+      return;
+    }
     let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
     if(!mesh&&!overview&&!position&&packed(raw)){
       // Damaged on the way, or more than the module can take. The plain copy
@@ -54,18 +65,22 @@ async function decode(job:Work) {
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);
     }
-    const transfer=[mesh.vertices,mesh.indices.buffer,...mesh.instances.map(a=>a.buffer)];
-    if(mesh.clusters)transfer.push(mesh.clusters.buffer);
-    if(mesh.field)transfer.push(mesh.field.values.buffer);
-    if(mesh.field?.owners)transfer.push(mesh.field.owners.buffer);
-    if(mesh.field?.spans)transfer.push(mesh.field.spans.buffer);
-    if(mesh.water)transfer.push(mesh.water.buffer);
-    if(mesh.wires)transfer.push(mesh.wires.buffer);
-    self.postMessage({id,mesh},{transfer});
+    if(position&&!overview)shareCorners(mesh);
+    send(id,mesh);
   } catch (error) {
     if(error===outside){
       if(!parked.length)self.postMessage({expand:true});
       parked.push(job);
     }else self.postMessage({id,error:String(error)});
   }
+}
+function send(id:number,mesh:Geometry) {
+  const transfer=[mesh.vertices,mesh.indices.buffer,...mesh.instances.map(a=>a.buffer)];
+  if(mesh.clusters)transfer.push(mesh.clusters.buffer);
+  if(mesh.field)transfer.push(mesh.field.values.buffer);
+  if(mesh.field?.owners)transfer.push(mesh.field.owners.buffer);
+  if(mesh.field?.spans)transfer.push(mesh.field.spans.buffer);
+  if(mesh.water)transfer.push(mesh.water.buffer);
+  if(mesh.wires)transfer.push(mesh.wires.buffer);
+  self.postMessage({id,mesh},{transfer});
 }

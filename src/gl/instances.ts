@@ -19,8 +19,9 @@ export const drawOrder=shapes.map((_,i)=>i).sort((a,b)=>pass(a)-pass(b));
 export class InstanceList {
   private data=new Float32Array(WIDTH*64);
   private buffer:WebGLBuffer;
+  private configured=false;
   count=0;
-  constructor(private gl:GL,readonly kind:number,readonly lod:number) {
+  constructor(private gl:GL,readonly kind:number,readonly lod:number,private vao:WebGLVertexArrayObject) {
     this.buffer=gl.createBuffer()!;
   }
   append(src:Float32Array<ArrayBuffer>,from:number,to:number){
@@ -36,8 +37,13 @@ export class InstanceList {
   }
   bind(upload:boolean){
     const gl=this.gl;
-    gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
+    gl.bindVertexArray(this.vao);
+    if(upload||!this.configured)gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
     if(upload)gl.bufferData(gl.ARRAY_BUFFER,this.data,gl.STREAM_DRAW,0,this.count*WIDTH);
+    // bufferData replaces the storage, not the buffer or the VAO's
+    // pointers. The camera and the shadow pass use the same layout.
+    if(this.configured)return;
+    this.configured=true;
     gl.enableVertexAttribArray(5);
     gl.vertexAttribPointer(5,4,gl.FLOAT,false,28,0);
     gl.vertexAttribDivisor(5,1);
@@ -53,10 +59,12 @@ export class Instances {
   private ordered:InstanceList[];
   private emit=(group:number,data:Float32Array<ArrayBuffer>,from:number,to:number)=>this.groups[group].append(data,from,to);
   private picker:Picker;
-  constructor(gl:GL,quality:Quality){
+  constructor(gl:GL,quality:Quality,objects:Batch[][],glow:WebGLVertexArrayObject){
     const high=quality==='high';
     this.picker=new Picker({threshold:crownPixels(quality),tiny:tinyPixels(quality),shadow:high?42:16});
-    this.groups=shapes.map(([kind,lod])=>new InstanceList(gl,kind,lod));
+    // Street lights draw their halos with the same buffer as the pole.
+    // Only free-standing lights (kind 7) need a separate vertex array.
+    this.groups=shapes.map(([kind,lod])=>new InstanceList(gl,kind,lod,kind===7?glow:objects[lod][kind].vao));
     this.ordered=drawOrder.map(i=>this.groups[i]);
   }
   /** Extra planes bound the part of the view that anyone will look at. */

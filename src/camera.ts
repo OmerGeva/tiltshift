@@ -9,7 +9,11 @@ export const spin = (angle: number) => ((angle + 180) % 360 + 360) % 360 - 180;
 export const ease = (t: number) => t*t*(3-2*t);
 export const dot = (a: Vec3, b: Vec3) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 /** A host map can supply its own lens, padding and local mercator scale. */
-export interface Framing {focal:number; offset:Point; scale:Point}
+export interface Framing {
+  focal:number; offset:Point; scale:Point;
+  /** Host elevation in metres at the zero of a standalone lot. */
+  datum?:number;
+}
 const groundScale=(city:CityManifest)=>40075016.68558*Math.cos(city.origin[1]*rad)/512;
 /** MapLibre's scale at this latitude, relative to the city's own frame. */
 export function mercator(city:CityManifest,latitude:number):Point {
@@ -58,6 +62,8 @@ export function interpolate(a: View, b: View, t: number, arc = 0): View {
 
 /** World axes are east, north, up. Screen dimensions here are CSS pixels. */
 export class Camera {
+  /** Sun angle for the shadow bounds of this view, in degrees. */
+  sunAltitude?:number;
   readonly target: Vec3;
   readonly right: Vec3;
   readonly up: Vec3;

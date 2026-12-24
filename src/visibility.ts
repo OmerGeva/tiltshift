@@ -124,6 +124,14 @@ export function hit(g:HeightField,eye:Vec3,end:Vec3,tolerance=.5,offset?:Vec3,ce
   return Infinity;
 }
 
+/** Whether a roof covers this point. A ray that comes almost straight down
+ * can step past the few samples it crosses, so test the one above it. */
+export function covered(g:HeightField,x:number,y:number,z:number,offset?:Vec3):boolean {
+  if(offset){x-=offset[0];y-=offset[1];z-=offset[2];}
+  const u=Math.floor((x-g.x)/g.step),v=Math.floor((y-g.y)/g.step);
+  return u>=0&&u<g.width&&v>=0&&v<g.height&&g.values[u+v*g.width]*.1>z+1&&!g.cover?.replaced(x,y);
+}
+
 export function inside(x:number,y:number, ring: Point[]) {
   let result=false;
   for (let i=0,j=ring.length-1; i<ring.length; j=i++) {

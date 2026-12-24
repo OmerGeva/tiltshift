@@ -6,8 +6,10 @@ import {windows} from './height-parts.mjs';
 import {prepareDelivery} from './delivery.mjs';
 import {mapNotices} from './notices.mjs';
 import {checkInstalled} from './installed.mjs';
+import {checkCities,worldCities} from '../site/ui/world-cities.js';
 
 await checkInstalled();
+checkCities(worldCities,JSON.parse(await readFile('tiles/catalog.json','utf8').catch(()=>'{"cities":[]}')).cities.map(c=>c.id));
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
 await mkdir('dist',{recursive:true});
@@ -45,7 +47,7 @@ export const ground=${JSON.stringify(await driveGround())};`);
 // Deliver the first map in the HTML response. Both 3D imports stay lazy.
 // esbuild escapes script-closing tags, including ones in survey labels.
 const replay=await build({...common,entryPoints:['dist/replay.js'],write:false,format:'esm',
-  external:['tiltshift','maplibre-gl'],supported:{'inline-script':true}});
+  external:['@tiltshift-maps/sdk','maplibre-gl'],supported:{'inline-script':true}});
 const html=await readFile('site/navigation.html','utf8');
 const tag='<script type="module" src="./replay.js"></script>';
 if(!html.includes(tag))throw Error('Missing navigation entry');
@@ -59,11 +61,10 @@ await writeFile('dist/maplibre-license.txt',await mapNotices());
 // The downloadable examples carry their own code and notices. A file://
 // document needs an absolute URL for the same tile release as this build.
 const pin=JSON.parse(await readFile('tiles.json','utf8'));
-const {name,version}=JSON.parse(await readFile('package.json','utf8'));
 const license=(await Promise.all(['LICENSE','NOTICE.md'].map(file=>readFile(file,'utf8')))).join('\n');
 // Fill the code samples before fragment navigation. Inserting a long URL
 // after layout would move the selected topic on narrow screens.
-const release={tiles:new URL('p/'+pin.id+'/',pin.url).href,package:name+'-'+version+'.tgz'};
+const release={tiles:new URL('p/'+pin.id+'/',pin.url).href};
 await writeFile('dist/home/sdk/release.js','export const release='+JSON.stringify(release)+';\n');
 await writeFile('dist/home/sdk/license.txt',license);
 await cp('vendor/maplibre-webgpu/bundle','dist/maplibre-webgpu',{recursive:true});
@@ -71,7 +72,8 @@ await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
 // The WebGPU build bundles the same packages under the same license texts.
 await writeFile('dist/maplibre-webgpu/LICENSE.txt',await mapNotices('vendor/maplibre-webgpu/LICENSE.txt'));
 const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
-  define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
+  // A trial land cover server, such as a local hosting/cover.
+  define:{__TERRAIN__:JSON.stringify(await windows()),__COVER__:JSON.stringify(process.env.TILTSHIFT_COVER||true)},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
 const css=await readFile('site/explore.css','utf8');
 const page=await readFile('site/map.html','utf8');
 const sheet='<link rel="stylesheet" href="/explore.css">';

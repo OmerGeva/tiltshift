@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:04.580
+Suppose a million people open
+this exact view of New York.
+
+00:00:04.940 --> 00:00:07.480
+In our test,
+the browser asked the tile host
+
+00:00:07.480 --> 00:00:09.340
+for twenty-seven files.
+
+00:00:09.880 --> 00:00:11.960
+We build them ahead of time.
+
+00:00:11.960 --> 00:00:14.300
+A new version gets a new address.
+
+00:00:15.010 --> 00:00:18.550
+That makes each old address
+safe to cache for a year.
+
+00:00:19.720 --> 00:00:22.150
+On a miss, a nearby Cloudflare server
+
+00:00:22.150 --> 00:00:24.490
+fetches the file from storage.
+
+00:00:24.710 --> 00:00:27.120
+It can serve the next person directly.
+
+00:00:27.120 --> 00:00:29.300
+Your browser can do even better.
+
+00:00:29.380 --> 00:00:33.070
+Our median file took about twenty-five
+milliseconds from the edge.
+
+00:00:33.070 --> 00:00:34.800
+Under one from the browser.
+
+00:00:34.880 --> 00:00:37.110
+Popular views reuse files.
+
+00:00:37.110 --> 00:00:40.510
+Explore new streets,
+and more requests reach storage.
+
+00:00:40.590 --> 00:00:42.560
+A million opens like this would mean
+
+00:00:42.560 --> 00:00:45.210
+twenty-seven million file requests.
+
+00:00:45.290 --> 00:00:47.140
+If nine in ten hit a cache,
+
+00:00:47.140 --> 00:00:49.680
+fewer than three million reach storage.
+
+00:00:49.760 --> 00:00:53.270
+That’s about a dollar in reads,
+before free allowances.
+
+00:00:53.270 --> 00:00:54.810
+Egress is free.
+
+00:00:54.890 --> 00:00:57.620
+Mapbox bills for a complete map service.
+
+00:00:57.620 --> 00:00:59.890
+We still pay to build and run ours.

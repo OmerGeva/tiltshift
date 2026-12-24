@@ -28,15 +28,17 @@ npm start
 
 Open [the playground](http://localhost:4827/#code). Choose **Include setup** to copy the full JavaScript, or **Download HTML** for a complete, editable map. The downloaded file needs internet access for city data. Its WebGL renderer and TypeScript decoder run without a local server.
 
-The [interactive reference](http://localhost:4827/home/sdk/) has searchable topics, defaults and copy buttons. This guide covers the main `tiltshift` entry. The smaller `tiltshift/scene` entry uses its own camera and does not expose these MapLibre bindings.
+The [interactive reference](http://localhost:4827/home/sdk/) has searchable topics, defaults and copy buttons. This guide covers the main `@tiltshift-maps/sdk` entry. The smaller `@tiltshift-maps/sdk/scene` entry uses its own camera and does not expose these MapLibre bindings.
 
 ## Install the package
 
-In the prepared checkout, run `npm pack`. This builds the SDK, emits its TypeScript declarations and writes a tarball. In your app, install that file and the MapLibre version used by the examples. Adjust the relative path and filename to match the output.
+Install the SDK. npm 7 and later also installs MapLibre GL JS, or keeps the compatible version your app already has.
 
 ```sh
-npm install ../tiltshift/tiltshift-0.1.0.tgz maplibre-gl@6.23.0
+npm install @tiltshift-maps/sdk
 ```
+
+To try a change to the SDK itself, run `npm pack` in a prepared checkout and install the tarball it writes instead.
 
 If you want to check the installation first, [run one HTML file](#test-the-install-without-a-bundler). In a bundled app, add a container with a real height. Supply its ID without a leading `#`, or pass the element itself.
 
@@ -44,16 +46,17 @@ If you want to check the installation first, [run one HTML file](#test-the-insta
 <div id="map" style="height: 480px"></div>
 ```
 
-Use the following code in a browser module. The CSS import assumes a bundler. [Serve the tiles](#serve-the-tiles) before opening the page.
+Use the following code in a browser module. The CSS and JSON imports assume a bundler. `tiles.json` names the hosted city data that this version was built with. To use your own copy, [serve the tiles](#serve-the-tiles).
 
 ```js
-import { createMap } from 'tiltshift'
+import { createMap } from '@tiltshift-maps/sdk'
+import release from '@tiltshift-maps/sdk/tiles.json'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 const map = await createMap({
   container: 'map',
   place: 'flatiron',
-  tiles: '/tiles/',
+  tiles: `${release.url}p/${release.id}/`,
   world: false,
   labels: false,
   onError: error => console.error(error)
@@ -66,11 +69,20 @@ const stop = city.inspectBuildings()
 
 The returned `map` is a MapLibre map. Use it for controls, events and native layers. The examples below use `city` for the 3D layer. Coordinates always use `[longitude, latitude]`. Screen points use `[x, y]` in CSS pixels from the top left. Heights are metres above local ground.
 
-**Bundling.** If your bundler leaves MapLibre’s worker URL relative to an emitted chunk, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `node_modules/maplibre-gl/dist/` beside that chunk. To serve the worker at another path, import `setWorkerUrl` from `maplibre-gl` and call `setWorkerUrl('/assets/maplibre-gl-worker.mjs')` before `createMap`.
+**Bundling.** Vite leaves MapLibre’s worker out of a production build, so the city draws but the map never finishes loading. Add this before `createMap`.
+
+```js
+import { setWorkerUrl } from 'maplibre-gl'
+import worker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+setWorkerUrl(worker)
+```
+
+If another bundler leaves MapLibre’s worker URL relative to an emitted chunk, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `node_modules/maplibre-gl/dist/` beside that chunk. To serve the worker at another path, import `setWorkerUrl` from `maplibre-gl` and call `setWorkerUrl('/assets/maplibre-gl-worker.mjs')` before `createMap`.
 
 ### Test the install without a bundler
 
-In a new app directory, install the tarball and MapLibre as shown above. Copy `tiles.json` from the Tiltshift checkout next to your app’s `node_modules` directory. This small file identifies the online tile release. You can skip copying the city data itself.
+In a new app directory, install the SDK as shown above. The city data loads online.
 
 Save this as `index.html` in that directory.
 
@@ -86,14 +98,14 @@ Save this as `index.html` in that directory.
 <script type="importmap">
 {
   "imports": {
-    "tiltshift": "./node_modules/tiltshift/dist/map.js",
+    "@tiltshift-maps/sdk": "./node_modules/@tiltshift-maps/sdk/dist/map.js",
     "maplibre-gl": "./node_modules/maplibre-gl/dist/maplibre-gl.mjs"
   }
 }
 </script>
 <script type="module">
-  import { createMap } from 'tiltshift'
-  const release = await fetch('./tiles.json').then(response => response.json())
+  import { createMap } from '@tiltshift-maps/sdk'
+  const release = await fetch('./node_modules/@tiltshift-maps/sdk/tiles.json').then(response => response.json())
   const map = await createMap({
     container: 'map',
     place: 'flatiron',
@@ -111,7 +123,7 @@ Serve the app on localhost. For example, if Python 3 is installed, run `python3 
 
 ## US land cover
 
-Pass `landCover: true` to `createMap` to use Tiltshift’s public US web tiles. No API key is needed. Omit the option or pass `false` to skip the layer. A string selects your own copy of the release. The hosted explorer enables it by default. Its `?local` mode disables both the external world map and the land color layer.
+Pass `landCover: true` to `createMap` to use Tiltshift’s public worldwide tiles. No API key is needed. Omit the option or pass `false` to skip the layer. A string selects your own copy of the release. The hosted explorer enables it by default. Its `?local` mode disables both the external world map and the land color layer.
 
 ```js
 const map = await createMap({
@@ -128,26 +140,52 @@ The stock style draws color beneath roads and water. In 3D cities, a projected t
 
 [ESA WorldCover](https://doi.org/10.5281/zenodo.7254221) shows land cover in 2021. The [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) allows commercial use. Keep the [attribution, license and change notice](../../NOTICE.md#us-land-cover) visible through a map credit. If you disable the normal attribution control, add `map.tiltshift.landCoverAttribution` to your own credits along with any other required sources.
 
-The [release directory](https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/index.json) is independent of the 3D catalog. The 1024-pixel indexed PNG files use XYZ coordinates and zooms 4–12. Overzoom the last level. `index.json` lists populated tiles in `rows[z][y]` as inclusive pairs of x coordinates. Skip absent rows and gaps between pairs. `cities.json` lists the two image sizes and geographic transform for each supported 3D survey.
+The [tile index](https://cover.tiltshiftmaps.com/index.json) is independent of the 3D catalog. The 1024-pixel indexed PNG files use XYZ coordinates and zooms 4–12. Overzoom the last level. The hosted `index.json` is version 2. Its `grid` marks the 3° source files that hold land, one hexadecimal digit for every four files from west to east, starting in the north. Version 1, used by self-hosted US builds, lists populated tiles in `rows[z][y]` as inclusive pairs of x coordinates. `cities.json` lists the two image sizes and geographic transform for each supported 3D survey.
 
-To host a copy, [build the web assets](../sources.md#us-land-cover) and serve the resulting `tiles/` directory under a versioned URL, including `credits.txt`, `index.json`, `cities.json` and `cities/`. Allow cross-origin GET requests if the tile server has a different origin. The client fetches just the visible national tiles or a matching city image. The raw source files stay off the web server.
+The hosted tiles come from a [Worker](../integration/land-cover.md) that draws each place on demand. To host a copy of the US tiles, [build the web assets](../sources.md#us-land-cover) and serve the resulting `tiles/` directory under a versioned URL, including `credits.txt`, `index.json`, `cities.json` and `cities/`. Allow cross-origin GET requests if the tile server has a different origin. The client fetches just the visible national tiles or a matching city image. The raw source files stay off the web server.
 
 ## Use an existing MapLibre map
 
 When your map already owns its style, add a `TiltshiftLayer` directly. Use that instance for all calls in this guide.
 
 ```js
-import { TiltshiftLayer } from 'tiltshift'
+import { AttributionControl } from 'maplibre-gl'
+import { TiltshiftLayer } from '@tiltshift-maps/sdk'
 
 if (!map.isStyleLoaded()) await map.once('idle')
 const city = new TiltshiftLayer({ tiles: '/tiles/' })
 map.addLayer(city)
+map.addControl(new AttributionControl({ customAttribution: city.dataAttribution }))
 await city.ready
 city.show('flatiron', { duration: 0 })
 const stop = city.inspectBuildings()
 ```
 
+The control shows the credit that the city data requires. Create the map with `attributionControl: false` so that it has just this one.
+
 To keep your own labels above the city, pass their first layer ID as the second argument to `addLayer`. For an app that replaces the entire style, add the city again and recreate your handles after the new style loads. To remove only the city, call `map.removeLayer(city.id)`.
+
+### Place a standalone lot on terrain
+
+On a WebGL 2 map with a MapLibre `raster-dem` source, a [standalone lot](../../.agents/skills/tiltshift-model/references/lot.md) takes its elevation from the model's anchor. Panning uphill changes the camera's elevation while the building stays put. The SDK follows the host's terrain exaggeration and updates when higher resolution tiles arrive. Lots near each other share a scene, and each stands at its own elevation.
+
+```js
+import { createMap, lotRegion } from '@tiltshift-maps/sdk'
+
+const lot = await fetch('/lot.json').then(r => r.json())
+const map = await createMap({
+  container: 'map', renderer: 'webgl2', centerClampedToGround: true,
+  catalog: { version: 1, cities: [lotRegion(lot, '/tiles/')] },
+  center: lot.place.center, zoom: lot.place.zoom, pitch: lot.place.pitch
+})
+map.addSource('ground', {
+  type: 'raster-dem', encoding: 'mapbox', tileSize: 512,
+  tiles: [location.origin + '/dem/{z}/{x}/{y}.png']
+})
+map.setTerrain({ source: 'ground' })
+```
+
+Supply your own elevation tiles and match the source settings to their format. The building and its paving stay rigid. On a steep site, model the foundation to meet the slope. City packs keep their own relief.
 
 ## Pick and highlight buildings
 
@@ -337,13 +375,9 @@ For a normal MapLibre pin, `const detach = city.anchor(marker, {altitude: 95})` 
 
 ## Serve the tiles
 
-Use a server that exposes the full `tiles/` folder, including `catalog.json`, the city directories and their binary files. The same files are available at the hosted root printed by this command in the checkout.
+Use a server that exposes the full `tiles/` folder, including `catalog.json`, the city directories and their binary files. The same files are available at the hosted root that the package's `tiles.json` names, `url` + `p/` + `id` + `/`. A release never changes, so that address keeps working after an update.
 
-```sh
-node -p "'https://tiles.tiltshiftmaps.com/p/' + require('./tiles.json').id + '/'"
-```
-
-Pass that URL as `tiles`. For your own host, permit cross-origin reads if the origin differs from the app. Keep [data credits and licenses](../../NOTICE.md) with your distribution. Detailed coverage currently includes New York, Boston and San Francisco. By default the world basemap also requests external data. `world: false` uses the included overview and city packs.
+Pass the URL as `tiles`. For your own host, permit cross-origin reads if the origin differs from the app. Keep [data credits and licenses](../../NOTICE.md) with your distribution. `createMap` adds a link to them. If you pass `attributionControl: false`, show `map.tiltshift.dataAttribution` yourself. Detailed coverage currently includes New York, Boston and San Francisco. By default the world basemap also requests external data. `world: false` uses the included overview and city packs.
 
 The decoder uses a blob worker by default. If required by your content security policy, copy `dist/worker.js` to your origin and pass its path as `workerURL`. MapLibre has a separate worker. Serve `dist/mesh.bin` beside the emitted SDK module for optional WebAssembly acceleration. A strict policy may require `'wasm-unsafe-eval'` for that decoder. The TypeScript fallback runs without it.
 

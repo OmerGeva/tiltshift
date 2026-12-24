@@ -3,7 +3,7 @@
 At city scale, use districts and large parks to orient the reader. As the camera moves closer, major streets, stations and distinctive landmarks take the lead. Most custom buildings stay unnamed until the viewer is near them. A model remains visible when its caption is hidden.
 
 ```js
-import { createMap } from 'tiltshift'
+import { createMap } from '@tiltshift-maps/sdk'
 
 const labelOptions = {
   priorities: { park: 1.3, landmark: 0.7 },
@@ -16,7 +16,7 @@ map.tiltshift.setLabels(false)
 map.tiltshift.setLabels(true) // Keeps the policy.
 ```
 
-Use the same options with `tiltshift/instant`, `TiltshiftLayer` or `TiltshiftMap` from `tiltshift/scene`. Changes to the preview's `setLabelOptions` carry over to the host map. Calling `setLabelOptions(options)` replaces the policy. Omit the argument to restore defaults. This controls Tiltshift's 3D captions. The stock map draws world names above the blended ground and reserves space for the city captions in MapLibre's collision layout. A custom style retains its own symbol layers and placement rules.
+Use the same options with `@tiltshift-maps/sdk/instant`, `TiltshiftLayer` or `TiltshiftMap` from `@tiltshift-maps/sdk/scene`. Changes to the preview's `setLabelOptions` carry over to the host map. Calling `setLabelOptions(options)` replaces the policy. Omit the argument to restore defaults. This controls Tiltshift's 3D captions. The stock map draws world names above the blended ground and reserves space for the city captions in MapLibre's collision layout. A custom style retains its own symbol layers and placement rules.
 
 ## Leave room for a sheet
 
@@ -47,6 +47,7 @@ The [explorer](../../site/explore.js) measures controls and attribution with [on
 - `priorities` accepts `district`, `park`, `transit`, `landmark`, `majorRoad` and `street`. Values range from 0 (hide) through 1 (default) to 2 (favor). The explicit destination and navigation instructions take priority.
 - `preferredLandmarks` promotes model IDs. Keep this list short. The default hierarchy uses the model group and the first nine order values in a city's catalog to identify featured models. Ordinary buildings start fading in around apparent zoom 15.35. The camera's angle and distance to each building matter.
 - `places` accepts extra area anchors such as `{ kind: 'district', name: 'Midtown', center: [-73.98365, 40.75849] }`. Give a large park multiple anchors with the same name and `kind: 'park'`. Only one is shown. The explorer's [hand-placed names](../../site/ui/places.js) use the project's own New York and Boston maps. They describe text positions only.
+- `kind: 'station'` marks a subway or light rail stop with a dot. Give `colors` to draw one dot for each line, such as `['#d82233','#0062cf']`. The dot is blue without them. Stops start to appear around zoom 16, belong to the `transit` category and take only part of the space, so a dense network does not crowd out the streets. A stop within 150 m of a modeled station leaves the name to the model. Stops are hidden during navigation. The explorer loads [its stops](../../site/ui/stations.json) after the first view. The city packs don't include them, so an app supplies its own list. Around the detailed cities, the world map names subway stops from OpenStreetMap, with a blue dot since its tiles don't tell the lines.
 - `destination` accepts a model ID or `{ name, center }` with coordinates in longitude, latitude order. A name can still be hidden when offscreen, obstructed or too large for the available space.
 
 ## Navigation

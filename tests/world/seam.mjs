@@ -58,8 +58,9 @@ await session(async(browser,origin,family)=>{
   if(webgpu)assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu');
   const symbols=await page.evaluate(()=>map.getStyle().layers.filter(l=>l.type==='symbol'&&l['source-layer']));
   const poi=symbols.filter(l=>l['source-layer']==='poi');
-  assert.deepEqual(poi.map(l=>l.id),['bk-park-names']);
+  assert.deepEqual(poi.map(l=>l.id),['bk-park-names','bk-station-names']);
   assert.deepEqual(poi[0].filter[1],['all',['has','name'],['in',['get','class'],['literal',['park','national_park','nature_reserve']]]]);
+  assert.deepEqual(poi[1].filter[1],['all',['has','name'],['==',['get','subclass'],'subway']]);
   for(const layer of symbols){
     if(layer.id==='bk-waters')assert.equal(layer.filter,undefined);
     else assert.deepEqual(layer.filter.at(-1),['<=',['distance-from-camera'],1.4],layer.id);
@@ -124,7 +125,7 @@ await session(async(browser,origin,family)=>{
   await page.goto(origin+'/world.html?view=-73.974,40.767,14.5,70,29');
   await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles&&map.loaded());
   const visibility=await page.evaluate(async()=>{
-    const read=()=>['bk-street-names','bk-park-names','bk-waters'].map(id=>map.getLayoutProperty(id,'visibility')??'visible');
+    const read=()=>['bk-street-names','bk-park-names','bk-station-names','bk-waters'].map(id=>map.getLayoutProperty(id,'visibility')??'visible');
     await map.tiltshift.whenIdle();
     const initial=read();
     map.tiltshift.setLabels(false);
@@ -135,8 +136,8 @@ await session(async(browser,origin,family)=>{
     await new Promise(resolve=>{map.once('idle',resolve);map.triggerRepaint();});
     return [initial,off,on,read()];
   });
-  const city=['none','none','visible'];
-  assert.deepEqual(visibility,[city,['none','none','none'],city,['visible','visible','visible']]);
+  const city=['none','none','none','visible'];
+  assert.deepEqual(visibility,[city,['none','none','none','none'],city,['visible','visible','visible','visible']]);
   assert.deepEqual(errors,[]);
   await page.close();
 });

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/guggenheim",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry for the Fifth Avenue museum. Local grid rotated -29 degrees from footprint edges. Roof tiers approximated from city faces shifted down 6 m to align the annex with the 41.6 m footprint height, correcting small horizontal offsets at the lot edges. Spiral pitch, reveal depth, canopy and monitor profiles, glazing, ribs, service volumes, panel joints and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 741520, BIN 1046946",
+      "use": "Position, street alignment, frontage, footprint and 136.46 ft roof datum.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1015000001",
+      "use": "Guggenheim ownership, single building and ten stories. Lot address 1070 5 Avenue.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 741520 via full-detail tile 3/5_9 building 49",
+      "use": "Roof tier extents, drum and skylight centers, relative heights and replacement anchor from the packed survey.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://manchesterhistory.net/architecture/1940/guggenheimA.jpg",
+      "terms": "reference-only",
+      "use": "Street view of the monitor, projecting band, recessed entry and four annex window slots."
+    },
+    {
+      "kind": "reference",
+      "url": "https://d3sux4fmh2nu8u.cloudfront.net/Pictures/1024x536/6/4/4/1851644_guggenheimnyemsealcolorsealafter24years2017_209381.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view of spiral shadow gaps, dark roof lip and stone panel joints."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ediltecnico.it/wp-content/uploads/2021/03/The-20th-Century-Architecture-of-Frank-Lloyd-Wright-2019.pdf#page=123",
+      "terms": "reference-only",
+      "use": "Component arrangement and ten-story annex behind the monitor on East 89th Street."
+    }
+  ]
+}

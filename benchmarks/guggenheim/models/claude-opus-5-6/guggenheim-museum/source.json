@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/guggenheim-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model on the NYC footprint frame. Measured: site, 28.9 degree street alignment, stepped plan, rotunda and monitor centres and widest radii, twelve-sided skylight, annex plan, and roof, terrace and skylight heights. Packed CityGML tiers sit about 6 m above the 2017 footprint roof attribute and USGS lidar because of a low ground datum, so heights follow the lidar: annex parapet 41.5 m, rotunda roof 23.4 m, skylight peak 30.9 m, monitor crown about 14 m and front terrace 8.6 m above Fifth Avenue. Estimates judged by eye: heights and taper of the four spiral bands, soffit height, parapet heights, recessed ground floor, entrance, columns, planters, monitor windows and fascia pattern, annex joint grid and window positions, colors and night lighting. The hidden east and south annex faces repeat the same stone grid. Facade lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1046946, DOITT 741520",
+      "use": "Position, street alignment, stepped footprint, replacement mask and 136.46 ft annex roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 741520, new-york/3/5_9/49",
+      "use": "Roof tier outlines, rotunda and monitor centres, twelve-sided skylight and relative tier heights",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 65 m of 40.78298, -73.95896",
+      "use": "Roof, terrace, skylight and annex heights above class 2 ground",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1015000001",
+      "use": "Museum lot, 1959 construction year and ten annex floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Solomon_R._Guggenheim_Museum_(48059131351).jpg",
+      "use": "Visual check of the four stacked bands, dark recesses, curved corner wall, 88th Street block and pale concrete. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Guggenheim_Museum_(55489982456).jpg",
+      "use": "Visual check of the uptown side, square monitor terrace, dark crown, limestone annex grid and its windows. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Sep_2022_145.jpg",
+      "use": "Visual check of monitor windows with half-circle mullions, terrace and crown fascia. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:5_Av_Sep_2022_137.jpg",
+      "use": "Visual check of the recessed entrance, soffit lights, piers and curved planters. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Solomon_R._Guggenheim_Museum",
+      "use": "Facts only. Twelve-part skylight, ten-story annex of 32 by 135 ft, limestone cladding, monitor arrangement and entrance position."
+    }
+  ]
+}

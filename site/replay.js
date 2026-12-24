@@ -17,8 +17,9 @@ function colors(){
   document.body.classList.toggle('night',night)
   $('light').setAttribute('d',night?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.4 1.4m13.2 13.2L20 20M4 20l1.4-1.4M18.6 5.4 20 4':moon)
   const back=new URLSearchParams(p.get('back')||'city=new-york&place=flatiron')
-  if(night)back.set('theme','night')
-  else back.delete('theme')
+  back.delete('theme')
+  if(night)back.delete('light')
+  else back.set('light','')
   document.querySelector('.back').href='/map?'+back
 }
 colors()
@@ -96,7 +97,7 @@ if(!film){
   window.addEventListener('resize',sketch)
 }
 async function start(){
-  const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('tiltshift'),import('maplibre-gl')])
+  const [{createMap,RouteFollower},{Marker}]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl')])
   const before=junction-position>1
   const map=window.map=await createMap({container:'map',renderer:p.get('renderer')||undefined,tiles:'/tiles/',quality:film?'high':'auto',
     theme:night?'night':'day',labels:!film,labelOptions:film?undefined:guidance(before),world:film||p.has('local')?false:undefined,interactive:!film,

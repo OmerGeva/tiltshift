@@ -1,7 +1,8 @@
+import {ElevatedRoute} from './camera/elevated';
 import {Ripples} from './gl/ripples';
 import {Ambient} from './camera/ambient';
 import {compactView,sceneScale} from './quality';
-import {cityCover,coverCredit,coverRoot} from './cover';
+import {cityCover,coverCredit,coverRoot,dataCredit} from './cover';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
 import {GroundOverlays,range,type PolylineOptions,type Polyline,type AreaOptions,type Area,type Path,type Boundary} from './overlays/ground';
@@ -10,10 +11,11 @@ import type {MarkerStyle} from './gl/pointer/pose';
 import {navigationMesh,type NavigationModel} from './gl/pointer/vehicle';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
-import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
+import {crowd,gather,type Member,type Site} from './neighbors';
+import {compact,lotsNear,loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer} from './gl/renderer';
-import type {Batch,Compositor,Engine,PositionModel} from './gl/scene';
+import type {Batch,Compositor,Engine,HostDepth,PositionModel} from './gl/scene';
 import type {HostFrame,Kit,Composite as WebGPUComposite,Pointer as WebGPUPointer,Renderer as WebGPURenderer} from './gpu';
 import {Labels} from './labels';
 import {Card,type Popover,type PopoverOptions,type PopoverTarget} from './overlays/popover';
@@ -50,13 +52,21 @@ export interface PositionBinding {
 type GL=WebGL2RenderingContext;
 type Loaded=Awaited<ReturnType<typeof loadRegion>>;
 
-function camera(map:Host,city:Loaded['city'],view:View) {
+// A standalone lot has one rigid model. MapLibre measures elevation from
+// sea level, while the lot's geometry starts at its surveyed anchor.
+function lotGround(map:Host,region:Region|undefined,ll:LngLat) {
+  if(region?.replace?.length&&!region.terrain&&map.getTerrain())return map.queryTerrainElevation(ll)??undefined;
+}
+
+function camera(map:Host,city:Loaded['city'],view:View,datum?:number) {
+  const level=city.grounds?groundAt(city.relief,...toLocal(city,view.center)):0;
+  if(datum||level)view={...view,altitude:view.altitude-(datum??0)-level};
   const canvas=map.getCanvas();
   const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
   const {left=0,right=0,top=0,bottom=0}=map.getPadding();
   return new Camera(city,view,width,height,undefined,undefined,{
     focal:height*.5/Math.tan(map.getVerticalFieldOfView()*rad*.5),
-    offset:[(left-right)/2,(top-bottom)/2],scale:mercator(city,view.center[1])
+    offset:[(left-right)/2,(top-bottom)/2],scale:mercator(city,view.center[1]),datum
   });
 }
 
@@ -87,6 +97,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   private buildings=new BuildingPaint(()=>this.invalidate());
   private draped?:{ids:string[];before?:string};
   private anchors?:Anchors;
+  private elevated=new Set<ElevatedRoute>();
   private streets=new StreetClearance();
   private pointer?:{marker:Marker;style:MarkerStyle;model?:PositionModel;binding:AnchorOptions;
     follow?:RouteFollower;limit:number;widening?:boolean;remove:()=>void};
@@ -132,6 +143,27 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.worldGround=state;
     this.invalidate();
   }
+  /** The lots in the scene. The first one lends its frame to the others. */
+  private sites:Site[]=[];
+  /** A scene for more lots, or fewer. It replaces this one when complete. */
+  private next?:{regions:Region[];request:AbortController;members?:Member[];stream?:Stream};
+  private manifests=new Map<Region,Promise<Omit<Member,'region'|'level'>|undefined>>();
+  private lone=new Set<Region>();
+  private looked=0;
+  private again?:number;
+  private focus?:Region;
+  /** @internal */
+  get lots():readonly Region[]{return this.sites.map(s=>s.region);}
+  /** @internal Let nearby buildings of the world map stand in front of these
+   * lots. Only once the map has left out the building that a lot replaces,
+   * or that one would hide the model. */
+  setWorldDepth(ready:(region:Region)=>boolean){
+    if(this.sites.every(s=>s.among===ready(s.region)))return;
+    this.arrange(this.sites.map(s=>({...s,among:ready(s.region)})));
+    this.map?.triggerRepaint();
+  }
+  private arrange(sites:Site[]){this.sites=sites;this.placed=false;}
+  private placed=false;
   private asleep=false;
   private waiters=new Set<{resolve:(s:Stats)=>void;reject:(e:Error)=>void}>();
 
@@ -153,7 +185,11 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
   }
   get catalog(){return this.directory;}
-  get city(){return this.stream?.city.id;}
+  get city(){return this.stream&&(this.focus?.id??this.stream.city.id);}
+  /** Everything that contributes to the current scene, for its credits. */
+  get regions():readonly Region[]{return !this.stream||!this.region?[]:this.sites.length?this.lots:[this.region];}
+  /** Show this HTML credit if you manage your own attribution control or map. */
+  readonly dataAttribution=dataCredit;
   /** Include this HTML credit if you manage your own attribution control. */
   get landCoverAttribution(){return this.landRoot&&coverCredit(this.landRoot);}
   /** The graphics API of the host map, once the layer is on it. */
@@ -170,7 +206,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   getStats():Stats{
     const s=this.stream;
-    return {city:s?.city.id??'',frames:this.frames,activeTiles:this.visible.length,groundTiles:s?.groundTiles??0,
+    return {city:this.city??'',frames:this.frames,activeTiles:this.visible.length,groundTiles:s?.groundTiles??0,
       overview:s?.overview??false,refining:s?.refining??0,triangles:this.triangles,drawCalls:this.calls,
       ...traffic(s),pending:s?.pending??+(!!this.request||!!this.data||!this.directory),
       errors:this.errors,renderScale:this.scale};
@@ -190,8 +226,13 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.water?.stop();
     this.changed=true;this.invalidate();
   };
+  // A DEM can arrive or refine while the camera is stationary.
+  private terrainData=(e:{sourceId:string})=>{
+    if(this.region?.replace&&e.sourceId===this.map?.getTerrain()?.source)this.move();
+  };
   private finish=()=>{this.destination=undefined;this.move();};
   private retry=()=>{
+    this.lone.clear();
     if(this.stream)this.stream.retry();
     else this.region=undefined;
     this.move();
@@ -208,7 +249,10 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.ambient.pause();
     this.request?.abort();this.request=undefined;
     this.landRequest?.abort();this.landRequest=undefined;
+    for(const route of this.elevated)route.release();
     this.stream?.destroy();this.stream=undefined;
+    this.drop();this.sites=[];this.focus=undefined;
+    clearTimeout(this.again);this.again=undefined;
     this.streets=new StreetClearance();
     this.pass?.destroy();this.pass=undefined;
     this.visible=[];this.data=undefined;this.camera=undefined;this.region=undefined;
@@ -222,6 +266,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       this.dispatchEvent(new Event('region'));return;
     }
     this.region=region;
+    if(compact(region))this.arrange([{region,level:0,among:false}]);
     const req=this.request=new AbortController();
     loadRegion(this.root,region,req.signal,this.options.terrain!==false,this.options.streetDetail!==false,
       this.preview?.region===region?this.preview.data:undefined)
@@ -272,6 +317,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const canvas=map.getCanvas();
     canvas.after(this.overlay);
     map.on('move',this.move);map.on('resize',this.move);map.on('moveend',this.finish);
+    map.on('terrain',this.move);map.on('sourcedata',this.terrainData);
     window.addEventListener('online',this.retry);
     this.ground?.restore();
     if(this.draped||this.ground)this.orderGround();
@@ -286,6 +332,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.water?.detach();
     map.off('styledata',this.refreshWater);
     map.off('move',this.move);map.off('resize',this.move);map.off('moveend',this.finish);
+    map.off('terrain',this.move);map.off('sourcedata',this.terrainData);
     window.removeEventListener('online',this.retry);
     this.map=undefined;
     this.pointer?.model?.destroy();
@@ -307,6 +354,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     if(this.map){this.detach(this.map,false);return;}
     this.stopInspect?.();this.closePopover();
     this.buildings.clear();
+    this.elevated.clear();
     this.ground?.destroy();this.ground=undefined;
     this.draped=undefined;
     this.pointer?.remove();
@@ -354,7 +402,9 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       view.altitude+=h+groundAt(live.relief,x,y)-groundAt(live.relief,x+a,y+b);
     }
     const f=canvas.clientHeight*.5/Math.tan(this.host().getVerticalFieldOfView()*rad*.5);
-    return streetView(view,r!,f);
+    const target=streetView(view,r!,f);
+    target.altitude+=lotGround(this.host(),r,target.center)??0;
+    return target;
   }
   show(id:string,options:Animation&{city?:string}={}) {
     const map=this.host();
@@ -374,6 +424,29 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       if(map.isMoving()&&!far)this.destination=view;
     }
     return this;
+  }
+  /** Deck coordinates are [longitude, latitude, metres above landmark base].
+   * Advance the 3D arrow in metres along the route. */
+  addElevatedRoute(landmark:string,coordinates:Path){
+    const route=new ElevatedRoute(landmark,coordinates.map(([lng,lat,z])=>{
+      if(!Number.isFinite(z))throw RangeError('Expected a deck height');
+      return [lng,lat,z];
+    }));
+    this.elevated.add(route);
+    this.invalidate();
+    return {
+      elevation:(metres:number)=>route.elevation(range(metres,0,route.trip.length,'Route distance'),this.stream?.city),
+      update:(metres:number)=>{
+        range(metres,0,route.trip.length,'Route distance');
+        route.update(metres);
+        this.invalidate();
+      },
+      remove:()=>{
+        this.elevated.delete(route);
+        route.release();
+        this.invalidate();
+      }
+    };
   }
   private orderGround=(manual=this.draped)=>{
     const map=this.host();
@@ -517,7 +590,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   /** Projection adjusted for local terrain and building height. */
   project(ll:LngLat,altitude=0):Point {
-    const c=this.camera;
+    const c=this.camera,datum=c?.framing?.datum;
+    if(datum!==undefined)altitude+=(this.host().queryTerrainElevation(ll)??datum)-datum-groundAt(c!.city.relief,...toLocal(c!.city,ll));
     if(c)return c.project(...toLocal(c.city,ll),altitude);
     const {x,y}=this.host().project(ll);return [x,y];
   }
@@ -541,7 +615,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     water.show(c,this.visible,this.options.quality==='low'||compactView('auto',c.width,c.height));
   };
   private settle=()=>{
-    if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.stream?.pending||
+    if(this.asleep||this.labels.fading||this.pointer?.widening||this.dirty||this.request||this.data||this.next||this.again||this.stream?.pending||
       (!this.full&&this.worldGround==='loading')||
       (this.device&&!this.kit&&!this.broken)||
       this.map?.isMoving()||(!this.directory&&!this.errors))return;
@@ -613,7 +687,10 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.dirty=false;
     if(this.changed) {
       const s=survey(map,this.directory.cities);
-      if(s?.region!==this.region)this.enter(s?.region);
+      const near=s&&compact(s.region)?lotsNear(map,this.directory.cities):[];
+      const stay=near.some(n=>n.seen&&this.sites.some(site=>site.region===n.region));
+      if(s?.region!==this.region&&!stay)this.enter(s?.region);
+      if(near.length)this.meet(near.map(n=>n.region));
       this.cover(!!s?.full&&!!(this.request||this.stream||this.data));
     }
     if(!this.data&&!this.stream){this.warm(gl,map,host);return;}
@@ -629,6 +706,101 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     } finally {
       if(!host)end(gl);
     }
+  }
+  /** Look for more lots after a pause, also when the camera is still. */
+  private later(wait:number) {
+    clearTimeout(this.again);
+    this.again=window.setTimeout(()=>{this.again=undefined;this.move();},wait);
+  }
+  private drop() {
+    this.next?.request.abort();this.next?.stream?.destroy();this.next=undefined;
+  }
+  private elevation(region:Region) {
+    return lotGround(this.host(),region,region.origin);
+  }
+  /** Bring the lots around the view into one scene, with one camera and one
+   * depth buffer. So they hide each other and share labels and selection. */
+  private meet(near:Region[]) {
+    const {map,region,sites}=this;
+    if(!map||!region||!this.stream||this.request||this.data)return;
+    if(sites.length>1&&near[0]!==this.focus&&!map.isMoving()){
+      this.focus=near[0];
+      this.dispatchEvent(new Event('region'));
+    }
+    const size=region.coverage.width;
+    const wanted=near.filter(r=>!this.lone.has(r)&&r.coverage.width===size).slice(0,crowd);
+    const have=this.next?.regions??this.lots;
+    let fits=wanted.every(r=>have.includes(r));
+    // The ground of the world can arrive or refine after the scene.
+    if(fits&&!this.next&&sites.length>1&&!map.isMoving()){
+      const base=(this.elevation(region)??0)-sites[0].level;
+      fits=!sites.some(s=>Math.abs((this.elevation(s.region)??base+s.level)-base-s.level)>.15);
+    }
+    if(fits)return;
+    const wait=this.looked+300-performance.now();
+    if(wait>0){this.later(wait);return;}
+    this.looked=performance.now();
+    this.drop();
+    // Keep the frame while it is near, so that nothing else has to change.
+    const regions=wanted.includes(region)?[region,...wanted.filter(r=>r!==region)]:wanted;
+    const next=this.next={regions,request:new AbortController()} as NonNullable<typeof this.next>;
+    void Promise.all(regions.map(async r=>{
+      let load=this.manifests.get(r);
+      if(!load){
+        const root=(r.tiles?rootURL(r.tiles):this.root)+r.id+'/';
+        load=fetch(root+'city.json').then(async response=>{
+          if(!response.ok)throw Error(root+'city.json returned HTTP '+response.status);
+          return {root,city:await response.json()};
+        }).catch(error=>{
+          // The others can do without it. Ask again when back online.
+          this.lone.add(r);this.manifests.delete(r);
+          this.report(error);
+          return undefined;
+        });
+        this.manifests.set(r,load);
+      }
+      const found=await load;
+      return found?[{region:r,level:0,...found}]:[];
+    })).then(found=>{
+      if(next.request.signal.aborted)return;
+      const members=found.flat();
+      if(!members.length||members.every(m=>this.lots.includes(m.region))&&members.length===sites.length&&sites.length===1)this.next=undefined;
+      else next.members=members;
+      this.invalidate();
+    });
+  }
+  /** Fill the next scene while this one stays on screen. */
+  private advance(map:Host,moving:boolean) {
+    const {next}=this;
+    if(!next?.members)return;
+    if(!next.stream){
+      const heights=next.members.map(m=>this.elevation(m.region)),first=heights.find(h=>h!==undefined)??0;
+      const lowest=Math.min(...heights.map(h=>h??first));
+      next.members.forEach((m,i)=>{m.level=(heights[i]??first)-lowest;});
+      next.stream=new Stream(this.renderer!,gather(next.members),'',this.invalidate,this.report,this.options.workerURL);
+    }
+    const {stream,members}=next,{city}=stream;
+    const c=camera(map,city,this.getView(),this.datum(city,members[0]));
+    c.sunAltitude=this.options.sun?.[1]??51;
+    stream.update(c,moving);
+    stream.draw();
+    if(stream.pending||stream.groundOnly)return;
+    this.stream!.destroy();
+    this.stream=stream;this.next=undefined;
+    this.region=members[0].region;
+    this.arrange(members.map(({region,level})=>({region,level,
+      among:!!this.sites.find(s=>s.region===region)?.among})));
+    // Land color belongs to the bounds of a single region.
+    this.landRequest?.abort();
+    stream.cover(async()=>undefined);
+    this.changed=true;
+    this.dispatchEvent(new Event('region'));
+  }
+  /** Host elevation at the zero of the scene. */
+  private datum(city:Loaded['city'],frame:{region:Region;level:number}) {
+    const position=frame.region.replace&&city.landmarks[0]?.position;
+    const ground=position&&lotGround(this.host(),frame.region,toGeo(city,[position[0],position[1]]));
+    return ground===undefined?undefined:ground-frame.level;
   }
   private warmed?:AbortController;
   /** Compile WebGL shaders while the city's own files are on the way. */
@@ -659,26 +831,33 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       if(renderer instanceof Renderer)renderer.check();
       if(this.pass instanceof Composite)this.pass.check();
       this.stream=new Stream(renderer,city,root,this.invalidate,this.report,this.options.workerURL,overview);
+      if(this.sites.length)this.later(0);
       // A preview has already started its download. On a wider view,
       // let the street map and elevations use the connection first.
       if(this.landRoot){
         const canvas=map.getCanvas();
-        const compact=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
-        this.stream.cover(cover??cityCover(this.landRoot,this.region!,compact,(this.landRequest=new AbortController()).signal));
+        const small=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
+        this.stream.cover(cover??cityCover(this.landRoot,this.region!,small,(this.landRequest=new AbortController()).signal));
       }
       this.stream.terrainBytes=bytes;
       if(from)this.stream.inherit(from,late,request);
       this.dispatchEvent(new Event('region'));
     }
     if(host)(this.renderer as WebGPURenderer).host=(this.pass as WebGPUComposite).host=host;
+    this.advance(map,moving);
+    if(!this.placed){this.pass!.place(this.sites);this.placed=true;}
     const s=this.stream!;
     if(this.changed||!this.camera||this.moving!==moving){
       this.changed=false;
-      this.camera=camera(map,s.city,this.getView());
-      s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination):undefined);
+      const datum=this.region&&this.datum(s.city,{region:this.region,level:this.sites[0]?.level??0});
+      this.camera=camera(map,s.city,this.getView(),datum);
+      this.camera.sunAltitude=this.options.sun?.[1]??51;
+      s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination,datum):undefined);
     }
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
+    const scene=this.elevated.size?batches.slice():batches;
+    for(const route of this.elevated)route.draw(this.renderer!,s.city,scene);
     const wait=!this.full&&!this.alpha&&this.worldGround&&(this.worldGround==='loading'||s.groundOnly||s.refining);
     if(wait||!s.groundTiles&&!s.overview){this.alpha=0;this.labels.clear();return;}
     const light=this.lighting;
@@ -696,7 +875,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const landCover=s.takeLand();
     let result;
     try{
-      result=this.renderer!.render({camera:c,batches,output,paintRevision,landCover,groundOnly:s.groundOnly,night:this.night,
+      result=this.renderer!.render({camera:c,batches:scene,output,paintRevision,landCover,groundOnly:s.groundOnly,night:this.night,
         time:this.time,ambientTime:this.ambient.sample(c,batches,map.isZooming()),aperture:0,focus:1,sun:this.options.sun});
     }finally{landCover?.close();}
     if(this.renderer!.refining)this.invalidate();
@@ -721,10 +900,18 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       if(this.overlay.height!==labelHeight)this.overlay.height=labelHeight;
     } else this.labels.clear();
   }
-  private inside=(p:LngLat)=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95;
-  render(_gl:GL) {
+  private inside=(p:LngLat)=>this.alpha>.55&&(this.sites.length?this.lots:this.region?[this.region]:[]).some(r=>sample(r,...local(r,p))>95);
+  // MapLibre measures depth in pixels from the camera. It reserves 14 steps
+  // of 1/65536 at the far end for each layer, so flat layers stay behind.
+  private hostDepth(c:Camera,args?:{nearZ:number;farZ:number}):HostDepth|undefined {
+    const {map}=this;
+    if(!map||!args||!this.sites.some(s=>s.among))return;
+    const {nearZ:n,farZ:f}=args,k=(1-(map.getLayersOrder().length+2)*14/65536)*f/(f-n);
+    return [k,k*n*c.distance/c.focal];
+  }
+  render(_gl:GL,args?:{nearZ:number;farZ:number}) {
     if(this.alpha&&this.pass&&this.camera)this.pass.draw(this.camera,this.alpha,
-      this.surface?.result,this.renderer?.sceneDepth);
+      this.surface?.result,this.renderer?.sceneDepth,this.hostDepth(this.camera,args));
     this.anchors?.draw(this.camera,this.visible,this.inside);
     this.card?.draw(this.alpha>.45?this.camera:undefined,this.visible,this.night>.5);
     const pointer=this.pointer;

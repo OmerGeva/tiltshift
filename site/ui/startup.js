@@ -3,26 +3,47 @@
 let files,ready
 // The deployed site has copies of the opening files at its own address. They
 // share the connection of the page instead of waiting for the tile host's.
-const {files:near={},host}=typeof __NEAR__==='undefined'?{}:__NEAR__
+const {files:near={},host,pairs={}}=typeof __NEAR__==='undefined'?{}:__NEAR__
+// A release can send the known city's manifest and catalog together.
+// Menu order need not match model order. Reconstitute the original two
+// responses for the SDK, including every other city's places.
+async function unpack(response,id){
+  if(!response)return
+  const {catalog,city,fields}=await response.json()
+  if(city.version!==1||city.id!==id||catalog.version!==1)return
+  const region=catalog.cities.find(c=>c.id===id)
+  region.places=region.places.map(i=>Object.fromEntries(fields.map(key=>[key,city.landmarks[i][key]])))
+  return {catalog,city}
+}
+
 // With a preview, the overview can wait until the visible city is complete.
 export function startFiles(city,{view,place,preview,windows,first,world}={}){
   // The page may collect these before the catalog has named a city.
   ready=undefined
   const early=files=new Map(),requests=new Map()
-  const start=(path,priority='auto')=>{
+  const directory='/tiles/catalog.json'
+  const pair=city&&Object.hasOwn(pairs,city)?pairs[city]:undefined
+  const start=(path,priority='auto',bundle)=>{
     const controller=new AbortController()
     requests.set(path,controller)
-    const pending=fetch(near[path]??path,{signal:controller.signal,priority}).then(r=>r.ok?r:undefined,()=>undefined)
-    early.set(path,signal=>{
+    const pending=fetch(bundle??near[path]??path,{signal:controller.signal,priority}).then(r=>r.ok?r:undefined,()=>undefined)
+    const offer=(key,response)=>early.set(key,signal=>{
       if(signal?.aborted)controller.abort()
       else signal?.addEventListener('abort',()=>controller.abort(),{once:true})
-      return pending
+      return response
     })
+    if(bundle){
+      // A missing file, a disconnect or an early change of city restores
+      // the ordinary fetch path for both files.
+      const opened=pending.then(r=>unpack(r,city)).catch(()=>undefined)
+      offer(directory,opened.then(data=>data&&Response.json(data.catalog)))
+      offer(path,opened.then(data=>data&&Response.json(data.city)))
+    }else offer(path,pending)
     return pending
   }
   const region=id=>{
     const root='/tiles/'+id+'/'
-    start(root+'city.json')
+    start(root+'city.json','auto',redirected?undefined:pair)
     if(!windows?.[id])start(root+'terrain.bkh')
     if(!preview)start(root+'overview.bka')
     const home=first?.[id]
@@ -39,7 +60,7 @@ export function startFiles(city,{view,place,preview,windows,first,world}={}){
   // preconnect hint, and a request without a body costs about as little.
   if(host)fetch(host,{method:'HEAD'}).catch(()=>{})
   let redirected=false
-  const directory='/tiles/catalog.json',catalog=start(directory)
+  const catalog=pair?undefined:start(directory)
   if(city){
     if(/^[a-z0-9-]+$/.test(city))region(city)
   }else if(view||place){

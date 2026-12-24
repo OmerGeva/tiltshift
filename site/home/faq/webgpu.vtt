@@ -1,0 +1,75 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.280
+Both of these maps already
+use your graphics chip.
+
+00:00:03.280 --> 00:00:04.760
+So what changed?
+
+00:00:04.840 --> 00:00:05.960
+Turn the camera.
+
+00:00:05.960 --> 00:00:09.280
+We have to decide which trees
+and streetlights to draw.
+
+00:00:09.360 --> 00:00:12.120
+With WebGL, our CPU checks the view,
+
+00:00:12.120 --> 00:00:15.100
+picks a level of detail,
+and uploads a list.
+
+00:00:15.180 --> 00:00:17.240
+For this one pass through Central Park,
+
+00:00:17.240 --> 00:00:20.020
+that’s over eleven thousand placements.
+
+00:00:20.100 --> 00:00:22.700
+MapLibre had already prototyped WebGPU
+
+00:00:22.700 --> 00:00:25.770
+and started separating
+its renderer from WebGL.
+
+00:00:25.850 --> 00:00:27.380
+We built on that work.
+
+00:00:27.380 --> 00:00:31.410
+Our fork lets the map
+and city share one GPU device.
+
+00:00:31.490 --> 00:00:34.690
+Now we can keep the objects
+right there on the chip.
+
+00:00:35.100 --> 00:00:36.820
+Send in the new camera angle.
+
+00:00:36.820 --> 00:00:40.020
+A compute shader tests
+many objects in parallel.
+
+00:00:40.100 --> 00:00:43.880
+Outside the frame? Skip it.
+Tiny tree? Simplify it.
+
+00:00:43.960 --> 00:00:47.910
+The GPU writes the list
+and counts each group as it goes.
+
+00:00:48.400 --> 00:00:51.200
+The next draw reads
+those counts directly.
+
+00:00:51.200 --> 00:00:53.570
+Nobody has to send the list back.
+
+00:00:54.290 --> 00:00:56.330
+Across six flights through Washington,
+
+00:00:56.330 --> 00:00:59.590
+we averaged just under
+sixty frames a second.

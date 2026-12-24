@@ -14,7 +14,7 @@ import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, La
 export type * from './types';
 
 /** @internal City data that is already on its way. */
-export interface Seed {city:Promise<{city:CityManifest;extra:number}>; head:Head; cover?:ReturnType<typeof cityCover>}
+export interface Seed {singleFrame?:boolean;city:Promise<{city:CityManifest;extra:number}>; head:Head; cover?:ReturnType<typeof cityCover>}
 
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const defaults:View={center:[0,0],zoom:17,pitch:52,bearing:0,altitude:0};
@@ -87,9 +87,11 @@ export class TiltshiftMap {
     this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
     // The files travel while the shaders compile.
     this.ready=this.setCity(options.city??'new-york',options);
-    try{this.renderer.check();}
-    catch(error){this.cityAbort?.abort();this.ready.catch(()=>{});this.renderer.destroy();throw error;}
     if(seed)this.renderer.specialize=false;
+    else{
+      try{this.renderer.check();}
+      catch(error){this.cityAbort?.abort();this.ready.catch(()=>{});this.renderer.destroy();throw error;}
+    }
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(node);
@@ -144,16 +146,22 @@ export class TiltshiftMap {
     return view;
   }
   private async read(id:string,root:string,signal:AbortSignal) {
-    const response=await fetch(root+'city.json',{signal:signal});
+    const files=this.options.initialFiles;
+    const get=async(name:string)=>{
+      const path=root+name,early=files?.get(path);
+      files?.delete(path);
+      return (early&&await early(signal))??fetch(path,{signal});
+    };
+    const response=await get('city.json');
     if(!response.ok) throw Error('City manifest for '+id+' failed with HTTP '+response.status);
     const city:CityManifest=await response.json();
     if(city.version!==1||city.id!==id) throw Error('Unsupported city manifest');
     let extra=0;
-    const overview=city.overview?fetch(root+city.overview,{signal:signal})
+    const overview=city.overview?get(city.overview)
       .then(r=>{if(!r.ok)throw Error('Could not load city overview');return r.arrayBuffer();})
       .catch(e=>{if(!signal.aborted)this.emit('error',e as Error);return undefined;}):undefined;
     if(city.terrain&&this.options.terrain!==false) {
-      const response=await fetch(root+city.terrain,{signal:signal});
+      const response=await get(city.terrain);
       if(!response.ok)throw Error('Could not load elevations');
       let raw=await response.arrayBuffer();
       extra=raw.byteLength;
@@ -364,6 +372,7 @@ export class TiltshiftMap {
     this.dark=clamp(amount,0,1);this.theme=this.dark>.5?'night':'day';
     this.time=options.time??this.time;
     this.sun=options.sun??this.options.sun;
+    if(this.camera&&this.camera.sunAltitude!==(this.sun?.[1]??51))this.dirty=true;
     this.aperture=clamp(options.aperture??0,0,260);
     this.focus=clamp(options.focus??1,.01,10);
     this.invalidate();return this;
@@ -423,11 +432,23 @@ export class TiltshiftMap {
     if(this.dirty){
       const destination=this.flight&&!this.flight.subject?
         this.frame(this.camera.city,this.flight.at(1)):undefined;
+      this.camera.sunAltitude=this.sun?.[1]??51;
       this.stream.update(this.camera,this.moving,destination);
       this.dirty=false;
     }
     const batches=this.visible=this.stream.draw();
     this.active=batches.length;
+    // The offscreen renderer has no audience for intermediate frames.
+    // Keep draining tile uploads, but shade only after the requests settle.
+    if(this.seed?.singleFrame&&this.stream.pending)return;
+    // The instant preview is hidden until it has ground. Let the worker
+    // build those tiles while the driver links the shaders, and avoid
+    // allocating render targets or drawing anything behind the veil.
+    if(this.seed&&!this.rendered){
+      if(!this.stream.groundTiles){this.settle();return;}
+      try{this.renderer.check();}
+      catch(error){this.emit('error',error as Error);return;}
+    }
     const landCover=this.stream.takeLand();
     try{
       this.calls=this.renderer.render({camera:this.camera,batches,night:this.dark,landCover,groundOnly:this.stream.groundOnly,

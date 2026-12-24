@@ -98,6 +98,8 @@ export interface CityManifest {
   attribution: {name: string; href: string}[];
   /** Where a published release keeps the files it shares with older ones. */
   store?: import('./tiles/store').Store;
+  /** @internal Ground of several lots in one scene, in place of tiles. */
+  grounds?: {file:string; at:Point; level:number}[];
 }
 export interface Animation {
   /** Milliseconds. Zero jumps immediately. */
@@ -115,6 +117,9 @@ export interface MapOptions extends Destination {
   city?: string;
   /** Base URL, e.g. "/tiles/". No service token is needed. */
   tiles?: string;
+  /** As in loadCatalog, one-use readers for the manifest, terrain and
+   * overview, keyed by absolute URL. Return undefined to use the network. */
+  initialFiles?: Map<string,(signal:AbortSignal)=>Promise<Response|undefined>>;
   theme?: Theme;
   quality?: Quality;
   /** Time for a newly arrived tile to resolve in milliseconds. Default 190.

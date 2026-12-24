@@ -1,6 +1,6 @@
 # Working on Tiltshift
 
-Start from the private repository’s default branch, `main`. Keep the base checkout free for integration. It also holds the built `tiles` folder, which Git ignores and new worktrees copy. Use a separate Git worktree and branch for each assignment. If given an existing checkout, run `git status -sb` and `npm run work -- status` there first. Never switch or clean another contributor’s checkout.
+Start from the repository’s default branch, `main`. Keep the base checkout free for integration. It also holds the built `tiles` folder, which Git ignores and new worktrees copy. Use a separate Git worktree and branch for each assignment. If given an existing checkout, run `git status -sb` and `npm run work -- status` there first. Never switch or clean another contributor’s checkout.
 
 ## Pick a scope
 

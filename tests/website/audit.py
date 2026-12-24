@@ -5,6 +5,7 @@ network and logs each file it opens. The result must equal the shipped bytes.
 --live also asks the publishers for the current license and building records.
 --changed keeps earlier results for models whose recipe, record and files are
 the same. A different kind of computer can round a few coordinates differently.
+--bundles only makes the downloads with credits again, and runs no recipe.
 
     PYTHON=.venv/bin/python; $PYTHON tests/website/audit.py --live
 """
@@ -16,8 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/"tests/website/audit.json"
 sys.dont_write_bytecode = True
-# Records also cite DOITT numbers and ten-digit lot numbers. Skip both.
-BIN = r"(?<!DOITT )(?<!\d)\d{7}(?!\d)"
+
+
+def building_numbers(record):
+    """Keep BIN lists, skipping footprint IDs, object IDs and ten-digit lots."""
+    cleaned = re.sub(r"\b(?:doitt|object)\s*(?:id)?[\s:#-]*\d+\b", " ", record, flags=re.I)
+    return re.findall(r"(?<!\d)\d{7}(?!\d)", cleaned)
 
 
 def rebuild(city, id, out):
@@ -89,9 +94,12 @@ def model(record, old=None):
 
 
 def live(models, cities):
-    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in re.findall(BIN, s["record"])})
-    where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins))
-    rows = get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where)
+    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in building_numbers(s["record"])})
+    rows = []
+    # Keep each URL short and well under the publisher's result window.
+    for start in range(0, len(bins), 200):
+        where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins[start:start+200]))
+        rows.extend(get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where))
     grants = {}
     sys.path.insert(0, str(ROOT/"compiler"))
     from dc_sources import SURVEYS
@@ -158,6 +166,14 @@ def credit_bundle(model):
                            bytes=path.stat().st_size, sha256=sha(path))
 
 
+def bundles():
+    doc = json.loads(OUT.read_text())
+    for entry in doc["models"]:
+        entry.pop("bundle", None)
+        credit_bundle(entry)
+    OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False)+"\n")
+
+
 def main():
     records = sorted((ROOT/"cities").glob("*/landmarks/*/source.json"))
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -181,5 +197,7 @@ def main():
 if __name__ == "__main__":
     if "--rebuild" in sys.argv:
         rebuild(*sys.argv[2:5])
+    elif "--bundles" in sys.argv:
+        bundles()
     else:
         main()

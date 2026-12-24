@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {mkdir,mkdtemp,readFile,rm} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {session,watch} from '../engine.mjs'
-import {examples,initial,snippet,tint} from '../../site/home/sdk/examples.js'
+import {examples,initial,snippet} from '../../site/home/sdk/examples.js'
 
 await session(async(browser,origin,family)=>{
   await mkdir('.cache',{recursive:true})
@@ -25,11 +25,11 @@ await session(async(browser,origin,family)=>{
     const code=page.locator('#snippet code')
     await page.goto(origin+'/?example=highlight#code')
     await page.waitForSelector('#code-map[data-ready="highlight"]')
-    // Each light starts with its own color, and a choice outlasts the switch.
-    assert.ok((await code.textContent()).includes(tint('day')))
+    // Both themes start in gold, and a choice outlasts the switch.
+    assert.ok((await code.textContent()).includes('#ffc21a'))
     await page.click('#theme')
-    await page.locator('#snippet code').filter({hasText:tint('night')}).waitFor()
-    assert.equal(await page.getAttribute('.swatch[title=Blue]','aria-pressed'),'true')
+    await page.locator('#snippet code').filter({hasText:'#ffc21a'}).waitFor()
+    assert.equal(await page.getAttribute('.swatch[title=Gold]','aria-pressed'),'true')
     await page.getByRole('button',{name:'Jade'}).click()
     await page.click('#theme')
     assert.match(await code.textContent(),/#00a783/)
@@ -41,6 +41,7 @@ await session(async(browser,origin,family)=>{
     await page.click('#show-setup')
     const state=initial()
     const plane=await (await page.request.get(origin+'/home/sdk/paper-plane.obj')).text()+'\n# </script><div id="from-obj">'
+    const navigation=folder+'/navigation.html'
     const vehicle=folder+'/custom.html'
     for(const id of Object.keys(examples)){
       if(id==='highlight'||examples[id].guide)continue
@@ -51,7 +52,30 @@ await session(async(browser,origin,family)=>{
         await page.getByRole('slider').fill('43')
         assert.match(await code.textContent(),/= 0\.43/)
       }
+      if(id==='route'){
+        const play=page.locator('#code-map button').filter({hasText:/Play|Pause|Replay/})
+        const save=page.waitForEvent('download')
+        await page.click('#download-example')
+        await (await save).saveAs(navigation)
+        await play.click()
+        await page.waitForFunction(()=>+document.querySelector('#sample-tools input').value>43)
+        await play.click()
+        const percent=await page.getByRole('slider').inputValue()
+        assert.ok((await code.textContent()).includes('const progress = '+percent/100))
+        assert.doesNotMatch(await code.textContent(),/createElement|IntersectionObserver/)
+        await page.getByRole('slider').fill('99')
+        await play.click()
+        await page.waitForFunction(()=>+document.querySelector('#sample-tools input').value<10)
+        assert.match(await play.textContent(),/Pause/)
+        await play.click()
+        await page.getByRole('slider').fill('80')
+        await page.getByRole('button',{name:/Play/}).waitFor()
+        await page.getByRole('slider').fill('100')
+        await page.getByRole('button',{name:/Replay/}).click()
+        await play.waitFor()
+      }
       if(id==='model'){
+        assert.equal(await page.locator('#code-map button').filter({hasText:/Play|Pause|Replay/}).count(),0)
         await page.getByRole('button',{name:'Custom',exact:true}).click()
         assert.match(await code.textContent(),/indices:/)
         const load=async text=>{
@@ -108,7 +132,7 @@ await session(async(browser,origin,family)=>{
     await page.close()
     assert.deepEqual(errors,[])
 
-    const saved=await browser.newPage({viewport:{width:860,height:540}})
+    const saved=await browser.newPage({viewport:{width:860,height:540},reducedMotion:'no-preference'})
     const failures=watch(saved)
     let requests=0
     await saved.route(tiles+'**',async route=>{
@@ -122,6 +146,12 @@ await session(async(browser,origin,family)=>{
     await saved.getByRole('group',{name:'Flatiron Building'}).waitFor()
     assert.ok(requests>4)
     await saved.getByRole('button',{name:'Close popover'}).click()
+    await saved.goto(pathToFileURL(navigation).href)
+    await saved.waitForSelector('#map[aria-busy=false]')
+    const drive=saved.locator('#map button').filter({hasText:/Play|Pause|Replay/})
+    await saved.waitForFunction(()=>document.querySelector('#map').textContent.includes('Pause'))
+    await drive.click()
+    assert.match(await drive.textContent(),/Play/)
     await saved.goto(pathToFileURL(vehicle).href)
     await saved.waitForSelector('#map[aria-busy=false]')
     assert.equal(JSON.parse(await saved.textContent('#obj')),plane)

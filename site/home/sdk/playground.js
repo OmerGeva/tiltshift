@@ -1,4 +1,4 @@
-import {colors,examples,initial,modelFor,opening,paint,snippet,tint} from './examples.js'
+import {colors,examples,initial,modelFor,opening,paint,snippet,viewFor} from './examples.js'
 
 import {release} from './release.js'
 const $=id=>document.getElementById(id)
@@ -8,20 +8,19 @@ const copyLabel='Copy JavaScript'
 export function playground({theme,setTheme,onReady}){
   const tabs=[...document.querySelectorAll('[data-run]')]
   const screen=$('code-map'),tools=$('sample-tools'),status=$('map-status'),source=$('snippet').querySelector('code')
-  const state=initial(theme())
+  const state=initial()
   let active=tabs.some(tab=>tab.dataset.run===requested())?requested():'highlight'
-  let picked=false
   let map,library,pending,overlay,version=0
 
   const setup=$('show-setup')
   let full=false
   setup.onclick=()=>{full=!full;code()}
-  function code(){
+  function code(keepScroll=false){
     setup.hidden=active==='start'
     setup.setAttribute('aria-pressed',String(full))
     setup.textContent=full?'Show snippet':'Include setup'
     paint(source,snippet(active,state,theme(),release.tiles,full?'js':'snippet'))
-    $('snippet').querySelector('pre').scrollTo(0,0)
+    if(!keepScroll)$('snippet').querySelector('pre').scrollTo(0,0)
   }
   function control(text,select){
     const b=document.createElement('button')
@@ -47,7 +46,11 @@ export function playground({theme,setTheme,onReady}){
     input.oninput=()=>{
       value.textContent=input.value+'%'
       state[key]=+input.value/100
-      overlay?.update({[key]:state[key]});code()
+      if(active==='route'&&overlay){
+        overlay.pause()
+        overlay.seek(state.progress)
+      }else overlay?.update({[key]:state[key]})
+      code()
     }
     value.textContent=input.value+'%'
     tools.append(label,input,value)
@@ -76,9 +79,8 @@ export function playground({theme,setTheme,onReady}){
   function controls(){
     tools.replaceChildren()
     if(active==='highlight'){
-      const names=['Coral','Blue','Jade','Violet','Pink']
+      const names=['Gold','Blue','Jade','Violet','Pink']
       const swatches=options(colors.map((v,i)=>[v,names[i]]),state.color,value=>{
-        picked=true
         state.color=value;overlay?.update({color:value})
       })
       swatches.forEach((b,i)=>{
@@ -96,13 +98,14 @@ export function playground({theme,setTheme,onReady}){
       pick.className='open-model';pick.disabled=!overlay?.icon
       pick.setAttribute('aria-pressed',String(custom))
       if(custom)$('note').textContent=state.file+' is embedded in the HTML download. For the copied code, serve the file beside your page.'
-    }else if(active==='route')slider('Progress','progress',100)
+    }else if(active==='route')slider('Trip','progress',100)
     else if(active==='area')slider('Buildings','buildingOpacity',80)
     else if(active==='fly')control('Replay flight',run)
     else if(active==='night')control('Switch to '+(theme()==='day'?'night':'day'),()=>choose('night'))
 
   }
   function choose(id,link=true){
+    if(id==='route'&&state.progress===1)state.progress=0
     active=id
     if(id==='night'){
       state.theme=theme()==='day'?'night':'day'
@@ -160,10 +163,10 @@ export function playground({theme,setTheme,onReady}){
     const ready=new Promise((resolve,reject)=>{
       css.onload=resolve;css.onerror=reject;document.head.append(css)
     })
-    const [{createMap},lib]=await Promise.all([import('tiltshift'),import('maplibre-gl'),ready])
-    library=lib
+    const [{createMap,RouteCamera},lib]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl'),ready])
+    library={Marker:lib.Marker,RouteCamera}
     const next=await createMap({
-      container:screen,...opening('start',theme()),scrollZoom:false,cooperativeGestures:true,
+      container:screen,...opening(active,theme()),scrollZoom:false,cooperativeGestures:true,
       attributionControl:{compact:true},onError:()=>{status.hidden=false;status.textContent='Some city details could not load.'}
     })
     onReady(next.tiltshift)
@@ -171,13 +174,18 @@ export function playground({theme,setTheme,onReady}){
   }
   function reset(){
     if(!map)return
+    if(active==='route'&&overlay?.follow){
+      overlay.follow()
+      return
+    }
     map.stop()
-    const view=examples[active].view
-    if(view){
+    const view=viewFor(active)
+    if(view.place)map.tiltshift.show(view.place,{duration:0})
+    else{
       const fit=Math.min(screen.clientWidth/900,screen.clientHeight/560)
       const zoom=active==='model'?view.zoom:view.zoom+Math.log2(active==='popover'?Math.max(.62,fit):fit)
       map.jumpTo({elevation:0,...view,zoom})
-    }else map.tiltshift.show('flatiron',{duration:0})
+    }
   }
   function clear(){
     if(typeof overlay==='function')overlay()
@@ -197,6 +205,17 @@ export function playground({theme,setTheme,onReady}){
       if(ticket!==version)return
       clear();reset()
       overlay=examples[active].run?.(map,{...state,model:modelFor(state.model)},library)
+      if(active==='route'){
+        const slider=tools.querySelector('input'),value=tools.querySelector('output')
+        overlay.button.addEventListener('progress',event=>{
+          const percent=Math.round(100*event.detail)
+          if(percent===slider.valueAsNumber)return
+          slider.value=percent
+          value.textContent=percent+'%'
+          state.progress=percent/100
+          code(true)
+        })
+      }
       if(active==='model')tools.querySelector('.open-model').disabled=false
       await map.tiltshift.whenIdle()
       if(ticket!==version)return
@@ -216,13 +235,8 @@ export function playground({theme,setTheme,onReady}){
     observer.disconnect()
     if(!pending)run()
   },{rootMargin:'250px'}).observe(screen)
-  new ResizeObserver(()=>{if(examples[active].view)reset()}).observe(screen)
+  new ResizeObserver(()=>{if(!viewFor(active).place)reset()}).observe(screen)
   new MutationObserver(()=>{
-    // Each light has its own first color until somebody picks one.
-    if(!picked&&state.color!==tint(theme())){
-      state.color=tint(theme())
-      if(active==='highlight'){overlay?.update({color:state.color});controls();code()}
-    }
     if(active==='start'||active==='night'){
       state.theme=theme();controls();code()
     }

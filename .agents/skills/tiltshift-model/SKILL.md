@@ -9,10 +9,10 @@ Work from the root of a Tiltshift checkout. A contribution lives in **one folder
 
 A request for a new model means the whole job, through to the live site, unless the user asks to stop earlier. It covers the merge and the release, so do not ask again. Stop and ask only if a check fails in a way you cannot fix, the rights are unclear, or the work grew beyond the request.
 
-1. **Model** · the sections below. Ends with one checked object folder.
+1. **Model** · the sections below. Ends with one checked object folder and inspected light and dark views.
 2. **Release** · `npm run release`. One command uploads the tiles, adds the model to [the buildings page](https://tiltshiftmaps.com/home/license/), merges the pull request, deploys the site and checks the live result. It should take under 3 minutes. **It makes the model public.**
 
-You do this yourself, here. No GitHub workflow builds or publishes models.
+For a PR-only request, stop after `npm run model -- pr`. Respect any requested approval before publishing screenshots or pushing. A maintainer can also release an existing PR through the [Release workflow](references/publish.md#from-github).
 
 ## Start in a sandbox or fresh clone
 
@@ -22,12 +22,12 @@ npm run setup
 
 This installs everything and downloads the current tiles (about 214 MB). Run it in the background while you research the site. It needs Node 22.16 or later and Python 3.13 or `uv`.
 
-Modelling needs no key. A release needs two things in the environment:
+Modelling and `npm run model -- pr --dry-run` need no key. To open a PR, sign in to GitHub with `gh` or `GH_TOKEN`. You need permission to push the model and `previews` branches to your origin and open or edit the PR. A full release also needs the following access.
 
 - **GitHub:** `gh` signed in, or `GH_TOKEN`, with permission to push a branch and merge
 - **Cloudflare:** `CLOUDFLARE_API_TOKEN`. See [the keys](references/publish.md#the-keys)
 
-If one is missing, finish and push the model, then tell the user which one to add. Never ask for a key in chat.
+If Cloudflare access is missing, finish the model and open the PR. If GitHub access is missing, leave a local dry run and report the missing access. Never ask for a key in chat.
 
 In a disposable clone, skip the worktree and use a plain branch named `ts/object/CITY/ID/model`. If the sandbox sets its own branch name, keep it and run `npm run work -- check object/CITY/ID` for the ownership check. If it blocks the browser download, set `CHANNEL=chrome` to use an installed Chrome.
 
@@ -35,9 +35,13 @@ In a disposable clone, skip the worktree and use a plain branch named `ts/object
 
 Find the matching map pack and check its `cities/CITY/source.json` register before measuring. Jersey City, Williamsburg and Downtown Brooklyn share the New York metro pack (`new-york`). Identify longitude, latitude, frontage, height and silhouette. Compare several angles and separate measured dimensions from estimates. For existing work, trace the actual inputs including locations, parts, masks and movement paths. An old model with unknown sources needs fresh measurements or must stay out of the release.
 
+**Top-down reference photos are required when available.** Before building or refining a real site, look for a clear overhead photograph. Start with the local government's aerial imagery or orthophoto archive. Check [licensing](references/licensing.md) and the publisher's terms before use. Open and inspect a permitted photo that shows the site in the period being modeled. A roof survey, lidar, an oblique photo or a top-down model render alone does not satisfy this step.
+
+Compare the roof layout, setbacks, skylights, rooftop equipment and connections to nearby structures. Record the photo URL, provider, capture date if known, and specific observations in `source.json` as `kind: reference`, `terms: reference-only`. Never trace the photo, measure pixels or use it as a texture. Use approved survey data for dimensions and coordinates. If no usable, permitted overhead photo is available, note where you looked and why in `description`, identify any resulting estimates and continue with permitted evidence.
+
 When replacing a generated building, look up its existing evidence with `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. Use the full-detail tile and its zero-based building command number. Confirm the footprint in the original dataset and cite each input in the new object's own record. A generated building can span several records. For Jersey City, distinguish classified USGS returns from 2014 estimates and check for newer construction. See [survey records](../../../docs/sources.md#generated-buildings). Do not edit the archives for an object-only change.
 
-Before starting a new object, search `cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack. `new` rejects a place outside the city's frame, and a place without ground detail needs a new pack first. That is separate work.
+Before starting a new object, search `cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack, or stand on [its own lot](#a-building-on-its-own-lot). `new` rejects a place outside the city's frame. A whole neighborhood without ground detail needs a new pack first. That is separate work.
 
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
@@ -76,6 +80,14 @@ The data rules below still apply to every coordinate, outline and height.
 - For movement, add ordered `motion=[[seconds,dx,dy,dz], ...]` on the object. At least two keys. Make the moving part its own object and keep wires, trees, point lights and draped faces on the stationary part. Use emissive surfaces on the traveler. Samples hold at the endpoints. Check both endpoints and the middle.
 - Inspect nearby examples or `compiler/art.py` for the exact calls. Prefer an existing material over an engine edit. For a new city or a survey gap, document the coverage needed separately from the object.
 
+## A building on its own lot
+
+A single home or building outside every city pack stands on the live world map. Follow [the Somerset example](../../../examples/somerset/README.md) and read [connect a lot to the map](references/lot.md). Do this step for every such building:
+
+- Add `replace` and `lot` to `PLACE`: the building's outline, the lot, and the line, width and color of the driveway or front path. Measure them from permitted sources, never from OpenStreetMap.
+- The map does the rest with live data. It leaves out its own copy of the building, continues the driveway to the street and fades the lawn. **Never model the public street or sidewalk, or stretch a driveway to reach the road.**
+- Run the model check and `shots`. They set the model on the live map, report what does not fit and save four views. Fix or explain each finding, and look at all four.
+
 ## Night windows at both detail levels
 
 - Treat `window()` and `warm()` as lights. Both illuminate the entire face, even with a dark daytime tint. Use `glass()` for dark panes. Keep most bays dark and vary the occupied rooms by floor, bay and facade with a deterministic pattern.
@@ -93,11 +105,21 @@ npm run model -- preview CITY ID
 
 `check` reports compressed bytes and triangles. It warns above 20,000 triangles up close, 4,000 at a distance or 17,000 compressed bytes. Stay under, or say why in `description`. `shots` uses the installed Playwright browser. Inspect the four PNGs in `.cache/models/CITY/ID/shots/`. The preview runs on its own loopback port. Rerun `check` and reload after changes. Check lit windows, nearby occlusion, placement, detail transitions and any motion. Stop the temporary server after use unless the user wants it left up.
 
+When an overhead photo was available, compare a straight-down preview with it at the same orientation before handoff. Check roof features and neighboring structures, investigate discrepancies against permitted evidence, and report the comparison or the reason no photo was available.
+
 On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, `tiles.json`, generated previews and downloaded references stay out of an object-only change. `npm run release` updates them. If the skill was installed globally, use `docs/objects.md` in the active checkout.
+
+## Required model PR format
+
+Every model PR starts with **Light mode** and **Dark mode** side by side, at the same angle and zoom. Keep the images first. Follow them with the model and city, a one-sentence change summary, measured near and far triangle counts and compressed sizes, sources and accuracy, and validation. Never commit screenshots to the model branch.
+
+1. Inspect the final shots. Write the actual measurements and estimates in `source.json`’s `description`. Commit the object folder with a specific one-line summary. Include `Visual-review` and `Overhead` trailers with your actual findings or the reason an overhead comparison was unavailable. See the [commit example](references/publish.md#prepare-the-review).
+2. Use `npm run model -- pr --dry-run` for a local draft in `.cache/model-pr.md`. Check that the correct model, estimates and inspection notes appear. For standalone lots, keep the same project and output variables as for [shots](references/lot.md).
+3. For PR-only work run `npm run model -- pr`. For a full city release run `npm run release` directly. Both create or update the same review. Verify both images on GitHub and report the PR link. Keep extra notes below the generated section.
 
 ## Release
 
-Look at the four screenshots, commit the object folder, then run `npm run release`. Nothing after that waits for a person. See [publishing](references/publish.md) for what it does and what to do when it stops.
+After the review above, a full release merges and deploys automatically. See [publishing](references/publish.md) for how to recover from errors.
 
 ## Verify a shared preview
 

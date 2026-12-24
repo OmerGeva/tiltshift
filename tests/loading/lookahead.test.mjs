@@ -101,6 +101,26 @@ test('the far edge queues behind blocks that are as near on screen',()=>offline(
   for(const job of far)assert.equal(job.priority,job.cell.priority+1);
 }));
 
+test('a stationary camera adapts to measured bandwidth while models are loading',()=>offline(run=>{
+  const {stream,camera}=run({window:3,steps:1});
+  stream.update(camera);
+  stream.busy.clear();
+  stream.queue=Array.from({length:64},(_,i)=>({key:'m/'+i,url:'/m/'+i,priority:1}));
+  stream.pump();
+  assert.equal(stream.busy.size,2,'protect the first ground frame');
+  stream.started=true;
+  stream.pump();
+  assert.equal(stream.busy.size,6);
+  for(let i=0;i<8;i++)stream.pace.arrived(50,24000);
+  stream.pump();
+  assert.ok(stream.busy.size>6);
+  assert.equal(stream.busy.size,stream.pace.window);
+  stream.pace.stalled();stream.pace.stalled();
+  stream.busy.clear();
+  stream.pump();
+  assert.equal(stream.busy.size,6,'the previous high limit is no longer in force');
+}));
+
 /** Start transfers from a queue where every landmark outranks the ground. */
 function started({sweeping,ground=20,focus=0,window=12}){
   return offline(run=>{
@@ -132,3 +152,41 @@ test('only a pan on a quick link holds landmarks back',()=>{
     assert.equal(run({window:8,destination:at(0,3000)}).stream.sweeping,false);
   });
 });
+
+test('a departing scene releases downloads and resumes at the current camera',()=>offline(pan=>{
+  const {stream}=pan({window:6,steps:1});
+  const busy=[...stream.busy.values()];
+  assert.ok(busy.length>0);
+  const first=new AbortController(),second=new AbortController();
+  stream.pauseDownloads(first.signal);
+  assert.ok(busy.every(r=>r.controller.signal.aborted));
+  assert.equal(stream.busy.size,0);
+  stream.update(at(4096,-3072),false);
+  assert.equal(stream.busy.size,0);
+  assert.ok(stream.queue.length>0);
+  assert.equal(stream.rest,undefined);
+  stream.pauseDownloads(second.signal);
+  first.abort();
+  assert.equal(stream.busy.size,0,'the newer pause is still active');
+  second.abort();
+  assert.ok(stream.busy.size>0);
+  assert.ok([...stream.busy.keys()].every(k=>stream.wanted.has(k)));
+  assert.equal(stream.failed.size,0);
+}))
+
+test('pausing leaves decoding jobs and interactive previews alone',()=>offline(pan=>{
+  const {stream}=pan({window:6,steps:1});
+  const [decoding]=stream.busy.values();
+  stream.messages.set(decoding.id,decoding);
+  const pause=new AbortController();
+  stream.preview=new Map();
+  stream.pauseDownloads(pause.signal);
+  assert.equal(stream.paused,undefined);
+  stream.preview=undefined;
+  stream.pauseDownloads(pause.signal);
+  assert.equal(stream.busy.get(decoding.job.key),decoding);
+  assert.ok(!decoding.controller.signal.aborted);
+  stream.destroy();
+  pause.abort();
+  assert.equal(stream.busy.size,0);
+}))

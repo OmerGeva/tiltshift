@@ -15,7 +15,7 @@
     url.searchParams.delete('retry3d')
     history.replaceState(null,'',url)
   }
-  const imports={tiltshift:'./map.js'+version,'maplibre-gl':(gpu?'./maplibre-webgpu/':'./')+'maplibre-gl.mjs'+version}
+  const imports={'@tiltshift-maps/sdk':'./map.js'+version,'maplibre-gl':(gpu?'./maplibre-webgpu/':'./')+'maplibre-gl.mjs'+version}
   const map=document.createElement('script')
   map.type='importmap'
   map.textContent=JSON.stringify({imports})

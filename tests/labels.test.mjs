@@ -136,6 +136,46 @@ test('building detail is earned by proximity, with room for stations and selecte
   assert.ok(close.length>=2&&close.length<=6);
 });
 
+test('subway stops hold their place, leave room for streets and defer to modeled stations',()=>{
+  const at=(name,x,y)=>({name,kind:'station',center:toGeo(city,[x,y])});
+  const avenue={x:0,y:0,text:'5 Avenue',role:0,rank:189,angle:0};
+  const l=captions(),names=(zoom,options,landmarks,labels=[])=>{
+    if(options)l.configure(options);
+    return l.layout(view(zoom,landmarks),[{labels}]).map(p=>p.text);
+  };
+  assert.deepEqual(names(16.5,undefined,[],[avenue]),['5th Ave']);
+  const places=[at('23 St',0,0)];
+  assert.deepEqual(names(16.5,{places},[],[avenue]),['23 St'],'a stop replaces a street name that can move');
+  assert.deepEqual(names(15.5),[],'stops wait until single blocks are clear');
+  assert.deepEqual(names(16.5,{places,priorities:{transit:0}}),[]);
+  const width=colors=>{
+    l.configure({places:[{...places[0],colors}]});
+    return l.layout(view(16.5),[])[0].w;
+  };
+  const colors=['#d82233','#009952','#0062cf','#8e5c33','#f6bc26','#7c858c'];
+  assert.equal(width(['#d82233']),width(),'one line fits under any name');
+  assert.ok(width(colors)>width()&&width(colors)>=25,'a row of dots reserves its width');
+  const hall=model('Terminal','station',40,0);
+  assert.deepEqual(names(16.5,{places},[hall]),['Terminal']);
+  const many=Array.from({length:60},(_,i)=>at('Stop '+i,(i%6-2.5)*110,(Math.floor(i/6)-4.5)*110));
+  const count=names(16.2,{places:many}).length;
+  assert.ok(count>=3&&count<=6,`${count} stops on a phone`);
+});
+
+test('a stop is never drawn over a building',()=>{
+  const l=captions({places:[{name:'23 St',kind:'station',center:city.origin}]});
+  // One 60 m block, 40 m on a side.
+  const block=(x,y)=>({labels:[],field:{x:x-20,y:y-20,step:4,width:10,height:10,top:60,
+    values:new Uint16Array(100).fill(600)}});
+  const names=(pitch,zoom,batch)=>l.layout(new Camera(city,{center:city.origin,zoom,pitch,bearing:0,altitude:0},900,700),
+    [batch]).map(p=>p.text);
+  for(const zoom of [16.2,17,18]){
+    assert.deepEqual(names(50,zoom,block(0,-45)),[],'behind a tower at '+zoom);
+    assert.deepEqual(names(50,zoom,block(0,45)),['23 St'],'in front of a tower at '+zoom);
+    assert.deepEqual(names(0,zoom,block(0,0)),[],'under a roof at '+zoom);
+  }
+});
+
 test('a name selected at an intermediate zoom settles with the same contrast',()=>{
   const l=captions(),batches=[{labels:[{x:0,y:0,role:1,text:'Fort Reno',rank:139,angle:0}]}];
   const at=zoom=>l.layout(view(zoom),batches);

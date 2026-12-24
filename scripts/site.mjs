@@ -9,6 +9,9 @@ import {hash} from 'node:crypto'
 import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {build} from 'esbuild'
+import stillModels from '../hosting/still-models.json' with {type:'json'}
+import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
@@ -18,24 +21,99 @@ export function address(text,list,base,id){
   return text.replace(/(?<!<s>)(["'`])\/tiles\/([\w./-]*)/g,(_,quote,path)=>
     quote+base+(list.files[path]?placed(list,path):id+'/'+path))
 }
+// A named city needs the catalog and its manifest together. The catalog's
+// places are a projection of the landmarks in menu order. Keep that order
+// explicitly and let Brotli see just one copy of the names and coordinates.
+// Only make the fast path when it reproduces the actual catalog exactly.
+export function openingPair(catalog,city){
+  const region=catalog.cities.find(r=>r.id===city.id)
+  if(!region?.places.length)return
+  const fields=Object.keys(region.places[0])
+  const byId=new Map(city.landmarks.map((model,i)=>[model.id,i]))
+  const indices=region.places.map(place=>byId.get(place.id))
+  if(indices.includes(undefined))return
+  const check=indices.map(i=>Object.fromEntries(fields.map(key=>[key,city.landmarks[i][key]])))
+  if(JSON.stringify(check)!==JSON.stringify(region.places))return
+  const cities=catalog.cities.map(r=>r===region?{...r,places:indices}:r)
+  return {catalog:{...catalog,cities},city,fields}
+}
+
 /** A first visit has no connection to the tile host yet. Copy what the map
  * opens with next to the page, and say which address each copy stands for.
  * Of the opening tiles that is the landmark and its block. The map can ask for
  * the others again, and only finds them in the cache at their own address. */
 export async function nearby(out,found){
-  const {pin,base}=found,near={}
-  const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const {pin,base}=found,near={},pairs={}
+  const catalog=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const {cities}=catalog
+  const copy=async(data,extension)=>{
+    const file='/start/'+hash('sha256',data).slice(0,20)+extension
+    await writeFile(out+file,data)
+    return file
+  }
   const first=JSON.parse(await readFile('dist/start/first.json','utf8'))
   const names=['catalog.json',...cities.map(c=>c.id+'/city.json'),
     ...Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace(/^\/tiles\//,'')))]
   for(const name of names){
     const data=served(found,name,await readFile('tiles/'+name))
-    const file='/start/'+hash('sha256',data).slice(0,20)+extname(name)
-    await writeFile(out+file,data)
-    near[base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))]=file
+    const url=base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))
+    near[url]=await copy(data,extname(name))
+    if(name.endsWith('/city.json')){
+      const pair=openingPair(catalog,JSON.parse(data))
+      if(pair)pairs[pair.city.id]=await copy(JSON.stringify(pair),'.json')
+    }
   }
-  return {host:base+pin.id+'/catalog.json',files:near}
+  return {host:base+pin.id+'/catalog.json',files:near,pairs}
 }
+
+// Share the immutable manifest with /map. Knowing the two other names
+// at build time lets the landing page start them in the same round trip.
+export async function firstScene(out,near){
+  const id='new-york',pair=near.pairs[id]
+  if(!pair)return
+  const {city}=JSON.parse(await readFile(out+pair,'utf8'))
+  const root=new URL(id+'/',near.host).href
+  const files={'city.json':pair}
+  for(const file of [city.terrain,city.overview])if(file)files[file]=root+file
+  return {root,files}
+}
+/** Add visit counts to the public pages. Without a token there are none. */
+export async function analytics(out,config){
+  if(!config.token)return 0
+  const license=(await readFile('node_modules/posthog-js/LICENSE','utf8')).trim().replaceAll('*/','* /')
+  await build({entryPoints:['hosting/analytics.js'],outfile:out+'/hello.js',bundle:true,minify:true,format:'iife',
+    legalComments:'none',target:['safari17','chrome114','firefox117'],banner:{js:'/*! posthog-js\n'+license+'\n*/'},
+    define:{__TOKEN__:JSON.stringify(config.token)}})
+  let count=0
+  for await(const file of glob('**/*.html',{cwd:out})){
+    // This page only draws stills.
+    if(file==='render.html')continue
+    const html=await readFile(out+'/'+file,'utf8')
+    if(!html.includes('<title>'))throw Error('Missing title in '+file)
+    await writeFile(out+'/'+file,html.replace('<title>',()=>'<script async fetchpriority="low" src="/hello.js"></script>\n<title>'))
+    count++
+  }
+  return count
+}
+// Bundle only known asset paths. A missing portrait falls back to a map
+// still without making a second request on every visit.
+export async function shareIndex(out,files){
+  const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
+  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
+  const assets=new Set()
+  for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
+  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({
+    id,name,origin,scale,bounds,coverage,places:places.map(({id:key,name,center})=>{
+      const base=id+'/'+key
+      const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
+      const revision=files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
+      const still=pair('share/','.jpg')
+      const stale=still&&revision&&stillModels[base]!==revision
+      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{}}
+    })
+  }))
+}
+
 export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
   await rm(out,{recursive:true,force:true})
@@ -48,13 +126,33 @@ export async function stage(out){
     await writeFile(out+'/'+file,next)
     changed++
   }
+  await cp('hosting/shares',out+'/share',{recursive:true})
+  const index=await shareIndex(out,files)
+  await writeFile('.cache/share-index.json',JSON.stringify(index))
+  // Cached HTML can still request the old JPEG. Only those image requests
+  // need a redirect. No image jobs run during deployment.
+  const redirects=[]
+  for(const city of index)for(const p of city.places)if(p.stale&&p.portrait){
+    for(const theme of ['day','night']){
+      const base=city.id+'/'+p.id+'-'+theme
+      redirects.push('/share/'+base+'.jpg /home/license/portraits/'+base+'.webp?v='+p.revision+' 302')
+    }
+  }
+  if(redirects.length)await writeFile(out+'/_redirects','\n'+redirects.join('\n')+'\n',{flag:'a'})
   const near=await nearby(out,found),page=out+'/map.html',html=await readFile(page,'utf8')
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
     `<script>__NEAR__=${JSON.stringify(near)}</script>\n<title>`))
+  const scene=await firstScene(out,near)
+  if(scene){
+    const home=out+'/index.html',text=await readFile(home,'utf8')
+    await writeFile(home,text.replace('<title>',()=>
+      `<script>__SCENE__=${JSON.stringify(scene).replaceAll('<','\\u003c')}</script>\n<title>`))
+  }
+  const counted=await analytics(out,JSON.parse(await readFile('hosting/analytics.json','utf8')))
   // Last, since the copies must hold the final contents.
   const small=await pack(out)
-  console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed`)
+  console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed · ${counted?'visit counts on '+counted+' pages':'no visit counts, hosting/analytics.json has no token'}`)
 }
 const run=(command,args)=>{
   const {status,error}=spawnSync(command,args,{stdio:'inherit'})

@@ -2,10 +2,12 @@ import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpe
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
+import {plotID} from './plots';
+import {driveway,replaced,share,type Drive} from './access';
 import {coverCredit,coverIndex,hasCover} from './cover';
-import {coverageAt,local,rootURL,solidAt,survey} from './catalog';
+import {coverageAt,local,rootURL,solidAt,survey,type Region} from './catalog';
 import type {TiltshiftLayer} from './layer';
-import type {Theme} from './types';
+import type {LngLat,Theme} from './types';
 
 /** An OpenMapTiles-compatible TileJSON URL or vector source, e.g. PMTiles.
  * The default service is external. Set false to use only bundled data. */
@@ -18,7 +20,7 @@ const imageryCredit='<a href="https://science.nasa.gov/earth/earth-observatory/"
   '<a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO</a>';
 const tone=(day:string,night:string):Expr=>['case',['==',['global-state','bk-night'],true],night,day];
 
-function lightScale<T extends string|number>(a:T,b:T,c:T,d:T,e:T):Expr {
+function lightScale<T extends string|number|Expr>(a:T,b:T,c:T,d:T,e:T):Expr {
   return ['interpolate',['linear'],['number',['global-state','bk-light']],0,a,.25,b,.5,c,.75,d,1,e];
 }
 
@@ -49,12 +51,41 @@ const streetScale=(overview:Expr,close:Expr):Expr=>['interpolate',['linear'],['z
 const key:Expr=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name'],''];
 const kind=(name:string):FilterSpecification=>['==',['get','k'],name];
 const types=(...names:string[]):Expr=>['in',['get','class'],['literal',names]];
+
+/** OpenStreetMap colors range from a careful hex value to plain "yellow".
+ * Group them into muted day and night pairs. Each group is a layer with one
+ * color, so a theme change never has to rebuild the building tiles. */
+export const paints:Record<string,[string,string]>={
+  white:['#eeece8','#2a4070'],dark:['#94969d','#19294d'],
+  brick:['#c08a75','#403650'],clay:['#dcae93','#473e57'],
+  sand:['#c9bca5','#333b5a'],cream:['#e9dec4','#394466'],yellow:['#e8d198','#48495e'],
+  green:['#acc2a7','#20485d'],blue:['#a2b8c8','#23477a']
+};
+export const plaster:[string,string]=['#d2d0ce','#21355e'];
+/** The name of a group, or an empty string for gray, missing or unreadable
+ * colors such as "yellow;white". They keep the usual plaster. */
+export const paintOf:Expr=['case',['!',['has','colour']],'',
+  ['let','c',['to-rgba',['to-color',['get','colour'],plaster[0]]],
+  ['let','r',['at',0,['var','c']],'g',['at',1,['var','c']],'b',['at',2,['var','c']],
+  ['let','hi',['max',['var','r'],['var','g'],['var','b']],'lo',['min',['var','r'],['var','g'],['var','b']],
+  ['let','chroma',['-',['var','hi'],['var','lo']],
+    // From red at 0 to yellow at 1 while red is the strongest channel.
+    'warm',['/',['-',['var','g'],['var','b']],['max',1,['-',['var','hi'],['var','lo']]]],
+    ['case',
+      ['<',['var','chroma'],14],['case',['>=',['var','hi'],228],'white',['<',['var','hi'],115],'dark',''],
+      ['>',['var','b'],['var','r']],['case',['>',['var','g'],['+',['var','b'],6]],'green','blue'],
+      ['>',['var','g'],['+',['var','r'],6]],'green',
+      ['<',['var','warm'],.42],['case',['<',['var','hi'],205],'brick','clay'],
+      ['>=',['var','chroma'],105],['case',['<',['var','hi'],180],'brick','yellow'],
+      ['>=',['var','hi'],222],'cream','sand']
+  ]]]]] as unknown as Expr;
 const textPaint={
   'text-color':ink,'text-halo-color':halo,'text-halo-width':1.6,'text-halo-blur':.4
 };
 const typeface=['Arial','Helvetica Neue','sans-serif'];
 const bold=['Arial Bold','Arial','sans-serif'];
-const space='bk-label-space';
+const space='bk-label-space',drives='bk-drives';
+const driven=['service','minor','unclassified','living_street','residential','tertiary','secondary','primary','trunk'];
 
 // Use the regional map’s dark day ink and pale night ink from orbit.
 // Its place names take over from these labels as the user approaches.
@@ -194,7 +225,24 @@ function planetLayers():LayerSpecification[] {
   road('primary',6.4,['primary'],8.2,streetScale(lit('#999fa9','#986e60'),lit('#9da7b0','#5e5b6d')));
   road('express',5,['motorway','trunk'],10.7,streetScale(lit('#919ba6','#b67f60'),lit('#99a3ad','#685f6b')));
   const floor:Expr=['coalesce',['get','render_height'],7];
-  const layers:LayerSpecification[]=[...ground,...edges,...streets,
+  const houses=(id:string,paint:string,[day,night]:[string,string]):LayerSpecification=>({
+    id,type:'fill-extrusion',...base('building'),minzoom:12,
+    filter:['all',['!=',['get','hide_3d'],true],['==',paintOf,paint]],
+    // MapLibre adds ambient light to this material. Match the resulting
+    // roof to the low-rise survey in both themes, independent of height.
+    paint:{'fill-extrusion-color':lit(day,night),
+      'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
+      'fill-extrusion-opacity-transition':{duration:180},
+      'fill-extrusion-height':floor,
+      'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
+      'fill-extrusion-vertical-gradient':true}
+  });
+  const layers:LayerSpecification[]=[...ground,...edges,
+    // Over the curb and under the street, so no edge crosses the mouth.
+    {id:drives,type:'fill',source:drives,minzoom:13,paint:{'fill-color':lightScale<Expr>(
+      ...[0,.25,.5,.75,1].map((t):Expr=>['interpolate',['linear'],['literal',t],
+        0,['to-color',['get','day'],'#a2acb4'],1,['to-color',['get','night'],'#495575']]) as [Expr,Expr,Expr,Expr,Expr])}},
+    ...streets,
     {id:'bk-ferry',type:'line',...base('transportation'),minzoom:10,filter:types('ferry'),
       paint:{'line-dasharray':[3,3],'line-width':1.65,'line-opacity':.76,'line-color':lit('#218bb9','#4c94cc')}},
     {id:'bk-shadow',type:'fill',...base('building'),minzoom:12,
@@ -203,26 +251,25 @@ function planetLayers():LayerSpecification[] {
         'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2.6,3.4]],20,['literal',[21,25]]],
         'fill-opacity':['case',['global-state','bk-streets'],.36,0],
         'fill-opacity-transition':{duration:180}}},
-    {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
-      filter:['!=',['get','hide_3d'],true],
-      // MapLibre adds ambient light to this material. Match the resulting
-      // roof to the low-rise survey in both themes, independent of height.
-      paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
-        'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
-        'fill-extrusion-opacity-transition':{duration:180},
-        'fill-extrusion-height':floor,
-        'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
-        'fill-extrusion-vertical-gradient':true}},
+    houses('bk-houses','',plaster),
+    // Only z14 tiles carry colors.
+    ...Object.entries(paints).map(([name,pair])=>({...houses('bk-houses-'+name,name,pair),minzoom:13})),
     {id:'bk-waters',type:'symbol',...base('water_name'),minzoom:6,
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
       paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':tone('#58bcdf','#0c347a'),'text-halo-width':1}},
-    // Only park names from the POI feed. The city renderer owns model captions.
+    // Only parks and subway stops from the POI feed. The city renderer owns model captions.
     {id:'bk-park-names',type:'symbol',...base('poi'),minzoom:14,
       filter:nearby(['all',['has','name'],types('park','national_park','nature_reserve')]),
       layout:{'text-field':key,'text-font':bold,'text-size':13,'text-max-width':12,
         'text-padding':22,'symbol-sort-key':rank},
       paint:{...textPaint,'text-color':tone(...labelInk.park),'text-halo-width':1.5}},
+    {id:'bk-station-names',type:'symbol',...base('poi'),minzoom:16,
+      filter:nearby(['all',['has','name'],['==',['get','subclass'],'subway']]),
+      // The dot marks the station, as it does in the city renderer.
+      layout:{'text-field':['format',key,{},'\n●',{'font-scale':.75}],'text-font':bold,'text-size':12.2,'text-max-width':11,
+        'text-anchor':'bottom','text-padding':20,'symbol-sort-key':rank},
+      paint:{...textPaint,'text-color':tone(...labelInk.transit),'text-halo-width':1.5}},
     {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:13,
       filter:nearby(['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
         15,types('motorway','trunk','primary','secondary','tertiary'),
@@ -267,15 +314,6 @@ function themedLayers(layers:LayerSpecification[]) {
   return layers;
 }
 
-// A coarse test avoids downloading the index elsewhere. The exact sparse
-// rows decide which XYZ tiles can be requested, including wrapped worlds.
-function nearUS(map:Host){
-  const b=map.getBounds();
-  const west=b.getWest(),east=b.getEast()+(b.getEast()<west?360:0);
-  const turn=Math.floor((east+190)/360);
-  return b.getNorth()>=18&&b.getSouth()<=72&&west<=-66+360*turn;
-}
-
 const coverId='bk-land-cover';
 
 // At steep pitch the apparent area of a ground tile falls as distance³.
@@ -305,7 +343,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let live=false,scheduled=false,started=false,earlyBlocks=false;
   let streets=false,openingTimer=0;
   let retireTimer=0,edgeTimer=0,deadline=0;
-  const cityNames=['bk-street-names','bk-park-names'];
+  const cityNames=['bk-street-names','bk-park-names','bk-station-names'];
   let localNames=false;
   const show=(id:string,visible:boolean)=>{
     if(localNames&&cityNames.includes(id))visible=false;
@@ -332,7 +370,8 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       grid.calculateTileZoom=buildingZoom;
     }
     for(const entry of layers){
-      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building')continue;
+      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building'||
+        entry.id.startsWith('bk-houses-'))continue;
       const id=entry.id+'-blocks';
       if(early&&!map.getLayer(id))map.addLayer({...entry,id,source:blocks},entry.id);
       else show(id,early);
@@ -341,7 +380,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let request:AbortController|undefined;
   let retryAt=0;
   const startCover=()=>{
-    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt||!nearUS(map))return;
+    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt)return;
     const {signal}=request=new AbortController();
     coverIndex(cover,signal).then(index=>{
       if(signal.aborted||!map.getLayer(layer.id))return;
@@ -457,6 +496,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     if(need&&source&&!map.getSource(planet)){
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
       map.addSource(space,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addSource(drives,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       // Only the ground passes through the survey mask. Keep every
       // glyph above it and preserve the order of caller-owned layers.
       const start=layer.id+'-ink-start';
@@ -483,12 +523,71 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   // The ground anchors travel with the map. Only send a new layout
   // when names change, rotate or resize, never for each frame of a fade.
   let previous:TiltshiftLayer['captions']|undefined,signature='';
+  // Fit the world around the lot on screen: join its driveway to a street
+  // and leave out the buildings that its model replaces. Tiles below z14
+  // are too coarse for either. While something is missing, look again now
+  // and then rather than on every frame.
+  interface Fit {drives:Drive[];hidden:number[];done?:boolean}
+  const fits=new Map<Region,Fit>(),apart=new Set<Region>();
+  let nextLook=0,soon:number|undefined;
+  const look=(region:Region,streets:()=>LngLat[][],buildings:()=>{id:number;rings:LngLat[][]}[]):Fit=>{
+    const footprints=(region.replace??[]).map(ring=>ring.map(p=>local(region,p)));
+    // Tiles with a lot carry an id for this. See plots.ts. Other tiles can
+    // join many buildings. Those stay, unless the lot replaces them all.
+    const hidden=!footprints.length?[]:buildings().filter(b=>b.rings.length&&
+      b.rings.every(ring=>share(ring.map(q=>local(region,q)),footprints)>=replaced)).map(b=>b.id);
+    const found=(region.access??[]).map(a=>driveway(region,a,streets()));
+    return {drives:found,hidden:[...new Set(footprints.length?[plotID(region),...hidden]:[])],done:found.every(d=>d.properties.joined)};
+  };
+  const fit=(lots:readonly Region[])=>{
+    const near=map.getZoom()>=14,sites=lots.filter(r=>r.access||r.replace),now=performance.now();
+    // Its own id can hide a building before anybody looks at the tiles.
+    for(const r of sites)if(!fits.has(r))fits.set(r,{drives:[],hidden:r.replace?[plotID(r)]:[]});
+    const open=near?sites.filter(r=>!fits.get(r)!.done&&map.getBounds().contains(r.origin)):[];
+    // A new lot gets its first look also when the map has come to rest.
+    if(now<nextLook&&soon===undefined&&open.some(r=>fits.get(r)!.done===undefined))
+      soon=window.setTimeout(()=>{soon=undefined;map.triggerRepaint();},nextLook-now);
+    if(open.length&&now>=nextLook&&map.isSourceLoaded(planet)){
+      nextLook=performance.now()+500;
+      let ways:LngLat[][]|undefined,houses:{id:number;rings:LngLat[][]}[]|undefined;
+      const streets=()=>ways??=map.querySourceFeatures(planet,{sourceLayer:'transportation',
+        filter:['all',types(...driven),['!',['in',['get','brunnel'],['literal',['tunnel','bridge']]]]]}).flatMap(({geometry:g})=>
+        (g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[]) as LngLat[][]);
+      const buildings=()=>houses??=map.querySourceFeatures(planet,{sourceLayer:'building'}).flatMap(({id,geometry:g})=>
+        typeof id!=='number'?[]:[{id,rings:(g.type==='Polygon'?[g.coordinates[0]]:
+          g.type==='MultiPolygon'?g.coordinates.map(p=>p[0]):[]) as LngLat[][]}]);
+      for(const r of open)fits.set(r,look(r,streets,buildings));
+    }
+    // The new filter reaches the tiles in the next frame. Wait until they
+    // have dropped the old building, then let its neighbors cover the lot.
+    for(const r of apart)if(!near||!sites.includes(r))apart.delete(r);
+    if(fresh)fresh=false;
+    else if(near&&sites.some(r=>fits.has(r)&&!apart.has(r))&&map.isSourceLoaded(planet))
+      for(const r of sites)if(fits.get(r)?.hidden.every(id=>without.includes(id)))apart.add(r);
+    layer.setWorldDepth(r=>apart.has(r));
+    const found=sites.flatMap(r=>fits.get(r)??[]);
+    // New data draws a frame, and a frame leads back here.
+    const paved=JSON.stringify(found.flatMap(f=>f.drives));
+    if(paved!==drawn){
+      drawn=paved;
+      map.getSource<GeoJSONSource>(drives)?.setData({type:'FeatureCollection',features:found.flatMap(f=>f.drives)});
+    }
+    const hidden=[...new Set(found.flatMap(f=>f.hidden))].sort((a,b)=>a-b);
+    if(hidden.join()===without.join())return;
+    without=hidden;fresh=true;
+    for(const entry of layers)if('source-layer' in entry&&entry['source-layer']==='building'){
+      const own=entry.filter as FilterSpecification;
+      map.setFilter(entry.id,hidden.length?['all',own,['!',['in',['id'],['literal',hidden]]]] as FilterSpecification:own);
+    }
+  };
+  let without:number[]=[],drawn='[]',fresh=false;
   const reserve=()=>{
     if(!live||!source)return;
     // The horizon can need world tiles even when the city already labels
     // the foreground. Don't fill its intentional gaps with a second layout.
     const region=layer.city&&layer.catalog?.cities.find(r=>r.id===layer.city);
-    const useCity=!!region&&coverageAt(region,...local(region,map.getCenter().toArray()))>=solidAt(map.getZoom());
+    const useCity=!!region&&coverageAt(region,...local(region,map.getCenter().toArray()))>=solidAt(map.getZoom(),region);
+    fit(layer.regions);
     if(localNames!==useCity){
       localNames=useCity;
       for(const id of cityNames)show(id,labels);

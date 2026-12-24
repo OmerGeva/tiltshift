@@ -2,7 +2,10 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="/mark.svg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/mark.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script src="./ui/host.js"></script>
 <link rel="modulepreload" href="./instant/instant.js">
 <link rel="modulepreload" href="./instant/chunk.js">
@@ -30,6 +33,9 @@
  </button>
  <button id="labels" title="Place labels" aria-label="Place labels" aria-pressed="false">Aa</button>
 </aside>
+<button id="share" class="pane" disabled title="Copy map link" aria-label="Copy map link">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg>
+</button>
 <div id="zoom" class="pane">
  <button id="north" title="Reset bearing" aria-label="Reset bearing"><svg viewBox="0 0 24 24" stroke="none"><path fill="#fa4e33" stroke="none" d="m12 1 5 11H7z"/><path fill="currentColor" stroke="none" d="m12 23-5-11h10z"/></svg></button>
  <button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>

@@ -5,6 +5,21 @@ export interface Relief {
   width:number; height:number; x:number; y:number; step:number;
   values:Int16Array;
   detail?:{scale:number; offsets:Map<number,Int16Array>};
+  /** Lots that each stand on level ground. The nearest one counts. */
+  plots?:{x:number;y:number;level:number}[];
+}
+
+/** Level ground around one or more lots, in a single cell. */
+export const level=(plots:NonNullable<Relief['plots']>):Relief=>
+  ({width:2,height:2,x:-5e8,y:-5e8,step:1e9,values:new Int16Array(4),plots});
+
+function plot(plots:NonNullable<Relief['plots']>,x:number,y:number) {
+  let best=Infinity,height=0;
+  for(const p of plots){
+    const d=(p.x-x)**2+(p.y-y)**2;
+    if(d<best){best=d;height=p.level;}
+  }
+  return height;
 }
 
 export async function readRelief(bytes:ArrayBuffer) {
@@ -72,6 +87,7 @@ export function cellStep(g:Relief,x:number,y:number) {
 /** The diagonal runs NW-SE. Use these same two planes when splitting surfaces. */
 export function groundAt(g:Relief|undefined,x:number,y:number) {
   if(!g)return 0;
+  if(g.plots)return plot(g.plots,x,y);
   if(g.window)requireCell(g.window,x,y);
   const u=Math.max(0,Math.min(g.width-1,(x-g.x)/g.step));
   const v=Math.max(0,Math.min(g.height-1,(y-g.y)/g.step));

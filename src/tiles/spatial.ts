@@ -128,13 +128,44 @@ export function modelAsset(m:Landmark,c:Camera,compact=false){
   const file=m.overview&&pp<(m.detail||57)*(later?2:1)?m.overview:m.file;
   return {file,pp};
 }
-export function shownModels(c:Camera):Landmark[] {
-  return c.city.landmarks.filter(m=>{
+// The compiler measures a model's horizontal radius, not the half side of
+// a square. The corners of the square around a long park or bridge can
+// reach several blocks beyond the site. Check the disc against each side
+// of the view, with room for shadows, terrain and lights. Keep the broader
+// selection for reflected views, moving objects and custom camera shots.
+function beyond(c:Camera,m:Landmark,top:number){
+  const pad=32+2*Math.max(m.height,top,0);
+  // The largest possible gap between the circle and its enclosing square.
+  if(m.radius*(Math.SQRT2-1)<=pad||m.motion||c.shot)return false;
+  const [x,y]=m.position;
+  for(const [a,b,z,d] of c.planes){
+    const side=a*x+b*y+d+Math.max(z*top,0);
+    if(side+(m.radius+pad)*Math.hypot(a,b)<0)return true;
+  }
+  return false;
+}
+
+// The same landmarks are tested for the camera, a possible next view and
+// the labels. Only a change of elevation grid can move their tops.
+type Heights={relief:CityManifest['relief']; tops:Float64Array};
+const heights=new WeakMap<CityManifest,Heights>();
+export function shownModels(c:Camera,compact=false):Landmark[] {
+  const {city}=c,{relief,landmarks}=city;
+  let known=heights.get(city);
+  if(!known||known.relief!==relief){
+    const tops=Float64Array.from(landmarks,m=>{
+      const [x,y,z]=m.position;
+      return groundAt(relief,x,y)+z+m.height;
+    });
+    heights.set(city,known={relief,tops});
+  }
+  const {tops}=known;
+  return landmarks.filter((m,i)=>{
     // A route can span kilometres even when each car is only two pixels wide.
     if(m.consist&&c.view.zoom<15.5)return false;
-    const [x,y,z]=m.position;
-    const top=groundAt(c.city.relief,x,y)+z+m.height;
+    const x=m.position[0],y=m.position[1],top=tops[i];
     return c.intersects(x,y,m.radius,top) &&
-      Math.max(m.radius,m.height*.5)/Math.max(.001,c.depth(x,y,top*.55)/c.focal) > .7;
+      Math.max(m.radius,m.height*.5)/Math.max(.001,c.depth(x,y,top*.55)/c.focal) > .7 &&
+      !(compact&&beyond(c,m,top));
   });
 }

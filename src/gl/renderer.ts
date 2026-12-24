@@ -42,10 +42,13 @@ export class Program {
   finish() {
     const {gl,shaders}=this;
     if(!shaders.length)return;
-    for(const shader of shaders)
-      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader)||'Shader failed');
-    if(!gl.getProgramParameter(this.id,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(this.id) || 'Link failed');
-    for(let i=0;i<gl.getProgramParameter(this.id,gl.ACTIVE_UNIFORMS);i++) {
+    if(!gl.getProgramParameter(this.id,gl.LINK_STATUS)){
+      for(const shader of shaders)
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader)||'Shader failed');
+      throw Error(gl.getProgramInfoLog(this.id) || 'Link failed');
+    }
+    const uniforms=gl.getProgramParameter(this.id,gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<uniforms;i++) {
       const name=gl.getActiveUniform(this.id,i)!.name;
       this.locations[name]=gl.getUniformLocation(this.id,name)!;
     }
@@ -60,6 +63,22 @@ export class Program {
   destroy(){for(const s of this.shaders)this.gl.deleteShader(s);this.gl.deleteProgram(this.id);}
 }
 
+
+/** Most landmarks have no UVs or dimensions. If every bit of those lanes
+ * is zero, keep one zero pair for the draw in front of the vertex data.
+ * Keep the inputs intact for glass, stadium seating and other mapped faces. */
+function plainVertices(mesh:Geometry) {
+  // The shared tree, lamp and vehicle instances have no height field.
+  if(mesh.compact||!mesh.field||mesh.field.spans||mesh.groundIndices)return;
+  const src=new Uint32Array(mesh.vertices);
+  for(let i=0;i<src.length;i+=8)if(src[i+5]|src[i+6]|src[i+7])return;
+  const dst=new Uint32Array(2+src.length/8*5);
+  for(let i=0,j=2;i<src.length;i+=8,j+=5){
+    dst[j]=src[i];dst[j+1]=src[i+1];dst[j+2]=src[i+2];
+    dst[j+3]=src[i+3];dst[j+4]=src[i+4];
+  }
+  return dst;
+}
 
 let serial=0;
 export class Batch implements Scene.Batch {
@@ -92,10 +111,18 @@ export class Batch implements Scene.Batch {
     gl.bindVertexArray(this.vao);
     this.vbo=gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER,this.vbo);
-    gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
+    const plain=plainVertices(mesh);
+    const vertices=plain??mesh.vertices;
+    gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    const stride=mesh.compact?16:plain?20:STRIDE;
     const attr=(i:number,size:number,type:number,normalize:boolean,offset:number)=>{
       gl.enableVertexAttribArray(i);
-      gl.vertexAttribPointer(i,size,type,normalize,mesh.compact?16:STRIDE,offset);
+      // A non-instanced draw always uses instance zero. Keep these inputs
+      // on the VAO, independent of generic values in a shared GL context.
+      if(plain&&i>=3){
+        gl.vertexAttribPointer(i,size,type,normalize,0,0);
+        gl.vertexAttribDivisor(i,1);
+      }else gl.vertexAttribPointer(i,size,type,normalize,stride,offset+(plain?8:0));
     };
     attr(0,3,gl.FLOAT,false,0);
     if (mesh.compact) attr(2,4,gl.UNSIGNED_BYTE,false,12);
@@ -113,7 +140,7 @@ export class Batch implements Scene.Batch {
     this.clusters=mesh.clusters;
     this.paneIndices=mesh.paneIndices??0;
     this.count=mesh.indices.length-this.paneIndices;
-    this.bytes=mesh.indices.byteLength+mesh.vertices.byteLength+(mesh.clusters?.byteLength??0);
+    this.bytes=mesh.indices.byteLength+vertices.byteLength+(mesh.clusters?.byteLength??0);
     this.labels=mesh.labels;
     this.water=mesh.water;
     this.bytes+=mesh.water?.byteLength??0;
@@ -311,8 +338,8 @@ export class Renderer implements Scene.Engine {
       m.vertex(x,y,0,UP,0);
     m.quad(0);
     this.ground=new Batch(gl,m.finish());
-    this.instances=new Instances(gl,quality);
     this.objects=[7,3,1,1,1].map((length,lod)=>Array.from({length},(_,i)=>new Batch(gl,objectMesh(i,lod))));
+    this.instances=new Instances(gl,quality,this.objects,this.lightsVAO);
     this.resolution=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),quality==='high'?4096:quality==='low'?1024:2048);
     // One shadow texture serves both depth comparisons and blocker searches.
     this.rawDepth=gl.createSampler()!;
@@ -418,7 +445,6 @@ export class Renderer implements Scene.Engine {
       // Broadleaf caps and palm fronds face the eye. Folded conifer
       // boughs need both sides, as do the cutaway trees in a mirror.
       cull(!shadow&&!mirror&&(list.kind===0||list.kind===2));
-      gl.bindVertexArray(obj.vao);
       list.bind(true);
       gl.drawElementsInstanced(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0,list.count);
       this.calls++;this.triangles+=obj.count*list.count/3;
@@ -483,7 +509,6 @@ export class Renderer implements Scene.Engine {
     gl.uniform3fv(l.eye,c.eye);
     const [x,y,z]=[c.right,c.up,c.forward];
     gl.uniformMatrix3fv(l.camera,false,[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]]);
-    gl.bindVertexArray(this.lightsVAO);
     for(const list of this.instances.lights) {
       if(!list.count)continue;
       gl.uniform1i(l.street,+(list.kind===4));

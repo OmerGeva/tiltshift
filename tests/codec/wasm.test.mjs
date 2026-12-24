@@ -9,6 +9,7 @@ import {randomModel,randomOverview,randomTerrain,randomTile,rng} from './random.
 import {binaries,compile,compiler,record} from '../../scripts/wasm.mjs';
 
 const {unpackTile}=await source('src/wire.ts');
+const {shareCorners}=await source('src/mesh.ts');
 const cities=readdirSync('tiles').filter(c=>c!=='earth'&&existsSync(`tiles/${c}/city.json`));
 /** The largest tile of a level, then more spread over the sizes. */
 function sample(id,level,n) {
@@ -157,7 +158,10 @@ test('the worker draws the same map with, without and before the module',async()
   const {file,position}=models[0],model=bytes(`tiles/${cities[0]}/${file}`),overview=bytes(`tiles/${cities[0]}/overview.bka`);
   jobs.push({id:5,data:model,position,want:decodeModel(model,position,terrain)});
   jobs.push({id:6,data:overview,overview:true,want:decodeOverview(overview)});
-  for(const job of jobs.slice(-2))narrow(job.want);
+  for(const job of jobs.slice(-2)){
+    narrow(job.want);
+    if(job.position)shareCorners(job.want);
+  }
   const code='https://example.test/mesh.bin';
   const messages=[{grid:terrain,ways:[...ways]},...jobs.map(({want,...job})=>job),{id:9,data:new Uint8Array([31,1,2]).buffer},{id:10,data:new ArrayBuffer(12)}];
   const {compile:real}=WebAssembly,zipped=readFileSync('dist/mesh.bin');

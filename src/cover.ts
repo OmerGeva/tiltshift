@@ -1,7 +1,10 @@
 import type {Region} from './catalog';
+import type {Index} from './cover-index';
+
+export {hasCover} from './cover-index';
 
 // Separate from the city catalog. A new landmark never republishes this layer.
-const hosted='https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/';
+const hosted='https://cover.tiltshiftmaps.com/';
 
 export function coverRoot(option?:boolean|string){
   if(!option)return;
@@ -20,6 +23,10 @@ export function coverCredit(root:string){
   link.rel='noopener noreferrer';
   return link.outerHTML;
 }
+
+/** The city tiles hold data under terms that ask for a visible credit, such as
+ * CC BY 4.0 for Washington, DC. This page names every publisher and license. */
+export const dataCredit='<a href="https://tiltshiftmaps.com/home/license/" target="_blank" rel="noopener noreferrer">Map data credits</a>';
 
 type Asset={file:string;width:number;height:number};
 type Grid=Pick<Region,'bounds'|'scale'|'origin'>&{full:Asset;small:Asset};
@@ -63,27 +70,9 @@ async function cityImage(root:string,region:Region,compact:boolean,signal:AbortS
   return {blob,width,height};
 }
 
-interface Index {
-  version:number;
-  tileSize:number;
-  minzoom:number;
-  maxzoom:number;
-  rows:Record<number,Record<number,number[]>>;
-}
 export async function coverIndex(root:string,signal:AbortSignal):Promise<Index>{
   const index:Index=await (await read(root+'index.json',signal)).json();
-  if(index.version!==1||index.tileSize!==1024||index.minzoom!==4||index.maxzoom!==12||!index.rows)
+  if(index.tileSize!==1024||index.minzoom!==4||index.maxzoom!==12||!(index.version===1&&index.rows||index.version===2&&index.grid))
     throw Error('Invalid land cover index');
   return index;
-}
-
-/** Row entries are inclusive [west,east] pairs. Do not request empty ocean,
- * other countries, or holes such as a transparent tile over a reservoir. */
-export function hasCover(index:Index,{z,x,y}:{z:number;x:number;y:number}){
-  const spans=index.rows[z]?.[y];
-  if(spans)for(let i=0;i<spans.length;i+=2){
-    if(x<spans[i])return false;
-    if(x<=spans[i+1])return true;
-  }
-  return false;
 }
