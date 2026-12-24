@@ -101,8 +101,14 @@ export async function analytics(out,config){
 export async function shareIndex(out,files){
   const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
   for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push({...home,listed:listedLot(home.id)})
+  // Each model states its own license. Its folder is also the public source.
+  const sources=new Map()
+  for await(const file of glob(['cities/*/landmarks/*/source.json','examples/*/cities/*/landmarks/*/source.json'])){
+    const [city,,id]=file.split(/[\\/]/).slice(-4)
+    sources.set(city+'/'+id,{license:JSON.parse(await readFile(file,'utf8')).license,source:file.replaceAll('\\','/').replace('/source.json','')})
+  }
   const assets=new Set()
-  for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
+  for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp','home/license/records/*/*.json'],{cwd:out}))assets.add(file)
   return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
     id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
@@ -110,7 +116,8 @@ export async function shareIndex(out,files){
       const revision=files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
       const still=pair('share/','.jpg')
       const stale=still&&revision&&stillModels[base]!==revision
-      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{}}
+      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{},
+        ...sources.get(base),...assets.has('home/license/records/'+base+'.json')?{record:true}:{}}
     })
   }))
 }

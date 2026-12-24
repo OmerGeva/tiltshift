@@ -12,16 +12,24 @@ export const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;'
 export const mapLink=(city,place)=>site+'/map?'+new URLSearchParams({city:city.id,...place?{place:place.id}:{}})
 
 export const description=(city,place)=>place?
-  `Explore ${place.name} in 3D. Turn, tilt and zoom an interactive, open-source map of ${city.name} in your browser, by day or night.`:
+  `3D model of ${place.name} in ${city.name}${place.license==='MIT'?', free and open source under the MIT license':''}. Turn, tilt and zoom it in your browser, by day or night.`:
   `Explore ${city.name} in 3D. An interactive, open-source map of its buildings, streets and landmarks that runs in your browser.`
+
+const repo='https://github.com/tiltshift-maps/tiltshift/'
+// The license covers Tiltshift's model. The record lists the terms of its data.
+const model=(city,place,url,image)=>({'@type':'3DModel',name:'3D model of '+place.name,url,image,about:{'@id':url+'#place'},
+  isAccessibleForFree:true,creator:{'@type':'Organization',name:'Tiltshift',url:site+'/'},
+  ...place.license==='MIT'?{license:repo+'blob/main/LICENSE'}:{},
+  ...place.source?{isBasedOn:repo+'tree/main/'+place.source}:{},
+  ...place.record?{usageInfo:site+'/home/license/#'+city.id+'/'+place.id}:{}})
 
 /** Schema.org facts for a map page. Only what the catalog knows for certain. */
 export function facts(city,place,image){
   const url=mapLink(city,place),area={'@type':'Place',name:city.name,url:mapLink(city)}
-  const spot=place?{'@type':'Place',name:place.name,url,image,hasMap:url,containedInPlace:area,
+  const spot=place?{'@type':'Place','@id':url+'#place',name:place.name,url,image,hasMap:url,containedInPlace:area,
     geo:{'@type':'GeoCoordinates',latitude:place.center[1],longitude:place.center[0]}}:{...area,image,hasMap:url}
   const trail=[['Tiltshift',site+'/'],[city.name,area.url],...place?[[place.name,url]]:[]]
-  return {'@context':'https://schema.org','@graph':[spot,{'@type':'BreadcrumbList',
+  return {'@context':'https://schema.org','@graph':[spot,...place?[model(city,place,url,image)]:[],{'@type':'BreadcrumbList',
     itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]}
 }
 // A name with a closing tag in it must not end the script.

@@ -7,7 +7,7 @@ import {directory,listedLot,mapLink,sitemap} from '../../hosting/search.js'
 const region={origin:[0,0],scale:[1,1],bounds:[0,0,10,10],coverage:{width:1,height:1,values:'/w=='}}
 const cities=[
   {...region,id:'new-york',name:'New York',places:[
-    {id:'first',name:'First',center:[1,1],portrait:true,still:true},
+    {id:'first',name:'First',center:[1,1],portrait:true,still:true,license:'MIT',source:'cities/new-york/landmarks/first',record:true},
     {id:'second',name:'A & B </script>',center:[8,8],portrait:true,still:true}]},
   {...region,id:'home',name:'Home',origin:[50,50],listed:false,places:[{id:'house',name:'House',center:[51,51],portrait:true}]}]
 const tags=query=>card(new URL('https://preview.example/map?'+query),cities)
@@ -22,13 +22,22 @@ test('every camera, theme and host of a place shares one address',()=>{
     assert.equal(canonical(tags(q)),'https://tiltshiftmaps.com/map?city=new-york',q)
 })
 test('a place describes itself, and its name cannot leave the tags',()=>{
-  const html=tags('place=second'),[place,trail]=data(html)['@graph']
+  const html=tags('place=second'),[place,model,trail]=data(html)['@graph']
   assert.equal(place.name,'A & B </script>')
   assert.deepEqual([place.geo.latitude,place.geo.longitude],[8,8])
   assert.equal(place.image,'https://tiltshiftmaps.com/home/license/portraits/new-york/second-day.webp')
   assert.deepEqual(trail.itemListElement.map(x=>x.name),['Tiltshift','New York','A & B </script>'])
-  assert.match(html,/<meta name="description" content="Explore A &amp; B &lt;\/script&gt; in 3D\./)
+  assert.match(html,/<meta name="description" content="3D model of A &amp; B &lt;\/script&gt; in New York\./)
+  assert.equal(model.name,'3D model of A & B </script>')
   assert.equal(html.match(/<\/script>/g).length,1)
+})
+test('a page says MIT only when the model does',()=>{
+  const first=tags('place=first'),model=data(first)['@graph'][1]
+  assert.match(first,/name="description" content="3D model of First in New York, free and open source under the MIT license\./)
+  assert.equal(model.license,'https://github.com/tiltshift-maps/tiltshift/blob/main/LICENSE')
+  assert.equal(model.isBasedOn,'https://github.com/tiltshift-maps/tiltshift/tree/main/cities/new-york/landmarks/first')
+  assert.equal(model.usageInfo,'https://tiltshiftmaps.com/home/license/#new-york/first')
+  assert.doesNotMatch(tags('place=second'),/MIT|"license"|isBasedOn/)
 })
 test('unlisted lots, unknown cities and the open world stay out',()=>{
   for(const q of ['city=home','city=home&place=house','place=house','city=tokyo','view=90,0,15,30,0,0']){
@@ -53,7 +62,7 @@ test('the page keeps one title, heading and description',async()=>{
   const page=await readFile('site/map.html','utf8')
   const html=await (await sharePage(new Request('https://preview.example/map?place=first'),{fetch:()=>new Response(page)},cities)).text()
   assert.equal(html.match(/<title>/g).length,1)
-  assert.match(html,/<h1 id="heading" class="sr">First in 3D, New York<\/h1>/)
+  assert.match(html,/<h1 id="heading" class="sr">3D model of First, New York<\/h1>/)
 })
 test('public pages name their address, and the structured data parses',async()=>{
   for(const [file,path] of [['home/index','/'],['home/sdk/index','/home/sdk/'],['home/license/index','/home/license/'],['home/faq/index','/home/faq/'],['navigation','/navigation']]){

@@ -14,7 +14,7 @@ const tags=query=>card(link(query),cities)
 
 test('named places prefer catalog portraits, with light overriding legacy night',()=>{
   const html=tags('city=new-york&place=second')
-  assert.match(html,/<title>A &amp; B in 3D · New York · Tiltshift<\/title>/)
+  assert.match(html,/<title>A &amp; B 3D model · New York · Tiltshift<\/title>/)
   assert.ok(html.includes('<meta property="og:title" content="A &amp; B · New York">'))
   assert.ok(tags('view=7,7,15,30,0,0').includes('<meta property="og:title" content="New York">'))
   assert.match(html,/https:\/\/preview.example\/home\/license\/portraits\/new-york\/second-night.webp/)
