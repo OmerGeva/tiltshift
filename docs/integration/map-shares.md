@@ -24,9 +24,12 @@ after 30 days. Keep the render origin fixed to the preview host.
 
 Cloudflare's [lab sessions](https://developers.cloudflare.com/browser-run/features/lab/)
 provide software WebGL for testing only. The production config deliberately
-has no lab binding. Before releasing both paths, replace the experimental
-renderer with a production WebGL service and provision a separate bucket,
-expiry rule and rate limit. Check cold latency on real messaging clients.
+has no lab binding. Production stores explicit captures in the separate
+`tiltshift-map-shares` bucket with 30-day expiry on `capture/` and its own
+rate limit. An expired capture or a camera URL without an image uses
+a nearby static view in production. The original camera still opens in
+the interactive map. Use a supported renderer before enabling automatic
+camera rendering on the production route.
 
 Run `node --test tests/integration/share.test.mjs` and, after the build,
 `node tests/web/share.mjs`. For a live check, compare the same custom view

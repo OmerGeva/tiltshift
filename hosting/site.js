@@ -1,16 +1,19 @@
-import {snapshot} from './snapshot.js'
+import {frame,snapshot} from './snapshot.js'
 // The same pinned catalog as the browser, bundled once with the Worker.
 import cities from '../.cache/share-index.json' with {type:'json'}
-import {sharePage} from './share.js'
+import {describe,sharePage} from './share.js'
 import worker from './worker.js'
 
 export default {
   fetch(request,env){
     const url=new URL(request.url)
-    if(url.pathname==='/snapshot')return snapshot(request,env)
+    if(url.pathname==='/snapshot')return snapshot(request,env,()=>{
+      const {path}=describe(url,cities,false)
+      return env.ASSETS.fetch(new Request(new URL(path,url),{method:request.method}))
+    })
     const legacy=url.pathname==='/'&&['city','place','view','local'].some(k=>url.searchParams.has(k))
     if((url.pathname==='/map'||legacy)&&['GET','HEAD'].includes(request.method))
-      return sharePage(request,env.ASSETS,cities,!!env.SHOTS)
+      return sharePage(request,env.ASSETS,cities,!!env.SHOTS&&!!(env.BROWSER||frame(url.searchParams)?.id))
     return worker.fetch(request,env)
   }
 }

@@ -70,3 +70,12 @@ test('capture IDs cannot overwrite address-bar renders or leak across camera set
   assert.equal((await read('&light')).status,429)
   assert.equal((await snapshot(new Request(link(q),{method:'POST'}),env)).status,403)
 })
+
+test('missing or expired captures fall back without starting a browser',async()=>{
+  const q='view=7,7,15,30,0,0&size=390x844&shot='+'b'.repeat(32)
+  const env={SHOTS:{get:async()=>null}}
+  const response=await snapshot(new Request(link(q)),env,()=>new Response('static'))
+  assert.equal(await response.text(),'static')
+  assert.match(card(link(q),cities,false),/second-night.jpg/)
+  assert.equal(frame(link('view=7,7,15,30,0,0&size=oops').searchParams),undefined)
+})

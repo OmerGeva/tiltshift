@@ -4,9 +4,8 @@ import {regionAt} from '../site/ui/startup.js'
 
 const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-// Follow the explorer's city selection. A free camera has no exact still.
-// Use the closest landmark in the surveyed area without claiming it was selected.
-export function card(url,cities,dynamic=true){
+// Use the same city selection for metadata and for expired captures.
+export function describe(url,cities,dynamic=true){
   const q=url.searchParams,id=q.get('place'),view=(q.get('view')||'').split(',').map(Number)
   const camera=view.length===6&&view.every(Number.isFinite)
   const city=camera?regionAt(cities,view):cities.find(c=>c.id===q.get('city'))||
@@ -27,12 +26,17 @@ export function card(url,cities,dynamic=true){
   const path=shot?shot.path:!place?'/home/earth-'+theme+'-small.webp':portrait?
     '/home/license/portraits/'+city.id+'/'+place.id+'-'+theme+'.webp':
     '/share/'+city.id+'/'+place.id+'-'+theme+'.jpg'
-  const canonical=new URL('/map',url)
+  const [width,height]=shot?[shot.width,shot.height]:!place?[1344,1032]:portrait?[720,864]:[1200,630]
+  return {title,alt,path,width,height,type:!shot&&(portrait||!place)?'image/webp':'image/jpeg'}
+}
+
+export function card(url,cities,dynamic=true){
+  const {title,alt,path,width,height,type}=describe(url,cities,dynamic)
+  const q=url.searchParams,canonical=new URL('/map',url)
   for(const key of ['city','place','view','size','shot','theme','light','labels','local'])
     if(q.has(key))canonical.searchParams.set(key,q.get(key))
-  const [width,height]=shot?[shot.width,shot.height]:!place?[1344,1032]:portrait?[720,864]:[1200,630]
   const tags={type:'website',site_name:'Tiltshift',title,url:canonical.href,
-    image:new URL(path,url).href,'image:type':!shot&&(portrait||!place)?'image/webp':'image/jpeg',
+    image:new URL(path,url).href,'image:type':type,
     'image:width':String(width),'image:height':String(height),'image:alt':alt}
   return ['<title>'+escape(title)+'</title>',...Object.entries(tags).map(([key,value])=>
     '<meta property="og:'+key+'" content="'+escape(value)+'">'),

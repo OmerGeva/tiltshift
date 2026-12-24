@@ -10,6 +10,7 @@ export function frame(q){
   if(view.length!==6||!view.every(Number.isFinite)||Math.abs(lon)>540||Math.abs(lat)>90||
     z<0||z>25||pitch<0||pitch>90||Math.abs(bearing)>720||Math.abs(alt)>20000)return
   const size=/^(\d{2,4})x(\d{2,4})$/.exec(q.get('size'))
+  if(q.has('size')&&!size)return
   const width=size?+size[1]:1200,height=size?+size[2]:630
   if(Math.min(width,height)<64||Math.max(width,height)>5120||width*height>10000000)return
   const query=new URLSearchParams({view:view.join(','),size:width+'x'+height})
@@ -64,7 +65,7 @@ function fits(bytes,{width,height}){
   return false
 }
 
-export async function snapshot(request,env){
+export async function snapshot(request,env,fallback){
   const url=new URL(request.url),f=frame(url.searchParams)
   if(!f||!env.SHOTS)return new Response(null,{status:404})
   const limit=()=>env.SHARE_LIMIT.limit({key:request.headers.get('cf-connecting-ip')||'unknown'})
@@ -89,12 +90,13 @@ export async function snapshot(request,env){
     if(shot?.customMetadata?.camera===f.camera)return image(shot.body,'capture')
     await shot?.body.cancel()
   }
+  if(!env.BROWSER&&fallback)return fallback()
   const key='render/v2/'+f.camera
   const hit=await env.SHOTS.get(key)
   if(hit)return image(hit.body,'cache')
   if(!(await limit()).success)return new Response(null,{status:429})
   const bytes=await render(env,f).catch(()=>undefined)
-  if(!bytes)return new Response(null,{status:503,headers:{'retry-after':'5'}})
+  if(!bytes)return fallback?fallback():new Response(null,{status:503,headers:{'retry-after':'5'}})
   await env.SHOTS.put(key,bytes)
   return image(bytes,'render')
 }
