@@ -13,8 +13,8 @@ function paintTheme(){
   document.querySelector('meta[name=theme-color]').content=night?'#050917':'#99c9f2'
   document.querySelectorAll('[data-map],.gallery a').forEach(a=>{
     const url=new URL(a.href)
-    if(night)url.searchParams.set('theme','night')
-    else url.searchParams.delete('theme')
+    if(night){url.searchParams.delete('light');url.searchParams.set('theme','night')}
+    else{url.searchParams.delete('theme');url.searchParams.set('light','')}
     a.href=url.href
   })
   if(night&&!root.classList.contains('early'))for(const day of document.querySelectorAll('.gallery img:only-of-type')){
@@ -248,7 +248,7 @@ async function visit(step){
   $('city').textContent=cities[city].name
   spot(city)
   face(city)
-  document.querySelector('[data-map]').href='/map?'+new URLSearchParams({city,...place?{place}:{},...theme()==='night'?{theme:'night'}:{}})
+  document.querySelector('[data-map]').href='/map?'+new URLSearchParams({city,...place?{place}:{},...theme()==='night'?{theme:'night'}:{light:''}})
   if(poster){showPoster();return}
   try{
     await scene

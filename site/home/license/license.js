@@ -86,7 +86,7 @@ async function open(key){
   const b=buildings.find(x=>x.city+'/'+x.id===key)
   if(!b)return
   const r=await load(`/home/license/records/${key}.json`)
-  const map='/map?'+new URLSearchParams({city:b.city,place:b.id,...theme()==='night'?{theme:'night'}:{}})
+  const map='/map?'+new URLSearchParams({city:b.city,place:b.id,...theme()==='night'?{theme:'night'}:{light:''}})
   const about=[name(b.city),r.built&&'Built '+r.built,r.height+' m tall'].filter(Boolean).join(' · ')
   const download=r.bundle||r
   const include=r.bundle?'MIT notice and survey credits':'MIT notice'
