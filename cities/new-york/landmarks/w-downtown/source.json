@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/w-downtown",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 123 Washington Street using NYC Open Data. Simplified city roof rings at 188.3, 192.5 and 193.1 m, compared with the footprint height of 189.34 m. The low survey face at 8 m supplies the outer plan only. Estimated a 16 m stone base from visible levels, with an approximate terrace edge, facade divisions, mechanical band, entry canopies, lights and roof equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1106418, BIN 1088442",
+      "use": "Photogrammetric outline, street orientation and 621.19 ft height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000537502",
+      "use": "123 Washington Street address, lot match and 56 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1106418, tile 3/-4_-7 building 48",
+      "use": "Packed CityGML roof planes for the setback, shaft and rooftop enclosure. Tile anchor for placement and replacement.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://123washingtonstreet.com/the-building/",
+      "use": "Glass tower and residential floors 23 through 56."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compass.com/m3/fe75324c6ed22b3ffa68f7cfede4c1681c108e19.jpg",
+      "use": "Front elevation, canopy, paired podium windows, pale vertical fins and dark intermediate band."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fivestarelectriccorp.com/media/6965/123-washington-street-the-w-downtown-35-thumb.jpg",
+      "use": "Corner view showing curved stone and glazing, terrace screen and narrow side elevation."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/downtown-athletic-club",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original brick clubhouse. NYC OTI footprint measures 42.2 by 22.8 m with a 1.25 m southeast jog. CityGML roof tiers aligned to footprint axes, minor returns and adjacent ledges simplified. Survey crest 162.5 m compared with 532 ft in BUILDING. Window spacing follows estimated architectural levels instead of the PLUTO 45-floor count. Decorative work, parapets, colors, entrance and occupancy are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 777663, BIN 1087243",
+      "use": "Site, rotated outline with southeast return, replacement center and roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 777663, tile 3/-4_-8 command 73",
+      "use": "Thirteen roof faces for setback positions, heights and mechanical penthouse",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000157502",
+      "use": "Confirmed 20 West Street and construction year 1930",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Downtown_Athletic_Club",
+      "use": "Architectural story numbering, asymmetric court windows, portal treatments and three-panel mechanical crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.akmarch.com/AKM-all-images/projects/DOWNTOWNCLUB/tall-02.jpg",
+      "use": "Aerial visual check of brick tone, dark spandrels, tower shoulders and rooftop block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://d2787ndpv5cwhz.cloudfront.net/a7a14212b15b0d410aabb97f419f05da24d1c3df.jpg",
+      "use": "West Street visual check of five tall strips beside paired small windows and four upper bays."
+    }
+  ]
+}

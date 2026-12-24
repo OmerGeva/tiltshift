@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/the-encore",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of The Encore at 175 West 60th Street. NYC Open Data footprint corners give a roughly 28.8 by 21.9 m rectangle, midpoint and street bearing. The 533 ft roof height is treated as the top of the screen. PLUTO reports 48 floors. Estimated floor spacing, bay widths, lobby recess, pool enclosure, skylight and plant dimensions. Materials and occupied rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1088863, DOITT 1273207, BBL 1011320021",
+      "use": "Plan, orientation, replacement mask and 533 ft roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan BBL 1011320021, 175 WEST 60 STREET",
+      "use": "Address match, 48 floors and lot dimensions",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sbjgroup.com/p-encore.html",
+      "use": "Architect confirmation of address, brick piers, corner glass, floor count and roof pool. Exterior views for bay grouping and screen appearance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wwglass.com/encore-175-west-60th-street/",
+      "use": "Lobby glazing, stone columns, revolving entrance and pool skylight."
+    }
+  ]
+}

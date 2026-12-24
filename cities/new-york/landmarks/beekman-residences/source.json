@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/beekman-residences",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original tower only. NYC footprint vertices in local metres define the podium and replacement centre. The 595 ft roof datum (181.36 m) is interpreted as the upper truss base. Estimated mechanical belts, lanterns and open frames reach about 209.4 m. The narrower shaft, wing projections, bay spacing, entrance, colours and occupancy are illustrative. Floor bands interpret the reported 51 levels including mechanical spaces.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1272401, BIN 1089791 (3/-3_-7/188), adjoining DOITT 368514",
+      "use": "Tower footprint, bearing, mask, 595 ft survey roof and shared edge with Temple Court.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000907503",
+      "use": "Confirm the two-building lot at 5 Beekman Street and 46 reported floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gkvarchitects.com/beekman-residential-tower-new-york-ny",
+      "terms": "reference-only",
+      "use": "Compare street and skyline views for glass wings, pale concrete grid, three bands of crossed trusses, paired roof frames and ten lower floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newyorkyimby.com/2015/06/construction-update-the-beekman-financial-district.html",
+      "terms": "reference-only",
+      "use": "Distinguish the 115 Nassau tower and upper mechanical levels from historic Temple Court."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/5_Beekman_Street",
+      "terms": "reference-only",
+      "use": "Check overall silhouette against the reported 687 ft architectural top and 51 stories."
+    }
+  ]
+}

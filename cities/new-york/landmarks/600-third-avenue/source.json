@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/600-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry from NYC Open Data. Footprint center and orientation, simplified 27.2 by 59.2 m podium and 20.7 by 47.4 m slab from the packed survey. CityGML terrace 27.4 m, roof 172.8 m (footprint field 563.71 ft or 171.8 m), mechanical screen 181.3 m. Estimated floor spacing, bay rhythm, colors, rear treatment, storefronts, lighting, louvers and fans.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 198409, BIN 1019483",
+      "use": "NYC building outline, center, street alignment, replacement and roof height cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008950045",
+      "use": "NYC DCP address, office use and 42 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 198409, tile 3/2_2 command 207",
+      "use": "NYC CityGML roof planes for slab and terrace extents, parapet and equipment heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ll-holding.com/portfolio/600-third-avenue/",
+      "use": "L&L Holding Company overview, hero and first gallery views for west side of Third between 39th and 40th, dark metal piers, four-pane groups, retail glazing, terrace and crown appearance."
+    }
+  ]
+}

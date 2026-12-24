@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/2-jackson-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original 2 Jackson Park, 28-30 Jackson Avenue, Long Island City. Matched the delivery address to NYC lot and building records. Regularized the city outline to 54.9 by 19.8 m with an 8.75 m notch at 25.3 degrees. Used 557 ft (169.8 m) for the main roof. Raised screen height, roof plant, facade rhythm, lobby, colors and occupied rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4596921, DOITT 1273117, BBL 4002640017 (tile 3/9_2 command 36)",
+      "use": "Anchor, orientation, stepped outline, replacement and 557 ft roof",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Queens BBL 4002640017 compared with 4002630009 and 4002640001",
+      "use": "Distinguish 28-30 Jackson Avenue by address, 54 floors and 650 residential units",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cdngeneral.rentcafe.com/dmslivecafe/3/603832/3_603832_14367366.pdf#page=8",
+      "use": "Resident delivery addresses distinguish 2 Jackson Park from 1 and 3."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compass.com/building/2-jackson-park-queens-ny/293532323746481637/",
+      "use": "Building name and street address paired with 54 stories and 650 residential units."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/2-jackson-park/24665",
+      "use": "Conflicting name for 30-02 Queens Boulevard, excluded using the delivery address and city records."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/long-island-city/2-jackson-park-28-30-jackson-avenue/review/61289",
+      "use": "Reflective glazing with scattered darker panes across the complex. Tower numbering conflicts with the address records."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://hillwest.com/project/jackson-park/",
+      "use": "Architect exterior views from the park side and across the tracks. Central slab, pale vertical divisions, staggered dark windows and offset raised roof screen."
+    }
+  ]
+}

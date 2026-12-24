@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/tribeca-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model at 105 Duane Street based on City of New York Open Data. Simplified and reconciled footprint and CityGML outlines. Used individual survey tiers at 7.3, 148.4, 156.3–156.7 and 163.4 m in preference to the single 157.35 m roof field. Floor counts differ between PLUTO and the engineering brochure. Fifty window rows above the base are an estimate, as are glazing, colors, canopy size and position, roof equipment and room occupancy.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1001650, DOITT 154438",
+      "use": "Placement, street alignment, outer base and check against 516.24 ft roof field.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001510001",
+      "use": "Match 105 Duane Street and check 53 assessed floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 154438, roof faces via new-york/3/-3_-6/129",
+      "use": "Stepped tower outline and relative elevations of podium, roof deck and mechanical screen.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ettingerengineering.com/brochures/download/Sections/Brochure_RESIDENTIAL.pdf#page=8",
+      "use": "Street view of angled glass bays, thin pale slab edges and red brick piers. Engineering description counts 55 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20200915/315-Broadway.pdf#page=52",
+      "use": "Thomas Street elevation materials and glazed lower frontage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://streeteasy.com/building/tribeca-tower/9g",
+      "use": "Entrance photo showing glass and metal canopy, dark columns and planters."
+    }
+  ]
+}

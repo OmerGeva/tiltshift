@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/70-columbus",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original 70 Columbus tower at 70 Christopher Columbus Drive, Jersey City. K6D14 classified lidar relative to nearby grade gives an approximately 41 m street edge at -22 degrees, widening plan, main roof near 152 m, service roofs near 156 and 161 m and projecting bays. The five tower anchors alone are masked. Plan corners, screen profiles, floor distribution, bay widths and bases, lobby, mechanical details, colors and lighting are interpreted. Hotel, shared garage and adjacent towers remain generated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "hudson",
+      "record": "NJ_NE6Co_2_B23 K6D14, EPSG:6527 around 619523,687176 ft (within 50 m), tile 3/-8_-5 commands 98,101,103,105,107 = 3DEP/K6D14/444,441,438,442,440 respectively",
+      "use": "Class 6 roof edges, heights above class 2 grade, orientation, placement and replacement anchors. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Hudson County 34017, 3/-8_-5 commands 98,101,103,105,107",
+      "use": "Inherited road, rail and water exclusions in generated roof records for replacement.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-boro",
+      "record": "Five boroughs, 3/-8_-5 commands 98,101,103,105,107",
+      "use": "Inherited shore and island exclusions in generated roof records for replacement.",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://jerseydigs.com/columbus-towers-70-90-christopher-columbus/",
+      "use": "Construction views from street and above and design views for white piers, dark glazing, projecting bays, entry hood, screens and relation to garage and hotel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rew-online.com/ironstate-panepinto-land-155m-loan-for-second-jersey-city-apartment-tower/",
+      "use": "50 stories and distinction from the later 90 Columbus at Marin and Steuben, 80 hotel and earlier 50 Columbus."
+    }
+  ]
+}

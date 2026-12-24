@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/fuller-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry from NYC Open Data. Street-aligned BIN footprint and simplified CityGML terraces, 134.6 m shoulders and 151 m top (footprint roof 493.72 ft). Architectural 40 stories used for facade spacing against PLUTO 42. Minor returns, intermediate floor heights, glazing, ornament, parapets and occupied rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036061, DOITT 425815",
+      "use": "Photogrammetric footprint, orientation and roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012930026",
+      "use": "Corner lot identity, age and floor count cross-check",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 425815, 3/3_5 building 82",
+      "use": "Survey planes for stepped volumes and roof elevations, tile anchor for placement and replacement",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Fuller_Building",
+      "use": "Address, architectural story count, bay layout and materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuller_bldg_sunny_jeh.JPG",
+      "use": "Stepped corner and projecting central piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuller_Building_and_Four_Seasons_Hotel_(4675626539).jpg",
+      "use": "Round crown window, balconies and dark chevron bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fuller_Building_(53872606073).jpg",
+      "use": "Street corner, dark shop frames and portal treatment."
+    }
+  ]
+}

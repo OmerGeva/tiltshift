@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/280-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original paired office towers and connecting block. Rounded NYC footprint and CityGML measurements on the avenue grid. Used roof planes over single footprint heights, with simplified recessed mechanical wells. The older 44.3 m link survey is retained despite later bridge renovations. Floor rhythms, finishes, entrance steps, rooftop machinery and lighting are estimates. NYC Open Data retains its own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035440 (DOITT 648852) and 1035441 (DOITT 409223), Manhattan block 1284",
+      "use": "Site, orientation, ground outlines and replacement masks. Compare roof heights of 547.69 and 394.72 feet.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 648852 and 409223, matched CityGML faces in new-york 3/2_3 commands 107 and 108",
+      "use": "Tower, link, terrace, annex and mechanical roof extents and elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan BBL 1012840026 and 1012840033",
+      "use": "Verify 33 East 48 Street and 280 Park Avenue lots and compare reported 40 and 28 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.vno.com/office/property/280-park-avenue/3311687/landing",
+      "use": "One property including both towers and bridge, marketed floor ranges and lobby height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.kpf.com/project/280-park-avenue",
+      "use": "Glass connector, dark entrance frame, marble lobby and recessed glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://m.wowtv.co.kr/NewsCenter/News/Read?articleId=A202403200145",
+      "use": "Corner view comparing light east lattice with darker vertically ribbed west tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/280-park-avenue/11883",
+      "use": "Side view of the east setback, dark screen and tall upper bays."
+    }
+  ]
+}

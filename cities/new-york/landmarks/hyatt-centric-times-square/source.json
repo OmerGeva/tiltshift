@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/hyatt-centric-times-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original hotel in metres. NYC footprint about 28.3 by 16.4 m at -27.8 degrees and 174.9 m nominal roof. Simplified CityGML planes govern the 122.9 and 165.2 m setbacks, 171.8 m deck, 176.3 m plant and 178.6 m screen. Estimated floor spacing, balcony positions and projections, rear glazing, concrete joints, canopy, equipment, colors and occupied rooms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1256210, BIN 1089796",
+      "use": "Footprint center, rotation, width, depth, replacement mask and nominal roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009980015",
+      "use": "135 West 45 Street hotel lot and 53 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1256210 via new-york/3/1_4/0",
+      "use": "Roof planes, front setbacks, rooftop enclosure and parapet heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wwglass.com/project/135-west-45th-street/",
+      "use": "Street address, blue curtain wall, fine grid and central balcony rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/hyatt-times-square/13019",
+      "use": "Oblique tower photo for exposed concrete flank, pale crown and setback appearance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://aic-ny.com/project/hyatt-centric-times-square/",
+      "use": "Metal entrance surround, glazed doors and glass rails at three terraces."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://extell.com/portfolio/hyatt-times-square",
+      "use": "Hotel identity, rooftop lounge and terrace."
+    }
+  ]
+}

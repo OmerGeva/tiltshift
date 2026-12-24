@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/515-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model from NYC Open Data. The approximately 17.9 by 28.2 m footprint sets the base and rotation. Rectangularized CityGML terraces reach 163.2 m including mechanical enclosures versus the footprint roof field of 530 ft (161.5 m). Distribution of 42 stories, bays on unseen elevations, trim, canopy proportions, colors and room lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1041908, DOITT 966404",
+      "use": "Footprint midpoint, grid angle, base dimensions, replacement mask and 530 ft roof cross-check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013947501",
+      "use": "Address, 42 floors and lot size check",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 966404, new-york/3/3_5/53",
+      "use": "Five roof elevations and terrace extents from the matched city survey in the full-detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/park-fifth-ave-79th-st/515-park-avenue/review/3306",
+      "use": "Tower photograph and review for beige brick, paired windows, stone corners, pilasters and mechanical crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://photos.zillowstatic.com/fp/f952d828b9cde3befa27e30a03b93b3e-full.webp",
+      "use": "Park Avenue elevation photograph for six window groups, base fluting and central portal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compass.com/m3/79feaa919047632eddc63b2febd220fedf4ca3a6.jpg",
+      "use": "Entrance photograph for curved grey awning and brass posts."
+    }
+  ]
+}

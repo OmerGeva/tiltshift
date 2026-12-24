@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/south-park-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the 1986 tower. Simplified survey planes aligned to the street grid, including the 137.5 and 148.8 m terraces, 160.1 m main deck and 173.6 m upper plant, distinct from the nominal 543.8 ft footprint roof. Floor spacing, facade bays, balcony curves, lobby, rooftop details, materials and occupied rooms are estimates. NYC Open Data measurements adapted from City of New York records.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1028827, DOITT 137485",
+      "use": "Footprint, orientation and nominal roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1011317502, 124 WEST 60 STREET",
+      "use": "Address, lot, year and 51 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 137485, tile 3/1_6 command 1 (17 roof faces)",
+      "use": "Survey tiers, placement of roof structures, wings and replacement point from the local pack",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://brodsky.com/rentals/lincoln-square/south-park-tower",
+      "use": "Owner exterior and aerial views for buff masonry, dark curved balcony stacks, horizontal podium windows, stepped penthouses and crown finish."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://streeteasy.com/building/south-park-tower/media_gallery",
+      "use": "Address and exterior check of tower window rhythm and balcony contrast."
+    }
+  ]
+}
