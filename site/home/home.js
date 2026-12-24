@@ -124,6 +124,18 @@ function openingFiles(){
   }]))
 }
 let hero,poster,cityReady=false
+// Free the connection before a same-tab trip to the explorer. WebKit can
+// otherwise cancel outgoing tiles as network failures before pagehide.
+// Resume on Back, or if something prevents the navigation altogether.
+window.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  const link=event.target.closest?.('a')
+  if(!link||link.origin!==location.origin||link.pathname!=='/map'||link.target||link.hasAttribute('download'))return
+  const pause=new AbortController(),resume=()=>pause.abort()
+  hero?.source?.pauseDownloads?.(pause.signal)
+  window.addEventListener('pageshow',resume,{once:true,signal:pause.signal})
+  setTimeout(resume,1500)
+})
 async function sceneRenderer(){
   if(typeof __SCENE__!=='undefined'){
     // Load the same two modules as /map in parallel. Neither starts
