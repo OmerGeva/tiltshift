@@ -136,11 +136,12 @@ card.update({description: 'See you at noon'})</code></pre>
     </section>
     <section id="route">
       <h2>Follow a route</h2>
-      <p>Use <code>RouteCamera</code> for the path and <code>RouteFollower</code> to keep the camera and arrow together. This example simulates a drive at 15 metres per second. For a live trip, supply the path and directions from your routing provider and call <code>driver.update</code> with the distance travelled in metres.</p>
+      <p>Follow a simulated drive across Boston’s Zakim Bridge at 15 metres per second. <code>RouteCamera.viewAt</code> frames the trip. The third coordinate gives the height of the bridge deck above ground, so the arrow stays on the road over the river.</p>
       <pre data-recipe="route"></pre>
       <h3>Style the route line</h3>
       <p>Use an array of points or a GeoJSON LineString’s <code>geometry.coordinates</code>. The line follows the ground beneath buildings. Supply a single color or an array of evenly spaced colors.</p>
-      <pre><code>line.update({progress: 0.5, remainingColor: '#8292af'})
+      <pre><code>const line = map.tiltshift.addPolyline(coordinates, {width: 8})
+line.update({progress: 0.5, remainingColor: '#8292af'})
 line.update({color: '#146eff', width: 7})</code></pre>
       <p><code>progress</code> is the fraction of the projected line to color, from 0 to 1. The gradient spans the whole line. Update <code>coordinates</code> to replace the path without creating another overlay.</p>
       <dl>
