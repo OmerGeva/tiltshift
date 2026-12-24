@@ -15,6 +15,6 @@ const found=new Map()
 export function placesFor(city){
   if(!stations[city])return anchors[city]
   if(!found.has(city))found.set(city,[...anchors[city]??[],
-    ...stations[city].map(([name,...center])=>({name,center,kind:'station'}))])
+    ...stations[city].map(([name,lon,lat,...lines])=>({name,center:[lon,lat],kind:'station',colors:lines.map(c=>'#'+c)}))])
   return found.get(city)
 }

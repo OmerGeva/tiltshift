@@ -223,7 +223,7 @@ function planetLayers():LayerSpecification[] {
       layout:{'text-field':key,'text-font':bold,'text-size':13,'text-max-width':12,
         'text-padding':22,'symbol-sort-key':rank},
       paint:{...textPaint,'text-color':tone(...labelInk.park),'text-halo-width':1.5}},
-    {id:'bk-station-names',type:'symbol',...base('poi'),minzoom:14,
+    {id:'bk-station-names',type:'symbol',...base('poi'),minzoom:16,
       filter:nearby(['all',['has','name'],['==',['get','subclass'],'subway']]),
       // The dot marks the station, as it does in the city renderer.
       layout:{'text-field':['format',key,{},'\n●',{'font-scale':.75}],'text-font':bold,'text-size':12.2,'text-max-width':11,

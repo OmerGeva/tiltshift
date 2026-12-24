@@ -17,8 +17,9 @@ export interface LabelOptions {
   /** Model IDs to keep ahead of ordinary labels where space permits. */
   preferredLandmarks?:readonly string[];
   /** Additional names. Areas such as a very large park can have several
-   * anchors. A station gets a dot at its center. */
-  places?:readonly (LabelPoint&{kind:'district'|'park'|'station'})[];
+   * anchors. A station gets a dot at its center, or a row of dots in the
+   * CSS colors of its lines. */
+  places?:readonly (LabelPoint&{kind:'district'|'park'|'station';colors?:readonly string[]})[];
   /** A model ID or an app-defined point of interest. */
   destination?:string|LabelPoint;
   /** Give priority to the active street and next maneuver. */
@@ -35,6 +36,7 @@ export interface Caption extends Label,Partial<Guidance> {
   destination?:boolean;
   /** A subway stop. Unlike a model it has no ID and may share its name. */
   stop?:boolean;
+  colors?:readonly string[];
 }
 
 export function category(a:Caption):LabelCategory {
@@ -65,7 +67,8 @@ export function parkStart(rank:number) {
 }
 
 export function modelStart(a:Caption,kind:LabelCategory) {
-  if(a.stop)return 13.7;
+  // Wait until streets are far enough apart to tell which corner it is on.
+  if(a.stop)return 15.8;
   if(kind==='transit')return 11.95;
   if(kind==='park')return a.featured?12.15:13;
   // Let an ordinary model stay visible for several zoom levels before
@@ -84,9 +87,9 @@ export function stopLimit(width:number,height:number,zoom:number){
 
 export function points(city:CityManifest,options:LabelOptions){
   const list:Caption[]=[];
-  function add(p:LabelPoint,role:number,stop=false){
+  function add(p:LabelPoint&{colors?:readonly string[]},role:number,stop=false){
     const [x,y]=toLocal(city,p.center);
-    list.push({x,y,text:p.name,role,rank:125,angle:0,...stop?{group:'station',stop}:{destination:role===3}});
+    list.push({x,y,text:p.name,role,rank:125,angle:0,...stop?{group:'station',stop,colors:p.colors}:{destination:role===3}});
   }
   // A modeled station already carries its own caption.
   const halls=city.landmarks.filter(m=>m.group==='station');

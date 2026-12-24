@@ -143,15 +143,22 @@ test('subway stops hold their place, leave room for streets and defer to modeled
     if(options)l.configure(options);
     return l.layout(view(zoom,landmarks),[{labels}]).map(p=>p.text);
   };
-  assert.deepEqual(names(15.5,undefined,[],[avenue]),['5th Ave']);
+  assert.deepEqual(names(16.5,undefined,[],[avenue]),['5th Ave']);
   const places=[at('23 St',0,0)];
-  assert.deepEqual(names(15.5,{places},[],[avenue]),['23 St'],'a stop replaces a street name that can move');
-  assert.deepEqual(names(13),[],'stops wait for neighborhood scale');
-  assert.deepEqual(names(15.5,{places,priorities:{transit:0}}),[]);
+  assert.deepEqual(names(16.5,{places},[],[avenue]),['23 St'],'a stop replaces a street name that can move');
+  assert.deepEqual(names(15.5),[],'stops wait until single blocks are clear');
+  assert.deepEqual(names(16.5,{places,priorities:{transit:0}}),[]);
+  const width=colors=>{
+    l.configure({places:[{...places[0],colors}]});
+    return l.layout(view(16.5),[])[0].w;
+  };
+  const colors=['#d82233','#009952','#0062cf','#8e5c33','#f6bc26','#7c858c'];
+  assert.equal(width(['#d82233']),width(),'one line fits under any name');
+  assert.ok(width(colors)>width()&&width(colors)>=25,'a row of dots reserves its width');
   const hall=model('Terminal','station',40,0);
-  assert.deepEqual(names(15.5,{places},[hall]),['Terminal']);
+  assert.deepEqual(names(16.5,{places},[hall]),['Terminal']);
   const many=Array.from({length:60},(_,i)=>at('Stop '+i,(i%6-2.5)*110,(Math.floor(i/6)-4.5)*110));
-  const count=names(15,{places:many}).length;
+  const count=names(16.2,{places:many}).length;
   assert.ok(count>=3&&count<=6,`${count} stops on a phone`);
 });
 

@@ -31,6 +31,8 @@ const keyFor=(a:Caption)=>a.id?(a.facade?a.id+'@face':a.id):a.role+' '+a.text+' 
 const aligned=(angle:number,last:number)=>Math.cos(angle-last)<0?angle+(angle<0?Math.PI:-Math.PI):angle;
 // Role 3 covers landmarks and stops, which differ in color.
 const inkKey=(a:Caption)=>a.stop?'s':a.role;
+/** Distance between the dots of a stop with several lines. */
+const dotStep=8.4;
 const conflicts=(p:Placement,q:Placement)=>overlaps(p,q)||
   p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<Math.max(p.repeat,q.repeat);
 
@@ -204,7 +206,8 @@ export class Labels {
       // Several stations on one avenue can share a name.
       if(a.stop)repeat=150;
       const start=modelStart(a,kind);
-      strength=pinned?1:ramp(start,start+1.2,zoom)*(1-ramp(1.2,2.34,depth/c.distance));
+      // A stop starts late. Let it claim its place from a street name at once.
+      strength=pinned?1:ramp(start,start+(a.stop?.4:1.2),zoom)*(1-ramp(1.2,2.34,depth/c.distance));
     }
     // Zoom and perspective choose which names belong in the layout.
     // Let fade() animate whole labels to the same contrast at rest.
@@ -217,7 +220,7 @@ export class Labels {
     const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?20:padY));
     const opacity=ramp(2,22,edge);
     if(opacity<.006)return;
-    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:w+(road?13:9),h:dot?21:h+(road?11:8),
+    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5),h:dot?21:h+(road?11:8),
       c:cos,s:sin,size,opacity,angle,repeat,alpha:last?.alpha??0,
       tier:destination?2:pinned?1:0,score:0,limited:kind==='landmark'&&!pinned};
     p.opacity*=this.room(p);
@@ -283,7 +286,8 @@ export class Labels {
       const overviewRoad=overview&&a.role===0;
       if(overviewRoad&&!roomForRoad(this.city,roads,p,roadCap))continue;
       // From above the rooftops a stop marks its block, not its stairs.
-      const hidden=!a.guide&&a.role!==2&&!(a.stop&&overview)&&c.view.pitch>7&&blocked(c,batches,a);
+      // Among towers that holds until the view is down to a few streets.
+      const hidden=!a.guide&&a.role!==2&&!(a.stop&&c.view.zoom<17.5)&&c.view.pitch>7&&blocked(c,batches,a);
       if(hidden&&!(overviewRoad&&c.view.pitch>18))continue;
       if(a.role===0&&!a.guide&&c.view.pitch>18) {
         // Sample along the baseline, so a caption can settle on a clear
@@ -470,7 +474,13 @@ export class Labels {
       ctx.fillStyle=p.anchor.stop?(dark?'#5aa9f2':'#1f6fc4'):dark?'#ffd488':'#394762';
       ctx.strokeStyle=dark?'#192741':'#fff';
       ctx.lineWidth=1.8;
-      ctx.beginPath();ctx.arc(0,15,3.35,0,Math.PI*2);ctx.fill();ctx.stroke();
+      const lines=p.anchor.colors?.length?p.anchor.colors:[ctx.fillStyle];
+      // Line colors can be as dark as the city at night.
+      if(p.anchor.colors?.length)ctx.strokeStyle='#fff';
+      lines.forEach((color,i)=>{
+        ctx.fillStyle=color;
+        ctx.beginPath();ctx.arc((i-(lines.length-1)/2)*dotStep,15,3.35,0,Math.PI*2);ctx.fill();ctx.stroke();
+      });
     }
     ctx.scale(p.size/16,p.size/16);
     // Only the ink is reused. Position, perspective, opacity, collision
