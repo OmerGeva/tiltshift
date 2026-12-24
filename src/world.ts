@@ -49,6 +49,34 @@ const streetScale=(overview:Expr,close:Expr):Expr=>['interpolate',['linear'],['z
 const key:Expr=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name'],''];
 const kind=(name:string):FilterSpecification=>['==',['get','k'],name];
 const types=(...names:string[]):Expr=>['in',['get','class'],['literal',names]];
+
+/** OpenStreetMap colors range from a careful hex value to plain "yellow".
+ * Group them into muted day and night pairs. Each group is a layer with one
+ * color, so a theme change never has to rebuild the building tiles. */
+export const paints:Record<string,[string,string]>={
+  white:['#eeece8','#2a4070'],dark:['#94969d','#19294d'],
+  brick:['#c08a75','#403650'],clay:['#dcae93','#473e57'],
+  sand:['#c9bca5','#333b5a'],cream:['#e9dec4','#394466'],yellow:['#e8d198','#48495e'],
+  green:['#acc2a7','#20485d'],blue:['#a2b8c8','#23477a']
+};
+export const plaster:[string,string]=['#d2d0ce','#21355e'];
+/** The name of a group, or an empty string for gray, missing or unreadable
+ * colors such as "yellow;white". They keep the usual plaster. */
+export const paintOf:Expr=['case',['!',['has','colour']],'',
+  ['let','c',['to-rgba',['to-color',['get','colour'],plaster[0]]],
+  ['let','r',['at',0,['var','c']],'g',['at',1,['var','c']],'b',['at',2,['var','c']],
+  ['let','hi',['max',['var','r'],['var','g'],['var','b']],'lo',['min',['var','r'],['var','g'],['var','b']],
+  ['let','chroma',['-',['var','hi'],['var','lo']],
+    // From red at 0 to yellow at 1 while red is the strongest channel.
+    'warm',['/',['-',['var','g'],['var','b']],['max',1,['-',['var','hi'],['var','lo']]]],
+    ['case',
+      ['<',['var','chroma'],14],['case',['>=',['var','hi'],228],'white',['<',['var','hi'],115],'dark',''],
+      ['>',['var','b'],['var','r']],['case',['>',['var','g'],['+',['var','b'],6]],'green','blue'],
+      ['>',['var','g'],['+',['var','r'],6]],'green',
+      ['<',['var','warm'],.42],['case',['<',['var','hi'],205],'brick','clay'],
+      ['>=',['var','chroma'],105],['case',['<',['var','hi'],180],'brick','yellow'],
+      ['>=',['var','hi'],222],'cream','sand']
+  ]]]]] as unknown as Expr;
 const textPaint={
   'text-color':ink,'text-halo-color':halo,'text-halo-width':1.6,'text-halo-blur':.4
 };
@@ -194,6 +222,18 @@ function planetLayers():LayerSpecification[] {
   road('primary',6.4,['primary'],8.2,streetScale(lit('#999fa9','#986e60'),lit('#9da7b0','#5e5b6d')));
   road('express',5,['motorway','trunk'],10.7,streetScale(lit('#919ba6','#b67f60'),lit('#99a3ad','#685f6b')));
   const floor:Expr=['coalesce',['get','render_height'],7];
+  const houses=(id:string,paint:string,[day,night]:[string,string]):LayerSpecification=>({
+    id,type:'fill-extrusion',...base('building'),minzoom:12,
+    filter:['all',['!=',['get','hide_3d'],true],['==',paintOf,paint]],
+    // MapLibre adds ambient light to this material. Match the resulting
+    // roof to the low-rise survey in both themes, independent of height.
+    paint:{'fill-extrusion-color':lit(day,night),
+      'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
+      'fill-extrusion-opacity-transition':{duration:180},
+      'fill-extrusion-height':floor,
+      'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
+      'fill-extrusion-vertical-gradient':true}
+  });
   const layers:LayerSpecification[]=[...ground,...edges,...streets,
     {id:'bk-ferry',type:'line',...base('transportation'),minzoom:10,filter:types('ferry'),
       paint:{'line-dasharray':[3,3],'line-width':1.65,'line-opacity':.76,'line-color':lit('#218bb9','#4c94cc')}},
@@ -203,16 +243,9 @@ function planetLayers():LayerSpecification[] {
         'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2.6,3.4]],20,['literal',[21,25]]],
         'fill-opacity':['case',['global-state','bk-streets'],.36,0],
         'fill-opacity-transition':{duration:180}}},
-    {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
-      filter:['!=',['get','hide_3d'],true],
-      // MapLibre adds ambient light to this material. Match the resulting
-      // roof to the low-rise survey in both themes, independent of height.
-      paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
-        'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
-        'fill-extrusion-opacity-transition':{duration:180},
-        'fill-extrusion-height':floor,
-        'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
-        'fill-extrusion-vertical-gradient':true}},
+    houses('bk-houses','',plaster),
+    // Only z14 tiles carry colors.
+    ...Object.entries(paints).map(([name,pair])=>({...houses('bk-houses-'+name,name,pair),minzoom:13})),
     {id:'bk-waters',type:'symbol',...base('water_name'),minzoom:6,
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
@@ -338,7 +371,8 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       grid.calculateTileZoom=buildingZoom;
     }
     for(const entry of layers){
-      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building')continue;
+      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building'||
+        entry.id.startsWith('bk-houses-'))continue;
       const id=entry.id+'-blocks';
       if(early&&!map.getLayer(id))map.addLayer({...entry,id,source:blocks},entry.id);
       else show(id,early);

@@ -90,8 +90,8 @@ await session(async(browser,origin,family)=>{
     await page.evaluate(zoom=>{map.setZoom(zoom);},zoom);
     await ready();
     const drawn=await page.evaluate(()=>map.queryRenderedFeatures(map.project(map.getCenter()),{
-      layers:['bk-houses','bk-houses-blocks']
-    }).map(f=>f.layer.id));
+      layers:map.getLayersOrder().filter(id=>id.startsWith('bk-houses'))
+    }).map(f=>f.layer.id.replace(/^bk-houses-(?!blocks).*/,'bk-houses')));
     assert.deepEqual(drawn,zoom<12?[]:[zoom<12.5?'bk-houses-blocks':'bk-houses']);
   }
   // Above 60 degrees the host can request several zoom levels at once.
@@ -104,7 +104,7 @@ await session(async(browser,origin,family)=>{
     // and schedules a fresh layout in WebKit.
     if(zoom===14){
       const heights=await page.evaluate(()=>[.4,.5,.6].map(y=>map.queryRenderedFeatures(
-        [map.getCanvas().clientWidth/2,y*map.getCanvas().clientHeight],{layers:['bk-houses']}
+        [map.getCanvas().clientWidth/2,y*map.getCanvas().clientHeight],{layers:map.getLayersOrder().filter(id=>id.startsWith('bk-houses'))}
       )[0]?.properties.render_height));
       assert.deepEqual(heights,[70,70,70],'tilting flattened a nearby tower');
     }
@@ -129,7 +129,7 @@ await session(async(browser,origin,family)=>{
   }
   hide=true;
   await open([...london,12.77,20,6.8]);
-  assert.equal(await page.evaluate(()=>map.queryRenderedFeatures({layers:['bk-houses','bk-shadow']}).length),0);
+  assert.equal(await page.evaluate(()=>map.queryRenderedFeatures({layers:map.getLayersOrder().filter(id=>/^bk-(houses|shadow)/.test(id))}).length),0);
   hide=false;
   await open([-74.0102,40.7871,12.77,20,6.8]);
   assert.equal(await page.evaluate(()=>map.tiltshift.city),'new-york');
