@@ -35,6 +35,8 @@ Zanaga, D. et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.528
 
 Tiltshift clipped the data to the 50 states and Washington, DC using the [US Census Bureau 2025 TIGER/Line® state boundaries](https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html). We reprojected, resampled, recolored and tiled the data for the web. Built-up areas, permanent water and missing data are transparent. TIGER/Line is a registered trademark of the U.S. Census Bureau.
 
+Tiles outside the US, and along its border, are drawn from the same source without that clipping. Their [full notice](https://cover.tiltshiftmaps.com/credits.txt) describes the changes.
+
 When sharing the layer, keep the attribution, source, license link and change notice, and indicate further changes. A visible map credit can link to the [full notice](https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/credits.txt). Keep that notice alongside self-hosted tiles. No endorsement is implied. The data is supplied without warranty.
 
 ## Network layers

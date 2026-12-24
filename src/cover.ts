@@ -4,7 +4,7 @@ import type {Index} from './cover-index';
 export {hasCover} from './cover-index';
 
 // Separate from the city catalog. A new landmark never republishes this layer.
-const hosted='https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/';
+const hosted='https://cover.tiltshiftmaps.com/';
 
 export function coverRoot(option?:boolean|string){
   if(!option)return;
@@ -14,9 +14,6 @@ export function coverRoot(option?:boolean|string){
   url.hash=url.search='';
   return url.href;
 }
-
-/** The hosted tiles stop at the US border. Other copies may cover the world. */
-export const usOnly=(root:string)=>root===hosted;
 
 export function coverCredit(root:string){
   const link=document.createElement('a');

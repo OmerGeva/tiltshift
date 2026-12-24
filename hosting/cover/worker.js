@@ -36,13 +36,18 @@ export function inside(rows,{z,x,y}){
 }
 async function fromUS(env,tile){
   if(!env.US_ROOT)return
-  us??=fetch(env.US_ROOT+'index.json').then(r=>r.ok?r.json():Promise.reject(Error('No US index')))
   try{
-    if(!inside(await us,tile))return
+    // Only the finished index is shared. See Source.header.
+    if(!us){
+      const index=await fetch(env.US_ROOT+'index.json')
+      if(!index.ok)throw Error('No US index')
+      us=await index.json()
+    }
+    if(!inside(us,tile))return
     const response=await fetch(env.US_ROOT+`${tile.z}/${tile.x}/${tile.y}.png`)
     if(response.ok)return response
     await response.body?.cancel()
-  }catch{us=undefined}
+  }catch(error){console.warn('US tile unavailable',error)}
 }
 
 async function draw(tile,key,request,env,ctx){

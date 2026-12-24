@@ -61,13 +61,22 @@ test('a tile joins neighboring files and leaves the missing ones clear',async()=
 
 test('a broken source fails the whole tile and is tried again',async()=>{
   const grid=only('N45E006'),good=serve({N45E006:file([1,1,1,1,1,1,40])});
-  let down=true;
-  const s=new Source(grid,(...a)=>down?new Response('',{status:503}):good(...a));
+  let failures=Infinity;
+  const s=new Source(grid,(...a)=>failures-->0?new Response('',{status:503}):good(...a));
   await assert.rejects(s.tile(6,33,22),/HTTP 503/);
-  down=false;
+  failures=1;
   assert.ok((await s.tile(6,33,22)).includes(4));
   const odd=file([1]);odd.writeUInt16LE(16,8+2+12*2+8);
   assert.throws(()=>parseHeader(odd),/encoding/);
+});
+
+test('a request that never finishes does not hold up another',async()=>{
+  // Cloudflare drops the pending work of a visitor who leaves.
+  const good=serve({N45E006:file([1,1,1,1,1,1,40])});
+  let first=true;
+  const s=new Source(only('N45E006'),(...a)=>first?(first=false,new Promise(()=>{})):good(...a));
+  s.tile(6,33,22);
+  assert.ok((await s.tile(6,33,22)).includes(4));
 });
 
 test('wide views keep the common class and the PNG is well formed',async()=>{

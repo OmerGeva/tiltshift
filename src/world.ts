@@ -3,7 +3,7 @@ import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpe
 import {ease,mix} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
 import {driveway,replaced,share,type Drive} from './access';
-import {coverCredit,coverIndex,hasCover,usOnly} from './cover';
+import {coverCredit,coverIndex,hasCover} from './cover';
 import {coverageAt,local,rootURL,solidAt,survey,type Region} from './catalog';
 import type {TiltshiftLayer} from './layer';
 import type {LngLat,Theme} from './types';
@@ -313,15 +313,6 @@ function themedLayers(layers:LayerSpecification[]) {
   return layers;
 }
 
-// A coarse test avoids downloading the index elsewhere. The exact sparse
-// rows decide which XYZ tiles can be requested, including wrapped worlds.
-function nearUS(map:Host){
-  const b=map.getBounds();
-  const west=b.getWest(),east=b.getEast()+(b.getEast()<west?360:0);
-  const turn=Math.floor((east+190)/360);
-  return b.getNorth()>=18&&b.getSouth()<=72&&west<=-66+360*turn;
-}
-
 const coverId='bk-land-cover';
 
 // At steep pitch the apparent area of a ground tile falls as distance³.
@@ -388,7 +379,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let request:AbortController|undefined;
   let retryAt=0;
   const startCover=()=>{
-    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt||usOnly(cover)&&!nearUS(map))return;
+    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt)return;
     const {signal}=request=new AbortController();
     coverIndex(cover,signal).then(index=>{
       if(signal.aborted||!map.getLayer(layer.id))return;

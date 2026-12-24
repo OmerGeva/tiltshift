@@ -17,7 +17,11 @@ export const sourceName=(col,row)=>{
 }
 const sourceURL=(col,row)=>BUCKET+'ESA_WorldCover_10m_2021_v200_'+sourceName(col,row)+'_Map.tif'
 
-async function range(get,url,start,length){
+/** Try a dropped connection or a busy server once more. */
+async function range(...args){
+  try{return await fetchRange(...args)}catch{return fetchRange(...args)}
+}
+async function fetchRange(get,url,start,length){
   const response=await get(url,{headers:{range:`bytes=${start}-${start+length-1}`}})
   if(response.status!==206){
     await response.body?.cancel()
@@ -83,13 +87,14 @@ export function axes(z,x,y,size=SIZE){
 export class Source {
   headers=new Map()
   constructor(grid,get=(...args)=>fetch(...args)){this.grid=grid;this.get=get}
-  header(url){
+  /** Keep finished headers only. On Cloudflare a pending promise dies with the
+   * request that made it, so sharing one would fail everyone else waiting. */
+  async header(url){
     let found=this.headers.get(url)
     if(!found){
+      found=parseHeader(await range(this.get,url,0,32768))
       if(this.headers.size>63)this.headers.delete(this.headers.keys().next().value)
-      found=range(this.get,url,0,32768).then(parseHeader)
       this.headers.set(url,found)
-      found.catch(()=>this.headers.delete(url))
     }
     return found
   }

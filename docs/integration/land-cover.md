@@ -2,7 +2,7 @@
 
 `hosting/cover` is a Worker that serves land color for the whole world. It draws a tile from [ESA WorldCover](../sources.md#us-land-cover) the first time someone looks at a place, saves it in R2 and serves the saved copy from then on. No world build or bulk upload is needed. US tiles that lie fully inside the border come from the existing release. Border tiles are drawn whole, with both sides.
 
-A test deployment runs at `https://cover.tiltshiftmaps.com/`. The site still uses the US tiles.
+It runs at `https://cover.tiltshiftmaps.com/`, the default for `landCover: true` in [src/cover.ts](../../src/cover.ts).
 
 ## Add a city
 
@@ -42,10 +42,11 @@ npx wrangler@4.176.0 deploy --config hosting/cover/wrangler.jsonc --profile tilt
 
 On 24 December 2026, new z12 tiles took a median of 38 ms of CPU time and z4 tiles up to 543 ms. Twelve z4 tiles at once stayed within the memory limit.
 
-## Switch the site over
+After raising the tile version, draw the wide views and listed cities once.
 
-1. Run `node scripts/cover-world.mjs warm https://cover.tiltshiftmaps.com/` once to draw the wide views and listed cities.
-2. Set that address as `hosted` in [src/cover.ts](../../src/cover.ts), and drop `usOnly` and `nearUS`.
+```sh
+node scripts/cover-world.mjs warm https://cover.tiltshiftmaps.com/
+```
 
 The limit of 300 new tiles a minute for each visitor is only a rough brake. Cloudflare counts it approximately and separately in each location, and 792 new tiles in 13 seconds all passed in a test. The set of tiles is finite, so a script could at most fill in the rest of the world. Use a Durable Object if a strict limit is needed. Saved tiles never count.
 
