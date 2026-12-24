@@ -217,7 +217,7 @@ function native(map, _, {Marker}) {
 }
 
 export const examples={
-  start:{title:'Start with a place',note:'Give your map a height and choose a landmark. Drag to explore the streets around it.'},
+  start:{view:{place:'smithsonian-castle'},title:'Start with a place',note:'Give your map a height and choose a landmark. Drag to explore the streets around it.'},
   highlight:{title:'Highlight a building',note:'Choose a color. The light and shadow on each facade stay visible.',run:building},
   route:{title:'Cross the Zakim Bridge',note:'Follow I-93 south over the Charles River toward downtown Boston. Drag the slider to explore the crossing.',run:route,
     view:{center:[-71.06478,42.36993],zoom:18.8,bearing:139,pitch:59,elevation:21}},
@@ -237,8 +237,9 @@ export const colors=['#ffc21a','#146eff','#00a783','#8744ed','#e82776']
 export const modelFor=name=>name==='plane'?plane():name
 export const initial=()=>({color:colors[0],progress:0,buildingOpacity:.34,model:'taxi',theme:'night'})
 export const tiles='/tiles/'
+export const viewFor=id=>examples[id].view??{place:'flatiron'}
 export const opening=(id,theme,base=tiles)=>({
-  world:false,labels:false,theme,tiles:base,...(examples[id].view??{place:'flatiron'})
+  world:false,labels:false,theme,tiles:base,...viewFor(id)
 })
 
 const literal=value=>typeof value==='string'?"'"+value+"'":Array.isArray(value)?'['+value.join(', ')+']':String(value)
