@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/">Tiltshift</a>
+  <a class="brand" href="/">tiltshift</a>
   <nav aria-label="Main">
     <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/">Buildings</a>
@@ -39,8 +39,8 @@
           <track kind="captions" label="English" srclang="en" src="compression.vtt">
         </video>
       </div>
-      <h2 id="compression-title">How do you shrink a city without moving a corner?</h2>
-      <p>Tiltshift stores tiny corrections to predicted corners. On this DC building, the fourth corner is just three grid steps west of the prediction.</p>
+      <h2 id="compression-title">How does Tiltshift compress map tiles?</h2>
+      <p>Tiltshift predicts each building corner and stores only the difference, preserving the exact shape in fewer bytes.</p>
     </article>
     <article id="rust-wasm">
       <div class="player">
@@ -48,8 +48,8 @@
           <track kind="captions" label="English" srclang="en" src="rust-wasm.vtt">
         </video>
       </div>
-      <h2 id="rust-wasm-title">What keeps the map responsive as I drag?</h2>
-      <p>A background worker turns map data into 3D shapes. See how Rust and WebAssembly handle the work while you move.</p>
+      <h2 id="rust-wasm-title">What keeps the map responsive?</h2>
+      <p>A background worker runs Rust compiled to WebAssembly to build 3D shapes while you pan.</p>
     </article>
     <article id="hosting">
       <div class="player">
@@ -58,7 +58,7 @@
         </video>
       </div>
       <h2 id="hosting-title">What does it cost to serve a map?</h2>
-      <p>The first visit to a New York block fetched 27 files. The next fetched none. See how browser caching changes the hosting bill.</p>
+      <p>One New York view fetched 27 files on the first visit and none on the second. Caching cuts the hosting bill.</p>
     </article>
     <article id="webgpu">
       <div class="player">
@@ -67,7 +67,7 @@
         </video>
       </div>
       <h2 id="webgpu-title">What changes with WebGPU?</h2>
-      <p>Tiltshift and MapLibre share a GPU. As the camera turns in Central Park, the GPU decides which objects to draw.</p>
+      <p>Tiltshift and MapLibre share a GPU. As you turn the camera, the GPU picks which objects to draw.</p>
     </article>
     <article id="rendering">
       <div class="player">
@@ -75,7 +75,7 @@
           <track kind="captions" label="English" srclang="en" src="rendering.vtt">
         </video>
       </div>
-      <h2 id="rendering-title">How do thousands of trees fit in a frame?</h2>
+      <h2 id="rendering-title">How do you render thousands of trees?</h2>
       <p>A tree five pixels tall takes just two triangles to draw. A bench under four pixels wide disappears entirely.</p>
     </article>
     <article id="licensing">
@@ -84,8 +84,8 @@
           <track kind="captions" label="English" srclang="en" src="licensing.vtt">
         </video>
       </div>
-      <h2 id="licensing-title">Can I use the Flatiron Building in my app?</h2>
-      <p>Trace the model back to New York’s public records and see how the licenses for the code, data and building fit together.</p>
+      <h2 id="licensing-title">Can I use the Flatiron model in my app?</h2>
+      <p>Follow the Flatiron Building from city records to a 3D model and see which licenses apply at each step.</p>
     </article>
   </div>
 </main>
