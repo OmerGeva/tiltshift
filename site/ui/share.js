@@ -27,7 +27,7 @@ export function enableShare(map,blocked,notify){
   const button=document.getElementById('share')
   button.disabled=false
   button.onclick=async()=>{
-    if(blocked())return notify('Stop location tracking or move the map manually before sharing.')
+    if(blocked())return notify('Stop tracking or the tram ride and choose a place before sharing.')
     if(map.isMoving())return notify('Wait for the map to stop, then share.')
     const url=new URL(location.href)
     const link=async()=>{
@@ -39,7 +39,7 @@ export function enableShare(map,blocked,notify){
       try{
         const r=await fetch('/snapshot'+url.search,{method:'POST',body:blob,signal:AbortSignal.timeout(5500)})
         if(r.ok)url.searchParams.set('shot',(await r.json()).id)
-      }catch{/* The address-bar renderer can still reconstruct this view. */}
+      }catch{/* A shareable camera URL is still useful without a capture. */}
       return url.href
     }
     button.disabled=true
@@ -49,7 +49,7 @@ export function enableShare(map,blocked,notify){
       if(navigator.clipboard?.write&&window.ClipboardItem){
         await navigator.clipboard.write([new ClipboardItem({'text/plain':pending.then(text=>new Blob([text],{type:'text/plain'}))})])
       }else await navigator.clipboard.writeText(await pending)
-      notify('Map link copied')
+      notify(url.searchParams.has('view')&&!url.searchParams.has('shot')?'Link copied without a screenshot':'Map link copied')
     }catch{notify('Couldn’t copy. Try again or copy the address bar.')}
     finally{button.disabled=false}
   }
