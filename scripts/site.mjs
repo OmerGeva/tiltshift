@@ -19,23 +19,61 @@ export function address(text,list,base,id){
   return text.replace(/(?<!<s>)(["'`])\/tiles\/([\w./-]*)/g,(_,quote,path)=>
     quote+base+(list.files[path]?placed(list,path):id+'/'+path))
 }
+// A named city needs the catalog and its manifest together. The catalog's
+// places are a projection of the landmarks in menu order. Keep that order
+// explicitly and let Brotli see just one copy of the names and coordinates.
+// Only make the fast path when it reproduces the actual catalog exactly.
+export function openingPair(catalog,city){
+  const region=catalog.cities.find(r=>r.id===city.id)
+  if(!region?.places.length)return
+  const fields=Object.keys(region.places[0])
+  const byId=new Map(city.landmarks.map((model,i)=>[model.id,i]))
+  const indices=region.places.map(place=>byId.get(place.id))
+  if(indices.includes(undefined))return
+  const check=indices.map(i=>Object.fromEntries(fields.map(key=>[key,city.landmarks[i][key]])))
+  if(JSON.stringify(check)!==JSON.stringify(region.places))return
+  const cities=catalog.cities.map(r=>r===region?{...r,places:indices}:r)
+  return {catalog:{...catalog,cities},city,fields}
+}
+
 /** A first visit has no connection to the tile host yet. Copy what the map
  * opens with next to the page, and say which address each copy stands for.
  * Of the opening tiles that is the landmark and its block. The map can ask for
  * the others again, and only finds them in the cache at their own address. */
 export async function nearby(out,found){
-  const {pin,base}=found,near={}
-  const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const {pin,base}=found,near={},pairs={}
+  const catalog=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const {cities}=catalog
+  const copy=async(data,extension)=>{
+    const file='/start/'+hash('sha256',data).slice(0,20)+extension
+    await writeFile(out+file,data)
+    return file
+  }
   const first=JSON.parse(await readFile('dist/start/first.json','utf8'))
   const names=['catalog.json',...cities.map(c=>c.id+'/city.json'),
     ...Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace(/^\/tiles\//,'')))]
   for(const name of names){
     const data=served(found,name,await readFile('tiles/'+name))
-    const file='/start/'+hash('sha256',data).slice(0,20)+extname(name)
-    await writeFile(out+file,data)
-    near[base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))]=file
+    const url=base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))
+    near[url]=await copy(data,extname(name))
+    if(name.endsWith('/city.json')){
+      const pair=openingPair(catalog,JSON.parse(data))
+      if(pair)pairs[pair.city.id]=await copy(JSON.stringify(pair),'.json')
+    }
   }
-  return {host:base+pin.id+'/catalog.json',files:near}
+  return {host:base+pin.id+'/catalog.json',files:near,pairs}
+}
+
+// Share the immutable manifest with /map. Knowing the two other names
+// at build time lets the landing page start them in the same round trip.
+export async function firstScene(out,near){
+  const id='new-york',pair=near.pairs[id]
+  if(!pair)return
+  const {city}=JSON.parse(await readFile(out+pair,'utf8'))
+  const root=new URL(id+'/',near.host).href
+  const files={'city.json':pair}
+  for(const file of [city.terrain,city.overview])if(file)files[file]=root+file
+  return {root,files}
 }
 /** Add visit counts to the public pages. Without a token there are none. */
 export async function analytics(out,config){
@@ -71,6 +109,12 @@ export async function stage(out){
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
     `<script>__NEAR__=${JSON.stringify(near)}</script>\n<title>`))
+  const scene=await firstScene(out,near)
+  if(scene){
+    const home=out+'/index.html',text=await readFile(home,'utf8')
+    await writeFile(home,text.replace('<title>',()=>
+      `<script>__SCENE__=${JSON.stringify(scene).replaceAll('<','\\u003c')}</script>\n<title>`))
+  }
   const counted=await analytics(out,JSON.parse(await readFile('hosting/analytics.json','utf8')))
   // Last, since the copies must hold the final contents.
   const small=await pack(out)

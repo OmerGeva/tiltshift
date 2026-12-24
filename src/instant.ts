@@ -11,7 +11,9 @@ import {staging,type HeightWindow} from './tiles/elevations';
 import type {CityManifest,LabelOptions,LngLat,Point,Theme,View} from './types';
 import type {Map,Options} from './map';
 
-export {loadCatalog};
+// An embedded scene and an explorer can now share the preview modules
+// across a navigation, without starting MapLibre on the first page.
+export {loadCatalog,TiltshiftMap};
 /** Live until createMap resolves. Bind the same controls to the final map then. */
 export interface FirstView {
   getView():View;
