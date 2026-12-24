@@ -112,6 +112,13 @@ def register(city):
                         f"Unreviewed District layer {key}")
                 require(item.get("credit") == layer.credit, f"Missing District credit for {key}")
                 grant = LICENSE
+            elif item["terms"] == "CC0-1.0":
+                # Only the position statement in this revision was reviewed.
+                require(city.name == "paris" and key == "eiffel-position" and
+                        item["url"] == "https://www.wikidata.org/wiki/Special:EntityData/Q243.json?revision=2582517712" and
+                        item.get("sha256") == {"Q243.json": "47db25da2fd469a29890a2798e0ad581ab357ff0edcf8be11e590e8221276470"},
+                        "Unreviewed Wikidata input")
+                grant = "https://www.wikidata.org/wiki/Wikidata:Licensing"
             elif item["terms"] == "NJOGIS-2025":
                 require(city.name == "somerset" and key == "nj-ortho" and
                         item["url"] == "https://njogis-imagery.s3-us-west-2.amazonaws.com/2025/cog/H8D9_SE.tif",

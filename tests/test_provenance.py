@@ -165,6 +165,27 @@ class SourceTests(unittest.TestCase):
         self.save(self.record|dict(sources=[self.record['sources'][0],ref]))
         provenance(self.folder)
 
+    def test_eiffel_position_is_pinned(self):
+        paris = self.city.parent/"paris"
+        paris.mkdir()
+        row = dict(self.entry, terms="CC0-1.0",
+                   termsUrl="https://www.wikidata.org/wiki/Wikidata:Licensing",
+                   url="https://www.wikidata.org/wiki/Special:EntityData/Q243.json?revision=2582517712",
+                   sha256={"Q243.json": "47db25da2fd469a29890a2798e0ad581ab357ff0edcf8be11e590e8221276470"})
+
+        def check(path=paris, key="eiffel-position", **changes):
+            doc = dict(version=1, city=path.name, checked="2026-12-24",
+                       scope="Single position for a standalone tower",
+                       datasets={key:dict(row, **changes)})
+            (path/"source.json").write_text(json.dumps(doc))
+            return register(path)
+
+        self.assertEqual(check()["eiffel-position"], row)
+        for change in (dict(path=self.city), dict(key="other"), dict(url=row["url"]+"0"),
+                       dict(sha256={"Q243.json": "0"*64})):
+            with self.assertRaisesRegex(ValueError, "Unreviewed Wikidata"):
+                check(**change)
+
     def test_district_grant_is_specific_to_the_reviewed_layer(self):
         from dc_sources import SURVEYS, LICENSE
         from provenance import validate
