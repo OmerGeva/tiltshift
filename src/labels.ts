@@ -26,7 +26,7 @@ const maxPerspective=1.6;
 const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':'-.12px';
 // A key always refers to one world anchor. Snapping to a coarse grid can
 // move the ink of a fully opaque label when two tiles trade places.
-const keyFor=(a:Caption)=>a.id?(a.facade?a.id+'@face':a.id):a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
+const keyFor=(a:Caption)=>a.id?a.id:a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
 // Follow the actual heading while fading, even beyond the upright range.
 const aligned=(angle:number,last:number)=>Math.cos(angle-last)<0?angle+(angle<0?Math.PI:-Math.PI):angle;
 // Role 3 covers landmarks and stops, which differ in color.
@@ -47,7 +47,11 @@ function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
 }
 
 function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
-  const [x,y,z]=m.anchor??[m.position[0],m.position[1],m.height];
+  const [x,y,anchorZ]=m.anchor??[m.position[0],m.position[1],m.height];
+  // A building's roof is relative to the model origin, even on a slope.
+  const [ox,oy,base]=m.position;
+  const roof=!m.motion&&(m.group==='tower'||m.group==='building');
+  const z=roof?Math.max(anchorZ,base+m.height+groundAt(c.city.relief,ox,oy)-groundAt(c.city.relief,x,y)):anchorZ;
   const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
   return {id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
@@ -228,7 +232,7 @@ export class Labels {
     if(p.opacity<.006)return;
     const distance=Math.hypot((x/c.width-.5),y/c.height-.5);
     const base=pinned?0:priority(a,kind,zoom)*clamp(weight,0,2);
-    p.score=base-distance*56+p.opacity*strength*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0)-(a.facade?35:0);
+    p.score=base-distance*56+p.opacity*strength*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0);
     list.push(p);
   }
   private *plan(c:Camera,batches:Batch[]):Generator<void,Placement[]>{
@@ -244,10 +248,6 @@ export class Labels {
       if(m.group==='detail'&&m.id!==this.options.destination&&!this.preferred.has(m.id))continue;
       const a=caption(c,m,batches);
       this.candidate(c,a,candidates);
-      // Close up, a tower's roof can leave the screen well before its
-      // facade does. Keep the same horizontal anchor for both choices.
-      if(c.view.zoom>16&&!m.motion&&a.z&&a.z>65&&(m.group==='tower'||m.group==='building'))
-        this.candidate(c,{...a,z:a.z*.48,facade:true},candidates);
     }
     // Even the closest point on the ground has a limited zoom boost.
     // Reject whole classes of minor roads before sampling the terrain.

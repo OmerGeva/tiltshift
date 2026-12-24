@@ -32,7 +32,6 @@ export interface Caption extends Label,Partial<Guidance> {
   group?:string;
   moving?:Landmark;
   featured?:boolean;
-  facade?:boolean;
   destination?:boolean;
   /** A subway stop. Unlike a model it has no ID and may share its name. */
   stop?:boolean;
