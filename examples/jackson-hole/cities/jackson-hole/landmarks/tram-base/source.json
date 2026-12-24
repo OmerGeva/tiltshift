@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "jackson-hole/tram-base",
+  "checked": "2026-12-24",
+  "license": "MIT",
+  "origin": "survey",
+  "description": "Original winter model of the lower terminal at Jackson Hole Mountain Resort. Lidar profiles inform the footprint, bearing, roof heights and east wing. The ground samples set the lower edges of the walls. The snow, glazing, trusses, cabin, short cable spans, lighting and finishes are illustrative. The tram car is stationary.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WY_NConverse_5_2020, EPT depth 6 and deeper. In EPSG:3857 select nodes intersecting a 420 m square centered on (-110.8285, 43.5875) projected from WGS84, between elevations 1900 and 1970 m. Restrict returns to the square. Estimate roof planes from median heights in 2 m bins around a point 67.5 m east and 7 m north of the square center in projected units, rotating the local axes 17 degrees clockwise and scaling horizontal distances by 0.724.",
+      "use": "Site placement, plan dimensions, roof and facade estimates",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WY_NConverse_5_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "WY North Converse 2020 D20, zone 12 x51y483. Read the 3700 by 3700 sample window starting at zero-based column 2049, row 2077. In EPSG:26912 rotate the local frame 16.88 degrees clockwise about the model origin. Sample the containing 1 m cell at each wall corner and at intervals of at most 1.5 m. Subtract the cell height at the origin and round to 0.001 m.",
+      "use": "Ground heights along the terminal walls and canopy posts",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/1m/Projects/WY_North_Converse_2020_D20/TIFF/USGS_1M_12_x51y483_WY_North_Converse_2020_D20.tif",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-110.832,43.585,-110.825,43.590&bboxSR=4326&imageSR=3857&size=1024,1024&format=jpg&f=image",
+      "use": "USGS National Map NAIP imagery, capture date unverified. Visual comparison of the main roof orientation, lower east wing, small northeast projection and west-northwest cable alignment. No pixels were measured, traced or used as textures."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.jacksonhole.com/summer-activities/summer-tram",
+      "use": "Distinguish the tram base from the ticket office at 3395 Cody Lane."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.jacksonhole.com/aerial-tram",
+      "use": "Check the identity and red color of the Big Red tram."
+    }
+  ]
+}
