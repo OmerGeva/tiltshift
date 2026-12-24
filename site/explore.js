@@ -4,6 +4,7 @@ import {somerset} from './ui/somerset.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
+import {worldCities,cityView,cityNear} from './ui/world-cities.js'
 import {loadStations,placesFor,stationCredit} from './ui/places.js'
 
 const $=id=>document.getElementById(id)
@@ -18,6 +19,11 @@ const readView=()=>{
 let viewpoint=readView()
 const {windows,first}=typeof __TERRAIN__==='undefined'?{}:__TERRAIN__
 const preferred=query.get('city'),placeId=query.get('place')
+// These have a view but no pack, so they open like a shared camera.
+if(!viewpoint.center)viewpoint=cityView(preferred)??viewpoint
+const listCities=()=>worldCities.map(c=>new Option(c.name,c.id))
+const near=()=>viewpoint.center&&cityNear(viewpoint.center,viewpoint.zoom)?.id
+city.append(...listCities())
 const opening=viewpoint.center?undefined:Array.from(city.options).find(o=>o.value===preferred)?.value||
   (preferred||placeId?undefined:city.value)
 let redirect=startFiles(opening,{
@@ -60,6 +66,7 @@ else{
   const waiting=new Option(viewpoint.center?'World':'Places','',true,true)
   waiting.disabled=waiting.hidden=true
   city.add(waiting,0)
+  if(near())city.value=near()
 }
 earlyMenu(opening,placeId)
 city.onchange=()=>{
@@ -124,7 +131,7 @@ async function start(){
   if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
-  if(requested)viewpoint={}
+  if(requested)viewpoint=cityView(requested)??{}
   const at=viewpoint.center&&regionAt(catalog.cities,[...viewpoint.center,viewpoint.zoom])
   const region=viewpoint.center?at:cities.find(c=>c.id===(requested||preferred))||
     cities.find(c=>c.places.some(l=>l.id===placeId))||cities.find(c=>c.id==='new-york')||cities[0]
@@ -135,8 +142,8 @@ async function start(){
   // supplied the data when the user opens a worldwide view.
   const world=new Option('World','')
   world.disabled=world.hidden=true
-  city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)))
-  city.value=region?.places.length?region.id:''
+  city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)),...listCities())
+  city.value=region?.places.length?region.id:near()??''
   function populate(id,browsing=false){
     const choices=cities.find(r=>r.id===city.value)?.places.filter(l=>l.group!=='detail'||l.id===id)??[]
     place.closest('nav').hidden=!choices.length
@@ -179,8 +186,8 @@ async function start(){
   const timer=setTimeout(styleHost,1500)
   const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
-    landCover:!query.has('local'),
-    city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
+    landCover:query.has('local')?false:typeof __COVER__==='undefined'?true:__COVER__,
+    city:region?.places.length?city.value:undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
       styleHost()
@@ -319,6 +326,7 @@ async function start(){
     // A location fix should never turn into a share link.
     if(riding||privateView||event.geolocateSource||locating())return
     viewpoint=layer.getView()
+    if(cityView(city.value)&&!near()){city.value='';populate(undefined,true)}
     updateURL()
   })
   if(touched)viewpoint=layer.getView()
@@ -341,6 +349,14 @@ async function start(){
     viewpoint={}
     privateView=false
     refreshLabels()
+    const target=cityView(city.value)
+    if(target){
+      const {altitude,...view}=target
+      map.flyTo({...view,elevation:altitude,duration:3200})
+      viewpoint=target
+      updateURL()
+      return
+    }
     // A second choice can synchronously finish the previous flight.
     choosing=true
     try{layer.setTime(0).show(place.value,{city:city.value})}

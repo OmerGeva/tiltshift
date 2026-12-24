@@ -2,7 +2,7 @@ import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpe
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
-import {coverCredit,coverIndex,hasCover} from './cover';
+import {coverCredit,coverIndex,hasCover,usOnly} from './cover';
 import {coverageAt,local,rootURL,solidAt,survey} from './catalog';
 import type {TiltshiftLayer} from './layer';
 import type {Theme} from './types';
@@ -347,7 +347,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let request:AbortController|undefined;
   let retryAt=0;
   const startCover=()=>{
-    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt||!nearUS(map))return;
+    if(!cover||request||map.getLayer(coverId)||performance.now()<retryAt||usOnly(cover)&&!nearUS(map))return;
     const {signal}=request=new AbortController();
     coverIndex(cover,signal).then(index=>{
       if(signal.aborted||!map.getLayer(layer.id))return;
