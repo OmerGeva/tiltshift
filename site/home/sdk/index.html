@@ -70,8 +70,8 @@
     </section>
     <section id="install">
       <h2>Install in an app</h2>
-      <p>Install the SDK and MapLibre from npm.</p>
-      <pre data-lang="Terminal"><code>npm install @tiltshift-maps/sdk maplibre-gl@6.23.0</code></pre>
+      <p>npm installs MapLibre GL JS along with the SDK.</p>
+      <pre data-lang="Terminal"><code>npm install @tiltshift-maps/sdk</code></pre>
       <p>Use the first example in an ES module. A bundler must handle the CSS import. For a local preview of this guide and all examples, <a href="https://github.com/tiltshift-maps/tiltshift#try-the-web-sdk">prepare a checkout</a>, run <code>npm start</code> and open <a href="http://localhost:4827/home/sdk/">localhost:4827/home/sdk/</a>.</p>
       <p>Vite leaves MapLibre’s worker out of a production build. Add this before <code>createMap</code>.</p>
       <pre><code>import { setWorkerUrl } from 'maplibre-gl'
@@ -84,14 +84,17 @@ setWorkerUrl(worker)</code></pre>
     <section id="existing">
       <h2>Add 3D to an existing map</h2>
       <p>Already have a MapLibre map? Add the layer after the style loads. Keep the layer as your SDK handle. This path leaves your style and camera under your control.</p>
-      <pre><code>import { TiltshiftLayer } from '@tiltshift-maps/sdk'
+      <pre><code>import { AttributionControl } from 'maplibre-gl'
+import { TiltshiftLayer } from '@tiltshift-maps/sdk'
 
 if (!map.isStyleLoaded()) await map.once('idle')
 const city = new TiltshiftLayer({ tiles: '/tiles/' })
 map.addLayer(city)
+map.addControl(new AttributionControl({ customAttribution: city.dataAttribution }))
 await city.ready
 city.show('flatiron', { duration: 0 })
 const stop = city.inspectBuildings()</code></pre>
+      <p>The control shows the credit that the city data requires. Create the map with <code>attributionControl: false</code> so that it has just this one.</p>
       <p>To keep your own labels on top, pass their first layer ID as the second argument to <code>map.addLayer</code>. When replacing the host style, re-add the custom layer and recreate its overlays after the new style loads.</p>
     </section>
     <section id="highlight">

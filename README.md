@@ -19,10 +19,10 @@ Open the [live examples](http://localhost:4827/#code), change a color or model a
 ## Add it to your app
 
 ```sh
-npm install @tiltshift-maps/sdk maplibre-gl@6.23.0
+npm install @tiltshift-maps/sdk
 ```
 
-Give the container a height. `tiles.json` in the package names the hosted city data that this version was built with. You can also [serve the tiles yourself](docs/host/web-sdk.md#serve-the-tiles).
+npm installs MapLibre GL JS along with it. Give the container a height. `tiles.json` in the package names the hosted city data that this version was built with. You can also [serve the tiles yourself](docs/host/web-sdk.md#serve-the-tiles). Keep the map’s data credits visible.
 
 ```html
 <div id="map" style="height: 480px"></div>

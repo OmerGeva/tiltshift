@@ -21,6 +21,10 @@ export function coverCredit(root:string){
   return link.outerHTML;
 }
 
+/** The city tiles hold data under terms that ask for a visible credit, such as
+ * CC BY 4.0 for Washington, DC. This page names every publisher and license. */
+export const dataCredit='<a href="https://tiltshiftmaps.com/home/license/" target="_blank" rel="noopener noreferrer">Map data credits</a>';
+
 type Asset={file:string;width:number;height:number};
 type Grid=Pick<Region,'bounds'|'scale'|'origin'>&{full:Asset;small:Asset};
 type Layout=Pick<Grid,'bounds'|'scale'|'origin'>;
