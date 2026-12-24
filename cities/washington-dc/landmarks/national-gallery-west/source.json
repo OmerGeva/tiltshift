@@ -3,8 +3,8 @@
   "id": "washington-dc/national-gallery-west",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The West Building’s long galleries and Pantheon-like rotunda. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "The West Building's skylit galleries, garden courts, two porticos and stepped stone dome. Measured: the elongated H plan, portico projections and alignment from the District footprint, generalized to straight runs, the 19.4 m median and 40.3 m maximum roof elevations, and the outlines and median heights of eight low enclosures beside the pavilions. Estimated by eye from reference photographs: skylight bays, courts, dome steps, niches, pilasters, doors, attic levels, stair spread, fountain profiles, enclosure glazing, colors and lighting. The District's May 2023 orthophoto was compared visually and was not traced, measured or used as a texture. Temporary construction covers in that photo are left out and the skylights below are shown complete. Lettering and sculpture are omitted.",
   "sources": [
     {
       "kind": "data",
@@ -37,9 +37,63 @@
       "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
     },
     {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 3008, 3009, 3013, 3014, 3019, 3021, 3071, 3072, 3073",
+      "use": "Outlines and replacement of nine low areaway structures attached to the pavilions. 3008 has no measured height and is removed.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 3008, 3009, 3013, 3014, 3019, 3021, 3071, 3072, 3073",
+      "use": "Median heights of the areaway structures, 2.0 to 3.2 m. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 3559, 3560",
+      "use": "Centers and radii of the two south garden fountains.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/National_Gallery_of_Art",
       "use": "Elongated H plan, central domed rotunda, marble walls and gardens.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo, DC OCTO, flown May 6 and 10, 2023. Near-continuous ridged skylights, two raised garden court roofs, grey stone dome with steps and glazed oculus, ribbed stone portico roofs, no stair on the north front, spreading south stair.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:NatGal.jpg",
+      "use": "North front: columns on a podium with three street-level doors, stepped dome on a plain drum, hooded niches, small ground-floor windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:National-Gallery-of-Art-West-Building-John-Russell-Pope-National-Mall-Washington-DC-04-2014.jpg",
+      "use": "South front: eight Ionic columns, rectangular bronze doors, spreading stair with cheek blocks, recessed wall panels.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Building_of_the_National_Gallery_of_Art.JPG",
+      "use": "East end: tall framed door, pilaster pairs, corner niches, frieze panel and low raised attic. The west end is assumed similar.",
       "terms": "reference-only"
     }
   ]

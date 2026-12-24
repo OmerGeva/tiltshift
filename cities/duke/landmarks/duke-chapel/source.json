@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "duke/duke-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of Duke Chapel, Durham. Position, axis and massing come from USGS lidar returns flown for North Carolina Phase 1 (project year 2001), so they predate the 2015-16 reroofing, which replaced the roof like for like. Local survey frame metres (tiles/duke, origin -78.939, 36.001): the model origin is the tower centre at x -75.2, y 77.4, and the nave axis bears 150.2 degrees counterclockwise from east. Bounds studied: x -165 to -50, y 55 to 150. Heights are above the front paving at 120.8 m elevation (median 120.88). Measured: ridge 28.2, parapets 25.0-25.5, tower roof 52.6, highest pinnacle return 61.2, transept 15 m wide reaching 18.4 m each side, east wall 77 m from the tower centre, aisle roofs 10.6-12.5, side chapel 12.5-16.7, cloister ridge 6.4. The gridded pack survey reads up to 5 m higher here because its smoothed ground surface lies below the paving. The 64.0 m spire tips use the published 210 ft height; narrow finials are undersampled by lidar. Estimated from photographs by eye: buttress steps, window sizes, tracery, louvres, portal orders, pinnacle sections, cloister bay count, wall thickness and colors. Lit rooms are illustrative. Figures, lettering and stained glass subjects are omitted. The entrance paving apron is illustrative. A straight-down preview agrees with the overhead photograph on the cross plan, rounded southwest chapel, plain metal roofs and cloister links. Only short cloister links are included; neighboring halls are not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NC_PHASE1B_2001 tile USGS_LPC_NC_PHASE1B_2001_003312.laz (sha256 f5d023e7ab7a..., 1,894 returns on the chapel plan) and tiles/duke/survey.npz 'height' and 'ground', x -165 to -50, y 55 to 150",
+      "use": "Site, axis, plan extents and roof heights, with NC_PHASE1A_2001 tile 000242 as an independent height check.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000242.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph from the USGS National Map NAIP service, opened 2026-12-24 for the chapel extent. Capture date not shown in the export. Checked the cross plan, pale metal roofs without skylights or plant, flat altar end, rounded side chapel on the southwest, buttress shadows and cloister links to both neighbors.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://chapel.duke.edu/about-chapel/history-architecture/",
+      "use": "Identity, active chapel, tower 210 ft tall and 38 ft square at the base, nave proportions, local quarry stone with Indiana limestone trim, twelve aisle windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Duke_Chapel",
+      "use": "Independent check of tower height, tower type and reopening in May 2016 after restoration.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_University_Chapel_in_Durham,_North_Carolina_on_7_February_2026.jpg",
+      "use": "Current condition and front composition: paired belfry openings, four corner spires, limestone portal, flanking cloisters.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:DUKE020_Duke_Chapel_DiscoverDurham.jpg",
+      "use": "Stepped corner piers, paler upper stage, portal and lamps.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_of_Duke_Chapel_-_panoramio.jpg",
+      "use": "Clerestory and aisle bay rhythm, saddle-topped buttresses, pinnacles and tower parapet.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_University_08.jpg",
+      "use": "Altar end window, polygonal side chapel and faceted roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48960886846).jpg",
+      "use": "Transept side doors, five-light windows, stone and trim colors.",
+      "terms": "reference-only"
+    }
+  ]
+}

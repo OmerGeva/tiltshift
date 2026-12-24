@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/354-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "354 Pine Street, also 348-354 Pine and formerly the Dividend Building. Measured from the DataSF footprint and USGS laser returns, rounded: 10.85 by 24.95 m shell, main roof 27.15 m, front parapet 27.85 m, base cornice 10.1 m, plant room 31.6 m, tallest enclosure 33.05 m and flue about 34.2 m above the Pine Street ground. Floor lines, window sizes, mouldings, colours, room lighting and all alley and rear openings are estimates. The three-bay front follows the arrangement seen in an archive photograph from about 1908, with the shallower crown shown by the laser survey. Later changes to the windows and ground-floor shopfronts could not be checked because no permitted current street photograph was found. The available overhead photo has coarse pixels and no capture date in the service response. No lettering, logo or imagery is included.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS National Map NAIP overhead photo, capture date not returned. Visual check: grey flat roof, equipment grouped along the west side toward Pine Street, clear east half, narrow gap to the east neighbour, taller party building to the west. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://calisphere.org/item/bf20538c5f7d4c6bcbfd34383698610e/",
+      "use": "California State Library photograph, about 1908. Checked seven storeys, three bays, two-storey pilastered base with cornice, tripartite windows, decorated attic storey, pale upper wall and alley to the east. Visual facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0260008",
+      "use": "Assessor roll 2025. Checked address 348-354 Pine, seven storeys and 1907 construction."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0260&lot=008",
+      "use": "Building permits. Checked continued use as a seven-storey office building with ground-floor food service, and no demolition among the records returned."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://globest.com/2007/10/29/lawyers-buy-historic-office-building",
+      "use": "Checked the former Dividend Building name, seven storeys and 1907 date."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0014564, mblr SF0260008. Filtered row 14563. Pack san-francisco/3/2_3/116",
+      "use": "Building location, orientation, plan and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 55 intersecting nodes at all depths, 36 m half-width square centred -122.4019143, 37.7922145",
+      "use": "Ground, wall planes, parapets, cornice projection and rooftop tier heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

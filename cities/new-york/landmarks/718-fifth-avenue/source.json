@@ -3,8 +3,8 @@
   "id": "new-york/718-fifth-avenue",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original interpretation of the pre-renovation salon. NYC footprint simplified to 31.84 by 7.82 m at -28.94 degrees. Reject the 636 ft roof field repeated at the adjoining tower as inconsistent with five stories. Estimate 21.6 m to cornice from a tall shop and four upper floors. Bay spacing, shades, metalwork, lighting, parapet and rooftop plant are illustrative. No logos, lettering or seasonal decorations.",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the salon before its current renovation, about 2013 to 2018. Measured: NYC footprint simplified to 31.84 by 7.82 m at -28.94 degrees; USGS laser returns give a 20.2 m roof deck, 21.2 m street cornice, 23.25 m west penthouse and equipment up to about 3.5 m above the deck. The laser points sit roughly 0.7 m off the footprint, so rooftop positions are shifted to fit and rounded. The 636 ft footprint roof field belongs to the adjoining tower and is rejected. Counted from photos: three bays on Fifth, ten on 56th, four awning storeys, one wide arch then eight narrow arches. Estimated by eye: storey heights, arch and window sizes, reveals, mouldings, ironwork, awning slope, tubs, equipment shapes, colors and occupied rooms. Flagpoles are bare. No logos, lettering, flags or seasonal decorations.",
   "sources": [
     {
       "kind": "data",
@@ -28,19 +28,19 @@
       "kind": "reference",
       "url": "https://s3.amazonaws.com/4urspace_location_images/location_124/images/154ad20ce3d2b760ce54040f2ff73d93.JPG",
       "terms": "reference-only",
-      "use": "Three bays across Fifth, four tiers of dark projecting shades and cornice."
+      "use": "Three bays across Fifth, four tiers of open-sided navy awnings, broad cornice, flagpoles."
     },
     {
       "kind": "reference",
       "url": "https://s3.amazonaws.com/4urspace_location_images/location_124/images/7453ee158f36b94720b37f448868355b.JPG",
       "terms": "reference-only",
-      "use": "Corner view of the long 56th Street arcade and upper window rhythm."
+      "use": "Ten upper bays on 56th Street. One wide arch between the first two, then eight narrow arches, impost course, crossed balcony rails and tubs."
     },
     {
       "kind": "reference",
       "url": "https://s3.amazonaws.com/4urspace_location_images/location_124/images/47dbf93a41285d956e3632a8f3039d1a.JPG",
       "terms": "reference-only",
-      "use": "Entrance arch, dark gate, flanking showcases, sconces and round recesses."
+      "use": "Splayed entrance arch with keystone, studded gate, showcases, lanterns, round recesses and warm cove under the ledge."
     },
     {
       "kind": "reference",
@@ -58,7 +58,28 @@
       "kind": "reference",
       "url": "https://hauteliving.com/2026/12/fifth-avenue-jewelry-flagships/807452/",
       "terms": "reference-only",
-      "use": "Renovation status of the historic salon."
+      "use": "Renovation status, read in a search summary only. The page refused direct access on 2026-12-24."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 34 m of BIN 1034830",
+      "use": "Heights above sidewalk returns: roof deck 20.2 m, cornice top 21.2 m on the two street sides, west penthouse 23.25 m and its extent, equipment positions and heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer/export?bbox=-73.97512,40.76215,-73.97460,40.76252&bboxSR=4326&imageSR=2263&size=1000,940&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "NYS ITS overhead orthophoto, spring 2018 (exact day not stated). Broad pale cornice on the two street sides only, dark deck, equipment along the south side, open steel frame toward Fifth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2014/MapServer/export?bbox=-73.97512,40.76215,-73.97460,40.76252&bboxSR=4326&imageSR=2263&size=1000,940&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "NYS ITS overhead orthophoto, spring 2014 (exact day not stated). Confirms the raised west roof with a rim, plant beside it and the join to 712 Fifth."
     }
   ]
 }

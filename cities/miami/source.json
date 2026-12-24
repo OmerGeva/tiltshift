@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "city": "miami",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR FL_MiamiDade_1_D23",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319645_0901.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319645_0901.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319646_0901.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319945_0901.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319946_0901.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Classified ground.",
+   "sha256": {
+    "USGS_LPC_FL_MiamiDade_D23_LID2024_319645_0901.laz": "08005dcde17cddd0e7d3c529dbd0bad0439d66fd8de2709f0275f17cba30b8e1",
+    "USGS_LPC_FL_MiamiDade_D23_LID2024_319646_0901.laz": "8ebc372b46a07f884ea45d262823a0c7af137f858bb01d881b679ec69943bf8a",
+    "USGS_LPC_FL_MiamiDade_D23_LID2024_319945_0901.laz": "984c2552f27f8d45c58855289a613bae2e526889f635ea5adccc9d334424053d",
+    "USGS_LPC_FL_MiamiDade_D23_LID2024_319946_0901.laz": "d1a806b9869a0e6af7e5638cc992d0d2b9ecb04109e6c8805d778cc5334351cc",
+    "survey.npz": "06beeeb485cb0b9efa7b1c0de611ba35990fb6890ed2947db097a46d6ac056e6"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12086",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12086_roads.zip": "8db7c3937a08af0311f65851f71eedc2204e517f403ff4119ad37e219c565144"
+   }
+  }
+ }
+}

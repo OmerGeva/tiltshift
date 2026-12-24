@@ -3,14 +3,14 @@
   "id": "austin/thinkery",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The red corner volume, open court and north wing fit the public footprint and roof scan. The folded screen, external stair, window spacing and play elements are stylized. Sign lettering, logos and exhibits are omitted.",
+  "checked": "2026-12-24",
+  "description": "Measured: the municipal 2023 outline sets the walls, east service recess, patio, side deck and neighbor gap. The 2017 USGS returns set the 14.7 m rim and 10.9 m roof of the corner box, main roof near 10 m, raised northwest roof at 10.75 m, 7.6 m link roof, court screen line and main rooftop unit positions and heights. The returns sit about 1.3 m south and 0.7 m east of the city outline and were shifted to match it. Estimated by eye: the 4.4 m soffit, lobby setback, openings, columns, stair, solar rows, rib spacing, colored panes and lit rooms. The glass line below the link roof, east facade openings and climber are interpretations. Sign lettering, logos and the perforated bicycle artwork are omitted. Overhead check: NAIP 2022 and StratMap January 2020 were viewed for roof features only, with no tracing or pixel measurements. City of Austin AerialImagery was offline and the StratMap 2019 and 2021 services returned blank placeholder tiles.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 593598 (3/7_6/11), 714328 (3/7_6/82)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Building outline, service recess, box corner, link position and gap to the north neighbor, plus the small court structure. Tile references identify survey volumes at full detail.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433b1 · local centre -97.70491879, 30.2975983",
-      "use": "Lower roof around 10.7 m with a raised rectangular rim on the southwest corner rising to 14.8 m. Two-storey north volume and western court.",
+      "use": "Roof tiers at 14.7, 10.9, 10.75, 10 and 7.6 m, open service recess, court screen line, and positions and heights of the larger rooftop units.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -44,15 +44,48 @@
     },
     {
       "kind": "reference",
-      "url": "https://magazine.texasarchitects.org/wp-content/uploads/2024/09/TA14_07.08_web.pdf#page=46",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
       "terms": "reference-only",
-      "use": "Bright red ribbed metal, exposed concrete, lobby glazing and red stair."
+      "use": "Overhead photo. USDA NAIP, summer 2022, served by the Texas Geographic Information Office. White roofs, solar arrays, raised rim on the corner box, east service recess, gray link roof and the completed building against the north side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Texas Geographic Information Office and Capital Area Council of Governments, flown by Surdex in January 2020. Solar array groupings, red roof edges and spread of small rooftop equipment. No license text is published with the service, so it was only viewed for facts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.kearch.com/the-thinkery",
+      "terms": "reference-only",
+      "use": "Architect's page. Square corner box over an open entry plaza, red columns, peeled perforated screen, board-marked concrete, colored court glazing, upper door and stair, and metal court screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.beckgroup.com/projects/thinkery/",
+      "terms": "reference-only",
+      "use": "Builder's page. Red ribbed walls on the lower wing, projecting window, upper ribbon windows, ground openings and pale base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_thinkery_austin_2014.jpg",
+      "terms": "reference-only",
+      "use": "West side in 2014. Relationship of north wing, recessed link, stair and corner box."
     },
     {
       "kind": "reference",
       "url": "https://www.usmodernist.org/TA/TA-2014-09-10.pdf#page=41",
       "terms": "reference-only",
       "use": "Angular street corner with a raised red screen above a transparent ground floor."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 456129, 456424, 711918, 729138, 731933",
+      "use": "Court patio, north walk, east deck and service driveway in the recess",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
     }
   ]
 }

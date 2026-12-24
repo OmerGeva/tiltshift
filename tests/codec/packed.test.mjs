@@ -12,15 +12,18 @@ import {randomTile,randomTerrain,rng} from './random.mjs';
 
 const pack=await packer(),exact=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length);
 const cities=readdirSync('tiles').filter(c=>c!=='earth'&&existsSync(`tiles/${c}/city.json`));
+// Fault injection and worker tests need a city with pavement tiles.
+const fixture=cities.find(id=>existsSync(`tiles/${id}/paint`));
+assert.ok(fixture);
 
 // ALL=1 goes through every tile instead of every fiftieth.
 test('packed tiles of every city draw the same mesh and are much smaller',{timeout:1800000},async()=>{
   const kernel=await Kernel.load(binary),step=process.env.ALL?1:50;
   let before=0,after=0,kept=0;
   for(const id of cities) {
-    const {terrain,ways,masks}=city(id);
+    const {terrain,ways,masks,levels}=city(id);
     kernel.city(terrain,ways);
-    for(const level of ['0','1','2','3','paint']) {
+    for(const level of levels) {
       const files=readdirSync(`tiles/${id}/${level}`).filter(f=>f.endsWith('.bkt')).sort();
       for(let i=0;i<files.length;i+=step) {
         const file=readFileSync(`tiles/${id}/${level}/${files[i]}`),small=pack(file),at=`${id}/${level}/${files[i]}`;
@@ -65,11 +68,11 @@ test('a tile that stops the encoder does not spoil the next one',()=>{
 });
 
 test('a damaged packed file never draws anything else',async()=>{
-  const kernel=await Kernel.load(binary),r=rng(11),{terrain,ways}=city(cities[0]);
+  const kernel=await Kernel.load(binary),r=rng(11),{terrain,ways}=city(fixture);
   kernel.city(terrain,ways);
   let rejected=0,total=0;
-  for(const level of ['0','2','3','paint'])for(const f of readdirSync(`tiles/${cities[0]}/${level}`).slice(0,6)) {
-    const small=pack(readFileSync(`tiles/${cities[0]}/${level}/${f}`));
+  for(const level of ['0','2','3','paint'])for(const f of readdirSync(`tiles/${fixture}/${level}`).slice(0,6)) {
+    const small=pack(readFileSync(`tiles/${fixture}/${level}/${f}`));
     if(!small)continue;
     const want=kernel.tile(exact(small));
     for(let k=0;k<+(process.env.FUZZ||40);k++) {

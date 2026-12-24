@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "arizona-state/old-main",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry for the 1898 building as restored, still in use as the university's alumni and event building. The plan, roof planes, ridge and eave heights, bowed porch, front and west stairs, rear addition and service yard are measured from 2020 lidar returns (raw samples of the same EPT source as the local survey). Walls are set 45 cm inside the surveyed eaves, an estimate. North window grouping, doors, belts and materials are judged from public photos. Bay counts on the south, east and west walls, all windows on the rear addition, floor-to-floor window heights, night occupancy and colours are estimated. The roof pole is seen in photos but absent from the lidar, so its position and 23.5 m tip are estimates. The survey shows ground up to 0.7 m lower along the front wall, which the local terrain does not resolve. The fountain, planting and neighbours are left out. The local pack has no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "AZ_MaricopaPinal_1_2020 EPT and survey.npz · arizona-state local bounds x −206 to −156, y −183 to −134 m · centre −182.8, −157",
+      "use": "Position, axis, cruciform eave outline, all roof planes, porch, both stairs, rear addition and yard. Ground 356.5 m. Eaves 13.5 m, main slopes from a 0.8 m gutter to 18.85 m, roof deck 19.7 m, gable ridges 18.4–18.8 m, finials to 20.7 m, stack 20.6 m, porch roof 12.3 m, bridge roof 12.9 m, addition parapets 15.1 and 13.6 m, stair landings 1.8 and 3.4 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, item m_3311133_se_12_030_20230915, captured 2023-09-15. Shows a white flat deck with a narrower south part, red hipped roofs, two north gables, a central dormer, three south gables, one gable at each end, pale ridge caps, a small red hatch, a red covered bridge to two pale-roofed rear blocks and a walled yard to the east. Nothing was traced or measured from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Old_Main_(Arizona_State_University)",
+      "terms": "reference-only",
+      "use": "Identity, 400 East Tyler Mall, two and a half storeys over a basement, brick on granite, sandstone stair, pressed-metal roof, arched upper north windows, restored two-storey porch."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2021_Arizona_State_University,_Tempe_Campus,_Old_Main.jpg",
+      "terms": "reference-only",
+      "use": "2021 north view. Window grouping, porch posts, green finials, dormer trim, stair walls and rooftop pole."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tours.asu.edu/tempe/old-main",
+      "terms": "reference-only",
+      "use": "North elevation, window grouping and finials, checked by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cfo.asu.edu/fdm-historic-preservation-oldmain",
+      "terms": "reference-only",
+      "use": "Current status, National Register listing, granite and red sandstone, late 1990s restoration and south addition for stairs, circulation and restrooms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cfo.asu.edu/old-main-and-university-club-exterior-preservation",
+      "terms": "reference-only",
+      "use": "2016 exterior preservation, stone west stairs and metal cornices. The hero photo shows the north front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://oldmain.asu.edu/history",
+      "terms": "reference-only",
+      "use": "Dedicated February 4, 1898, current alumni use and restoration."
+    }
+  ]
+}

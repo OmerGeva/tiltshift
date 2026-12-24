@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "austin/404-rio-grande",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Four-winged courtyard apartment block with an attached ramped garage, still leasing in December 2026. Plan, pool, roof, parapet, garage deck and courtyard levels are measured from municipal polygons and 2017 USGS laser returns, then simplified. North wall moved inward by up to a metre to agree with the returns. Reference photos show the courtyard and Rio Grande entrance only. Window positions, floor levels, street stucco colours, balcony count, garage bays, stall lines, lamps and the exact arch position are estimates. Courtyard trees are placed near high laser returns. The hanging sign is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 1329590",
+      "use": "Simplified plan, jogs, axis and recorded maximum height. Also the survey volume replaced by this model.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 170199 (In Ground Pool), 1329430 (Sidewalk) and 364092 (Patio)",
+      "use": "Pool outline, open passage between the north wing and garage, and presence of a paved courtyard.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 362404 · 404 RIO GRANDE ST; 216420 · 701 W 5TH ST; 24017 · 409 WEST AVE",
+      "use": "Confirm the site, its primary address and its alternate street fronts.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.75055, 30.2687",
+      "use": "Roof near 157.5 m, parapets near 158.8 m, rooftop rooms to 160.5 m, garage ramps from 151.4 to 154.6 m, terrace near 142.7 m, surrounding grade and condenser clusters.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office StratMap, January 2021, listed as CC0 in the TxGIO collection catalog. Checked pale membrane roofs, white parapets, condenser groups, stair heads, green metal corner and bay roofs, brown sloped roof on West Avenue, braced lift tower roof, open garage deck with central lamps, pool and trees. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections_catalog/?search=CapArea",
+      "terms": "reference-only",
+      "use": "Publisher catalog entry for the CapArea, Brazos & Kerr imagery, dated 2021-01-17 with a CC0 1.0 license."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.aptamigo.com/TX/Austin/Apartment/404-rio-grande",
+      "terms": "reference-only",
+      "use": "Built 2004. Entrance photo shows rough limestone, an arched gate, planters, tan stucco and dark garage grilles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://har.com/web/kimfazzino/tools/apartments/detail/8116A?print=1",
+      "terms": "reference-only",
+      "use": "Courtyard photo shows white stucco, a grey-green bay with a pale cornice, paired windows, dark shallow balconies, red paving and the pool."
+    },
+    {
+      "kind": "reference",
+      "url": "https://willowbridgepc.com/properties/404-rio-grande-austin-tx",
+      "terms": "reference-only",
+      "use": "Current identity and leasing status, garage, courtyard and private balconies."
+    }
+  ]
+}

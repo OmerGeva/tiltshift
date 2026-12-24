@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/flawn-academic-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the 1960s academic center, 2304 Whitis Avenue. Measured from 2017 lidar returns: roof 64.8 by 65 m, eave at 18.7 m, main roof at 19.4 m, stone walls at about 30.5 m from the centre with the soffit near 4.8 m and parapet near 14.4 m, terrace at 1.2 m, penthouse blocks at 23.5 m, canopy bars peaking at 22.7 m, central court at 21.8 m, three skylight runs each side and the two south stairs. Heights are above local grade of 181.15 m NAVD88. Estimated: seven screens on every face (counted by eye on the south and west), screen size and simplified zigzag lattice, ground and top floor glazing setbacks, pier and post spacing, vault count, hatches, terrace glazing, hedges, colours and which rooms are lit. The separate octagonal auditorium to the west stays as generated survey geometry. The Torchbearers sculpture, signs and lettering are omitted. A roof replacement with new skylights was announced by the university after the imagery used here, so the present roof finish may differ.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 699570 (3/0_4/0)",
+      "use": "Building identity, orientation, near-square envelope and the single survey volume to replace. Its outline sits about 2 m northeast of the lidar roof.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 315369 · 2304 WHITIS AVE",
+      "use": "Address point inside the footprint, matching the building's published address.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7403072, 30.286281",
+      "use": "Placement, roof edges, wall faces, soffit and terrace levels, two penthouse blocks, two canopy bars, central court, skylight rows and grade at each side.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo check. USGS and USDA NAIP imagery, public domain, centred on -97.7403, 30.2863 and opened 2026-12-24. Capture date not reported by the service. Square gravel roof, stepped eave, two pale bars north and south, dark central court with two light rows, octagonal auditorium close to the west side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo check. Texas Geographic Information Office, flown by Surdex in January 2020. Solid east and west penthouse blocks, scalloped shadow from the vaulted bars, segmented skylight rows, small hatches, regular screens on the west face and paired south paths around a lawn. The service states no license, so facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ut-tower-flawn-academic-night.jpg",
+      "terms": "reference-only",
+      "use": "South and west faces in March 2009. Seven tall screens, recessed glazed ground floor with piers, dark recessed top storey under a broad eave."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/wallyg/8042141093",
+      "terms": "reference-only",
+      "use": "August 2012 view of pale coursed stone, geometric screens in raised frames, dark upper glazing and posts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Flawn_Academic_Center",
+      "terms": "reference-only",
+      "use": "Name, 1983 renaming and opening in the early 1960s."
+    },
+    {
+      "kind": "reference",
+      "url": "https://construction.utexas.edu/construction-advisory/peter-flawn-academic-center-fac-roof-replacement",
+      "terms": "reference-only",
+      "use": "Search summary only, the page refused direct access. Announced roof replacement and new skylights."
+    }
+  ]
+}

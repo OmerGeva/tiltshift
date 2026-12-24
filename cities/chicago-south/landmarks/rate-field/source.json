@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "chicago-south/rate-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Rate Field, the open White Sox ballpark at 333 West 35th Street. Placement, the roof ring, upper ledge, outfield steel, light banks, boards, ramp buildings, gate blocks, footbridges and their heights are measured from the 2017 USGS survey, on a 2 m grid with about 2 m of plan uncertainty. Home plate is solved from the two surveyed foul poles and the published 330 and 335 ft lines. The poles are 143.6 m apart against 143.3 m expected for a right angle. Estimates: seat row counts, tier faces hidden from above, underside of the roof, upper seats beneath the roof, facade bay count and arch size, mullions, ramp floor spacing, lower levels of the footbridges, bullpen and dugout detail, fan deck levels, pinwheel size, Gate 5 glazing, the brick forecourt and all colours. The survey cannot show changes made after 2017. The current status and the overhead comparison were checked separately. Triangle and byte counts are above the usual guide because one record covers a site about 260 by 300 m, with 28 curved stand bays on three tiers, eight light banks, the outfield truss and nine attached or linked entry structures. The distant version keeps every one of those silhouettes. Roof lettering, team marks, advertisements, statues and plaza artwork are left out. The seven scoreboard pinwheels are plain coloured discs. No generated building exists in this local pack, so nothing is replaced. A tall cluster near local 72 to 90 east, 105 to 128 north reads as trees in the overhead photo and is not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IL_4County_Cook_2017_LAS_2019 · tiles/chicago-south/survey.npz · local bounds x -116 to 150 m, y -150 to 150 m about -87.634, 41.83",
+      "use": "Main roof at 39.0 to 39.8 m, about 17.5 m deep, 29 stations. Outer ledge 26 m. Upper deck front 22.4 m, club front 15 m, lower seats 1 to 6 m. Outfield seats 2.5 to 7.5 m, steel frame 26.9 m, concession roof 11.8 m. Centre board edge about 33 m and pinwheels to 42.3 m. Eight light banks at 51.1 to 53.1 m. Ramp roofs 20 to 22 m, west hall 28 m, Gate 5 block 29 m and terrace 12 m. Footbridges at 26.5 and 12.2 m. Foul poles near (82, 34) and (-4, -81). Ground 181.0 to 181.5 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_17031_roads · W 35th St crossing the site near local y 100 m",
+      "use": "Orientation and the clear carriageway beneath the two footbridges. No road geometry is copied.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Required overhead photo, USDA NAIP through USGS The National Map, extent -87.6370, 41.8278 to -87.6310, 41.8322. Capture date not returned by the service. Roof lettering dates it after the November 2016 renaming. Checked the horseshoe roof with ends at left and right field, four roof light banks, diamond orientation, fan deck, bullpens, four ramp buildings, two footbridges and Gate 5. Not traced or used as a texture. A few approximate positions were read from it to locate the bullpens, warning track and fan deck, then set from the survey. The brick forecourt has no survey evidence and is placed from this photo as an estimate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Rate_Field",
+      "terms": "reference-only",
+      "use": "Name since December 2024, 40,615 seats, 330, 375, 400, 375 and 335 ft field, 8 ft wall, 60 by 134 ft centre board, 2,500 sq ft side boards, flat 2004 roof and translucent concourse wall, Gate 5 changes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://chicago.suntimes.com/white-sox/2026/09/17/justin-ishbia-sox-ballpark-south-loop-proposal-bridgeport-amtrak-railyard-rate-field-illlinois-sports-facilities-authority",
+      "terms": "reference-only",
+      "use": "Status in September 2026. The team still plays here while a separate riverside ballpark is proposed. Seen as a search result summary."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chicago,_Illinois,_U.S._(2023)_-_062.jpg",
+      "terms": "reference-only",
+      "use": "2023 view of seat colours, light masts, outfield steel, centre board, seven pinwheels, stepped ivy batter's eye and mowing bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Champions_Plaza,_U.S._Cellular_Field_(Comiskey_Park),_Chicago,_Illinois_(9179562727).jpg",
+      "terms": "reference-only",
+      "use": "Tan precast wall, tall flattened arches, blue-green glazing and dark roof steel. The sculpture is not modelled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ballparksofbaseball.com/ballparks/rate-field/",
+      "terms": "reference-only",
+      "use": "Photos of the main entry bay, facade rhythm, upper glazing, roof truss, tiers and scoreboard. Facts on the 2004 roof and 2016 boards."
+    }
+  ]
+}

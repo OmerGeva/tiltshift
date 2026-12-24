@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/beacon-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Beacon House, 19 Myrtle Street, also addressed 15-27 Myrtle Street and 32-34 Joy Street. The survey splits it into a block with a west wing (BOS-PDY1Y, a record that also covers 29-35 Myrtle Street) and BOS-GUNO4, a 30 m flat extrusion over what lidar and overhead photos show as an open yard. Measured: plan outline, yard, roof at 46.4 m, parapet at 47.05 m, elevator house at 51.1 m, atrium glass, stair houses, chimney and street levels (NAVD88). Counted by eye from photos: eight floors, street window rhythm, stone base, portico, canopy, shopfronts, crown and brick colors. Estimated: storey heights, window and trim sizes, all rear and yard windows, the wing's window spacing, small vents, planters, rails and equipment shapes. The wing's west wall is left plain because no permitted view showed it. Sign lettering is omitted. Lit rooms are illustrative. Overhead photos inspected: MassGIS 2025 and 2023. They were used for understanding only, without tracing. The terracotta path is placed by eye midway between the measured atrium and parapets.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-PDY1Y-3AN2Q-5M0T8 (block and west wing) and BOS-GUNO4-2UXZF-LVHGQ, sheet BOS_H_4, June 2026",
+      "use": "Outline, light court, atrium roof and rooftop volumes in plan. The second record is a flat extrusion over the open yard and is removed.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, classified returns within 60 m of -71.0655473, 42.3595322, octree depth 11",
+      "use": "Roof, parapet, skylight, penthouse, chimney, yard and street elevations. Confirms that the yard is open.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, captured 18 March to 23 April 2025. Pale roof, ridged atrium glass with two rows of panes per slope, elevator house and equipment to its east, stair at the north edge, L-shaped terracotta path, terracotta terrace on the west wing, open yard north of the wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, spring 2023. Second check of the same roof features and of the gap between the block and the wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.masshousing.com/en/press/2026-05-11_beacon-house-boston",
+      "terms": "reference-only",
+      "use": "Current name and use, eight floors, 1983 conversion. Photo used to understand the Myrtle and Joy Street window rhythm, quoins, stone base, crown, shopfronts and the lighter brick wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backsideofamerica.blogspot.com/2020/01/beacon-hill-randoms-part-ii.html",
+      "terms": "reference-only",
+      "use": "Entrance at 19 Myrtle Street. Columns, arched window, hung canopy and door, and the former name Beacon Chambers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rogerson.org/community/beacon-house/",
+      "terms": "reference-only",
+      "use": "Operator, address, atrium, roof deck and side deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homesonhancock.org/2729/housing.html",
+      "terms": "reference-only",
+      "use": "Built 1899-1900 as a hotel for men, designed by Herbert Dudley Hale."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 record for parcel 0300168000 at 32-34 Joy Street. One building of over 100 apartments. Parcel 0300170000 confirms 29 Myrtle Street as a separate five-floor neighbor."
+    }
+  ]
+}

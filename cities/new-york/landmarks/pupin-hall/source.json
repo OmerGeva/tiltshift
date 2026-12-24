@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/pupin-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of Pupin Hall at 538 West 120th Street, including the Rutherfurd Observatory. Bearing and plan follow the NYC footprint. Eaves, roof slopes, penthouse, dome, lobby roof, planters, terrace and skybridge follow USGS lidar, with walls set 0.95 m inside the measured eaves. Vertical zero is the 120th Street roadway in that survey. The campus plaza stands 11 m above the street but is absent from the city ground, so a shallow stone podium carries the south entrance. Its cut edge and lower wall are estimates. The street terrace measures to 19.85 m north of the origin and stops at 18.8 m here to keep the mapped sidewalk, trees and street lamp clear. The low structures between Pupin and its neighbors are left out. Floor spacing, bay widths, trim depths, window air conditioners, lower north arcade, side windows, lobby details, dormer shapes, chimney sizes, skybridge underside, materials and lit rooms are estimates by eye. Signs and lettering omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1084474, DOITT 1273173 and BIN 1795029, DOITT 41212",
+      "use": "Site, bearing, recessed south plan, replacement mask and position of the Pupin skybridge.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 75 m around -73.96141, 40.80996, all depths",
+      "use": "Eave extents, roof pitch, penthouse, dome, dormer, lobby roof, planter, terrace, plaza and skybridge positions and elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "NYS ITS Geospatial Services orthoimagery, spring 2024. Two green hipped roofs with dormers, central penthouse, dome south of center, small white dome, cooling units on the north deck, glass lobby roof and links to both neighbors. A straight-down model view was compared with it. Inspected only, with no tracing or measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_University_-_Department_of_Physics_(48170362276).jpg",
+      "use": "South front: 4-9-4 bays, paired arched stories, brick and pale stone, cornice, glass lobby and skybridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pupin_Hall.jpg",
+      "use": "Copper cresting, window trim, limestone piers and dome shutter."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:PupinHall11.16.08ByLuigiNovi2.jpg",
+      "use": "South front with observatory and arched skybridge in 2008."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pupin_Hall,_Columbia_University_(6435263439).jpg",
+      "use": "Brick, limestone and copper colors, corner piers, dome and dormers from the southeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:PupinHall11.16.08ByLuigiNovi3.jpg",
+      "use": "Nine central bays, six rows below the belt course, paired arches, penthouse windows and dark-framed lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000550_photos",
+      "use": "1975 National Park Service view from the northwest: 120th Street front, west side, low projecting base and lower arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Pupin_Hall",
+      "use": "Address context, dates, architects and fifth-floor main entrance from the raised plaza."
+    }
+  ]
+}

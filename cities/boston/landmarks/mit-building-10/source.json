@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/mit-building-10",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of MIT Building 10, 222 Memorial Drive, Cambridge. Measured from classified USGS 2021 laser returns: dome axis, dome curve, five steps, oculus rim, gutter, ring parapet, podium, attic block, light wells, porch floor and roof, parapets and grade. The MassGIS outline draws the whole Main Group as one building, so three clips remove only Building 10. Buildings 3, 4 and 13 keep their generated shells, whose estimated 15.2 m height is lower than the surveyed wings. Estimated: ten equal column bays across the measured porch width, column diameter and slight bow, lobby glazing, doors, all window sizes and both courtyard sides, colors, lit rooms and small rooftop equipment. The porch steps are slightly taller than on site because the map's smoothed ground is about 0.7 m low there. Lettering and carved ornament are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 1.03 million returns within 130 m of 42.35975, -71.09206",
+      "use": "Measure the dome axis and profile, ring parapet, podium, attic, light wells, portico roof and floor, and local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233661_901110",
+      "use": "Compare the joined Main Group outline and limit the clip to Building 10, leaving the attached wings.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS (Bureau of Geographic Information) 15 cm orthoimagery flown March 18 to April 23, 2025. The publisher's item record states that no restrictions apply. Checked the round oculus grid, stepped dome, dark gutter, square podium, five light wells, long skylight, glazed porch roof strip, rooftop plant and the joints with Buildings 3, 4 and 13. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MIT_Building_10_and_the_Great_Dome,_Cambridge_MA.jpg",
+      "terms": "reference-only",
+      "use": "Court front. Counted ten columns and nine bays, compared the glazed centre, flanking windows, attic, drum bands, copper edges and limestone color. No image content incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.mit.edu/2013/great-dome-reborn-oculus-0215",
+      "terms": "reference-only",
+      "use": "Facts: 27 foot oculus with a steel-framed glass block skylight, limestone cladding and a dome about 100 feet wide."
+    },
+    {
+      "kind": "reference",
+      "url": "https://listart.mit.edu/art-artists/maclaurin-buildings-1913",
+      "terms": "reference-only",
+      "use": "Facts: ten Ionic columns set in a slight outward curve."
+    }
+  ]
+}

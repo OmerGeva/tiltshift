@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/199-fremont-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "199 Fremont Street (also 300 Howard Street), block 3719 lot 018. Measured: DataSF footprint for position, axis and stepped outline; USGS lidar for the 111 m slab, 105.5 m and 98 m steps, 100 m roof fins, 67 m and 32 m rear blocks, roof well and larger plant. Heights are above a local ground median near 4.1 m NAVD88. The lidar outline sits about 1 m southwest of the city footprint along Howard Street; the model keeps the lidar shape and the footprint position so it meets the city curbs. Estimated: storey height, pier widths, base openings, lobby depth, louvres, small plant, colors and night lighting. Bay counts come from photos by eye. Signs and the plaza artwork are omitted. The separate Marine Electric Building on the same lot is left as survey geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1176, sf16_bldgid 201006.0001177, block 3719 lot 018. Pack san-francisco/3/3_3/2",
+      "use": "Placement, orientation, stepped outline and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, 60 m around -122.3948505, 37.789988",
+      "use": "Roof heights, setbacks, fins, roof well and plant dimensions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3959,37.7892,-122.3938,37.7908&bboxSR=4326&imageSR=26910&size=1100,1060&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP served by USGS The National Map, public domain. Captured 2022-05-18 at 0.6 m (tile m_3712213_se_10_060_20220518). Checked by eye: light slab across the tower with an open plant well holding two fan units and a pale central unit, rows of open slots between five fins on both long sides, lower rear roof with one penthouse, and the separate red-edged building to the south. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "EAS and parcel lookup: 199 Fremont St is the active address of parcel 3719018. Identity check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll: commercial office, built 2001. Confirms the building is current. Fact check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/199_Fremont_Street",
+      "use": "Name, 27 floors, 111 m height, completion in 2000, KMD Architects."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:199_Fremont_Street.jpg",
+      "use": "2021 street photo: pale stone piers, paired window lights, two-storey window groups, glass corners stopping above the street. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://enclos.com/project/199-fremont/",
+      "use": "Crown photo: louvred slab corners, ribbed central glazing, stepped fins. 27 stories, 364 ft. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.kmdarchitects.com/199-fremont-1",
+      "use": "Three-storey stone base, glass lobby, entries on three sides, bay rhythm by eye. Images viewed only, not traced or measured."
+    }
+  ]
+}

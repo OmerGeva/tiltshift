@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "emory/candler-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS lidar: position, axis, eave outlines, 0.5 roof slopes, flat roof, pavilion and corner-bay projections, northeast wing, entry parapet height, stair levels, link width and roof height, and two rooftop units. Estimated by eye: wall lines about 1.2 m inside the eaves, floor and window heights, window sizes and spacing, seven reading-room windows, link glazing, underside and supports, portal width, lamps and lit rooms. The northwest and southeast end walls are only partly visible in references, so their window layout is an estimate. Walls and stairs extend below grade because the pack ground grid smooths the sloping site by up to about 0.8 m. The link stops at about 45 m, where the unmodelled neighbouring library begins. Name panels are left blank. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B3_2018 EPT, class 6 building and class 2 ground returns, survey.npz local bounds x 80..170, y -125..-40 m (roof centre x 131.45, y -81.62)",
+      "use": "Axis -54.05 deg from fitted roof planes; main eaves 55.5 x 27.4 m; absolute elevations: eave 292.8 m, flat roof 296.8 m, entrance pavilion ridge 296.0 m, northeast wing eave 287.0 m and ridge 289.5 m, link roof 289.3 m, main rooftop unit 298.0 m; local datum 280.04 m from the pack ground grid.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-84.3242,33.7899,-84.3226,33.7916&bboxSR=4326&imageSR=3857&size=1000,1278&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP served by USGS The National Map. Tile m_3308414_sw_16_060_20231008, captured 2023-10-08. Red tile hips around a long white flat roof with small units, projecting quad entrance, lower tiled northeast wing behind a pale gutter strip, northeast portal and pale link to the round library pavilion. Compared by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://filming.emory.edu/film-locations/mc_candlerlib.html",
+      "terms": "reference-only",
+      "use": "Identity, 1926 construction, early 2000s renovation and expansion, marble cladding, stucco base, Spanish tile roof; exterior and aerial photos for window rhythm, arched windows, northeast steps, globe lamps and link."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Asa_Griggs_Candler_Library_on_the_Quad_at_Emory_University.jpg",
+      "terms": "reference-only",
+      "use": "2017 view of the full quadrangle front: central pavilion, arch and lunette, paired windows, basement and attic levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Emory-university-candler-library.jpg",
+      "terms": "reference-only",
+      "use": "2005 view of the northeast wing, its portal and the tall round-headed windows above."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/450-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "450 Sansome Street, a 1967 office tower at Sansome and Clay. Outline, position and orientation follow the DataSF footprint. Measured from USGS lidar: ground 4.48 m NAVD88, main roof 68.6 m, parapet 69.6 m, plant enclosure 76.3 m, rooftop units to about 72 m and the street canopy at 7.5 m. Lidar plan positions were shifted about 0.7 m to fit the footprint. Estimated: storey height, nine bays per open face (Clay and Sansome counted in part from photos, court side assumed to match), pier width, glass pavilion size, canopy struts, minor roof details, colors and lighting. The east party wall adjoins the taller neighbor and is left plain. No sign lettering is shown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3643 (zero-based, sf16_bldgid order). sf16_bldgid 201006.0003644, block and lot 0229018. Pack san-francisco/3/2_4/45",
+      "use": "Position, orientation, outline and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 48 m each way around -122.4011183, 37.794664",
+      "use": "Heights of ground, roof, parapet, penthouse, rooftop units and entrance canopy, and their extents",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check: active parcel 0229018 is 450 Sansome Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, opened for this site. USDA NAIP scene m_3712213_se_10_060_20220518, 0.6 m, captured 2022-05-18, served by USGS. Observed a square pale roof without setbacks, a plant enclosure along the east side, a cluster of units west of it, the glazed bays of the Sansome front seen by image lean, and direct contact with the taller building to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/450-sansome-street/",
+      "use": "Built 1967. Listing photographs viewed for white piers, dark glass with lighter spandrel bands, three panes per bay, deep top fascia, glass street pavilion and strutted canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loopnet.com/Listing/450-Sansome-St-San-Francisco-CA/3964786/",
+      "use": "Storey count of 16, read from a search summary only. The page itself could not be opened."
+    }
+  ]
+}

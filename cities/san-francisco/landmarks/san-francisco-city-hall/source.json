@@ -3,8 +3,8 @@
   "id": "san-francisco/san-francisco-city-hall",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "San Francisco City Hall. DataSF footprint and mask. Estimated height reference 91 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Dome, lantern and porticoes are original approximations.",
+  "checked": "2026-12-24",
+  "description": "San Francisco City Hall, rebuilt from survey data. Measured: the DataSF footprint and mask, and from USGS lidar the plan axes, roof and cornice levels, two light courts, cross wings, portico projections, 16 drum piers, dome profile and roof equipment positions. The highest lidar return is 91 m above local grade and the finial is set at 92 m. Published height is 307.5 ft (93.7 m). Estimated: facade bay spacing, window and column sizes, storey heights below the cornice, ornament, colors, lit rooms and the solar array layout. Pediment sculpture and lettering are omitted. The USGS National Map orthophoto was opened and compared by eye; it was not traced or measured.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -285.47, 363.58 m, radius 152 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, local centre -285.47, 363.58 m, radius 110 m",
+      "use": "Roof, cornice and court levels, plan axes, portico depth, drum pier count and dome profile, in heights above local grade.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/San_Francisco_City_Hall",
-      "use": "Identity and architectural context of San Francisco City Hall."
+      "use": "Identity, architectural context and published 307.5 ft dome height."
     },
     {
       "kind": "data",
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto, USGS National Map NAIP Plus service, image centred on -122.4192, 37.7793. The catalog lists USDA scene m_3712213_se_10_060_20220518, captured 2022-05-18. Observed green roof margins, gray inner roof, two glazed light courts beside the dome, pale gabled cross wings, octagonal terrace and southern solar panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_City_Hall,_aerial_shot.jpg",
+      "use": "Oblique view. Checked colonnade and corner pavilion rhythm, plain end facade, court walls and arched rotunda window."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_City_Hall_(front).jpg",
+      "use": "Polk Street front. Checked portico column grouping, stacked windows, round medallions and end pediments."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_City_Hall_-_Dec._2025.jpg",
+      "use": "Van Ness Avenue front. Checked arched windows, rectangular doors, gilded balcony, drum and lantern stages."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_City_Hall_dome.jpg",
+      "use": "Checked drum windows, urns, paired gilded ribs and lead-gray dome color."
     }
   ]
 }

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/225-east-43rd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1950 school and garage building. The lot outline, orientation and 19.69 m top come from the city footprint. The city roof planes give 21.4 m for the main roof and 11.6 m for the rear strip. Both were lowered by the 1.7 m difference from the footprint height, which puts the rear terrace at 9.9 m. This offset is an interpretation. Floor levels, window sizes, the count of nine units between the columns, the west part of the frontage, parapet depth, roof level changes, railing, bulkhead and equipment sizes are estimates by eye. The rear windows and plain side walls are inferred without a clear photograph. The rooftop play equipment is omitted because a February 2026 permit covers its removal. Business signs are blank panels without lettering. The newest overhead photo is from 2024 and is heavily shaded, so the 2018 and 2020 state photos informed the roof layout.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037559, DOITT 418515",
+      "use": "Site position, outline, orientation and 64.59 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 418515, two matched roof planes",
+      "use": "Main roof extent and the low rear terrace, checked relative to the footprint height.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013170015",
+      "use": "Address, four floors, 1950 construction year and lot dimensions.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2020/MapServer",
+      "terms": "reference-only",
+      "use": "NYS ITS Geospatial Services orthophoto, 2020 (exact day not checked). Observed a raised front roof, lower play deck to its northwest, walled equipment area on the east side, separate HVAC units, front and rear railings and a lower strip behind the rear wall. The taller hotel is close to the east side and a low roof with three round units adjoins the west side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYS ITS Geospatial Services orthophoto, 2018 (exact day not checked). Clearer light on the stepped roof edge, the two paired condensers, the large HVAC unit and the stair bulkhead near the southeast corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "New York City orthophoto, 2024. Confirmed the building, west parapet and main equipment positions remain. The roof is in deep shadow."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lyceum_Kennedy_International_School_HDR_2022_jeh.jpg",
+      "terms": "reference-only",
+      "use": "Street facade in 2022. Dark polished stone, three projecting steel window surrounds, round columns, five units at the east end, steel ledge, entrance, vehicle bay, diamond ornaments, banner and roof railing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lyceum_Kennedy_Main_Campus.jpg",
+      "terms": "reference-only",
+      "use": "Closer view of the steel ledge, window surround, round column and dark stone."
+    },
+    {
+      "kind": "reference",
+      "url": "https://randpc.com/projects/225-east-43rd-street/",
+      "terms": "reference-only",
+      "use": "Four floors, 1950 completion and vehicle rental use in the cellar and first floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filing M01334899-I1, February 2026. The existing four-story building is unchanged apart from removal of the rooftop playground equipment."
+    }
+  ]
+}

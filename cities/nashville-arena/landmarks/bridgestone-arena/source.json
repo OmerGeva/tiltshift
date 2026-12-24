@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "nashville-arena/bridgestone-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Existing Bridgestone Arena, 501 Broadway, as surveyed in 2022 and before the main phases of the Broadway 2030 rebuilding. Measured from the local 2 m lidar grid (NAVD-style elevations, metres; local east/north from the pack origin): shell plan x -106..21, y -43..100, roof 155-169.6, fitted by a quadratic with 0.09 m rms on 2,676 cells; south disc x -83..11, y -58..-24, fitted with 0.07 m rms on 332 cells; lower visor to y -69, fitted with 0.33 m rms; Broadway podium about 147.7, tower link 150.7, west side 150.8, east terrace 147.8, south block 147.2 with a 144.6 court; barrel wing x 27..68, y -64..-6, crown rising from about 151 to 155.7; tower centred near (-55.2,116), collars 159-163, ring platform about 172, upper ring 213.5 and highest return 224.8, about 91.4 m above adjacent ground of 133.4. Estimated: every surface hidden below a roof return, including the drum inset and soffit curve, wall openings, mullion and strut counts, mast bracing, the glass skirt around the tower base, arch depth, materials, lighting and plaza paving. The 2 m grid limits edges to roughly 2 m. The roof is closed, so the ice, seating bowl and tiers are not visible and are not modelled. The deeper 2027-2030 rebuilding is not shown. All signs and screens are blank. The survey pack has no generated building here, so nothing is replaced. The detailed mesh is about 20 KB compressed, above the 17 KB guide, because the curved survey outlines, open lattice mast, soffit and arch struts share few coordinates. Overhead check used USGS National Map orthoimagery for roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TN_DavidsonCo_1_2022, survey.npz height+ground, local x -146..70 m, y -116..136 m",
+      "use": "Siting, plan outlines, roof surfaces, wing, podium levels and tower heights measured from top returns",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TN_DavidsonCo_1_2022/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "All roads 47037, Broadway and 5th Ave S (Rep. John Lewis Way) beside the site",
+      "use": "Street frontage orientation and identity check only",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USGS/USDA NAIP, export of the site opened 2026-12-24. Exact capture date not stated in the export. Checked the white egg-shaped shell, crescent step at the south disc, separate Fifth Avenue barrel, podium terrace and corner tower. No tracing or pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Second overhead photograph, USGS National Map orthoimagery, capture date not stated. Checked neighbouring streets and structures and the open plaza at Broadway and Fifth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridgestone_Arena_(North_face)_3.JPG",
+      "terms": "reference-only",
+      "use": "2015 photograph. Tower collars, observation ring, lattice mast, soffit form and Broadway wall bays, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridgestone_Arena_(Northeast_corner).JPG",
+      "terms": "reference-only",
+      "use": "2015 photograph. Glass drum, white cornice, soffit louvres, plaza entrance and canopy, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridgestone_Arena_(Southeast_corner).JPG",
+      "terms": "reference-only",
+      "use": "2015 photograph. Free-standing arch, struts, metal end wall, stone base and south block materials, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridgestone_Arena_(Southwest_corner)_1.JPG",
+      "terms": "reference-only",
+      "use": "2015 photograph. South visor brackets and white western buttresses, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bridgestone_Arena",
+      "terms": "reference-only",
+      "use": "Identity, address, 1996 opening and continuing use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/bridgestone-arena",
+      "terms": "reference-only",
+      "use": "Roof slopes down along its length; the corner tower houses a visitor center."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nhl.com/predators/news/bridgestone-arena-selects-je-dunn-construction-to-lead-smashville-s-next-stage-broadway-2030-transformation-project-2026-11-09",
+      "terms": "reference-only",
+      "use": "Current status. Phased rebuilding is under way."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "penn-state/old-main",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the current 1930 building. The site was not previously modelled and the pack has no generated building, so nothing is replaced. MEASURED from USGS lidar (39,550 raw EPT points, cross-checked with survey.npz): tower axis at local x -152.2, y -394.7; facade axis 45 degrees; datum 356.4 m; long range 17.3 m deep, wings 11.4 by 28.9 m, rear hall 17 m wide reaching 29.4 m behind the tower axis; eaves 14.3 m, copper roof decks 19.5 m, wing ridges 19.2 m, dormer peaks 17.2 m and most dormer positions, portico cornice 15.1 m and attic 17.5 m, low portico roof 17.5 to 18.4 m, tower plinth 22.5 m, clock stage top about 28.3 m, belfry cornice 37.2 m, dome top about 40.7 m, highest return 45.6 m, chimney tops 22.6 m, front terrace 2.0 m and stair run. ESTIMATED: wall inset behind the eaves, storey levels, window and door sizes, bay positions between dormers, column diameter, second-row columns, mouldings, belfry openings, lantern profile, stair width, cheek walls, colours, planting, lighting and which rooms are lit. The rear elevation, its door, the rear dormer pair and the finish of the two broad rear stacks were not visible in a permitted ground-level photo. Lidar is from 2019, one or two decimetres of vertical noise and up to about half a metre at plan edges are expected. The 2 m sunken court beside the rear hall and local grade steps are not drawn because the pack terrain is a 32 m grid. Building lettering, seals, the armillary sphere and the lawn flagpoles are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_Northcentral_B4_2019; survey.npz height rows 294-339, columns 412-459, and EPT nodes to depth 10 clipped to local x -200..-105, y -435..-345 m",
+      "use": "Position, 45 degree axis, plan extents, eaves at 14.3 m, roof decks at 19.5 m, attic at 17.5 m, tower stages to 45.6 m, dormers, chimneys and 2.0 m terrace.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_Northcentral_B4_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/CentreCountyImagery2020/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down check. Centre County orthophoto, 2020 per the service name, exact day not stated, from Pennsylvania Spatial Data Access. The service states no licence text, so it was only looked at. Confirms the three-winged plan, green roof decks beside the tower, low green portico roof with a walkway, dormer rows, two front chimneys, red terrace paving and central stairs. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Primary top-down check, public-domain U.S. government imagery. NAIP Plus service, capture date not confirmed. Three green-decked wings around the tower and the low green portico roof. Same roof layout, and trees and paths around the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Old_Main_(Pennsylvania_State_University)",
+      "terms": "reference-only",
+      "use": "Identity, 1930 completion, Charles Klauder as architect, limestone walls, clock tower and current use as the administrative centre."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Old_Main_at_Pennsylvania_State_University_from_Old_Main_Lawn.jpeg",
+      "terms": "reference-only",
+      "use": "Lawn front viewed for eight portico columns, three arched doors, three storeys below the dormers, tower stages, wall and roof colours and the brick chimney."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main,_The_Pennsylvania_State_University,_State_College,_Pa_(75987).jpg",
+      "terms": "reference-only",
+      "use": "Historic postcard viewed for the side columns, chamfered tower plinth and louvres under the clocks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.psu.edu/news/campus-life/story/old-main-bell-tower",
+      "terms": "reference-only",
+      "use": "History of the bell tower and clock."
+    }
+  ]
+}

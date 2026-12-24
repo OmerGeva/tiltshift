@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/royalton-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the hotel at 420 Park Avenue South and East 29th Street, opened as Gansevoort Park Avenue and now Royalton Park Avenue. NYC footprint coordinates set the lot outline and a -28.9 degree street bearing. USGS lidar medians set the 11.2 m podium, 45.8 m street terrace, 55.1 m shelf, 60.0 m pool deck and corner canopy, 64.3 m deck, 70.1 m lounge roof and 71.6 m plant screen, with local street ground at 12.4 m NAVD88. The city record gives a 231 ft (70.4 m) roof. Lidar plan positions were shifted about 1 m to agree with the city footprint. Bay widths, eleven typical floors of 3.145 m, balcony sizes, projecting frames, canopy openings, terrace furniture, colors and the pattern of lit rooms are estimates by eye from public photographs. The corner light column is shown in one pale blue although it changes color. No sign lettering or logos are included. The 2024 city overhead photo was inspected for layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1262160, BIN 1088542",
+      "use": "Lot outline, street alignment, replacement position, construction year 2010 and 231 ft roof height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008580045, 420 PARK AVENUE SOUTH",
+      "use": "Address, hotel class, 19 floor count and year check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1088542, source_id 1212000416",
+      "use": "Cooling tower position and plan size.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 50 m of the site, 1 m median grid",
+      "use": "Terrace, pool, canopy, plant screen and roof heights above street ground near 12.4 m NAVD88.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo at the site, inspected visually. Confirms the pool on the west wing, northwest deck, two plant enclosures with paired fans, dark lounge roof, terrace roof rails, east deck seating and pierced corner canopy. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sbjgroup.com/p-gansevoortparkave.html",
+      "terms": "reference-only",
+      "use": "Architect's project page and photographs. Corner light column, balcony stacks, charcoal projecting frames, pale crown frame, granite base, plain entrance canopy and roof pool. Name of the design firm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architizer.com/projects/gansevoort-park-avenue-hotel/",
+      "terms": "reference-only",
+      "use": "Eighteen-story count and dark granite base framing three-story glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyctourism.com/places/royalton-park-avenue",
+      "terms": "reference-only",
+      "use": "Current Royalton Park Avenue name and rooftop pool."
+    }
+  ]
+}

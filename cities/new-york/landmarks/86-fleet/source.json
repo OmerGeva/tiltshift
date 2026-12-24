@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/86-fleet",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Eagle, 86 Fleet Place. Original geometry measured from 2017 lidar returns: podium, five-storey base, stepped tower, 25 m drum, roof levels, about 3.14 m storey pitch, balcony stacks and the main crown equipment. The city footprint record gives 351 ft (107 m), which matches the west wing roof. The drum bulkhead reaches about 117 m above the street in lidar. Estimated by eye: glass and metal colours, mullion and grille spacing, shopfront bays, entry frame, terrace furniture, planting layouts and corner fillets. Lit rooms are illustrative. No lettering or logos are included. The lidar was flown while the facade was being finished, so the construction hoist and temporary objects were left out. The podium follows lidar and is 2 to 4 m wider than the manually drawn city footprint.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1262476, BIN 3424517",
+      "use": "Site identity, position, construction year, 351 ft roof height and the footprint removed from the survey layer.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020617501",
+      "use": "Confirm 86 Fleet Place, 34 recorded floors, 442 units and condominium lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, entwine geoid18 EPT, returns within 45 m of 73.98217 W 40.69323 N, 2017 survey",
+      "use": "Podium, terrace, tower and crown outlines, roof levels, storey pitch, balcony positions and rooftop plant. Heights are relative to about 10.2 m NAVD88 at the street.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI orthophoto, level 20 tiles around x 308799, y 394319, exact capture day not checked. Overhead visual check: open round crown with bulkhead, tan tank and green plant, planted west wing roof, two stepped south roofs, private terraces and landscaped podium court. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "2018 NYC OTI orthophoto, same tiles. Confirms the completed roof layout, the adjoining dog run and separate buildings to the west and south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hillwest.com/project/86-fleet-place",
+      "terms": "reference-only",
+      "use": "Architect's page. Name, 33 storeys, cylindrical crown, glass balconies and community terrace. Photos viewed for facade rhythm, balcony stacks and colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/development/brooklyn-development-downtown-brooklyn-86-fleet-place-update",
+      "terms": "reference-only",
+      "use": "2017 street photos and text. Checks the wider base, mirrored podium fascia, louvres, dark spandrels, heating grilles and balcony positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.6sqft.com/new-renderings-unveiled-of-john-catsimatidis-32-story-downtown-brooklyn-rental-the-eagle/",
+      "terms": "reference-only",
+      "use": "Checks the building name, residential use, entry on Fleet Place and terrace character."
+    }
+  ]
+}

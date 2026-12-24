@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/courtyard-residence-inn",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two joined Marriott hotels at 300 East 4th Street, opened in 2006. Outline, roof tiers and heights come from the city footprint and 2017 USGS returns. The city record gives a 60 m maximum, but classified returns stop at 44.7 m above the same base and the top-down photo shows no mast, so the survey roof is used. Storey heights, window spacing, storefront divisions, awnings, equipment sizes, the 11.6 m flagpole, occupied rooms and colors are estimates by eye. The base sits about 0.9 m below the assumed map grade. Hotel names and logos are omitted. The January 2021 overhead photo was compared by eye and was not traced or measured.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo, Texas Geographic Information Office with CAPCOG and City of Austin, flown by Surdex in January 2021. Checked two white roofs joined by a red paved terrace, an adjoining dark roof patch, three lift rooms, diagonal air handlers at both street corners, the low wing, curved porches, planted island, and the alley gap to the shops on the north. Collection 3e1530dc-d5be-4683-811b-9d4b162f0aa9 is listed as CC0 1.0 in the publisher catalog."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections_catalog/?search=stratmap&limit=100",
+      "terms": "reference-only",
+      "use": "Publisher catalog entry for the CapArea, Brazos & Kerr Imagery of 17 January 2021, with its CC0 1.0 license."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.whitelodging.com/case-studies/courtyard-austin-downtown",
+      "terms": "reference-only",
+      "use": "East tower: pale upper walls over a brown stone base, dark top storey, corner balcony rails, thin brown bands and a lit slatted crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://continentalcontractors.com/our-work/residence-inn-austin/",
+      "terms": "reference-only",
+      "use": "Motor court: pale limestone base, curved red-edged porch, tall lobby windows, punched teal windows and a flagpole."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hotelnewsresource.com/article13950.html",
+      "terms": "reference-only",
+      "use": "Two hotels under one project at 300 East 4th Street, 449 rooms, with opening planned for late summer 2006."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 502206 (3/0_-1/22)",
+      "use": "Site selection, outline of the towers, wing and curved motor court, and 474.73 ft base elevation. The 196.78 ft maximum was not used because the point cloud shows a lower roof.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 397745 · 300 E 4TH ST",
+      "use": "Address match for the hotel. The point lies inside the footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · local centre -97.7404435, 30.2656514",
+      "use": "Roof tiers above the municipal base: west slab 38 m, east slab 34.7 m, street corner crowns 41.2 and 38.2 m, lift rooms 44.2, 44.6 and 40.3 m, low wing and alley strip about 10 m, porches 6 to 7 m. Limits of each tier and the projecting crowns, and local street grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

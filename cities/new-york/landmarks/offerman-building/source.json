@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/offerman-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Offerman Building, 503 Fulton Street, with its Duffield Street wing and the attached 2014 glass shop building on Bridge Street. The municipal footprint sets the plan. City lidar from May 2017 sets the main levels above street grade: shop roof 12.2 m, Duffield wing 31.8 m, Fulton roof 36.3 m, central pavilion about 42 m, finials about 45 m and water tank about 48 m. Storey heights, bay widths, window sizes, ornament, tank frame, colours, deck planting and paving, interior light and the thickness of parapets are estimates drawn by eye. Carved lettering, monograms, animal sculpture and shop signs are omitted or left blank. Temporary sidewalk sheds are omitted. The overhead photo is the 2024 city orthophoto, used for visual comparison only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3413889, DOITT 1260325",
+      "use": "Placement, wing outlines and the shop corner outline. The recorded 54 ft roof height was rejected because lidar shows higher roofs.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001457501",
+      "use": "Confirm 503 Fulton Street, seven storeys, individual landmark status and the surrounding lots.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_987190.copc.laz, 50 m east-west and 60 m north-south of E 585772.20 N 4504945.92 (EPSG:6347)",
+      "use": "2017 roof, terrace, parapet, pavilion, skylight, tank and plant positions and heights above 13.7 m NAVD88 street grade. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophoto (exact flight date not stated), opened at level 20. Observed the round ribbed skylight at the junction of the wings, green and pale paved roof deck on the Duffield wing, timber water tank, two metal plant roofs behind Fulton Street, cooling units, and the lower Bridge Street roof with its square cooling enclosure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2169.pdf",
+      "terms": "reference-only",
+      "use": "Landmark designation report LP-2169. Checked address, 1890-93 dates, storey counts, three-part Fulton Street front, eight Duffield Street arches in two groups, attic windows and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/c4641704-fbb6-4bdf-b54a-147795d7acbb",
+      "terms": "reference-only",
+      "use": "2016 National Register nomination. Checked the restored base, 23 attic windows, side wall window counts, roof penthouse, water tower, and the attached 2014 glass building."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "beaver-stadium",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar PA_Northcentral_B4_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_Northcentral_B4_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "8a9a3f1a503089aa2c05cab674f68a2a46292a738ae7fd151e97aead75db3069",
+    "survey.npz": "73c0271dfbde79da9f08428dda364c2f762bd17ac6aaecc21f0ee92a5444e716"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 42027",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_42027_roads.zip": "37f85fbf61a31100302f5bf8bc035222dc08a62fa42498c98ffe08f06e736ab9"
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/211-schermerhorn",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 14-storey residential building at 211 Schermerhorn Street. Measured inputs: the 23.03 by 32.25 m footprint, its bearing and the 172 ft (52.43 m) roof record from NYC building footprints; address, 14 floors and 70,522 sq ft gross area from PLUTO. The roof record is taken as the top of the rooftop plant screen, because 172 ft over 14 floors is too tall for the visible storeys. Estimates: main roof 42.9 m, cornice 44.28 m, storey heights, a 20.5 m deep upper block (from PLUTO area per floor) above a one-storey rear extension, window sizes, lit rooms, rear elevation, balconies, west windows and all rooftop dimensions. The city's 2024 orthophoto was opened and compared by eye for roof layout: central stair and lift volume, taller open-topped plant enclosure behind it, paired condenser rows to the east, divided terraces along the street. It shows heavy shadow over the rear extension, so that part is least certain. Rooftop volumes are placed on plain thirds of the surveyed frontage and block depth, not at positions measured from the photo. Lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1288393, BIN 3424448",
+      "use": "Site, outline, orientation, 172 ft recorded roof height and construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001657502",
+      "use": "Address, 14 floors, 49 residential units and gross floor area, which sets the estimated depth of the upper floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 orthoimagery, tiles at zoom 20. Overhead check that the building stands, of the shallower upper block, central bulkheads, open plant enclosure with a white two-fan unit, east condenser rows, terrace dividers and lower rear roof. Final geometry uses no positions or dimensions from the photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ma.com/211-schermerhorn.html",
+      "terms": "reference-only",
+      "use": "Architect's page. Limestone and grey Danish brick, factory windows, curving cornice, six bays, arched second and top floors, neighbours on both sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cityrealty.com/nyc/market-insight/features/future-nyc/morris-adjmi039s-downtown-brooklyn-condo-nears-finish-line-remaining-listings-12m/20182",
+      "terms": "reference-only",
+      "use": "Construction photos and text. Eleven rows of rectangular windows, private balconies, penthouse roof space and shared terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/development/brooklyn-development-211-schermerhorn-street-boerum-hill/",
+      "terms": "reference-only",
+      "use": "Identity, 14 floors, shops at street level and rooftop terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW job filings for BIN 3424448. Confirms the address, current occupancy work and 14 storeys. The filed 140 ft building height was only used to check that the estimated main roof is plausible."
+    }
+  ]
+}

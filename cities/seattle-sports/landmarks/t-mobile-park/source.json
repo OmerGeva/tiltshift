@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "seattle-sports/t-mobile-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "T-Mobile Park (Safeco Field until the end of 2018), 1250 First Avenue South, open and in use in 2026. Roof shown parked open, as in the 2021 survey. Measured from USGS lidar: site, bowl plan and tier heights, canopy, First Avenue wing, corner rotunda, elevated roof tracks, light frame, video board hood, foul poles, four roof truss lines, their crest and deck profiles. Plan coordinates use the pack frame, shifted by (75, 182) m. Height zero is the playing field, 3.6 m in the pack ground grid, about 1.8 m below First Avenue. Survey cells are 2 m, so plan edges carry about 2 m of uncertainty and roof heights about 1 m. Home plate was solved from the two surveyed foul poles and the published 331 ft and 326 ft lines. Estimated: everything hidden from the survey below the parked roof, including right field stands, the east wall and the hidden half of the video board, plus the deck undersides, truss web layout, leg shapes, facade bays, window sizes, room lights and colours. The skybridge to the south garage, street trees and roads are left out. The turf is drawn 1.3 m above its surveyed level so the coarse map terrain stays below it. Other heights keep the survey datum. The full mesh is about 30 KB because three seating tiers, a 43 m canopy and four open lattice trusses all follow irregular measured curves. The distant mesh stays below 4,000 triangles and keeps the same roofline, trusses, light frame, poles and rotunda ring. No names, logos, sign lettering or artwork. Overhead comparison used the 2017 USDA NAIP orthophoto by eye only, with no pixel measurements.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021, local grid tiles/seattle-sports/survey.npz, bounds x -240..90 m, y -310..-60 m from pack origin -122.331, 47.593",
+      "use": "Site, plan and heights. Above the field: truss crests 82.1 m at y -185 falling to 53.8 m at y -81 and 52 m at y -289; roof deck 67.3 m at the crown, 47 m at the ends; four trusses 26 m apart, turned 7.8 degrees from north; canopy 43 m at its front and 38 m behind; upper deck front 21 m; lower deck 1 to 5 m; First Avenue wing roof 24 to 25 m over x -225..-207; rotunda ring 29 to 31 m; south track 33 to 34 m and north track 19 m; light frame 37 to 42 m; video board hood 40 to 43 m; foul poles 27 m at (-133, -108) and (-43, -216.5).",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3365,47.5885,-122.3285,47.5942&bboxSR=4326&imageSR=3857&size=1200,1270&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP through USGS, tile m_4712230_nw_10_1_20170815, captured 2017-08-15. Shows four lattice trusses over a pale ribbed deck, the curved white canopy open to the north, the slotted roof of the First Avenue wing, the round southwest corner, the infield facing northeast and railway lines passing below the parked roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/T-Mobile_Park",
+      "use": "Address, status, field distances of 331, 378, 401, 381 and 326 ft, named seating levels, and a roof top of 269 ft above the field, which agrees with the lidar.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mka.com/projects/t-mobile-park/",
+      "use": "Three roof segments, 1999 completion and five storeys.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.daktronics.com/blog/behind-the-evolving-fan-experience-at-t-mobile-park",
+      "use": "Main video display, 56.5 ft high and 201 ft wide.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_2026.jpg",
+      "use": "2026 status, seating tiers, light frame, foul pole and video board position.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:T-Mobile_Park_northeast_side_from_Lumen_Field_garage.jpg",
+      "use": "North track girder, wheel carriages, tapering roof legs and stone street frontage.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Safeco-entrance-2006-07-27.jpg",
+      "use": "Brick rotunda piers, three glazed levels, stone base, entry canopy, overhanging rim and rooftop ring.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Retractable_roof_open,_Safeco_Field.JPG",
+      "use": "Bowstring trusses above the deck, nested end panel and right field tiers.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Safeco_Field,_Seattle,_WA,_6_May,_2009.JPG",
+      "use": "East side arch, bulging lower panel and dark screened wall.",
+      "terms": "reference-only"
+    }
+  ]
+}

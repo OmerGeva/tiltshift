@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/graybar-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of 420 Lexington Avenue. NYC OTI footprint and district roof survey establish the outline, three light courts, setbacks at 54, 62, 83 and 104.5 m, penthouse levels and the 119.5 m top. The 118.65 m footprint height agrees within 1 m. Minor roof steps under 1.5 m are merged. Storey spacing of 3.54 m and 3.25 m bays are inferred from the measured setbacks, floor count and photos. Portal sizes, storefronts, marquees, flagpole height, parapets, window sizes, black brick bays on side walls, small rooftop units, colors and lighting are estimates. The 1926 relief figures are reduced to plain robed outlines, and lettering and signs are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 231162, BIN 1035385",
+      "use": "Address match, site, outline, alignment, roof height comparison and construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 231162, new-york/3/2_2/15",
+      "use": "CityGML roof faces in the district tile for all setback elevations and offsets, light courts, penthouses and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012807501",
+      "use": "Lot identity, address, 1927 date and 31 floors for the storey spacing.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1035385, six outlines including 1212001072",
+      "use": "Position of the cooling towers on the west slab and south wing.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2554.pdf",
+      "use": "LPC designation report LP-2554 (2016). Facts on the hybrid H and U plan, courts, materials, portals, struts and rat baffles, tile panels, black brick spandrels, four water spouts and plain west front. Bays and proportions compared with its photographs by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI overhead photo (provider NYC Office of Technology and Innovation, day of capture not stated). Checked by eye: plain dark west slab with a three-fan cooling tower in its south half, pale two-part central roof, second fan row on the south wing, reddish terrace paving on the Lexington setbacks, open north, south and east courts, and the low strip on the north side."
+    }
+  ]
+}

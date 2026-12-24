@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "south-carolina/rutledge-college",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1805 South Building, now Rutledge College, still in use as a residence hall and chapel. Outline, axis, ridges, eaves, parapets, chimneys, cupola and rear additions were fitted to USGS lidar. No building was generated here, so replace is empty. Trees overhang the lawn side and the west and east thirds, so wing outlines there rely on returns that pass through the canopy and on the matching opposite wing. The two wings were treated as mirror images because their returns agree to about 0.2 m where both are visible. Window and door sizes, sill heights, floor levels, mouldings, colours, chimney widths, cupola glazing and planting are estimates informed by photographs without measuring them. Rear openings are assumed because no clear rear photo was found. Openings on the two end walls are unverified and omitted. The panel over the front door is blank. No sign lettering is drawn. The overhead photo is a leaf-on USDA NAIP image. It confirms the roof arrangement but the north eaves are partly under trees.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "SC_SavannahPeeDee_5_2019. Pack survey.npz height rows 648-701, cols 503-551 (local x -18 to 78, y 272 to 378 m) and 15 EPT tiles, all points selected in local bounds x -25..75, y 295..375 m",
+      "use": "Site, plan, axis and heights. Origin local x 28.93, y 330.92 m; ground 97.75 m NAVD88. Long axis 20.27 deg north of east (1000 wing roof returns, median residual 0.04 m). Heights above that ground: wing ridge 13.47, wing eave 11.83, stepped end parapets 13.06/14.12, party wall ridge 13.8, centre ridge 17.16 (slope 0.308), centre eave about 14.6, chimneys 17.4, cupola deck 17.5, cupola top 21.13-21.34. Centre block x +/-8.3, y -10.4..+9.7; wings to x +/-33.65, roof y +/-5.9; rear galleries top 10.95 at x 12.4..28.4, y to -8.7; rear centre additions top 8.3-8.9 and 3.8; porch ridge 6.0, eave 5.2-5.3.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/SC_SavannahPeeDee_5_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.028271,33.997660,-81.027188,33.998381&bboxSR=4326&imageSR=26917&size=1200,960&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP Plus (USDA). Capture date 2023-04-12 (tile m_3308108_ne_17_060_20230412). Checked by eye: dark gabled wings with a pale party wall in each, a cross-gabled centre with a pale cupola behind the middle, paired chimneys at the centre edges, lower pale rear roofs, tree cover on the lawn side. A straight-down render at the same orientation was compared by eye and agreed on these features. The photo shows the walls leaning and sits a few metres off the lidar position, which was kept."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cms.sc.edu/about/offices_and_divisions/housing/images/banner_images/rutledge825350.jpg",
+      "terms": "reference-only",
+      "use": "Present lawn front: tan stucco, three storeys, five central bays with a white pedimented porch, triple upper window and panel, ten bays per wing with doors in the third and eighth, dark leaders and lanterns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cms.sc.edu/about/offices_and_divisions/housing/residence-halls/all_halls/rutledge/index.php",
+      "terms": "reference-only",
+      "use": "Current status as an occupied residence hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sc.edu/about/our_history/horseshoe_history/images/270x270_rutledge_s0020181.jpg",
+      "terms": "reference-only",
+      "use": "Central pediment, hooded windows, triple window and porch in an archive photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.historiccolumbia.org/tour-locations/900-sumter-street-0",
+      "terms": "reference-only",
+      "use": "Identity, published location, 1805 opening, 1855 fire and rebuilding, present dormitory and chapel use. The 1905 view shows the octagonal glazed cupola and chimneys."
+    }
+  ]
+}

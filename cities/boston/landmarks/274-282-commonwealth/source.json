@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "boston/274-282-commonwealth",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of five joined rowhouses, 274, 276, 278, 280 and 282 Commonwealth Avenue (280 Commonwealth Condominium), with the rear garage on the same parcel. Measured: outlines, bays, party lines, roof steps, turret and tower levels from the Boston 3D model, checked against 2021 USGS returns. Zero is the front sidewalk, about 1.2 m above the ground elevation in the city record, so heights are that much lower than the city record states. The city record gives the wing behind 278 as 18 m high. Lidar returns near 6 to 7.5 m and overhead photos of a low roof terrace contradict that, so the lidar level is used. Estimated by eye: window sizes and positions, storey belts, balustrade, gables, stoops, garden plots, oriel shapes, fire balconies, chimney pots, skylights, rooftop equipment, colours and which rooms are lit. Carved ornament is reduced to plain bands. No lettering is included. Overhead photo: MassGIS spring 2025 imagery, with 2021 and 2023 for comparison. Capture was 18 March to 23 April 2025 statewide. The exact day here is not stated.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS, captured 18 March to 23 April 2025. Overhead check of two pink slate octagons and towers, pale roof decks on 280 and 278, glazed roof lights on 274 and 276, equipment rows, party walls, angled rear bays and the low planted terrace behind 278. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2021 imagery. Confirms the same roof layout and low rear terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 imagery. Confirms the same roof layout and low rear terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/274-commonwealth/",
+      "terms": "reference-only",
+      "use": "Address, 1885-1886 date, paired design with 276, later combination and 1984 condominium. Photos for floors, bays, towers and brownstone colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/276-commonwealth/",
+      "terms": "reference-only",
+      "use": "Paired design with 274 and photos of the pyramid-roofed tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/278-commonwealth/",
+      "terms": "reference-only",
+      "use": "1883-1884 date and combination with 274-276. Photos for arched openings, gable and stoop."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/280-commonwealth/",
+      "terms": "reference-only",
+      "use": "1894-1895 date and combination with 282. Photos for the curved bay, five-light window, frieze and copper mansard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/282-commonwealth/",
+      "terms": "reference-only",
+      "use": "1883-1884 date, corner site, brick and stone materials, checker frieze, balustrade and 1951 garage. Photos for the avenue, Gloucester Street and rear faces."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-GNG1E-45LN5-TSILF",
+      "use": "Row outline, bays, roof levels, tower and turret heights",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-22FB4-S164K-NVCQO",
+      "use": "Outline of the rear wing behind 278. Its 18 m height was not used",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-QRB9D-AUJUF-3039W",
+      "use": "Garage outline and height",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 32 m of -71.0840897, 42.3498478, full EPT depth",
+      "use": "Street grade, terrace, roof, bay, chimney and rear wing heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

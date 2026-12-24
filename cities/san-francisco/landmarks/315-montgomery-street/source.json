@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/315-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original stylized model of 315 Montgomery Street, the 1921 Commercial Union Assurance Building by George Kelham. The DataSF footprint gives the site, bearing and west-facing light court. USGS lidar gives elevations above a 7.9 m NAVD88 local zero: cornice 68.3 m, terrace 67.3 m, penthouse bars 70.7 and 71.3 m, attic 74.4 m, eave 84.5 m, hip 87.9 m and cupola about 93.4 m. Walls sit about 0.6 m inside the surveyed cornice edge, an estimate. Floor and bay counts on Pine and Montgomery come from looking at photos: a three-storey stone base, eleven brick floors and a two-storey arcade, with ten and nine paired bays. Floor heights below the cornice, window sizes, portal depth, ornament, colors, planters, rooftop units, court floor level and lighting are estimates. The north, west and court facades were not seen clearly and continue the street rhythm as an estimate. Lettering, medallion artwork and carving are omitted or reduced to plain shapes.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead visual check, USDA NAIP via USGS The National Map, tile m_3712213_se_10_060_20220518, captured 2022-05-18. Shows the C-shaped roof open to the west, terracotta hip with a small central cupola near Montgomery, pale penthouse roof, planting on the south terrace, and the open gap to the separate 345 Montgomery pavilion. The north wing is in shadow. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Commercial_Union_Assurance_Building",
+      "use": "Name, 16 storeys, 1921 completion and published 94 m height, compared with the lidar cupola."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_Union_Assurance_Building.jpg",
+      "use": "2015 street view from Pine and Montgomery. Bay and floor counts, brown brick, pale stone base, arcaded top storey, cornice and flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vno.com/office/property/315-montgomery-street/3311896/landing",
+      "use": "Current owner page. Address, 16 floors, 1996 renovation, arched Montgomery entrance, storefront arrangement, roof garden and arcaded lantern."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/architects/kelham.aspx",
+      "use": "George Kelham attribution. Lists the building with a 1923 date, which differs from other sources."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001847, filtered row 1846. Pack san-francisco/3/2_3/108",
+      "use": "Site, orientation, U-shaped outline, light court and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, nodes through depth 12 within 34 m of -122.4029593, 37.7921363",
+      "use": "Cornice, terrace, penthouse, attic, eave, hip and cupola elevations and plan positions. Street grades.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123 sampled at -122.4029593, 37.7921363 (7.93 m NAVD88)",
+      "use": "Vertical datum for local zero.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

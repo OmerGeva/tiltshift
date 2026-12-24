@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/methunion-manor-405",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the six-storey Methunion Manor apartment bar at 399-415 Columbus Avenue. Measured: 60.4 by 10.5 m outline, 47.4 degree bearing, lift shaft outline, roof 16.7 m and highest rooftop unit 23.4 m above the front sidewalk, 2.7 m storeys and the mirrored window bays facing the avenue. The city model puts the main roof 18.0 m above its lower ground datum. The 2021 laser survey reads 16.8 m above the avenue sidewalk, so the model follows the laser survey there. Both agree on a 23.4 m total. Estimated: brick, frame, roof and awning colors, rear window widths and the rear bay 16.4 m from the middle, blank end walls, door layout, planting, yard fence spacing, small roof fittings and night lighting. No street photograph with usable terms was found. The November 2010 article and listings establish brick cladding and six storeys only. No sign lettering is shown.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, 18 March to 23 April 2025, 15 cm. Viewed tiles around 42.34466 N, 71.07705 W. One flat dark roof with no setbacks or skylights, lift shaft on the avenue edge southwest of the entrance, pale unit on the shaft, small tan box behind it, two pale vent curbs near the ends, a bent conduit on posts, red awning, access ramp, avenue planting and fenced rear yards. Free on all sides with parking behind."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Confirms the same roof layout and the gap to neighboring buildings two years earlier."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/package_show?id=fc9562ca-02df-40bf-b4db-a36effb52ccc",
+      "terms": "reference-only",
+      "use": "City address points at the building. 399-415 and 405 Columbus Avenue and 3 Holyoke Street share parcel 0400710000. Unit numbers run 102 to 607, indicating six floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/package_show?id=e02c44d2-3c64-459c-8fe2-e1ce5f38a035",
+      "terms": "reference-only",
+      "use": "Parcel 0400710000, 399-415 Columbus Avenue, one building, owner Methunion Manor Coop Corp. Confirms current identity."
+    },
+    {
+      "kind": "reference",
+      "url": "https://app.housingworks.net/program/469",
+      "terms": "reference-only",
+      "use": "Current cooperative name, 405 Columbus Avenue address, 1971 date and four separate buildings in the development."
+    },
+    {
+      "kind": "reference",
+      "url": "https://southendbostonblog.wordpress.com/2010/11/02/methunion-manor/",
+      "terms": "reference-only",
+      "use": "Brick-covered exterior and architect Carl Boles. Text facts only."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-FEFXW-SCGIB-QVYKP",
+      "use": "Placement, bearing, main outline, lift shaft outline and height. Also defines the single survey building replaced.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes at depth 8 and finer within 45 m of 42.3446567 N, 71.0770507 W",
+      "use": "Roof and rooftop equipment heights, sidewalk and court grades, storey pitch, window openings, awning and ramp.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

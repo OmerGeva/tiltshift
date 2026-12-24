@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "denver-sports",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar CO_DRCOG_2_2020",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_2_2020/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "8ce1c587f9d99e69bb1c045bf20ffc204f2a3734f2c6af191af7a333e067aecb",
+    "survey.npz": "a1530021e5339100db09f943f68b83a92e046c59bd7575c166a7536a2627174a"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 08031",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_08031_roads.zip": "e0d11a152e6a41c949e8291c96058fc1a78b1bfc5355dafda965f9c7a4f7008f"
+   }
+  }
+ }
+}

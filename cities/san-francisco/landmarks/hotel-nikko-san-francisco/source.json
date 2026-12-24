@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/hotel-nikko-san-francisco",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Hotel Nikko San Francisco, 222 Mason Street, block 0326 lot 011. Outline, orientation and mask follow the DataSF footprint. Podium roof (about 20.5 m), glass corner tops (60.5 m), setbacks (66, 69 and 78.7 m), twin ridges (89.3 m), highest fixed equipment (91.2 m), atrium and plant wells are rounded from classified USGS lidar returns above a 20 m local ground level. Lidar returns up to about 114 m elevation along the south parapet look like a temporary or parked boom and are omitted. Floor spacing, window counts and sizes, facade depth, street arcade, Cyril Magnin frontage, materials, colors and lighting are estimates drawn by eye. Signs and logos are omitted. An original stylized rendering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000752, block/lot SF0326011. Filtered row 751. Pack san-francisco/3/1_2/10",
+      "use": "Building location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths to d10, 70 m around -122.4092803, 37.7858639",
+      "use": "Ground, podium, setback, gable, atrium and rooftop equipment heights and edges.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4101,37.7851,-122.4084,37.7865&bboxSR=4326&imageSR=32610&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead photo from the USGS National Map NAIP service, opened 2026-12-24. Capture date not returned by the service. Checked by eye: two tan sloping roof planes facing O'Farrell and the south, equipment valley between them, three southern plant wells, stepped corners, dark paired atrium panels on the south podium, and the separate grey-roofed building to the southeast. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0326011 confirms the address 222 Mason Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hotel_Nikko_San_Francisco",
+      "use": "Current identity, address and published height of about 90 m."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nikko_Exterior.jpg",
+      "use": "Northwest view. Stepped concrete crown, glass corner bay, deep window grid, projecting podium bays and street arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nikko_San_Francisco_2021.jpg",
+      "use": "North face. Five deep central window bays, plain side windows and glass corners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nikko_222_Mason_Street.jpg",
+      "use": "Southwest podium. Blank corner, three projecting south bays, window band and glass corner above."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Nikko_San_Francisco.jpg",
+      "use": "Southeast view. Solid southeast corner without glass, deep south window grid and east podium bays."
+    }
+  ]
+}

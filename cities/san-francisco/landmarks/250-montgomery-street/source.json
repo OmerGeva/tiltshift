@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/250-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "250 Montgomery Street, a 1986 office building at the corner of Pine Street. Outline and mask come from DataSF. USGS laser returns, measured from 7.6 m NAVD88 at street level, give the corner terraces at 58.8 m, shoulder copings at 63.6 m, parapet near 69 m, highest rooftop return near 72.5 m, plus the ledges, floor spacing and nine, ten and six piers on the west, east and north sides. Original stylized geometry. Window widths, colours, storefront divisions, medallions, terrace doors, rooftop equipment shapes and night lighting are estimates. The west and north sides were compared by eye with one leasing photo. No photo of the east or south side was found, so the east base and window pairing are estimated and the south party wall is left plain. The overhead check used the public USDA NAIP image of 18 May 2022. Its 0.6 m pixels, shadow and building lean limit roof detail. No logos or lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004020, mblr SF0268018. Filtered row 4019. Pack san-francisco/3/2_3/111",
+      "use": "Placement, orientation, outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 60 Web Mercator units of -122.402309, 37.791697",
+      "use": "Terrace, shoulder, parapet and roof heights, pier spacing, floor lines, ledges, arch profile and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP m_3712213_se_10_060_20220518, captured 2022-05-18. Main roof with lower terrace on Pine Street, corner notches, mechanical well at the south end, gap to 333 Pine Street and contact with 220 Montgomery Street. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/16444/",
+      "use": "Identity, 1986 date, architects Heller and Leake, granite base and limestone-coloured precast panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1773226112/MyListing/public/prod/250-montgomery-1-26.pdf",
+      "use": "Leasing brochure. 16 stories, current identity, bay counts, paired and single windows, green stone base, arched top window and colours, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2023. Address and 1986 construction year for block 0268 lots 017 to 019."
+    }
+  ]
+}

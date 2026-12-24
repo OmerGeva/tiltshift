@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/ballou-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Ballou Hall, 1 The Green, Medford, a three-storey brick hall by Gridley J. F. Bryant completed in 1854. Measured from USGS returns: roof position, 32.8 by 20.1 m eaves 14.6 m above grade, slopes to a deck at about 18.3 m, rim at 19.2 m, four dormers topping out at 17.1 m, rooftop plant, and porch projections with roofs at about 8.3 to 8.6 m. The 31.4 by 19.0 m walls use the MassGIS outline size and angle. That outline lies about 5 m east of the laser returns, so placement follows the survey. Estimated by eye: window sizes and spacing, belt heights, column sizes, brackets, corner blocks, chimney tops, door design, porch parapet pattern and individual plant units. The arched east door is known only from an 1863 view and its present state is unconfirmed. The current lawn side was checked only from above and in older photos. The base is raised 0.3 m to sit on the coarser map terrain. Lit rooms and porch light are illustrative. Name lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231275_906393",
+      "use": "Identify the building and its 31.4 by 19.0 m outline and orientation. Locate the generated building to replace.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to depth 13 within local metres east -4422 to -4332, north 5778 to 5868",
+      "use": "Position, eaves, roof slopes, deck, parapet, dormers, rooftop plant and both porch roofs. Ground at 44.0 to 44.5 m NAVD88.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. MassGIS spring 2025 imagery, flown 2025-03-18 to 2025-04-23, publisher states no restrictions apply. Seen at the site: hipped slate roof, pale hip flashing, white-rimmed rectangular deck with plant and a north hatch, two dormers and two chimneys on each short slope, two chimneys on the north slope, flat north porch roof, white parapet on the south porch, and a clear path between the hall and the building to the west. Not traced or measured for geometry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballou_Hall_at_Tufts_University_at_Medford_Massachusetts_USA_built_in_1852_by_Gridley_JF_Bryant.jpg",
+      "terms": "reference-only",
+      "use": "2022 view of the north and west fronts. Seven by five bays, segmental ground-floor heads, stone belts and corner blocks, white brackets, paired porch columns, dormers and panelled chimneys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballou_Hall_at_Tufts_University_in_Medford_Massachusetts_USA_built_in_1852_by_Gridley_JF_Bryant.jpg",
+      "terms": "reference-only",
+      "use": "2022 view of the north porch from the side. One column and a wall pier behind the paired front columns, materials and colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ballou_Hall_-_Tufts_University_-_4a08562u.jpg",
+      "terms": "reference-only",
+      "use": "South front between 1900 and 1906. Four spaced Ionic columns, porch balustrade, arched door, three-part window above and bay rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_of_Ballou_Hall,_1879.jpg",
+      "terms": "reference-only",
+      "use": "North and west fronts in 1879. Window rhythm, chimney positions and cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Ballou_Hall_from_East_Hall,_1863.jpg",
+      "terms": "reference-only",
+      "use": "East front in 1863 with a central arched door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ballou_Hall",
+      "terms": "reference-only",
+      "use": "Name, architect, completion date, 100 by 60 ft plan, three storeys, slate roof, six chimneys and 1955-56 restoration."
+    },
+    {
+      "kind": "reference",
+      "url": "https://as.tufts.edu/leadershipprogram/about/contact-us",
+      "terms": "reference-only",
+      "use": "Address check: Ballou Hall, 1 The Green, Medford, MA 02155."
+    }
+  ]
+}

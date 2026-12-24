@@ -3,14 +3,14 @@
   "id": "new-york/metropolitan-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Survey planes locate the angled tower above the 63 m podium and the stair equipment. The glazed surfaces, horizontal breaks and roof recesses are approximate.",
+  "checked": "2026-12-24",
+  "description": "Measured: the city's nine survey roof planes give the 45.5 m ledge, 62.8 m terrace, 66.3 m triangular penthouse, 73 m southeast shoulder, 215.2 m roof, 212.4 m plant well and 218.8 m stair. They are shifted 0.6 m west and 0.75 m north to fit the current footprint. USGS lidar shows open ground and a canopy about 4 m high in the northwest corner, where the footprint is drawn solid, and two plant units in the well. Estimated: pane grid, storey spacing, lit rooms, glass tints, louvre height, shopfront bays, both canopies' outlines, the wedge-shaped roof screen, the window-washing rig, terrace planters and the plaza planter positions. The low roof screen and rig were recognised in the overhead photo and sized by eye within lidar heights. Some photos suggest a different finish at the top of the 57th Street point. It is unresolved and left plain. No lettering is reproduced.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 795904, BIN 1085969, nyc-buildings-000.csv line 41477",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 213.97 m.",
+      "use": "Position, bearing, street walls, east notch and replacement centroid. Survey roof height 213.97 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 795904, 9 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 795904, 9 roof planes in DA12_3D_Buildings_Merged.gml",
+      "use": "Plan and height of the tower, ledges, terrace, penthouse, shoulder, roof well and stair.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,7 +37,7 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Metropolitan_Tower_%28Manhattan%29",
       "terms": "reference-only",
-      "use": "Sharp profile and near-black reflective glazing."
+      "use": "Black glass, 5 by 9 ft panes, rectangular office base under a right-triangular tower, long side facing northeast, triple-height mechanical storey, 2006 gabled office canopy."
     },
     {
       "kind": "reference",
@@ -49,7 +49,46 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, level 20 tiles opened and inspected. Pale roof deck, two units in a sunken well, wedge-shaped screen, stair, washing rig, stepped southeast corner, planted terrace beside a triangular penthouse. Exact flight date not stated. Nothing traced or measured."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 42 m of the site, 20 octree nodes",
+      "use": "Check roof levels and find the open northwest entrance corner, its canopy height, the plant units in the roof well and the terrace box.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:W_57th_St_Aug_2021_33.jpg",
+      "terms": "reference-only",
+      "use": "Polished metal shopfront framing, transom, wide dark panes and the recessed residents' entrance at the west end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:W_57th_St_Aug_2021_74.jpg",
+      "terms": "reference-only",
+      "use": "Folded black office canopy with light lines at the east end of 57th Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:W_57th_St_Aug_2021_35.jpg",
+      "terms": "reference-only",
+      "use": "Dark base against a paler reflective tower, and the fine horizontal grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Metropolitan_Cityspire_jeh.jpg",
+      "terms": "reference-only",
+      "use": "South front with its stepped corner and the dark louvre band below the shoulder."
+    },
+    {
+      "kind": "reference",
+      "url": "https://apops.mas.org/pops/m050085/",
+      "terms": "reference-only",
+      "use": "56th Street plaza with four square brick planters, wall planters and trees."
     }
   ]
 }

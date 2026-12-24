@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "indy-sports",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_IN_Central_MarionCo_2016_LAS_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "58b29eb46496eca4fdda0457dece3c32df57c01ab9affa9186fa21696faf61c2",
+    "survey.npz": "e0ce109821dcec34466f61ead7b8735700cd89291f7fa3debff1cf0513efdb53"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 18097",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_18097_roads.zip": "7a2f5e2109afe6b6a0056330d757ed3f8db56d26f6a314011528c50e36a4723e"
+   }
+  }
+ }
+}

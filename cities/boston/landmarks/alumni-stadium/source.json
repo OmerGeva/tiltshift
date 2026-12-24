@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/alumni-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the football stadium in its present form, confirmed at the Lower Campus site just inside Boston. Measured from public data: plan corners, 2 degree tilt, field level, stand slopes, tunnel positions, roof levels, press box and light bank heights. Estimated by eye: facade bays, window sizes, colours, row and aisle counts, deck framing, video boards, lamp counts and occupied rooms. The field uses standard college football dimensions. Lettering, yard numbers and logos are left out. Conte Forum, its two wings, the garage and its ramp stay as survey buildings. The overhead photo shows spring 2023; seasonal structures and later work are not modeled. The southwest wall facings are drawn about 2 m above their lidar height to cover the adjoining survey parapet.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-LHWVJ-XGTLM-D868J",
+      "use": "Bowl, deck, press box and north building corners, and which neighboring parts stay",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, depth 11, 180 m around -71.16650, 42.33511",
+      "use": "Field level, stand slopes, tunnel positions, roof levels, light bank and mast heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023, 15 cm. Opened to compare the four raised stands, open northeast corner ramp, curved north building with rooftop plant, press box beside the arena roof, garage deck and ramp. No tracing, pixel measurement or texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Alumni_Stadium",
+      "terms": "reference-only",
+      "use": "Address, site, capacity, building history and artificial surface"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Alumni_Stadium_Boston_College_2023_(Quintin_Soloviev).png",
+      "terms": "reference-only",
+      "use": "Deck framing, bench colour, field colours and rooftop layout, judged by eye"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Inside_of_Alumni_Stadium_Boston_College_2023_(Quintin_Soloviev).png",
+      "terms": "reference-only",
+      "use": "Press box window bands, deck fascia, goalposts and lamp masts, judged by eye"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AlumniStadium1.jpg",
+      "terms": "reference-only",
+      "use": "Press box and suite materials, judged by eye"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AlumniStadium2.jpg",
+      "terms": "reference-only",
+      "use": "North building brick, piers, glazed entrance bay and window rhythm, judged by eye"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Alumni_Stadium_Boston_College.jpg",
+      "terms": "reference-only",
+      "use": "Night lighting, light bank and corner walls, judged by eye"
+    }
+  ]
+}

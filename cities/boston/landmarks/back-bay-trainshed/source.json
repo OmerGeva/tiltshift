@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "boston/back-bay-trainshed",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "East trainshed of Back Bay station (145 Dartmouth Street) between Columbus Avenue and Berkeley Street. Measured from city survey and lidar: plan, fold lines, eave 10.8 m, valley 6.55 m, ridge 9.15 m, exit houses 11.2 m, brick blocks 11.4 and 16.6 m (NAVD88), and frames 9 m apart. Estimated: steel sizes, bracing, platform and track layout, lamps, brick panels, louver counts, canopy dimensions and all colors. The Berkeley Street face was not visible in any permitted photo found, so its bays, louvers and door are estimates. The map omits the rail trench and raised street approaches, so tracks, doors and wall bases meet the map ground while roof heights stay measured. This makes the lower walls about 3 m taller than life on Columbus Avenue and up to 7 m on Berkeley Street. Lettering and the reused carved stone are left as blank panels. Survey fragments under 5 m south of the shed at its east end are omitted. Overhead check: MassGIS Spring 2023 and 2021 imagery, viewed only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-CUTMB-O2WO7-Q43QD",
+      "use": "Trainshed outline, slot, exit house corners and placement.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-MJQ61-T3DE1-MO14R",
+      "use": "Brick block outlines at Berkeley Street, roof folds, and the shared wall where the rowhouses begin. Rowhouses are left in the survey.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, points within 100 m of 71.0722821 W, 42.3474773 N, octree depth 11",
+      "use": "Roof slopes, eave, valley and ridge heights, 9 m frame spacing, parapets, roof wells and block heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n43w072 at the site",
+      "use": "Map ground level under the model.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, Spring 2023. Two long pale metal roof strips, a dark open slot crossed by thin frames, two square roof wells with small green canopies at Columbus Avenue, and a white flat roof with two small hoods at Berkeley Street beside a lower roof. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, Spring 2021. Same roof layout, no later change seen. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_Bay_from_Berkeley_Street.JPG",
+      "terms": "reference-only",
+      "use": "Identity, open steel north side with cross bracing, concrete barrier, green louvers in red brick. Tracks 1, 2 and 3 are under the roof and the Orange Line is outside it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_Bay_station_from_Berkeley_Street,_August_2024.jpg",
+      "terms": "reference-only",
+      "use": "The same structure standing in 2024, pale soffit and sloping dark beams."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_Bay_Columbus_Avenue_panorama.jpg",
+      "terms": "reference-only",
+      "use": "Two brick exit houses, the wall between them, stone panel and coping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Commuter_rail_exit_headhouse_at_Back_Bay_station,_April_2016.JPG",
+      "terms": "reference-only",
+      "use": "Green seamed canopy, bronze edge, corner blocks, gate and sign position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_Bay_trainshed_2.JPG",
+      "terms": "reference-only",
+      "use": "Platforms on both sides of the tracks, slot, lamps and concrete south wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carving_at_end_of_St._Charles_Street,_March_2017.jpg",
+      "terms": "reference-only",
+      "use": "Red brick on the yard side of the south wall. The carving is not reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0501004000 on Berkeley Street, owned by the MBTA in fiscal 2026."
+    }
+  ]
+}

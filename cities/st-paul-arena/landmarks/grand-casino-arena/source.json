@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "st-paul-arena/grand-casino-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Grand Casino Arena, Xcel Energy Center until September 2025. The outline, axis and roof levels are measured from the local USGS survey on a 2 m grid, so edges are good to about 2 m and flat roofs to a few decimetres. The survey is of highest returns and can include vegetation. A few isolated returns up to 37.1 m above the arch have no matching feature in the photographs and are omitted. Estimated by eye: facade materials, window rows and bay widths, brick bands, doors, louvres, roof equipment sizes, canopy, screen and night lighting. The north and east elevations had no clear photograph and are deliberately plain estimates. The ice, seating bowl and scoreboard are enclosed by the opaque roof and are not modelled. The rooftop sign and entrance screen are blank. RiverCentre, Roy Wilkins Auditorium and the skyway are separate structures and are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MN_CentralMissRiver_5_B22, survey.npz height and ground arrays, local bounds x -100..85 m east, y -115..65 m north of -93.101, 44.945",
+      "use": "Placement, roof axis 6.5 degrees clockwise from north, footprint and every roof level. Height plus ground, relative to 240.4 m at the origin. Glass bow 21.4 m on a fitted circle of 77.4 m radius, upper deck 25.1 m on a 65.7 m radius, arched roof 27 to 34.4 m, southwest tower 30.2 m, east shoulder 22.2 m, south deck 16.4 m, both low entrances 11.2 m, northeast court 8.2 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MN_CentralMissRiver_5_B22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USDA NAIP through USGS The National Map, frame m_4409308_nw_15_060_20210618, taken 2021-06-18. Checked the white arched roof and its dark side louvres, the curved lower terrace, stepped east decks, tower, low southwest entrance, northeast court and the joint with RiverCentre. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Grand_Casino_Arena",
+      "terms": "reference-only",
+      "use": "Identity, location, 2000 opening, architect and the four spectator levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nhl.com/wild/news/minnesota-sports-entertainment-and-grand-casino-announce-arena-naming-rights-partnership-063025",
+      "terms": "reference-only",
+      "use": "Search summary checked for the change of name in September 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stpaul.gov/grand-casino-arena-complex-renovation",
+      "terms": "reference-only",
+      "use": "Search listing for the proposed renovation. Used only to check current status."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Paul_April_2025_13_(Xcel_Energy_Center).jpg",
+      "terms": "reference-only",
+      "use": "West view in April 2025. Glass bow, metal band, brow, tower, brick, southwest entrance and screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Xcel_Energy_Center_5.JPG",
+      "terms": "reference-only",
+      "use": "Glass row counts, central louvre in the arched wall and the lower side shoulders."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Xcel_Energy_Center_in_Downtown_St._Paul,_Minnesota_(30388907187).jpg",
+      "terms": "reference-only",
+      "use": "Glazing rhythm, spandrel band and open rooftop sign frame."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Travel_to_University_of_Minnesota_Orientation_(35539607580).jpg",
+      "terms": "reference-only",
+      "use": "Kellogg Boulevard elevation. Brick field, cream bands and inset blocks, tower and entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Xcel_Energy_Center_(15187836344).jpg",
+      "terms": "reference-only",
+      "use": "Northwest entrance doors and canopy."
+    }
+  ]
+}

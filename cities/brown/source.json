@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "brown",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar ARRA-LFTNE_RhodeIsland_2011",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/ARRA-LFTNE_RhodeIsland_2011/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "0557aa7d42355bf09b9cb62f7806362d5f0686c469dc827311c356286fbb2f32",
+    "survey.npz": "e70764e7ea02bbaab17c4ce78de91ee0b10a34c6c2bc7c0d5d7ee54d43869f1e"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 44007",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_44007_roads.zip": "b63543e509a61fa471b52942dad0af94f93f11212a162c973e84126b8ab7abae"
+   }
+  }
+ }
+}

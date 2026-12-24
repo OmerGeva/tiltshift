@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/gumps-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Gump's Building, 246-268 Post Street, assessor lot 0294/009. Original stylized geometry in local metres. Measured from the USGS point cloud: street and alley levels, 11.9 m parapet and 10.6 m cornice above the 21.4 m local datum, canopy, central flagpole near 21.5 m, front and rear roof levels, gabled monitor, west roof enclosure and larger rooftop plant. Site, frontage angle and party walls come from the DataSF footprint. The Post Street wall sits about 0.6 m south of that footprint, following the laser returns. Estimated by eye: bay spacing, opening sizes, mouldings, awnings, banner size, pediment boss, colors, flag, small roof units and all night lighting. The Campton Place wall was not seen in photos and its openings are illustrative. Awnings and blank banners follow a 2019 photograph and tenant fittings may have changed. No lettering, logos or window displays are modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 2669, sf16_bldgid 201006.0002670, mblr SF0294009",
+      "use": "Site, frontage direction, party walls and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 34 m square radius around -122.4062191, 37.7888444",
+      "use": "Ground levels, roof, parapet, cornice, canopy, monitor and flagpole heights and extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40655,37.78858,-122.40589,37.78911&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo from USGS and USDA, The National Map NAIP Plus. Capture date not confirmed. Viewed to compare the plain front roof, long gabled monitor, pale rectangular roof enclosure to its west, plant to its east and the flat rear block. Coarse resolution. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://noehill.com/sf/landmarks/poi_gumps.asp",
+      "use": "Identity, Post Street address, Clinton Day as architect, and 2019 photos of the nine-bay front: arched upper windows, mezzanine band, shopfronts, cornice, pediment, red awnings on the three east bays.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://noehill.com/sf/landmarks/poi_gumps_release_1.asp",
+      "use": "Earlier photo confirming the central flagpole and flag, canopy, Ionic pilasters and relationship to taller neighbors.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?block=0294&lot=009&closed_roll_year=2024",
+      "use": "Assessor facts: 246-268 Post Street, built 1908, three stories, retail.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0294&lot=009",
+      "use": "Permit history through February 2026: existing three-story building still in use, no demolition of the building. Front ledge and canopy reroofed.",
+      "terms": "reference-only"
+    }
+  ]
+}

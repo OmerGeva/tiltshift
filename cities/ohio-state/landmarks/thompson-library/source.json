@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ohio-state/thompson-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the William Oxley Thompson Memorial Library, 1858 Neil Avenue: restored 1913 front, 1951 book tower and 2009 west reading room. No generated building exists in this pack, so replace is empty.\nMeasured from the local USGS survey, read as heights above grade plus interpolated ground, relative to 229.8 m at the anchor (local east 96, north -195): plan rotation 8.5 degrees; 1913 block and wing x -33.75 to 43.25 m, y -32.75 to 33.75 m in the turned frame; tower 19.6 by 40.5 m; tower wall top about 38 m, dormer shelves 40 m, cross vault 42 m, highest return 44.8 m; west pavilions 25.2 m; main roof deck 21.7 m; both atrium ridges 24.6 m; bowed west roof 16.9 m; clerestory 21.4 m; six roof caps about 24 m. Edges carry about 1 m uncertainty from the 2 m grid, and roof heights about 0.5 m.\nEstimated by eye from references and rounded: window sizes and spacing, storey bands, colonnade column size, entrance, canopy, balcony, forecourt walls, duct and mullion sizes, colours and cresting size. The north and south elevations and the lower tower ends are least documented; their twelve-bay and two-bay rhythms are estimates. Lit rooms are an invented pattern. Inscriptions, carved shields, signs and the separate statue in front are omitted, and neighbouring trees are left to the map.\nA straight-down preview was compared by eye with the state orthophoto at the same orientation. The atria, tower hip, dormers, pavilions, roof caps, copper slopes and bowed terrace agree. The small cross hip on the south slope and minor roof hatches are omitted. The Census road is an illustrative width and passes closer to the west bay than the real street edge.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OH_StatewideP3_5_B21, tiles/ohio-state/survey.npz (sha256 b2a09517b9d2...): height rows 380-459, columns 515-599; local bounds east 48 to 142, north -230 to -158 m",
+      "use": "Position, 8.5 degree rotation, footprint edges, tower, roof heights and grade. Highest return 44.8 m above anchor grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_StatewideP3_5_B21/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, State of Ohio OSIP most current imagery, viewed around -83.0149, 39.9993. Exact capture date not exposed; the service covers 2017 to 2024 and shows leaf-off conditions after the 2009 rebuild. The publisher states it is available for public use, as is. Observed two ridged glass atrium roofs either side of the hipped green tower, silver end ducts, six dark roof caps, terracotta service walks, copper perimeter slopes with three roof lights per side, two west pavilions, a bowed west terrace and the paved east forecourt. No pixels measured, traced or used as texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/William_Oxley_Thompson_Memorial_Library",
+      "terms": "reference-only",
+      "use": "Identity, 1913 opening, 1951 book tower, 2009 west wing and restoration, and continuing library use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/7494-william-oxley-thompson-memorial-library",
+      "terms": "reference-only",
+      "use": "Two skylit atria around the tower, curved west glass, copper and lead-coated copper work."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ohio_State_University_December_2013_21_(Thompson_Library).jpg",
+      "terms": "reference-only",
+      "use": "East front: seven tall windows, attached columns, three doors, window rows, tower dormers and discs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ohio_State_University_December_2013_09_(Thompson_Library).jpg",
+      "terms": "reference-only",
+      "use": "West front: bowed glass bay on a stone base, pendant lamps, entrance, pavilions and louvred plant screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Thompson_Library_from_west.jpg",
+      "terms": "reference-only",
+      "use": "Tower upper floors, arched centre bay, roof vents, copper hip and ridge cresting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ohio-Columbus-Thompson-Library-2017-06-08-001.jpg",
+      "terms": "reference-only",
+      "use": "Address plaque confirming 1858 Neil Avenue. Lettering not modelled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ohio-Columbus-Thompson-Library-2017-06-08-018.jpg",
+      "terms": "reference-only",
+      "use": "Three window rows and sash divisions on the older side walls."
+    }
+  ]
+}

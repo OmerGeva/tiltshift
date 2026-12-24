@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/400-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "400 Post Street, a four-story 1909 store at Post and Powell. Measured from DataSF and USGS laser data: outline, wall planes, 13.0 m cornice, 16.2 m roof edge and 16.85 m roof above map ground at the placement point, the 9 m rear wing, main rooftop equipment and the 8.4 m wide corner billboard, whose top is 26.7 m. Estimated by eye: storefront and window heights, 13 arches on Post and 9 on Powell, smaller window spacing, ornament, colors, and all lighting. The sign is blank and no lettering or advertising is drawn. A December 2025 photo shows the facades wrapped in scaffolding, and a May 2026 permit application covers new storefronts and a canopy. The wrap is omitted and the storefront is a plain interpretation, so the finished ground floor may differ. The billboard is shown as last photographed in December 2025.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Top-down photo inspected: USDA NAIP m_3712213_se_10_060_20220518, captured 2022-05-18, 0.6 m, U.S. public domain. Shows a gray L-shaped main roof, pale rear wing with parallel ducts, dark glazed roof beside it, central equipment, corner sign framing and the adjoining Chancellor Hotel tower. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Bank_-_panoramio_(1).jpg",
+      "use": "Arch count, wide corner windows, buff brick, cream trim, maroon frames and railing, attic and storefront arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cable_car_12_at_Powell_and_Post_20251226.jpg",
+      "use": "Scaffold wrap and rooftop billboard in December 2025, and the neighboring buildings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://abc7news.com/post/popular-global-fashion-retailer-zara-expand-open-new-flagship-store-union-square-mayor-daniel-lurie-says/16140265/",
+      "use": "Site photo for the Post Street facade and announcement of the Zara store."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.credaily.com/briefs/zara-bets-big-on-union-square-with-new-flagship-store/",
+      "use": "1909 date, four stories, address and planned Zara store."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0296 lot 006: four existing stories, rooftop sign and antennas, and the exterior storefront application filed 2026-05-21."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0296006 is active and addressed 400 Post Street."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Building 201006.0001826, parcel 0296006. Filtered row 1825, pack san-francisco/3/1_2/28",
+      "use": "Site, orientation, outline, party walls and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, classes 1-6, 50 m around -122.4088397, 37.7884975",
+      "use": "Wall planes, cornice, roof edge, rear wing, rooftop equipment and billboard dimensions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Tile n38w123, city terrain grid sampled at -122.4088397, 37.7884975",
+      "use": "Ground elevation used to convert laser elevations into model heights.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

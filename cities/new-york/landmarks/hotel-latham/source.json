@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/hotel-latham",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1904 Hotel Latham, 4 East 28th Street. MEASURED from NYC Open Data: 22.85 m frontage, front wing, spine and rear wing regularized to the CityGML roof planes (about 0.5 m from the footprint outline), -29.05 degree bearing, 43.7 m front roof, 46.8 m spine and rear roof, 50.7 m penthouse. FACTS from the landmarks report and photographs: 12 stories, seven bays, two-story limestone base, tan brick, three copper oriel stacks, bracketed copper cornice with end gables. ESTIMATED by eye: storey heights, window sizes, oriel depth, ornament, canopy, colors, lighting, court elevations and court oriels, tank, lift tower and other roof plant. Overhead photo is the city 2024 orthophoto, inspected visually only, never traced, measured or textured. No lettering. Photos date from 2011 to 2014, so later street-level changes are not confirmed.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016895, DOITT 671400",
+      "use": "Placement, H-shaped outline, street bearing, construction year and survey replacement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 671400, generated building new-york/3/0_1/148",
+      "use": "Roof planes at 43.7, 46.8 and 50.7 m and penthouse extent.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008570075, 4 EAST 28 STREET",
+      "use": "Address, 12 floors, hotel class and 75 foot frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, exact capture day not stated. Tiles 20/394122-394124/308784-308786. Observed building standing, dark east court, narrow west court, pale front roof strip, bulkheads on the spine, pale-topped lift tower, round tank with conical cap on the rear wing, thin vents and adjoining roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf",
+      "use": "LPC Madison Square North report, 2001, 4-8 East 28th Street. Architect Augustus Allen, seven bays, 12 stories, materials, pilasters, arched windows, brackets, oriels and cornice gables."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2014/08/the-1904-hotel-latham-no-4-east-28th.html",
+      "use": "Identity and 2014 photographs. Floor and bay counts, six-floor oriel stacks, brick and patina color, cornice brackets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://14to42.net/28streete004.html",
+      "use": "2011 photograph and history. Entrance steps, canopy, paired pilasters and arched ground-floor windows."
+    }
+  ]
+}

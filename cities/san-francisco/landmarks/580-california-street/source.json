@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/580-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "580 California Street, a 23-story office tower at Kearny and California streets. Measured from DataSF and USGS laser returns: position, 9.1 degree turn, 37.8 m square plan, four bows and three columns per front, 3.94 m floor interval, cornice 89.8 m, mansard rim near 99 m, roof deck 98 m and penthouse 103 m above a local zero of about 12.5 m NAVD88. Fronts are averaged to one repeated design. The north front is plain below 41 m, where laser returns show an adjoining roof. Arcade, iron skirts, window widths, mullions, colors, finials, plinth steps, glazing grid, cooling fans and interior lights are simplified estimates from photos seen by eye. The twelve rooftop figures by Muriel Castanis are protected 1980s sculpture and are deliberately omitted; only plain pedestals are shown. No lettering. Street heights at the plinth are eased to the smoother map terrain. Laser survey and overhead photo differ in date, so movable roof equipment is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001751, mblr SF0240007. Filtered row 1750. Pack san-francisco/3/2_3/134",
+      "use": "Building location, outline, median height check, ground elevation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through depth 10, 36 m half-width square around -122.4041433, 37.7929798",
+      "use": "Orientation, face positions, bow and column spacing, floor interval, cornice, mansard, roof deck and penthouse levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USGS NAIP Plus, USDA imagery, 0.6 m, public domain. Regional tiles are dated 2022-05-19. Checked pale square penthouse on a pale deck, darker southeast equipment well with three round fans, projecting corner pavilions, and a separate building close to the north. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:580_California_Street,_2016.jpg",
+      "use": "Two-story arcade, arched corner piers, red stone plinth, iron skirts below the bows, street corner and neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:580_California.jpg",
+      "use": "Window rows, three windows per corner pier, four bows, mansard glazing grid and finials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:580_California_Street.jpg",
+      "use": "Granite color, engaged columns, window divisions and arch surrounds."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/580_California_Street",
+      "use": "Address, 23 stories, 107 m published height and rooftop sculpture credit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/983",
+      "use": "Architects, mansard roof, bow windows and sculpture credit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://evergreene.com/projects/california-street-sculptures/",
+      "use": "Artwork date, separate pedestals and roof glazing behind them."
+    }
+  ]
+}

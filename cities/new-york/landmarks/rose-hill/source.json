@@ -3,14 +3,14 @@
   "id": "new-york/rose-hill",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original model of Rose Hill at 30 East 29th Street. NYC Open Data supplies the lot center, simplified irregular base, street bearing and nominal 193.85 m roof. PLUTO reports 46 floors and press coverage counts 45 stories. The double-height lobby, 43 residential rows, setbacks, core, balcony runs, bronze folds, crown divisions and lights are illustrative estimates.",
+  "checked": "2026-12-24",
+  "description": "Original model of Rose Hill at 30 East 29th Street. NYC Open Data supplies the lot center, simplified irregular outline, street bearing and nominal 193.85 m roof. PLUTO reports 46 floors and press coverage counts 45 stories. The survey outline includes a west bulge that overlaps the outline of the neighboring building, so it is modeled as an overhang starting at an estimated 52 m. The 12 m podium, 16 m wings, 156 m shoulder, balcony reaches, floor and bay sizes, crown tiers, roof wells, plant, maintenance arm, colors and lights are estimates judged by eye. The blank rear core is an estimate from press descriptions because no permitted view of the finished rear was found. The overhead photo was inspected for roof features only and was not traced or measured.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1294946, BIN 1091575, tile 3/1_1/47",
-      "use": "Site outline, street alignment, replacement and roof height of 636 ft.",
+      "use": "Site outline, west overhang position, street alignment, replacement and roof height of 636 ft.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "url": "https://cetraruddy.com/project/rose-hill",
       "terms": "reference-only",
-      "use": "Front bay rhythm, folded chevron piers, upper terraces and projecting crown fins."
+      "use": "Capped podium piers, grille screens, stepped wings around a central terrace, chevron piers, ribbed bands, wraparound balconies and projecting crown fins."
     },
     {
       "kind": "reference",
@@ -46,7 +46,28 @@
       "kind": "reference",
       "url": "https://corenyc.com/wp-content/uploads/2023/12/New-York-Yimby-Rose-Hill-April-17-20191-1.pdf",
       "terms": "reference-only",
-      "use": "Northern street frontage and illuminated crown."
+      "use": "Northern frontage, five middle bays rising to the crown, terraces on the east and west sides and mechanical floor grilles."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016919 and BIN 1016915",
+      "use": "Neighbor outlines and heights, to keep the ground floor and the west overhang clear of both.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://corenyc.com/wp-content/uploads/2023/12/New-York-Yimby-Rose-Hill-July-19-2019-1.pdf",
+      "terms": "reference-only",
+      "use": "Podium photos showing framed pier caps, the stepped wings, upward chevrons and dark bronze panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by NYS ITS Geospatial Services, spring 2024, at 30 East 29th Street. Shows an open crown with a perimeter frame, three wells at each end, light plant decks toward the rear, a diagonal maintenance arm over the northern void and lower roofs on both sides."
     }
   ]
 }

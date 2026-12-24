@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "phoenix-sports/chase-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Chase Field, the retractable-roof ballpark at 401 E Jefferson St, modelled with the roof closed as the survey recorded it, so the field and seating are enclosed and not modelled. MEASURED from the pack's lidar grid (2 m cells, so edges are good to about 1-2 m), as height plus ground minus the 330.7 m street level. The height array alone overstates the east roof by up to 8 m, because the bare-earth grid dips under the building. Measured: roof x 110..320, y -147.5..16.5; eight leaves with crests 61.0, 63.3, 65.2, 67.1, 67.1, 65.2, 63.3 and 61.0 m on a common 217.6 m radius arc, with a cap at 67.6 m; leaf edges near x 130, 154, 180, 214, 248, 274 and 298; north header 45.2 m and track beam 38.6 m; side decks 40-43 m; south stand roof 43 m falling to 35 m on a 74.5 m radius; south base 19.3 m; north hall 9.95 m on an 81 m radius; brick wings 17.8-23 m; west drum 25 m with a ring near 28 m; west canopy about 10 m. ESTIMATED from photos by eye: wall colours, truss pattern, window sizes and bays, louvre courses, lattice piers, wall panels, canopy cloth layout, stairs, column positions, door and room lighting. Roof leaves have twelve equal cladding rows by count. Logos, banners, sign lettering and roof artwork are omitted. The garage footbridge, separate plaza buildings, parking shades, plaza masts and corner sign tower are outside this model. Foundations run to 9 m below street level to meet the ground-grid dip on the east side. The full model is slightly over the 17,000-byte guide because four different facades carry their own truss, glazing and canopy detail.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "AZ_MaricopaPinal_1_2020 EPT; tiles/phoenix-sports/survey.npz height and ground arrays, local x 66..336, y -188..60 m",
+      "use": "Site, plan, roof arcs, leaf steps, wall and wing heights, entrance hall, drum and canopy.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Top-down orthophoto (USGS/USDA NAIP, public domain; capture date not given by the service) of longitude -112.0688 to -112.0643, latitude 33.4435 to 33.4473. Closed roof with eight leaves and twelve cladding rows, open truss slot at the west eave, curved side decks, segmental south roof on a square base, curved north hall, round west drum and nine-bay solar canopy. Nothing traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Field_aerial.jpg",
+      "use": "South side: brick base, curved green glazing, white walls and glazed stairs. 2017 view with the roof open.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Field_-_2011-07-11_-_Exterior_North_East_(1).jpg",
+      "use": "North side: seven panel bays, lattice piers, sage window band, dark header.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Field_-_2011-07-11_-_Exterior_North_West.jpg",
+      "use": "West side: exposed eave truss, louvre course and entry canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Field-1.jpg",
+      "use": "East side: deep bowed eave, truss, forked columns, glazed corner and brick base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Field_(51809484371).jpg",
+      "use": "West entrance drum with its pipe ring, 2022.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Chase_Field",
+      "use": "Identity, opening in 1998, retractable roof and current use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.axios.com/local/phoenix/2026/09/01/diamondbacks-chase-field-lease",
+      "use": "Status in September 2026: still the Diamondbacks home, with major renovation held up by lease talks.",
+      "terms": "reference-only"
+    }
+  ]
+}

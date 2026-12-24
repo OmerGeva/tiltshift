@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "austin/congregational-church",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1923 sanctuary and 1969 education wing at 408 W 23rd Street. Lidar from 2017 sets the ridges, eaves, roof plan, porch depth and raised courtyard. The municipal outline supplies the angle and wing widths. Bay counts and materials follow public photographs. Window sizes, storey levels, parapet heights, arcade bay count, the rear of the hall, the north and west faces of the education wing, stair, garden beds, railings, tints and lit rooms are estimates. Three trees stand near canopies seen in the lidar and aerial photographs, with the two street oaks drawn several metres shorter so the facades stay visible. Species follow the general form only. The sunken steps beside the alley are shown at grade. Sign lettering and stained glass artwork are omitted. The city approved demolition on 7 April 2026. No issued demolition permit was found for this address on 24 December 2026, and the congregation still listed it as its address. No dated photograph confirms its condition that day.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 654487 (3/0_4/29)",
+      "use": "Site selection, wing widths, north-south lengths, plan angle and replacement mask. The outline lies about 1.5 m north of the lidar walls.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 451782 · 408 W 23RD ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7424044, 30.2867016",
+      "use": "Wall positions, ridge and eave heights of the nave, hall and education wing, parapet and porch high points, courtyard extent and height above the sidewalk, approximate canopy positions.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP20_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP orthophoto served by the Texas Geographic Information Office, 2020, exact day not checked. Orange tile on three gabled roofs, pale coping at the wing ends, a flat white roof south of the hall ridge and trees over the courtyard. Observation only, with no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP orthophoto, May to September 2022. The same roof arrangement, the alley to the east, parking to the north and the neighboring roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.waymarking.com/waymarks/WMVYN1_Congregational_Church_of_Austin_Austin_TX",
+      "terms": "reference-only",
+      "use": "Buff brick, gabled street porch, pointed openings with pale stone trim, five alley bays with buttresses, barred basement windows, limestone courtyard wall and railings. Designer Hugo Franz Kuehne and dedication in 1923."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.patandmeloakes.com/PatandMelOakesFamilySite/CCAHistory/CCAGroup2011.html",
+      "terms": "reference-only",
+      "use": "Education wing with concrete floor edges, broad glazing and an open stair. Pointed courtyard arcade below a tile roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.patandmeloakes.com/PatandMelOakesFamilySite/CCAHistory/History-ToweryEducationWing.html",
+      "terms": "reference-only",
+      "use": "Dedication of the education wing and courtyard in 1969."
+    },
+    {
+      "kind": "reference",
+      "url": "https://congregationalchurchofaustin.org",
+      "terms": "reference-only",
+      "use": "Current congregation and address. Interior photographs show paired side windows, single windows beside the entrance and a small gable window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=486133",
+      "terms": "reference-only",
+      "use": "Historic Landmark Commission briefing of 6 May 2026. Identity, circa 1923 date and demolition approval. Text only, its Google image was not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json",
+      "terms": "reference-only",
+      "use": "City issued construction permits. Address history as a religious building and no issued demolition permit found on 24 December 2026."
+    }
+  ]
+}

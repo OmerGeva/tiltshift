@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "san-francisco/417-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "417 Montgomery Street, a ten-storey office building of 1936. Original simplified geometry. Measured: DataSF outline and position, and USGS laser heights above the Montgomery Street sidewalk (roof 41.8 m, front parapet 43.45 m, side parapets 42.75 m, penthouse 48.3 m, stair tower 44.5 m) with rooftop unit positions. The laser outline sits about 0.5 to 0.9 m south of the DataSF outline. The DataSF outline is kept so the walls meet the neighbouring survey buildings, and roof features are shifted 0.6 m north to match. Estimated by eye from a public photo: bay and pier widths, window sizes, base and floor heights, colors. Reliefs and lettering are left out. The south and west facades, shopfront divisions, entrance position and night lighting are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003893 (mblr SF0240002). Filtered row 3892, pack san-francisco/3/2_3/141",
+      "use": "Location, orientation, outline, street frontage and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 9 within 38 m of -122.4032111, 37.7934077",
+      "use": "Roof deck, parapet, penthouse and stair tower heights above the Montgomery Street sidewalk, and placement of rooftop units and skylights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Published San Francisco terrain grid at the site, from tile n38w123",
+      "use": "Sidewalk elevation relative to the model origin.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA NAIP overhead image, export of -122.40375,37.79295 to -122.40265,37.79385, viewed 2026-12-24. Tile m_3712213_se_10_060_20220518, captured 2022-05-18 at 0.6 m. Checked the pale flat roof, three square skylights in a row, long mechanical enclosure, units at the northwest corner, penthouse on the south side toward the street, small stair tower at the west end and the low corner building to the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/office/ca/san-francisco/417-montgomery-street-400/s234255s121838714-l",
+      "use": "Listing photo. Checked four front bays with paired windows, dark metal spandrels, pale stone piers, banded base, four tall ground openings, plain parapet, flagpole and the punched windows on the north side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0240002&closed_roll_year=2025",
+      "use": "Assessor record. Checked address, office use, 1936 construction and ten storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0240&lot=002",
+      "use": "Building permits. Checked that the building stands, with interior permits issued through November 2026, limestone repairs in 2025 and rooftop cooling towers replaced under a 2022 permit."
+    }
+  ]
+}

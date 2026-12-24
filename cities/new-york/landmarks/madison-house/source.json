@@ -3,14 +3,23 @@
   "id": "new-york/madison-house",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The ground-floor connections follow the unusual survey plan. The tower rises over the west end. Shaft width, rib spacing and individual sloping crest heights are estimates below the surveyed maximum.",
+  "checked": "2026-12-24",
+  "description": "Original geometry fitted to the surveyed NYC building outline. The outline fixes the placement, bearing, south steps, notched northwest corner and low street wings, and the recorded roof height of 805 feet sets the 245.36 m maximum. The 150-foot start of the homes and the 53-storey count are published facts. Estimated by eye: tower bay projections and terrace levels, the 3.6 m storey pitch, rib spacing, crown slopes, roof equipment, louver rhythm, portal, storefronts, and the 5.2 m court and 10.6 to 11.4 m street wing heights. The portal reaches the street line shared by the adjacent surveyed buildings, beyond the recorded outline. Lit rooms are illustrative. Signs, artwork and the address numerals are omitted. The 2024 and 2022 city overhead photos were inspected by eye. Neither was traced, measured or used as a texture. The tower leans slightly in both and shadows cover the lower wings, so those heights stay estimates.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1290754, BIN 1090479, nyc-buildings-000.csv line 44471",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 245.36 m.",
+      "use": "Position, bearing, plan outline, podium wings and replacement centroid. Recorded roof height 805 ft (245.36 m).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "Adjoining BIN 1016955, 1016956, 1016957, 1016975, 1016976, 1016979 and 1016980",
+      "use": "Party walls, the common 30th Street frontage line and neighboring roof heights, to seat the portal and wings without overlap.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,25 +37,37 @@
       "kind": "reference",
       "url": "https://handelarchitects.com/project/madison-house?pagi=residential-for-sale",
       "terms": "reference-only",
-      "use": "Architect description of the split vertical fins, angled top and lobby."
+      "use": "53 storeys, white textured panels and fins, split upward-angled roof planes, white metal entrance frame, dark granite and two glass bays. Project photos show opposing crown slopes, stepped terraces, rib rhythm and night lighting."
     },
     {
       "kind": "reference",
       "url": "https://fieldcondition.com/blog/2022/3/7/construction-tour-madison-house-15-e-30-handel-architects",
       "terms": "reference-only",
-      "use": "Check the staggered vertical ribbons and uneven heights of the roof panels."
+      "use": "Photos of the rib groups, striped spandrels, lower terraced bays, louvered base with joints by storey, partly open portal and planters."
     },
     {
       "kind": "reference",
       "url": "https://newyorkyimby.com/2021/12/madison-house-prepares-for-occupancy-at-15-east-30th-street-in-nomad-manhattan.html",
       "terms": "reference-only",
-      "use": "Check proportions at the crown and the contrasting mullions."
+      "use": "Earlier check of crown proportions and contrasting mullions. The page refused access on 2026-12-24 and was not used for this revision."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 overhead photo, exact flight date not stated. Three round tanks at the north end, central plant room, two southern fan banks and a third on the east, narrow terraces on the east and west, a notched northwest corner, planted 31st Street court, flat corner roof and a portal partly open to the sky."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2022 overhead photo. Same tower roof, with the corner wing and court still under construction."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/madison-house-nomad039s-tallest-tower-tops-out-805-feet/33981",
+      "terms": "reference-only",
+      "use": "Reported 805-foot height and homes beginning 150 feet above grade."
     }
   ]
 }

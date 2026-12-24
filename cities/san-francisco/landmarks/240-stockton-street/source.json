@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/240-stockton-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Ten-storey 1908 corner building at Stockton Street and Maiden Lane. Its DataSF footprint row also covers the separate six-storey 250-260 Stockton, so this object replaces the shared shell and rebuilds that neighbor as plain massing. Measured from DataSF and USGS: both outlines, the line between them, roof and parapet heights, sign envelopes, penthouses, light wells and the rear Maiden Lane projection. A second mask removes footprint 201006.0162460, a block in the Stockton Street right of way where the 2023 laser survey shows open sidewalk. From reference photos by eye: five Stockton bays, cream and tan masonry, bracketed cornice, quoined windows, string course and paired attic panels. Estimated: Maiden Lane bay count, floor spacing, lower storey layout, ornament sizes, small roof plant, light well depth, fire escape form, colors, room lighting and the whole 250-260 facade. Roof signs are blank. Original geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 5952 (sf16_bldgid 201006.0005953), pack san-francisco/3/1_2/186. Also sf16_bldgid 201006.0162460",
+      "use": "Joined outline, orientation and replacement mask. The second record locates the stale sidewalk block to remove.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 48 m half-width square around -122.4064972, 37.7882424",
+      "use": "Street grade, roof tiers, parapets, sign envelopes, light wells and the boundary between the two buildings.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 12197000",
+      "use": "Confirm the Stockton Street frontage.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13626283.94,4549499.60,-13626173.94,4549609.60&bboxSR=3857&imageSR=3857&size=900,900&format=png&f=image",
+      "use": "Overhead photo, USGS National Map NAIP Plus. Capture date not returned by the service. Two street-side roof signs, penthouse on the north side of 240, two dark light wells, central plant, lower roof at 250-260 and clear sidewalk to the west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcels 0309020 and 0309021. Addresses 234-240 and 250-260 Stockton, both 1908, ten and six stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcels 0309020 and 0309021. Confirms two addresses under one footprint. No parcel coordinates used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through December 2026. Existing buildings in use, ten and six stories, with a roof sign at 260."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.flickr.com/photos/sftrajan/28028543518",
+      "use": "May 2018 view from Union Square. Bay count, window surrounds, string course, attic panels, parapet railing and roof sign. Caption gives 1908 and Cunningham & Politeo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Maiden_Lane,_San_Francisco_-_View_from_Union_Square_-_2021-04-11.jpg",
+      "use": "April 2021 view of the corner. Tan lower masonry, scroll brackets, projecting cornice and fire escapes along Maiden Lane."
+    }
+  ]
+}

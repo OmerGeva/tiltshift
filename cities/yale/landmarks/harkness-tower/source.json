@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "yale/harkness-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the Memorial Quadrangle (1917-1921; today Branford and Saybrook Colleges) with Harkness and Wrexham Towers. Measured from lidar: block axis -29 degrees, wing outlines, eave and ridge heights, tower plans, main tower setbacks, chimney positions and tops, courtyard trees. Estimated: heights of openings and string courses, floor and bay counts, buttress sections, dormer and gabled-bay spacing, tracery, finial shapes, arch sizes, court paths, colours and night lighting. Statues, carved figures, inscriptions and stained glass are omitted. Survey is from 2016; ground varies by about 0.4 m across the block and walls run 0.7 m below the origin to meet it. Size: slightly over the 4,000 far-triangle and 17,000 byte guides because the object is a full block of 29 separately measured ranges and links, two towers and a see-through crown; the far level keeps each lit bay and the open crown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CT_Statewide_B1_2016; tiles/yale/survey.npz local x -315..-150, y -210..-55; EPT class 1 and 2 returns, local x -345..-115, y -310..-30",
+      "use": "Tower centre (-206.05,-178.25), axis -29 deg, ground 13.5 m. Harkness top 65.75 m (pack grid 66.4 m), stage returns near 29, 45 and 62 m. Wrexham centre (-94.1,48) in model axes, roof 28.5 m, turrets 36.3 m. Wing outlines, eaves, ridges, chimneys, trees.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CT_Statewide_B1_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo (USGS The National Map, NAIP Plus). Export of lon -72.93112 to -72.92837, lat 41.30821 to 41.31073, viewed 2026-12-24; capture date not established. Checked seven courts, ranges, pitched brown-grey roofs with dormers and chimneys, flat link roofs, both towers, and separation from neighbours. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Harkness_Tower",
+      "terms": "reference-only",
+      "use": "Identity, 216 ft published height as a cross-check, four openwork copper dials, square base with octagonal double crown, 2009-2010 repair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Quadrangle",
+      "terms": "reference-only",
+      "use": "Identity, dates, seven courts, Wrexham Tower, clay shingle roof, lower southern ranges."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harkness_Tower_in_full.jpg",
+      "terms": "reference-only",
+      "use": "Order of tower stages, buttresses, dials, louvres and main gate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harkness_Tower_along_High_Street,_Yale_University,_New_Haven,_Connecticut.jpg",
+      "terms": "reference-only",
+      "use": "High Street front: gables, dormers, gatehouse, stone colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harkness_Tower_Canopy_Highsmith.jpg",
+      "terms": "reference-only",
+      "use": "Octagon, crown and pinnacle arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Branford_Court_spring.JPG",
+      "terms": "reference-only",
+      "use": "Court elevations, window types, Wrexham Tower turrets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrexham_Tower,_Harkness_Memorial_Quadrangle,_Yale_University,_New_Haven,_Conn_(61783).jpg",
+      "terms": "reference-only",
+      "use": "Wrexham Tower stages, battlements and turrets."
+    }
+  ]
+}

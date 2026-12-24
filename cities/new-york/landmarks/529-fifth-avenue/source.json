@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/529-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "529 Fifth Avenue, at East 44th Street. Original simplified geometry in the NYC footprint frame. Measured: 45.5 by 27.4 m plan, block-aligned rotation, step edges and roof elevations from matched CityGML faces, rounded and squared to a common grid. CityGML heights are lowered 1.31 m from its lowest ground point to the footprint's 63 ft ground elevation, giving a 79.64 m top that agrees with the 261.3 ft footprint roof height. Lower roofs fall at 34.9, 45.7, 52.6, 59.3, 65.6 and 72.35 m. A 0.3 m difference between two 45.7 m shoulder roofs is merged. Estimated: floor and bay spacing, spandrel height, stone piers, shopfront divisions, bronze entrance fins and canopy, colors, parapet width and depth, terrace planter, tables and units, ducts, cooling tower size and room lighting. The entrance and shops follow undated listing photos and may differ after later lobby and retail work. South rear windows and plain east party wall have no photographic check and are estimates. No signs or tenant awnings. The 2024 city overhead was compared by eye only.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 orthophoto, viewed at the site. Confirmed standing building, concentric west and north terraces with pale parapets, stepped northeast shoulder with small units, southeast penthouse with three-fan cooling tower, rooftop ducts and close neighbors to the south and east. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialsearch.com/commercial-property/us/ny/new-york/529-fifth-avenue",
+      "terms": "reference-only",
+      "use": "Current listing and its exterior photos. 1958 date, 20th-floor penthouse, stone two-story base, aluminum grid, dark ribbed spandrels, corner piers and East 44th Street entrance with vertical bronze fins."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2023/03/silverstein-empire-capital-cushman/",
+      "terms": "reference-only",
+      "use": "Emery Roth & Sons attribution, 20 stories, 1958 date, corner location. Dusk photo checked for the stepped silhouette, pale mechanical screen and scattered office lights."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035365, DOITT 199799, base BBL 1012780069",
+      "use": "Site, outline, rotation, 63 ft ground elevation, 261.3 ft roof height and 1958 date",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012780069, 529 5 AVENUE",
+      "use": "Address, lot dimensions, office class, 19 floors and 1958 date",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 199799, DA12, tile 3/2_3 building 16",
+      "use": "Matched roof faces for terrace edges, penthouse and elevations",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2020/06/529-fifth-avenue-gets-a-fresh-look-in-midtown/",
+      "terms": "reference-only",
+      "use": "2020 renovation article and exterior rendering. 20 stories, planted ninth-floor terrace, ribbed dark spandrels and paired aluminum mullions."
+    }
+  ]
+}

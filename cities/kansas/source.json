@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "kansas",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_KS_SCentral_L1_2015_LAS_2017",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_KS_SCentral_L1_2015_LAS_2017/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "4f65815c7895eb5dc97967ae8271f84afc6916c59cb223cb38a215dfb57e2e38",
+    "survey.npz": "27d8664e455edfd15e7557473c2bd695137c65809978e7b9ab98c02d8565b769"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 20045",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_20045_roads.zip": "6d127427c6b2c8c34ae7bf9b44960d67789c9bb8c0f4d88aabf6579182337095"
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/222-east-46th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the five-storey commercial building at 222-226 East 46th Street. Measured from NYC data: 18.5 x 30.3 m plan, 17.3 m front block, 5.3 m rear wing and 22.5 m bulkhead. The CityGML planes were moved 0.92 m north to agree with the city footprint and neighbors. Street level follows a 2004 photo: painted gray-green brick, wide show window, classical door surround, gate and a second shop. No permitted photo of the upper front, rear or west side was found (listing, archive and news pages were blocked, or credited to Google), so six front bays, five rear bays, window sizes, side brick color, floor spacing, parapet heights, bulkhead openings and lighting are estimates. Signs and awning are omitted. NYC inputs retain their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037595, DOITT 790344",
+      "use": "Plan, street orientation, 17.3 m roof height, 1940 year, adjoining footprints (BIN 1037596 west, BIN 1084676 east) and replacement extent.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013190039, 222 EAST 46 STREET",
+      "use": "Lot identity, single building, five floors, 1940 year, office class O5 and 59 ft frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 790344, new-york/3/3_2/39",
+      "use": "CityGML roof planes via survey tile: 17.3 m front block, 5.3 m rear wing and 22.5 m roof bulkhead.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "City of New York 2024 orthoimagery, exact capture day not stated. Overhead check: building standing, taller front block with a cross parapet, lower rear wing, gridded skylight on the bulkhead, pale coping, and one small vent. Attached buildings on both sides agree with the city footprints. Tall neighbors shade most of the roof. The bright western strip was read as sunlight."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bridgeandtunnelclub.com/bigmap/manhattan/midtown/sidestreets/east46th/index.htm",
+      "use": "2004 street photo captioned Tudor Electric, 226 East 46th Street: painted brick, show window, pilastered doorway with frieze, and gate to its west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mad-nyc.com/projects/222-e-46",
+      "use": "2019 redevelopment proposal on the 5,943 sq ft lot on the south side of East 46th Street. Treated as unbuilt because city records and 2024 imagery show the older building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://untappedcities.com/2019/02/05/inside-the-belleweather-one-of-the-last-secret-places-in-manhattan/",
+      "use": "Former electrical company space at ground level, with former courtyards closed in."
+    }
+  ]
+}

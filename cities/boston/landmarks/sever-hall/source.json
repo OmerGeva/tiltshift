@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/sever-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original low-poly study of Sever Hall, Harvard Yard, Cambridge, Massachusetts. Site, angle and outline follow the MassGIS roofprint. Eave (15.2 m), ridge (24 m), chimney tops (26 m), roof pitch, dormer sizes, turret cones and west gable are rounded from USGS lidar. The lidar plan sits about 3 m east of the MassGIS roofprints for this building and three neighbors, so roof features keep their surveyed size but are registered to the roofprint used by the surrounding map. Estimated by eye: floor and sill heights, window sizes, exact bay spacing, cornice, belt courses, steps, porch depth, chimney ribs, carved panels, colors and lit rooms. Carved brick is reduced to plain panels without lettering. No clear photograph of the short ends was found. Their window groups follow an 1879 account of the design, three triplets south and one north, and are an estimate. The roof was compared with the MassGIS spring 2023 overhead photo. No photo was traced, measured or used as a texture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231665_902722",
+      "use": "Site, angle, outline and position of the four round bays. Record is ROLTA roofprint from 2011 30 cm orthoimagery, not archived and not a Google source.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT points within 70 m of -71.115472, 42.374361, octree depth 11, classes 1 to 6",
+      "use": "Eave, ridge and chimney heights, roof pitch, dormers, west gable and conical turret roofs.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 Aerial Imagery, spring 2023, 15 cm, published with no restrictions and a request to credit MassGIS. Overhead check at level 20 around -71.1155, 42.3744: red-orange hipped roof, four conical turrets, two light-capped chimneys, west gable between two small dormers, one long east dormer, one dormer on each end, no skylights or large equipment, freestanding from Emerson and Robinson halls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/70000732_text",
+      "terms": "reference-only",
+      "use": "National Register form. Address in Harvard Yard, 176 by 75 feet, three and one-half stories, brick with Longmeadow stone trim, red-orange tile, twin towers on both long sides, grouped windows, west arch and pediment, east pedimented door and long dormer."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Sever_Hall",
+      "terms": "reference-only",
+      "use": "Reported length 176 ft 4 in, width 74 ft 4 in, cornice about 50 ft and roof 30 ft higher, used to cross-check the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.thecrimson.com/article/1879/5/2/sever-hall-sever-hall-is-to",
+      "terms": "reference-only",
+      "use": "1879 account of the design. One triplet window on the north end and three on the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(Harvard_University)_-_west_facade.JPG",
+      "terms": "reference-only",
+      "use": "West window counts, arch, projecting bay, gable, dormers and brick courses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sever_Hall_(Harvard_University)_-_east_facade.JPG",
+      "terms": "reference-only",
+      "use": "East window counts, door, long dormer, turrets and copper downspouts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sever_Hall,_west_side_entrance.jpg",
+      "terms": "reference-only",
+      "use": "Porch recess, nested arches, steps and stone corbels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sever_Hall,_circa_1889.jpg",
+      "terms": "reference-only",
+      "use": "Window grouping in the end bays, including the narrow corner openings."
+    }
+  ]
+}

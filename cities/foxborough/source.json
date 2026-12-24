@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "foxborough",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar MA_CentralEastern_1_2021",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "68adfe80e074a89784592e424a49a12eb5a681cc5a8bcb26c46d3e8a08503828",
+    "survey.npz": "3f74f2ec7f072570799d95b2227661580b3cda508c541bc1b0c1bf10b3ba1e87"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 25021",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_25021_roads.zip": "744cbc9fd02e5b1b5d50a3120bfd919ad9303cc9ae96ab8b4b6b7dde65d4c43f"
+   }
+  }
+ }
+}

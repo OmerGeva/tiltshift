@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "san-francisco/beacon-grand-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Beacon Grand, formerly the Sir Francis Drake Hotel, 450 Powell Street. The outline comes from the DataSF footprint. Roof levels, setbacks, the octagonal bays and crown, tiled roof, masts, courtyard roof and plant are simplified from USGS laser returns, measured from a 30 m ground reference. Estimated by eye: floor pitch of 3.35 m, window sizes and spacing, storefronts, terra cotta ornament, lounge glazing, stair, roof duct routes, materials, colours and lit rooms. The star turns in photographs, so its fixed heading is a choice. Signs are blank and ornament is reduced to plain shapes. A NOAA overhead image from February 2025 was compared by eye. It leans away from nadir at this height, so it was not measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001835, mblr SF0295008 (filtered row 1834, pack san-francisco/3/1_2/32)",
+      "use": "Location, axes, outline, replacement mask and recorded height range.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, depths 0-10, 150 m square centred on -122.40826, 37.78899",
+      "use": "Street levels, roof heights, bay and crown outlines, light well, cooling plant, stair, masts and marquee position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "terms": "reference-only",
+      "use": "Imagery terms (CC0-1.0), 0.25 m resolution and capture dates 5-8 February 2025 for the overhead photograph."
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "NOAA NGS overhead photograph, February 2025. Checked the octagonal red tile roof, two round flue caps east of the ridge, slate-toned north bay roof, pale parapet ring, white low roof to the southeast, cooling plant on the Sutter Street wing and close neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Address and lot check: block 0295, lot 008, 432-462 Powell Street, active parcel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Beacon_Grand_Hotel",
+      "terms": "reference-only",
+      "use": "Identity, 1928 opening, Weeks and Day, 2022 renaming and reopening, lounge on the 21st floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Drake_Hotel,_San_Francisco,_view_of_the_top.jpg",
+      "terms": "reference-only",
+      "use": "Crown from the north: two gables, paired lancets, tile roof, star and masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Drake_Hotel,_San_Francisco_la_fa%C3%A7ade.jpg",
+      "terms": "reference-only",
+      "use": "South bay, glazed lookout, corner columns and terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_Beacon_Grand_Hotel,_San_Francisco_2023-07-13.jpg",
+      "terms": "reference-only",
+      "use": "East side in 2023: three gables, lounge glazing, stair, dark spandrels and cooling plant."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Drake_Hotel_from_Hotel_Cartwright_(Sutter_Street)_July_2022.JPG",
+      "terms": "reference-only",
+      "use": "Powell Street bay count, wing steps, open lounge corner and north bay."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Drake_Hotel_San_Francisco_01.jpg",
+      "terms": "reference-only",
+      "use": "Street base, awnings, tall public rooms and three-seven-three bay rhythm on Powell Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Drake_Hotel_San_Francisco_02.jpg",
+      "terms": "reference-only",
+      "use": "Entrance canopy and burgundy shopfronts downhill of it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Beacon_Grand_Hotel_-_main_entrance.jpg",
+      "terms": "reference-only",
+      "use": "Entrance canopy and doors in 2024."
+    }
+  ]
+}

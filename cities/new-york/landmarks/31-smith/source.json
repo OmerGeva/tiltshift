@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/31-smith",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the two-story corner store at 31 Smith Street, also addressed 155-161 Livingston Street. Footprint, flat roof (about 9.0 m), parapet (about 10.1 m), rear roof wall, raised east roof, stair bulkhead and cooling tower positions come from city and USGS survey data. Window and pier grouping (three bays on Smith Street, five on Livingston Street), cream terracotta, patterned belt, blue-green sill cornice and stepped parapet piers were counted and judged by eye from public photos. Estimates: bay widths, window sill and head heights, finial heights, storefront pane rhythm and door positions, awnings, colors and lit rooms. The ground floor follows the 2025 refit, seen in one partial photo, so its full layout is an estimate. Rooftop equipment follows survey data and the 2024 overhead photo. City permits record further rooftop work in 2024-2025 with no available overhead photo, so that newer equipment is not shown. The former corner blade sign, logos and lettering are left out. Ornament is reduced to simple original shapes.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthoimagery, viewed at the site; exact flight date not stated on the service. Checked pale ribbed main roof, warmer strip behind a braced low wall on the north side, two long pale units and darker raised roof at the east, equipment at the northeast, a dish near the south parapet, regular parapet piers on both streets and tight walls to 27 Smith Street and the taller east neighbor. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://res.cloudinary.com/marketsphere/image/upload/zisknxckhxn7wtqfseee.pdf",
+      "terms": "reference-only",
+      "use": "2021 leasing sheet. Corner location, ground floor ceiling and frontages. Photo used to count windows, piers and parapet finials and note terracotta, belt course and cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.downtownbrooklyn.com/listing/chick-fil-a/",
+      "terms": "reference-only",
+      "use": "2025 photo. Current pale stone sign band, dark window frames, blue-green cornice with brackets and glazing close to the corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.chick-fil-a.com/press-room/announcing-chick-fil-a-smith-and-livingston",
+      "terms": "reference-only",
+      "use": "Current restaurant occupant and July 2025 opening at this address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "DOB NOW permits for BIN 3000435. Confirms 2024-2025 facade and interior alteration and rooftop dunnage rather than demolition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW job filing B01108327. Confirms two existing and proposed stories."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 5319, BIN 3000435",
+      "use": "Footprint, placement, survey roof height and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001550001",
+      "use": "Current address, two-story count, construction year and store class.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, points within 30 m of -73.9875233, 40.690535",
+      "use": "Flat roof, parapet, rear roof wall, raised east roof, bulkhead and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 3000435, globalid ece45e87-6676-4cdb-90f0-9838afc3b78a",
+      "use": "Cooling tower position and plan size.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

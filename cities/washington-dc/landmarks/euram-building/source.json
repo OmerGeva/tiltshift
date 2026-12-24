@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "washington-dc/euram-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Euram Building, 21 Dupont Circle NW, designed by Hartman-Cox and completed in 1971. Survey data sets the outline, orientation, 27.5 m main roof and 35.6 m highest point. Assigning that highest return to the rooftop aerial is an interpretation. Estimated by eye: 3.2 m floor spacing, girder and window depths, brick pier widths, the inclined entrance walls, courtyard and roof opening, rear recesses, 31.0 m penthouse, rooftop equipment, colors and lighting. The model shows the building as seen in the March 2025 aerial photo. The roof terrace, canopies and glazing proposed in the 2025 zoning filing are left out because no evidence of completion was found. Sign lettering is omitted. Original geometry.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Ortho2025_WebMercator/MapServer",
+      "use": "Overhead photo, Open Data DC (OCTO), flown March 27, 2025. Building standing, five-sided roof, small tapered opening near the center, rear penthouse with an open equipment court and one fan unit, packaged unit on the west wing, hatch on the east wing. No terrace or canopy. Viewed only, not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Ortho2023_WebMercator/MapServer",
+      "use": "Overhead photo, Open Data DC (OCTO), 2023. Clearer light on the same roof layout and west wing equipment. Separate building across the rear alley. Viewed only, not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0",
+      "use": "Address check. Active address 21 Dupont Circle NW, MAR ID 241062, square 115 lot 82.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://dcpreservation.org/wp-content/uploads/2025/01/EuramBuilding-21DupontCircle-FullNomination-Jan242025.pdf",
+      "use": "Name, architect, 1971 date, eight floors, brick piers, paired concrete girders with crossbeam ends, bridging second, seventh and eighth floors, single windows on floors three to six, recessed ground floor, courtyard with two cylindrical elevator towers, rear recesses and corner window strip. Figures and photos viewed for understanding only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://app.dcoz.dc.gov/Exhibits/2010/ZC/tmp1401/Exhibit8.pdf",
+      "use": "July 2025 zoning submission. Distinguishes the existing building from a proposed terrace, canopies and new glazing. No plan geometry or dimensions used.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 17751",
+      "use": "Roof outline, orientation, position and replacement of generated building washington-dc/3/-3_4/174. Corners averaged across the building's axis.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 17751",
+      "use": "Main roof from median 27.47 m. Aerial tip from maximum 35.62 m. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "id": "san-francisco/spear-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Spear Tower. DataSF footprint and mask. Estimated height reference 172 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Spear Tower, the taller tower of One Market Plaza. Original stylized reconstruction. Measured: DataSF footprint and mask. USGS laser returns, relative to a local ground median of 3.25 m, give the 172.4 m roof edge, 3.81 m floor spacing, spandrel levels, six by four column bays, the 3 m roof ledge, the chamfered 7 m deep cooling tower well, both cooling tower enclosures, the 176.9 m penthouse roof and thin mast returns up to about 184 m. The laser roof sits about 1.6 m southwest of the DataSF outline, so roof features are centred on the outline. Estimated: column and spandrel widths, glass depth, mullions, lobby, penthouse curb and roof units, mast thickness and selection, colors and occupied rooms. The overhead photo was compared by eye only. No pixels were measured or traced.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1893.28, 1920.34 m, radius 78 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 75 m half-width square centred on -122.39450965, 37.79330156",
+      "use": "Roof edge, floor spacing, spandrel levels, column bays, roof well, cooling towers, penthouse and mast heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
-      "use": "Skyline identification and height comparison for Spear Tower."
+      "use": "Skyline identification and published 172 m height comparison for Spear Tower."
     },
     {
       "kind": "data",
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo check. NOAA National Geodetic Survey 0.25 m orthophoto mosaic, captured 5-8 February 2025, CC0-1.0. Observed a pale roof ledge around a tan recessed deck with chamfered corners, a dark cooling tower well with four fans at the northwest end, a central penthouse with a roof hatch, four bays on the southeast face, and the podium joining the southeast and northeast sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "File index of the same NOAA orthophoto, opened for the overhead comparison."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/08/number-21-spear-tower-at-one-market-plaza-soma-san-francisco.html",
+      "use": "Checked 43 stories, off-white frame with black windows, six bays on the long face and four on the short face, and the taller louvered row below the fascia."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Market_Plaza_aerial_(2010).jpg",
+      "use": "Checked the deep white fascia, broad columns over thin spandrels, and rooftop massing from the bay side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Steuart_Tower_and_Spear_Tower.jpg",
+      "use": "Checked frame depth, dark glazing and the relation of the tower to the podium."
     }
   ]
 }

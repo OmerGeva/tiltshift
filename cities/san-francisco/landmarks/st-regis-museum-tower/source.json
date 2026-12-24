@@ -3,14 +3,14 @@
   "id": "san-francisco/st-regis-museum-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "St Regis Museum Tower. DataSF footprint and mask. Estimated height reference 148 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "St Regis Museum Tower with the Williams Building and museum base on the same footprint. DataSF footprint and mask. USGS 2023 lidar gives the shaft plan, 3.07 m floor and 2.46 m bay pitch, folded corners from about 74 m, glazed notches, parapets at 129-135 m, penthouse at 140 m, crown at 143.4-146.3 m, balconies, Williams Building roof at 34 m and low roofs. The published 148 m height is a comparison only. Original stylized reconstruction. Window proportions, colors, lighting, equipment sizes, planting, street-level openings and Williams Building bays are estimated. Logos, lettering and museum artwork are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 759 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/69",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, low outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1287.26, 1142.94 m, radius 87 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 48 m of the model origin on its local axes",
+      "use": "Wall planes, folds, notches, floor and bay pitch, balconies, parapet, crown and lower roof heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS NAIP Plus (NAIP and HRO imagery), exported 160 m square centered on the site and viewed 2026-12-24. Tile m_3712213_se_10_060_20220518, captured 2022-05-18 at 0.6 m. Observed two cut corners on the shaft, a rectangular screened equipment well, a planted low terrace opposite Mission Street, a separate Williams Building roof with a pale shelter, and a white hall roof on Third Street. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_St._Regis_San_Francisco_2021.jpg",
+      "use": "Precast grid, wider upper windows, balcony stack, glass crown and Williams Building cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:AngeschraegtesHochhausSF.JPG",
+      "use": "Folded corner, pale frame lines and paired upper windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_St._Regis_San_Francisco_from_Yerba_Buena_Gardens.jpg",
+      "use": "Glazed notch, stepped crown and sloped parapets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Regis_Museum_Tower,_Yerba_Buena_Gardens_in_San_Francisco_(16785051439).jpg",
+      "use": "Facade proportions and blank side wall of the Williams Building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_the_African_Diaspora_MOAD.jpg",
+      "use": "Limestone museum front, glazed opening and orange canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.clarkpacific.com/?p=12389",
+      "use": "Two-color woven precast cladding with punched windows."
     }
   ]
 }

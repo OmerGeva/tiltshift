@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/23-leonard",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1876-77 store and loft at 23 Leonard Street. Measured from permitted data: footprint corners simplified to one rectangle (7.06 x 25.5 m, drawn 0.08 m wider to close the east joint), frontage bearing, main roof near 21 m, 24.4 m front rooftop enclosure and the sloped west enclosure. Three bays, the lofts' arched windows, stone courses, paneled brick cornice and storefront arrangement are confirmed from references. Floor spacing, opening sizes, ornament depth, colors, west storefront bay, rear windows, skylight sizes and positions, roof guard, planters, equipment and occupied rooms are visual estimates. The footprint is shifted about 0.5 m south by eye so its party walls and street line meet the generated neighbors on the map. Signs are omitted. No front fire escape is drawn, since none is visible on No. 23 in the references.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 835740, BIN 1002007",
+      "use": "Plan, frontage bearing, 70.07 ft roof height and 1877 construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001790047, 23 Leonard Street",
+      "use": "Address, six floors and store with five residences.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 45 m around -74.0075727, 40.7187186, all nodes through depth 9",
+      "use": "Main roof at 21 m above street, front rooftop enclosure at 24.4 m, lower west enclosure and neighboring roofs.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf#page=260",
+      "use": "NYC Landmarks Preservation Commission, Tribeca West report pp. 253-254. Address, 1876-77 date, John G. Prague, six stories, neo-Grec brick front, iron piers, metal shop cornice, stone courses and western brick rooftop enclosure."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=-8238528.843,4970897.298,-8238441.772,4970984.369&bboxSR=3857&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2024. Brown roof deck, two skylights toward the east side, gray membrane and pale strip at the rear, gray-topped front enclosure, west-side equipment, abutting taller row to the east. Observed by eye, not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer/export?bbox=-8238528.843,4970897.298,-8238441.772,4970984.369&bboxSR=3857&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, NYS ITS Geospatial Services, 2018. Confirms the same skylights, enclosure, roof zones and diagonal rear roof unit in better light."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://thumbs.cityrealty.com/assets/smart/1280x/webp/9/99/995cd4884c8f917598ff783079ae06362bb5a9a2/25-leonard-street-00.jpg",
+      "use": "Facade of the matching No. 25 with the east bay of No. 23. Salmon brick, three bays, segmental arches, pale shoulders and courses, shutter pins, paneled cornice with dentils."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/wp-content/uploads/2018/11/DanceBody-Tribeca-768x1152.jpg",
+      "use": "No. 23 storefront in 2018. Black iron piers, paired wood doors, raised diamond-plate platform, railing and planter."
+    }
+  ]
+}

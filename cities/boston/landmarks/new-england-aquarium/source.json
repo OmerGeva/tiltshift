@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/new-england-aquarium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original massing of the whole New England Aquarium: the 1969 concrete hall, the 1998 stainless steel west wing with its entry pavilion, and the attached marine mammal center. The assigned survey record is only the entry pavilion, which joins the other two records. The survey catalog calls it 248 Atlantic Av; the aquarium's visitor address is 1 Central Wharf. Plan corners come from the city 3D model. Roof heights were fitted to 2021 USGS lidar and are measured from the west plaza, because the older 2011 city roof planes sit about 1 to 2 m higher and predate the present canopy. The Simons Theatre, floating docks and gangways are separate and left alone. Estimated by eye: window sizes and positions, facade recess depths, panel joints, columns, wall rake, flagpole height above the penthouse (9.5 m), the north air handler installed after the lidar, colors and lighting. Signs, banners and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-OR8SL-FZD1E-JFBD2, BOS-XLGS5-FJIPC-3GKNP, BOS-SPIQJ-O273I-XPYRV (sheet BOS_I_4, June 2026)",
+      "use": "Site, plan outlines and roof-plane corners of the entry pavilion, main hall with west wing, and marine mammal center.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT returns to octree depth 11 within the three building outlines",
+      "use": "Heights above the west plaza for every roof plane, penthouse, lantern, canopy, tent and larger rooftop unit.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS spring 2023 overhead aerial, 15 cm, viewed at level 20. Checked: lantern on the entry plate, trussed glass strip beside the low gallery, folded steel roof crossing the hall, two penthouses, fan banks, round exhaust fans, framed plant and skylight, large air handler on the north edge, marine mammal canopy and white tent, separate theatre to the southwest. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://schwartzsilver.com/projects/new-england-aquarium",
+      "terms": "reference-only",
+      "use": "Architect of the west wing. Visual study of the steel planes, raking columns, glazed lantern, cafe windows, canopy and night lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/New_England_Aquarium",
+      "terms": "reference-only",
+      "use": "Identity, Central Wharf location, 1969 hall, 1998 west wing, 2009 marine mammal center and separate 2001 theatre."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sosbrutalism.org/cms/16817872",
+      "terms": "reference-only",
+      "use": "Exposed concrete exterior, narrow openings and stainless fish-scale cladding."
+    },
+    {
+      "kind": "reference",
+      "url": "https://azahner.com/?p=65890",
+      "terms": "reference-only",
+      "use": "Stainless steel fish-scale panel finish on the west wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:New_England_Aquarium_exterior",
+      "terms": "reference-only",
+      "use": "Visual study of the north, west and harbor facades, hooded recesses, upper window ribbon, flagpole and marine mammal canopy."
+    }
+  ]
+}

@@ -3,14 +3,14 @@
   "id": "boston/200-clarendon",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original glass volume with recesses and a north-facing reflective plane.",
+  "checked": "2026-12-24",
+  "description": "Original glass volume with recesses and a north-facing reflective plane. Measured: tower and low wing outlines, the 240.71 m glass top, the 30.6 m wing roof, seven scoop skylights and the wing's plant enclosure from Bos3D; the centers of eight roof fans, three mast positions and tops, small roof housings, the parked window-washing rig and the 3.8 m plaza canopy from April 2021 USGS returns, with about 3.0 m NAVD88 as local ground. The canopy replaces a generated block whose 15.2 m height was assumed from its footprint. Estimated: fan housings and blades, mast sections and antenna panels, roof track and walkway, planted or panel strips and six small fans on the wing roof, the canopy's glazed enclosure and five skylight shapes, the 9 m lobby band, the louver opening's size, 4 m floor lines and the 3.05 m mullion rhythm. The rig is shown where it stood in the survey. Overhead comparison used MassGIS 2019, 2021 and 2023 imagery; the leaning tower hides the canopy in 2023, so its presence after April 2021 is unconfirmed.",
   "sources": [
     {
       "kind": "data",
       "dataset": "bos-3d",
       "record": "BOS-P65JM-OO4A1-HYDGP",
-      "use": "Tower placement, facade envelope and roof height.",
+      "use": "Tower placement, facade envelope, roof height, low wing outline and roof, skylights and plant enclosure.",
       "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
       "terms": "PDDL-1.0",
       "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
@@ -26,6 +26,60 @@
       "url": "https://en.wikipedia.org/wiki/John_Hancock_Tower",
       "terms": "reference-only",
       "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Pale roof, eight large fans in one row beside the southwest face, perimeter track, parked rig, skylights and six small fans on the low wing. Viewed only, no pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2021. Cross-check of the same roof layout in the year of the laser survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/USGS_Orthos_2019/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by USGS and MassGIS, spring 2019. A long, low, dark glass structure stands on the plaza parallel to the northeast face."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Hancock_Tower_from_Charles_River_Dam.jpg",
+      "terms": "reference-only",
+      "use": "The northeast face has no louver opening near the top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Hancock_Tower_from_Clarendon_Street,_April_2021.jpg",
+      "terms": "reference-only",
+      "use": "Uninterrupted northeast face, dark notch and pale antenna panels on the masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Prudential_Skywalk_-_John_Hancock_Tower_(ENE).jpg",
+      "terms": "reference-only",
+      "use": "The southwest face carries one wide, dark louver opening near the top. Masts and rig on the skyline."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, octree depth 13, 70 m around the site, returns of 2021-04-23",
+      "use": "Roof fan centers, mast tops, roof housings, rig position and the plaza canopy's outline and height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 235021_899967",
+      "use": "Identify the plaza canopy's generated block and mask it.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
     }
   ]
 }

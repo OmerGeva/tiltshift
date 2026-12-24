@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "chicago-lakefront",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_IL_4County_Cook_2017_LAS_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "20ac4f4318a60f46c348ae3be2222edbb1b387da536a582aae7a2bcd08691850",
+    "survey.npz": "367b5f4c857398b2e3d0d0aba4f44cc86769a36ed21cb6735c06490c97052c94"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 17031",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_17031_roads.zip": "975808fbc86037f85767345fd8efb301333a4996e68446c63209f791a65f68e2"
+   }
+  }
+ }
+}

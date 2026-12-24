@@ -3,14 +3,14 @@
   "id": "san-francisco/fairmont-san-francisco",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Fairmont San Francisco. DataSF footprint and mask. Estimated height reference 55 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Fairmont San Francisco: the 1907 hotel, its light court and roof additions, the terrace with roof garden and corner pavilion, and the 1960s tower, which together fill the block. Measured from USGS lidar relative to the map ground at the anchor (about 81.5 m elevation): cornice lines and top (37.6 m), main roof (35.3 m), granite ledge (15.7 m), light court and three domes, seventh floor (38.7 m), penthouses (44 to 48 m), roof plant positions, portico terrace, canopy, garden terrace (7 m), pavilion, main garden trees, planter, stepped deck and sunken well, the two clipped trees, shrub masses, hedge and corner awning on Mason Street, tower slab (81 m), lift core (87 m) and rooftop drum. DataSF footprints give the outline and the replacement mask, which covers all three survey buildings on the block. Estimated: 1.2 m cornice overhang, storey spacing between surveyed levels, window sizes, bay counts away from Mason Street, tower window grid and glazed lift width, terrace street openings, planting beds, pool size and position, roof slopes, lawn edges, awning profile, flags, colors and occupied rooms. Bay rhythm, columns, arches, balconies and materials follow the listed references by eye. Flags are plain colors and signs carry no lettering. Overhead check: the USGS NAIP Plus photo from 2022-05-18 was compared with a straight-down render. No image was traced, measured or used as a texture.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 209 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/0_3/139",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "sf16_bldgid 201006.0000210, 201006.0000776 and 201006.0003060 (parcel SF0244001). Includes filtered row 209, pack san-francisco/3/0_3/139",
+      "use": "Location, orientation, outlines of the hotel, terrace and tower, and the replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 501.59, 1822.30 m, radius 112 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 260 m square centred on -122.41030653, 37.79241825",
+      "use": "Wall, cornice, court, roof, terrace and tower extents and heights, from local return grids and percentiles. Also positions and heights of forecourt planting and the corner awning.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/Fairmont_San_Francisco",
-      "use": "Identity and architectural context of Fairmont San Francisco."
+      "use": "Identity, opening dates and the 99 m tower height as a check on the survey."
     },
     {
       "kind": "data",
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4116,37.7914,-122.4088,37.7934&bboxSR=4326&imageSR=3857&size=1120,1012&format=png&f=image",
+      "use": "Overhead photo. USGS National Map, USDA NAIP, captured 2022-05-18. Shows the ring around the light court with three pale domes in a row, a round and a rectangular green roof at the southeast, rooftop plant to the north, the quartered garden with a round blue pool, the white corner pavilion, and the tower joined at the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/02000373.pdf",
+      "use": "National Register description. Granite base with arched windows, terra cotta body, giant order on floors three to six, five zones on Mason and Powell streets, recessed centers on the side streets, paired columns over the portico, enclosed east balconies, seventh floor and penthouse, court domes, roof garden and 29-story tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel,_San_Francisco.jpg",
+      "use": "Mason and California street bays, cornice crest, pediments, pilasters and colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Hotel_Fairmont_--_2022_--_2943.jpg",
+      "use": "Portico piers, arch, balustrade, columns, canopy and row of flags."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fairmont_Hotel_tower,_San_Francisco.jpg",
+      "use": "Sacramento Street arcade, the blank tower end with one file of windows and a high balcony, and the gridded north face."
     }
   ]
 }

@@ -11,6 +11,9 @@ import {binaries,compile,compiler,record} from '../../scripts/wasm.mjs';
 const {unpackTile}=await source('src/wire.ts');
 const {shareCorners}=await source('src/mesh.ts');
 const cities=readdirSync('tiles').filter(c=>c!=='earth'&&existsSync(`tiles/${c}/city.json`));
+// Fault injection and worker tests need a city with pavement tiles.
+const fixture=cities.find(id=>existsSync(`tiles/${id}/paint`));
+assert.ok(fixture);
 /** The largest tile of a level, then more spread over the sizes. */
 function sample(id,level,n) {
   const dir=`tiles/${id}/${level}/`;
@@ -21,11 +24,11 @@ function sample(id,level,n) {
 test('real files of every city are identical in both decoders',async()=>{
   const kernel=await Kernel.load(binary);
   for(const id of cities) {
-    const {terrain,ways,masks,models}=city(id);
+    const {terrain,ways,masks,models,levels}=city(id);
     kernel.city(terrain,ways);
     sameOverview(kernel,bytes(`tiles/${id}/overview.bka`));
     for(const {file,position} of models)sameModel(kernel,bytes(`tiles/${id}/${file}`),position,terrain);
-    for(const level of ['0','1','2','3','paint'])for(const [file,data] of sample(id,level,6)) {
+    for(const level of levels)for(const [file,data] of sample(id,level,6)) {
       try {same(kernel,data,masks(level,file),terrain,ways);}
       catch(e) {e.message=`${id}/${level}/${file} ${e.message}`;throw e;}
     }
@@ -71,14 +74,14 @@ function damage(base,k,r) {
 }
 test('damaged files are rejected exactly when TypeScript rejects them',async()=>{
   const kernel=await Kernel.load(binary),r=rng(7),rounds=+(process.env.FUZZ||1200)/100;
-  const {terrain,ways,models}=city(cities[0]);
+  const {terrain,ways,models}=city(fixture);
   kernel.city(terrain,ways);
-  const tiles=['0','2','3','paint'].flatMap(level=>sample(cities[0],level,12).map(([,data])=>data)).filter(d=>d.byteLength<60000);
+  const tiles=['0','2','3','paint'].flatMap(level=>sample(fixture,level,12).map(([,data])=>data)).filter(d=>d.byteLength<60000);
   let rejected=0,declined=0,total=0;
   const decline=()=>declined++,tally=mesh=>{total++;if(!mesh)rejected++;};
   for(const data of tiles)for(const base of [data,unpackTile(data)])for(let k=0;k<rounds;k++)
     tally(same(kernel,damage(base,k,r),[],terrain,ways,decline));
-  const small=models.map(m=>({...m,data:bytes(`tiles/${cities[0]}/${m.file}`)})).sort((a,b)=>a.data.byteLength-b.data.byteLength)[0];
+  const small=models.map(m=>({...m,data:bytes(`tiles/${fixture}/${m.file}`)})).sort((a,b)=>a.data.byteLength-b.data.byteLength)[0];
   for(let k=0;k<10*rounds;k++) {
     tally(sameModel(kernel,damage(small.data,k,r),small.position,terrain,decline));
     const {data,position}=randomModel(k);
@@ -89,9 +92,9 @@ test('damaged files are rejected exactly when TypeScript rejects them',async()=>
 });
 
 test('a trap or a large tile leaves a fresh instance behind',async()=>{
-  const kernel=await Kernel.load(binary),{terrain,ways}=city(cities[0]);
+  const kernel=await Kernel.load(binary),{terrain,ways}=city(fixture);
   kernel.city(terrain,ways);
-  const [[,data]]=sample(cities[0],'3',1),want=typescript(data,[],terrain,ways);
+  const [[,data]]=sample(fixture,'3',1),want=typescript(data,[],terrain,ways);
   const first=kernel.exports;
   kernel.exports={...first,decode(){throw new WebAssembly.RuntimeError('unreachable');}};
   assert.equal(kernel.tile(data),undefined);
@@ -105,9 +108,9 @@ test('a trap or a large tile leaves a fresh instance behind',async()=>{
 });
 
 test('a run of traps only leaves the next files to TypeScript',async()=>{
-  const kernel=await Kernel.load(binary),{terrain,ways}=city(cities[0]);
+  const kernel=await Kernel.load(binary),{terrain,ways}=city(fixture);
   kernel.city(terrain,ways);
-  const [[,data]]=sample(cities[0],'3',1),want=typescript(data,[],terrain,ways);
+  const [[,data]]=sample(fixture,'3',1),want=typescript(data,[],terrain,ways);
   const trap=()=>{kernel.exports={...kernel.exports??kernel.open(),decode(){throw new WebAssembly.RuntimeError('unreachable');}};};
   for(let i=0;i<4;i++){trap();assert.equal(kernel.tile(data),undefined);}
   let left=0;
@@ -122,9 +125,9 @@ test('a run of traps only leaves the next files to TypeScript',async()=>{
 });
 
 test('a mask with a layer from a newer city is left to TypeScript',async()=>{
-  const kernel=await Kernel.load(binary),{terrain,ways}=city(cities[0]);
+  const kernel=await Kernel.load(binary),{terrain,ways}=city(fixture);
   kernel.city(terrain,ways);
-  const [[file,data]]=sample(cities[0],'3',1),[,i,j]=/(-?\d+)_(-?\d+)/.exec(file).map(v=>512*v);
+  const [[file,data]]=sample(fixture,'3',1),[,i,j]=/(-?\d+)_(-?\d+)/.exec(file).map(v=>512*v);
   const ring=[[i,j],[i+512,j],[i+512,j+512],[i,j+512]];
   assert.ok(same(kernel,data,[{ring,layers:['building']}],terrain,ways));
   for(const layer of ['later','constructor'])assert.equal(kernel.tile(data,[{ring,layers:['building',layer]}]),undefined);
@@ -150,12 +153,12 @@ async function worker(globals,code,[setup,first,...rest],settled) {
   return replies;
 }
 test('the worker draws the same map with, without and before the module',async()=>{
-  const {terrain,ways,masks,models}=city(cities[0]);
+  const {terrain,ways,masks,models}=city(fixture);
   const jobs=['0','2','3','paint'].map((level,i)=>{
-    const [[file,data]]=sample(cities[0],level,1);
+    const [[file,data]]=sample(fixture,level,1);
     return {id:i+1,data,masks:masks(level,file),want:typescript(data,masks(level,file),terrain,ways)};
   });
-  const {file,position}=models[0],model=bytes(`tiles/${cities[0]}/${file}`),overview=bytes(`tiles/${cities[0]}/overview.bka`);
+  const {file,position}=models[0],model=bytes(`tiles/${fixture}/${file}`),overview=bytes(`tiles/${fixture}/overview.bka`);
   jobs.push({id:5,data:model,position,want:decodeModel(model,position,terrain)});
   jobs.push({id:6,data:overview,overview:true,want:decodeOverview(overview)});
   for(const job of jobs.slice(-2)){

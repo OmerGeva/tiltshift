@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/509-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 509 Fifth Avenue, a 12-story 1917 office building by Herman Lee Meader. Outline, bearing and 49.9 m cornice line come from the city footprint. The upper floors stop 9.5 m short of the rear lot line. This depth is inferred from the PLUTO floor area with one full-lot floor, and overhead photos agree that the high roof ends early. Storey heights, bay widths, facade depth, colors, the 9.6 m rear wing, rear windows, bulkheads (52.3 m top), roof plant and room lights are estimates. The roof is in deep shadow in the 2022 and 2024 orthophotos, so small equipment is illustrative. Street photos date from 2011 and 2018, and the current shopfront could not be confirmed. Tenant names and the temporary 2026 sidewalk shed are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead. Roof shaded by 505 Fifth. Visual check that the high roof stops before the rear lot line, with a pale bulkhead behind the street end and party walls on both long sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2022 overhead. Visual check of two rooftop bulkheads, the lower rear and no visible water tank."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:509_Fifth_Avenue.jpg",
+      "terms": "reference-only",
+      "use": "2011 street view. Floor and bay count, red stone base with three arches, iron window group, cream shaft, blank south wall and shop canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:509_Fifth_Avenue_top.jpg",
+      "terms": "reference-only",
+      "use": "2011 view of the top. Outer, triple and outer bays, engaged columns, corbels, balcony line and bracketed cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:43rd_St_5th_Av_td_(2018-05-18)_01_-_511_5th_Avenue.jpg",
+      "terms": "reference-only",
+      "use": "2018 view. Upper facade unchanged and lower than the adjoining 511 Fifth Avenue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Herman_Lee_Meader",
+      "terms": "reference-only",
+      "use": "Architect and 1917 date."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filings for BIN 1035354 through October 2026. Still 12 stories, interior work and a temporary sidewalk shed, with no full demolition filing."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035354, DOITT 239895",
+      "use": "Site, bearing, 37.13 by 10.90 m outline and 163.69 ft (49.9 m) roof height. Neighbor outlines (BIN 1035344, 1035353) checked for the party walls.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012777501",
+      "use": "509 5 Avenue address, 12 floors, 1917 date, office condominium class and 39,990 sq ft floor area used to infer the upper floor depth.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

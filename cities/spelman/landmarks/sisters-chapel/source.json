@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "spelman/sisters-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Sisters Chapel at Spelman College, dedicated in 1927 and in use for the August 2026 convocation. Measured from USGS lidar: centre, ridge bearing, outer roof edges, eave and ridge heights, a small roof vent, surrounding grade and the extent of the sunken rear court. Estimated: roof overhang, wall planes, column diameter and spacing, entablature and base profiles, opening sizes, portico floor height (from a few returns near 0.6 m), front step count, door arrangement, handrails, lighting and colors. Tree canopy hides the ground directly in front, so the steps have no survey check. The six-column Tuscan front, five tall windows on each side, blind end bays and white basement come from references read for facts only. Roof material is unconfirmed. The overhead photo confirms its gray-green color. Occupied windows are interpretive. The rear court floor lies 2.6 m below the lawn in the survey, but the coarse map terrain is level there, so its measured outline, wall and stair are drawn at grade and the basement doors are omitted. No generated building existed here to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018 EPT nodes 10-674-170-510, 10-674-171-510, 10-675-170-510, 10-675-171-510 and their parents, with tiles/spelman/survey.npz. Pack-local bounds x 50 to 140, y -190 to -95 m. Chapel centre x 91.08, y -161.64",
+      "use": "Two roof planes fitted to 1,175 and 993 building-class returns, 27 and 34 mm RMS. Ridge bearing 27.78 degrees counterclockwise from east. Roof edges 47.2 by 25.2 m, eave 338.02 m, ridge 343.39 m, adjacent lawn about 326.2 m, giving 11.8 and 17.2 m above grade. Rear court near 323.55 m, between local x -27.7 and -22 and y -8 and 5. The 2 m survey grid independently gives median 17.1 m within 1.5 m of the ridge.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP m_3308421_ne_16_060_20231008, captured 2023-10-08, 0.6 m. Uninterrupted gray-green gable, one small pale vent on the southeast slope, entrance walk at the east-northeast end, rear court and Read Hall to the south. No dimensions taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://femrhet2023.cfshrc.org/wp-content/uploads/2023/09/campus-map.pdf",
+      "terms": "reference-only",
+      "use": "Spelman campus map. Identifies building 17 as Sisters Chapel between Reynolds Cottage and Read Hall, with the open columned portico at the end facing the campus drive."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sbcharch.com/project/sisters-chapel/",
+      "terms": "reference-only",
+      "use": "Renovation architect. Neel Reid design, brick pilasters, five opalescent arched windows, blind bays, triglyph frieze, plain columns, fan lunettes, hanging lantern, rear basement doors and exterior stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/1b062e51-9356-4645-a747-d87a5d6e6237/",
+      "terms": "reference-only",
+      "use": "National Register text describing a monumental Tuscan temple front by Neel Reid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nmaahc.si.edu/object/nmaahc_2013.239.20.4",
+      "terms": "reference-only",
+      "use": "Catalog text, read through a search summary, noting six front pillars and a peaked roof. The artwork was not viewed or used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.spelman.edu/news/2026/08/spelman-college-opens-academic-year-with-faculty-honors-at-opening-convocation.html",
+      "terms": "reference-only",
+      "use": "Current status. Opening Convocation held in the chapel in August 2026."
+    }
+  ]
+}

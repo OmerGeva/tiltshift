@@ -3,14 +3,14 @@
   "id": "new-york/the-brooklyner",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The local roof survey separates the central tower from much lower flanks. Individual colored panels, lobby bays and roof plant are an original interpretation.",
+  "checked": "2026-12-24",
+  "description": "The slab, street terrace, stepped ends, low rear roof, rear core and three upper roof levels follow the city's surveyed roof planes, shifted 0.9 m north to sit on the current footprint. Both detail levels share these forms and the 159.67 m top. Estimated by eye from photos: 44 equal storeys above the terrace, the panel rhythm and colours, corner glazing, small south windows, the tank's size and height, roof planting and equipment. The north end is drawn without small windows because no clear photo of its full face was found. The low rear walls and shopfront divisions are simplified. Occupied rooms are invented. All lettering is omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 799214, BIN 3397012, nyc-buildings-009.csv line 1458",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 159.72 m.",
+      "use": "Position, bearing, footprint limits and replacement centroid. Survey roof height 159.72 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 799214, 11 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 799214, BIN 3397012, 11 matched roof planes",
+      "use": "Outlines and heights of the terrace at 20.61 m, end steps to 26.11 m, rear roof at 12.17 m, main roof at 148.3 m, upper levels at 151.41 and 154.42 m, and core at 159.67 m.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -43,7 +43,37 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 aerial photo, NYC OTI. Exact capture day not stated. Checked the coped parapet, north sun deck with planting and loungers, equipment along the edges and south end, round tank on the west platform, square core at the rear and the separate buildings to the north, south and east. Observations only, with no pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BrooklynerFront.jpg",
+      "terms": "reference-only",
+      "use": "West front: staggered red and tan panels, dark cooling grilles, pale floor lines, two tall podium floors, terrace railing and stepped north end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BrooklynerAngled.jpg",
+      "terms": "reference-only",
+      "use": "View from the southwest: stepped roofline, round tank, glazed corners and window sizes on the south end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BrooklynerRear.jpg",
+      "terms": "reference-only",
+      "use": "East side: projecting bare concrete core with a single window column between two panelled wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BrooklynerSide.jpg",
+      "terms": "reference-only",
+      "use": "South end: paired upper windows above four columns of small square windows, with glazed corners."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/brooklyner-111-lawrence-street/review/46951",
+      "terms": "reference-only",
+      "use": "Light concrete ends, corner windows, street bay rising to the tank enclosure, and colours that lighten with height."
     }
   ]
 }

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/butler-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Butler Library, 535 West 114th Street, on Columbia's Morningside Heights campus. Measured: position, bearing, the 80.1 by 50.7 m outline, and roof levels of 23.62 to 24.07 m (wings, modeled at one 23.85 m level), 26.9 m (south corner blocks), 28.28 m (front attic), 29.09 m (south range), 33.32 m (main roof) and 38.34 m (penthouse). Heights use the survey's street-level datum. Estimated by eye: belt, column, window and cornice heights, bay widths, the south and side bay rhythm, terrace size and height, and all smaller rooftop plant, which postdates the 2014 roof survey. The south elevation follows a 1934 photograph because no recent permitted view of it was found. The map ground is almost level here, so the real rise of about 3 m from 114th Street to the campus terrace is reduced to a 1.2 m stepped terrace. Inscriptions, crests and lettering are omitted. Room lights are invented.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1082165, DOITT 913176 (Butler Library)",
+      "use": "Site identity, position, bearing, plan outline and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 913176, DA13, 9 roof planes",
+      "use": "Roof tier outlines and heights: wings, south range, front attic, main block and L-shaped penthouse.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1018860001",
+      "use": "Confirm the campus tax lot and owner.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC Office of Technology and Innovation orthophoto, 2024 (exact day not stated). Overhead check: green copper rim around the main roof, sloped copper strip and dark louver row along 114th Street, lower corner blocks, central penthouse cluster, flanking plant units, dark service loop, a small skylight near the northeast corner and the front terrace. No link to adjacent buildings. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_Butler_Library_from_east.jpg",
+      "terms": "reference-only",
+      "use": "Fourteen Ionic columns, fifteen bays, attic windows, arched brick wing bays, copper cresting and base windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Butler_Library_(Columbia_University).jpg",
+      "terms": "reference-only",
+      "use": "Front proportions, stepped upper tiers and the relation to neighboring halls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_Butler_Library_entrance_wide.jpg",
+      "terms": "reference-only",
+      "use": "Door surround, hood and paired bronze lanterns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://exhibitions.library.columbia.edu/exhibits/show/butler75/item/524",
+      "terms": "reference-only",
+      "use": "1934 view from the southwest: brick side bays of three windows, stone pilasters, narrow 114th Street bays, corner pavilions and marquees."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Butler_Library",
+      "terms": "reference-only",
+      "use": "Address, architect, 1931 to 1934 construction, column count and materials."
+    }
+  ]
+}

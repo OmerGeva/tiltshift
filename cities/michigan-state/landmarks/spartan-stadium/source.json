@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "michigan-state/spartan-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Spartan Stadium at 1 Spartan Way, as standing in December 2026. Measured from the 2017 lidar: field position and depth, bowl, both upper decks, the west tower, south wing, end buildings, gate canopies, three board housings and two light masts. Heights in the recipe start at the field, 254.4 m, so the lidar height above local grade plus the grade difference gives each roof. Estimated: facade bays, floor levels, underside frames, portals, aisles, light racks, masts' lamp banks, railings and room lights. The field uses regulation dimensions. The new 2025 screens are placed within the surveyed 2017 housings, so their exact outer frames are uncertain. An emblem on the south board, about 2 m higher than the modeled header, and all lettering and logos are left out. East side modernization is planned and is not shown. The drawn terrain is a 32 m grid that rises up to .9 m above the surveyed grass, so the field surface is lifted 1.2 m. The close-up mesh is about 18.4 kB, over the 17 kB guide, because the open bowl shows two seating tiers, sixteen or more radial sections and four different fronts. The USGS orthophoto was a visual check of roofs and layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MI_31Co_Ingham_2017_LAS_2019 (ept.json) · tiles/michigan-state/survey.npz height rows 330-480, columns 190-340 · local bounds x -598..-389, y -328..-78 m",
+      "use": "Placement and dimensions. Field centre x -481, y -203 at 254.4 m elevation. Heights above local grade: west tower roof 47.2 m and central bay 49.5 m (49.8 m maximum), south wing 23 m, east upper deck back row about 32 m, west upper deck about 26 m, south rim 17.4 m, north screen about 15 m, south board 34.3-37.3 m, north boards 26.5 m, northeast and southeast light masts 47 m. Edges read at 2 m spacing. The ground grid supplied the sunken field, 3.2 m below the west plaza.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_31Co_Ingham_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS The National Map orthoimagery, viewed straight down over the site. USDA NAIP frame m_4208421_nw_16_060_20220816, captured 16 August 2022. Checked the tower roof with its projecting centre, the shorter south wing, twin sideline decks, open bowl corners, split north buildings, curved gate canopies, board positions and neighboring streets. No pixel measurement or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Spartan_Stadium_(East_Lansing,_Michigan)",
+      "terms": "reference-only",
+      "use": "Identity, address, 1957 upper decks, 2005 west expansion, natural grass and permanent lights from 2017."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Spartan_Stadium_(East_Lansing,_Michigan)",
+      "terms": "reference-only",
+      "use": "Photos from 2005 to 2016. Checked the brick and limestone west front, open concourse bays, glazed upper levels, silver benches, green chair sections, concrete frames, north sandstone buildings, metal rim screen and board supports."
+    },
+    {
+      "kind": "reference",
+      "url": "https://snadisplays.com/projects/michigan-state-university-spartan-stadium/",
+      "terms": "reference-only",
+      "use": "The 2025 screens: about 47 by 132 ft at the south, 31.5 by 52.5 ft at each north corner and a north ribbon about 10 ft tall. Read through a search summary."
+    },
+    {
+      "kind": "reference",
+      "url": "https://constructionreviewonline.com/500m-spartan-stadium-modernization-project-advances-with-east-side-construction-and-campus-upgrades/",
+      "terms": "reference-only",
+      "use": "Current status. East side work is planned to start in late 2027, so the surveyed stands remain. Read through a search summary."
+    }
+  ]
+}

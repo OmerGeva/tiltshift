@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "elmont/ubs-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of UBS Arena, 2400 Hempstead Turnpike, open since November 2021 and in use as the Islanders' home. Measured from the 2 m USGS lidar grid in tiles/elmont/survey.npz, with heights above grade added to interpolated ground: the perimeter plan, lower decks, stadium-shaped drum, tilted barrel roof, six lantern turrets, stepped northeast entry, plaza podium and northwest service terrace. Plan edges carry about 2 m of uncertainty and roof levels about 0.5 m, more beside the northwest ramp where ground was interpolated beneath the building. Estimated by eye: facade band heights, bay counts, arch sizes, wall thickness, lantern framing, rooftop equipment, canopy depth, colours and night lighting. The north side is the least documented. The roof is closed, so the ice, seating bowl and tiers are not visible and are not modelled. Roof graphics, signs, medallions and advertising are left out. Edge displays are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_LongIsland_1_A24, survey.npz sha256 b41088212d85be469027fe6c45614172b05670ce8a9a863bb6f428f5c389795f, local x -78 to 105 m, y -106 to 93 m from -73.726, 40.7118",
+      "use": "Plan and heights. Ground 22 to 24 m, 17 m at the NW ramp. Parapet 48.2, decks 46.4 and 43.7, drum 50.4 with rim 51.9, barrel 106.8 by 85.2 m rising from 51.3 east and 54.3 west to 57.5, lanterns 52.8 to 56.4, entry levels 29.3, 35.6 and 44.7 m elevation.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NY_LongIsland_A24/NY_LongIsland_1_A24/LAZ/USGS_LPC_NY_LongIsland_A24_u_6060050600.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected, New York State ITS Geospatial Services, mosaic of 2022 to 2025 captures with no exact site date found. Shows a white barrel with north-south seams across a rounded drum, four corner equipment wells, six round green lanterns, a green-edged northeast entry and the northwest terrace. Used to identify features, with one rough position match against the lidar. No outline or dimension was taken from it. No explicit reuse terms were found on the publisher pages checked, so no imagery is included."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Belmont_Park_td_(2021-12-19)_017_-_UBS_Arena.jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner and west front: brick piers, arched windows, pale bands, louvres, green attic, stepped turrets and roof-edge displays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Belmont_Park_td_(2021-12-19)_015_-_UBS_Arena.jpg",
+      "terms": "reference-only",
+      "use": "South front: central six-bay glazing and the more open bays toward the southeast corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cross_Island_Pkwy_td_(2021-12-19)_011_-_UBS_Arena.jpg",
+      "terms": "reference-only",
+      "use": "Whole west front, order of bays and four turrets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Belmont_Park_aerial_2021.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view of the finished roof form, east side and position beside the Belmont Park grandstand."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/?p=43035",
+      "terms": "reference-only",
+      "use": "Architect's project page. Northeast entry levels, canopy, lounge, turret, north side and evening lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/ubs-arena",
+      "terms": "reference-only",
+      "use": "Long-span roof and facade material types."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pci.org/PCI/Project_Resources/Project_Profile/Project_Profile_Details.aspx?ID=253141",
+      "terms": "reference-only",
+      "use": "Multicoloured thin brick, precast, metal panel, louvre and glazed facade materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/UBS_Arena",
+      "terms": "reference-only",
+      "use": "Identity, opening year, current tenants and use."
+    }
+  ]
+}

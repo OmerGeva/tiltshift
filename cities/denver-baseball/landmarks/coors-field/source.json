@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "denver-baseball/coors-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Coors Field, 2001 Blake Street, the active home of the Colorado Rockies. Plan, field outline, deck and canopy lines, towers, building masses and heights were measured from the 2020 USGS lidar grid at 2 m spacing, so edges carry about 1 to 2 m of uncertainty. Absolute heights combine the pack's height and 8 m ground grids. The diamond uses standard baseball dimensions, and its position and bearing are fitted to the lidar wall corners from published foul line distances. Estimates: rake and depth of seating hidden below the upper deck and canopy, suite glazing, lower deck rear, ramp levels, wall height, facade bays, windows, belts and arcade openings within the measured brick masses, board thickness and crown profile, the flagpole height, roof terrace furnishings, planting, lamps, colors and night lighting. The purple band stands for the mile-high row and is placed schematically. Lettering, logos, neon artwork, statues and advertising are left out, and screens are blank. No generated building exists here, so nothing is replaced. Overhead check: a permitted USGS NAIP image was compared by eye for roof layout only. The image service did not return a capture date. The tower block under construction southwest of the ballpark in that image is standing in the lidar, so the image predates the lidar there. The smoothed 32 m terrain mesh rises about 1 m into the sunken field, so a tight ground opening sits under the field and inner stands. The full mesh exceeds the 17,000 byte guide because three separate seating decks, their aisles, the open steel canopy and four brick street fronts are needed to recognize the ballpark up close.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CO_DRCOG_2_2020 EPT, pack survey.npz and ground grid. Local bounds x -157..148 m, y -142..150 m around -104.994, 39.756",
+      "use": "All siting, outlines and roof heights. Measured relative to the field at 1578.8 m: street at 20th and Blake 7.6, field wall apron 0.5 to 1, upper deck front 20.8, canopy 37.8 outer to 39.4 inner and 12 m wide, light frames about 53.5 (right field bank 55 to 56), left field board light tower 55, brick stair towers 28.5 to 31, concourse roofs 24, entry roof 28, clock hood 39, center field bleachers 13 to 25 with 26 m stair towers, west gate vault 35.4, southeast gate vault 34.4.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_2_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto, USDA NAIP through USGS The National Map, capture date not returned. Viewed at bbox -104.9960,39.7543,-104.9921,39.7583. Checked the C-shaped pale metal canopy open to the northwest, detached center field bleachers between two square towers, planted batter's eye, right field roof terraces, barrel roofed gate houses, field shape and green mowing bands. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_exterior_2022.jpg",
+      "use": "Home plate entry: curved brick prow, central clock pier with arched hood, two window storeys, patterned belt, pergolas and flag.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_(2025)_-_118.jpg",
+      "use": "Recent condition of the entry, brick piers, pale stone courses and green steel trusses.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_panorama_2022.jpg",
+      "use": "Current left field board outline, center field bleachers, right field terraces, scoreboard wall and light frames.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_Field_July_2015.jpg",
+      "use": "Deck arrangement, green seats, infield and roof terraces.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Coors_field_aerial_1.JPG",
+      "use": "Oblique view of the canopy, brick towers, gate houses and rear of the center field bleachers. Predates the 2014 roof terrace.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Coors_Field",
+      "use": "Foul line and center field distances, backstop distance, green seats, purple 20th row, 2014 terrace, raised 2016 fences and current use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sabr.org/bioproj/park/coors-field-denver/",
+      "use": "Brick and steel construction, clock over the main entrance, field below street level and planted batter's eye.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/rockies/ballpark/information",
+      "use": "Identity and current operation of the ballpark.",
+      "terms": "reference-only"
+    }
+  ]
+}

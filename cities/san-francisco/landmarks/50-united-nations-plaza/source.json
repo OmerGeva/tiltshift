@@ -3,8 +3,8 @@
   "id": "san-francisco/50-united-nations-plaza",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "50 United Nations Plaza. DataSF footprint and mask. Estimated height reference 35 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "50 United Nations Plaza, rebuilt from the original recipe. DataSF footprint and mask, unchanged. Measured from 2023 USGS lidar returns above a south-plaza ground datum of 15.89 m: cornice 21.7 m, balustrade 23.4 m, fifth-floor eaves 26 m, roof ridge 30.9 m, north wing roof about 22 m, east lift head 34.8 m, south lift head about 32 m, concave south corners of about 7.6 m radius, courtyard edges, dormers, roof plant, solar arrays and tree positions. Counted or judged by eye from photographs: 21 bays and 22 columns on the south front, 17 bays on the north wing, north-wing pilasters, materials and colours. Estimated: 14 main bays on the east and west fronts, three bays on each north pavilion, courtyard bay counts, window and storey heights below the cornice, column and cornice depths, tree height, occupied rooms and lighting. Simplified: carved cartouches and masks are omitted, balusters are shaded panels, standing seams at the curved corners are spaced by eye, and the sunken east driveway and north areaways follow the map's ground. Overhead check: USGS National Map NAIP photograph, catalogued as captured 2022-05-18. Original geometry; no photo or plan was traced.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 135.29, 490.85 m, radius 139 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 82 m half-width window around -122.41446439, 37.78042236, rotated 9.081 degrees",
+      "use": "Cornice, balustrade, eave, ridge and lift-head heights, roof plan, concave corners, courtyard, dormers, plant and tree positions.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -32,6 +32,18 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph, USGS National Map / USDA NAIP, export centred on the site. Checked the C-shaped grey hipped roof, lower planted north wing with red border, two solar arrays, two plant enclosures, inner-slope dormers, south and east lift heads, courtyard planting and separation from neighbours. Catalogue record m_3712213_se_10_060_20220518, captured 2022-05-18."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/2a46e6cb-74e7-4320-b96d-5870c139903d",
+      "use": "National Register registration form. Checked storey counts, rusticated base, Doric colonnade, pilasters, three arched entrances, concave corners, setback fifth floor, zinc roof, dormers, courtyard brick and central pedimented bays."
     }
   ]
 }

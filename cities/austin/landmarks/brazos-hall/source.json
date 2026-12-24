@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "austin/brazos-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One municipal outline joins Brazos Hall at 204 East Fourth, its 206 wing and the three-storey office at 208, so all are replaced together. Roof heights, setbacks, canopy edge, rooftop deck, pavilion, plant positions and the office envelope are interpreted from classified 2017 laser returns. The outline and laser survey differ by up to about 1.5 m on Fourth Street. The model uses the laser dimensions, shifted 0.6 m north as a compromise. Local z=0 is 146.5 m NAVD88. Openings on Fourth follow the sequence described and pictured by the city, with estimated sizes and spacing. Most Brazos and alley openings, all office window divisions, colours, posts, louvres, railings, planters and night lighting are estimates. Door and brick colours follow 2008 photos and may have changed. A demolition application was reviewed in 2020 and a tower was proposed in 2021. No demolition permit was found at the checked addresses, and venue listings show events through 2026. The newest overhead photo inspected dates from the NAIP collection, so standing condition in late 2026 rests on those listings. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 699336 (3/0_-1/36)",
+      "use": "Site selection, shared outline, axes, replacement point and comparison with the 47.94 ft maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTIDs 135654, 135663 and 135664 · 204, 206 and 208 E 4TH ST",
+      "use": "Identify the addresses within the shared outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7416419, 30.2659525",
+      "use": "Warehouse roof 4.8–5.7 m above the street, canopy edge 4.0–4.2 m, roof deck 6.3 m, pavilion roof 11.4–11.8 m, office roof 12.4 m and parapet 13.1 m. Wall lines and plant positions.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=339139",
+      "terms": "reference-only",
+      "use": "Historic Landmark Commission report of April 2020 and its 2008 city photos. Circa 1910 brick warehouse, raised concrete loading platform, segmental-arched openings, transoms, tapered belt course, parapet tablets, continuous metal awning and setback rooftop addition. The Google Street View image on page 6 was not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office StratMap 2021 programme (exact flight date not found). Grey pavilion roof set back from Fourth and Brazos, plant along the north edge, rear terrace, lower middle roof, parking court and narrow office with roof walkways. Alley separates the block to the north. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo from the USGS NAIP Plus service (exact flight date not shown). Confirms the same roof arrangement and adjoining structures. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.venuescanner.com/us/venues/austin/book/brazos-hall/rooftop-deck",
+      "terms": "reference-only",
+      "use": "Venue photos. Open-sided rooftop pavilion with white steel posts, corrugated ceiling, horizontal louvres, cable railings and timber deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json",
+      "terms": "reference-only",
+      "use": "City permit records. 2012 rooftop addition and event conversion at 204, 1998 building at 208, later event permits and no demolition permit found at the addresses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://10times.com/venues/brazos-hall",
+      "terms": "reference-only",
+      "use": "Venue listing with 2026 events at 204 East Fourth, checked through search results."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/a-perennial-tower-sprouts-downtown-at-fourth-and-brazos-this-summer/",
+      "terms": "reference-only",
+      "use": "March 2022 account of the proposed tower and the buildings then on the site."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "austin/gerhard-schoch-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two-storey buff brick veneer house at the corner of Nueces and West 23rd Streets, standing at the March 2026 landmark inspection. Measured: municipal outline and 11.24 m height, and from 2017 lidar the flat-topped hip at 11.2 m, gable ridges near 10.6 m, eaves near 7.8 m, gallery roof at 7.7 m, rear roof at 4.05 m and chimney positions. The small west flue rests on two returns. A single high return over the northwest roof, under a tree, is left out. Estimated: overhangs, floor levels, window count and rhythm, box bay projection, gallery bays and lattice after the 2012 repair, terrace extent, attic vents, fence height and spacing, planting, colours and lit rooms. The 2022 overhead photo has 0.6 m pixels and tree cover over the south and north edges, so small roof fittings are not confirmed. A straight-down render was compared by eye with that photo: the main roof, east projection, rear flat strips and terrace agree. The large crowns north of the house are omitted to keep the facade visible.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 676294 (3/-1_4/5)",
+      "use": "Site selection, outline, axes and MAX_HEIGHT 36.88 US survey feet (11.24 m).",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 437554 · 2212 NUECES ST",
+      "use": "Address point inside the outline, confirming the property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7440327, 30.2864474",
+      "use": "Roof planes, flat roof levels, chimney positions and nearby canopy. Registered to the municipal outline by -0.25 m and +1.33 m on the local axes.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 impervious cover near 2212 Nueces, sidewalk and uncovered deck polygons",
+      "use": "Line of the garden fence behind the public sidewalks and the front path.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo m_3009743_sw_14_060_20220608, USDA NAIP through USGS, captured 8 June 2022. Grey main roof with an east projection, lighter flat strips behind it, tan rear roof terrace, tree crowns against the north and south sides, larger white-roofed building to the west. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=468209",
+      "terms": "reference-only",
+      "use": "Landmark inspection results of 4 March 2026. Gerhard-Schoch House, 2212 Nueces Street, C14H-1978-0002, passed."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/Details/5507015632",
+      "terms": "reference-only",
+      "use": "Recorded Texas Historic Landmark. Built in 1887 for Philip Henry Gerhard and enlarged in 1891, two-storey brick veneer."
+    },
+    {
+      "kind": "reference",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth491744/",
+      "terms": "reference-only",
+      "use": "Marker application. Austin brick veneer, brick pier foundation, pitched roof and corner lot 12. Facts only, no drawings used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://neuhausre.com/properties/austin/2212-nueces-02120103010000/",
+      "terms": "reference-only",
+      "use": "2011 street view from the northeast corner. Buff brick, dark shutters, box bay with cornice, lattice gallery with crossed rails, tall chimneys, brick fence piers with iron panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?original_address1=2212%20NUECES%20ST",
+      "terms": "reference-only",
+      "use": "City permits. 2012 repair of the two-storey front porch and a new rear roof deck of 11 by 13 feet. No demolition permit listed."
+    }
+  ]
+}

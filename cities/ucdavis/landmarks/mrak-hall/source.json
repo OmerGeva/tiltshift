@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ucdavis/mrak-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the UC Davis administration building. Measured from lidar: position, 12.4 degree rotation, notched roof outline, main walls, low wings, raised entrance terraces with parapets and stair openings, penthouse, two roof boxes and all roof heights. Estimated by eye: storey lines below the roof, opening sizes, gallery and arcade depth, arch shoulders, brackets, balusters, louvres, stair risers, door layout, thin roof edge, antenna heights and lit rooms. Nine bays are visible on the south and west fronts. The partly hidden north and east fronts repeat them. Windows on the outer wing walls are estimates. Trees hide parts of the wing corners in the survey. The survey dates from 2019 and the overhead photo from 2022. No later exterior change was found, but no dated 2026 view was available. No lettering, plaques, egghead sculptures or trees are drawn. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_NoCAL_Wildfires_B5a_2018, flown 2019-01-27 by GPS time. Local survey.npz height rows 324-371, columns 529-553 (x 35 to 83 m, y -375 to -281 m) and 17 EPT nodes clipped to x 15 to 125 m, y -375 to -285 m, 73,521 returns",
+      "use": "Centre x 72.76, y -328.16 m, rotated 12.4 degrees. Roof slab 39.2 by 41.0 m with notched corners, top 22.5 m above ground at 16.35 m elevation. Main walls 34.9 m apart east to west and about 36.2 m north to south. Penthouse 20.5 by 20.7 m, top 25.5 m, with a raised box to 26.7 m. Wings reach 34.3 m either side of centre, 31.6 m deep, roof 5.3 m and rim 5.85 m. Terraces 41.2 m wide run from the walls to 29.4 m north and south of centre, about 0.7 m above grade with rims near 1.37 m and central openings about 17.8 m wide.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_NoCAL_Wildfires_B5a_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo inspected for this site. USDA NAIP through USGS, 0.6 m, quarter quads m_3812126_se and m_3812127_sw listed for 2022-05-20. Shows one pale square roof with notched corners, a square penthouse with small equipment, separate low wings east and west, central reddish steps north and south, and the drive loop to the south. The roof leans east in the photo, so no position was taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/archives-and-special-collections/historical-information-uc-davis-campus-buildings-2/",
+      "terms": "reference-only",
+      "use": "Identity: completed 1966, reinforced concrete, architect Gardner A. Dailey, named for Emil Mrak in 1969."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ucdavis.edu/news/mrak-hall-goes-green-and-leed-gold",
+      "terms": "reference-only",
+      "use": "Main administration building, in use after its 2016 efficiency work. Photo of the west front: open top gallery, plain corners, punched windows, ribbed penthouse and antennas."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ucdavis.edu/sites/default/files/images/article/mrak-hall-uc-davis_1.jpg",
+      "terms": "reference-only",
+      "use": "South front: nine gallery bays with pale railings, three rows of nine windows and an arched ground arcade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ucdavis.edu/sites/default/files/images/article/mrak-hall-uc-davis-1200.jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner: brackets flaring to the roof edge, gallery on both fronts and oxblood walls behind the arcade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ucdavis.edu/sites/default/files/media/images/administration-uc-davis.jpg",
+      "terms": "reference-only",
+      "use": "North entrance: tall arches, oxblood wall, glazed central doors and brick steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mrak_Hall_(UC_Davis)_Across_Lake_Spafford.jpg",
+      "terms": "reference-only",
+      "use": "East front through trees: the same gallery and window rhythm above the low wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilitieslink.ucdavis.edu/projects/csms-2",
+      "terms": "reference-only",
+      "use": "Current status: a search listing for this page reports security work at the hall completed in spring 2025. The page itself refused access, so this was not read directly."
+    }
+  ]
+}

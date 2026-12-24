@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/240-east-45th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT geometry for the two-storey retail building whose tax lot is 242 East 45th Street and whose storefront address is 240. NYC footprint corners, rounded in local axes, set the 15.1 by 22.0 m plan and bearing. The recorded 24.04 ft height is used as the roof deck. The cooling unit's position and plan come from the city survey. Facade bays, storey heights, parapet steps and arch, awning, ironwork, banners, floodlights, other roof equipment and lighting are estimates judged by eye from photographs. The parapet peaks at an estimated 8.5 m. The 2024 overhead photo confirms the building was standing; most of its roof is in shadow, so equipment sizes and the low roof seam are approximate. Current occupancy was not confirmed. Banners, side panel and sign frame are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 258326, BIN 1037577 (3/3_2/47)",
+      "use": "Plan corners, bearing, placement, replacement mask and 24.04 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013180031, 242 EAST 45 STREET",
+      "use": "Two floors, 50 ft frontage, retail class K2, 1910 construction and alteration years.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1037577, status New",
+      "use": "Position and plan size of the rooftop cooling unit.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo: building present, roof seam parallel to the street, paired fan units northwest, cooling unit and exhaust northeast, box on rear roof, and taller neighbors to the west and south. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "2018 overhead photo with a sunlit front roof: parapet line, equipment and roof seam compared with 2024. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(495302234993662,_twtgg8h3dcrcbtwzb243oo)_(smartmaper)_2019-12-15_14H59M36S000.jpg",
+      "terms": "reference-only",
+      "use": "December 2019 street view: stepped parapet with central arch, iron hoods, four banners, cornice, dark glass awning and floodlights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(278705270621408,_twtgg8h3dcrcbtwzb243oo)_(smartmaper)_2019-12-15_14H59M35S000.jpg",
+      "terms": "reference-only",
+      "use": "December 2019 street view: blue panel on the exposed east wall, clay coping and green roof equipment above the garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sideways.nyc/discover/46QLl0ENMvLWkYk8j370rT/amish-market",
+      "terms": "reference-only",
+      "use": "Storefront photo: painted gold brick, paired center window, window boxes, awning ribs and entrance position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forgotten-ny.com/2009/05/chip-on-the-old-block-visiting-my-old-workplace-neighborhood/",
+      "terms": "reference-only",
+      "use": "Identity at 240 East 45th Street, gold paint, and frontal view of the bay rhythm and parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "DOB job filings for BIN 1037577 under house number 240: two stories, 22 ft existing height in the 2009 filing, awning and storefront work."
+    }
+  ]
+}

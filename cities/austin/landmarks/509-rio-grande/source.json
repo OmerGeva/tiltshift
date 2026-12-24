@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/509-rio-grande",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Commercial building at 509-511 Rio Grande Street. The outline is municipal. Roof tiers of about 3.6, 4.0, 6.0 and 7.0 m above the sidewalk, parapets, the sloping rear shed, the open south canopy and the main equipment positions were measured from 2017 USGS returns, and the top agrees with the 2023 municipal maximum. A June 2022 overhead photograph from the USGS service shows the same arrangement. No usable street-level photograph of the exterior was found, so the wall colours and materials, window and door layout, sidewalk canopy details, lighting and patio furniture are estimates, not records of the real front. The overhead photo shows a thin frame around the main equipment. Its modelled size, height and position are estimates set around the units located in the 2017 returns. The canopy's eastern end is also estimated. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo from the USGS National Map NAIP Plus service, viewed 2026-12-24 at 30.26956, -97.74943. The service lists USDA NAIP sheets m_3009742_se and m_3009743_sw here, both dated 2022-06-08. Checked by eye: pale flat roofs, separate north and southeast tiers, bright south canopy strip reaching the rear shed, thin frame around equipment, and the abutting corner building to the north. Not used for coordinates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://communityimpact.com/central-austin/rio-grande-street-makeover-to-include-new-venue-renovated-wahoos-and-dirty-bills/",
+      "terms": "reference-only",
+      "use": "2015 report: ground-floor tenants at 509 and 511 with a venue planned above them, indoor and outdoor. Supports an occupied upper level."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.jcarveratx.com/about",
+      "terms": "reference-only",
+      "use": "Current restaurant at 509 Rio Grande Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dirtybillsaustin.com/",
+      "terms": "reference-only",
+      "use": "Bar at 511 Rio Grande Street, in business since 2008."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 484990 (3/-2_0/50)",
+      "use": "Footprint outline, frontage axis, base elevation and 26.88 ft maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 351910 · 509 RIO GRANDE ST; OBJECTID 83821 · 511 RIO GRANDE ST",
+      "use": "Both address points fall inside the footprint and identify the south and north premises.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "stratmap17_50cm 3097433c1 · local centre -97.7494197, 30.2695551",
+      "use": "Sidewalk grade, heights and limits of the roof tiers, parapets, south canopy and roof equipment from 2017 returns.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

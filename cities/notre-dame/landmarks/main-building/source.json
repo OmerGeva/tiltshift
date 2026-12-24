@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "notre-dame/main-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Main Building (Golden Dome), University of Notre Dame. Original MIT geometry. MEASURED from USGS lidar IN_Statewide_Opt1_B1_2017: dome axis, 2.45 degree rotation, eave outline of every wing, eave height 19.1 m, flat roofs 23.5-24.1 m, pavilion ridges, central pyramid, gables, chimney tops, tower width, rotunda ledges, gilded dome curve, lantern, figure top, porch roofs, stairs and low north blocks. DESIGN OR ESTIMATE: brick wall line taken 0.7 m inside the surveyed eaves, storey and window heights, bay counts on facades not seen in photos (all north and most end walls), rotunda orders and window sizes, hidden pavilion door details, dormer widths, skylight sizes, sash, brackets, cresting, crosses, colors and night lighting. The sparse returns on the two stair turrets stop at 32.1 m, so their 32.7 m tips are estimated. The survey puts the figure top near 60.6 m above local grade, above the commonly published 187 ft (57 m). The model keeps the survey value. The figure is a generalized rendering of a work installed in the early 1880s, with no crown or inscription. No lettering, date stone or artwork is drawn. No survey building existed here, so nothing is replaced. Indiana's 2026 and 2021-2024 CC0 orthophotos were inspected top-down to compare the roof layout. They were not traced, measured or used as textures. The surrounding pack has roads and terrain only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IN_Statewide_Opt1_B1_2017 survey.npz (sha256 27a8f506...), rows 658-698, columns 445-498, local x -134..-26 m, y 292..372 m; plus 53,712 returns from 17 public EPT nodes within x -140..-22, y 294..370, deepest 11-762-1916-1022",
+      "use": "Site, rotation and massing. Grade 223.9 m. Dome axis at local (-81.75, 337.40), from ring fits. Eave extents in the building frame: wings 97.6 m long, pavilions 27 m deep, front block 33.4 m wide, north-south 59 m. Eaves 19.1 m, flats 23.5-24.1, pavilion ridges 26.0-26.9, south pyramid 27.9, chimneys 29.4, turret returns to 32.1, rotunda base 28.5, lower ledge 33.8, cornice 42-43.8, dome 48.5-51.3, lantern 54-56, figure 60.6, south porch 8.9, north porch 8.6, low blocks 3.5.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IN_Statewide_Opt1_B1_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2026_Imagery/ImageServer",
+      "use": "Top-down photo, State of Indiana, Indiana Geographic Information Office, 2026 leaf-off 3-inch program (exact flight day not stated by the service), CC0. Shows octagonal gilded dome on a square base, cross-gabled pavilions, banded slate around flat dark roofs, two long and several small skylights, four chimneys, two stair turrets, small northwest flat block, south porch and stair, plain north porch and low side blocks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2021_2024_Imagery/ImageServer",
+      "use": "Second top-down photo from the 2021-2024 state program, CC0. Confirms the same roof layout, the iron stair at the east pavilion and the south facade gables.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Main_Building_(University_of_Notre_Dame)",
+      "use": "Identity, 1879 rebuilding by W. J. Edbrooke, dome and figure dates in the early 1880s, 187 ft published height, current administrative use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Dome.JPG",
+      "use": "South front: buff brick, storeys, brown drip hoods, bracketed eaves, paired granite porch columns, gables and dormers.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Golden_Dome.jpg",
+      "use": "Rotunda stages, paired columns, pediments, oculi, lantern and iron cresting.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Building,_Notre_Dame,_Side.jpg",
+      "use": "Side of the front block, angled window bays, stair turret and pavilion door with iron stair.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UND_Dome.jpg",
+      "use": "Eight gilded panels, slate banding, dormer and eaves details.",
+      "terms": "reference-only"
+    }
+  ]
+}

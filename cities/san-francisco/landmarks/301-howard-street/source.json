@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "san-francisco/301-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "301 Howard Street, a 23-storey office tower at Howard and Beale. Placement and mask from the DataSF footprint. Step outlines, curved bays and roofs at 58, 73.5, 81.7 and 90 m, with a southern step at 66 m, are measured from USGS laser returns, shifted 0.6 m east and 0.7 m north to sit on the footprint and made symmetrical. Estimated: floor heights between steps, 7.7 m base, bay spacing, parapets, colours, shop fronts, occupied rooms, rail and maintenance arms. The faces above the southern neighbour were not seen in a photo and repeat the street facade.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1894. sf16_bldgid 201006.0001895, area_id 1895, mblr SF3738011",
+      "use": "Placement, outline, median height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT depth 0-11, 120 m Web Mercator square centred on -122.3942723, 37.7895263",
+      "use": "Step outlines, curved bays, roof heights and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/301_Howard_Street",
+      "use": "Name, 1988 completion, 23 floors and 94 m height comparison."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:301_Howard_Street.jpg",
+      "use": "July 2021 street view from the Howard and Beale corner. Four steps, three curved reflective bays, ribbon windows, grey spandrels, green stone base and shop fronts, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead NAIP photo from USGS, inspected at 301 Howard. Image m_3712213_se_10_060_20220518, USDA, captured 18 May 2022, 0.6 m. Checked the stepped terraces, arc of the roof screen, two cooling units in the western well, two square housings, pale roofs and the lower building touching the south sides."
+    }
+  ]
+}

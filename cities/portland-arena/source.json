@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "portland-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar OR_OLCMetro_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/OR_OLCMetro_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "846991d6095396bf287d285a6f156f767d5f4ff0743fc3b5da1be5eb1159e353",
+    "survey.npz": "393f5bdd5a7cb64fae934d07aaa8601419acbe6f7cb1fb74cbbba8493c8f4bd9"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 41051",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_41051_roads.zip": "30ae0afe1a0bb6685da281b8ad97fc708876b61e9bfc7c1f0f96118d33d3cb92"
+   }
+  }
+ }
+}

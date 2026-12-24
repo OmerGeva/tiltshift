@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/30-hancock-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the whole rowhouse at 30 Hancock Street, Beacon Hill. Model_ID BOS-G3BJA covers only the rear wing. The front house is a slice of the merged row record BOS-67PG5, so that slice is clipped and its neighbours stay. Measured: party lines, bow, wing outline (city model), and eaves, 36 degree front slope, dormer tops, deck level, flues, projecting bay and roof heights (USGS lidar, 2021). The wing is about 8.5 m tall in lidar, not the 19.5 m in the city extrusion, and lidar was used. Zero is the shipped terrain at the site, 15.7 m. The generated row beside it is drawn about 5 m too high because its record has one low ground level for a sloping street. This model keeps the measured height. Estimates: storey levels, window sizes and spacing, cornice, all rear and lane openings, skylight and dormer glazing, colors, railings, small vents and which rooms are lit.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-G3BJA-9MAK5-F1PFJ",
+      "use": "Address, rear wing outline and position. Its 19.5 m extrusion was not used as the wing height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-67PG5-ZXPJI-Y1MEG, faces between the 28 and 32 Hancock Street party walls",
+      "use": "Main house outline, bow, party wall lines and roof planes.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "Returns within 35 m of -71.0641219, 42.3601213, EPT depth to full resolution",
+      "use": "Ground, eaves, roof slope, dormers, deck, chimneys, projecting bay and rear wing heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, March 18 to April 23, 2025, no restrictions stated. Two flat front dormers, a row of four skylights, sunken deck behind them, higher flat rear roof with condensers and flues on the party walls, and the lower rear wing. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo, MassGIS, spring 2023. Confirms the same dormers, skylights, deck and roof steps. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0300076000: 30 Hancock Street, five residential floors, six units, brick, row middle. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Current address and units on parcel 0300076000. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://barrettsothebysrealty.com/listing/73531125/30-hancock-boston-ma-02114/",
+      "terms": "reference-only",
+      "use": "Red brick bowfront with two windows per floor, black shutters, granite base and steps, red double door in a sandstone surround, dark timber oriel above, iron railing. Facts and colors by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hammondre.com/listing/72793331/30-hancock-street-boston-ma-02114/",
+      "terms": "reference-only",
+      "use": "Roof deck with copper cladding, green parapet cap, sliding doors, awning, brick party wall and four skylights. Facts and colors by eye only."
+    }
+  ]
+}

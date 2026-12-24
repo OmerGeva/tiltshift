@@ -3,14 +3,14 @@
   "id": "new-york/vessel",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Site marker and plaza illustration only. A concentric dot marks the attraction in plan and preserves the existing link. The artwork is omitted. The rings, pavers, fixtures, seating and trees are illustrative.",
+  "checked": "2026-12-24",
+  "description": "Public square and gardens. The modern sculpture at the centre is omitted because its artwork rights are not cleared; a low stone dais marks the place. Surveyed: the 23 m clear circle, and the outlines, positions and heights of two small structures (14 ft and 31 ft). Estimated original design: the cobbled ellipse, paving bands, garden ellipse, curved walks, beds, seat walls, tree positions and heights, lamps, dais, and the structures' stone cladding, joints, copings and recessed louvred roofs. The layout is a simplification fitted between mapped roads and is not a plan of the built landscape. No position or dimension was measured from a photograph.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
-      "record": "BINs 1090391 and 1090967, footprint center and adjacent equipment",
-      "use": "Site center and removal of two overlapping generated volumes. No artwork geometry taken from the outlines.",
+      "record": "BINs 1090391, 1090967, 1090809 and 1090871",
+      "use": "Site centre and clear circle radius from 1090391 and 1090967, with no artwork geometry. Outline and height of the small structures 1090809 and 1090871. Removal of the four overlapping generated volumes.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,13 +19,34 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "Check the open space between adjoining buildings."
+      "use": "2024 NYC orthoimagery, tiles 20/394083-394090/308737-308744, viewed 2026-12-24. Exact capture day not stated. Checked by eye: grey paved ground with dark curved bands west of the centre, curved planted beds along both sides, a garden to the north split by curving walks, a pale-walled wedge with a dark open top beside it, and roads on the north, east and south. Not traced or measured."
     },
     {
       "kind": "reference",
       "url": "https://www.thorntontomasetti.com/project/vessel",
       "terms": "reference-only",
-      "use": "Identify the public square and the distinct sculpture at its center. No artwork or images used."
+      "use": "Identify the public square and the separate sculpture at its centre. No artwork or images used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.related.com/press-releases/2016-09-14/plans-grand-new-public-space-and-engaging-public-landmark-unveiled-hudson",
+      "terms": "reference-only",
+      "use": "Planned grey granite cobble bands, low garden walls for sitting, groves and woodland planting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nbwla.com/work/the-public-square-and-gardens-at-hudson-yards",
+      "terms": "reference-only",
+      "use": "Shade trees over dense shrub layers, alternating with open areas."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-roadbed",
+      "record": "Roadbed source_id 12350004040",
+      "use": "Check that the square's paving stays clear of the south drive. Not drawn.",
+      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     }
   ]
 }

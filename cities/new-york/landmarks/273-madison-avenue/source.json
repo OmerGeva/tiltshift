@@ -3,8 +3,8 @@
   "id": "new-york/273-madison-avenue",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "273 Madison Avenue, designated as 275 Madison Avenue. Original MIT model using NYC Open Data. Rounded 45.6 by 22.5 m main footprint with 7.4 m rear projection. Simplified the 30 packed roof faces into stepped wings, light court, shaft and penthouse up to 157.6 m (footprint roof field 509.24 ft). Floor intervals, individual bays, glazing, ornament, roof equipment, colors and occupied rooms are estimates.",
+  "checked": "2026-12-24",
+  "description": "273 Madison Avenue, designated as 275 Madison Avenue. Original MIT model using NYC Open Data. Measured: 45.6 by 22.5 m main footprint with 7.4 m rear projection, setback outlines and roof heights at 45.9, 52.7, 63.3, 74.3, 77.8 and 84.3 m, shaft parapet at 149.1 m, crown notch floors at 141.8 m on the east side, two penthouse levels at 153.0 and 155.6 m, bulkhead at 157.6 m, and two cooling tower outlines. The 30 packed roof faces are simplified and rounded. Counted from references: floors between setbacks, bays per face, six-bay court with a two-bay peak, blind south and west bays, base openings. Estimated: the square northeast and southeast notch plans and the northwest notch floor (survey records 67.0 m there, taken as a surveying artifact and set to match the east side), stripe widths, floor intervals, cooling tower heights and fans, all other roof plant (a schematic grid, not real positions), colors and occupied rooms. The lower south wall is blank as described; its seven setback windows and the east wall window columns are placed by eye. Third-floor stone panels are plain lozenges rather than the actual ornament. Flags, lettering and the clock are omitted.",
   "sources": [
     {
       "kind": "data",
@@ -37,19 +37,52 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://s-media.nyc.gov/agencies/lpc/lp/2286.pdf",
-      "use": "NYC LPC LP-2286 pp. 1, 9–12 and photographs pp. 21–25. Address aliases, black granite shops, entry placement, light court, striped bays including blind panels, crown and roof addition."
+      "use": "NYC LPC LP-2286 pp. 1, 8–12 and photographs pp. 21–25. Address aliases, black granite base openings and entry placement, third-floor panels, floor numbers of setbacks, light court and peak, bay counts, blind panels, south pipe, notched crown, southwest addition and penthouse. Facts only."
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/275_Madison_Avenue",
-      "use": "Cross-check for tower transition, vertical brick piers and dark terracotta spandrels."
+      "use": "Cross-check for setbacks at floors 14, 17 and 20, mostly windowless lower south elevation, vertical brick piers and dark terracotta spandrels."
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://media.villagepreservation.org/wp-content/uploads/2024/11/21141201/LPC-Designations_as-of-11-21-24.pdf",
       "use": "Confirm 273 street address and 275 landmark name on the same lot."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1017597, globalid c2e3359e-0698-47e1-aca4-ddd798d42054 and ca409a0b-6cf0-4a14-9c42-07492e3bb1fd",
+      "use": "NYC OTI outlines and positions of the two cooling towers on the east and rear wing roofs",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Top-down photo, NYS ITS Geospatial Services, spring 2024 orthoimagery, viewed at 40.7512, -73.9800. Observed stepped terraces with pale parapets, corner notch at the northwest of the shaft, chamfered east end of the penthouse, crowded plant on its roof, a twin-fan cooling tower on the rear wing and small units on the east wing. Approximate positions were read only to match features to the survey faces and cooling tower records; no model coordinate comes from the image. The service page states no reuse license."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:275_Madison_Avenue_(55310111057).jpg",
+      "use": "Continuous white piers, stripe proportions, crown profile and corner view of the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:275_Madison_Avenue_Jun_2021_36.jpg",
+      "use": "Pale motifs above the top windows and dark coping on Madison Avenue setbacks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:275_Madison_Avenue_Jun_2021_18.jpg",
+      "use": "Tall recessed entrance, green glass sheet, silver mullions and panel band above."
     }
   ]
 }

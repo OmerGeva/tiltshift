@@ -3,14 +3,14 @@
   "id": "san-francisco/salesforce-east",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Salesforce East. DataSF footprint and mask. Estimated height reference 126 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Salesforce East, 350 Mission Street. Original stylized reconstruction. Measured from classified USGS laser returns, rounded: tower plan about 40.3 by 38.4 m, flat perimeter frame at 126.1 m, sunken roof at 117.2 m, plant room at 123.3 m, corner plant at 121.2 m, raised cores to about 126 m and the lower base at about 15 m. The DataSF outline fits the lot but is larger than the present tower, so it supplies placement, orientation and the replacement mask only. Estimated: 26 equal storeys above the lobby, 25 to 27 bays per face, exaggerated pane lean, the weave on the 45 Fremont side, pier spacing, corner recess depth, small rooftop units, colors and lighting. Published heights (374 to 455 ft) and floor counts (27 or 30) disagree, so the laser height is used. No lettering, logo or lobby artwork is modeled.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 1388 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_3/13",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Location, orientation, lot extent and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1701.10, 1653.25 m, radius 67 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, all nodes to depth 12 within 36 m of the model origin",
+      "use": "Tower and base edges, roof frame, sunken roof and plant heights above classified ground returns (median 4.28 m).",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39735,37.79037,-122.39603,37.79142&bboxSR=4326&imageSR=26910&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead photo, USGS The National Map NAIP Plus, public domain. Capture date not available from the service, after completion in 2015. Shows the completed tower: blue-gray flat frame around a sunken pale roof, long central plant room with small raised units, round fans at the west corner, and the gap to 45 Fremont Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/projects/350-mission-street/",
+      "use": "Panes tilting alternately up and down, 50 ft public lobby, folding glass at the street corner, pale piers and flat glass toward 50 Beale Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_East_2021.jpg",
+      "use": "2021 street view of the open corner, pale line above the base, basket-weave glass on both streets and flat tower top."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://preview-prod.w.sfchronicle.com/bayarea/article/Simplicity-trumps-size-in-30-story-glass-tower-at-10848787.php",
+      "use": "Panes alternate floor to floor at 5 ft intervals. Mechanical screen fills the top two rows. 415 ft flat top."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commissions.sfplanning.org/cpcpackets/2013.0276BX.pdf",
+      "use": "Clear glass base, tilting panels and taller mechanical screen modules as approved in 2013."
     }
   ]
 }

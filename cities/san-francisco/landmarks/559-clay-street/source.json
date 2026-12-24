@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/559-clay-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "559-561 Clay Street (also 558-560 Commercial Street), a four-storey brick and timber building. Measured: DataSF outline and mask. USGS survey roof deck 16.1 m, parapet 17.0 m, highest stair cover 19.4 m, with bulkhead and skylight positions rounded and shifted up to about 1.5 m to align the survey with the outline. Estimated: storey heights, bay and window sizes, cornice profile, colours, lit rooms, small vents. The Clay Street shopfront, west doorway, dark bands and lamps follow one blurred night photo, and its three-sash windows follow interior photos of the second floor, repeated on the floors above. No permitted photo of the Commercial Street elevation was found, so that facade is an original estimate. Party walls are left blank. Overhead check: NOAA 2025 orthophoto, 0.25 m, in shade and leaning. The 2022 NOAA mosaic shows the roof hidden behind the Transamerica Pyramid. A city planning packet for this address holds commercial street-view screenshots. One was opened before this was recognised. None were used for the model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0012232, parcel SF0228031. Filtered row 12231 (zero-based, sf16_bldgid order). Pack san-francisco/3/2_4/83",
+      "use": "Outline, orientation, placement, 16.35 m median height check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 32 m half-width window centred -122.4025322, 37.7945317",
+      "use": "Roof deck, parapet, bulkhead and skylight heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA NGS, captured 5-8 February 2025, CC0. Inspected for the flat grey roof, framed central skylight, pale bulkhead at the Commercial Street end, small roof equipment and lower roofs on both sides. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record for parcel 0228031: 559-561 Clay, 4 storeys, built 1906."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permit records: four storeys, office use, masonry seismic work, tenant work through 2022, no demolition permit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commissions.sfplanning.org/cpcpackets/2021-000726CUA.pdf",
+      "use": "Text facts only: four storeys over basement, historic building, block 0228 lot 031."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://knowthis.place/san-francisco/financial-district/clay-street/559/",
+      "use": "1907 brick contract, architect W. H. Weeks, 2003 Commercial Street lobby work, contributory building status."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.bestprosintown.com/ca/san-francisco/one-medical-/gallery/",
+      "use": "Occupant photos: red brick, dark metal bands, gooseneck lamps, west doorway, three double-hung sashes facing Clay Street."
+    }
+  ]
+}

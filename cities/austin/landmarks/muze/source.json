@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "austin/muze",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "MUZE, 2100 Nueces Street, an 18-storey student residence that replaced low apartments demolished under 2017 permits. Measured: the podium outline, orientation and 60.89 m highest point above grade (199.776 US survey ft) come from the 2023 municipal footprint. The recorded high point is assigned to the rounded rooftop exhaust housing. Counted: floors, garage levels and the bays on the 21st and Nueces fronts. Estimated: tower insets from the podium, storey heights, garage height, 18th-level roof and penthouse heights, roof equipment sizes, and the complete north and west facades. The night room pattern is illustrative. Lettering and interior artwork are omitted. The overhead photo is a 60 cm NAIP frame in which the tower leans east. The sharper 15 cm 2021 state orthophoto service returned only a no-data pattern here. The available 2017 lidar predates completion.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 735333 (3/-1_3/25)",
+      "use": "Podium outline, orientation, site and maximum height, converted from US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7448158,30.2838076,-97.7437758,30.2847076&bboxSR=4326&imageSR=26914&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through USGS, tile m_3009743_sw_14_060_20220608, captured 8 June 2022. Pale L-shaped upper roof with ranks of condensers on the west and north, penthouse in its elbow, open southeast court with an east-west pool and red seating, podium strip on 21st Street, narrow gap to 21 Rio on the west and a low building to the north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?$where=original_address1=%272100%20NUECES%20ST%27",
+      "terms": "reference-only",
+      "use": "City permits: 2017 demolition, 18-storey residential building, three-level garage, residential floors 4 to 17, amenity space on 18."
+    },
+    {
+      "kind": "reference",
+      "url": "https://mail.e-architect.com/america/the-muze-student-housing-austin-texas",
+      "terms": "reference-only",
+      "use": "Exterior photos and text: fibreglass grating around the garage, light panels, grey slots, dark window surrounds, glazed southeast corner, bay counts, glass top storey, pool, seating and rounded roof housing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.multifamilybiz.com/pressreleases/8843/developers_of_18story_muze_in_austin_top_out_build...",
+      "terms": "reference-only",
+      "use": "Name, 2100 Nueces address, 18 storeys and rooftop pool."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 2610870 · 2100 NUECES ST",
+      "use": "Address point inside the footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    }
+  ]
+}

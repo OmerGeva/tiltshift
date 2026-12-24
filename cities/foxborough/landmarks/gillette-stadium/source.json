@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "foxborough/gillette-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Football stadium with an open asymmetric north end, red club seats, high curved lamp gantries and a freestanding lighthouse. MEASURED from USGS lidar MA_CentralEastern_1_2021 (survey.npz, local bounds east -175..135 m, north -170..190 m). The axis is a mirror fit of the west and east seating, 17.75 degrees west of north through local (-28.5,-10), mean mismatch about 0.4 m. Field 79.3 m elevation, lower rows 80.9-88.2 m, club 92.2-98.7 m, suite face at 86-112 m radius, upper deck 113.6-130.5 m, lamp gantry 135.7 m, side annexes 119.4 and 122.6 m, shoulders 107 m, south ramps 111-116 m, south board top 125 m, ramp towers 111-118 m, east field house 90 m, footbridge near 91 m. East and west radii are averaged, with a 2 m survey grid and several metres of simplification at the corners. ESTIMATED: the north end was rebuilt in 2022-2023, after the survey. Its screen joins the surveyed stand ends and uses the published 370 x 60 ft size. The glass hall outline is a parabola through the surveyed ramp towers, with its depth set by the published 36,000 sq ft atrium area. Screen elevation and curve, terrace, columns, service block and stair are visual estimates. The lighthouse top uses the published 218 ft above the field. It is placed on the surveyed field axis, directly outside the hall. That position and its widths are estimates and could be 10 m out. The stair is narrower and shorter than built because the 2021 ground predates its grading. The pack keeps 2021 terrain. The south screen width is published. Row counts, aisles, suite floors, window rhythm and night occupancy are illustrative. Football markings are standard dimensions. Signs, screens, end zones and midfield are blank, with no team or sponsor art. The separate Hall building, north-west pavilion and shops are not modelled. The footprint has no generated buildings to mask. The pack draws terrain on a 32 m grid that smooths the hillside up to 2.2 m above the real north-west field corner, so the turf is lifted about 1.7 m and the first row about 1.1 m above their surveyed heights. The near mesh is about 25 kB compressed, over the 17 kB guide, because three curved seating tiers with aisles, two lamp gantries, the field and the open steel ramps cover a 300 m site. It stays below 20,000 triangles. The straight-down preview was compared by eye with the 2025 overhead.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz (EPSG-local 2 m top heights and 8 m ground), local east -175..135 m, north -170..190 m; polar breaks about local (-28.5,-10)",
+      "use": "Field centre and 17.75 degree axis, seating breaks, tier and gantry elevations, outer walls, annexes, ramps, south end and entry bridge height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead orthophoto, flown 18 March to 23 April 2025 and opened at levels 18-20. Publisher states no restrictions. Visual check only: continuous curved roof and screen across the north end, octagonal lighthouse outside it, red club seats on both long sides, gap and planting at the north-east entry, slotted ramp roof behind the south board, white annex roofs. Not traced. An early layout of the glass hall and tower was influenced by positions read from this image. Both were discarded and rebuilt from the survey and published figures."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Capture dates and use terms of the 2025 overhead imagery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/project/gillette-stadium-north-end-zone-expansion-and-renovation",
+      "terms": "reference-only",
+      "use": "218 ft lighthouse, 22,000 sq ft curved screen joining the stands, 36,000 sq ft glazed atrium (figure used to set the hall depth), bridge beside the tower. Photographs viewed for facade materials and night lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gillettestadium.com/Lighthouse/",
+      "terms": "reference-only",
+      "use": "Lighthouse height of 218 ft above the playing field and its observation deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Gillette_Stadium",
+      "terms": "reference-only",
+      "use": "Address at 1 Patriot Place, completed renovation, 2026 use and 164 x 41.5 ft south board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cbsnews.com/boston/news/gillette-stadium-unveils-giant-new-video-board",
+      "terms": "reference-only",
+      "use": "North screen published as 370 x 60 ft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_entrance_and_lighthouse.jpg",
+      "terms": "reference-only",
+      "use": "March 2025 view of the outward-leaning glass hall, tapered tower with ladder panels, two roof signs, arched bridge and stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gillette_stadium_picture_from_top_seat.jpg",
+      "terms": "reference-only",
+      "use": "November 2024 view of tier order, seat colors, ribbon board, lamp gantry and north screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.com/sports/world-cup/2026/06/11/gillette-stadium-boston-nfl-football-world-cup-soccer-grass-field/",
+      "terms": "reference-only",
+      "use": "June 2026 confirmation that the venue is in use with the rebuilt north end."
+    }
+  ]
+}

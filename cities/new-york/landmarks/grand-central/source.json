@@ -3,14 +3,14 @@
   "id": "new-york/grand-central",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original station and surrounding viaduct. The front, clock, ornament, arches and sloped approaches are simplified. The station roof follows the city model. The road splits and heights are interpolated between municipal segments.",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of the terminal, its ramps and the 42nd Street span. Wall outline follows the city footprint, rounded to 0.1 m. Roof slopes, crests, eaves, light courts and plant heights were rounded from USGS lidar returns, using 16.5 m as local ground. Overhead check: the city's 2024 orthophoto shows mitred green ranges around a pale stepped concourse roof, sunken courts north and south of it, four large fan units behind the 42nd Street range and a separate MetLife podium to the north. The lidar layout agrees with it. No pixels were measured or traced. Estimates: facade bay spacing (from the published 30 ft arch width and count of ten columns), column and pedestal sizes, mouldings, side-street bays, Vanderbilt Avenue shop windows, corner canopies, small rooftop equipment, skylight sizes, lit rooms, colours and the arch profile over 42nd Street. Road splits and heights are interpolated between municipal segments. The clock group (1914), the statue (1869) and the corner eagle are generic simplified figures. The facade tablet is left blank with no lettering.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "BIN 1035381 and BIN 1085730",
-      "use": "Terminal envelope and Park Avenue ramp base.",
+      "use": "Terminal wall outline with its narrower 42nd Street block, and the Park Avenue ramp base.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "BIN 1035381, 107 roof planes",
-      "use": "Terminal setbacks and relative roof levels.",
+      "use": "Extents of the roof ranges and the raised concourse monitor.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -55,13 +55,70 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
       "terms": "reference-only",
-      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+      "use": "Published facts: ten columns, 60 by 30 ft arches, 13 ft clock, 48 ft sculpture group, statue size and dates. No image files or text incorporated."
     },
     {
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Park_Avenue_Viaduct",
       "terms": "reference-only",
       "use": "Earlier visual study of the site and its setting. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT returns in a 150 m square centred on the terminal",
+      "use": "Roof ridge, crest, eave, court and rooftop plant heights, and the plan of the hipped ranges and concourse gable.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC Office of Technology and Innovation, 2024 orthophoto. Overhead check of the mitred roof ranges, concourse roof steps, sunken courts, four fan units and the gap to the MetLife podium. No image material incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GCT_exterior.jpg",
+      "terms": "reference-only",
+      "use": "Paired columns, pedestals, narrow bays with round windows, blank attic panels, corner blocks and shopfront awnings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Image-Grand_central_Station_Outside_Night_2.jpg",
+      "terms": "reference-only",
+      "use": "Continuous granite street wall, balustrade, lit arches and the west return at night."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GCT_Aerial-Untapped_New_York-Michelle_Young.jpg",
+      "terms": "reference-only",
+      "use": "Oblique check of the roof crest, plant deck and concourse roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GCT_colonnade_jeh.JPG",
+      "terms": "reference-only",
+      "use": "Column pedestals, window screens and low wall beside the ramp."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GCT_corner.jpg",
+      "terms": "reference-only",
+      "use": "Corner entrance canopy, curved balustrade and eagle at 42nd Street and Vanderbilt Avenue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_MetLife_Building_Park_Ave_viaduct_Summer_Streets.jpg",
+      "terms": "reference-only",
+      "use": "Front elevation rhythm and statue placement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/75001206_text",
+      "terms": "reference-only",
+      "use": "National Register nomination. Granite base, limestone above, three front arches and arched concourse end windows."
     }
   ]
 }

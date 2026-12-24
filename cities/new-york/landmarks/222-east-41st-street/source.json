@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/222-east-41st-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model using NYC Open Data. Plan, street bearing and stepped tiers follow the CityGML roof planes at 27.4, 48.2 and about 103.3 m, with small notches simplified. Penthouse rim is 111.0 m versus 110.8 m in BUILDING, and low rooftop equipment reaches an estimated 111.6 m. The 2024 overhead photo was compared by eye. It shows the stepped west, south and north terraces, a long open plant well within a raised western screen, a pale unit on the southern penthouse and the separate Vanderbilt tower to the east. Floor spacing, bay widths, stone and glass divisions, north and east elevations, louvers, canopy, equipment sizes, colors and room lighting are estimates. No signs, logos, photo tracing or photo measurements used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1087632, DOITT 996723",
+      "use": "Building identity, street outline cross-check, bearing, construction year and 363.57 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013147503",
+      "use": "222 East 41 Street address, 25 floors and 2001 construction.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 996723, new-york/3/3_2/77",
+      "use": "Placement, replacement position, setbacks and five roof planes at 27.4, 48.2, 103.1, 103.5 and 111.0 m.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check of terraces, open plant well with two fans, rooftop units and the gap to the eastern neighbor. No pixels or measurements used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2016/04/1-01314-0015-m98fgjvc.jpg",
+      "terms": "reference-only",
+      "use": "Southwest view. Pale stone piers and louvers at street level, punched windows with wide corner bays, green glass portions and two setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Bldg_41_%26_Tunnel_Exit_Sts_jeh.jpg",
+      "terms": "reference-only",
+      "use": "Partial northwest corner. Glass volume above a stone base and a projecting steel canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://perkinswill.com/project/nyu-langone-222-east-41st-street/",
+      "terms": "reference-only",
+      "use": "Current medical use, 25 stories, glazed lobby with steel mullions and phased completion in 2019."
+    }
+  ]
+}

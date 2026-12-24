@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "orlando-arena/kia-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the arena at 400 W Church Street, open and in use as Kia Center (Amway Center until December 2023). Measured from USGS lidar: main outline and 35 m flat roof, dome rim and profile, stair towers, glass hall, terrace, corner pavilion outline and roof, fin top, mast tip, low western halls, dock canopy, bridge and tree crowns. Heights are above a 33.0 m plaza datum; grade at the model origin is 32.3 m, so the recipe adds 0.7 m. Estimated by eye: window positions and sizes, mullion spacing, floor and soffit levels, canopy and columns, the open deck under the pavilion, fin thickness, mast width, west and south wall openings, bridge underside and window band, colours, night occupancy and forecourt paving limits. The roof is opaque, so the seating bowl, tiers and playing surface are not visible and are not modelled. Displays and sign positions are blank; names, logos, the lettered forecourt pylon and flags are left out. The bridge stops at the face of the neighbouring garage, which is outside this object. The survey dates from 2018, so later changes are only checked against photos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_FDEM_Orange_2018: pack survey.npz height rows 464-574, cols 470-562 (local x -84 to 102, y -96 to 126 m), ground rows 118-143, and EPT points for local x -85 to 100, y -75 to 125 m (54 nodes, 1,058,977 points)",
+      "use": "Position, outline and heights above 33.0 m. Main block x -54.6 to 76.9, y -53.6 to 109.8, roof 35.0, parapet 35.9. Dome rim radius 60.2-75.2 about (10.8, 26), crown 43.2. Stair towers 38.2. Glass hall x -23.6 to 47, y to 116.7, top 27.3. Terrace 12.0, guard 14.1. Pavilion roof 28.0, guard 30.2, penthouse 31.2. Fin 37.0-40.9. Mast tip 54.73 at (88.4, 115.3), a cluster of ten unclassified and high-noise returns absent from the raster. West halls 12.9 and 7.0. Dock 7.2. Bridge top 16.3, meeting the garage face near y -94. Tree crown positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Orange_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-81.38604,28.53720,-81.38196,28.54080&bboxSR=4326&imageSR=26917&size=1000,1000&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, capture date not stated. Oval pale dome on a pale flat roof, corner pavilion at the northeast, glass hall on the north, low halls on the west, southern bridge to the garage and freeway ramps to the east. Layout check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kia_Center_12-22-24.jpg",
+      "terms": "reference-only",
+      "use": "December 2024 view of the northeast corner: raised curved glass prow, notch with mesh fin and tapering mast, curved display, terrace on round columns and projecting glass hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Amway_Center_from_Suntrust_Center_parking_deck.jpg",
+      "terms": "reference-only",
+      "use": "East side: scattered slot windows that lengthen northward, large display near the south, precast tower, louvered top band and low dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Amway_Center.jpg",
+      "terms": "reference-only",
+      "use": "Dusk lighting of the northeast corner, lit fin, entry forecourt and partly lit glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Amway_Center,_Orlando.jpg",
+      "terms": "reference-only",
+      "use": "Northwest corner: square windows, precast base and stair tower, louvered screen, end wall of the glass hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Amway_Center-3.jpg",
+      "terms": "reference-only",
+      "use": "North entry: wide upper panes, tall concourse bays, thin canopy, slim columns and door groups."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Amway_Center,_Orlando_2.jpg",
+      "terms": "reference-only",
+      "use": "Pavilion glazing bands, open lower deck, terrace guard and two slatted roof shelters."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kia_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, opening in 2010, current name and tenants, precast, aluminum and glass exterior, display sizes."
+    }
+  ]
+}

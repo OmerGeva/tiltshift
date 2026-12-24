@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "clemson/tillman-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Clemson's Main Building (Tillman Hall, Old Main) with its attached annex and memorial auditorium. Lidar supplied the 7 degree clockwise axis, plan extents, roof planes, eaves and tower ledges, relative to 235.0 m ground. The survey is of the 2019 project; the auditorium has since been refurbished. Estimates: window sizes, positions and sills, brick and stone hues, mouldings, wall faces below eaves, the wider tower base (6.9 m), rear and auditorium side openings, low west porch, and finial tip (44.25 m against a highest return of 43.7 m). Clock ticks and dentils are generic. Lettering, terra cotta relief, stained glass, the statue, plaza and trees are left out. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "SC_SavannahPeeDee_1_2019 EPT, returns within local x -110..50, y 250..410 m of -82.837, 34.677 (classes 1 and 2); survey.npz rows 662-701, cols 472-504",
+      "use": "Building bounds about x -80..-14, y 303..378 m. Rotated about local (-32, 328): tower shaft 6.3 x 6.2 m centred at u 11.85, v 0.18, eaves 35.2 m, highest return 43.7 m; hall u -17.2..15.0, v -20.9..20.9, eaves 16.5 m, upper deck ridge 21.8 m, vents 25.5 m; annex flat roof 23.8 m; auditorium ridges 15.9 m, north aisles 8.0 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/SC_SavannahPeeDee_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP m_3408218_sw_17_060_20230411, captured 2023-04-11 (0.6 m, public domain). Pale upper deck, dark perimeter slopes, end cross gables, square tower on the east side, pitched cruciform auditorium with north arm, separate long building to the west. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tilman_Hall,_Clemson_University.JPG",
+      "terms": "reference-only",
+      "use": "Tower front: round entrance arch, fanlight, three-by-three windows, dial, belfry arches, white cornices, pediments, dormers and window rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CU_Tillman_Hall_Aug2010_02.jpg",
+      "terms": "reference-only",
+      "use": "Field side: gable with half-round window, dormer, ventilator, annex volume and the auditorium entrance gable with paired portals."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tillman_Hall_CU.jpg",
+      "terms": "reference-only",
+      "use": "Tower stage order, metal pyramid roof, finial and dial proportions by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tillman_Hall.jpg",
+      "terms": "reference-only",
+      "use": "Opposite end gable with tall arched window and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Tillman_Hall_at_Clemson_University",
+      "terms": "reference-only",
+      "use": "Identity, three storeys, brick, architects Bruce & Morgan, attached auditorium, and the 2020 request to restore the Main Building name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.preservesc.org/2026-sc-historic-preservation-award/tillman-hall-auditorium",
+      "terms": "reference-only",
+      "use": "Current status: the auditorium rehabilitation received a 2026 state preservation award."
+    }
+  ]
+}

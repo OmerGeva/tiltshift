@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "georgia-tech/tech-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Tech Tower, the Lettie Pate Whitehead Evans Administration Building, 225 North Avenue NW: the 1888 brick building with its central tower, entrance porch, canted east end and north library wing. In use as offices after the renovation that ended in 2017. Measured from USGS lidar: position, plan extents, eaves, ridges, hips, tower width and spire slope. Estimated: the spire apex near 39 m (extrapolated from its measured slope, highest return 37.7 m) and its finial, wall lines set about 0.35 m inside measured eaves, window sizes and storey levels, trim depths, loggias, porch arches, tower gables, north and east windows, chimney use and the canted corners. The four sign letters on each tower face are replaced by blank lit blocks. The hillside stair, lamps, trees, low northeast annex and neighboring buildings are left out. No survey building exists in this pack, so there is no replacement mask. The overhead photo is USGS NAIP Plus at roughly 1 m resolution. It confirms the roof layout but cannot resolve vents, and the service returned no capture date for the displayed tile. The city server lists no imagery layer at its root.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018: tiles/georgia-tech/survey.npz height rows 361-385, cols 606-631 (local E 188..240, N -302..-252); plus EPT nodes of depth 8 and finer clipped to local E 170..260, N -325..-245 (57913 returns, 17317 class 6)",
+      "use": "Siting, plan extents, eaves, ridges, roof planes, tower and porch heights, grade. Heights above 301.4 m NAVD88: front eaves 15, link eaves 17.5, main ridge 20.2, east ridge 21.8, hip apex 25.4, tower eaves 27.7, highest spire return 37.7, north wing 13.4, porch 6.4. Tower cornice spans E 207.9..216.4, N -298.4..-289.8.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by USGS and USDA, capture date not returned. Checked the tower in front of a central hip, twin front pavilions, projecting east end, separate north wing with flat top and hipped end bay, and the porch. A low flat annex adjoins on the northeast. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Tech_Tower",
+      "terms": "reference-only",
+      "use": "Identity, address, 1888 completion, red brick with granite trim, seven-storey tower, four lit signs, copper shingles, current office use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.gatech.edu/archive/features/renovating-tech-tower.shtml",
+      "terms": "reference-only",
+      "use": "Current status after the 2017 reopening, removal of the exterior fire stairs, garden-level entry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tech_Tower_Building_-_2.jpg",
+      "terms": "reference-only",
+      "use": "South front: bay count, window groups, belts, porch arches and tower stages."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tech_Tower_Building_-_5.jpg",
+      "terms": "reference-only",
+      "use": "South front from farther away: roof outline, dormer and canted east end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tech_Tower_Building_-_1.jpg",
+      "terms": "reference-only",
+      "use": "Northwest side: library wing windows, stone base, north gable and chimney."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tech_Tower_Building_-_7.jpg",
+      "terms": "reference-only",
+      "use": "West side: large gable, stacked loggias and turrets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tech_Tower-7.jpg",
+      "terms": "reference-only",
+      "use": "Tower detail: triple windows, recessed brick panel, cornice, corner turrets and spire."
+    }
+  ]
+}

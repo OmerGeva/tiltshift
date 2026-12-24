@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/485-lexington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry of 485 Lexington Avenue, simplified from NYC Open Data on its main street axes. Measured: 82 by 61 m footprint; tiers at 18.7, 40.8, 52.1 and 64.6 m; 31.8 by 34.2 m slab with roof deck at 111.7 m, parapet at 116.1 m and equipment to 117.7 m; plan positions of the four main cooling units. The footprint record gives 362.56 ft (110.5 m) as roof height. The CityGML deck and parapet are used instead. Estimated: 1.44 m bays, 3.63 m floor spacing, 6.4 m stone base, storefront and garage divisions, central portal, colors, night occupancy, round tank, small vents, fans, equipment heights not in CityGML, and terrace furniture. No lettering, logos or artwork reproduced. The 2024 city orthophoto was inspected by eye. No pixels were traced or measured. Its capture day is not stated by the service.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 556866, BIN 1036206",
+      "use": "Site, street alignment, footprint, year and roof height cross-check. Replacement target.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 556866, tile 3/3_3 command 24",
+      "use": "CityGML roof planes for the setbacks, slab, wings, parapet, penthouse and rear cooling well.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013010023",
+      "use": "Address, 30 floors, office use, retail and garage areas.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1036206, source IDs 1212001032-1212001035",
+      "use": "Position and plan size of the four main roof cooling units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, level 20 tiles around 40.7541, -73.97335. Overhead check: three wrapped setbacks on Lexington, 46th and 47th, pale coping, tan roofs, three twin-fan units along the north parapet, one single unit at the west, round tank and dark penthouse at center, separate cooling well on the east wing, furnished terrace at the 46th Street setback, light courts beside 750 Third Avenue. Capture day not stated."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2016/10/485_lexington_425.jpg",
+      "use": "Street view from 47th and Lexington. White base, dark shop windows, dark central portal, charcoal spandrels and projecting vertical fins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/5bb7babee666697963b7619e/1539886344759-23YY2635V3OMW2VCY73Y/485_Lexington_Ave.jpg",
+      "use": "Witkoff photo of the Lexington front at dusk. Bay count, dark parapet and louver band, three setbacks, short runs of occupied offices."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_City_Women%27s_March_-_15.jpg",
+      "use": "Fin rhythm, pale stone fascia and storefront proportions on Lexington."
+    }
+  ]
+}

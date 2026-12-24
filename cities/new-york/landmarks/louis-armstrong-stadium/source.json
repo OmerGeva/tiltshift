@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/louis-armstrong-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of the 2018 stadium, shown with its roof open so the court is visible. Outline and orientation are measured from the NYC footprint. Published facts fix the 30 m roof support level, 73 m (240 ft) by 4.3 m (14 ft) canopy trusses, two panels of about 1,930 sq m and an opening of about 3,545 sq m. The panel width, terrace, corner volumes, louver spacing, seating rake, row count, court level and roof crown are estimates judged by eye from photographs. The 41 ft footprint height and the 2017 lidar both predate completion and were not used for height. Louvers are grouped into 25 courses in place of about 14,250 clay pieces. The narrow brick apron at the south gates is a simplified part of the promenade. Screens are blank and all lettering, logos and sponsor marks are omitted. The 2024 state orthophoto was compared by eye only. It shows the roof closed. No photo was traced, sampled or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4615049, DOITT ID 1107938, object 1062220",
+      "use": "Site, orientation, 111.5 by 89 m outline, north stair projection and removal of the survey duplicate. Its 41 ft roof height is not used.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4467715, 4539544, 4543797, 4458807 and 4617093",
+      "use": "Check clearance from Arthur Ashe Stadium, the indoor tennis center, the octagonal pavilion and two service buildings.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170511_25212.copc.laz, returns within 130 m of the site",
+      "use": "Local grade and surrounding clearances. The May 2017 flight shows the site excavated, so it supplies no stadium height.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo, New York State ITS Geospatial Services, spring 2024 (exact day not stated). White rectangular roof with its long side facing the brick promenade to the south-southeast, two membrane halves meeting on a north-south line with parallel ridges, pale fixed canopies at both sides, a terrace and two projecting corner volumes on the south, service additions on the west, and separate neighbors on every side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cimolai.com/portfolio/louis-armstrong-stadium/",
+      "use": "Roof supported at 30 m and approximate 90 by 100 m fixed building.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.geigerengineers.com/project/1552841705933/louis-armstrong-stadium",
+      "use": "East and west fixed canopies, 14 ft deep trusses spanning 240 ft, and two 20,800 sq ft moving panels.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archpaper.com/2018/08/louis-armstrong-stadium/",
+      "use": "Reported 38,160 sq ft roof opening, read in a search summary because the page blocked direct access.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hok.com/projects/view/louis-armstrong-stadium/",
+      "use": "Terracotta louvers on the north and south, retractable PTFE roof, 14,000 seats, and photos of the bowl, corner screen, gates, terrace and underside.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/908889/louis-armstrong-stadium-rossetti",
+      "use": "Photos of the facade rhythm, corner volumes, terrace stair, parked roof panels, exposed truss and night lighting.",
+      "terms": "reference-only"
+    }
+  ]
+}

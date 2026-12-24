@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "indiana/indiana-memorial-union",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The connected student union, its Student Activities Tower, central hall and Biddle Hotel, modelled alone. Plan edges, ridges, eaves and roof heights come from the 2017 USGS surface at 2 m spacing, converted to elevation with the 8 m ground grid because grade falls about 8 m northward across the site. Edges carry about 1 to 2 m of uncertainty and top returns include trees, so roofs under canopy were read between crowns. Window counts and sizes, storey heights, dormer widths, arches, canopy columns, skylight rise, mast shapes, materials and colours are estimates checked by eye against photographs. The adjacent low building on East 7th Street is separate and is not modelled. The official carving, lettering and seal over the tower door are omitted. Overhead view checked: Indiana 2024 orthophotography. In it the tall roofs lean west of their surveyed footprints, so no position was taken from it. ",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IN_Statewide_Opt2_B4_2017 EPT · survey.npz height and ground, local bounds x -245 to -27.8, y -10.4 to 112. Elevations below are metres above a 230 m datum; anchor grade is 238.05 m",
+      "use": "Measured masses and heights. Student tower x -200 to -181, y 56 to 74, roof 43.0, corners 44.5, penthouse 49, top mast return 51.9. Hotel tower x -80 to -60, y 58 to 80, parapet 36.3, crown 41.5, mast return 44.5. East wing x -46 to -28, y -10 to 80, ridges 30.3 and 26.8. Central hall flat roof 24.5, west hall ridge 27.3, founders range ridge 29.6, chimney 34, north cross-gables 25.4, west terrace block 14.0 and 9.5.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IN_Statewide_Opt2_B4_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 county 18105 all roads, streets around the local bounds x -245 to -28, y -10 to 112",
+      "use": "Check of the site between East 7th Street and the campus drive, and access orientation. No building dimensions.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2024_Imagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Indiana Geographic Information Office, spring 2024, published CC0. Confirmed the roof sequence, two groups of three skylights, louvred hotel crown, tower penthouse, wall dormers, terraces, diagonal canopy and gaps to the neighbours. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imu.indiana.edu/about/history.html",
+      "terms": "reference-only",
+      "use": "Identity, 1932 dedication, later continuation centre and hotel, and continuing use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Indiana_Memorial_Union",
+      "terms": "reference-only",
+      "use": "Address at 900 East 7th Street, student tower and hotel uses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:IMU_-_P1100141.JPG",
+      "terms": "reference-only",
+      "use": "Hotel north front: floor rhythm, stone gable, two dormers, blank upper tower and louvred crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Indiana_University_Bloomington_-_Indiana_Memorial_Union_Biddle_Hotel_and_Conference_Center_-_panoramio.jpg",
+      "terms": "reference-only",
+      "use": "Hotel massing, limestone and slate tones, arrival block."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Indiana_Memorial_Union,_Indiana_University_Bloomington.jpg",
+      "terms": "reference-only",
+      "use": "South tower entry: pointed portal, broad steps and paired windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:IMU_tower_top_P1000039.jpg",
+      "terms": "reference-only",
+      "use": "Student tower upper windows, raised corners, antenna, flagpole and green penthouse roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Indiana_Memorial_Union_10152005.JPG",
+      "terms": "reference-only",
+      "use": "Roof relationship of the student tower, cross-gable, chimney and hotel seen from the north."
+    }
+  ]
+}

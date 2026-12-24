@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/52-white-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1866-68 store and loft at 52 White Street. Measured inputs: NYC footprint for plan, placement and frontage, PLUTO for five floors and building depth, 2017 lidar for the sloping roof (about 24.6 m at the street, 23.0 m at the yard), 25.2 m cornice, 26.3 m pediment, party wall, front bulkhead, rear stack, skylight and low rear addition. The footprint sits about 0.94 m from the CityGML and lidar walls. The footprint shape is moved by that amount so the front, yard wall and party walls meet the neighbors built from CityGML. Estimates: storey heights, column and arch profiles, ornament, colors, fire escape dimensions, occupied rooms and small roof vents. The entire yard elevation is illustrative because no permitted view of it was found. The pediment cartouche and storefront are left blank. The permitted 2024 overhead photo was inspected for roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 57935, BIN 1002196",
+      "use": "Plan, orientation, construction year and 78.54 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001930008, 52 White Street",
+      "use": "Address, five floors, 30 ft frontage and 93 ft building depth.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 40 m each side of E 584134.21 N 4507998.88 (EPSG:6347)",
+      "use": "Roof slope, cornice and pediment heights, skylight, party wall, bulkhead, stack and rear addition above local ground. Historical samples, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 102539 and 779405, adjoining 50 and 54-56 White Street, New York tile 3/-2_-5 buildings 102 and 107",
+      "use": "Party walls and street line for alignment of the footprint.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1711.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report p. 169. Identity, 1866-68 date, Henry Fernbach, marble Second Empire front, segmental arches, end piers, cast-iron storefront, bracketed metal cornice, dated pediment and stepped vault light."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2024/04/henry-fernbachs-1868-52-white-street.html",
+      "use": "Recent facade photographs. Four bays, paneled piers, two-over-two sash, colors, fire balcony and walkway, air conditioners, cornice brackets and neighboring fronts. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC 2024 orthoimagery, zoom 20 at the site. Exact capture day not stated. Pale continuous roof, dark central skylight, two small hatches, pale flue caps near the street, stucco stack at the northeast corner, east party wall, taller planted terrace to the west and dark roof to the east. No pixels, traces or measurements used."
+    }
+  ]
+}

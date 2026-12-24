@@ -3,14 +3,14 @@
   "id": "san-francisco/saints-peter-and-paul-church",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Saints Peter and Paul Church. DataSF footprint and mask. Estimated height reference 58 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Simplified twin spires and dome.",
+  "checked": "2026-12-24",
+  "description": "Saints Peter and Paul Church, its rectory and rear wing. Survey basis: DataSF footprint 201006.0001265 and USGS lidar set the plan, tower centres and stage widths, roof levels, gable apexes and cross tops (59.5 m above map ground at the anchor, 23.3 m). Estimated by eye from photos: facade band heights, arcade and rose sizes, portal depth, door sizes, colors and lighting. Side and rear church windows, rectory and wing window spacing, and clock hand positions are illustrative. Clocks appear only on the two west tower faces seen in photos. Carved figures, reliefs and lettering are omitted. The overhead photo is coarse at this site, so small roof equipment follows lidar alone.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 1264 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/0_5/288",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "sf16_bldgid 201006.0001265 (SF0089015). Filtered row 1264 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/0_5/288",
+      "use": "Building location, orientation, wing outlines and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 501.93, 2839.79 m, radius 73 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, local centre 501.93, 2839.79 m, 55 m half-width square, class 1 and 2 returns",
+      "use": "Heights and widths of the towers, pinnacles, spires, gables, nave roof, penthouse, rectory roof and rear wing.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "Overhead orthophoto, USDA and USGS The National Map, service refreshed June 2024, site capture date not stated. Viewed at -122.41095,37.80115 to -122.40965,37.80205. Checked the long raised centre roof, lower side roofs, twin front towers, rear penthouse, red tile rectory roof to the west and open yard. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_facade_-_Saints_Peter_and_Paul_Catholic_Church_-_San_Francisco,_CA_-_DSC02576.jpg",
+      "use": "Front bay count, 5-12-5 arcade, twelve-part rose, receding portal, medallions, side doors, belfry tracery and west tower clock."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Catholic_Church,_San_Francisco-_July_2022.JPG",
+      "use": "West tower side gable, triple window and second clock, rectory tile roof, chimney and storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Church_San_Francisco_2025a.jpg",
+      "use": "Tower stages, pinnacles, gold crosses, cream upper stages over grey stone, no clocks on the east tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Church_San_Francisco_2025b.jpg",
+      "use": "Second check of the facade rhythm, corbelled gables and blank wall areas."
     }
   ]
 }

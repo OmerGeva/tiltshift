@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "lambeau/lambeau-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry in the city frame, centred on the bowl at local x -16, y 36. Heights are metres above the playing surface, whose median return is 188.88 m. Measured from the 2020 USGS survey: field-wall radii 39-66 m, front of the suite ring 92-120 m, outer ring 109-144 m, one bowl rake rising from about 1 to 21.9 m, ring roof 37.5 m, west wing 41.7-42 m, west shafts 44.9 m, north shafts 43-45 m, south stand roof 50-54 m with a 52 m centre block, floodlight tops 55 m, atrium roof 32.5-34 m, lantern 40.9 m, northeast block 39-40 m, east shafts 41.5 m, low south wing 5-15 m. Outer grade falls from +5.7 m in the west to -0.4 m in the east. Estimated by eye from photographs: facade bay counts, storey lines, window sizes, materials, row and aisle spacing, tunnel openings, canopy undersides, the hidden third tier in the south corners, gate canopies and stair treads. The survey predates the 2023 screens. Their 48 by 220 ft size is a published figure; their base height and depth reuse the surveyed supports of the older boards and are estimates. Later changes to the parking lots and practice buildings are outside this model. All screens, signs, plaques, flags of the team and field markings that carry names or logos are left blank or omitted, and the two bronze statues are not modeled. No survey building is replaced because this local pack has none. The close model exceeds the 17,000 byte guide because the open bowl shows all of its 72 radial sections, stepped seating and aisles at once, and every side of the ring has its own frontage. It stays below both triangle guides.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WI_Brown_2_2020 · tiles/lambeau/survey.npz and EPT nodes to depth 9 (1,369,563 returns) · local bounds x -160..200, y -205..205 m",
+      "use": "Position, outline radii every 10 degrees, bowl rake, roof levels, light masts, screens' supports, gate shafts, atrium, lantern, attached low wing and surrounding grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WI_Brown_2_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIP overhead orthophoto, tiles m_4408840_ne/nw_16_060_20220622, captured 2022-06-22 at 0.6 m. Inspected top-down for the pale continuous roof ring, triangular atrium roof with round lantern, green-seat blocks on the east rim, angled south stair block, attached southeast service wing and north-south turf. Nothing was traced or measured from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Empty_Lambeau_Field_from_stands_2026.jpg",
+      "terms": "reference-only",
+      "use": "Current bowl in December 2026: silver benches, gold aisles and portals, green east club seats, single wide north screen, three mast banks on each side and two flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Empty_Lambeau_Field_December_2026.jpg",
+      "terms": "reference-only",
+      "use": "West stands, stacked south decks, goal net poles and southeast tunnel in December 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_(19951621245).jpg",
+      "terms": "reference-only",
+      "use": "Oblique view in 2015 of the southeast and southwest canopies, three-part south stands, lantern roof and masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lambeau_Field,_Green_Bay,_Wisconsin_(9179635075).jpg",
+      "terms": "reference-only",
+      "use": "North gate shafts and clock, brick piers, open concourse, pale spandrel and green upper windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lambeau_Field,_Green_Bay,_Wisconsin_(9179626311).jpg",
+      "terms": "reference-only",
+      "use": "East front: pier rhythm, corner block, set-back green upper floor and two gate shafts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay,_WI.jpeg",
+      "terms": "reference-only",
+      "use": "West gate: paired brick shafts, pale returns, three-bay green and glass centre."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_Football_Stadium_-_Wisconsin.jpg",
+      "terms": "reference-only",
+      "use": "Atrium glass wall, exposed green truss, deep sloping roof edge and storefront podium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://packerville.blogspot.com/2023/04/new-video-signage-details.html",
+      "terms": "reference-only",
+      "use": "Published size of the two 2023 end screens, about 48 feet high by nearly 220 feet wide. They postdate the lidar flight."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Lambeau_Field",
+      "terms": "reference-only",
+      "use": "Identity, 1265 Lombardi Avenue address, continued operation, capacity and construction chronology."
+    }
+  ]
+}

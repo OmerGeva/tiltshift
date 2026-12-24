@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/725-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT geometry on NYC Open Data. Measured inputs: footprint of about 12.22 by 13.48 m with a 1.94 by 5.92 m rear leg, frontage direction, 27 ft (8.23 m) roof height and the position and plan size of one rooftop cooling unit. PLUTO gives 725 3 Avenue, 1960, altered 1986, two floors. The facade arrangement follows a 1980s city tax photograph, the only permitted view of the avenue front found, so later storefront changes are not represented. Signs and lettering are omitted. The 2024 and 2022 city orthophotos were inspected for the roof. Much of it is in shadow, so duct, pipe and small equipment positions are approximate and their heights are estimated. Also estimated: storey split, bay spacing, frame sizes, colors, parapet, rail, hatch, vents, seams, party walls, equal height of the rear leg and occupied rooms.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC Office of Technology and Innovation overhead photo, captured 2024, inspected at zoom 20. Flat pale roof, silver duct turning around the north side of a condenser on a red-brown platform, long pipe on the southern half, taller roofs to the south and a tower behind. Mostly in shadow. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "NYC Office of Technology and Innovation overhead photo, captured 2022, inspected at zoom 20. Confirms the two condenser fans, a smaller box beside it, duct and pipe. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://80snyc.bdon.org/photos/1/01319/0003.jpg",
+      "use": "NYC Municipal Archives 1980s tax photograph of block 1319 lot 3. Two glazed storeys, about six bays in slim metal frames, pale upper band, solid timber panel at the north end, glazed doors at the south end, light end pier, roof rail and taller masonry neighbor to the south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/43nn-pn8j",
+      "use": "NYC restaurant inspection list. A food business at 725 3 Avenue, BIN 1037584, inspected on 2026-04-10, supports that the building is still in use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "use": "NYC Department of Buildings filings for BIN 1037584. Two storeys in filings through 2021, interior work and rooftop HVAC replacement, with no demolition filing found."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 155785, BIN 1037584",
+      "use": "Outline, placement, frontage direction, 27 ft roof height and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013190003",
+      "use": "Address, two floors, 1960 construction, 1986 alteration and retail class.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1037584, globalid 15c77c6a-8534-4189-a893-9e42708f866e",
+      "use": "Position and plan size of the rooftop condenser.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

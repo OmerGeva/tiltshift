@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "uci/bren-events-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Donald Bren Events Center (built 1987, in use), 100 Bren Events Center Drive, on the local uci pack. MEASURED from the supplied 2 m survey.npz (USGS CA_OrangeCo_2011): site centre x -380, y 365 m in the pack frame, bearing of the long axis -29.5 degrees (edge fits scatter between about -32 and -28.5), roof outlines to roughly 1 m, and median roof elevations converted from height above grade with the 8 m ground grid. Main deck 36.4 m, entry-corner towers 36.4 and 36.6, tennis-side wing 30.8, plaza lobby 30.9, concourse 27.6, side aisles 27.7 to 28.0, service wing 23.7. Ground at the arena centre 16.14, so the deck is 20.2 m above the anchor. The curved bands on three sides follow lidar medians taken at 1 m steps. ESTIMATED: parapet heights, corner radii, door, window and joint layout, terrace light boxes, plaza-lobby glazing, loading door position (its 20 ft size is published), colours, night lighting and vents. The solar fields postdate the 2011 lidar and are placed by eye after the 2022 overhead photo. Trees hide parts of the north bays and the lower west and southwest walls in the survey. The grade beneath the building is interpolated. The arena is fully roofed, so the court, seating bowl and tiers are not visible and are not modelled. No names, logos, banners or the anteater sculpture are drawn. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_OrangeCo_2011 EPT, survey.npz samples in pack-frame bounds x -450 to -320, y 310 to 430 m (sha256 c7ed2ec6e16a241b49001f1d9823a815d985d121c6b7ac9a46f4a9962921ecd6)",
+      "use": "Position, orientation, roof outlines, roof elevations, curved roof profiles and site grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_OrangeCo_2011/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, image m_3311718_sw_11_060_20220425, captured 2022-04-25, 0.6 m. Checked: red flat deck with six solar fields, white bands on three sides, red corner squares, notched red concourse roof with pale parapets, paved terrace with four light boxes, service wing at the south end, separate parking structure to the north. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.physics.uci.edu/~silverma/build/Building7.jpg",
+      "use": "Street view of the entry front: rose masonry tower, pale curved roof, low cream concrete bays with rounded corners, recessed teal-framed doors and one large square-paned window.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://celery-octopus-rx3m.squarespace.com/bren-events-center",
+      "use": "Address, January 8, 1987 opening, 20 ft square loading door, small oblique photo of the massing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bren_Events_Center",
+      "use": "Identity, location beside West Peltason Drive, Parkin Architects, building still in use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stadiumjourney.com/stadiums/bren-events-center-s525",
+      "use": "Enclosed indoor arena and an entrance at the southeast corner.",
+      "terms": "reference-only"
+    }
+  ]
+}

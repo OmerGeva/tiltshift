@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "inglewood/intuit-dome",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Identity: Intuit Dome, 3930 West Century Boulevard, Inglewood, an operating arena opened 15 August 2024. DATE LIMIT: the lidar was flown on 15 October 2023 (GPS time in the point records), ten months before opening. By then the roof steel had been topped out (March 2023), the roof ring, solar arrays and east cladding were in place, and the west end was still bare lattice with construction cranes alongside. Overall geometry therefore comes from the near-final structure; the finished west skin comes only from later photos. MEASURED in the pack frame, from survey.npz and additional EPT samples of the same survey binned at 0.5 m: shell x -416.3 to -187.9, y -768.9 to -616.7 m, centre (-302.1, -692.8), semi axes 114.2 by 76.1 m, widest about 16 m up, top of shell 37.3 m above a 27.0 m plaza (published figure 121 ft, 36.9 m), white roof upstand 38.4 m. Height profile is the median top return by normalised radius. Roof ring semi axes 63.8 by 55.5 m, offset 12.9 m east; disc ring outer radius about 25 m; solar array centres detected as raised patches; office block and terraces inside the west lattice at about 19 and 23 m. ESTIMATED: a regular 48-bay net stands in for the denser real diagrid and its panel count, tube sizes, skirt height and V struts, the solid, sheer and open zones, the extent of the main entry opening, interior glazing, doors, colours, node lights and beacons. The court, seating bowl, Halo board and seven roof trusses are under an opaque roof, so they are not visible and not modelled. Plaza buildings, bridges, garage and training-court fittings are outside this model. The close model is about 41 KB, above the 17 KB guide, because 274 individually surveyed solar arrays, the triangulated net and its node lights carry the recognisable roof; the overview stays under the triangle and byte guides. A Census road centreline in the pack still crosses the footprint, where the survey shows the building; the road layer was left unchanged. No names, logos or artwork are drawn: the disc is left blank and the projected light artwork is omitted. OVERHEAD PHOTO: the public USGS NAIP image for this site is dated 11 May 2022 and shows excavation, so it cannot verify the finished roof. The USDA APFO NAIP service did not respond, and no permitted vertical photo of the completed arena was found. Two oblique 2026 aerial photos were used for facts instead. Shell nodes east of the lattice sit a median 0.35 m below the survey top returns (10th to 90th percentile -1.15 to +0.30 m). The survey is unclassified for buildings and includes cranes beside the shell, which were kept out by an elliptical limit and median heights. replace is empty because the pack has no generated buildings.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, flown 2023-10-15 UTC; survey.npz bounds x -417..-187 m, y -769..-616 m",
+      "use": "Site, outline, shell profile, roof ring, solar array positions and height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead check, USDA NAIP m_3311806_nw_11_060_20220511, 11 May 2022: site under excavation and foundations, predates the shell. Confirms location only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intuit_dome_from_the_air_pic_2.jpg",
+      "use": "Oblique aerial, 19 April 2026: finished pale panels, blue disc in a white ring, swirling solar field with a blank swath, sheer west band and exposed red steel at the northwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intuit_Dome_from_the_air_1.jpg",
+      "use": "Oblique aerial of the completed roof: solar layout, roof ring and solid east skin."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intuit_Dome_Exterior_and_Main_Entrance.jpg",
+      "use": "Main entry opening, red tubes, folded mesh panels, panel edges and lifted skirt."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intuit_Dome_from_L.A._Clippers_Plaza.jpg",
+      "use": "North plaza side: skirt, struts and lobby position."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intuit_Dome_Eastern_Exterior.jpg",
+      "use": "Night view through the sheer end: glazed practice courts, office floors, blue node lights and red roof beacons."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intuit_Dome_Fa%C3%A7ade.jpg",
+      "use": "Night colour of the net, node lights and white interior walls."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.structuremag.org/article/intuit-dome-is-nothing-but-net/",
+      "use": "Shell top 121 ft above grade, membrane panels on a steel diagrid, seven roof trusses, partly open lobby, court 32 ft below grade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Intuit_Dome",
+      "use": "Address, operating status, 15 August 2024 opening and capacity."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.turnerconstruction.com/insights/final-steel-beam-set-in-roof-of-new-los-angeles-clippers-arena",
+      "use": "Final roof beam set in March 2023, before the lidar flight."
+    }
+  ]
+}

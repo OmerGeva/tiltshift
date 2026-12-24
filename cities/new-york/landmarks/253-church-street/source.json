@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/253-church-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 253-255 Church Street, a six-story store and loft in the Tribeca East Historic District. Measured: footprint and placement from the NYC building record, and roof, parapet, end pier, terrace, bulkhead, shed and skylight levels from 2017 lidar averaged on a 1 m grid. Estimated by eye: floor spacing, pier and window widths, relief depths, brick patterns, storefront divisions, entrance pediment, colors, air conditioners, planting and small roof fittings. Rear windows and the occupied rooms at night are illustrative. The rear facade was not visible in the references. Roof layout was checked against the 2022 and 2024 city orthophotos, which were viewed for reference and neither traced nor measured. Lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 149961, BIN 1001893",
+      "use": "Plan, placement, facade bearing and 86.17 ft roof height, taken as the parapet.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001740014, 253 Church Street",
+      "use": "Address, six floors, 50 ft frontage and 1866 construction year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 25 m each side of E 584010.15 N 4507915.06 (EPSG:6347)",
+      "use": "2017 NYC lidar. Roof, parapet, pier, terrace, bulkhead, shed and skylight levels relative to Church Street grade at 7.1 m. Historical samples, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1711.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report LP-1711, pp. 87-88. Identity, 1865-66 building, 1896 sixth story, 1927 brick facade, eight bays, double-height base, tripartite second-floor windows, arched south entrance and basket-weave parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://nyclandmarks.lunaimaging.com/MediaManager/srvr?mediafile=/Size4/NYClandmarks~2~2/1568/LP1711_273_253-255ChurchSt.jpg",
+      "use": "LPC designation photograph. Whole facade, end pier heights, bay rhythm and neighbors around the time of designation."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://nyclandmarks.lunaimaging.com/MediaManager/srvr?mediafile=/Size4/NYClandmarks~2~2/1568/LP1711_272_253-255ChurchSt.jpg",
+      "use": "LPC designation photograph. Base close-up. Herringbone spandrels, lozenges and entrance pediment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noahre.com/hubfs/Flyers/C/2,896%20SF%20-%20253%20Church%20Street%20(Partial%204th%20Floor).pdf",
+      "use": "Recent undated street photograph on the cover. Current brick and cornice colors, black shopfronts, and window air conditioners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Overhead photograph. NYC OTI citywide orthoimagery, captured 2024, exact day not stated. Dark membrane roof with rear seams, three pale strips near the front, two central skylights, planted southwest terrace, sloping south bulkhead, reddish south party wall and rear court notch."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "Overhead photograph. NYC OTI orthoimagery, captured 2022, exact day not stated. Confirms the same skylights, terrace, bulkhead and connections to 251 and 257 Church Street."
+    }
+  ]
+}

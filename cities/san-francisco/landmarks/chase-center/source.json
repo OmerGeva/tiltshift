@@ -3,17 +3,65 @@
   "id": "san-francisco/chase-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Chase Center. USGS laser survey for placement, scale and form. Estimated height reference 49 m. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Oval envelope and horizontal bands approximate the arena.",
+  "checked": "2026-12-24",
+  "description": "Chase Center with its two office buildings, Third Street gatehouse, plaza and retail terraces. Measured from USGS laser returns: spiral drum radii every 10 degrees, wing and crescent outlines, parapet and roof heights (arena roof 40.8 m), office outlines and roofs (podiums about 26.5 m, towers about 49 m, plant to 54 m), gatehouse roof 12.2 m, plaza level about 3 m and terrace levels 4.6 to 7.7 m. Outlines are simplified. Estimated by eye from photographs: shell seam heights, glass and soffit extents, bay and panel spacing, perforations, floor division, roof garden and lawn positions, small rooftop equipment, trees, colors and lighting. The sphere sculpture, logos, sign lettering and screen content are left out. The overhead comparison used USDA NAIP imagery of 18 May 2022. The close model exceeds 17,000 compressed bytes because one record covers a whole block: the arena, two towers, the gatehouse and four retail pavilions, none of which are in the base survey.",
   "sources": [
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 2522.00, -910.00 m, radius 187 m",
-      "use": "Location, orientation and dimensions from the elevated structure within this area.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 230 m square half-width around -122.3873731, 37.76780123",
+      "use": "Location, orientation, wall radii, outlines, roof and terrace heights. Heights are above a median ground return of 3.69 m.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3893,37.7663,-122.3855,37.7693&bboxSR=4326&imageSR=26910&size=1200,1200&format=jpg&f=image",
+      "use": "Overhead photograph, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured 18 May 2022. Checked the off-centre round roof, northeast wing and eastern crescent with cut ends, perimeter rails, two towers on planted podiums, oval gatehouse, two lawns and retail roofs. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://projects.sfchronicle.com/guides/chase-center/architecture/",
+      "use": "Arena height of about 135 feet, looping aluminum bands with perforations, two glass entrance walls, 68 by 38 foot screen, oval gatehouse and northeast terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://clarkconstruction.com/our-work/projects/chase-center",
+      "use": "Two 11-story office buildings beside the arena."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center.jpg",
+      "use": "Southeast entrance: leaning glass, columns below a timber-colored soffit, white bands and brown base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_Warriors.jpg",
+      "use": "Roof layout, parapet rails, maintenance crane and overlapping wall bands from the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_November_2019.png",
+      "use": "Plaza glass, framed screen and white light lines along the seams at night."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7831).jpg",
+      "use": "Glazed podium facade with pale floor bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chase_Center_-_July_2019_(7761).jpg",
+      "use": "Northeast wing with ribbon window, white lip and dark soffit."
     },
     {
       "kind": "reference",

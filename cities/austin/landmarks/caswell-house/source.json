@@ -3,14 +3,14 @@
   "id": "austin/caswell-house",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The turret profile uses the municipal maximum as an upper guide since the older roof survey misses the tip. Window spacing, stonework, porch rails, gables, roof hue and garden beds are interpreted.",
+  "checked": "2026-12-24",
+  "description": "Roof planes, eave lines, flat crest, dormer, chimneys, porch edges and the slender turret cone were measured from classified 2017 lidar returns. The municipal footprint gives the clipped porch corner. It sits about 1.5 m north of the lidar roof, and the lidar position is used. The 16.92 m turret tip agrees with the municipal maximum of 16.89 m. Porch bays, rusticated piers, balustrades, brackets, slate, pale limestone, the paired dormer columns and red window frames follow public photographs, judged by eye. Storey levels, window sizes, the north, west and northwest facades, stair dimensions, lit rooms and garden beds are estimates. The perimeter iron fence is omitted because no permitted survey locates it.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 698718 (3/-1_2/123)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, local envelope, axes, clipped southeast porch corner and recorded maximum height.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74771269, 30.27897955",
-      "use": "Main roof rises from 8 to 14 m, with a lower west arm and separate north and south pavilions.",
+      "use": "Local heights and edges of the hipped roof and 13.8 m crest, west wing, north and south gables, two flat northwest roofs, east dormer, five chimneys, porch roof at 7.8 m and turret. Ground variation around the house.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -68,6 +68,24 @@
       "url": "https://sah-archipedia.org/buildings/TX-01-AU63",
       "terms": "reference-only",
       "use": "Queen Anne detailing and steep conical roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "StratMap 2021 orthophoto, Texas Geographic Information Office and partners including City of Austin, flown January 2021. Viewed from overhead for the flat crest with a pale border, west hip, north and south gables, east dormer, five chimneys, two flat northwest decks, pale ridge caps and adjacent driveway. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_H._Caswell_House.jpg",
+      "terms": "reference-only",
+      "use": "Seen from the southeast. Two-level porch with rusticated piers and balustrades, stone south bay with an arched window, narrow paired west wing windows, blue-gray slate and dormer colonnettes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Daniel_H._Caswell_House_1.jpg",
+      "terms": "reference-only",
+      "use": "Seen from the east. Two porch bays with the entrance in the northern one, brackets and dentils, slender slate turret cone set in from a broad pale cornice, white finial and red window frames."
     }
   ]
 }

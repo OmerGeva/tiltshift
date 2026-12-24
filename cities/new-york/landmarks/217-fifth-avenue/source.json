@@ -3,8 +3,8 @@
   "id": "new-york/217-fifth-avenue",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Park Slope five-story shop and apartments. Oriented rectangle follows the photogrammetric footprint. Roof elevation above grade is 57.59 feet. Floor spacing, brick color, sash, storefront glazing, cornice and lighting are illustrative.",
+  "checked": "2026-12-24",
+  "description": "Park Slope five-story walk-up of four apartments over a shop. Measured: the oriented rectangle follows the photogrammetric footprint, and USGS lidar gives heights above the Fifth Avenue sidewalk. The roof falls from about 18.0 m near the street to 17.2 m at the yard, the front parapet reaches about 18.85 m, and the stair bulkhead about 20.4 m, sloping down toward the yard. The city record's 57.59 ft (17.55 m) roof lies within that fall. The lidar returns sit about 0.9 m southwest of the city footprint, so roof features were registered to the party walls and their plan positions are good to about 0.5 m. Checked by eye: white roof membrane, brown coursed masonry front, three bays of dark one-over-one sash and a pale paneled shopfront. Estimated: floor spacing, window sizes, party and rear wall color, rear openings, bulkhead door, parapet thickness, night lighting and the bracketed cornice, whose profile is inferred from the neighboring building because no usable photo of the top floor was found. Sign lettering is omitted.",
   "sources": [
     {
       "kind": "data",
@@ -29,6 +29,39 @@
       "terms": "reference-only",
       "url": "https://www.compass.com/building/217-5th-ave-brooklyn-ny-11215/282499907506484581/",
       "use": "Listing text corroborates the five-story co-op and commercial space."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, all nodes to depth 9 within 26 m of -73.98047738, 40.67599286",
+      "use": "Roof fall, front parapet, north parapet, stair bulkhead, skylight and flue heights above the sidewalk returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2024, viewed at the site. White roof, gray bulkhead on the north party line about a quarter of the way back, small dark skylight on the south party line near mid-depth, flue near the yard. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+      "use": "Overhead photo, NYS ITS Geospatial Services, 2022. Same roof layout, confirming the features are permanent. Lower roofs to the north and level roofs to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ripcony.com/wp-content/uploads/2023/12/219-5th-Avenue_EF_2024-06-11_LS_06.pdf",
+      "use": "Leasing flyer for 219, page 2, whose street photo includes the lower front of 217. Facade material and color, three narrow bays, pale paneled shopfront with twin display panes and doors to the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/park-slope/221-fifth-avenue/49911",
+      "use": "Street photo of 221 with the edge of 219. Matching five-story height, brown masonry and bracketed cornice character on this row."
     }
   ]
 }

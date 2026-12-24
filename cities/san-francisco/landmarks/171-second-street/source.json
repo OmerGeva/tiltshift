@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/171-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "171 Second Street, also recorded as the Electric or Electrical Building, 165-173 Second Street, San Francisco. Measured from DataSF: outline, about 22.9 by 14.3 m, and orientation. Measured from USGS lidar above local ground: roof 23.3-23.8 m, street parapet 24.9 m, side and rear parapets 24.4 and 24.1 m, low roof block 25.9 m, penthouse and screens 27.1-27.7 m, highest mast 28.7 m, sixth floor fire escape balcony 19.6 m. Rooftop positions from lidar were shifted about 1 m east-northeast and 0.45 m across Natoma to fit the footprint. Original stylized geometry. Estimated: storey heights below the sixth floor, pier and window widths, molding sizes, colors, rear wall windows, which Natoma bays carry the terra cotta base, small rooftop equipment, storefront divisions and all lighting. Signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP tile m_3712213_se_10_060_20220518 served by USGS, captured 2022-05-18, 0.6 m. Observed a rectangular pale roof filling the lot, a bright block near the middle, darker equipment beside it along the southeast side, low neighbors attached to the southeast, and open pavement across the rear. No skylight could be made out. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archives.sfplanning.org/CDG/docs/transit_center/Survey_A_and_B_forms.pdf",
+      "use": "City survey forms for 171 2nd Street, parcel 3721025. Corner of Natoma, three bays by five, brick with terra cotta base, three double hung sashes per bay, northernmost Second Street entrance, removed cornice, later rear windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/5c8bcdc8-9079-4729-9007-202dc9791c4b",
+      "use": "National Register district nomination. Electric Building, 165-173 Second Street, six stories, brick, John Cotter Pelton."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/171-2nd-street/",
+      "use": "Listing photos viewed for brick and trim colors, belt course, fire escape in the middle Natoma bay and parapet shape. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?block=3721&lot=025",
+      "use": "Assessor roll 2025: current address 171 Second Street, office use, six stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3721&lot=025",
+      "use": "Building permits: six existing stories, rooftop antennas behind two screens, brick front repair, and no demolition of the building."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0011781, area_id 11781, mblr SF3721025. Filtered row 11780. Pack san-francisco/3/3_2/75",
+      "use": "Location, orientation, outline, replacement mask and cross-check of the 23.76 m median height.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all octree depths to 10, 60 m around -122.3985062, 37.7872941",
+      "use": "Ground, roof, parapet, penthouse, antenna and fire escape heights, and rooftop plan positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 134000, 133000, 9507000, 9508000",
+      "use": "Second Street and Natoma Street frontages and the 165-199 address range.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    }
+  ]
+}

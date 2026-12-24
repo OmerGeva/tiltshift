@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/farnsworth-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1987 parking garage at 17-31 Farnsworth Street, assessor parcel 0602659010. One garage covers three generated outlines, so all three are replaced. Measured: combined outline and rotation; main roof deck 18.5 m above the street, street parapet about 19.9 m, stair tower 26.5 m, light masts 25.7 m, the alley ramp bay, its slope of one storey over 32 m and the raised half ending mid-block. The 3.05 m storey height follows from that ramp drop. The survey places the north and south roof walls up to 1.5 m from the municipal outline; the outline is kept so the walls meet the neighbouring buildings. Estimated: fourteen street bays (the photos show corner bays and groups of three, trees hide the north half), opening sizes, eight alley bays, rails, colors, parked cars, stall lines and night lighting. The interior is a few open metres of floor before a dark wall. Signs are blank. The approved replacement building is not modeled because the garage stands in the spring 2025 aerial and the June 2026 city catalog still lists the replacement as Board Approved.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 237226_900203, 237215_900183, 237237_900222",
+      "use": "Placement, rotation, 29.0 by 59.4 m combined outline and the three replaced survey buildings.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 100 m of -71.0481799, 42.3514328",
+      "use": "Deck, ramp slope, parapet, stair tower, north stair and mast heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, flown 18 March to 23 April 2025, inspected at zoom 20. Shows the garage standing, open roof parking, the split ramp along the alley, a stair tower at the southwest corner, a dark open stair at the northwest corner and roofs abutting at both ends. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://d8-dev2.boston.gov/sites/default/files/file/2023/05/17FARNSWORTH_PRESENTATION%20R1_2023.0511%20%281%29.pdf",
+      "terms": "reference-only",
+      "use": "Existing condition photos on pages 4 and 15. Brick street front with five open upper rows, grouped bays, screened corner bays, three vehicle lanes at the south, concrete string course; concrete decks, steel posts and pipe rails on the alley. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0602659010: 17-31 Farnsworth St, commercial parking garage, built 1987, reinforced concrete, 127,652 sq ft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonplans.org/projects/development-projects/17-farnsworth-street",
+      "terms": "reference-only",
+      "use": "Identity, 361 spaces, and the status of the proposed replacement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.bostonplans.org/3d/Bos3d_BldgModels_20260624_OBJ/BOS_I_4_BldgModels_OBJ.zip",
+      "terms": "reference-only",
+      "use": "Catalog status only. The proposed 17 Farnsworth Street model is marked Board Approved, not Current. Its geometry is not used."
+    }
+  ]
+}

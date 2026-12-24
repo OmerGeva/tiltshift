@@ -3,14 +3,20 @@
   "id": "san-francisco/san-francisco-maritime-museum",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "San Francisco Maritime Museum. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "San Francisco Maritime Museum, the 1939 Aquatic Park Bathhouse. Measured from USGS lidar in the local frame: main deck 77.5 x 17.1 m at 15.0 m NAVD88, second deck 36.8 x 13.4 m at 19.3 m, bridge deck 12.5 x 9.9 m at 22.9 m, east solarium roof 18.9 m, bay ledge 7.7 m, entrance canopy 14.1 m, flagstaff top 34.7 m, Beach Street 7.9 m and promenade 3.8 m. Model heights subtract the 5.78 m map ground at the origin. The published map terrain is smoother than the real split level site, so the lowest storey is partly buried on the bay side and the entrance steps are extended to meet the street. Bay counts and materials come from photos. Opening sizes, window spacing, wall recess depth, railings, vents, lamps, small masts, colors and the pattern of lit rooms are estimates. The carved slate, tile murals, sculpture and sign lettering are deliberately omitted and shown as plain surfaces. Original stylized reconstruction, with no photo tracing or textures. Straight-down view compared with the USGS NAIP orthoimage: long rounded plan, two terracotta decks, grey central bridge roof and grey east lobe agree. The service timed out on the capture date query, so that date is unknown.",
   "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto, USGS / USDA NAIP, capture date unavailable, inspected 2026-12-24 at -122.42390, 37.80640. Terracotta main and second decks, grey rounded bridge roof with central staff, grey lobe on the east, white copings, bay ledge, bleachers detached on both sides."
+    },
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 2195 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-2_6/84",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building identity, orientation and replacement mask. Outline cross-check.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +24,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -695.74, 3374.68 m, radius 102 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, all 70 nodes crossing local centre -695.74, 3374.68 m, half width 60 m. Classes 1 and 2",
+      "use": "Deck outlines, rounded ends, tier heights, canopies, ledge, rooftop vents, flagstaff and adjacent ground levels.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +44,57 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/84001183_text",
+      "use": "Four storeys stepping inward as decks, white concrete, red tile roofs, funnel vents, spotlights, flagstaff, and the entrances on Beach Street and the bay."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nps.gov/safr/learn/management/upload/cultural_ldscape_rpt_opimized.pdf",
+      "use": "Three tiers visible from Beach Street, glazed rounded ends, slate entrance with three pairs of doors, three tall windows and three portholes on each side, four small masts around the staff."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Maritime_Museum_2023-07-20_(1).jpg",
+      "use": "East end and bay side: window order, five gallery bays, rails, ledge and stepped tiers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Maritime_Museum_2023-07-20_(2).jpg",
+      "use": "Bay elevation: five openings, clock on the ledge, doors, window strips over green tile, lamp brackets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Maritime_Museum_2023-07-20_(3).jpg",
+      "use": "Rounded east end: pier on the axis, five rows of glazing, green awning."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Maritime_Museum_2023-07-20_(4).jpg",
+      "use": "Entrance canopy with rounded corners, stepped slate flanks and steps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sala_Burton_Building_(15406379898).jpg",
+      "use": "Beach Street elevation: entrance, tall windows, portholes, vent slots and glazed corners of the second floor."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Published San Francisco terrain grid at the object origin, 5.78 m",
+      "use": "Vertical offset from NAVD88 to local model height",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
     }
   ]
 }

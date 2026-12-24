@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/49-stevenson-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "49 Stevenson Street, a 15-storey office building completed in 1989. Original stylized reconstruction. Measured from USGS laser returns and the DataSF footprint: facade planes, orientation, the 3 m staircase of terraces (decks near 54.6, 47.1, 39.5, 28.1 and 17.35 m), main deck 58.6 m, pinnacles 60.1-61 m, equipment screen 64.65 m, highest rooftop fixture 65.7 m, and rooftop equipment masses. Heights are above local street ground at 6.14 m in the laser survey. Estimated: window and mullion sizes, storey lines between measured decks, tall lower windows, arcade height and depth, glass bay divisions, pier fluting, blank core joints, cooling-fan count, colours and night occupancy. Signs, lettering, address numerals and the corner statue are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003248, area_id 3248, block-lot 3708040. Generated-pack filtered row 3247 (pack san-francisco/3/2_2/56)",
+      "use": "Site, orientation, outline cross-check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 70 projected m of -122.3993845, 37.7897296",
+      "use": "Facade planes, 3 m terrace grid, deck, parapet and pinnacle heights, rooftop screen and equipment masses.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 5052000 (Ecker Street 1-55)",
+      "use": "Cross-check of the Ecker Street frontage beside the stepped corner.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photograph, NOAA National Geodetic Survey, captured 5-8 February 2025. Shows the building standing, the zigzag north corner, stepped rooftop screen, solid west and south plant roofs, open equipment wells, a pale fan unit near the centre, and separate lower roofs to the south. Observation only, no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photograph provider, capture dates and access terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3708040 is addressed 49 Stevenson Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 3708040 lists office use, 15 storeys and 1989."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits through 2024 describe the 15-storey office building as standing, and record a public ground-floor arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.clarkpacific.com/?p=12349",
+      "use": "Glass fibre reinforced concrete cladding, KMD Architects, and visual facts: fluted piers, pinnacles, paired panes, stepped spandrel ornaments, corner glass bays and tall lower windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/49-stevenson-street-1/",
+      "use": "Fifteen floors, 1989 completion, and visual facts about the stepped corner, arcade and side facades."
+    }
+  ]
+}

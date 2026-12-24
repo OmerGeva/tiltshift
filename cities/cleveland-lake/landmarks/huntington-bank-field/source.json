@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "cleveland-lake/huntington-bank-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The lakefront stadium at 100 Alfred Lerner Way, not the building of the same name under construction in Brook Park. MEASURED from lidar: pitch position and 34.2 degree axis, seating deck edges and heights, canopy edge, light rack top, pier spacing, end buildings, video board tops, corner ramps and pole positions. North and south sides are fitted as mirrored halves, normally within about 1 m of the returns. ESTIMATED: hidden seating under the canopy, pier sections, canopy thickness, video screen bottoms and borders, facade bay widths, floor lines, columns, doors, aisles, vomitories, colours and lit rooms. The survey is from 2019, so later changes would not appear. Temporary-looking structures on the north plaza, roof lettering, team marks, banners and sponsor signs are left out. The pitch is drawn 1.3 m above its measured level because the map's 32 m terrain grid would otherwise cover it. The plaza terrace uses the measured level with a simplified edge. The file is larger than usual because three curved seating decks, 36 piers and four different sides are all exposed. The pack has no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-81.7032,41.5035,-81.6960,41.5088&bboxSR=4326&imageSR=3734&size=1100,1100&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map NAIP mosaic (USDA). The service footprint lists the 2023-05-26 NAIP scene m_4108127_sw_17_030. Checked two long curved canopies, open city-side corners, separate end buildings with pale roofs and orange inner edges, radial aisles and the east tall block. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Cleveland_Browns_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 1999 opening, precast concrete and glass construction, grass pitch, 2014 video boards, naming history, and that the stadium remained in use with a lease through the 2028 season."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_exterior_2016.jpg",
+      "terms": "reference-only",
+      "use": "City-side elevation: raking piers, entrance canopy between metal pylons, window and panel bays, open corner with a diagonal enclosed ramp."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cleveland_Browns_Stadium_Facade.jpg",
+      "terms": "reference-only",
+      "use": "Branching entrance columns, blue-green glazing and metal canopy edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_(51306917674).jpg",
+      "terms": "reference-only",
+      "use": "Pier shape, horizontal truss, ribbed deck underside and floodlight rack."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_field_2016.jpg",
+      "terms": "reference-only",
+      "use": "Three seating levels, orange seats, vomitories, pitch layout and end building behind the seats."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_Cleveland_Air_Show_(52340173312).jpg",
+      "terms": "reference-only",
+      "use": "East end building and lake-side elevation with a mostly glazed wing."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OH_Statewide_Phase1_1_2019, survey.npz local bounds x -101 to 175 m, y -127 to 133 m, plus 102 EPT nodes over x -125 to 200, y -150 to 155 (2.26 million returns)",
+      "use": "Pitch elevation 177.5 m, plaza about 183.7 m. Heights above pitch: lower bowl back 8.7 m north and 6.3 m south, middle decks 14.5-19.0 and 13.6-21.4, upper deck from 26.8, canopy 50.0-49.1, light rack 53.1, highest pole return 55.6. Canopy outer edges 104.6 m either side of centre at midfield. End buildings 29-38 m with boards to 45.5 m. Pier pitch about 14.5 m. Pitch axis and centre from return intensity of painted lines. Heights in survey.npz were compared as metres above local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_Statewide_Phase1_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

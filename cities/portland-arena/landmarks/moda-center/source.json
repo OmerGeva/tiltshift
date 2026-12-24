@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "portland-arena/moda-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the arena alone. Identity: lens-shaped white roof immediately southeast of the square Memorial Coliseum, at the Rose Quarter, matched between the survey and dated photographs. Open and in use in 2026, with a renovation under discussion and no exterior change found. Measured from USGS lidar flown 2019: plan with two bowed sides and two straight ends about 80 m long, extents 142 m east-west by 179 m north-south, fitted roof surface peaking 36.7 m above the local origin (highest survey cell 37.3 m), roof edge down to about 25 m on the two bowed sides, drum shoulder about 20.8 m, southwest block 15.8 m, northwest blocks 20.5 and 12.2 m, northeast shoulder 17.7 m. Plan positions are good to about 2 m, the survey cell size. The two halves of the roof were averaged by point symmetry. Estimated: drum plan where the roof hides it, eave depth and soffit slope, recessed upper wall, glazing extents and levels, rounded entry size, stair, openings on the north and east, seam spacing and all colors. The roof is closed, so the court and seating bowl are not visible and are not modeled. Night illumination is neutral, although the real wash changes color. Signs, murals, banners and the plaza sculpture are omitted. The adjoining garage and the building to the west are separate structures and are left out. Overhead check: a straight-down preview matched the USGS photo in roof shape, corner directions, seam direction, southwest and northwest shoulders and the lack of large roof equipment. USGS NAIPPlus returned a gateway timeout for this extent on 2026-12-24.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OR_OLCMetro_2019 EPT, tiles/portland-arena/survey.npz (sha256 393f5bdd…4bd9), height rows 430-544, columns 470-564 plus ground grid. Pack-local bounds east -83..107 m, north -163..67 m",
+      "use": "Placement, roof outline, curved roof surface, drum and annex shoulder heights, and local grade. Roof corners near (5,42), (85,-86), (23,-137), (-57,-9). Quadratic fit to 4,056 roof cells, median residual 0.11 m, 95 percent within 0.42 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OR_OLCMetro_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Straight-down photo by USGS The National Map, capture date not stated. White lens-shaped roof with fine near east-west seams, a line set in from the bowed west edge, no large rooftop equipment, low white-roofed corner at the southwest, angular block at the northwest, garage adjoining on the north. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Moda_Center_in_Portland,_Oregon._2022_DJI_0008_(52120504379).jpg",
+      "terms": "reference-only",
+      "use": "Roof profile, southeast glazing, tan drum, recessed grey upper wall and rounded glass entry on the west side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Moda_Center_and_Memorial_Coliseum_from_the_air.jpg",
+      "terms": "reference-only",
+      "use": "2023 oblique. Roof seams across the short direction, pointed corners and position beside the coliseum."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Modacenter2019.jpg",
+      "terms": "reference-only",
+      "use": "South front. Louver band, precast panels, belts, doubled fascia, soffit and southwest corner block."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Portland_July_2017_06_(Moda_Center).jpg",
+      "terms": "reference-only",
+      "use": "South front from a distance. Visor ends at both roof corners and southeast vent block."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Moda_Center,_Portland,_Oregon,_2025_-_01.jpg",
+      "terms": "reference-only",
+      "use": "2025 southwest view. Two-tier rounded entry, stone panels, glass stair, dark visor and pale soffit."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Moda_Center,_Portland,_March_2026_-_01.jpg",
+      "terms": "reference-only",
+      "use": "2026 night view. Three lit concourse levels and washed upper wall and soffit."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Moda_Center,_Portland,_March_2026_-_04.jpg",
+      "terms": "reference-only",
+      "use": "2026 night view of the west concourse glazing and south entry doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.portland.gov/venues/moda-center/about-moda-center",
+      "terms": "reference-only",
+      "use": "City page. In operation, opened October 1995, city-owned, renovation being explored in 2026."
+    }
+  ]
+}

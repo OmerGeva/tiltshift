@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "dallas-arena/american-airlines-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS lidar in a local frame centred at pack x -26, y 54 m and turned 35 degrees counterclockwise: hall 111.8 x 142.6 m with 22.2 m decks; long-axis vault crown 36.97 m and cross vault crown 35.42 m; gable rims about 38.95 and 36.8 m; pavilion decks 28.4 m; entry tower rims 30.8 to 31.1 m; corner tower rims 25.95 m; four mast returns to 45.8 m; south wings 8.0 to 9.1 m. Horizontal edges are good to about 0.5 m and roof heights to about 0.2 m. Heights are above 129.7 m survey ground. Mast tips may be higher than the lidar returns. Facade elements are estimates judged by eye from photos, including arch radii and springing, window sizes and floors, brick and limestone detail, balcony projection, south video screen, storefronts and night occupancy. The roof is opaque, so the seating bowl, court and interior lighting are not modelled. Letters, logos, event banners and the slender sign frames that carry them are omitted. Scattered dark objects on the south half of the roof in one undated USGS overhead image are absent from the survey, are of unknown permanence and are omitted. The survey predates any later roof work.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Pecos_Dallas_B3_2018. Prepared tiles/dallas-arena/survey.npz, height rows 478-597 and columns 439-558 (local x -146 to 94, y -68 to 172 m), plus ground. EPT nodes to depth 11 over local x -141 to 89, y -61 to 169 m, 205230 points, class 7 and 18 noise excluded",
+      "use": "Centre, 35 degree orientation, outline, vault curvature, gable rims, pavilion, tower and wing extents, all roof heights and four mast positions. An isolated 537 m return over the arena is airborne noise and was rejected.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS National Map, NAIP orthoimagery, export around -96.8103, 32.7905, capture date not returned. Overhead check only: two pale crossed vaults with visible groins, four pavilion decks, eight entry towers, four open corner towers, south wings and neighbouring garage, offices and towers clear of the arena."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_August_2015.jpg",
+      "terms": "reference-only",
+      "use": "Long-side entry: arch, flanking triple window bays, pierced tower panels, ribbed gable, pale vertical reeds and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_(6246886325).jpg",
+      "terms": "reference-only",
+      "use": "Oblique view: vault crossing, brick towers, arched corner windows and limestone base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_01.jpg",
+      "terms": "reference-only",
+      "use": "Short north side: arch directly between the towers, corner towers and mast silhouette."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_Dallas.JPG",
+      "terms": "reference-only",
+      "use": "Brick colour, floors, window bays and facade rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AAC_Dallas.png",
+      "terms": "reference-only",
+      "use": "South entry: bowed balcony, video screen, storefront and stepped arch mouldings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_American_Airlines_Center_2026.jpg",
+      "terms": "reference-only",
+      "use": "2026 condition and night character of the south arch. Lettering and advertising omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dmsas.com/project/american-airlines-center",
+      "terms": "reference-only",
+      "use": "Identity, double barrel vault roof and four lobbies, one on each side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dmagazine.com/frontburner/2026/12/what-we-know-about-the-mavericks-downtown-arena-deal/",
+      "terms": "reference-only",
+      "use": "Search summary only, December 2026: the arena remains in use while a replacement is planned for about 2031."
+    }
+  ]
+}

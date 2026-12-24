@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/42-east-23rd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the eight-story 1905 loft at 42 East 23rd Street (block 851, lot 48). Measured from NYC data: footprint, orientation and 30.54 m (100.2 ft) roof height. City job filings list 85 ft for the same building; the photogrammetric survey height is used. Estimated by eye: storey heights, bay projection, loggia depth, cornice and parapet, colours, side and rear walls, and all rooftop equipment sizes, including the water tank that sets the 38.2 m overall height. The facade follows a 2011 photograph; the temporary sidewalk shed and scaffold permitted during the 2023-2025 facade work are omitted, and the storefront is generic with no lettering. Overhead check: NYC orthophotos of 2024, 2022, 2020, 2018 and 2016 were viewed. In 2024 the roof is in deep shade, so roof features rest mainly on 2020.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016288, DOITT 348114",
+      "use": "Footprint, placement, 100.2 ft roof height and adjoining heights (BIN 1016287, 1016289).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008510048",
+      "use": "Address, eight floors, 1905 year and lot frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead photo. Building still present, bounded by the taller corner building to the east; slatted rooftop platform visible in shade. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_-_2020/MapServer",
+      "terms": "reference-only",
+      "use": "2020 NYC OTI overhead photo. Long pale flat roof, small box and slatted platform near mid-roof on the west side, cross curb and round water tank near the rear west corner. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:42_East_23rd_Street.jpg",
+      "terms": "reference-only",
+      "use": "2011 street photograph, facts only: storey and bay count, pale brick piers, dark bowed metal bay, five arched windows, balcony, arched top floor and dark cornice. Nothing traced or incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "DOB NOW permits for BIN 1016288, facts only: rooftop water tower, facade repair, scaffold and shed, latest permit July 2025."
+    }
+  ]
+}

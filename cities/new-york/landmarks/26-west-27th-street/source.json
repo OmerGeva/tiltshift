@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/26-west-27th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the former Monte Sano bachelor apartments, 1900-01. The 7.9 by 24.4 m plan, bearing, frontage and 81 ft (24.69 m) roof height come from the NYC footprint record; seven storeys come from PLUTO. Estimates: storey heights, window and ledge sizes, cornice depth, light well size, roof deck and parapet levels, fire escape dimensions, roof hatch, chimney stub and vents, colours, lit rooms, rear windows and awnings. The survey plan is a plain rectangle; the two shallow mid-depth light wells were seen in the city overhead photos and are sized by eye. The 2024 overhead photo leaves this roof in deep shadow, so 2016, 2020 and 2022 city photos were inspected as well. Festoons, cartouches and the carved band are reduced to plain blocks. No tracing, pixel measurement, texture, lettering or logo.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf",
+      "terms": "reference-only",
+      "use": "LPC Madison Square North Historic District report, 2001, page 122: identity, date, architect, two bays, paired windows with columns, two-storey limestone base, Gibbs surrounds, quoins, splayed lintels, keystones, festoons, fire escape and bracketed metal cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://daytoninmanhattan.blogspot.com/2019/06/the-monte-sano-hotel-26-west-27th-street.html",
+      "terms": "reference-only",
+      "use": "Monte Sano name and history. Facade photograph checked for door on the east side, shop on the west, light buff brick, dark metalwork, fire escape layout and the band below the top storey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2024. Roof is in shadow. Confirms the building stands between two much taller lofts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2022. Grey roof, red brick rear parapet and west light well."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_-_2020/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2020. Clearest view of the narrow neck, both side recesses and the lack of a roof tank."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2016/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2016. West light well, roof seams and small vents."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1094856, BIN 1015662",
+      "use": "Position, bearing, 7.94 by 24.42 m plan, 81 ft roof height and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015661 and BIN 1015663",
+      "use": "Shared street line and lot lines, and neighbouring roof heights, to keep the mask and model clear of them.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008280063",
+      "use": "Address 26 West 27 Street, seven floors, 1901 date, 25 ft lot width and one ground floor commercial unit.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

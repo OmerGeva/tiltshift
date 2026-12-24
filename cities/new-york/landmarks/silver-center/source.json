@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "new-york/silver-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the ten-story 1890s building at 32 Waverly Place and 100 Washington Square East. The outline, main roof level, pediment ridges, flagpoles and major rooftop blocks follow city footprint and federal lidar measurements. Lidar positions were moved about 1.5 m to agree with the footprint. Floor levels, bay spacing, window sizes, pavilion width, mouldings, column details, the bay count on the partly hidden Washington Place side, small roof equipment, colors and lit rooms are estimates by eye. Lettering, flags and banners are omitted. The adjoining Waverly and Brown buildings keep their survey geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1008820, DOITT 184945",
+      "use": "Outline, position, frontage lengths, rear light court, replacement mask and height check (162.16 ft roof, 33 ft ground).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1005470001, 32 Waverly Place",
+      "use": "Confirm the address, owner, lot frontage and ten floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity to depth 9, returns inside BIN 1008820",
+      "use": "Main roof, pediment ridge, flagpole and rooftop equipment heights and positions relative to street ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "City of New York 2024 orthophoto, exact capture date not stated. Top-down check: two pale gabled pavilion roofs on the park side, five-fan cooling tower between them, dark central deck, large round water tank, tan southeast bulkhead, white northeast bulkhead, twin ridged units and the light court beside the Waverly Building. Viewed only, no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Silver_Center",
+      "terms": "reference-only",
+      "use": "Architect, date, tripartite facade, light brick, stone and terra cotta, engaged Ionic columns and pediments."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:NYU_-_Silver_Center_(51661015069).jpg",
+      "terms": "reference-only",
+      "use": "Corner view: Doric porch, ground openings, second floor, Waverly Place bay rhythm and entrances."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Greenwich_Village_February_2023_051.jpg",
+      "terms": "reference-only",
+      "use": "Washington Place side: paired windows, blind end bay, quoins, pilasters and green cornice, and the join with the Brown Building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Main_buildingNYU.JPG",
+      "terms": "reference-only",
+      "use": "Historic view, about 1900: two pavilions with pediments beside a five-bay colonnade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://westviewnews.org/2022/05/03/thennow-nyus-main-building-washington-square/gcapsis/",
+      "terms": "reference-only",
+      "use": "2022 view from the park: ten floors, green copper cornice and pediment, balcony, flagpole and recessed upper bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://meet.nyu.edu/locations/silver-center/",
+      "terms": "reference-only",
+      "use": "Waverly Place entrance: bronze doors, transoms and lanterns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2128.pdf",
+      "terms": "reference-only",
+      "use": "Brown Building landmark report: Zucker's ten-story Main Building, opened in 1895."
+    }
+  ]
+}

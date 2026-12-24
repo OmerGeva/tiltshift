@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "boston/bapst-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1920s Bapst Library, 140 Commonwealth Avenue, with its south front, long reading hall, north range, Ford Tower and north porch. Measured from classified USGS lidar: origin, 14.3 degree rotation, wall lines, eaves (15.1 to 16.9 m), roofs (21.75 to 23.8 m), tower deck 28.3 m, tower parapet 31.1 m, corner pinnacles 36.4 m, centre pinnacles 33.8 m, chimneys, fleche to 27.7 m, porch, stair turret and most buttress positions. Heights are above local ground at about 63.8 m NAVD88. The pinnacles, parapet, north chimney and fleche are labelled vegetation in the survey and were identified by position and by comparison with photographs. Estimated by eye: window sizes and sills, tracery, string courses, buttress widths, side doors, steps, colours, the tower's south openings, the west ends and the fleche finial. Lit rooms are illustrative. The carved portal reliefs, statues, sign lettering and window art are left out. The labyrinth, paths and neighbouring buildings are untouched.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 227084_898520",
+      "use": "Identify the site and the single generated building replaced. Its outline cross-checks the plan and the replacement mask.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 33 EPT nodes to full depth, within 75 m of the site, classes 1, 2, 5 and 6",
+      "use": "Origin, rotation, wall lines, eaves, ridges, flat roof, chimneys, fleche, stair turret, buttress positions, porch, tower deck, parapet and pinnacle heights above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=6c7009c789354573a42af7251fb768a4",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS spring 2023 orthophoto, 15 cm, state terms say no restrictions apply. Inspected at 42.3367, -71.1714 through https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer. Shows a dark flat roof between green-grey slate slopes over the hall, a cross-gabled south range with projecting pavilion, east chimney, fleche at the crossing, gabled north range with ridge chimney, square tower at the northeast corner, west stair turret, stepped west buttresses and separate paths to both pavilion sides. Tall parts lean northeast in the photo, so no positions were taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://libguides.bc.edu/burns/visit/building",
+      "terms": "reference-only",
+      "use": "Address, architect, 1928 completion, Roxbury puddingstone and Indiana limestone, and the tower at the north end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/digital_objects/1035",
+      "terms": "reference-only",
+      "use": "South front: two window bays each side of the pavilion, tall upper and pointed lower windows, great window above the entrance, east chimney and octagonal fleche."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/digital_objects/1042",
+      "terms": "reference-only",
+      "use": "South front: pavilion gable with one slit, buttress between wing windows, three-stage composition of the walls and mottled slate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/digital_objects/1029",
+      "terms": "reference-only",
+      "use": "Tower from Linden Lane: paired belfry windows, central shaft, roundel frieze, stepped battlements, four large and four smaller pinnacles, porch side lancets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/digital_objects/1027",
+      "terms": "reference-only",
+      "use": "Tower and north porch: arched north doorway with steps, oriel beside the tower and ridge chimney."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/digital_objects/1039",
+      "terms": "reference-only",
+      "use": "Side view: arched side door and upper window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Boston_College_Memorial_Labyrinth_with_Bapst_Library_in_background.jpg",
+      "terms": "reference-only",
+      "use": "North range: broad arches between stepped buttresses, small basement windows, oriel on a pier, stone and limestone colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Boston_College_Bapst_Library_S_9356_20190426.jpg",
+      "terms": "reference-only",
+      "use": "Main entrance: limestone surround, battlements, dark double doors, landing and steps. Carving omitted."
+    }
+  ]
+}

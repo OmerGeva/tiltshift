@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "tcu/amon-g-carter-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS returns flown 20 March to 20 April 2019 (GPS time): field axis and centre, front and back rows of the lower bowl, the east, north and west tiers, the west upper deck, the light-frame positions and tops on the west rim, the north and corner masonry blocks, the west club wing, and the east addition's floor levels, roof plate and pavilion. Heights are relative to 185.1 m at the field. The displayed terrain uses a 32 m grid that fills the sunken field, so the pitch is drawn 3.35 m high and the lower rows rise from 4 to 6.1 m instead of the surveyed 1.2 to 5.4 m. Heights from the second tier up are unchanged. Plaza paving extents are illustrative. The east addition was topped out but unfinished when flown, so its suites, club rows, stone and brick front, stair towers and four roof light banks are designed from later reference photos on the surveyed frame. Bay counts, window sizes, cornices and the roof lights' 4.5 m height are estimates. The north board postdates the survey: 108 by 48 ft comes from one published blog account, with its top set to the surveyed 38.1 m of the board it replaced. The 2026 south board has no published size. It keeps the surveyed footing, axis and 21.1 m top, and its width is enlarged for a reported 60 percent gain in area, so its size is an estimate. The 2026 LED fixtures are simplified. No usable photo of the west street wall was found, so its bays follow the visible corner blocks and are estimated. Row counts and seat colour blocks are grouped. Lettering, logos, plaques and the entry sculpture are omitted. The adjoining arena and athletics buildings are separate structures and are not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Pecos_Dallas_B3_2018 · survey.npz rows 417-576, columns 192-346 · native EPT returns, local east -640 to -330 m, north -190 to 130 m, noise class 7 excluded",
+      "use": "Field centre at local east -476.9, north -40.5 m and long axis 37.41 degrees west of north. Lower rows 1.2 to 5.4 m, east tier 9.9 to 26 m, east floors 30.9 and 36.1 m, east roof 41.4 to 42 m, west club 9.9 to 16.8 m, west upper deck 25.2 to 47.9 m, light frames 53.6 m, north plateau 18 m, north-west block 35.4 m, north-east block 26 m, club wing 26 to 31 m, all above 185.1 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS/USDA NAIP export around -97.3680, 32.7097. The service capture date could not be read (query returned 502). It matches the Texas-hosted NAIP 2022 view. Checked the finished white east roof, its four light banks, open south end, separate north blocks, board and plain green end zones. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP May to September 2022, Texas Geographic Information Office. Confirmed the same completed layout as the USGS view. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.turnerconstruction.com/projects/east-side-addition-of-amon-g-carter-stadium",
+      "terms": "reference-only",
+      "use": "Completed east side: two added premium levels, open louvered end decks, concave stone and brick street front with arches, rounded entry pavilion and balcony, and the north board's podium with three arches. Viewed by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wiki_stadium-5974.jpg",
+      "terms": "reference-only",
+      "use": "2012 view of the west stand, suite bands, corner block, seat colours and light frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Texas_Christian_University_June_2017_89_(Amon_G._Carter_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "2017 view of the north-east brick block, arcade and dark raking struts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tcu.edu/news/2026/amon-g-carter-stadium-upgrades-set-for-completion-before-2026-home-opener.php",
+      "terms": "reference-only",
+      "use": "Current status: natural grass, LED lights and a south board about 60 percent larger than the one it replaced, for the 2026 season."
+    },
+    {
+      "kind": "reference",
+      "url": "https://midnitemadnessbytcburke.blogspot.com/2019/08/work-continues-on-amon-g-carter-stadium.html",
+      "terms": "reference-only",
+      "use": "Reported 108 by 48 ft size of the 2019 north board, read from a search summary."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Amon_G._Carter_Stadium",
+      "terms": "reference-only",
+      "use": "Address at 2850 Stadium Drive, identity, 2010-2012 reconstruction, retained lower bowl and later east expansion."
+    }
+  ]
+}

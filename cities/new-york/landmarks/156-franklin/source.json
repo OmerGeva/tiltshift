@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/156-franklin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 156 Franklin Street, a seven-storey cooperative with an 1874 cast-iron storefront below an 1898 brick front. Measured: NYC OTI footprint of 7.7 by 24.9 m and 84.44 ft (25.7 m) roof height; USGS lidar gives a 25.3 to 25.7 m main roof and two bulkheads about 2.6 m tall. Lidar edges sit about 0.8 m south of the footprint, so rooftop positions were moved north to match the city plan and its neighbors. Estimated by eye: storey heights, bay and pier widths, arch rise, bay-window projection, cornices, colors, fire-escape spacing, parapets and small roof equipment. Carved ornament is reduced to simple shapes. The rear facade was not visible in the references and its windows are illustrative. Lit rooms are invented. The 2024 NYC overhead photograph was inspected at its finest published level (20).",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 219629, BIN 1002132 (3/-3_-5/221)",
+      "use": "Site, rotation, rectangular outline, replacement mask and 84.44 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001890010",
+      "use": "156 Franklin Street address, seven floors, one building and residential use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT points within 24 m of the site",
+      "use": "Main roof level and approximate position and height of the two rooftop bulkheads.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf",
+      "use": "LPC Tribeca West report, pages 285-286: architects, 1874 and 1897-98 dates, iron base, brick piers, segmental arch, projecting bay, bracketed cornice and three seventh-storey openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2019/08/an-1897-remake-no-156-franklin-street.html",
+      "use": "Building history and street photographs: facade rhythm, materials, colors, storefront layout and switchback fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/gpmc-yuvp",
+      "use": "LPC building record for BIN 1002132: address, 1874 date, architect and materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "use": "DOB permits: building in use, with interior work in 2024 and entrance steps replaced under a 2021 permit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, level 20, tile row 394218, column 308724. Grey paved roof, sloped bulkhead on the west edge, second bulkhead on the northeast edge, three small units beside it and no water tank. The tank belongs to 152 Franklin Street next door."
+    }
+  ]
+}

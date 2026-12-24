@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "boston/one-federal-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One Federal Street, the former Shawmut Bank Building: a 1975 tower on a full block podium. The city survey splits it into two volumes, both listed as 1 FEDERAL ST. Measured: outline, tower corners, podium terrace near 35 m, tower parapet at 159.6 m, cooling well and fan positions. The 61 square metre survey strip beside the tower is masked and not built, because a 2014 street photo shows the Federal Street face running flush there and the 2023 aerial shows no projection at that height. Estimated: the 3.6 m floor spacing, window and spandrel proportions, louver and crown bands, podium band heights, entrance, landing, colors, planting outlines and lit rooms. No close photo of the Devonshire Street or north podium faces was found, so those follow the Franklin and Federal street treatment. A pale canopy seen on the lawn in 2025 is omitted because its height is unknown. Lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-FKHAH-UMBDK-H2ALM",
+      "use": "Tower corners, podium outline, terrace, parapet, cooling well and roof elevations.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-DIBN2-0W5O4-EQBCV",
+      "use": "Second 1 Federal St volume, a 61 square metre strip at 35.1 m beside the tower. Used for identity and its replacement mask. It is not built as a projection.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 75 by 95 m of the block centre",
+      "use": "Check roof and fan elevations, the sloping podium ledges, the hoist and the height and spread of roof planting.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS, captured March 18 to April 23, 2025, 15 cm. Observed the pale tower coping, tan roof with clipped corners, three fans in the south well, hoist position, and the podium lawn, paving, planted side beds and slatted west ledge. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS, spring 2023, 15 cm. Observed ten bays on the Federal Street side, no projecting volume at the south bays, and a low landing with steps by the north bays. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Federal_Street,_Boston_MA.jpg",
+      "terms": "reference-only",
+      "use": "2013 view of the Franklin and Federal corner. Podium glazing bands, solid stone areas, corner column, round entrance and retail opening. Image not incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Federal_Street.jpg",
+      "terms": "reference-only",
+      "use": "2014 view from Franklin Street. Seven south bays, 25 window bands above the louvers, deep top storey, and the flush podium and tower on Federal Street. Image not incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:20180526_-_33_-_Boston,_MA_(Downtown_Crossing)_-_%22Temporal_Diversity%22.jpg",
+      "terms": "reference-only",
+      "use": "2018 view from the northwest. Six north bays, ten west bays and crown treatment. Image not incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/catalog/tufts:TBS.VW0001.000653",
+      "terms": "reference-only",
+      "use": "Address, architect and date. Louver braces and the open storey above the podium in a photo from about 1975. Image not incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/One_Federal_Street",
+      "terms": "reference-only",
+      "use": "Current name, former bank name, 1975 completion, 38 floors and a published height of 159 m."
+    }
+  ]
+}

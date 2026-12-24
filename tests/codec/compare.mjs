@@ -63,5 +63,8 @@ export function city(id) {
     });
   };
   const models=doc.landmarks.flatMap(l=>[l.file,l.overview].filter(Boolean).map(file=>({file,position:l.position})));
-  return {terrain,ways,masks,models};
+  // A small survey can consist entirely of the four ground levels.
+  const levels=['0','1','2','3'];
+  if(doc.pavement)levels.push('paint');
+  return {terrain,ways,masks,models,levels};
 }

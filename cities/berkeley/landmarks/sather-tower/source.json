@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "berkeley/sather-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the tower, its planting bed and its entrance canopy. Position, rotation, taper, recessed face panels, slit window levels, cornices, belfry openings, parapet, obelisks, stepped spire and highest point come from USGS lidar returns. Estimated: slit height, balusters, column profiles, bells and frame, ornament, lantern bars and spikes, door, canopy posts and thickness, planting, colours and night lighting. Clock diameter follows the published 17 feet around the surveyed hub. Numerals are reduced to bars and the parapet and frieze ornament to abstract shapes. The highest lidar return is 92.49 m, while the university publishes 307 feet (93.6 m); the thin tip may be missed or the base level may differ. The survey height is used. The Lincoln bust and memorial bench are left out. The surrounding esplanade, trees and buildings are outside this object.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT CA_AlamedaCo_3_2021, 736,980 returns in local bounds x 72..136, y -26..38 m; cross-checked with survey.npz rows 511-518, columns 560-567",
+      "use": "Centre x 104.28 y 6.45 m, 16.5 degree axis, ground 98.49 m. Half width 5.22-0.0092z m. Levels above ground: slit sills 3.2 to 48.7, clock hub 54.7, lower cornice 59.87, belfry sill 61.5, arch crown 67.7, upper cornice 70.28, parapet 72.75, obelisks 76.5 with tips 77.8, drum cornice 75.6, pyramid top 86.0, highest return 92.49. Entrance canopy 5.9 by 5.8 m at 3.01 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_AlamedaCo_3_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS, tile m_3712214_ne_10_060_20220518, captured 2022-05-18, 0.6 m. Checked the square plan and rotation, pale four-sided spire inside a square parapet, green planting at the foot, clear paving to the east and west and separate neighboring buildings. The image leans, so the shaft side is visible and the north canopy is in shadow."
+    },
+    {
+      "kind": "reference",
+      "url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower",
+      "terms": "reference-only",
+      "use": "Identity and current status. Open to visitors in 2026, with a winter break closure from 19 December 2026 to 3 January 2027. Published height 307 feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/clocks",
+      "terms": "reference-only",
+      "use": "Four clocks, 17 feet across, cast bronze numerals and wooden hands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline",
+      "terms": "reference-only",
+      "use": "Steel entrance canopy added in the 1950s, light gray granite cladding and metal safety bars in the belfry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://noehill.com/alameda/nat1982004650.asp",
+      "terms": "reference-only",
+      "use": "Slit window at each floor, three open arches, two balustrades, four obelisks with bronze flames and a spiked bronze lantern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/1687",
+      "terms": "reference-only",
+      "use": "Published taper from about 33 to 30.5 feet, compared with the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Campanile_Hi-Res_-_reduced_file_size.jpg",
+      "terms": "reference-only",
+      "use": "Clock, belfry, parapet, spire and lantern character and colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Campanile-bells.jpg",
+      "terms": "reference-only",
+      "use": "Belfry grille, bells and frame, frieze and cornice order."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Campanile.JPG",
+      "terms": "reference-only",
+      "use": "Seven slit windows on a face, corner grooves and overall proportions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sather_Tower_at_Night.jpg",
+      "terms": "reference-only",
+      "use": "Floodlit granite shaft and brightly lit spire base at night."
+    }
+  ]
+}

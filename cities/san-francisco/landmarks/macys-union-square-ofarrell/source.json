@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/macys-union-square-ofarrell",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Macy's Union Square, the O'Farrell Street building at 101 Stockton Street and 170 O'Farrell Street. Lewis Hobart's 1928 O'Connor, Moffatt store and its 1949 west wing, as standing in the 2020s. Measured: the outline and rotation come from the DataSF footprint. USGS laser returns give the roof levels, parapet, penthouses, tanks, ducts, sill and belt heights, Gothic pier spacing, awning and corner sign extents. Those returns sit 0.4 m east and 0.95 m south of the footprint, so they were shifted to match it. Zero height is 16.4 m on the laser survey's datum, within the 15.8 to 17.2 m range of the sidewalks. The footprint table lists a rooftop box as a separate record, lot 5. It lies inside the store's pre-2019 lots, so the model draws it and replaces both records. The outline fills a small notch at the northeast corner, where the laser survey shows a continuous street wall and a light well. Estimated: pier spacing in the west wing between evenly divided ends, window widths, carved ornament, arches and tracery, shopfront divisions, colors, the clock, the flagpole, small roof fittings and night lighting. The sign is blank. The Geary Street buildings are outside this model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000412 (SF0314002), pack san-francisco/3/1_2/91, filtered row 411. Also 201006.0154311 (SF0314005), a rooftop piece inside the same outline",
+      "use": "Site, orientation, outer walls and replacement masks.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, longitude -122.4071399, latitude 37.7868408, 65 by 50 m half extents",
+      "use": "Roof levels, penthouses, tanks, ducts, pier spacing, sill and belt heights, awnings and corner sign extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 9722000 (O'Farrell St), 12195000 (Stockton St)",
+      "use": "Confirm the two street frontages and address ranges.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo from USGS and USDA NAIP, exported for the block around -122.40714, 37.78684 and inspected. The service image gave no capture date. Checked the red roof along O'Farrell, two round tanks, pale central and east penthouses, paired fans, white box at the west edge, parallel ducts and the joins with the Geary Street roofs. Nothing was traced or measured from it.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://noehill.com/sf/landmarks/poi_macys.asp",
+      "use": "Name, address, 1928 and 1948 dates, architect. Photos from about 2020 checked for bay types, floor count, arched top windows, ochre spandrels, green marble band, black awnings, corner sign and clock.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Macy%27s_Union_Square",
+      "use": "Building history, west wing, cream terra cotta, relation to the Geary Street and I. Magnin buildings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://departmentstoremuseum.blogspot.com/2010/07/macys-california-san-francisco.html",
+      "use": "Period views checked for the bay order on both streets and the plainer parapet of the 1949 wing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel history. Confirmed that lots 2, 4 and 5 merged and that the rooftop record in lot 5 belongs to this store.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://abc7news.com/post/real-estate-investment-firm-tmg-partners-macys-union-square-partner-develop-landmark-complex/18114426/",
+      "use": "November 2025 status. The store stands and redevelopment is only being studied.",
+      "terms": "reference-only"
+    }
+  ]
+}

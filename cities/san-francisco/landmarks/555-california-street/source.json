@@ -3,14 +3,14 @@
   "id": "san-francisco/555-california-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "555 California Street. DataSF footprint and mask. Estimated height reference 237 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "555 California Street. DataSF footprint gives placement, mask and the 6.1 m bay rhythm. The 2023 USGS laser survey gives the diamond bay lattice, the stepped crown (bay tops about 179, 187, 191, 199 and 207 m, main roof 225 m) and the rooftop screen, plant blocks and cooling towers up to 238 m, all above the plaza at about 14.7 m elevation. The lattice is regularized, so points can differ from the survey by about 0.3 m. Estimated: 4 m storeys, window sizes, the two louvred floors, base openings and their heights, parapets, plant block details, window-washing track position and size, colors and lighting. Roof tracks and turntables were identified in overhead photos and placed by eye. The plaza, its sculpture and the separate banking pavilion are not modeled. Original stylized geometry.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 768 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_3/96",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, bay spacing, roof outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1078.50, 1787.64 m, radius 99 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT depths 0-10, returns within 75 m of -122.40375805, 37.792106, reprojected from EPSG:3857 and turned 9.1 degrees",
+      "use": "Bay lattice, height of each stepped bay, main roof, rooftop screen and plant heights, and ground levels around the tower.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/69582",
+      "use": "NOAA National Geodetic Survey overhead orthophoto, captured 2022-08-04 to 2022-08-07. Eastern part of the roof only, cut by a mosaic seam: pale perimeter deck, serrated rooftop screen, plant block, twin window-washing tracks with round corner turntables, stepped bays on the east side. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA National Geodetic Survey overhead orthophoto, captured 2025-02-05 to 2025-02-08. West edge of the roof, cut by a mosaic seam: turntables, connecting track and stepped west bays. Neighboring towers, plaza and street layout. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/projects/555-california-street/",
+      "use": "Architect's page: polished red Carnelian granite, faceted bronze-tinted bays, irregular upper setbacks, four-level base and recessed plaza entrance. One plaza photo viewed for the pier and opening arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/555_California_Street",
+      "use": "52 storeys, 237 m height, granite cladding, irregular cutouts near the top."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:555_California_Street_May_2021.jpg",
+      "use": "Facade proportions by eye: one window per bay face, granite spandrels, two louvred floors, stepped crown."
     }
   ]
 }

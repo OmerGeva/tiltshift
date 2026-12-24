@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/51-mount-vernon-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the whole rowhouse at 51 Mount Vernon Street, Beacon Hill (the assigned prompt's Downtown Crossing is only a vicinity label). MEASURED: the 8.97 by 14.8 m main block, roof breaks, front and rear dormers, chimney positions and court outline come from Boston 3D sheet BOS_H_4. The assigned Model_ID is only a rear fragment of the house, extruded flat to 24.6 m over the garden court. The main block sits in the row-wide record BOS-7J5RS-2DN06-0MWPX and is cut from it. Heights use USGS lidar of 2021: street 30.9 m, eaves 14.6 m, crown 18.65 m, chimney stacks 20 m and highest return 20.6 m above the door datum of 31.0 m. The lidar also gives the 0.8 m front bay and its roof, the rear stair wing, the 6.3 and 4.9 m ell roofs and the 2.3 m link. ESTIMATED: facade window spacing, floor levels, door position, bay underside and stone colors, chimney pot count, ell height change under the tree, court planting and lit rooms. The court tree is 13.5 m, below its lidar height of about 18 m, so its broad stock crown stays near the real spread. No clear permitted street photograph of the front was found. NEIGHBORS: the replaced fragment also covers the rear ell of No. 49, kept here as one plain brick mass at its lidar height. The generated row uses one lower ground datum for a sloping block and appears about 4 m too tall, so No. 51 looks lower beside it than it is. Two thin brick closures cover the party walls exposed by the cut; review them if Nos. 49 or 53 are modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Sheet BOS_H_4, Model_ID BOS-OBEVA-79RDT-XUP9Y (rear, 51 MT VERNON ST) and the No. 51 section of Model_ID BOS-7J5RS-2DN06-0MWPX",
+      "use": "Main block and rear ell outline, roof planes, dormers, roof deck and chimney positions.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to octree depth 12 within 35 m of -71.0656641, 42.3585892",
+      "use": "Heights of street, eaves, dormers, ridge, deck, chimneys, front bay, rear bay and ells.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "MassGIS overhead orthophoto, captured between 18 March and 23 April 2025, 15 cm. Viewed only. Confirms the tan rear roof deck with four skylights in front of it, a skylight and vent on the flat crown, a broad front dormer, paired chimneys at both party walls, and one large tree over the rear court. A straight-down preview was compared by eye and the roof features agree. No tracing or pixel measurements.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "use": "MassGIS overhead orthophoto, spring 2023, 15 cm. Viewed only. Same roof layout as 2025.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "use": "Current address 51 Mount Vernon St, 02108, parcel 0501690000. Identity check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "use": "Assessor record for parcel 0501690000: mid-row condominium, 5 floors, 6 units, brick or stone walls, gabled slate roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/MA-01-BH18",
+      "use": "History: Nos. 51-57 were built as four brick town houses for Jonathan Mason in 1804 to designs by Charles Bulfinch, with ground-floor segmental arches.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://careyandgiampa.com/ma-real-estate/boston/51-mt-vernon-st-1a-mls-73223335",
+      "use": "Rear court photo: two-storey brick ell, timber deck, large tree and brick path.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Nichols_House_Museum_(54957839147).jpg",
+      "use": "Neighboring Nos. 55 and 57: red brick, pale lintels and belt course, arched ground-floor recesses, bracketed cornice, and a stone oriel on the next house. Style guide for the estimated front.",
+      "terms": "reference-only"
+    }
+  ]
+}

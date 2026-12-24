@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "virginia-tech/lane-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry fitted to the 2017 USGS returns in the local survey pack. Measured (2 m grid, about +/-1-2 m in plan, +/-0.5 m in height): the 2.0 degree axis, sunken field level, bowed sideline tiers and their rakes, both end-zone stands, pavilion plan and roof heights, four corner towers, light trusses and the video board envelope. Estimated by eye from reference photos: window rhythm, stone and precast split, entrance arch, press-level glazing, concourse slabs, ribs and columns, stair stacks, truss legs, portals, aisle and row counts, and the 9 m flag staffs with plain flags (the survey does not resolve them, so the 57 m tip is an estimate; the surveyed tower tops are 49.8 m above the field). The field uses standard American football dimensions. The real pitch is level. Its ends are lifted by up to 1.9 m (north) and 0.8 m (south), with the first end-zone rows raised to match, because the map draws terrain on a 32 m grid that would otherwise cover the corners. September 2026 reports, seen as search summaries only because the article was not accessible, describe a new end-zone video board. No permitted source gave its size, so the board keeps the 2017 surveyed envelope and may differ from the current one. The overhead photo has no capture date in the service response and was used only to compare layout. No names, logos, field lettering or sign artwork are drawn. No generated building is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "VA_South_Central_B1_2017 · tiles/virginia-tech/survey.npz · height rows 32-231, columns 560-701 (local x 96 to 380 m, y -960 to -560 m) and ground cells over the same bounds · field centre x 261, y -777 m = -80.41805904, 37.21999888",
+      "use": "Field centre 625.5 m elevation, 4.5 to 12 m below the ground around the stands. Plane fits: south upper deck aspect -87.8 degrees and slope 0.64, south lower 0.42, north 0.39 at 91.9 degrees, east upper 0.52, west 0.44, giving the 2.0 degree axis. Heights above field: east rim 36-37.5 m, east light trusses 50.2 m, south rim 38.5-40 m, north rim 16.3 m, west wings 39.5 m with 44.3 m light strips, press block 43-44.3 m, towers 49.1-49.9 m, video board top 34.3 m and 38 m wide.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/VA_South_Central_B1_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP Plus (USDA/USGS), exported for -80.4212,37.2181 to -80.4150,37.2222, capture date not returned. Checked identity, two bowed sideline stands, free-standing south double deck, canted north bleachers with a board behind, angled west wings around a central block, four roof towers and open corners. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lane_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "2011 oblique aerial. Checked paired east light trusses, exposed east bents, west suite levels and tower crowns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lane_Stadium_southwest_corner_from_Beamer_Way.jpg",
+      "terms": "reference-only",
+      "use": "2015 view. Checked stone base, precast window rhythm, open south-wing gallery, south stand ribs and balconies."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lane_Stadium-2.jpg",
+      "terms": "reference-only",
+      "use": "2015 view of the main west entrance. Checked shallow arch, stone piers, square windows and glazed bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:LaneStadiumSouthStand.jpg",
+      "terms": "reference-only",
+      "use": "2020 view. Checked seating colours, aisles, portals, club level and field walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2016_Lane_Stadium_Panoramic.jpg",
+      "terms": "reference-only",
+      "use": "2016 view. Checked stand proportions, edge beams, roof light trusses and north board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Lane_Stadium",
+      "terms": "reference-only",
+      "use": "Checked identity, active status, north-south field, 2002 south double deck, 2004-2006 west pavilion and 2013 video board on four pylons."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "yale",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar CT_Statewide_B1_2016",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/CT_Statewide_B1_2016/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "380502f5c3d0eea720786930189358805f20ef0b6e1fb21a665158ee49579c8c",
+    "survey.npz": "25099d4a8f8fd9f23d0f06862c8488a0469b8b57ccd71701411d7a5ace08e30e"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 09170",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_09170_roads.zip": "216e93dfb89027c40d01b4345648555d00e0f97acc1434a20d7d638aa261c22f"
+   }
+  }
+ }
+}

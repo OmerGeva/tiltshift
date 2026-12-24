@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/fifth-and-colorado",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Office tower at 201 West Fifth Street, completed in 2016. Measured from classified and unclassified USGS returns with the 2023 city outline: plan, axes, main roof at 68.9 m and plant screen at 74.5 m above a local grade of 148.8 m, raised north-east parapet at 71.4 m, west garage wall at about 29.9 m and its deck at 26.5 m, plant well outline and main equipment tiers, and the vertical spacing of the east shades. Estimated by eye: glazing module, blade positions on the south and west faces, colonnade spacing and recess, shopfront layout, alley openings, wall thicknesses, small roof fittings, colours and night lighting. Signs are omitted. Overhead reference: the USGS NAIP image service, which gave no capture date for this view because its item query timed out. Its resolution shows the roof layout but not small equipment. The City of Austin tiled aerial set was not used because its imagery terms were not confirmed.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-97.7455,30.2669,-97.7444,30.2678&bboxSR=4326&size=1000,950&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, served by USGS, capture date not shown. Broad white roof, off-centre open plant well with a smaller west enclosure, raised roof line around the north-east bay, narrow deck and low buildings to the west, alley to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austin-ind.com/portfolio/5th-colorado-office-tower",
+      "terms": "reference-only",
+      "use": "HKS design, completed 2016, 18 storeys with nine office floors above eight garage levels and ground floor shops."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialcafe.com/commercial-property/us/tx/austin/5th-colorado/",
+      "terms": "reference-only",
+      "use": "Three exterior photos. Blue glazing, pale vertical blades, blank grey west garage wall and the south elevation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.downtownaustinphoto.com/5th-colorado-tower",
+      "terms": "reference-only",
+      "use": "Corner and Fifth Street photos. Sunshades around the north-east corner, pale parapet band, vertical mullions on the outer bays and limestone colonnade."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 550157 (3/-1_0/2)",
+      "use": "Site selection, outline, block axes and recorded maximum height of 76.8 m.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 283891 · 201 W 5TH ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7449849, 30.2673546",
+      "use": "Local grade, tower faces, roof, parapets, plant enclosure, equipment tiers, west garage wall and deck, and shade spacing.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

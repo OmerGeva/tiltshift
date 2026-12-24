@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/73-leonard",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1864-66 marble store and loft building at 73 Leonard Street. Measured: NYC OTI footprint 7.32 by 29.27 m at -30.9 degrees and 79.07 ft roof (24.1 m above its own ground datum). Placement follows the matched CityGML roof faces, about 0.6 m east and 0.7 m toward the street from the footprint polygon, so the front and party lines meet the neighbors. Those faces also set the main rear wall and one-level extension. USGS lidar shows the main roof falling from about 23.8 m above the sidewalk at the street to 22.4 m at the rear, a pediment near 25 m and the extension roof at 6.65 m. CityGML heights read 1 to 2 m higher, so generated neighbors stand slightly taller than this roof. Estimated by eye: story and sill elevations, bay widths, pilaster, cornice and pediment profiles, colors, rear wall windows, occupied rooms, and the size and position of the hatch, repair field and pipes on the roof. The storefront and fire escape follow the 1992 designation photograph and their present condition is unconfirmed. The pediment is left blank. No lettering is modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 301936, BIN 1001889 (3/-3_-5/120)",
+      "use": "Plan dimensions, orientation, replacement mask, 79.07 ft roof and 1866 year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001740009",
+      "use": "73 Leonard Street address, one five-story building on a 25 by 100 ft lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 48 m square centered on -74.0051889, 40.7176495",
+      "use": "Roof fall, party parapets, cornice projection, pediment height and extension roof height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, inspected overhead at zoom 20. Plain dark membrane roof, faint repair field, white L-shaped pipes near the middle, small railed hatch on the east side toward the rear, pale caps along the west party wall, curved pediment back at the street and a low strip behind the main roof. The larger tank and bulkheads belong to neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "NYC OTI 2022 orthophoto. Same roof layout under different shadows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1711.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report LP-1711 (1992), pp. 121-122 and plate P14. Architect Isaac F. Duckworth, five stories, marble with cast-iron storefront, three bays with rounded upper corners, slender pilasters, sill courses, quoins, two-over-two sash, pedimented metal cornice and fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2024/02/the-1866-75-77-leonard-street.html",
+      "use": "2024 article on the neighbor. Its photograph shows the east bay, pale gray stone, quoins and light cornice of 73 Leonard at the left edge."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 301936 (3/-3_-5/120)",
+      "use": "Matched roof faces for placement, front and party lines, main rear wall and low extension.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

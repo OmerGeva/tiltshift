@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/low-memorial-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Low Memorial Library only, on the terrace north of College Walk. Alma Mater, the lower steps, fountains, planting and neighboring halls are left to the base map. Measured from the NYC footprint: position, 29 degree bearing, cross outline (made symmetrical, corrections under 0.6 m). Measured from USGS lidar, relative to the 46.3 m terrace: 3.7 m stylobate, 17.0 m cornice, 21.2-22.1 m arm roofs, 30.6 m drum ledge, notched drum outline, ring heights, 41.6 m dome crown, stair run, cheek walls and raised roof equipment. The footprint reports 134.04 ft (40.9 m) and the lidar crown is 41.6 m, which was used. The lidar cloud sits about 0.7 m from the footprint, whose position was kept. Estimated by eye: column diameter, porch depth, window sizes, pilaster spacing, lunette tracery, mouldings, roof-light shapes, colors and lighting. The east and west fronts repeat the photographed north front, which was not verified, and their small side entrances are omitted. Inscriptions and wreaths are left blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 551695, BIN 1084472, BBL 1019730001 (tile 3/5_15 building 57)",
+      "use": "Site, bearing, cross-shaped outline and 134.04 ft roof height check. Replacement of the generated building.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 150 m window centred on -73.96188, 40.80826, octree depth 0-11, 238,456 returns, read 2026-12-24",
+      "use": "Heights above the terrace for arms, cornice, drum, dome rings, portico steps and cheek walls. Drum outline and positions of raised roof equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC orthoimagery, inspected top down at level 20 around 40.80826, -73.96188 (exact flight date not stated). Circular dome with stepped outer rings, notched octagonal drum, pale roofs with green metal edges, dark hipped roof lights near the inner corners, plant on the north arm, canted corners between arms, south steps between cheek walls. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/0304.pdf",
+      "terms": "reference-only",
+      "use": "Identity, site north of College Walk (West 116th Street), Greek cross, ten fluted Ionic columns, octagonal drum, lunettes and low dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/87002599_text",
+      "terms": "reference-only",
+      "use": "Raised base, ten colossal columns, high attic and saucer dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Low_Memorial_Library",
+      "terms": "reference-only",
+      "use": "Granite base, limestone walls, 35 ft columns, 22 portico steps, half-round drum windows and pilasters on the other three sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Low_Memorial_Library,_Columbia_University,_New_York_City,_October_2024.jpg",
+      "terms": "reference-only",
+      "use": "South front: bay count, attic, lamp standards and recessed entrance wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Low_Memorial_Library_in_a_three-quarter_dusk_view,_Columbia_University,_New_York_City.jpg",
+      "terms": "reference-only",
+      "use": "Evening lighting, porch depth and side elevation layers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Library_-_Columbia_LCCN2014692431.jpg",
+      "terms": "reference-only",
+      "use": "Stacked windows on the side arms and the lunette behind the attic."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rear_View_of_Low_Memorial_Library.tif",
+      "terms": "reference-only",
+      "use": "North front: six pilasters, five tall grilled windows and stacked end bays."
+    }
+  ]
+}

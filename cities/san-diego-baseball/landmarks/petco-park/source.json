@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-diego-baseball/petco-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Petco Park, 100 Park Boulevard / 19 Tony Gwynn Way, San Diego. Open and in use as the Padres' home ballpark on the review date. MEASURED from the 2014 USGS lidar: field position and due-north axis, warning track and fence line, deck rails and rakes, canopy edges and heights, light banks, towers, warehouse and garden building outlines and roof heights. PUBLISHED FACTS: video board size (123.6 by 61.2 ft), installed after the survey, and base and mound spacing. ESTIMATED: board base height on the surveyed frame, deck undersides, concourse walls, facade openings, truss patterns, balcony spacing, materials, colours, lit rooms, row counts and palm positions. The left-field structure keeps the 2014 frame height. The survey predates later changes: the 2015 left-field work is approximate and other alterations since 2014 are not modelled. Gallagher Square, its 2024 renovation, nearby towers and the pedestrian bridge over Harbor Drive are outside this object. All screens and sign shapes are blank. Overhead check used the USGS imagery basemap at reduced scale. The USGS NAIP Plus export service returned HTTP 502, so no higher-resolution federal orthophoto was inspected, and the basemap does not state a capture date for this tile. The model is large because the ballpark covers about 5 hectares with three decks, eight light banks and a separate ring of buildings. It stays under both triangle guides and exceeds the 17,000-byte guide. The field sits about 1 m above its surveyed level so that the coarse ground surface does not cover it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanDiegoQL2_2014. tiles/san-diego-baseball/survey.npz, local bounds x -110 to 126 m, y -111 to 148 m from origin -117.157, 32.707 (rows 456 to 586, columns 457 to 575), plus the EPT nodes of the same survey that intersect x -130 to 130 m, y -130 to 165 m",
+      "use": "Position, extent and heights. Elevations: field 4.7 m, lower deck 5.4 to 8.9 m, club deck rail 16.0 m, upper deck 25.4 to 35 m, canopy 45.4 m at the lip and 44.5 m at the back, roof light banks 58.8 m, stucco tower slabs 63.3 m with lamps to 68.7 m, left-field lights 65.3 m and mast 70.8 m, right-field lights 61.2 m, warehouse roof 27.7 m, south gate tower 46.5 m, garden buildings 22 to 36 m. Local ground at the origin 4.45 m. Return intensity separates grass, clay and warning track, giving home plate at x -4.7, y 4.6 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanDiegoQL2_2014/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "Overhead orthophoto check, provider USGS The National Map, capture date not stated. Confirmed the open bowl with a white canopy ring, two canopy breaks at the towers, separate buildings to the south and southeast, batter's eye, and the park to the north. No dimensions taken.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Petco_Park",
+      "use": "Identity, current name and use, address, due-north batting axis, 2013 fence changes, 2015 video board dimensions, blue seats, white steel, stucco and sandstone.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/news/western-metal-supply-co-building-at-petco-park-history",
+      "use": "Western Metal Supply Co. building of 1909, its corner serving as the left-field foul pole, rooftop and balcony use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Petco_Park_from_above.jpg",
+      "use": "Early oblique view. Deck arrangement, outfield light gantries, right-field stair tower and stucco light towers. Superseded signs ignored.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Petco_Park_altitude.jpg",
+      "use": "Oblique view from the northwest. Warehouse floors and bays, roof frame, stucco stair tower and white steel framing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Interior_of_Petco_Park_looking_over_Downtown_San_Diego_on_August_12,_2024.jpg",
+      "use": "2024 state of the left-field video board, right-field screens, batter's eye and outfield lights.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Petco_Park_San_Diego_01.jpg",
+      "use": "Canopy steelwork, ribbon displays and stacked decks seen from the outfield.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Diego_Convention_Center_(35951304652).jpg",
+      "use": "Night view of the southern garden buildings and canopy lighting.",
+      "terms": "reference-only"
+    }
+  ]
+}

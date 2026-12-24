@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/phillips-building-246-first-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Phillips Building (1930, Henry H. Meyers and George R. Klinkhardt), 234-246 First Street, also addressed 1 Tehama Street. Measured: DataSF footprint about 55.2 by 23.0 m and its orientation. USGS laser returns, moved about 1.2 m to agree with that footprint, give a main roof near elevation 32.4 m, First and Tehama Street parapets near 34.8 m, a south parapet near 33.2 m, the west stair bay at 35.4 m and penthouses up to 38.1 m. They also show 4 m floor spacing, ten bays on Tehama Street, four on First Street, the fire escape landings and window openings on the south wall. The map ground at the footprint centre is subtracted from these elevations. Estimated: window heads, pane divisions, pilaster depth, ground floor openings, Deco ornament, deck furniture, equipment housings, south window extents near the southeast corner, colors and lighting. Current charcoal paint was checked by eye in a photo. Lettering, logos and wall signs are omitted. All geometry is original and stylized.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 2208, sf16_bldgid 201006.0002209, parcel SF3736006. Pack san-francisco/3/3_2/67",
+      "use": "Outline, orientation, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, April 2023 returns within 65 m of the footprint centre",
+      "use": "Roof, parapet and penthouse heights and plans, facade bay spacing, sill levels, south wall openings and fire escape position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, image m_3712213_se_10_060_20220518, taken 2022-05-18 at 0.6 m. Checked by eye: a roof deck with furniture toward First Street, a hipped stair house by the south side, central mechanical units, a walk along Tehama Street, a raised northwest stair bay, 19 Tehama adjoining to the west and the freeway ramp to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://default.sfplanning.org/Preservation/landmarks_designation/hp_234-46_first_street_final.pdf",
+      "use": "Identity, date, architects, five stories with a double-height ground floor, four bay First Street front, ten Tehama Street bays, arched top windows, fluted pilasters, octagon frieze, entries, freight door and materials. 2015-2017 photos viewed for recognition only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf278.asp",
+      "use": "Landmark 278 and the later charcoal paint scheme, viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3736&lot=006",
+      "use": "Building permits: 2015 structural work, roof deck and new south windows, 1 Tehama address in 2017, and a 2026 rooftop antenna filing for the existing building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=3736006",
+      "use": "Assessor roll 2025: standing office building at 246 First Street, parcel 3736006."
+    }
+  ]
+}

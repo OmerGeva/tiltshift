@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "utah/park-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "John R. Park Building, 201 Presidents Circle, completed 1914. Measured from the 2 m lidar top-height grid (about 1 m plan uncertainty per edge): main block 24 by 70 m, west portico to x -170, east arm to x -128, wing eaves 17.2 m and ridge 19.1 m, central parapet 22.1 m and roof peak 25.4 m, portico eaves 14.4-15.5 m and ridge 17.7 m, east arm 17.2-18.1 m, end-pavilion cornices 14.1-14.5 m, south porch 8.1 m, north enclosure 3 m. The pack has 2013 survey elevations and no surveyed building outline. Estimated by eye or designed: storey levels, window sizes, column diameters and spacing, stair run, cornice profiles, colours and night lighting. No permitted view of the east, north and south facades was found, so their windows, the east arm openings and the south porch piers are estimates. The central hipped roof is drawn as grey metal, its material is unconfirmed. The niche statue, carved ornament and lettering are omitted. No generated building exists here, so replace is empty. The detail threshold and default camera allow for the site elevation of about 1,410 m.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_Wasatch_L4_2013_LAS_2016; tiles/utah/survey.npz height rows 604-641, columns 426-448, local bounds x -172..-126, y 184..260 m",
+      "use": "Position, axis-aligned extent and heights: main block x -164..-140, y 188..258; centre y 215..230; portico x -170..-164; east arm x -140..-128. Roof levels in metres: wings 17.2 to 19.1, centre 22.1 to 25.4, portico 14.4 to 17.7, east arm 17.2 to 18.1. Ground grid about 1409.7 m at the building.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_Wasatch_L4_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-111.8495,40.76445,-111.8482,40.76555&bboxSR=4326&imageSR=4326&size=1170,1300&format=png&f=image",
+      "use": "Top-down photograph, USDA NAIP via USGS The National Map, frame m_4011110_sw_12_060_20211113, captured 13 November 2021, 0.6 m. Checked two brown-grey wing roofs with north-south ridges and pale edge strips, the hipped grey centre roof inside a light parapet, the west portico and stair, the east arm with an east-west ridge and the free-standing neighbour to the east. No pixels traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/78002682_text",
+      "use": "National Register nomination. Identity, 1912-1914 construction, architects Dallas and Hedges, Neo-Classical Revival style, Ionic portico, 1949 extension to the east.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://jacobbarlow.com/2024/03/04/john-r-park-building/",
+      "use": "January 2024 photographs. Six portico columns with paired corners, seven bays per wing, paired pavilion columns, granite base, door between two niches.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.reaveley.com/projects/university-of-utah-john-r-park-building-1-historic-renovation",
+      "use": "Exterior dusk photographs. Material colours, stepped central attic, crest, pavilion attic windows and portico lighting.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://people.utah.edu/basic.hml?did=259",
+      "use": "Current use. University directory lists the Office of the President in the building.",
+      "terms": "reference-only"
+    }
+  ]
+}

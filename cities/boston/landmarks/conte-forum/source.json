@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "boston/conte-forum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Conte Forum at 2601 Beacon Street on Boston College's Chestnut Hill campus, with Hoag Pavilion, the practice gym, the south entrance and the press box and upper west football stand carried by the same structure. Measured from the 2026 city survey: placement, 2.09 degree rotation, hall outline, 20.8 m main roof, 14.3 m west eave, four monitors to 24.8 m, vents, west range, gym, south block, press box to 35.6 m and the upper stand from 22.7 to 14.2 m. The 2021 lidar agrees on the main roof, eave, monitors and press box within about 0.3 m. The survey lists a 16.3 m screen along the north pavilion front, while recent photographs show a glass front near 12 to 13 m, so 12.75 m is a visual estimate. The glazed training room, about 8 by 16 m, is missing from the survey and is estimated by eye. The survey's tall freestanding south wall is lowered to the 3.6 m lidar height. Also estimated: window, door and suite spacing, portal sizes, stand rows, vomitory positions, stairs, roof fans, field light racks, materials, colors and lit rooms. The arena is fully enclosed, so the ice and basketball court are not visible. The football field and lower stadium remain survey geometry. Lettering, logos and relief sculpture are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-LHWVJ-XGTLM-D868J",
+      "use": "Site, outlines, orientation and heights of the hall, roof monitors, vents, west range, gym, south block, press box and upper stand.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "District -5_-2, tile -17_-5",
+      "use": "Independent check of roof, monitor, wall and grade elevations, and the low south garden wall.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 227404_898353",
+      "use": "Check of the current outline, including the north pavilion front.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n43w072",
+      "use": "Local grade and vertical datum.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 18 March and 23 April 2025. Checked the pale green west roof slope, dark flat roof with four light east-west monitors and six vents, cooling units on the west range, white roof band and plant behind the north pavilion, dark gym roof, curved south block, five openings in the upper stand and the join to the lower stadium. No imagery bundled, traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "MassGIS item record for the 2025 imagery. States that no restrictions apply and gives the capture period."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Conte_Forum",
+      "terms": "reference-only",
+      "use": "Opening year, architect, enclosed arena use and position beside Alumni Stadium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BC-ConteForum1.JPG",
+      "terms": "reference-only",
+      "use": "South entrance: tan brick, pale and brown bands, four portals, upper windows, awning and small tower windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:ConteForum1.jpg",
+      "terms": "reference-only",
+      "use": "Interior view confirming the enclosed bowl and daylight monitors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/1017166/boston-college-hoag-pavilion-sasaki",
+      "terms": "reference-only",
+      "use": "North pavilion: glass fronts, fin rhythm, stair, lobby doors, training room and relative heights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sasaki.com/projects/boston-college-hoag-pavilion/",
+      "terms": "reference-only",
+      "use": "2023 completion of the north expansion and its glazed gym and training room."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonplans.org/projects/development-projects/boston-college-conte-forum-north-expansion-and-ren",
+      "terms": "reference-only",
+      "use": "Street address and scope of the north expansion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bceagles.com/news/2000/8/15/Athletic_Facilities.aspx",
+      "terms": "reference-only",
+      "use": "Thirteen suites and two press levels on the west side of the stadium."
+    }
+  ]
+}

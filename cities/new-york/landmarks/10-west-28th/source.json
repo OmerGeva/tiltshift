@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "new-york/10-west-28th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original stylized model of the 1856 Italianate row house at 10 West 28th Street, with the shopfront rebuilt for the NoMad Bar. Measured: NYC footprint rotated to the street grid and rounded to square corners, 17.8 m roof at the street, roof fall, rear bulkhead height and chimney height from USGS lidar relative to nearby ground returns. Estimated by eye: floor and window heights, shopfront and bay window proportions, cornice, fire escape and rear windows. The front stair enclosure, east enclosure, hatch and fan are absent from the lidar, so their heights are guesses and their plan sizes and positions are rounded estimates. Review note: the positions of the front enclosure, east enclosure, hatch and roof fans were informed by approximate pixel readings from the NYC OTI orthophotos listed below. Reposition them from survey data if that is not acceptable. The upper brick color is an assumption because the available full facade photo is monochrome and predates the shopfront work. The upper floors and fire escape follow that 2001 record and the drop ladder is left out. Lit rooms are illustrative. Lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1698, BIN 1015695",
+      "use": "Outline, street alignment, replacement mask, 58.35 ft roof height and 1856 construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008290047, 10 WEST 28 STREET, 26v3",
+      "use": "Address, five floors, class K4 and seven units.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity returns within 25 m of -73.9882492, 40.7448748, all octree depths",
+      "use": "Roof fall from about 17.6 to 16.6 m above local ground returns, 19.0 m rear bulkhead and party wall chimney heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf",
+      "terms": "reference-only",
+      "use": "LPC designation report, pages 130-131. 1856 Italianate brick row house, three bays on the upper three stories, stone sills and lintels, two-over-two sash, fire escape and bracketed metal cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyclandmarks.lunaimaging.com/MediaManager/srvr?mediafile=/Size4/NYClandmarks~2~2/1640/LP2097_239_10W28thSt.jpg",
+      "terms": "reference-only",
+      "use": "LPC facade photo from the designation survey. Bay rhythm, diminishing window heights, cornice brackets and fire escape arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://images.sideways.nyc/4eBAsjbEbhULh5BuqTuRl0/the-nomad-bar-2.jpg",
+      "terms": "reference-only",
+      "use": "Manhattan Sideways photo, about 2014. Black fluted pilasters, granite plinths, plain awning, two display panes, bar door at right and three-part mezzanine bay."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lodgingmagazine.com/the-nomad-bar-revives-the-historic-tin-pan-alley/",
+      "terms": "reference-only",
+      "use": "Restored bar front with wood paneling."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architizer.com/projects/the-nomad-bar/",
+      "terms": "reference-only",
+      "use": "Bay window exposing the mezzanine to the street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead orthophoto. Citywide capture 2024. Pale roof, front bulkhead near the west wall, narrow enclosure on the east edge and dark roof of 8 West 28th adjoining."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead orthophoto. Citywide capture 2022. Rear wing, separate rear bulkhead, small roof hatch and west light court."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead orthophoto. Citywide capture 2018. Round roof fan by the rear wing and party wall chimneys. Neighbors at 8 and 12 West 28th abut both sides."
+    }
+  ]
+}

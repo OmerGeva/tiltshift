@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/mit-building-7",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of MIT Building 7 (William Barton Rogers Building), the domed entrance at 77 Massachusetts Avenue, Cambridge, with its north wing and glazed courtyard side. Measured from USGS lidar: steps, landing and cheek blocks, cornice ledge, attic and wing roof heights, wall lines, roof monitors, ribs and grade. Angle and site also checked against the MassGIS outline. Estimated: the 2021 lidar recorded a temporary gabled enclosure over the dome, so its diameter, stepped rings, rise and oculus are judged by eye and kept inside that enclosure. Column diameter and spacing, entablature divisions, window sizes, seven wing bays, courtyard frame, skylight positions, colors and lit rooms are also estimates. The register's survey joins the entire main group in one outline with an assumed flat height. Only the Building 7 section is clipped. Adjoining Building 5, the corridor to the main group and the north link keep their generated form and are lower than in reality. Lettering, wreaths and carved ornament are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233661_901110 (Digital Globe 2011 30 cm roofprint of the connected MIT main group)",
+      "use": "Locate Building 7 inside the joined outline, take wall alignment, and bound the clip so only this building's section is replaced.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 77 Massachusetts Avenue, roughly 45 by 80 m around -71.0931, 42.3592",
+      "use": "Measure entrance steps, cheek blocks, cornice ledge, attic and wing roof heights, wall lines, roof monitors and street and courtyard grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS (Commonwealth of Massachusetts) overhead aerial photograph, spring 2023, inspected at the site. The item states that no restrictions apply. Observed a pale circular dome with darker stepped rings and a round glazed oculus on a dark square roof, three skylights behind the portico parapet, scattered square skylights and a row of raised monitors on the north wing, cross ribs ending in a glazed courtyard frame, a flat dark corridor joining on the east, and Building 5 continuing south. No tracing, pixel measurement or texture use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Rogers_Building_(MIT_Building_7),_77_Massachusetts_Avenue,_Cambridge,_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "Street view of the entrance. Checked four Ionic columns between broad end piers, five bays, three tall bronze grilles with doors, side windows, plain attic and limestone color. No tracing or image use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MIT_Little_Dome_(Lobby_7).JPG",
+      "terms": "reference-only",
+      "use": "View from across the avenue. Checked the dome above the attic, stepped rings, and tall and short windows between wing pilasters. No tracing or image use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Campus_of_the_Massachusetts_Institute_of_Technology",
+      "terms": "reference-only",
+      "use": "Confirmed that Building 7 is the Rogers Building at 77 Massachusetts Avenue, with a small dome and glass oculus above Lobby 7."
+    }
+  ]
+}

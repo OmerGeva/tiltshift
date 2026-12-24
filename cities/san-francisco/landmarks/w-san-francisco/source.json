@@ -3,14 +3,14 @@
   "id": "san-francisco/w-san-francisco",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "W San Francisco. DataSF footprint and mask. Estimated height reference 96 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "W San Francisco, an original stylized reconstruction. The DataSF outline sets the site, podium wall and mask. USGS laser returns, measured in local metres above a street datum, set the two shaft outlines, notched corners, roof levels (about 89 m and 96 m, parapets 91 m and 97.4 m), ledges every two floors, recessed bay positions, podium, skylight, rooftop bar and main roof wells. Window sizes, recess depth, lower north and east walls, podium bay count and depth, canopy, small roof equipment, colors, night occupancy and lighting are estimates informed by reading photographs. The emblem, sign lettering and terrace sculpture are omitted. A straight-down federal aerial photo was compared by eye. Its towers lean, so roof dimensions come from the laser survey.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 1319 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/59",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, podium wall outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1370.82, 1049.68 m, radius 74 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, about 45 m half-window centred on -122.40043995, 37.78545719. Ground datum 9.41 m, median of class 2 returns",
+      "use": "Shaft and podium outlines, roof, parapet, ledge and skylight heights, corner notches, facade bay positions, roof wells and larger plant.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/W_San_Francisco",
-      "use": "Identity and architectural context of W San Francisco."
+      "use": "Identity, 1999 opening, 31 floors, concrete frame and the architect's name."
     },
     {
       "kind": "data",
@@ -38,6 +38,24 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo from USGS The National Map. The catalog lists USDA NAIP frame m_3712213_se_10_060_20220518, captured 2022-05-18, at this point. Checked two offset octagonal roofs, the open plant well on the Third Street side, dark faceted corner skylight, two pale rooftop bar roofs with a strip between, and the gap beside the museum. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:W_San_Francisco.jpg",
+      "use": "2021 street photo. Checked pale stone-like walls, paired recessed windows, single corner windows, tall top and base windows, corner fins, flared cornice, corner entrance, folded terrace canopy and flagpole. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.clarkpacific.com/?p=12368",
+      "use": "Precast fabricator's project page and photos. Checked white concrete with gray and terra cotta aggregate, splayed window recesses, bronze-colored mullions and spandrels between paired floors. Viewed only."
     }
   ]
 }

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "missouri/memorial-union",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Memorial Union with its 1926 tower, 1952 north wing, 1959 chapel and 1963 south wing. In use as a student union. Measured from USGS lidar: plan extents, tower and roof heights, ridges, chimneys, pinnacle positions and south wing dormer spacing. Estimated: window and buttress spacing, floor levels, arch opening, tapering of the turrets below the deck, clock position, wing lantern tips (16.8-17.1 m), chapel fleche (11 m, tree returns obscure it), wall thickness, colours and night lighting. The 2015 survey shows a 14.1 m block over the north hall that the 2023 overhead photo no longer shows. It is left out. The raised deck and exposed ducts seen beside the west ridge postdate the survey, so their 13.85 m and 11.9 m heights and outlines are estimates by eye. Carved figures, reliefs, inscriptions and names are omitted or reduced to plain blocks. The separate hall to the southeast is not part of this building.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz rows 485-540, columns 663-695 and USGS_LPC_MO_BooneCo_2015_LAS_2017 EPT returns · local pack bounds x 303..366, y -52..57 m · classes 1 and 2",
+      "use": "Tower centre at pack x 320.4, y 1.9. Ground there 233.2 m. Corner spires at 43.4-43.8 m above 233.0 m, intermediate pinnacles about 38 m, tower deck 31.65 m. North wing ridge 14.5 m, hall 10.4 m, east addition 6.2 m. South wing ridge 15.5 m, link deck 13.6 m, chimneys 18-19 m, chapel ridge 6.9 m. Plan extents, gables and south wing dormer spacing read from the same returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_BooneCo_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_29019 roads near Hitt Street and the campus walks, as drawn in the local pack",
+      "use": "Setting and west frontage only. No building dimension depends on it.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mo-gis-imagery.s3.us-west-2.amazonaws.com/Data/2023_NorthernMissouriImagery/2023_Boone_Tiles/GeoTIFF_Tiles/5580_43103.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo by the State of Missouri and MSDIS, 2023 leaf-off, CC BY 4.0. Viewed only. Checked roof layout, dormer count, chapel connection, the current north wing deck and ducts, and the separate hall to the southeast. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://registry.opendata.aws/mo-gis-imagery/",
+      "terms": "reference-only",
+      "use": "Terms and publisher of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Union_(University_of_Missouri)",
+      "terms": "reference-only",
+      "use": "Identity, location, building dates and present use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://showme.missouri.edu/2025/a-towering-tribute-memorial-union-stands-as-a-reminder-of-sacrifices/",
+      "terms": "reference-only",
+      "use": "Published 143 ft tower height compared with the lidar peak. West front, clock, arch and pinnacle arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://showme.missouri.edu/2021/a-nip-and-tuckpoint",
+      "terms": "reference-only",
+      "use": "Published 142 ft height, limestone construction and the 2021 roof and masonry work."
+    },
+    {
+      "kind": "reference",
+      "url": "https://muarchives.missouri.edu/historic/buildings/union/",
+      "terms": "reference-only",
+      "use": "Southwest and northwest views. Wing bays, chimneys, corner lanterns, dormers and entrance bay."
+    },
+    {
+      "kind": "reference",
+      "url": "https://muarchives.missouri.edu/historic/buildings/union/1950.html",
+      "terms": "reference-only",
+      "use": "East front, north hall window bands and chapel gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://muarchives.missouri.edu/historic/buildings/union/1958.html",
+      "terms": "reference-only",
+      "use": "Chapel entrance, narrow windows and roof fleche."
+    },
+    {
+      "kind": "reference",
+      "url": "https://muarchives.missouri.edu/historic/buildings/union/1962.html",
+      "terms": "reference-only",
+      "use": "Completed south wing and its southwest corner."
+    }
+  ]
+}

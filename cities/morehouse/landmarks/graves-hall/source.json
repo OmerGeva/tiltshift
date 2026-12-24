@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "morehouse/graves-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Samuel T. Graves Hall alone, on the west edge of Century Campus. Heights below are metres above an elevation of 321.27 m at the model origin (pack-local x 19, y 194). Measured from 2018 USGS lidar: long axis turned 4.67 degrees counterclockwise from north, about 44 m long, main eave 14.4, ridge 18.8, tower eave 23.5, flat tower top 28.4, rear flat roof 19.2, front porch roof 5.8-6.9, and the front and rear cross gables. Wall lines are estimated 0.2-0.4 m inside the roof edges. Floor levels, window sizes, trim, bell-stage opening, stone arch, porch posts and colours are estimates informed by photos. The rear and end window layouts, copper-capped gable piers and porch base are the least certain. Low rear returns at 5.0, 6.1-7.7 and about 2 m are drawn as a flat annex, lean-to and yard wall; their function and finish were not confirmed. Returns 8-9 m high north of the entrance were classified as building but have no matching structure in photos and were treated as trees. Chimneys in a 1938 photo have no matching survey returns or presence in the visible recent views and are omitted. Building inscriptions, statue, trees and neighbouring buildings are left out. The pack has no generated building here, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018 EPT nodes to depth 11 (e.g. 11-1343-347-1020) and survey.npz height/ground, pack-local x 8-32, y 168-218 m",
+      "use": "Building-class returns gave the ridge line (76 points, 340.06 m), eaves at local x about -6.7 and 6.5, ends at y about +/-21.9, tower roof x 3.6-8.7, y +/-2.9 with highest return 349.68 m, rear flat deck 340.4-340.6 m, cross-gable ridges near y +/-4.4, 11.3, 12.3 and 19, and porch roof 327.0-328.2 m. Ground returns gave grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIPPlus overhead image of the site, inspected 2026-12-24. The service returned no capture date because its catalog query failed. Checked the grey pitched roofs, pale flat strip behind the tower, paired front gables and dormers, and the separate buildings to the north and south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://morehouse.edu/hubfs/22200391/Files/PDFs/Morehouse_College_Campus_Map_2018.pdf",
+      "terms": "reference-only",
+      "use": "Identity: Graves Hall is number 1, at the west edge of Century Campus beside Robert Hall. Oldest building on campus."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlanta.urbanize.city/node/23958",
+      "terms": "reference-only",
+      "use": "Recent exterior photo: brick, white trim, slate-grey tower roof, bell-stage lattice, arched window in the south pavilion, porch and stone entrance arch. A commercial map screenshot on the same page was opened while checking and not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://roughdraftatlanta.com/2024/10/09/morehouse-college-graves-hall-preservation/",
+      "terms": "reference-only",
+      "use": "Current status as a residence hall under rehabilitation in 2024, four storeys, 1889 date, and the window groups, cornices and downpipes of the central front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://glamportal.auctr.edu/items/show/1690",
+      "terms": "reference-only",
+      "use": "1938 front photograph: symmetrical arrangement of pavilions, dormers, bays and storeys."
+    }
+  ]
+}

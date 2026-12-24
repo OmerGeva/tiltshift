@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "detroit-sports/comerica-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Comerica Park, 2100 Woodward Avenue, in use in December 2026 and announced to become Fifth Third Park in 2027. Original geometry shaped by the 2017 USGS lidar survey: field level and edge, both upper decks, canopy, light masts, scoreboard frame, street blocks, terraces and offices. Surveyed elevations are metres NAVD88 and the model base is 175.906 m, the map's ground at the model origin. The ground is cut open over the sunken bowl. Estimated: changes after 2017 (center field fence, and a 49.5 by 29.45 m screen fitted to the published 1,457.5 square metres within the surveyed frame), row counts, suite and arcade bays, facade openings, entrance trusses, ride details, awnings, colors and lit rooms. Paving is one plane through surveyed street grades. Trees are left out. The tiger and player statues, baseball bats, vehicle displays, artwork, logos and lettering are omitted, and signs and screens are blank. Above the usual close-up triangle and byte guides because separate seating rows, aisles, suites, light cages and street arches cover a full city block. Overhead reference is the undated USGS NAIP mosaic, used by eye only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MI_WayneCo_2017_LAS_2018. Local bounds x -165 to 190 m, y -250 to 60 m from -83.049, 42.34 (tiles/detroit-sports/survey.npz rows 387-541, columns 430-606), plus 559,128 points in 39 EPT nodes for the same bounds.",
+      "use": "Elevations in metres: field 175.9; street 183.1 to 185.5; lower bowl 176.6 to 184; main upper deck 195 to 205 under a 212.0 canopy; right field deck 191 to 201 under a 207.3 canopy; four sets of three light masts to 229.8, centred at (-67.2,-62.4), (-75.2,-108.4), (40.8,-2.7) and (86.1,-23.7); right field masts 240.3 at (-22.7,-188.7); scoreboard frame from (143,-88) to (123,-151), top 221.3, lights 240.2, highest rod 243.4 at (134.9,-105.6); street blocks 193.1 to 193.4; brick towers 200 to 203; offices 197.2 to 202.9. Return intensity separates grass, dirt and warning track, placing home plate near (2.9,-60.7). Foul poles at (103.3,-90.8) and (-24.6,-158.4).",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Wayne County 26163 all roads, as drawn in the local pack",
+      "use": "Check that the site stays inside Witherell, Montcalm, Brush and Adams.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo opened for -83.0515,42.3372,-83.0465,42.3408. USDA/USGS NAIP, public domain, capture date not shown in the export. Checked the narrow teal canopy, aisles, dugouts, infield, round west court, southwest gate, right field terrace, Adams wall, scoreboard and the north offices and court. It still shows the dirt strip removed in 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Comerica_Park_-_2026_(215A6096).jpg",
+      "terms": "reference-only",
+      "use": "July 2026 oblique view. Current screen, blank dark face, masts, canopy, brick arcade, square towers, awnings and oval right field roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Comerica_Park_Detroit.jpg",
+      "terms": "reference-only",
+      "use": "West elevation. Mast crossbars, tie rods, arched bays, piers and roof edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Southwest_Entrance_into_Comerica_Park.jpg",
+      "terms": "reference-only",
+      "use": "April 2026 view of the curved southwest gate and brick walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Comerica_Park_main_entrance.jpg",
+      "terms": "reference-only",
+      "use": "Main gate truss, open rear of the deck and steel columns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:ComericaParkoutfield.jpg",
+      "terms": "reference-only",
+      "use": "Seating tiers, suite levels, vomitories, canopy truss and mowing pattern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Comerica_Park_centerfield_fountain.jpg",
+      "terms": "reference-only",
+      "use": "Ivy wall, hedges, camera shelter and arched fence in center field."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Comerica_Park_scoreboard_from_Adams_Avenue,_Detroit_-_20201215.jpg",
+      "terms": "reference-only",
+      "use": "Scoreboard legs, stacked light cages and steel street arches."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Comerica_Park",
+      "terms": "reference-only",
+      "use": "Identity, address, 2023 field distances, 7 ft fence, 2024 screen area, keyhole removal, ride locations and planned 2027 name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/news/tigers-ballpark-name-changed-to-fifth-third-park",
+      "terms": "reference-only",
+      "use": "Current name and status, with the change taking effect in 2027."
+    }
+  ]
+}

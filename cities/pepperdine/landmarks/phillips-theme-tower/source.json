@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "pepperdine/phillips-theme-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the tower alone, built 1973 and standing as of the December 2024 reference photos. No later change was found. Measured from USGS lidar: position, rotation, plan, taper, slot, roof slopes, inlay extent, crossbar level and 38.3 m height, consistent with the published 125 ft. Estimated: crossbar groove height 0.6 m, arm ends, a matching cross on the northwest face, wall reveals, inlay depth there and all colors. The 8 m pack ground is 102.2 m here and flattens the knoll by about 3.5 m, so the model keeps its true height above the drawn ground and its roof is about 3.5 m below surveyed elevation. A 1.5 m buried skirt covers the slope. The service door is reported but its position was not confirmed, so it is omitted. The cross is unlit, following published accounts that it is normally dark. Inscription, planting and boulders are omitted. The overhead photo shows a leaning, washed-out roof, so it supports only the siting and surroundings.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT and tiles/pepperdine/survey.npz height cells rows 520-524, columns 705-710; local bounds x 389.4..394.4, y 18.3..23.4 m",
+      "use": "Placement, rotation and all principal dimensions from raw EPT returns: center x 391.93, y 20.88 m in the pack frame; long axis turned 44.5 degrees clockwise; two slabs 3.1 m deep, 4.4 m overall width at the foot tapering to 3.2 m; slot 0.52 m wide; foot 105.8 m, eaves 143.55 m, slot edges 144.1 m; inlay returns 121.0-137.4 m; recessed crossbar returns 133.4-133.7 m. The survey.npz cells confirm the isolated peak, up to 41.8 m above the coarser pack ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through USGS, listed item m_3411859_sw_11_060_20220512, captured 2022-05-12. Isolated pale tower on a planted knoll, footpath and bare earth to the south and east, campus road to the west, no attached building. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pepperdine.edu/magazine/spring-2017/pillar-pepperdine.htm",
+      "terms": "reference-only",
+      "use": "Identity, William Pereira design, 1973 completion, 125 ft height, pale smooth walls, cross slot and rarely lit cross"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pepperdine-graphic.com/theme-tower-renovated/",
+      "terms": "reference-only",
+      "use": "Stucco exterior, metal trim, service door and 2011 repainting"
+    },
+    {
+      "kind": "reference",
+      "url": "https://abcnews4.com/news/nation-world/gallery/malibu-wildfire-prompts-evacuation-orders-and-warnings-for-20000?photo=8",
+      "terms": "reference-only",
+      "use": "AP photo dated 2024-12-10. Tower standing, twin slabs, roofs rising to the slot, recessed crossbar, inlay ending at a sill above and below"
+    },
+    {
+      "kind": "reference",
+      "url": "https://dougandrhonda.blogspot.com/2011/01/pepperdines-theme-tower.html",
+      "terms": "reference-only",
+      "use": "Quoted newspaper account: stucco and steel construction, cross set into the walls and normally unlit"
+    }
+  ]
+}

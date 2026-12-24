@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "new-york/525-lexington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the former Shelton Hotel. NYC footprint regularized to right angles on a -29 degree grid. CityGML tiers at 13.7, 50.4, 71.1 and 109.3 m, penthouse eave 115.5 m and hip ridge 121.1 m, shifted about 0.5 m west and 0.75 m north to meet the municipal footprint. The east lot edge is extended 0.5 m to close the seam with the surveyed neighbor. Estimated: floor spacing, window sizes and bay offsets, 0.5 m bay recesses, parapet heights, loggia and arcade depth, marquee, awnings, court stack and its height, court links, roof plant and lighting. The slight batter of the walls is omitted. Carved ornament is reduced to plain blocks. No lettering, logos or flags.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 487449, BIN 1036232, base_bbl 1013030053",
+      "use": "Position, -29 degree angle, outline, party walls, replacement mask and 388.32 ft nominal roof check. Adjacent BIN 1090523 and 1036231 read to fit the shared edges.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013037503, Manhattan block 1303",
+      "use": "Address, 1923 year, 34 floors, individual landmark status and lot dimensions.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 487449, new-york level 3 tile 3_3 building 54, 24 faces",
+      "use": "CityGML via the local survey tile for terraces at 13.7, 50.4, 71.1 and 109.3 m, penthouse at 115.5 m, hipped ridge at 121.1 m, rear court and garden pavilion.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead photo, zoom 20 tiles around x 308827, y 394080. Checked by eye: pale green hipped penthouse with corner caps, two-flue stack east of it, tan tower roof, teal pavilion terraces, white plant on the rear northeast arm, links across the court, green hipped pavilion and planted terrace on the 48th Street wing, party walls with both neighbors. Positions and dimensions come from city data, not the image."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2557.pdf",
+      "terms": "reference-only",
+      "use": "Landmarks Preservation Commission report LP-2557: setback stories, base arrangement on each street, recessed and projecting bays, corbel tables, arched 15th and 31st stories, rear court stack and bridges, alterations, materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/525_Lexington_Avenue",
+      "terms": "reference-only",
+      "use": "Story numbering, 15th-story terraces, loggia of five arches, six-bay arcade and 48th Street wing composition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/525_Lexington_Avenue_%2855273671893%29.jpg",
+      "terms": "reference-only",
+      "use": "2026 northwest street view: overall proportions, brick tone, base openings and marquee."
+    },
+    {
+      "kind": "reference",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Lexington_Av_Dec_2021_47.jpg",
+      "terms": "reference-only",
+      "use": "Seven center lanes and nine tower lanes, cooling grilles, half-round balconies and zigzag course."
+    },
+    {
+      "kind": "reference",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Shelton_Towers.jpg",
+      "terms": "reference-only",
+      "use": "2012 southwest street view: pavilion bays, loggia and setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Lexington_Av_Jan_2023_47.jpg",
+      "terms": "reference-only",
+      "use": "Loggia columns, paired windows, doors and curved marquee."
+    },
+    {
+      "kind": "reference",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Lexington_Av_Jan_2023_65.jpg",
+      "terms": "reference-only",
+      "use": "48th Street wing base, lunette, paired arches and chevron band."
+    }
+  ]
+}

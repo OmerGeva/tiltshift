@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/jean-mayer-nutrition-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of the federal laboratory tower at 711 Washington Street (parcel address 20 Stuart Street). Measured from the Boston 3D survey: six-sided outline, 64.8 m roof, 67.5 m parapet and its gaps, 72.5 m penthouse, 74.4 m equipment top, 23.1 m west wedges and 7.4 m entry block. Estimated: floor heights, window sizes, 1.35 m recess depth, lobby height, colors, the 2 by 2 cooling fan block, roof ducts, stacks, small units, flagpole position and height, and night lighting. The two west faces and the south face were not visible in the reference photo, and the southeast face only at a sharp angle. They repeat the visible bay pattern. Neighboring campus blocks in the same survey record are left in place.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-TL686-N3FUP-FQ139 (sheet BOS_H_5, catalog name 284 Tremont ST)",
+      "use": "Tower part of the campus record: hexagonal outline, roof and parapet heights, parapet gaps, penthouse, cooling well, sloped equipment, low west wedges and south entry block, and the tight replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo inspected by eye. MassGIS, captured spring 2023, published for public use. Six-sided light roof, recessed parapet at the north and south ends, white penthouse, four large fans in an open south well, grey looping ducts, four dark stacks, condenser banks on both sides and two low wedges to the west. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hnrca.tufts.edu/about",
+      "terms": "reference-only",
+      "use": "Current identity, 711 Washington Street address and one exterior photo of the east and north faces. Brown precast, four window bays, floor rows, dark louver floor, recessed north openings, tall lobby and flagpole. Checked by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/teiviewer/parent/f1881x54h/chapter/J00010",
+      "terms": "reference-only",
+      "use": "Fifteen stories, 1982 opening, Shepley Bulfinch Richardson and Abbott, corner of Washington and Stuart Streets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gis.bostonplans.org/hosting/rest/services/FY25_Parcels_Detailed/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0305653000 checked for address, federal owner, laboratory use, precast concrete exterior and which survey parts belong to this building. No parcel geometry used in the model."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "711 Washington Street and 20 Stuart Street share one city building record, separate from 777 Washington Street."
+    }
+  ]
+}

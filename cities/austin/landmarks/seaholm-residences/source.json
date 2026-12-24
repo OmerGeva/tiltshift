@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/seaholm-residences",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Seaholm Residences, the 30-storey tower completed in 2016 at 222 West Avenue. The podium, terrace level, main roof, parapet, penthouse, concrete core, tower outline, balcony edges and slab spacing were interpreted from 2017 laser returns on the municipal outline. The orthophoto of January 2021 was viewed to check the roof layout, pool and terraces and was not measured or traced. Window sizes, metal screen slits, perforated guard lengths, mullions, terrace dividers, planting and small roof equipment are estimates by eye. The street-level frontages and the podium's east and south screens are illustrative because no clear permitted view of them was found. Lit rooms are invented. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 125542 (3/-2_0/0)",
+      "use": "Municipal outline for the site, centre, bearing, podium width and depth, and the pool opening. Its MAX_HEIGHT of 201.74 ft is contradicted by the laser returns and was not used.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 436013 · 222 WEST AVE",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.7520866, 30.2672248",
+      "use": "Podium deck, main roof, parapet, penthouse, north core and screen heights. Tower outline with its southwest notch, balcony edges and the 3.29 m slab spacing.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by Surdex for the Texas Geographic Information Office and partners, January 2021. Viewed at 222 West Avenue: long white roof with a southwest notch, penthouse west of a screened cooling yard, concrete core on the north edge, L-shaped pool at the southwest corner and planted private terraces along the east side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/wd/16082",
+      "terms": "reference-only",
+      "use": "30 floors and a published height of 103.9 m (341 ft)."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB3812686",
+      "terms": "reference-only",
+      "use": "Project address, STG Design as design firm and completion in 2016."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/condos/seaholm",
+      "terms": "reference-only",
+      "use": "Building identity, 280 homes and pool. Its aerial photograph shows the white frame, slate strip, long recessed west balconies with alternating guards, freestanding concrete core and grey metal garage screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seaholm_Residences_Austin.jpg",
+      "terms": "reference-only",
+      "use": "View from the lake: glazed southeast corner, slate strip, deeply recessed east balconies below the white roof lid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Austin,_Texas,_2021_-_01.jpg",
+      "terms": "reference-only",
+      "use": "View from the southwest: wrapping balconies, blank white return with small windows and the notch beside it."
+    }
+  ]
+}

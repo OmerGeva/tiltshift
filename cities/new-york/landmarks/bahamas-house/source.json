@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/bahamas-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Bahamas House, 231 East 46th Street. Outline from the NYC footprint, simplified by dropping sub-metre jogs. Lidar roof levels above the sidewalk: main roof about 15.7 m, stair housing 20.6 m, plant enclosure 18.25 m and rear terraces about 7 m and 5 m. Lidar also shows the front roof edge projecting past the wall. The entrance follows features seen in a 2011 photograph with dimensions estimated by eye. No usable photograph of the upper facade was found, so its window count, spacing, trim, colours and cornice profile are estimates, as are the side and rear windows, door height, rooftop fans and night lighting. The 2024 overhead photograph supports the roof arrangement. Public data keeps its own terms.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC 2024 overhead orthophoto, exact capture day not checked. Pale main roof, central housing, forward plant box, small round fans, strips across the front roof, lower rear parts, taller west neighbour and light court to the east. Visual check only, with no tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Comnw_of_Bahamas_231_E46_jeh.jpg",
+      "use": "Entrance photograph, 12 February 2011, Jim.henderson. Pink-brown granite, two-column portico, steps, steel double doors with three panes each, tubular rails, sconces and the start of the paler wall with mauve trim above. Facts only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mofa.gov.bs/bahamas-house-rededication/",
+      "use": "Name, address and use as the Permanent Mission and Consulate General after the 2016 refurbishment. Stone entrance with columns still present.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037602, DOITT 437766",
+      "use": "Placement, orientation, main outline and replacement mask. Construction year and roof height comparison.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013200017",
+      "use": "Address, owner, five floors, lot frontage and alteration years.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity returns within 32 m of 40.75292, -73.97105, read 2026-12-24",
+      "use": "Roof, rear terrace, stair housing and plant elevations relative to the sidewalk, with their approximate extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

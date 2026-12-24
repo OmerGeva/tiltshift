@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "alabama/denny-chimes",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1929 campanile, its stepped terrace and the paving and four hedged floodlight beds around it. Siting, axis, terrace, principal widths, roof courses and the 35.87 m peak come from USGS lidar flown about 2015-2017; published height is 115 ft (35.05 m), which agrees with 35.16 m from terrace to peak. Estimates by eye from reference photos, not measured: door and surround, pilaster and moulding heights, slot window sizes and levels, belfry pillar widths and grille pattern, colours, joint lines and hedge thickness. Lidar gives few returns on the shaft walls, so its taper is good to about 0.15 m a side. The brick line is good to about 0.2 m. The north paving end (24.5 m), the side paving and the south walk length are estimates informed by return intensity. The recessed panel on the north face is assumed from the visible side face. The four corner figures belong to the 1929 building and are reduced to plain masses. All lettering is omitted and the frieze is blank; handprints and inscriptions in the paving are omitted. No generated building exists here, so nothing is replaced. Nearby walks, trees, street lamps and signs are left out. The four ground floodlights follow the overhead photo; brightness and the spill up the brick at night are artistic estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/alabama/survey.npz height cells rows 449-451, cols 449-451, local bounds x -126..-120, y -126..-120 m (peak 35.8 m at row 450 col 450); plus 24,677 EPT returns of USGS_LPC_AL_3County_2015_LAS_2017 within 28 m of local (-123,-122), finest nodes 9-125-80-255 and 9-126-80-255",
+      "use": "Siting, 8 degree clockwise axis, tower widths, course heights, terrace, steps, hedge positions and grade. Centre local (-122.3,-122.7) m. Grade 69.75 m is the median of 4,246 ground returns. Heights above grade: terrace 0.71, base cornice 6.10, plinth top about 7.0, crown sill 27.3-27.6, eaves 32.55, roof treads 33.1, 33.7, 34.3, peak 35.87 m. Half widths: base 2.8, base cornice 3.2, shaft about 2.29 falling to 2.1, eaves 2.37, roof block 0.66 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_AL_3County_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-87.5470,33.2090,-87.5452,33.2106&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto from the USGS / USDA National Map NAIP Plus service, capture date not returned by the service. Confirmed a free-standing square tower on a pale terrace, long paving on the Quad side, four square planting beds at the corners, side paving, a walk to the south and no adjoining building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dennychimes.ua.edu/wp-content/uploads/2026/02/denny-chimes-header5.jpg",
+      "terms": "reference-only",
+      "use": "Overhead drone photo published by the university, uploaded February 2026, capture date not stated. Checked the stepped square roof with a small pyramidal cap, three openings on the belfry face, three slot windows, blue-grey slate terrace, steps on the sides and lit floodlights inside the hedged beds."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dennychimes.ua.edu/wp-content/uploads/2026/02/Denny-Chimes-Hero-scaled.jpg",
+      "terms": "reference-only",
+      "use": "Door face viewed from the south. Checked the door surround and transom, pilasters, frieze, plinth, corner figures, slot windows, belfry pillars and grilles, roof courses and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dennychimes.ua.edu/wp-content/uploads/2026/02/Full-View-of-Denny-Chimes-.jpg",
+      "terms": "reference-only",
+      "use": "Older oblique view. Checked the shaft taper, notched brick corners and the recessed panel on a side face."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dennychimes.ua.edu/wp-content/uploads/2026/02/Denny-Chimes-Eagle-scaled-e1771875043977.jpg",
+      "terms": "reference-only",
+      "use": "Checked the position and general mass of a corner figure on the base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dennychimes.ua.edu/about/",
+      "terms": "reference-only",
+      "use": "Identity, 115 ft height, 1929 dedication, limestone and red brick, 25 bells and current operation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Denny_Chimes",
+      "terms": "reference-only",
+      "use": "Cross-check of identity, 1929 date, square limestone base, tapering brick shaft, belfry and stepped roof."
+    }
+  ]
+}

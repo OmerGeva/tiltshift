@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/5-metrotech",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "5 MetroTech Center, the NYU Tandon Bern Dibner Library / CATT building. Measured from open city data: plan, bearing, main roof at 18.56 m, rooftop enclosures at 23.73 and 23.83 m and their rounded outlines, relative to a 36 ft ground datum. CityGML outlines were shifted 0.9 m north to fit the current footprint. CityGML also records a level about 4.6 m below the roof in the south strip. Photos show an open lattice there, so it is modeled as open tiers with cross beams. Estimated: four equal storeys, 14 half bays, member sizes, drum undercut, end hoods, portals, skylight, fan well, flue, vents, antennas and railing. The flue rises an estimated 1.3 m above the surveyed enclosure roof. The north and east elevations were not seen squarely and repeat the west elevation's bay system. Colors and night occupancy are illustrative. Sign lettering and the plaza paving artwork are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3000274, DOITT 617582",
+      "use": "Position, bearing, 62.6 by 40.2 m plan, the 4.4 m south strip line and replacement mask. Checked against the 77 ft (23.47 m) roof height and 36 ft ground elevation.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 617582, DA19 CityGML, 6 roof faces",
+      "use": "Main roof, south strip and west roofed bay, outlines of the two rounded rooftop enclosures and their elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001427501 (Johnson Street condominium lot)",
+      "use": "Check the lot, year and class against the footprint.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "3DEP elevation point query at five points around -73.98564, 40.69463",
+      "use": "Ground elevation of about 35.8 ft at the anchor, used to seat the CityGML elevations.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYC OTI 2024 orthoimagery, tiles z20 x 308787-308791 y 394312-394316. Checked two rounded gravel-topped enclosures, the square two-fan well in the west one, glazed slot and portals between them, end hoods, pale main roof, six open cells and one roofed cell along the south edge, and clear separation from neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.nyu.edu/locations/bern-dibner-library",
+      "terms": "reference-only",
+      "use": "Name, 5 MetroTech Center address and exterior photo: four tiers of pale precast lattice, 14 half bays, recessed teal glazing, red triangular entrance frame, silver drums with an undercut, flue and roof antennas."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wunsch_building_among_MetroTech.jpg",
+      "terms": "reference-only",
+      "use": "South-side lattice seen from the plaza: open depth behind the frame, cross beams and square metal joint plates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.library.nyu.edu/poly/poly_rg_026/images/sf7m0m8j/",
+      "terms": "reference-only",
+      "use": "Archive photo of the double-height entrance glazing and triangular frame."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "Department of Buildings job filings for BIN 3000274 list the address as 5 MetroTech Center and several report four storeys at 62 to 64 ft; others differ."
+    }
+  ]
+}

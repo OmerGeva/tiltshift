@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/holyoke-street-10-22",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Seven attached row houses, 10, 12, 14, 16, 18, 20 and 22 Holyoke Street, which the survey records as one building named 16 Holyoke Street. Measured: the row outline, bearing, bay, dormer and rear bow positions and the 15.64 m roof from the Boston 3D survey, plus chimney, penthouse and cornice positions from 2021 lidar. The survey height is taken from the low rear grade near 1.3 m elevation. Lidar puts the main roof about 13 m above the higher street side. The pack's coarse terrain is level here, so the survey height is kept to meet the attached neighbors' roofline and the street floors are stretched by about 18 percent. Estimated: facade depths beyond the survey outline, window sizes, stoop shape, number 10's entry position, rear windows, blank end wall, brick tones, door colors except number 14, planting, fences, terrace and skylight outlines judged by eye from overhead photos, roof furniture and lit rooms.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo by MassGIS, captured 18 March to 23 April 2025. Shows seven bays, wood terraces on 20, 14 and 10, the pale green sloping penthouse on 12, a grey platform and hatch on 16, party-wall chimneys, skylights and attached number 24. Viewed for comparison only, not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo by MassGIS, spring 2023. Confirms the chimneys, penthouse and bay rhythm. The terrace on 14 is absent, so it is newer."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/file/2021/07/14%20Holyoke%20St%20Presentation.pdf",
+      "terms": "reference-only",
+      "use": "Design review filing for number 14. Facts only: brick bowfront with the entry to the right, garden, parlor, second and mansard levels with stated elevations, two-over-two sashes, slate, painted cornice, bracketed hood, brownstone stoop, teal doors and a rear roof deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gis.bostonplans.org/hosting/rest/services/FY25_Parcels_Detailed/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0400745000. Confirms 16 Holyoke Street, 02116, row middle, brick, slate mansard, three units."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/MapServer/0",
+      "terms": "reference-only",
+      "use": "Current city address list. Confirms numbers 10 to 22 along the surveyed row and 24 to 28 in the adjoining record."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-EKJQI-3NBD0-JV0OG (sheet BOS_G_5, catalog name 16 HOLYOKE ST)",
+      "use": "Row outline, orientation, front bay and dormer positions, rear bow positions and 15.64 m roof height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, octree depth 9, returns within 32 m of -71.0779382, 42.3445757",
+      "use": "Cornice, entry hood, roof slope, chimney and penthouse heights and positions, and grade on both sides of the row.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

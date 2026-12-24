@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "superdome/smoothie-king-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Operating NBA arena at 1500 Dave Dixon Drive, opened in 1999 as New Orleans Arena. Position, axis, octagonal plan, parapet, eave, roof slopes, crown, concourse terrace, walkways and service wings are measured from the local USGS survey. The simple roof planes fit the interior roof samples with a 0.5 m standard deviation. Grid spacing limits plan edges to about 1 m. ESTIMATED by eye from photographs: the recessed joint at 21.6-23.8 m, all heights and divisions under the terrace or canopy, panel joints, window grids and occupied rooms, board sizes, piers, lamps, eave floodlights, crown rail section, dish, doors and planters. The two thin roof antennas seen in photographs do not appear in the survey grid, so they are left out. A temporary-looking peaked tent on the terrace is also left out. Boards, glass and roof are blank: no names, logos or artwork. The roof is opaque, so the court and seating bowl are not visible and are not modeled. The walkways stop at the Superdome deck edge because that structure belongs to a separate object. The use of the low northwest wings and their connection to the arena are inferred from adjacency. A 2026 renovation proposal is not depicted. The local pack has no generated buildings, so replace is empty. OVERHEAD PHOTO: the USGS National Map orthoimage below was inspected for roof folds, parapet ledge and walkway connections. Its capture date is not reported by the service and its resolution is low. A NAIP Plus image export timed out twice.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "LA_2021GNO_1_C22, survey.npz height and ground arrays, local bounds x -110..110, y -210..10 m; connected roof samples above 24 m: 3,566 cells, x -70..76, y -176..-32 m",
+      "use": "Centre at local (3.5,-104.9), long axis -39.5 degrees, outer octagon 138.4 x 111.4 m with 24.8 m corner cuts. Parapet 30.9-31.1 m, eave 33.0 m, crown 46.0 m, highest rail return 47.0 m. Roof rises about 1 in 3. Terrace 8.4 m, its rail 9.7-10 m, east window bay 18.0-18.5 m, north window about 17.5 m, southeast canopy 12.0-14.1 m, northwest wings 3.7-6.0 m, nearby tree tops 5.4-8 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/LA_2021GNO_1_C22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-90.08290,29.94830,-90.08110,29.94986&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph from USGS The National Map, capture date not reported. Checked the pale folded roof, cut corners, narrow parapet ledge, open corner toward the Superdome walkways and tent on the terrace. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Smoothie_King_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, 1999 opening, current use, 2014 repainting, entrance and exterior lighting work."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nba.com/pelicans/news/smoothie-king-center-exterior-undergoing-major-changes",
+      "terms": "reference-only",
+      "use": "2014 main entry at the corner, display board above it, two-storey atrium and lighting package."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wafb.com/2026/12/16/gayle-benson-says-shes-very-committed-keeping-pelicans-new-orleans/",
+      "terms": "reference-only",
+      "use": "December 2026 status: still the team arena, renovation under negotiation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Smoothie_King_Center_(55151708016).jpg",
+      "terms": "reference-only",
+      "use": "Gray panels, recessed joint, east window bay, lobby below the terrace, piers and walkway."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Orleans_Arena,_exterior_view,_10_January_2022_(cropped).jpg",
+      "terms": "reference-only",
+      "use": "Southeast porch and canopy, east entry and board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Smoothie_King_Center_New_Orleans_27_Oct_2020_01.jpg",
+      "terms": "reference-only",
+      "use": "Northwest side, pale roof, eave floodlights and west corner board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Smoothie_King_Center_New_Orleans_27_Oct_2020_03.jpg",
+      "terms": "reference-only",
+      "use": "Terrace railing, round piers, bowl lamps, planters and doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Orleans_from_the_Air_September_2019_-_Superdome_and_Arena.jpg",
+      "terms": "reference-only",
+      "use": "Boards at the west and south corners, light in the recessed joint."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Orleans_November_2016_CBD_from_Pontchartrain_Expressway_03.jpg",
+      "terms": "reference-only",
+      "use": "Plain southwest wall, recessed base, dish and service wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FEMA_-_37671_-_Aerial_of_repaired_Super_Dome_in_New_Orleans,_Louisiana.jpg",
+      "terms": "reference-only",
+      "use": "Roof hips meeting at the crown corners, clerestory below the eave, southeast canopy. The green color shown predates 2014."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "glendale-sports/state-farm-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Twenty-one rolled metal leaves separated by glass slots, a second lower shell on the north and north-west, a shallow pale roof with two closed moving panels, and the grass field in its tray outside the south-east door, the state recorded by the 2020 survey. The seating bowl and indoor floor are enclosed by the closed roof and are not modeled. Outline, heights, slots, roof, tray and poles are measured. Cladding joints, slot mullions, the depth of the ground-level recess, doors, roof strips, the fabric boundary, davit boxes, deck supports, paving width and night lighting are estimates. Field lines use the regulation size. The tray is drawn 2 m above its measured level so the pack's coarse 32 m terrain grid does not bury the grass. Two slim roof masts seen in photographs have no usable survey return and are omitted. No names, logos or artwork are drawn. The full version is about 21 kB compressed, over the 17 kB guide, because the 21 leaves have individually measured widths, radii and shoulder heights and the paving follows the terrain. Both versions stay within the triangle guides.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "AZ_MaricopaPinal_1_2020 · glendale-sports survey.npz (height and ground) and EPT returns, octree depths 0-12 · local bounds x -140..300, y -560..-90 m from -112.263, 33.53",
+      "use": "Position, axis (long axis 57.8 degrees south of east through local 42.5, -262), wall outline every 5 degrees, 21 slot angles and widths, lower outer shell, wall profile, roof surface, moving panels, tracks, field tray, decks and light poles. Relative to the 328.8 m plaza: roof edge 38.1 m, panel crown 60.3 m, closure joint 61.0-61.6 m, lower shell shoulder about 21-26 m, slot ledges 20.5 m, sunken yard -11.9 m, grass -10.8 m. Shell about 270 by 227 m at 31 m height. Raised panels 112 by 86 m. Tray about 123 by 71.5 m. The height grid reads 70.1 m near local 65, -297 because its ground grid dips under the building; adding ground back, and the raw returns, give the lower values used here.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Straight-down USDA NAIP / USGS orthophoto export, capture date not returned by the service. Checked the closed white roof, radial strips, raised rectangular panels, slot rhythm, lower shell on the north and north-west, and the sunken yard, which holds parked cars with the grass indoors. No measurement or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UniversityofPhoenixStadiumnasa.png",
+      "terms": "reference-only",
+      "use": "NASA overhead photograph listed as 2007. Checked the bright fabric crown, radial strips and the green field outside the south-east door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CBP_provides_security_for_Super_Bowl_LVII_(7624269).jpg",
+      "terms": "reference-only",
+      "use": "2023 oblique aerial. Checked silver cladding, dark slots, two-tier shell, white roof and exposed tracks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium_aerial.jpg",
+      "terms": "reference-only",
+      "use": "Oblique aerial with the roof open. Checked that two panels travel lengthwise and the ground-level openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Farm_Stadium_2022.jpg",
+      "terms": "reference-only",
+      "use": "2022 view from the east. Checked rolled metal leaves, horizontal joints, dark returns and forward lower glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium_field_01.jpg",
+      "terms": "reference-only",
+      "use": "Checked the field tray, white rim, floodlights, plaza bridges and pale field door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.statefarmstadium.com/stadium-info-2/about-2",
+      "terms": "reference-only",
+      "use": "Operator facts: address 1 Cardinals Drive, opened 2006, 21 glazed slots, fabric roof in two panels, grass tray 234 by 403 feet travelling outdoors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/State_Farm_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, current name since 2018, active use by the Arizona Cardinals and location."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/222-leidesdorff-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "PG&E Station J, an operating electric station at 222 Leidesdorff Street, also addressed 530 Sacramento Street (block 0228 lot 006). It is not City Landmark 142, PG&E Substation J, which stands across Leidesdorff at 565 Commercial Street. Measured: site, orientation and the outlines of three joined volumes from DataSF footprints; roof levels of about 19.3, 11.0 and 9.7 m, parapets, cornice levels, the raised north roof block, three skylights and the line of low roof hatches from USGS laser returns. Street walls sit inside the survey outline to leave room for the cornices. Judged by eye from photos: plain plaster walls, belt course, modillion cornice, darker base, the Commercial Street portal and wall lanterns. Estimated: all Sacramento Street openings, service door and louvre positions on Leidesdorff, moulding sizes, skylight glazing bars, colours and lighting. No permitted photo of the Sacramento Street front was found. The 2023 wall mural and all lettering are left out because they are protected artwork and signs. The walls are shown as bare plaster.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Rows with sf16_bldgid 201006.0005249 and 201006.0039701 (parcel 0228006). Generated pack record san-francisco/3/2_3/150, filtered row 5248",
+      "use": "Site, orientation, outlines of the three volumes and both replacement masks",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, returns within 40 m of -122.4020966, 37.7941409",
+      "use": "Roof, cornice and parapet heights, raised north block, skylight and hatch positions, ground elevation",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map (NAIP Plus), viewed 2026-12-24, capture date not stated in the export. Shows a long pale slab roof on Leidesdorff, a lower roof to its east with two long skylights in line, and a small Sacramento Street wing with one more. Facts only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Overhead photo, NOAA National Geodetic Survey orthomosaic, captured 5 to 8 February 2025. Leaning tower to the north hides the northern half. The southern half confirms the slab parapet, lower roof and tan glazed skylight. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sitelaburbanstudio.com/landing-at-leidesdorff",
+      "use": "Photos of the Commercial Street corner. Portal position and proportions, darker base, belt course, modillion cornice, blind upper walls and lanterns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://downtownsf.org/landmarks/landing-at-leidesdorff",
+      "use": "Photos of the same corner. The low hall steps back slightly, its cornice continues the slab's belt course, and the upper slab wall is blank."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address and parcel check. 222 Leidesdorff is block 0228 lot 006."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permit records for lot 006 describe a four-storey power plant at 222 Leidesdorff and 530 Sacramento, with reroofing completed under a 2026 permit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf142.asp",
+      "use": "Rules out a mix-up with Landmark 142, the separate Substation J at 565 Commercial Street."
+    }
+  ]
+}

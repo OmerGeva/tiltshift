@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "orlando-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar FL_Peninsular_FDEM_Orange_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Orange_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "10115af6bcaa60eb802eb556e74c4ebb36fccb656852c4b904d3b7892bbcd9fc",
+    "survey.npz": "92a0cb5b2fe6e319a5a6ac65c471f1bf73994b2b2449a1ed91b8f06ffbba50f0"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12095",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12095_roads.zip": "04456d739b9cdac32233fdd856bf450059ab4d154048736e3f61827bc747e43f"
+   }
+  }
+ }
+}

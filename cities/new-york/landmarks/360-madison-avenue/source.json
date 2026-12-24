@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/360-madison-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "360 Madison Avenue at East 45th Street. Original simplified geometry. Measured inputs are the NYC OTI footprint, matched CityGML roof tiers at 35.9, 46.5, 73.8, 86.1, 94.7 and 101.1 m, cooling tower positions and DCP PLUTO. The model sits in the 3-D survey's frame, shared by the adjoining generated buildings. The current footprint and cooling tower layers lie about 0.6 m west and 0.75 m north of it along the building axes, so equipment positions were shifted to match. Corners are squared to one grid at -29 degrees and small survey offsets are regularized. The footprint table's 282 ft (86.0 m) roof matches the main Madison roof. Estimated: floor spacing, pane and fin spacing, colors, shop bays, lobby recess position and depth, canopy, lot-line and rear wall finishes, parapet depth, cooling tower height, court fan positions and other equipment details, terrace rig and night occupancy. No tenant names or signs are included. The overhead photo was viewed only for a visual check of layout and was not traced or measured.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo, zoom 20 tiles around x 308810, y 394081. Checked the L-shaped tan terrace above Madison and East 45th, stepped west wing, pale coping, twin-cell cooling tower to the west, open mechanical court with two large round units, Madison roof bulkhead and neighbouring roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cookfox.com/projects/360-madison-ave/",
+      "terms": "reference-only",
+      "use": "Architect's page and exterior photos. Glass skin over a retained steel frame and new 26-storey concrete frame, aluminum former cornice lines, about six panes between vertical fins, pale two-storey shop base, recessed lobby and teal glass canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://stobuildinggroup.com/projects/360-madison-avenue/",
+      "terms": "reference-only",
+      "use": "Builder's account and corner photo. Two joined buildings, a retained 17-storey steel structure, eight added floors, 26 storeys and transparent curtain wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://siny.org/project/360_madison_avenue/",
+      "terms": "reference-only",
+      "use": "Steel-framed original of 18 storeys joined to a 26-storey concrete tower."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1086068, DOITT 945877, base BBL 1012810017",
+      "use": "Site, outline check against the 3-D survey, 282 ft roof check and replacement position",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012817501, 360 MADISON AVENUE",
+      "use": "Address, condominium lot, building class and 24 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 945877, tile 3/2_3 building 112",
+      "use": "Outline, setback edges, roof elevations from 35.9 m to 101.1 m and the 89.9 m roof bulkhead",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1086068, source_id 1212001052 and one new unnumbered unit",
+      "use": "Cooling tower and smaller rooftop unit positions",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

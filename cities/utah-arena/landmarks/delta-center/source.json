@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "utah-arena/delta-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Delta Center, 301 West South Temple, the open home of the Utah Jazz and Utah Mammoth. Measured from 2013 USGS points, in metres above an elevation of 1283.0 m near the building centre: rotation 45.0 degrees; centre 9.2 m west and 28.3 m north of the pack origin; main block 120.2 by 107.3; four wings projecting 9.1 to 9.5 at 33.3 high; main parapet 37.0; main roof ridge 36.9 falling to 34.9; penthouse 14.7 by 11.9 at 40.1; southwest dishes at 39.8 and 39.2; dock terrace 9.4; plaza 3.5; truck court 6.1 below the datum. The 45.1 mast top rests on a single return at the penthouse corner. The pack's height grid reads up to 46 m over the southwest quarter because it subtracts the sunken truck court, so absolute point elevations were used instead. Estimates: the northeast atrium and canopy date from 2017, after the survey. Lobby floor follows the reported 12,000 square feet, the canopy is set to the surveyed wing width after the overhead check, and its depth, 14.2 m height and columns are design estimates. Rooftop solar fields also postdate the survey and are schematic. Glass bands, bays, louvers, doors, side porches, colours and lit rooms are judged by eye from photographs, with no image measurements. The roof is closed, so the court, ice, seating bowl, tiers and interior lighting are not visible and are not modelled. Names, logos, sculptures and the separate 2026 parking garage are left out. Exterior changes after the overhead photograph, including any at the southwest dock from the 2025 to 2027 renovation, could not be measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_Wasatch_L4_2013_LAS_2016; survey.npz local bounds east -112..94, north -78..123 m, and 420,901 EPT points within 115 m of -111.901, 40.768",
+      "use": "Placement, 45.0 degree rotation, main block and wing extents, parapet, roof, penthouse, dish, dock and mast elevations, and plaza grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_Wasatch_L4_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check. USGS NAIP Plus, exportImage around -111.901, 40.768, capture date not given in the export. Shows the diagonal cross plan, eight solar fields around a central penthouse, white membrane, northeast entrance canopy, small northwest and southeast porches, and southwest service court. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Delta_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, name history, 1991 opening and renovation phases."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.deseret.com/sports/2026/09/25/delta-center-renovations-2026-27-utah-mammoth/",
+      "terms": "reference-only",
+      "use": "Current status in September 2026, renovated upper bowl and separate 400 West garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.deseret.com/2017/8/24/20618348/vivint-renovation-trying-to-realize-larry-h-miller-s-dream",
+      "terms": "reference-only",
+      "use": "2017 atrium floor area, 300 West entrance, 75 by 10 foot video board, and photographs of the canopy and glass lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Center_with_Arena_Station.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view of the northeast canopy, corner glazing, roof arrays and penthouse."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Center_2023.jpg",
+      "terms": "reference-only",
+      "use": "Southwest front: solid wall, single window band, louvers and dishes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta-center.jpg",
+      "terms": "reference-only",
+      "use": "Three-part glazing, piers, louvers and entry before the atrium was added."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:VivintSmartHomeArena2_04Oct2017.jpg",
+      "terms": "reference-only",
+      "use": "Side entry porch, round columns and glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Delta_Ctr_4970.jpg",
+      "terms": "reference-only",
+      "use": "Wing return glazing, corner bands and canopy edge profile."
+    }
+  ]
+}

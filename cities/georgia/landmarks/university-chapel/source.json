@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "georgia/university-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model of the 1832 University Chapel on North Campus, in its current form without the roof belfry removed in 1913. MEASURED from USGS lidar: centre, 17.26 degree axis, 28.4 x 20.7 m gable roof outline, 0.3136 roof slope, ridge 13.44 m and eave 10.19 m above local grade (232.0 m), rear annex lean-to, porch and step levels, and tree positions and heights. ESTIMATED by eye: wall setback under the eaves, column diameter and spacing, entablature divisions, portico depth, door and window sizes, colours, front walk, shrubs, lamp positions and night occupancy. One surveyed tree about 36 m out from the hall centre, southeast of the portico, is deliberately omitted to keep the front visible. Rear openings were not visible in any reference and are left blank. Six fluted Doric columns, three doors, a crossed transom and five tall windows on each flank are recorded from photographs. The entrance tablet is blank. The separate wooden Chapel Bell tower behind the hall, Demosthenian Hall and New College are not modelled. The survey dates from its 2018 program and the photographs are older, so later planting changes may be missed. Upstream survey data stays US public domain.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B4_2018, survey.npz and 14 EPT nodes cropped to pack-local x -70..40, y 570..670 m; class 6 building returns at x -35.7..-1.8, y 614.4..644.0",
+      "use": "Position (-18.08, 628.19), axis, 28.4 x 20.7 m roof outline, gable fit (0.04 m RMS on 88% of returns), ridge 245.44 m, eave 242.2 m, grade 232.0 m, rear annex 242.3 to 243.2 m, step levels and tree peaks",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B4_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, frame m_3308305_ne_17_060_20230930, captured 2023-09-30, 0.6 m. Checked: plain pale gable roof with ridge along the long axis, smaller rear annex roof at the west end, one small bright patch near the ridge that has no height in the survey, a walk across the front and Demosthenian Hall detached to the north. No pixels traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architects.uga.edu/home/historic-preservation/hpmp-galleries/chapel",
+      "terms": "reference-only",
+      "use": "Identity and current status: UGA building 22, completed 1832, belfry removed 1913, painted smooth stucco, original tall two-story wood windows, in use as a recital and lecture hall. Historic gallery photo: five flank windows, six columns, Demosthenian Hall to the north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dlg.usg.edu/record/dlg_larc_jlc0713",
+      "terms": "reference-only",
+      "use": "Front photograph, 1982: hexastyle fluted portico, three doors, transom, blank tablet, end blocks and steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dlg.usg.edu/record/dlg_larc_jlc0712",
+      "terms": "reference-only",
+      "use": "Oblique photograph: raking cornice, corner piers, flank windows and lamp standard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dlg.usg.edu/record/dlg_larc_hbo0235",
+      "terms": "reference-only",
+      "use": "Photograph with Demosthenian Hall: confirms neighbour, setting and lawn."
+    }
+  ]
+}

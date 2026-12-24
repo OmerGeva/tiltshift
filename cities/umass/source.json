@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "umass",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_MA_ME_MA_QL1_UTM18_L1_2015_LAS_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MA_ME_MA_QL1_UTM18_L1_2015_LAS_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "f3cf0f2112cc7ea66bd4a09fe7b64aa1e495f9c1f345def6814f8244da05ea1a",
+    "survey.npz": "87e80ffa091dffbf3286837e9c6af06a6e3b9699bfdc0c330461e6908d5900c0"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 25015",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_25015_roads.zip": "db34ecb77ff94dc0d6a3cdf9ead1747c6b88a79f4a753fcd5d3136385fe2c936"
+   }
+  }
+ }
+}

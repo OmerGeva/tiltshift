@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ucf/millican-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Millican Hall, UCF's administration building (opened 1970, in use). Measured from 2018 USGS lidar at 2 m pixels, so plan edges are good to about 1 m and flat roof levels to about 0.2 m: position, bearing, 61 x 54 m extent, roof deck and rim, end recesses, raised roof strips, canopy extent and top, and ground falling from 25.1 m at the drive to 22.7 m at the pond. Estimated by eye from reference photos: seven bays on the drive and pond fronts, end-wall bay division, all storey and ledge levels, arch profile, fins, piers, setbacks, doors, colours, canopy underside and piers, roof seam and small vents. Flagpole positions are approximate from sparse returns and their 12.6 to 13.6 m tops are estimates. Which rooms are lit is invented. Signs, seal and flag emblems are left out. The pond, terrace, planting and roads are outside this object. The pack has no generated building here, so nothing is replaced. Overhead check used the USDA/USGS orthophoto dated 2023-01-09 by its catalog.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_FDEM_Orange_2018, tiles/ucf/survey.npz: local bounds x -268..-178, y -480..-386 m; roof rows 272-320, columns 378-423",
+      "use": "Centre (-223.0,-432.0) m, bearing and 61 x 54 m extent from a rectangle fit (IoU 0.97 at 2 m pixels); roof deck 34.85 m and rim 35.1 m above datum over 24.0 m grade at centre (10.85 and 11.1 m); drive canopy top 29.9 m, 14 x 9.3 m; two end recesses; raised strips 35.7 m; rooftop units to 35.9 m; flagpole returns near local u -1.7..2.8, v -44",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Orange_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ucf.edu/location/millican-hall/",
+      "terms": "reference-only",
+      "use": "Identity, current administrative use and general position"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS, item m_2808131_nw_17_030_20230109, captured 2023-01-09. Observed: square flat roof, one recess in each end wall on opposite sides, faint inner rectangular seam, few small vents, evenly spaced blocks on the rim, canopy on the southwest front, paved terrace to the northeast. Not traced or measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://chronopoints.eecs.ucf.edu/?p=17801",
+      "terms": "reference-only",
+      "use": "2021 view of the drive front: brick piers, arched white upper bays, fins, bronze glass, sloped ledge soffit, canopy; 1970 opening"
+    },
+    {
+      "kind": "reference",
+      "url": "https://stars.library.ucf.edu/univphotocollection/1016/",
+      "terms": "reference-only",
+      "use": "Pond front: seven bays, white posts at the central entry"
+    },
+    {
+      "kind": "reference",
+      "url": "https://stars.library.ucf.edu/univphotocollection/1019/",
+      "terms": "reference-only",
+      "use": "Pond front: entry, piers and tall ground-floor glazing"
+    },
+    {
+      "kind": "reference",
+      "url": "https://stars.library.ucf.edu/univphotocollection/1547/",
+      "terms": "reference-only",
+      "use": "Pond and drive fronts in colour"
+    },
+    {
+      "kind": "reference",
+      "url": "https://stars.library.ucf.edu/univphotocollection/1549/",
+      "terms": "reference-only",
+      "use": "Three flagpoles in front of the canopy"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ucf.edu/admissions/undergraduate/temp-parking/",
+      "terms": "reference-only",
+      "use": "Parking lots around the building under renovation from November 2025, naming Millican Hall as a standing building"
+    }
+  ]
+}

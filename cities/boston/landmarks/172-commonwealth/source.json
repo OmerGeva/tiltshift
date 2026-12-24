@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/172-commonwealth",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the brownstone rowhouse at 172 Commonwealth Avenue. Measured from the Boston survey: the 6.0 by 20.8 m outline, orientation, position and roof edges at 17.2 m (rear) and 18.3 m (front). Estimated by eye from photographs: storey levels, the 1.05 m bow projection, window, door and loggia sizes, end pier and chimney tops above the surveyed roof, iron landings, front garden and roof equipment. Rear and side openings are illustrative because no usable view was found. Carved panels are reduced to plain original relief, without the sculpted face. Survey geometry was read from the packaged city tile because the publisher's June 2026 download was returning 404 on the review date. The mask removes only this Model_ID.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from MassGIS, flown 18 March to 23 April 2025, no restrictions stated. Viewed at longitude -71.07912, latitude 42.35118: long dark flat roof, framed skylight west of centre, hatch, pale equipment at the southwest rear corner, chimney near the front on the east edge, open gap to 160 and shared wall with 174. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Earlier MassGIS overhead photo, spring 2023. Confirms the same roof, skylight and neighbours. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/172-commonwealth/",
+      "terms": "reference-only",
+      "use": "Address, architect John H. Besarick, construction in 1885-1886, position between 160 and 174, apartment use, and photographs from 2013 and 2015 for facade materials, opening count, bow, loggia, cornice and iron landings. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/BCCE_All_Addresses_06162026/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address list. Confirms 172 Commonwealth Ave on parcel 0501382400, which contains the surveyed centre. Address check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-QZYOP-O776F-3RFFE",
+      "use": "Outline, orientation, position and sloping roof heights of 17.2 m at the rear and 18.3 m at the front, read from the packaged level-3 city tile.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_IDs BOS-6XKQ8-6KK6Q-BI4WZ and BOS-BTCVX-HSKNL-7V11I",
+      "use": "Party wall line to 174 and the open gap to 160 Commonwealth Avenue, used to keep the model and mask inside its own frontage.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "minnesota-sports/us-bank-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original recipe. Roof planes, roof outline, wall corners, wall lean, crest rail and beacon heights are measured from USGS lidar. The highest-return raster reads up to about 110 m over the film roof. Those are ghost returns above transparent ETFE, so the film plane was fitted to the continuous return surface in the raw points instead. Estimated or drawn: field depth of 13 m below the plaza, tier layout and row counts, glazing divisions, the exact fold and glass-cut corners (about 2-5 m), the prow foot (about 4 m), fascia and clerestory depths, door sizes, truss members, colours and lighting. Lettering, logos, the roof sign and the plaza sculpture are omitted. The two skyway bridges and the plaza belong to the surroundings and are not modelled. No generated building exists here, so nothing is replaced. A straight-down preview was compared by eye with the 2022 orthophoto. Roof outline, ridge, strip, film direction and gutters agree. The real film looks more opaque in sun, and small steps in its upper edge are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz local bounds x -110..190, y -215..100 m (sha256 860761a4…bf8) and EPT MN_CentralMissRiver_4_B22 depths 0-10, 41 nodes, 791,270 points in the same bounds",
+      "use": "Heights above a 259.5 m plaza. North deck plane z=75.920-0.26277x-0.15992y (3 cm residual). South plane z=72.047+0.10334x+0.22650y (107,041 returns, 23 cm residual). Prow (-72,78) at 82.6 m, west roof corners (-54.5,27.5) at 72.6 m and (-94,-61) at 48.2 m, north corner (64,69.5) at 48.0 m, ridge end (147.5,-127) at 57.5 m, south corner (79,-189) at 37.4 m, east wall corner (184,-82). Crest rail +1.9 m, mast tops 87.5 m and 77.2 m. Wall slices from 1 to 54 m gave the lean and outline. Seat rakes sampled through the film.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MN_CentralMissRiver_4_B22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_27053_roads",
+      "use": "Checked the site against surrounding road centerlines and orientation. No geometry in the model.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imageserver.gisdata.mn.gov/cgi-bin/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=hen22&STYLES=&SRS=EPSG:4326&BBOX=-93.2615,44.9712,-93.2540,44.9765&WIDTH=1200&HEIGHT=1200&FORMAT=image/jpeg",
+      "terms": "reference-only",
+      "use": "Required overhead photo. Hennepin County 2022 6-inch orthophoto, catalogued as captured April 2022, served by the Minnesota Geospatial Image Service. Observed the off-centre ridge, plain grey north deck, narrow opaque strip south of the ridge, white film pillows running downslope parallel to the west glass, open gutter along the north and east edges, and two skyway connections at the north. Viewed only, with no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/784289/us-bank-stadium-a-game-changing-multi-purpose-nfl-stadium",
+      "terms": "reference-only",
+      "use": "Identity, zinc cladding, clerestory below the roof, ETFE and hard deck split, single ridge truss, west doors and a volume about one third below grade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/U.S._Bank_Stadium",
+      "terms": "reference-only",
+      "use": "Address at 401 Chicago Avenue, opening in 2016, current name and artificial turf."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S._Bank_Stadium_2021-09-23.jpg",
+      "terms": "reference-only",
+      "use": "Prow, zinc blade, glass below it and west glass grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S._Bank_Stadium_(cropped).jpg",
+      "terms": "reference-only",
+      "use": "Northwest aerial view of the prow, its blank screen position and door frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Minneapolis_April_2025_18_(U.S._Bank_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "Appearance in April 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:US_Bank_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "North facade at night, clerestory lighting, triangular entry glass, rust reveal, crest rail and two red beacons."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:U.S._Bank_Stadium_from_the_interstate,_August_2018.jpg",
+      "terms": "reference-only",
+      "use": "Southeast glass cleft, dark folds and pale diagonal band."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:US_Bank_Stadium_(Southeast)_-_Sep._5,_2015.jpg",
+      "terms": "reference-only",
+      "use": "Cladding seams, louvres and pale band."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Looking_South-US_Bank_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "Purple seating in stacked tiers, field, end boards and exposed roof frames."
+    }
+  ]
+}

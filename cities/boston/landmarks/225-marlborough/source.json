@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/225-marlborough",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Middle-row house at 225 Marlborough Street, Boston. The June 2026 Bos3D record BOS-UQ95R-T4I0E-DGYNG joins this house to the rear wing of its neighbor, 11 Exeter Street. City parcels and the Back Bay Houses history show them as separate properties, so only the No. 225 strip is modeled and clipped, and the neighboring wing stays on the map. Measured from the survey: position, row angle, frontage of about 5.6 m, depth of about 21.2 m, the plan of the front bay and the 19.8 m roof height. The survey gives one flat height, and the publisher's original OBJ link returned 404 on 2026-12-24, so the outline and height come from the packed Boston tile, which stores that record to 1/16 m and 0.1 m. Estimated by eye: floor and window levels, mansard slope, cornice, oriel height, chimney tops (up to about 21.2 m), roof deck, hatch, equipment, the roughly 1.1 m lower rear roof, stoop, yard and fence. The rear elevation is illustrative because no clear permitted photo of it was found. The long east wall is left blank. Lit rooms are illustrative. No lettering is shown.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 2025-03-18 and 2025-04-23, viewed around 42.35237, -71.08136. Observed a narrow slate front slope, dark front roof, pale chimneys near both party walls, a long pale deck with a dark planted slot on its east side, a pale hatch, and a dark rear roof. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Earlier MassGIS overhead photo in the 2023 imagery service. Confirmed the same deck, chimneys, hatch and rear roof, with a shadow suggesting that the rear roof is lower. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/225-marlborough/",
+      "terms": "reference-only",
+      "use": "Address, 1873-74 construction, architect Louis Weissbein, story added in 1909, party wall with 11 Exeter. Photos from 2015 viewed for floors, bays, arched stone surrounds, black oriel, bracketed cornice, slate mansard, dormers, doors and colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/11-exeter/",
+      "terms": "reference-only",
+      "use": "Confirmed that the wing to the east was added to 11 Exeter and is a separate building sharing the party wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 assessor row for PID 0503325000: 225 Marlborough ST, single-family middle row house, five floors, slate mansard, brick and stone exterior."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-UQ95R-T4I0E-DGYNG",
+      "use": "Position, row angle, frontage, depth, bay plan and 19.8 m roof height for No. 225, plus the limits of the building cut. The part of this record that is 11 Exeter's rear wing is not modeled.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-FCC1F-H9KVW-7E7U2",
+      "use": "Neighboring row geometry checked for the building cut and party walls. It overlaps the No. 225 strip in the survey.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    }
+  ]
+}

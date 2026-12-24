@@ -3,14 +3,14 @@
   "id": "austin/one-american-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The measured roof levels establish the east atrium, low western terraces and high stepped slab. The individual cladding bands, atrium slope, piers, corner chamfers, upper service screen and light colours are approximate.",
+  "checked": "2026-12-24",
+  "description": "Rebuilt from classified lidar roof returns: three interlocking slabs with main parapets near 83, 98 and 114 m and two upper setbacks each, a 40 to 52 m terraced west and south block, Congress podium roofs near 17, 21 and 25 m, stepped atrium vaults near 22, 26 and 30 m, a sunken roof plant court and mast returns up to 128.6 m above the local ground. Storeys follow a 3.9 m grid fitted to those roof levels. Estimates: window sizes and bay spacing, fold depths, parapet profile, vault radii and ribs, entrance and shop openings, flag poles, plant units, mast thickness, colours and the occupied-room pattern. The lower west and north walls are simplified. All lettering, the entrance medallion and the star on the flags are omitted, leaving a blank lintel. Overhead photo: the USGS National Map orthoimage was available at low resolution with strong building lean and no capture date shown, so it supports only the general roof arrangement. The higher-resolution USGS NAIP Plus and USDA NAIP export services did not respond.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 466764 (3/-1_0/22)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, outline, axes, facade fold positions and comparison with the recorded maximum height of 420.71 ft.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74321399, 30.26860927",
-      "use": "Roof map shows low east atrium between 17 and 30 m and higher west part between 40 and 52 m. Main north slab builds from about 82 m to 118 m in eight metre steps. Top plant at about 126 m.",
+      "use": "Edges and heights of every slab, setback, terrace, podium tier, atrium vault and roof mast, from median return heights in half-metre to two-metre cells above a 150.3 m ground datum.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -46,13 +46,31 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/One_American_Center",
       "terms": "reference-only",
-      "use": "Also called 600 Congress. Stepped massing, precast limestone and brown granite."
+      "use": "32 floors, 1984, three stair-stepped tiers, precast limestone and brown granite trim."
     },
     {
       "kind": "reference",
       "url": "https://www.commercialcafe.com/blog/office-building-week-one-american-center/",
       "terms": "reference-only",
-      "use": "Red and brown granite trim and six-storey atrium on Congress."
+      "use": "Granite trim, atrium on Congress and separate storefront notches."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/600-congress",
+      "terms": "reference-only",
+      "use": "Exterior photos viewed for window rhythm, folded corners, sloping granite parapets, nested arched glazing, entrance arch, flags and storefronts. Text confirms bronze glass, precast limestone and 13 terraces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://beaconcapital.com/property/600-congress",
+      "terms": "reference-only",
+      "use": "Exterior photo viewed for the west elevation, terrace steps, slab setbacks and three roof masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by USGS The National Map, capture date not shown. Checked the near-square site, narrow slabs on the west side, lower Congress podium, pale roofs, street trees and separate buildings to the north and west."
     }
   ]
 }

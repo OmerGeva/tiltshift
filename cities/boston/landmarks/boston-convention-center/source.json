@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "boston/boston-convention-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of the whole convention center at 415 Summer Street: arched hall roof, street canopy and both wings. Measured from the city survey and 2021 lidar: placement, 48.9 degree rotation, main outline, roof profile, wing tiers, stair towers and rooftop plant positions. Z=0 is the entrance plaza at about 10.4 m NAVD88. Estimated: soffit depth, column positions, ballroom and lobby bays, window rhythm, small roof vents, colors and night lighting. The elevated ring road deck and loading docks are not modeled, and wall bases continue to the lower ground instead. The survey record also includes the separate hotel to the southeast and a link to it. Those volumes are excluded and stay as generated buildings.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "Overhead photo. MassGIS 2025 aerial imagery, statewide capture between 2025-03-18 and 2025-04-23, viewed at levels 18 and 19. Checked by eye: unbroken pale arched roof with a rounded street edge, three cross joints, seven pairs of small roof boxes, two skylights on each wing, plant houses in groups beside the hall, and the separate hotel to the southeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vinoly.com/works/boston-convention-exhibition-center/",
+      "use": "Architect's page and linked fact sheet. Identity, 2004 completion, metallic double-curved roof, clerestory windows, ballroom over the entrance portico and three-story side blocks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/Category:Boston_Convention_and_Exhibition_Center",
+      "use": "Public photographs viewed for the canopy underside, raking V columns, projecting ballroom bay, stone portal, banners and night lighting. No image files incorporated."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/BERDOParcels2025_JoinOnPID/FeatureServer",
+      "use": "City parcel 0602798010. Current owner Massachusetts Convention Center Authority, year built 2004 and address 413-415 Summer St."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-VE8WA-2KF3I-D31M4",
+      "use": "Placement, rotation, roof outline, wing tiers, stair towers and plant positions. Hotel volumes in the same record are excluded.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-XHIRR-45YPW-PQAZT",
+      "use": "Confirm that a 2.7 by 16 m sliver lies inside the northwest wing and is covered by the replacement.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 300 m around 71.04599 W, 42.34564 N, octree depth 9",
+      "use": "Roof crest and cross sections, wing and tower heights, plaza and lower ground elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

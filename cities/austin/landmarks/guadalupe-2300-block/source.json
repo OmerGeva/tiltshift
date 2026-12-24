@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "austin/guadalupe-2300-block",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "City addresses place the adjoining shops from 2300 to 2354 Guadalupe Street inside one surveyed outline, so the row of ten fronts is modeled as a single object. Measured: the outline, street axis and frontage steps from the 2023 footprint, and party walls, roof falls, parapets, gables, turret, main rooftop units and sidewalk grade from 2017 lidar. City permits after 2017 show remodels, repairs and reroofing, with no demolition or added floors. Estimated: window, pier, canopy and sign panel sizes, secondary rear openings, small vents, wall thicknesses and the lit rooms. Facade materials and colors follow December 2019 street photographs, and tenant finishes may have changed since. Roof membranes are drawn darker than the aerial photo so the row sits evenly beside its neighbors at night. Sign lettering, logos and the mural on 24th Street are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 617500 (3/0_4/4)",
+      "use": "Site selection, street axis, combined outline and frontage steps. MAX_HEIGHT of 34.251 ft checked against the lidar parapet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 72863, 72845, 71648, 112570, 157850, 71647, 157849, 157843, 157844, 112572, 157831, 112571, 114364, 114365, 73949 and 114363 · 2300–2354 GUADALUPE ST",
+      "use": "Confirms that the one surveyed outline holds the shopfronts from 2300 to 2354 Guadalupe Street, and their order.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7419381, 30.2871019",
+      "use": "Party walls, roof falls, parapets, arched and stepped gables, corner turret, equipment heights and sidewalk grade. Returns were moved 1.5 m north to fit the municipal outline.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from USDA NAIP through the USGS National Map, 0.6 m, captured 2022-06-08 (m_3009743_sw_14_060_20220608). Observed six roof divisions, pale membranes with a grey roof on the taller brown brick building and a tan rear deck, scattered small rooftop units, a notch behind 2310, a pyramid roof at the southeast corner, no skylights, and a clear gap to the tower on San Antonio Street. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(228523919071321,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H07M17S171.jpg",
+      "terms": "reference-only",
+      "use": "2354 Guadalupe has painted brick piers in front of a deep arcade, a plain fascia and a pale coping. Order of the shopfronts to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(1302351923493017,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H07M22S182.jpg",
+      "terms": "reference-only",
+      "use": "2338 Guadalupe in red brick with a segmental gable, three bays, buff sign panels and a suspended canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(546535299682160,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H07M24S182.jpg",
+      "terms": "reference-only",
+      "use": "2322–2330 Guadalupe has two floors in brown brick, four wide upper windows, a bracketed red tile shade, stone blocks and a shallow gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(498648311333293,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H07M26S183.jpg",
+      "terms": "reference-only",
+      "use": "2310–2316 Guadalupe has a white front with a clerestory, a salmon brick front and a narrow stone front with a red panel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(489026719210421,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H07M28S164.jpg",
+      "terms": "reference-only",
+      "use": "2300–2304 Guadalupe has a dark metal sign wall on struts, a white return wall and a square turret with a hipped metal roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?$where=original_address1%20like%20%2723%25GUADALUPE%25%27",
+      "terms": "reference-only",
+      "use": "City construction permits from 1980 to May 2026. The row is standing and in use. 2322–2330 was rebuilt with a two floor addition in 2004."
+    }
+  ]
+}

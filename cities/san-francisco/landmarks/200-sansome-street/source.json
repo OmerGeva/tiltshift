@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/200-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "200 Sansome Street, also the American International Building, 1927. Measured from DataSF and USGS survey data: outline, 9.13 degree orientation, main roof 60.9 m, parapet about 62.5 m, penthouse 64.4 m, equipment 65.7 m, lower northeast deck 58.6 m and fire escape extent. The light well follows the narrower opening in the laser returns. Bay grouping and storey rhythm were counted by eye in public photos. Floor heights, belt and arch heights, opening sizes, colors, ornament, small roof units, night lighting and all windows on the north and east party walls are estimates. Signs and lettering are omitted, and flags are simplified. The overhead photo has about 0.6 m pixels and the building leans east in it, so it confirms layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 11932 (zero-based, sf16_bldgid order). sf16_bldgid 201006.0011933, parcel 0261007",
+      "use": "Outline, orientation, light well, replacement mask and survey height check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all nodes, 45 m around -122.4007253, 37.79229",
+      "use": "Roof deck, parapet, penthouse, lower northeast deck, equipment and fire escape positions and heights above local street ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13625611,4550100,-13625561,4550150&bboxSR=3857&imageSR=3857&size=900,900&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP through the USGS National Map, item m_3712213_se_10_060_20220518, captured 2022-05-18. Observed pale roof, perimeter parapet, penthouse near the north side, dark northeast light well and separation from 345 California Center."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco-Union_Square-Financial_District_-_panoramio_(37).jpg",
+      "use": "Pine and Sansome fronts: six Pine bays, three-storey stone base, pointed arches, brick shaft, pale upper stage, roundels and fire escape. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco-Union_Square-Financial_District_-_panoramio_(36).jpg",
+      "use": "Storey count, crown and corner treatment. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco-Union_Square-Financial_District_-_panoramio_(41).jpg",
+      "use": "Sansome bays, entrance canopy, two flags and the neighbouring podium. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.flickr.com/photos/anomalous_a/4177867731/",
+      "use": "Pair, triple, pair window grouping, masonry and belt course. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0261007: 200-206 Sansome, built 1927, 16 stories, office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through December 2026 confirm the building is standing and in use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_planning/0-0-0-28947",
+      "use": "Name American International and address 200 Sansome, block 261 lot 7."
+    }
+  ]
+}

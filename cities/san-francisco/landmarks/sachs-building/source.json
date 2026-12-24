@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/sachs-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Sachs Building, 132-140 Geary Street, through to 135-143 Maiden Lane, San Francisco. DataSF footprint, squared to the lot, and replacement mask. Roof tiers, light court, terraces, rooftop rooms, main cornice, lower cornices and Maiden Lane ledges measured from USGS laser returns, rounded, relative to 17.6 m NAVD88 at mid-lot. Geary Street floor and bay counts, materials and colors read by eye from public photos. Facade widths, window sizes and ornament are estimated and simplified. No usable photo of the Maiden Lane front or the west wall was found. Their windows, shopfront and colors are estimates, as are occupied rooms, lower east windows and small roof equipment. Signs and lettering omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006430, mblr SF0309006. Filtered row 6429. Pack san-francisco/3/1_2/153",
+      "use": "Site, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, local centre 903.12, 1325.28 m, 48 by 68 m window",
+      "use": "Roof tiers, court, terraces, bulkheads, cornice and ledge heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo check. USDA NAIP image m_3712213_se_10_060_20220518 served by USGS, captured May 18, 2022, 0.6 m. Shows a pale roof with a teal glazed skylight at the center, a dark strip in front of a smaller rear story, terraces beside it, a west bulkhead, southeast equipment and the open court on the east. No tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll, parcel 0309006. 140 and 132 Geary Street, built 1908, 10 stories, office with retail.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0309006 contains the requested point. Address range 132-140 Geary Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits through September 2026 at 140 Geary Street and 135 Maiden Lane confirm the standing building, its two frontages and terra cotta.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/22404/",
+      "use": "Name, 1908 date and architect G. Albert Lansburgh.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/mateox/52817870658",
+      "use": "Geary Street front and east side. Floor and window counts, three bays, white top story, dark green cornice, neighbors.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/mateox/52817831585",
+      "use": "Green shopfront, columns, canopy, brass doors and cream cornice.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/sftrajan/5583175874",
+      "use": "Paired windows, round arches, garland border and blind lunettes.",
+      "terms": "reference-only"
+    }
+  ]
+}

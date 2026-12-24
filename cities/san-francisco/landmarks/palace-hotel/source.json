@@ -3,8 +3,8 @@
   "id": "san-francisco/palace-hotel",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Palace Hotel. DataSF footprint and mask. Estimated height reference 47 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Palace Hotel (1909 building). DataSF footprint, orientation and mask. USGS laser survey, relative to 10.71 m median local ground, for the 38.2 m main roof, 39.4 m parapet, 7.9 m base ledge, 32.6 m upper ledge, courts, low Jessie Street roofs (12.3, 16.0 and 20.1 m), Garden Court skylight (16.65 m), pool vault (15.3 m), Annie Street vault (24.4 m), penthouses (47 m) and roof sign framing (50.9 m). Dimensions are rounded. Estimated: floor spacing, interpolated between the surveyed ledges, bay positions, window sizes, storefronts, marquees, ornament, small roof units, colours, lighting and the plain rear fronts on Jessie Street and lower Annie Street. The sign framing carries no lettering and the flags are plain cloth shapes. Original stylized geometry. Photos were used for facts only and were not traced or measured. Overhead check: the February 2025 NOAA orthophoto and an undated USGS NAIP Plus view were opened and compared with a straight-down preview.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1239.89, 1327.89 m, radius 130 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre -122.40192613, 37.78796385, square half-width 95 m",
+      "use": "Roof, parapet, ledge, court, skylight, penthouse and sign framing heights and extents.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/Palace_Hotel,_San_Francisco",
-      "use": "Identity and architectural context of Palace Hotel."
+      "use": "Identity, 1909 opening, architect and nine-storey description. Its 35 m height was not used."
     },
     {
       "kind": "data",
@@ -38,6 +38,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA NGS orthophoto, captured 5-8 February 2025, CC0. Overhead check of rounded street corners, the narrow Market court, hipped Garden Court skylight, banded pool vault, glazed Annie Street vault, penthouses and two open roof frames. Confirms the low south corner and separate neighbors across Annie and Jessie Streets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS NAIP Plus overhead view, capture date not reported by the service. Second check of the skylight ridge, five solid pool-vault bands, courts and roof decks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_Hotel_from_1_Montgomery_St._roof_garden.JPG",
+      "use": "Facade facts: buff brick, pale base, rusticated piers, three-bay ends, thirteen middle Market bays, seven upper window rows and curved corner windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_Hotel_San_Francisco.jpg",
+      "use": "2023 view. New Montgomery rhythm of paired and single windows, attic band, storefronts, corner shop door and surviving roof frame."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Palace_Hotel,_San_Francisco.jpg",
+      "use": "Arched top windows, framed attic panels, keystones, window railings and palmette cresting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_Hotel_SF_main_entrance.JPG",
+      "use": "Three arched glass marquees and flanking flags on New Montgomery Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_Hotel,_San_Franciso01.jpg",
+      "use": "2008 view of the rounded Market and Annie corner and open roof sign framing."
     }
   ]
 }
