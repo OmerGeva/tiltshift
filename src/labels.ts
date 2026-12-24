@@ -23,9 +23,7 @@ const labelLimit=(c:Camera)=>{
 };
 
 const maxPerspective=1.6;
-const study=()=> (globalThis as typeof globalThis & {roofStyle?:string}).roofStyle??'Orbit';
-const roofFont=()=> (study()==='Vector'?'650 13px':study()==='Orbit'?'570 16px':'600 16px')+' system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
-const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':role===3&&study()==='Vector'?'1.15px':'-.15px';
+const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':role===3?'-.15px':'-.12px';
 // A key always refers to one world anchor. Snapping to a coarse grid can
 // move the ink of a fully opaque label when two tiles trade places.
 const keyFor=(a:Caption)=>a.id?a.id:a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
@@ -35,6 +33,8 @@ const aligned=(angle:number,last:number)=>Math.cos(angle-last)<0?angle+(angle<0?
 const inkKey=(a:Caption)=>a.stop?'s':a.role;
 /** Distance between the dots of a stop with several lines. */
 const dotStep=8.4;
+// Center the collision box between the text and the rooftop ring.
+const orbitLift=31,orbitCenter=12;
 const conflicts=(p:Placement,q:Placement)=>overlaps(p,q)||
   p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<Math.max(p.repeat,q.repeat);
 
@@ -57,7 +57,7 @@ function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
   const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
   const a:Caption={id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
-    text:m.name,group:m.group,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
+    text:m.name,group:m.group,buildingHeight:roof?m.height:undefined,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
   if(!roof||m.height<45)return a;
   const field=batches.find(b=>b.landmark===m.id)?.field;
   if(!field?.tip)return a;
@@ -168,8 +168,8 @@ export class Labels {
     const key=a.role+' '+a.text;
     let cached=this.metrics.get(key);
     if(!cached){
-      const text=a.role===0?street(a.text,this.city):a.role===2||a.role===3&&study()==='Vector'?a.text.toUpperCase():a.text;
-      this.ctx.font=a.role===3?roofFont():face(a.role);
+      const text=a.role===0?street(a.text,this.city):a.role===2?a.text.toUpperCase():a.text;
+      this.ctx.font=face(a.role);
       this.ctx.letterSpacing=spacing(a.role);
       this.ctx.textAlign='center';this.ctx.textBaseline='middle';
       const m=this.ctx.measureText(text);
@@ -211,7 +211,7 @@ export class Labels {
   private candidate(c:Camera,a:Caption,list:Placement[],alternate=false) {
     const road=a.role===0,park=a.role===1,district=a.role===2;
     const [pinX,screenY]=c.project(a.x,a.y,a.z??.24);
-    const x=pinX+(a.leader??0);
+    let x=pinX+(a.leader??0);
     if(!Number.isFinite(x)||x<0||screenY<0||x>c.width||screenY>c.height+25)return;
     if(a.guide){
       const {text,width,inkWidth}=this.measure(a),key=keyFor(a);
@@ -235,7 +235,7 @@ export class Labels {
     const pinned=destination||a.id!==undefined&&this.preferred.has(a.id);
     if(!destination&&weight<=0)return;
     const dot=a.id||a.destination||a.stop;
-    const y=screenY-(dot?31:0);
+    const y=screenY-(dot?orbitLift:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
     if(!pinned&&depth>labelDepthLimit*c.distance)return;
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
@@ -261,7 +261,11 @@ export class Labels {
       size=mix(12,16.2,ramp(12,19.5,zoom))*(a.stop?.92:1);
       // Several stations on one avenue can share a name.
       if(a.stop)repeat=150;
-      const start=modelStart(a,kind);
+      // A tower can occupy a large part of a tilted view even at city zoom.
+      // Use its apparent vertical extent without extending the far cutoff.
+      const height=a.buildingHeight??0;
+      const projected=height*c.focal/Math.max(c.near,depth)*Math.abs(c.up[2]);
+      const start=modelStart(a,kind)-1.6*ramp(60,170,projected);
       // A stop starts late. Let it claim its place from a street name at once.
       strength=pinned?1:ramp(start,start+(a.stop?.4:1.2),zoom)*(1-ramp(1.2,2.34,depth/c.distance));
     }
@@ -273,10 +277,19 @@ export class Labels {
     const w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
     const padX=Math.abs(w*cos)+Math.abs(h*sin),padY=Math.abs(w*sin)+Math.abs(h*cos);
+    // Keep the dot on its roof while shifting the text clear of a side edge.
+    if(a.buildingHeight&&pinX>=6&&pinX<=c.width-6&&2*(padX+18)<c.width){
+      const shifted=clamp(x,padX+18,c.width-padX-18);
+      if(shifted!==x&&Math.abs(shifted-pinX)<=55){
+        x=shifted;
+        a={...a,leader:x-pinX};
+      }
+    }
     const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?36:padY));
     const opacity=ramp(2,22,edge);
     if(opacity<.006)return;
-    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5),h:dot?35:h+(road?11:8),
+    const p:Placement={text,inkWidth,key,anchor:a,x,y:y+(dot?orbitCenter:0),
+      w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5,Math.abs(a.leader??0)+6),h:dot?25:h+(road?11:8),
       c:cos,s:sin,size,opacity,angle,repeat,alpha:last?.alpha??0,
       tier:destination?2:pinned?1:0,score:0,limited:kind==='landmark'&&!pinned};
     p.opacity*=this.room(p);
@@ -452,7 +465,7 @@ export class Labels {
       if(a.roofModel)continue;
       const [x,y]=c.project(a.x,a.y,a.z??.24);
       if(!Number.isFinite(x)||x<0||x>c.width||y<0||y>c.height)continue;
-      p.x=x;p.y=y-(a.id||a.destination||a.stop?31:0);
+      p.x=x+(a.leader??0);p.y=y-(a.id||a.destination||a.stop?orbitLift-orbitCenter:0);
       if(a.guide){
         [p.x,p.y]=offset(c,a,p.w,p.h,this.route?.radius??9);
         if(!Number.isFinite(p.x))continue;
@@ -525,24 +538,22 @@ export class Labels {
       ctx.beginPath();ctx.roundRect(-p.w,-p.h,p.w*2,p.h*2,p.h);ctx.fill();ctx.stroke();
       ctx.fillStyle=current?(dark?'#e3f1ff':'#163568'):(dark?'#0c2348':'#fff');
       ctx.scale(p.size/16,p.size/16);
-      ctx.font=role===3?roofFont():face(role);ctx.letterSpacing=spacing(role);
+      ctx.font=face(role);ctx.letterSpacing=spacing(role);
       ctx.fillText(p.text,0,0);
       ctx.restore();return;
     }
     if(p.anchor.id||p.anchor.destination||p.anchor.stop) {
-      const k=study(),ink=dark?'#effaff':'#112737',halo=dark?'#101e37':'#fff',blue=dark?'#6eeaff':'#0064c9';
+      const ink=dark?'#effaff':'#112737',halo=dark?'#101e37':'#fff',blue=dark?'#6eeaff':'#0064c9';
       const dx=p.anchor.leader??0;
-      ctx.save();ctx.translate(-dx,31);ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.translate(0,-orbitCenter);
+      ctx.save();ctx.translate(-dx,orbitLift);ctx.lineCap='round';ctx.lineJoin='round';
       ctx.beginPath();ctx.moveTo(dx,-19);ctx.lineTo(0,0);
-      if(k==='Vector'){ctx.moveTo(-4,0);ctx.lineTo(0,-4);ctx.lineTo(4,0);ctx.lineTo(0,4);ctx.closePath()}
-      if(k==='Signal'){ctx.moveTo(dx-7,-19);ctx.lineTo(dx+7,-19)}
-      ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.stroke();ctx.strokeStyle=k==='Signal'?blue:ink;ctx.lineWidth=1.25;ctx.stroke();
-      ctx.fillStyle=blue;
-      if(k==='Vector')ctx.fill();
-      else{
-        ctx.beginPath();ctx.arc(0,0,k==='Orbit'?4:3.3,0,Math.PI*2);ctx.fillStyle=k==='Orbit'?halo:blue;ctx.fill();ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.stroke();
-        if(k==='Orbit'){ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.stroke();ctx.fillStyle=blue;ctx.beginPath();ctx.arc(0,0,1.8,0,Math.PI*2);ctx.fill()}
-      }
+      ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.stroke();
+      ctx.strokeStyle=ink;ctx.lineWidth=1.25;ctx.stroke();
+      ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);
+      ctx.fillStyle=halo;ctx.fill();ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.stroke();
+      ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.stroke();
+      ctx.fillStyle=blue;ctx.beginPath();ctx.arc(0,0,1.8,0,Math.PI*2);ctx.fill();
       ctx.restore();
     }
     ctx.scale(p.size/16,p.size/16);
@@ -554,7 +565,7 @@ export class Labels {
   }
   private text(ctx:CanvasRenderingContext2D,p:Placement,dark:boolean){
     const role=p.anchor.role,road=role===0,park=role===1;
-    ctx.font=role===3?roofFont():face(role);ctx.letterSpacing=spacing(role);
+    ctx.font=face(role);ctx.letterSpacing=spacing(role);
     ctx.strokeStyle=(road?labelInk.roadHalo:labelInk.halo)[+dark];
     ctx.lineWidth=road?2.4:3.4;
     ctx.fillStyle=(road?labelInk.road:park?labelInk.park:role===2?labelInk.district:p.anchor.stop?labelInk.transit:labelInk.landmark)[+dark];

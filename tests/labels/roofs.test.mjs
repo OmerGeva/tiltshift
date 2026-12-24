@@ -21,3 +21,19 @@ for(const [id,x,y,roof] of [['one-vanderbilt',5,6,396.5],['one-bryant-park',39,-
     }
   });
 }
+
+test('a prominent nearby roof can qualify at city zoom without adding distant towers',async()=>{
+  const {Labels}=await source('src/labels.ts');
+  const {Camera}=await source('src/camera.ts');
+  const l=new Labels({getContext:()=>({measureText:()=>({width:80,actualBoundingBoxLeft:40,actualBoundingBoxRight:40,actualBoundingBoxAscent:8,actualBoundingBoxDescent:7})})});
+  l.configure({});
+  const pose={center:city.origin,zoom:15,bearing:0,pitch:65,altitude:150};
+  const names=(height,y,pitch=65)=>{
+    const m={id:'spire',name:'Spire',position:[0,y,0],group:'tower',height,radius:30};
+    const c=new Camera({...city,landmarks:[m]},{...pose,pitch},1030,800);
+    return l.layout(c,[]).map(p=>p.text);
+  };
+  assert.deepEqual(names(320,0),['Spire']);
+  assert.deepEqual(names(320,0,0),[]);
+  assert.deepEqual(names(320,1600),[]);
+});
