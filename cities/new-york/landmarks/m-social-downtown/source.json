@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/m-social-downtown",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model using NYC OTI footprint and 3-D roof surveys at the DCP PLUTO site. The 583 ft footprint height agrees closely with the 178.1 m roof rim. Roof plan shifted about 0.9 m to align with the newer footprint. PLUTO reports 58 floors. Guest floor spacing, bay and light patterns, colors, lobby, low rear wing height and equipment inside the 172.8 m roof recess are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1075702, DOITT 1000469, base BBL 1000800004",
+      "use": "Church Street alignment, L-shaped plan, mask and roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000800004, Manhattan block 80 lot 4, 55 CHURCH STREET",
+      "use": "Site anchor, hotel class and reported floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1000469, New York tile 3/-3_-7 building 148",
+      "use": "Survey roof tiers, east projection and recessed mechanical well",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.millenniumhotels.com/en/magazine/us/m-social-downtowns-transformation/",
+      "use": "Current hotel name and 55 Church Street address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://hoteljunkie.wordpress.com/2015/09/15/millenium-hilton-new-york-ny/",
+      "use": "Visual check of dark glazed street wall, paired windows and lower end grille."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/62781_500x650.jpg",
+      "use": "Visual check of blank central rear panels, narrow setback and upper end grille."
+    }
+  ]
+}

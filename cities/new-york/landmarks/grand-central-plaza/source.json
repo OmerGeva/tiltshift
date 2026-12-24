@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/grand-central-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model of Grand Central Plaza at 622 Third Avenue. NYC Open Data footprint and matched roof planes simplified to a 33 by 60 m slab, 46.9 m west wing, 7.6 m retail arm and 155.2 m roof with screen and lift house rising to 164.5 m. Floor distribution, service bands, mullion rhythm, colors, entrances, plant and occupancy are estimates. No artwork or lettering reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1089024, DOITT 1089536, base BBL 1012950033",
+      "use": "Footprint, orientation, placement and replacement mask. Roof height 511 ft as cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan BBL 1012950033, 622 3 AVENUE",
+      "use": "Address, lot and 41-level count including service levels.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1089536 via new-york/3/2_2/222",
+      "use": "Survey roof planes for wings, slab, octagonal mechanical screen and lift house.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.noahre.com/hubfs/Flyers/Clean%20Flyers/6%2C966%20SF%20-%20622%20Third%20Avenue%20%28Partial%209th%20Floor%29.pdf?hsLang=en",
+      "use": "Cover photograph for tower proportions, horizontal glazing, paired service bands and plaza context."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cdncc.propertyshark.com/images/DEADB62A-3045-4C6B-9690-6BBA3B806ED7/32900286.jpg?height=675",
+      "use": "Corner photograph for dark piers, narrow mullions, light lobby fascia and projecting canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images4.loopnet.com/d2/FdKw15bwZ8uqnqoxlhTwYT_SKY8tJ9o_Z5K9LVIOQNU/document.pdf",
+      "use": "Third Avenue retail frontage and double-height glazing on the low arm."
+    }
+  ]
+}

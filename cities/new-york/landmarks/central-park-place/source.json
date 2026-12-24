@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/central-park-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 301 West 57th Street. NYC footprint gives 30.36 by 29.42 m and 186.8 m roof. Rounded CityGML tiers use the higher 191.4 m octagonal rim, with simplified shoulders and bays aligned to the footprint. Floor spacing, openings, palette, balconies, canopy, roof equipment and occupancy are estimates. NYC Open Data inputs retain their terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 355975, BIN 1076205",
+      "use": "Footprint center, rotation, podium, replacement mask and 613 ft roof cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010487503",
+      "use": "Address, lot and 56-floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 355975, CityGML faces in new-york/3/1_6/63",
+      "use": "Tier extents, bay positions, terrace heights and octagonal mechanical crown.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/central-park-place-301-west-57th-street/6595",
+      "use": "Street photographs and description for pale green cladding, folded bays, podium windows and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Central_Park_Place_301_W57_St_from_6th_Av_jeh.jpg",
+      "use": "Eastern view for crown vents, projecting middle bay and paired balcony stacks."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/w-times-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry using NYC Open Data. Rounded block axes and L plan from BUILDING and matched CityGML tiers in tile 1_4 command 84, aligned to the tile (sub-metre offset from footprint). Used CityGML roof levels 15, 19.1, 37.4, 86.5, 90, 153 and 163.7 m in preference to the single 527 ft footprint height. PLUTO reports 54 floors. Guest row spacing, bay rhythm, finishes, entrance, lighting, trusses and blank signs including the flared top at about 171 m are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1024742, DOITT 71997",
+      "use": "L-shaped street outline, location, orientation, replacement and 527 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan block 1018 lot 7501, 1567 BROADWAY",
+      "use": "Address and 54-floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 71997, survey command new-york/3/1_4/84",
+      "use": "Seven roof planes for podium, sign fin, guest tower and crown",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.madisonequities.com/wtimessquare",
+      "use": "Broadway sign blade, narrow edge lighting and splayed roof screens."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/w-times-square/2415",
+      "use": "Guest window rhythm, pale vertical piers and crown louvers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://forum.newyorkyimby.com/t/new-york-224-west-47th-street-248-ft-25-floors/23340",
+      "use": "Street view of pale blue entrance fins and projecting canopy."
+    }
+  ]
+}

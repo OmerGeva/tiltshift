@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/1155-avenue-of-the-americas",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model using NYC Open Data. Aligned the CityGML roof outlines to the footprint with a sub-metre shift and squared the street edges at -28.93 degrees. Used roof faces at 26.9, 156.7 and 165.2\u2013165.4 m over the nominal 155.8 m roof. Estimated window spacing, illuminated chamfers, lobby recess, curved retail corner, terrace treatment, equipment and colors.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 659085, BIN 1022631, base_bbl 1009970029",
+      "use": "NYC OTI footprint for outline, orientation and mask. Nominal roof 511.16 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009970029",
+      "use": "NYC DCP address, placement and 40 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 659085, tile 3/1_3 command 50",
+      "use": "NYC OTI matched CityGML roof faces for setbacks, tower and mechanical screen dimensions and heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.durst.org/properties/1155-avenue-of-the-americas",
+      "use": "Blockfront, luminous chamfers and West 44th Street entrance photos showing black piers, tall glazing and revolving doors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cdn.production.durst.org/uploads/availabilities/brochures/262/1155_BullNose_Retail_Brochure_2024-11-12.pdf",
+      "use": "Exterior photographs on pages 1 and 6 for rounded glass retail frontage and stone finish."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2023/11/1155_Avenue_of_the_Americas_Durst-e1700507322798.jpg?crop=1&h=489&quality=80&w=763",
+      "use": "Blue-black gridded cladding, punched windows and divided bright corner glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2017/01/buildingphoto42.jpg?quality=80&w=755",
+      "use": "Street view up narrow face for approximate bay count and panel seams."
+    }
+  ]
+}

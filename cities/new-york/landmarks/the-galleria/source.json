@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/the-galleria",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original geometry using NYC OTI and DCP open data. T footprint aligned to the streets, simplified and offset CityGML tiers fitted to the current outline. Tile heights 18.4–25.4 m at the entrance and 153–167.5 m on the tower agree approximately with the 552 ft footprint roof. Estimated floor spacing, facade rhythm, recessed winter gardens, entrance opening, roof details and lighting.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036926, DOITT 332626",
+      "use": "OTI footprint, street alignment, replacement mask and 552 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013127501",
+      "use": "DCP address, site origin and 57-floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 332626, new-york 3/3_4/103",
+      "use": "OTI roof tiers and setbacks from ten surveyed faces in the local full-detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-east/galleria-117-east-57th-street/review/3441",
+      "use": "South winter gardens, recessed balconies and rooftop penthouse arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-east/the-galleria-117-east-57th-street/3441",
+      "use": "Exterior, roof deck and atrium photographs for bronze bands, pale projecting edges, portal frame and terrace finishes."
+    }
+  ]
+}

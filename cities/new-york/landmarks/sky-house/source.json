@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/sky-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Sky House, 11 East 29th Street. Original geometry using NYC Open Data lot position, 55 stories, stepped footprint and street bearing. The 574.93 ft footprint height is nominal. The four city roof levels (19.4, 153.2, 169.7 and 176.2 m) inform the massing, with the two highest levels arranged for the projecting front piers. Estimated upper widths, overhang, parish hall setback, floor spacing, glazing, grilles, roof trim and lights.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1087726, DOITT 1107684, tile 3/1_1/45",
+      "use": "Through-block footprint, street bearing, frontage, replacement and 574.93 ft roof cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan BBL 1008597501, 11 EAST 29 STREET",
+      "use": "Condominium identity, lot coordinates and 55 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1107684, survey roof sections in 3/1_1/45",
+      "use": "Four roof levels and approximate positions of divisions and rear wing.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fxcollaborative.com/projects/36/sky-house/",
+      "terms": "reference-only",
+      "use": "Architect photographs and text for three brick volumes, vertical piers, window types and sawtooth parish hall glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/flatiron-union-square/sky-house-11-east-29th-street/review/31143",
+      "terms": "reference-only",
+      "use": "Through-block orientation, setback over the three-story parish hall and church-side tower proportions."
+    }
+  ]
+}

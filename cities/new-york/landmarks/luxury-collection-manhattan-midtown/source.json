@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/luxury-collection-manhattan-midtown",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "City of New York, NYC Open Data. Original model centered on the tower, aligned to the footprint. Matched survey terraces and high parapet (181.6 m) take precedence over the single 553.96 ft roof attribute. Mirrored and simplified the wing steps, projecting bays and crown. Visible room rows, recesses, material colors, canopy, lighting and small roof details are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1069590, DOITT 293732 (Rihga Royal Hotel)",
+      "use": "Footprint, orientation, placement, mask and roof height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010070005",
+      "use": "151 West 54th Street address, location and 57 recorded floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 293732, new-york/3/2_5/0",
+      "use": "CityGML roof elevations and extents for podium, wings, setbacks and fluted crown.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/conrad-new-york-midtown/2359",
+      "use": "Lindsey and side views of the pale stepped tower, blind rear spine, faceted bays and split crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/45904_500x650.jpg",
+      "use": "Street face bay rhythm, solid flank and low podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://singleflyer.com/wp-content/uploads/2017/11/The_London_NYC20171124_110529.jpg",
+      "use": "Glazed entrance canopy, dark framing and planting."
+    }
+  ]
+}

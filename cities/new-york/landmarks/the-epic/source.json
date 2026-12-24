@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/the-epic",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "The Epic at 125 West 31st Street, including the friary and 32nd Street wing. City of New York Open Data supplies the lot, footprint, 59 floors and 605 ft general roof datum. Simplified CityGML tiers take precedence for the slab (179.5–182.9 m), mechanical enclosure (186.5 m) and upper rim (193.1 m). The two surveys differ by about a metre in plan. Estimated slope, folded bays, floor spacing, entrance recess, planting, rooftop equipment, palette and room lights. Original geometry and styling.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 999549, BIN 1087535",
+      "use": "Lot outline, orientation, mask and 605 ft roof datum",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008077501",
+      "use": "Lot coordinates, through-block address and 59 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 999549",
+      "use": "CityGML roof tiers from new-york/3/0_2 building 96",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.newyorkitecture.com/the-epic/",
+      "use": "Street and skyline photos on both sides show the brick friary, glazed entrances, pale twin piers, window folds and horizontal trim."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/epic-125-west-31st-street/review/48811",
+      "use": "Identity and address, connected wings, recessed lobby and direction of roof slope."
+    }
+  ]
+}

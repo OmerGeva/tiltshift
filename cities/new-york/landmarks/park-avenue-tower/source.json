@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/park-avenue-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 65 East 55th Street. NYC Open Data (OTI and DCP) footprint and survey faces simplified to street axes. Survey wings 8–8.3, 24.6 and 28.4 m, upper tiers 154.6 and 163 m. Estimated pyramid rise of 8 m, slopes, lobby portals, granite belts, glazing grid, colors and occupancy. Floor rhythm based on PLUTO. Photos and prose used only for architectural facts.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035771, DOITT 330782",
+      "use": "Footprint, location, street alignment, mask and roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 330782",
+      "use": "Tier outlines and heights via full-detail tile 3/3_4 building 65",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012910028",
+      "use": "Address and 37-floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.newyorkitecture.com/park-avenue-tower/",
+      "use": "Gallery views of chamfers, blue glazing, pale mullions, rose bands and octagonal lobby opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Park_Avenue_Tower",
+      "use": "Pyramid shape, taper, materials and entrances on both streets. No coordinates used."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/75-wall-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original clipped-corner tower fitted to the NYC footprint and rotated 43.7 degrees. The 151.1 m footprint height corresponds approximately to the 152.1 m upper roof. Simplified the CityGML shoulders to 114, 126, 134 and 146 m and retained equipment to 158 m. Bay spacing is regularized from the survey. Floor spacing, stonework, fin profiles, canopies, colors and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1085950, DOITT 156189, base BBL 1000310011",
+      "use": "Center, rotation, corner cuts, footprint, replacement position and roof datum (495.795 ft).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000317501, version 26v3",
+      "use": "Confirm 75 Wall Street address, previous lot, 1987 construction and 36 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 156189, 42 planes in new-york/3/-3_-8/34",
+      "use": "Shoulder heights, bay pitch, crown shape and rooftop equipment positions.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.paragoncc.com/projects/75-wall-street",
+      "use": "Street corner, pale pier base, recessed upper openings and contrasting shaft."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.slcearch.com/project/75-wall-residences-hyatt-andaz/",
+      "use": "Short elevation, stepped shoulders and projecting crown fins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nyr.com/en/new_developments/2/75-wall/",
+      "use": "Dusk view of paired panes, rose piers and corner glazing."
+    }
+  ]
+}

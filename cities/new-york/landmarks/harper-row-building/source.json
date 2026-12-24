@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/harper-row-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 10 East 53rd Street using NYC Open Data. Street-aligned approximation of the surveyed footprint and eight roof faces. The 154.1 m screen and 156.5 m housing follow the roof survey, compared with 153.6 m in BUILDING. Bay rhythm, floor spacing, podium screens, entrance recesses, planting, cooling units, colors and occupied rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 845155, BIN 1035709",
+      "use": "Position, irregular through-block footprint, street bearing and roof height of 503.87 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 845155, new-york/3/2_4/82",
+      "use": "Replacement anchor, eight roof polygons, setbacks and plant heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012880007",
+      "use": "Verify Manhattan address, 1971 construction and 38 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://200.hc.com/timeline/1972-harper-row-moves-to-10-east-53rd-street-in-new-york-city/",
+      "terms": "reference-only",
+      "use": "Historical Harper & Row identity and address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/harper-row-building/9874",
+      "terms": "reference-only",
+      "use": "Oblique view for dark metal grid, ribbon windows, roof screens and terraces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tpgarchitecture.com/portfolio/SL-Green-10-East-53rd-Street",
+      "terms": "reference-only",
+      "use": "Renovated glass arcade, polished portal, steps, planting and street-facing base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://slgreen.com/wp-content/uploads/2021/04/10E53rd_Building_Spec.pdf",
+      "terms": "reference-only",
+      "use": "Change from podium to tower floors and landscaped entrances on both streets."
+    }
+  ]
+}

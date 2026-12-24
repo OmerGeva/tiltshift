@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/1700-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry. NYC Open Data footprint simplified in street axes to a 31 by 51.8 m podium with an east return. Survey tiers rounded to 41.2, 154.3 and 162.6 m with a recessed roof and east core. PLUTO counts 41 floors and management advertises 42. Glazing rows, mechanical band, lobby, roof equipment, materials and occupancy are illustrative estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1024836, DOITT 11907, base BBL 1010250025",
+      "use": "Origin, rotation, L-shaped perimeter, replacement mask and 505.43 ft main roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010250025, 1690 Broadway",
+      "use": "Confirm one 1968 office building, owner name and 41 assessed floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 11907 via new-york/3/1_5/164",
+      "use": "Survey roof tiers and side core dimensions from the local building command.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://1700broadway.com/",
+      "use": "Confirm Broadway frontage between West 53rd and West 54th, glass curtain wall, side core and marketed 42 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rubenco.com/properties/1700-broadway/",
+      "use": "Development year and exterior photos 6, 20, 18 and 4 for setbacks, gridded silver fins, dark intermediate belt, screened crown and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://a836-edms.nyc.gov/dctm-rest/repositories/dofedmspts/StatementSearch?bbl=1010250025&stmtDate=20251115&stmtType=SOA",
+      "use": "Cross-check 1690 Broadway tax address with 1700 Broadway Owner LLC."
+    }
+  ]
+}

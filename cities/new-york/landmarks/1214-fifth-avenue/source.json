@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/1214-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original massing in the NYC footprint frame. Rounded and aligned packed CityGML tiers at 114.9, 141.3, 159.4, 162.9, 165.3 and 166.4 m take precedence over the single 560 ft footprint attribute. Use PLUTO’s 43 floors. Office transition, floor spacing, lobby, staggered piers, glazing, colors, lighting and mechanical equipment are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1051489, DOITT 1257127",
+      "use": "Position, orientation, stepped footprint, mask and nominal roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1257127, new-york/3/6_11/2",
+      "use": "Roof polygons and tier elevations from the packed survey",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1016077503",
+      "use": "East 102 Street lot, residential and office uses and 43 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcparch.com/work/1214-fifth-avenue",
+      "use": "Visual checks of upper setbacks, alternating stone piers, bronze frames, glass crown and lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.related.com/our-company/properties/1214-fifth-avenue",
+      "use": "Street address, tower identity and glass and stone materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/east-harlem/1214-fifth-avenue/review/49371",
+      "use": "Midblock 102nd Street location and stone medical office base."
+    }
+  ]
+}

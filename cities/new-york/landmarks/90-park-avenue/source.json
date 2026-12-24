@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/90-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 90 Park Avenue. NYC Open Data footprint and roof survey aligned to PLUTO lot point, with squared corners and similar terrace heights grouped. Survey crown 156.4 m, footprint roof field 156.05 m. Estimated floor spacing, glazing grid, lobby, lighting, roof equipment and screen details. No artwork or branding reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1017595, DOITT 204441",
+      "use": "Photogrammetric perimeter, rotation, frontage recess, mask and 511.98 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 204441, level 3 tile 2_2 building 39",
+      "use": "CityGML roof faces from the local survey tile for terrace positions, tower dimensions, elevations and crown well",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008690034, Manhattan 90 PARK AVENUE",
+      "use": "Address match, placement at tax lot point, 41 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vno.com/office/property/90-park-avenue/3311681/landing",
+      "terms": "reference-only",
+      "use": "West side of Park between 39th and 40th, tower above paired wings, reflective blue-grey bays, dark spandrels and screened crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vno.com/street-retail/property/90-park-avenue/3311682/landing",
+      "terms": "reference-only",
+      "use": "Recessed glazed lobby, dark uprights and bright soffit edge."
+    }
+  ]
+}

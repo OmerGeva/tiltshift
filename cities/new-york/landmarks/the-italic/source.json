@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/the-italic",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of The Italic at 26-32 Jackson Avenue. NYC footprint rounded to a 30.5 m square at 25.35 degrees. The 510 ft roof is interpreted as the 155.45 m plant deck. PLUTO counts 49 floors including the lobby and mechanical band. Estimated screen peak near 160.3 m based on reported overall height. Floor spacing, band level, curtain wall divisions, entrances, roof setbacks, equipment and lights are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4620885, DOITT 1301361, tile 3/8_1/53",
+      "use": "Center, plan dimensions, block rotation, replacement mask and 510 ft roof",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "26v3 Queens BBL 4002670021",
+      "use": "26-32 Jackson Avenue address match and 49 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://boldanditalic.com/italic/",
+      "use": "Completed exterior photograph and rendering, blue glazing, vertical accents, recessed belt and offset screened crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2025/03/the-italic-completes-construction-at-26-32-jackson-avenue-in-long-island-city-queens.html",
+      "use": "Identity and reported 526 ft overall height. Used PLUTO floor count where reporting differs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://qns.com/wp-content/uploads/2025/09/image006-1.jpg?quality=51",
+      "use": "Construction view for flush glass corners and transom pattern."
+    }
+  ]
+}

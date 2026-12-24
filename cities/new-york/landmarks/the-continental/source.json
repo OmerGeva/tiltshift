@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/the-continental",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of The Continental at Sixth Avenue and West 32nd Street. NYC Open Data footprint and lot checked against tile 3/0_2 command 97. Simplified CityGML roof outlines and setbacks in the street grid, using the 170.3 m screen in preference to the footprint's 172.8 m roof attribute. Estimated facade modules, floor spacing, parapets, entry, mechanical equipment, terrace planting, materials and occupied rooms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1088533, DOITT 1110254",
+      "use": "L-shaped outline, rotation, origin and 567 ft roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008077502",
+      "use": "Cross-check lot identity, West 31st Street extension and year with adjacent lots",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1110254, full-detail tile 3/0_2 building 97",
+      "use": "Survey roof polygons, heights of podium and staggered shafts, mechanical recesses and replacement point",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/the-continental-885-sixth-avenue/39781",
+      "use": "Address, 48-story glass apartment tower, terraces and amenity use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://streeteasy.com/building/the-continental",
+      "use": "Exterior illustration for reflective stepped glass, bright crown and striped dark retail base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://thumbs.cityrealty.com/assets/smart/x424/webp/2/2c/2ce2dc8b575c2989b2c958a440c69945ecacbbff/the-continental-885-sixth-avenue-03.jpg",
+      "use": "Terrace planting and warm privacy screens."
+    }
+  ]
+}

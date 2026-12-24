@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/architects-designers-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 150 East 58th Street. NYC DCP lot anchor and storeys, OTI footprint and roof tiers aligned to the current street edge. CityGML gives a 144.7 m main deck and 159.4 m screen versus a single footprint roof height of 153.2 m. Simplified service wing and equipment. Bay depths, side and rear fenestration, entrance proportions, finishes and occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036915, DOITT 816018, base BBL 1013120041",
+      "use": "Street bearing, perimeter, placement, replacement mask and roof height cross-check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013120041, 150 EAST 58 STREET",
+      "use": "Address, lot anchor and 39 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 816018, new-york 3/4_4/95",
+      "use": "CityGML roof tiers, tower dimensions and rooftop equipment outlines from the packed survey",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.vno.com/office/property/150-east-58th-street/3311669/landing",
+      "use": "Vornado exterior and upward entrance photographs for five main bays, pale projecting piers, dark glazing, flanking wings and brass portal."
+    }
+  ]
+}

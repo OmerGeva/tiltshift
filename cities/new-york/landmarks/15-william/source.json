@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/15-william",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 15 William Street. NYC OTI footprint and simplified CityGML roof tiers locate the bent tower, terraces, rear court and 161.6 m mechanical top. Footprint height is 161 m. Story spacing follows the 44 PLUTO floors, counting two base levels and a recessed top. Glazing, yellow brick pattern, entrance, lighting and roof equipment are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1087954, DOITT 1105834",
+      "use": "Street outline, 528.05 ft roof height and tax lot match",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1105834, tile 3/-3_-8 building 59",
+      "use": "Centroid mask and twelve roof faces in the city pack for tower and podium massing",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000257501",
+      "use": "Manhattan address, ZIP and 44-floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sapir.com/15-william-street",
+      "use": "Aerial and street photographs for the yellow parapet, mechanical screen, tank, base and increasing yellow accents toward the roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://elginbutler.com/projects/william-beaver-house/",
+      "use": "Glazed masonry colors, three-part windows, shifting piers and inset top floor.",
+      "terms": "reference-only"
+    }
+  ]
+}

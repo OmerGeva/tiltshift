@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/48-wall-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original limestone bank model using NYC Open Data. Simplified the stepped plan and court from the footprint and survey roof faces at approximately 60, 81, 100, 103, 110, 118, 125, 132, 142 and 151.7 m. Floor spacing, stonework, sash, lighting and lantern profiles are estimates. A geometric finial replaces the eagle.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 740191, BIN 1001005, base BBL 1000400014",
+      "use": "NYC OTI footprint for location, Wall and William Street edges, rear jogs and replacement mask. Roof field 495.58 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000400014",
+      "use": "NYC DCP lot address 48 WALL STREET, 32 floors and frontage cross-check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 740191, tile 3/-3_-8, building 73, 26 faces",
+      "use": "NYC OTI CityGML roof levels, setback depths, court and lantern placement from the compiler survey.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2025.pdf",
+      "terms": "reference-only",
+      "use": "LPC designation LP-2025, pages 5–7 and photos 11 and 17–19. Check lot identity, facade bay counts, arches, east party wall, projecting floor, stepped tower and gabled lantern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_NR_Wall_Street.pdf#page=80",
+      "terms": "reference-only",
+      "use": "Check limestone finish, banking hall arches and crown description."
+    }
+  ]
+}

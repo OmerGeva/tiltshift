@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/299-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original Park Avenue office tower. NYC footprint centered on opposite corners and regularized to 44.4 by 47.6 m. Use the matched 174.9 m roof plane over the 174.6 m footprint height. Simplified rectangular plant well and penthouse. Lobby depth, structural bays, finishes, floor spacing, plant equipment, planters and room lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "NYC OTI DOITT 618759, BIN 1036223, base_bbl 1013030001",
+      "use": "Footprint corners, center, angle, replacement mask and 572.79 ft roof height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "NYC DCP BBL 1013030001, 299 PARK AVENUE, Manhattan",
+      "use": "Single building identity and 42 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "NYC OTI DOITT 618759, matched faces in new-york/3/3_3/6",
+      "use": "Roof rim at 174.9 m, recessed south plant area and raised north housing at 181.6 m.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisherbrothers.com/portfolio/299-park-ave/",
+      "use": "Confirm Park Avenue frontage between 48th and 49th, six dark framed bays, finer pale mullions, glazed lobby and planted edges in frontal and oblique photos."
+    }
+  ]
+}
