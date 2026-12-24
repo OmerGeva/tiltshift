@@ -78,8 +78,9 @@ export async function createMap({onFirstView,terrainWindows,...options}:InstantO
   let map:Map|undefined;
   try {
     check();
-    if(!late)await preview?.complete;
-    const {createMap}=await library();
+    // The preview is interactive now. Load the host while the remaining
+    // buildings arrive, and let the preview finish before building the host.
+    const [{createMap}]=await Promise.all([library(),late?undefined:preview?.complete]);
     await preview?.quiet();
     const current=preview&&{...preview.display,...pose(preview.controls.getView())};
     map=await createMap({...options,catalog,...current},preview);
