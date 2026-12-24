@@ -48,7 +48,9 @@ async function visit(){
       scripts.length=0
       const profile=await ({chromium,webkit})[family].launchPersistentContext('',{
         viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,
-        ...(family==='chromium'?{channel:process.env.CHANNEL,args:['--enable-gpu','--ignore-gpu-blocklist']}:{})
+        // Exercise a restored page as well as engines that reload on Back.
+        ...(family==='chromium'?{channel:process.env.CHANNEL,ignoreDefaultArgs:['--disable-back-forward-cache'],
+          args:['--enable-gpu','--ignore-gpu-blocklist']}:{})
       })
       try{
         const page=await profile.newPage()
@@ -74,6 +76,18 @@ async function visit(){
           assert.equal(count('city.json'),0)
           assert.deepEqual(scripts.sort(),['/instant/chunk.js','/instant/instant.js'])
           assert.ok(!urls.some(url=>url.endsWith('/catalog.json')))
+          // A cached page gets pageshow instead of a second load event.
+          // It must still fetch new landmarks after pausing for navigation.
+          await page.goBack({waitUntil:'commit'})
+          await page.waitForFunction(home=>location.href===home&&
+            document.querySelector('#hero-map canvas[role=application]')&&
+            !document.documentElement.classList.contains('wait')&&
+            getComputedStyle(document.querySelector('#stage')).transform==='none',origin+'/')
+          await page.locator('#next').tap()
+          await page.waitForFunction(()=>document.querySelector('#place').textContent.includes('Chrysler')&&
+            performance.getEntriesByType('resource').some(r=>/chrysler.*\.bkm/.test(r.name)&&r.responseEnd>0))
+          await page.locator('#theme').tap()
+          await page.waitForFunction(()=>document.documentElement.classList.contains('night'))
         }else{
           // A listener registered after the page can still cancel the trip.
           // Confirm that the opening scene then finishes loading as usual.
