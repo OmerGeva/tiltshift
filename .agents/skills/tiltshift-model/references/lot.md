@@ -9,9 +9,21 @@ A building outside the city packs brings only its own lot. Everything around it 
 
 So the model holds **no street and no OpenStreetMap data**. Do not look up the building in OpenStreetMap, trace it, or record its ID. The map changes, and its data cannot go into a model. State the site facts from permitted sources, then let the check compare them with today's map.
 
+## One PR for a standalone landmark
+
+Choose a unique lot ID, such as `tokyo-tower`, so another building in the same city can use its own project. Use the actual city name for display. Search both city packs and existing lots first. Paths under `examples/` belong to `integration`. Start with `npm run work -- start integration LOT --install` or use a separate Git worktree on `ts/integration/LOT` if that area is busy.
+
+Set these variables in the new checkout before `new`, `cite`, checks and PR creation. Replace LOT with the same slug throughout.
+
+```sh
+export TILTSHIFT_PROJECT=examples/LOT TILTSHIFT_OUT="$PWD/.cache/LOT-tiles"
+```
+
+Create `cities/LOT/city.json` and `cities/LOT/source.json` under that project. For a [Wikidata position](../../../../docs/sources.md#wikidata-positions), put the pinned dataset in that local register and use the verified longitude and latitude as origin and center. Run `npm run model -- new LOT MODEL "Display name" LONGITUDE LATITUDE`, then cite each input. Include both JSON files and the model folder in the same PR. Keep downloaded files and generated tiles out of Git.
+
 ## In the recipe
 
-Copy the layout of `examples/somerset`: a project folder with `cities/ID/city.json`, `cities/ID/source.json` and one model. Add to `PLACE`:
+Copy the layout of `examples/somerset`: a project folder with `cities/LOT/city.json`, `cities/LOT/source.json` and one model. Add to `PLACE`:
 
 ```python
     replace=[[-7.4, -8.8, 7.55, 3.62]],
@@ -36,9 +48,9 @@ Lots near each other show together, up to 32 in a view. Keep each `ground` to it
 
 ```sh
 (
-  export TILTSHIFT_PROJECT=examples/ID TILTSHIFT_OUT="$PWD/.cache/ID-tiles"
-  .venv/bin/python compiler/lot.py ID &&
-    npm run model -- shots ID MODEL
+  export TILTSHIFT_PROJECT=examples/LOT TILTSHIFT_OUT="$PWD/.cache/LOT-tiles"
+  .venv/bin/python compiler/lot.py LOT &&
+    npm run model -- shots LOT MODEL
 )
 ```
 
