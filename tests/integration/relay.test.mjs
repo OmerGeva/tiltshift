@@ -28,3 +28,14 @@ test('visit counts go on to PostHog with the visitor address and without cookies
   globalThis.fetch=async()=>{throw Error('down')}
   assert.equal((await ask('/hello/e/')).status,502)
 })
+
+test('visitors are asked in Europe and wherever the country is unknown',async()=>{
+  const ask=async cf=>{
+    const answer=await worker.fetch(Object.assign(new Request('https://t/hello/region'),{cf}),{})
+    assert.equal(answer.headers.get('cache-control'),'no-store')
+    return (await answer.json()).ask
+  }
+  for(const cf of [{country:'DE',isEUCountry:'1'},{country:'GB'},{country:'NO'},{country:'CH'},{country:'RE'},{country:'T1'},{},undefined])
+    assert.equal(await ask(cf),true,JSON.stringify(cf))
+  for(const country of ['US','CA','IN','BR'])assert.equal(await ask({country}),false,country)
+})

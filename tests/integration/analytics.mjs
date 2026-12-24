@@ -16,10 +16,11 @@ assert.equal(await analytics(out,{token:''}),0)
 assert.ok(await analytics(out,{token:'phc_test'})>4)
 const site=server({site:out}),live='http://tiltshiftmaps.com'
 // Read events from the socket. Playwright cannot see what a closing page sends.
-let events=[]
+let events=[],ask=false
 const wrong=[]
 const front=http.createServer((req,res)=>{
   if(!req.url.startsWith('/hello/'))return void site.emit('request',req,res)
+  if(req.url==='/hello/region'){res.setHeader('content-type','application/json');return void res.end(JSON.stringify({ask}))}
   const parts=[]
   req.on('data',part=>parts.push(part)).on('end',()=>{
     let body=Buffer.concat(parts)
@@ -42,7 +43,7 @@ const browser=await chromium.launch({channel:process.env.CHANNEL,args:['--user-a
   '--host-resolver-rules=MAP tiltshiftmaps.com:80 127.0.0.1:'+port,'--unsafely-treat-insecure-origin-as-secure='+live,
   ...process.platform==='darwin'?['--use-angle=metal']:[]]})
 
-async function visit(path,use,home=live){
+async function visit(path,use,home=live,leaves=home===live){
   const context=await browser.newContext()
   events=[]
   await context.addInitScript(()=>{
@@ -64,7 +65,7 @@ async function visit(path,use,home=live){
     await use(page,sent)
     // Leave, so that the last events go out too.
     await page.goto('about:blank')
-    if(home===live)await sent('$pageleave')
+    if(leaves)await sent('$pageleave')
     return events
   }finally{await context.close()}
 }
@@ -96,8 +97,49 @@ try{
     assert.doesNotMatch(JSON.stringify(events),/view=|view%3D|73\.975|40\.751/,'No event has the camera position')
   })
   await visit('/',async page=>{await page.waitForTimeout(4000)},local).then(events=>assert.deepEqual(events,[],'Another host sends nothing'))
+  // Europe. Nothing happens before a yes, and a later no ends it.
+  ask=true
+  const traces=page=>page.evaluate(()=>[document.cookie,...Object.keys(localStorage),...Object.keys(sessionStorage)].filter(t=>/ph_/.test(t)))
+  await visit('/',async(page,sent)=>{
+    const no=page.locator('#cookie-question #no'),yes=page.locator('#cookie-question #yes')
+    await no.waitFor()
+    await page.click('#theme')
+    await page.waitForTimeout(3500)
+    assert.deepEqual([events,await traces(page)],[[],[]],'Nothing before an answer')
+    await no.click()
+    await page.reload()
+    const settings=page.getByText('Cookie settings')
+    await settings.waitFor()
+    await page.waitForTimeout(3500)
+    assert.equal(await no.count(),0,'A no is remembered')
+    assert.deepEqual([events,await traces(page)],[[],[]],'Nothing after a no')
+    await settings.click()
+    await yes.click()
+    await sent('$pageview')
+    assert.notDeepEqual(await traces(page),[])
+    await page.reload()
+    await settings.waitFor()
+    assert.equal(await yes.count(),0,'A yes is remembered')
+    await settings.click()
+    await Promise.all([page.waitForEvent('load'),no.click()])
+    await settings.waitFor()
+    await page.waitForTimeout(500)
+    events=[]
+    await page.click('#theme')
+    await page.waitForTimeout(3500)
+    assert.deepEqual([events,await traces(page)],[[],[]],'Nothing after a change of mind')
+  },live,false)
+  for(const path of ['/map?city=new-york&place=chrysler','/navigation.html'])await visit(path,async page=>{
+    await page.setViewportSize({width:390,height:780})
+    await page.locator('#cookie-question #no').waitFor()
+    await page.waitForFunction(()=>document.querySelector('body>nav').getBoundingClientRect().height)
+    await page.waitForTimeout(500)
+    const gap=await page.evaluate(()=>document.querySelector('body>nav').getBoundingClientRect().top-
+      document.querySelector('#cookie-question').getBoundingClientRect().bottom)
+    assert.ok(gap>=8&&gap<40,path+' keeps its bar clear, gap '+gap)
+  },live,false)
   assert.deepEqual(wrong,[],'Only events are sent, and only to our own address')
-  console.log('visits, clicks, places, map result, private addresses and other hosts')
+  console.log('visits, clicks, places, map result, private addresses, other hosts and consent')
 }finally{
   await browser.close()
   front.close()

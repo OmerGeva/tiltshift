@@ -4,6 +4,7 @@
 import posthog from 'posthog-js/dist/module.slim.no-external'
 import {AnalyticsExtensions} from 'posthog-js/dist/extension-bundles'
 import {clean} from './scrub.js'
+import {consent} from './consent.js'
 
 const slug=/^[a-z0-9-]{1,80}$/
 const $=id=>document.getElementById(id)
@@ -56,4 +57,4 @@ function watchMap(){
   settled()
 }
 // A local copy of the site must not add to the numbers.
-if(/^(www\.)?tiltshiftmaps\.com$/.test(location.hostname))start()
+if(/^(www\.)?tiltshiftmaps\.com$/.test(location.hostname))consent(start,()=>posthog.opt_out_capturing())

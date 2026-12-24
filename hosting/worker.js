@@ -9,6 +9,9 @@ const types={js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=u
   css:'text/css; charset=utf-8',json:'application/json'}
 
 const relay='/hello/',largest=1024*1024
+// Ask for consent in the EU, which Cloudflare marks, the rest of the EEA, the
+// UK, Switzerland, and EU regions with a country code of their own.
+const asks=new Set(['IS','LI','NO','GB','CH','AX','GP','GF','MQ','RE','YT','MF'])
 
 export default {
   async fetch(request,env){
@@ -19,6 +22,12 @@ export default {
 /** Send events on from our own address. Only events, and never our cookies. */
 async function forward(request){
   const url=new URL(request.url),path=url.pathname.slice(relay.length-1)
+  if(path==='/region'){
+    const {country,isEUCountry}=request.cf??{}
+    // Also ask when the country is unknown. T1 is Tor.
+    const ask=!country||['XX','T1'].includes(country)||isEUCountry==='1'||asks.has(country)
+    return Response.json({ask},{headers:{'cache-control':'no-store'}})
+  }
   if(!/^\/(e|i\/v0\/e)\/?$/.test(path))return new Response('Not found',{status:404})
   if(request.method!=='POST')return new Response('Use POST',{status:405,headers:{allow:'POST'}})
   if(Number(request.headers.get('content-length'))>largest)return new Response('Too large',{status:413})
