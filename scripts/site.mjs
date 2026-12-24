@@ -18,23 +18,49 @@ export function address(text,list,base,id){
   return text.replace(/(?<!<s>)(["'`])\/tiles\/([\w./-]*)/g,(_,quote,path)=>
     quote+base+(list.files[path]?placed(list,path):id+'/'+path))
 }
+// A named city needs the catalog and its manifest together. The catalog's
+// places are a projection of the landmarks in menu order. Keep that order
+// explicitly and let Brotli see just one copy of the names and coordinates.
+// Only make the fast path when it reproduces the actual catalog exactly.
+export function openingPair(catalog,city){
+  const region=catalog.cities.find(r=>r.id===city.id)
+  if(!region?.places.length)return
+  const fields=Object.keys(region.places[0])
+  const byId=new Map(city.landmarks.map((model,i)=>[model.id,i]))
+  const indices=region.places.map(place=>byId.get(place.id))
+  if(indices.includes(undefined))return
+  const check=indices.map(i=>Object.fromEntries(fields.map(key=>[key,city.landmarks[i][key]])))
+  if(JSON.stringify(check)!==JSON.stringify(region.places))return
+  const cities=catalog.cities.map(r=>r===region?{...r,places:indices}:r)
+  return {catalog:{...catalog,cities},city,fields}
+}
+
 /** A first visit has no connection to the tile host yet. Copy what the map
  * opens with next to the page, and say which address each copy stands for.
  * Of the opening tiles that is the landmark and its block. The map can ask for
  * the others again, and only finds them in the cache at their own address. */
 export async function nearby(out,found){
-  const {pin,base}=found,near={}
-  const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const {pin,base}=found,near={},pairs={}
+  const catalog=JSON.parse(await readFile('tiles/catalog.json','utf8'))
+  const {cities}=catalog
+  const copy=async(data,extension)=>{
+    const file='/start/'+hash('sha256',data).slice(0,20)+extension
+    await writeFile(out+file,data)
+    return file
+  }
   const first=JSON.parse(await readFile('dist/start/first.json','utf8'))
   const names=['catalog.json',...cities.map(c=>c.id+'/city.json'),
     ...Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace(/^\/tiles\//,'')))]
   for(const name of names){
     const data=served(found,name,await readFile('tiles/'+name))
-    const file='/start/'+hash('sha256',data).slice(0,20)+extname(name)
-    await writeFile(out+file,data)
-    near[base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))]=file
+    const url=base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))
+    near[url]=await copy(data,extname(name))
+    if(name.endsWith('/city.json')){
+      const pair=openingPair(catalog,JSON.parse(data))
+      if(pair)pairs[pair.city.id]=await copy(JSON.stringify(pair),'.json')
+    }
   }
-  return {host:base+pin.id+'/catalog.json',files:near}
+  return {host:base+pin.id+'/catalog.json',files:near,pairs}
 }
 export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
