@@ -167,7 +167,7 @@ To keep your own labels above the city, pass their first layer ID as the second 
 
 ### Place a standalone lot on terrain
 
-On a WebGL 2 map with a MapLibre `raster-dem` source, a [standalone lot](../../.agents/skills/tiltshift-model/references/lot.md) takes its elevation from the model's anchor. Panning uphill changes the camera's elevation while the building stays put. The SDK follows the host's terrain exaggeration and updates when higher resolution tiles arrive.
+On a WebGL 2 map with a MapLibre `raster-dem` source, a [standalone lot](../../.agents/skills/tiltshift-model/references/lot.md) takes its elevation from the model's anchor. Panning uphill changes the camera's elevation while the building stays put. The SDK follows the host's terrain exaggeration and updates when higher resolution tiles arrive. Lots near each other share a scene, and each stands at its own elevation.
 
 ```js
 import { createMap, lotRegion } from '@tiltshift-maps/sdk'

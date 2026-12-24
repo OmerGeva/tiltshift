@@ -1,5 +1,6 @@
 import type {Camera} from '../camera';
 import type {Geometry} from '../mesh';
+import type {Site} from '../neighbors';
 import type {PageMask} from '../tiles/pages';
 import type {Pose,Scene} from './pointer/pose';
 import type {MotionKey,Quality,Sun,Vec3} from '../types';
@@ -56,6 +57,8 @@ export interface Engine {
 export type HostDepth=[number,number];
 /** Blends the city image over the host's map. */
 export interface Compositor {
+  /** The lots in the scene. A city pack has none. */
+  place(sites:Site[]):void;
   target(w:number,h:number):Output;
   ripple(canvas:HTMLCanvasElement,seconds:number,dx:number,dy:number,night:number):void;
   draw(camera:Camera,opacity:number,ink?:unknown,depth?:unknown,host?:HostDepth):void;

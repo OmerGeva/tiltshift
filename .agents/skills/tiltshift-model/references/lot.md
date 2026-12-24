@@ -23,12 +23,14 @@ Copy the layout of `examples/somerset`: a project folder with `cities/ID/city.js
 
 All points are metres in the model's own frame, with the street on the negative Y side.
 
-- `replace` is the building's outline at ground level. It is required.
+- `replace` is the building's outline at ground level. It is required. The live map finds the building under it and leaves out only that one, so no OpenStreetMap ID is needed.
 - `ground` is the lot: a west, south, east, north rectangle, or a list of points. Stop at the lot line, short of the road. Its outer third, up to 12 metres, fades into the map.
 - `surface="plaza"` suits a city building that stands on the pavement. Keep `ground` about a metre wider than the building and leave `driveway` out.
 - `driveway.path` runs down the middle, from the garage to the lot line. `width` and `color` match the paving that the model draws. A front path works too.
 
 In the model, keep paving flat, under 15 cm high. Leave out the public sidewalk, the street and neighboring houses. The site is flat: a steep one needs separate work.
+
+Lots near each other show together, up to 32 in a view. Keep each `ground` to its own lot, so neighbors don't overlap.
 
 ## Check it on the live map
 
