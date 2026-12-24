@@ -1,6 +1,6 @@
 import {Camera,clamp,mix} from './camera';
 import type {Batch} from './gl/scene';
-import type {Landmark,Point} from './types';
+import type {Landmark,Point,Vec3} from './types';
 import {groundAt} from './terrain';
 import {covered,hit} from './visibility';
 import {shownModels} from './tiles/spatial';
@@ -56,8 +56,56 @@ function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
   const z=roof?Math.max(anchorZ,base+m.height+groundAt(c.city.relief,ox,oy)-groundAt(c.city.relief,x,y)):anchorZ;
   const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
-  return {id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
+  const a:Caption={id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
     text:m.name,group:m.group,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
+  if(!roof||m.height<45)return a;
+  const field=batches.find(b=>b.landmark===m.id)?.field;
+  if(!field?.tip)return a;
+  a.roofModel=m;
+  const set=([u,v,h]:Vec3)=>{
+    a.x=u;a.y=v;a.z=h-groundAt(c.city.relief,u,v);
+    return c.project(u,v,a.z);
+  };
+  const [tx,ty]=set(field.tip);
+  if(tx>=0&&tx<=c.width&&ty>=48&&ty<c.height-6&&
+     (c.eye[2]>=field.top||hit(field,c.eye,field.tip,1)>=.9999)&&!blocked(c,batches,a))return a;
+  // Only use exposed horizontal roof patches. Include the tower itself in
+  // the ray test so a rear setback cannot show through its own facade.
+  const obstruction={index:-1};
+  for(const shelf of field.shelves??[]){
+    if(shelf[0][2]<field.top-m.height*.47)break;
+    const rim:Vec3[]=[];
+    for(const points of [shelf,rim])for(const point of points){
+      const [sx,sy]=set(point);
+      if(!(sx>10&&sx<c.width-10&&sy>=50&&sy<c.height-6))continue;
+      if(hit(field,c.eye,point,.6,undefined,obstruction)<.99999){
+        // A recessed deck can be hidden by its glass crown. Only accept
+        // the actual lip bordering that deck, never a random wall height.
+        if(points===shelf){
+          const {index:i}=obstruction,{width:w,step,values}=field;
+          const h=values[i]/10;
+          if(h>point[2]+2&&h<point[2]+50&&h<field.top-5){
+            const u=i%w,v=Math.floor(i/w);
+            const r=Math.ceil(2.5/step);
+            let deck=false,outside=false;
+            for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+              if(u+dx<0||u+dx>=w||v+dy<0||v+dy>=field.height)continue;
+              const z=values[i+dx+dy*w]/10;
+              if(Math.abs(z-point[2])<1)deck=true;
+              if(z<point[2]-4)outside=true;
+            }
+            if(deck&&outside)rim.push([field.x+(u+.5)*step,field.y+(v+.5)*step,h]);
+          }
+        }
+        continue;
+      }
+      if(blocked(c,batches,a))continue;
+      a.leader=(sx<c.width*.25?1:sx>c.width*.75?-1:sx<tx?-1:1)*29;
+      return a;
+    }
+  }
+  a.z=NaN;
+  return a;
 }
 
 export class Labels {
@@ -162,7 +210,8 @@ export class Labels {
   }
   private candidate(c:Camera,a:Caption,list:Placement[],alternate=false) {
     const road=a.role===0,park=a.role===1,district=a.role===2;
-    const [x,screenY]=c.project(a.x,a.y,a.z??.24);
+    const [pinX,screenY]=c.project(a.x,a.y,a.z??.24);
+    const x=pinX+(a.leader??0);
     if(!Number.isFinite(x)||x<0||screenY<0||x>c.width||screenY>c.height+25)return;
     if(a.guide){
       const {text,width,inkWidth}=this.measure(a),key=keyFor(a);
@@ -246,6 +295,7 @@ export class Labels {
       this.candidate(c,a,candidates);
     }
     for(const m of shownModels(c)){
+      if(!(++n&15)&&performance.now()>this.slice)yield;
       if(this.route&&!this.preferred.has(m.id)&&m.id!==this.options.destination)continue;
       if(m.group==='detail'&&m.id!==this.options.destination&&!this.preferred.has(m.id))continue;
       const a=caption(c,m,batches);
@@ -338,7 +388,8 @@ export class Labels {
       // There are only a few stops. A tower can cross one between searches.
       if(anchor.stop&&blocked(c,batches,anchor))continue;
       const i=used.length;
-      this.candidate(c,anchor.moving?caption(c,anchor.moving,batches):anchor,used);
+      const model=anchor.moving??anchor.roofModel;
+      this.candidate(c,model?caption(c,model,batches):anchor,used);
       // The search can be several frames old. Test the actual screen boxes
       // again, in priority order, rather than painting an old arrangement.
       if(used.length>i)for(let j=0;j<i;j++){
@@ -396,6 +447,7 @@ export class Labels {
     for(const [key,p] of this.active){
       if(next.has(key)||p.alpha<=step)continue;
       const a=p.anchor;
+      if(a.roofModel)continue;
       const [x,y]=c.project(a.x,a.y,a.z??.24);
       if(!Number.isFinite(x)||x<0||x>c.width||y<0||y>c.height)continue;
       p.x=x;p.y=y-(a.id||a.destination||a.stop?31:0);
@@ -477,10 +529,11 @@ export class Labels {
     }
     if(p.anchor.id||p.anchor.destination||p.anchor.stop) {
       const k=study(),ink=dark?'#effaff':'#112737',halo=dark?'#101e37':'#fff',blue=dark?'#6eeaff':'#0064c9';
-      ctx.save();ctx.translate(0,31);ctx.lineCap='round';ctx.lineJoin='round';
-      ctx.beginPath();ctx.moveTo(0,-19);ctx.lineTo(0,-4);
+      const dx=p.anchor.leader??0;
+      ctx.save();ctx.translate(-dx,31);ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(dx,-19);ctx.lineTo(0,0);
       if(k==='Vector'){ctx.moveTo(-4,0);ctx.lineTo(0,-4);ctx.lineTo(4,0);ctx.lineTo(0,4);ctx.closePath()}
-      if(k==='Signal'){ctx.moveTo(-7,-19);ctx.lineTo(7,-19)}
+      if(k==='Signal'){ctx.moveTo(dx-7,-19);ctx.lineTo(dx+7,-19)}
       ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.stroke();ctx.strokeStyle=k==='Signal'?blue:ink;ctx.lineWidth=1.25;ctx.stroke();
       ctx.fillStyle=blue;
       if(k==='Vector')ctx.fill();

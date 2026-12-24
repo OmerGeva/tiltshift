@@ -1,3 +1,4 @@
+import {findRoofs} from "./labels/roofs";
 import {narrow} from './tiles/clusters';
 import {shareCorners,shift,type Geometry} from './mesh';
 import { decodeModel, decodeTile, decodeOverview } from './decode';
@@ -50,7 +51,7 @@ async function decode(job:Work) {
       const ground=level([{x:0,y:0,level:site.level}]);
       const mesh=position?decodeModel(raw,position,ground):decodeTile(raw,undefined,ground);
       narrow(mesh);
-      if(position)shareCorners(mesh);else shift(mesh,site.at!);
+      if(position){shareCorners(mesh);findRoofs(mesh);}else shift(mesh,site.at!);
       send(id,mesh);
       return;
     }
@@ -65,7 +66,7 @@ async function decode(job:Work) {
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);
     }
-    if(position&&!overview)shareCorners(mesh);
+    if(position&&!overview){shareCorners(mesh);findRoofs(mesh);}
     send(id,mesh);
   } catch (error) {
     if(error===outside){

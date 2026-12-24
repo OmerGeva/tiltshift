@@ -27,6 +27,7 @@ export interface LabelOptions {
 }
 
 export interface Caption extends Label,Partial<Guidance> {
+  roofModel?:Landmark; leader?:number;
   z?:number;
   id?:string;
   group?:string;
