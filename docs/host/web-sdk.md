@@ -165,6 +165,28 @@ The control shows the credit that the city data requires. Create the map with `a
 
 To keep your own labels above the city, pass their first layer ID as the second argument to `addLayer`. For an app that replaces the entire style, add the city again and recreate your handles after the new style loads. To remove only the city, call `map.removeLayer(city.id)`.
 
+### Place a standalone lot on terrain
+
+On a WebGL 2 map with a MapLibre `raster-dem` source, a [standalone lot](../../.agents/skills/tiltshift-model/references/lot.md) takes its elevation from the model's anchor. Panning uphill changes the camera's elevation while the building stays put. The SDK follows the host's terrain exaggeration and updates when higher resolution tiles arrive.
+
+```js
+import { createMap, lotRegion } from '@tiltshift-maps/sdk'
+
+const lot = await fetch('/lot.json').then(r => r.json())
+const map = await createMap({
+  container: 'map', renderer: 'webgl2', centerClampedToGround: true,
+  catalog: { version: 1, cities: [lotRegion(lot, '/tiles/')] },
+  center: lot.place.center, zoom: lot.place.zoom, pitch: lot.place.pitch
+})
+map.addSource('ground', {
+  type: 'raster-dem', encoding: 'mapbox', tileSize: 512,
+  tiles: [location.origin + '/dem/{z}/{x}/{y}.png']
+})
+map.setTerrain({ source: 'ground' })
+```
+
+Supply your own elevation tiles and match the source settings to their format. The building and its paving stay rigid. On a steep site, model the foundation to meet the slope. City packs keep their own relief.
+
 ## Pick and highlight buildings
 
 Use a catalog ID for a named landmark. For any detailed building, pass the object from `buildingAt`.

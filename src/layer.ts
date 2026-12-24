@@ -51,13 +51,20 @@ export interface PositionBinding {
 type GL=WebGL2RenderingContext;
 type Loaded=Awaited<ReturnType<typeof loadRegion>>;
 
-function camera(map:Host,city:Loaded['city'],view:View) {
+// A standalone lot has one rigid model. MapLibre measures elevation from
+// sea level, while the lot's geometry starts at its surveyed anchor.
+function lotGround(map:Host,region:Region|undefined,ll:LngLat) {
+  if(region?.replace?.length&&!region.terrain&&map.getTerrain())return map.queryTerrainElevation(ll)??undefined;
+}
+
+function camera(map:Host,city:Loaded['city'],view:View,datum?:number) {
+  if(datum)view={...view,altitude:view.altitude-datum};
   const canvas=map.getCanvas();
   const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
   const {left=0,right=0,top=0,bottom=0}=map.getPadding();
   return new Camera(city,view,width,height,undefined,undefined,{
     focal:height*.5/Math.tan(map.getVerticalFieldOfView()*rad*.5),
-    offset:[(left-right)/2,(top-bottom)/2],scale:mercator(city,view.center[1])
+    offset:[(left-right)/2,(top-bottom)/2],scale:mercator(city,view.center[1]),datum
   });
 }
 
@@ -194,6 +201,10 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.water?.stop();
     this.changed=true;this.invalidate();
   };
+  // A DEM can arrive or refine while the camera is stationary.
+  private terrainData=(e:{sourceId:string})=>{
+    if(this.region?.replace&&e.sourceId===this.map?.getTerrain()?.source)this.move();
+  };
   private finish=()=>{this.destination=undefined;this.move();};
   private retry=()=>{
     if(this.stream)this.stream.retry();
@@ -277,6 +288,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const canvas=map.getCanvas();
     canvas.after(this.overlay);
     map.on('move',this.move);map.on('resize',this.move);map.on('moveend',this.finish);
+    map.on('terrain',this.move);map.on('sourcedata',this.terrainData);
     window.addEventListener('online',this.retry);
     this.ground?.restore();
     if(this.draped||this.ground)this.orderGround();
@@ -291,6 +303,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.water?.detach();
     map.off('styledata',this.refreshWater);
     map.off('move',this.move);map.off('resize',this.move);map.off('moveend',this.finish);
+    map.off('terrain',this.move);map.off('sourcedata',this.terrainData);
     window.removeEventListener('online',this.retry);
     this.map=undefined;
     this.pointer?.model?.destroy();
@@ -360,7 +373,9 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       view.altitude+=h+groundAt(live.relief,x,y)-groundAt(live.relief,x+a,y+b);
     }
     const f=canvas.clientHeight*.5/Math.tan(this.host().getVerticalFieldOfView()*rad*.5);
-    return streetView(view,r!,f);
+    const target=streetView(view,r!,f);
+    target.altitude+=lotGround(this.host(),r,target.center)??0;
+    return target;
   }
   show(id:string,options:Animation&{city?:string}={}) {
     const map=this.host();
@@ -546,7 +561,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   /** Projection adjusted for local terrain and building height. */
   project(ll:LngLat,altitude=0):Point {
-    const c=this.camera;
+    const c=this.camera,datum=c?.framing?.datum;
+    if(datum!==undefined)altitude+=(this.host().queryTerrainElevation(ll)??datum)-datum;
     if(c)return c.project(...toLocal(c.city,ll),altitude);
     const {x,y}=this.host().project(ll);return [x,y];
   }
@@ -703,9 +719,11 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const s=this.stream!;
     if(this.changed||!this.camera||this.moving!==moving){
       this.changed=false;
-      this.camera=camera(map,s.city,this.getView());
+      const position=this.region?.replace&&s.city.landmarks[0]?.position;
+      const datum=position&&lotGround(map,this.region,toGeo(s.city,[position[0],position[1]]));
+      this.camera=camera(map,s.city,this.getView(),datum);
       this.camera.sunAltitude=this.options.sun?.[1]??51;
-      s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination):undefined);
+      s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination,datum):undefined);
     }
     const c=this.camera;
     const batches=this.visible=s.draw(this.streets.capture);
