@@ -15,8 +15,12 @@ export class MeshBatch implements Batch {
   readonly panes:number;
   readonly vertexCount:number;
   private compact:boolean;
+  private plainModel:boolean;
   colors?:GPUBuffer;
-  get shape():'compact'|'full'|'painted'{return this.colors?'painted':this.compact?'compact':'full';}
+  get shape():'compact'|'full'|'painted'|'model'|'paintedModel'{
+    if(this.plainModel)return this.colors?'paintedModel':'model';
+    return this.colors?'painted':this.compact?'compact':'full';
+  }
   /** A crosswalk leaves out the road between its stripes. */
   readonly holes:boolean;
   readonly format:GPUIndexFormat;
@@ -45,10 +49,12 @@ export class MeshBatch implements Batch {
     this.clusters=clusters;this.groundIndices=mesh.groundIndices;
     this.instances=instances;this.labels=mesh.labels;this.water=water;this.field=field;
     this.holes=!compact&&hasKind(vertices,CROSSWALK);
-    this.vertices=bufferOf(device,vertices,GPUBufferUsage.VERTEX);
+    const model=!compact&&field&&!field.spans&&!mesh.groundIndices?plainBuffer(device,vertices):undefined;
+    this.plainModel=!!model;
+    this.vertices=model??bufferOf(device,vertices,GPUBufferUsage.VERTEX);
     this.indices=bufferOf(device,indices,GPUBufferUsage.INDEX);
     this.crowd=crowds.upload(mesh);
-    this.bytes=indices.byteLength+vertices.byteLength+(clusters?.byteLength??0)+(water?.byteLength??0)+
+    this.bytes=indices.byteLength+this.vertices.size+(clusters?.byteLength??0)+(water?.byteLength??0)+
       (field?.values.byteLength??0)+(field?.owners?.byteLength??0)+(field?.spans?.byteLength??0)+
       (wires?.byteLength??0)+instances.reduce((n,a)=>n+a.byteLength,0);
     if(wires)this.wires={count:(wires.length-8)/11,
@@ -73,6 +79,22 @@ export class MeshBatch implements Batch {
     this.vertices.destroy();this.indices.destroy();this.crowd?.buffer.destroy();
     this.wires?.corners.destroy();this.wires?.spans.destroy();
   }
+}
+
+/** Most models have no UVs or dimensions. Where every bit of those lanes
+ * is zero, copy just position, normal and material into the mapped buffer. */
+function plainBuffer(device:GPUDevice,vertices:ArrayBuffer) {
+  const words=new Uint32Array(vertices);
+  if(!words.length)return;
+  for(let i=0;i<words.length;i+=8)if(words[i+5]|words[i+6]|words[i+7])return;
+  const buffer=device.createBuffer({size:words.length/8*20,usage:GPUBufferUsage.VERTEX,mappedAtCreation:true});
+  const dst=new Uint32Array(buffer.getMappedRange());
+  for(let i=0,j=0;i<words.length;i+=8,j+=5){
+    dst[j]=words[i];dst[j+1]=words[i+1];dst[j+2]=words[i+2];
+    dst[j+3]=words[i+3];dst[j+4]=words[i+4];
+  }
+  buffer.unmap();
+  return buffer;
 }
 
 function hasKind(vertices:ArrayBuffer,kind:number) {

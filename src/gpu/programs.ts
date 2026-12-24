@@ -88,6 +88,20 @@ fn place(slot:u32){
   position=a;properties=vec4f(b);
   return project();
 }
+fn plainModel(a:vec3f,n:vec4f,b:vec4u)->Varyings{
+  position=a;normal=n;properties=vec4f(b);uv=vec2f(0);metric=vec2f(0);
+  return project();
+}
+@vertex fn model(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,
+  @builtin(instance_index) slot:u32)->Varyings{
+  place(slot);
+  return plainModel(a,n,b);
+}
+@vertex fn paintedModel(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,
+  @location(7) ink:vec4f,@builtin(instance_index) slot:u32)->Varyings{
+  place(slot);tinted=true;accent=ink;
+  return plainModel(a,n,b);
+}
 @vertex fn full(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,@location(3) c:vec2f,@location(4) d:vec2u,
   @builtin(instance_index) slot:u32)->Varyings{
   place(slot);
@@ -185,15 +199,18 @@ struct Varyings{@builtin(position) clip:vec4f,@location(0) arc:vec2f,@location(1
 
 const compactLayout:GPUVertexBufferLayout={arrayStride:16,attributes:[
   {shaderLocation:0,offset:0,format:'float32x3'},{shaderLocation:2,offset:12,format:'uint8x4'}]};
-const fullLayout:GPUVertexBufferLayout={arrayStride:STRIDE,attributes:[
+const modelAttributes:GPUVertexAttribute[]=[
   {shaderLocation:0,offset:0,format:'float32x3'},{shaderLocation:1,offset:12,format:'snorm8x4'},
-  {shaderLocation:2,offset:16,format:'uint8x4'},{shaderLocation:3,offset:20,format:'float32x2'},
-  {shaderLocation:4,offset:28,format:'uint16x2'}]};
+  {shaderLocation:2,offset:16,format:'uint8x4'}];
+const modelLayout:GPUVertexBufferLayout={arrayStride:20,attributes:modelAttributes};
+const fullLayout:GPUVertexBufferLayout={arrayStride:STRIDE,attributes:[...modelAttributes,
+  {shaderLocation:3,offset:20,format:'float32x2'},{shaderLocation:4,offset:28,format:'uint16x2'}]};
 const instanceLayout:GPUVertexBufferLayout={arrayStride:INSTANCE,stepMode:'instance',attributes:[
   {shaderLocation:5,offset:0,format:'float32x4'},{shaderLocation:6,offset:16,format:'float32x3'}]};
 const colorLayout:GPUVertexBufferLayout={arrayStride:4,attributes:[
   {shaderLocation:7,offset:0,format:'unorm8x4'}]};
-const layouts={compact:[compactLayout],full:[fullLayout],painted:[fullLayout,colorLayout],object:[fullLayout,instanceLayout]};
+const layouts={compact:[compactLayout],full:[fullLayout],painted:[fullLayout,colorLayout],
+  model:[modelLayout],paintedModel:[modelLayout,colorLayout],object:[fullLayout,instanceLayout]};
 
 /** The vertex format of a mesh, and the reasons it may discard a fragment. */
 export interface Kind {
@@ -339,14 +356,14 @@ export class Programs {
       const q={...p,...look};
       list.push([paintKey(q),this.surface(q)]);later.push(p);
     };
-    for(const shape of ['compact','full','object'] as const)for(const paged of shape==='object'?[false]:[false,true]){
-      for(const holes of shape==='compact'?[false]:[false,true]){
+    for(const shape of ['compact','full','object','model'] as const)for(const paged of shape==='object'||shape==='model'?[false]:[false,true]){
+      for(const holes of shape==='compact'||shape==='model'?[false]:[false,true]){
         add({shape,paged,holes,samples});
       }
       list.push(['cast '+shape+paged,this.caster({shape,paged})]);
     }
     for(const p of [{shape:'object',holes:true,cull:'back',samples},{shape:'full',mode:'flat',samples},{shape:'compact',mode:'flat',paged:true,samples},
-      {shape:'full',mode:'pane',samples}] as const)add(p);
+      {shape:'full',mode:'pane',samples},{shape:'model',mode:'pane',samples}] as const)add(p);
     list.push(['present'+samples,this.full('present'+samples,presentCode(samples))]);
     await Promise.all(list.map(([key,descriptor])=>this.compile(key,descriptor)));
     // A change of theme or a reflection needs these. Nothing waits for them.
