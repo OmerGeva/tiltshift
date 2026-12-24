@@ -15,6 +15,7 @@ import {readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual,parseArgs} from 'node:util'
 import {accept,save} from './handoff.mjs'
 import {checkInstalled} from './installed.mjs'
+import {liveRelease,releaseNames} from './release-check.mjs'
 
 const {values:{'dry-run':dry=false,build:made,publish:take,pull}}=parseArgs({options:{
   'dry-run':{type:'boolean'},build:{type:'string'},publish:{type:'string'},pull:{type:'string'}}})
@@ -142,9 +143,7 @@ async function live(models){
   const code=await readFile('.cache/site/instant/chunk.js','utf8')
   for(let tries=1;;tries++){
     // A script comes through hosting/worker.js, unlike the pages.
-    const [map,script,...records]=await Promise.all([text('/map'),text('/instant/chunk.js'),...models.map(m=>text(`/home/license/records/${m.join('/')}.json`))])
-    const want=await Promise.all(models.map(m=>readFile(`.cache/site/home/license/records/${m.join('/')}.json`,'utf8')))
-    if(map.includes(id)&&script===code&&records.every((r,i)=>r===want[i]))break
+    if(await liveRelease(models,{id,code,text}))break
     if(tries===30)throw Error('The deploy finished, but the site does not show this release yet. Check it by hand')
     await new Promise(done=>setTimeout(done,2000))
   }
@@ -186,7 +185,7 @@ async function main(){
   await node('scripts/tiles.mjs')
   await node('scripts/model.mjs','sources')
   await leftovers()
-  const models=await pending(),names=models.map(m=>m[1]).join(', '),from=pull&&inputs()
+  const models=await pending(),names=releaseNames(models),from=pull&&inputs()
   if(!models.length)throw Error('Every model here is already live')
   if(take){
     say('Checking the build of '+names)
