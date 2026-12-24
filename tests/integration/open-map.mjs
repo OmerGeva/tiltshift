@@ -64,9 +64,7 @@ async function visit(){
         assert.deepEqual(scripts.slice().sort(),['/instant/chunk.js','/instant/instant.js'])
         assert.ok(!urls.some(url=>url.endsWith('/tiltshift.js')||url.endsWith('/maplibre-gl.mjs')))
         if(!broken){
-          // Check the completed cache entry. WebKit cancels in-flight scene
-          // tiles on a cross-document navigation in the middle of the zoom.
-          await page.waitForLoadState('networkidle')
+          // Tap during the zoom while more detailed streets are arriving.
           await page.locator('[data-map]').tap()
           await page.waitForURL(url=>url.pathname==='/map')
           await page.waitForFunction(()=>window.map?.tiltshift?.getStats().groundTiles>0)
@@ -76,6 +74,14 @@ async function visit(){
           assert.equal(count('city.json'),0)
           assert.deepEqual(scripts.sort(),['/instant/chunk.js','/instant/instant.js'])
           assert.ok(!urls.some(url=>url.endsWith('/catalog.json')))
+        }else{
+          // A listener registered after the page can still cancel the trip.
+          // Confirm that the opening scene then finishes loading as usual.
+          await page.evaluate(()=>addEventListener('click',e=>e.preventDefault(),{once:true}))
+          await page.locator('[data-map]').tap()
+          await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>
+            r.name.endsWith('/landmarks/flatiron.bkm')&&r.responseEnd>0))
+          assert.equal(page.url(),origin+'/')
         }
         assert.deepEqual(errors,[])
       }finally{await profile.close()}
