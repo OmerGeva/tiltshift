@@ -25,6 +25,10 @@ const build=query||['new','cite','add'].includes(action)?process.argv.slice(2):[
 const task=spawnSync(python,['compiler/object_cli.py',...build],{stdio:'inherit'});
 if(task.error)throw task.error;
 if(task.status!==0)process.exit(task.status||1);
+// A building on its own lot also has to fit the live map around it.
+const place=resolve(process.env.TILTSHIFT_PROJECT||'.','cities',city||'','landmarks',id||'','lot.json');
+const lot=!query&&existsSync(place)?JSON.parse(await readFile(place,'utf8')):undefined;
+if(lot&&['check','shots'].includes(action))await (await import('./lot.mjs')).check(lot);
 if(action!=='shots'&&action!=='preview')process.exit(0);
 
 if(!existsSync('dist/render.html'))await import('./build.mjs');
@@ -66,6 +70,11 @@ if(action==='preview'){
       await page.screenshot({path:resolve(path,name+'.png')});
     }
     console.log('Day, night, reverse and wide views in '+path);
+    if(lot){
+      await (await import('./lot.mjs')).shots(page,service,lot,path);
+      if(errors.length)throw Error(errors.join('\n'));
+      console.log('Four views on the live map in '+path+'/lot-*.png');
+    }
   }finally{
     service.close();service.closeAllConnections();
     await browser?.close();

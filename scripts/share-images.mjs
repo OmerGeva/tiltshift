@@ -3,11 +3,11 @@
 import {chromium} from 'playwright'
 import {mkdir,readFile} from 'node:fs/promises'
 import {server} from './serve.mjs'
-import {somerset} from '../site/ui/somerset.js'
+import {homes} from './homes.mjs'
 
 // The first eight presets span each city. Named places already have catalog art.
 const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-if(!cities.some(c=>c.id==='somerset'))cities.push(somerset())
+for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
 const jobs=cities.map(({id,places})=>({id,places:places.slice(0,8)}))
   .filter(c=>c.places.length)
 if(!jobs.length)throw Error('No matching places')
@@ -18,8 +18,9 @@ async function capture(){
   while(jobs.length){
     const {id,places}=jobs.pop(),dir='hosting/shares/'+id
     await mkdir(dir,{recursive:true})
-    if(id==='somerset')await page.route('**/tiles/somerset/**',async route=>{
-      const url=route.request().url().replace(/^.*\/tiles\//,somerset().tiles)
+    const home=homes().find(h=>h.id===id)
+    if(home)await page.route('**/tiles/'+id+'/**',async route=>{
+      const url=route.request().url().replace(/^.*\/tiles\//,home.tiles)
       await route.fulfill({response:await route.fetch({url})})
     })
     await page.goto('http://127.0.0.1:'+host.address().port+'/render?locked&city='+id)

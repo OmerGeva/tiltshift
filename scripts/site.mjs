@@ -10,7 +10,7 @@ import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
-import {somerset} from '../site/ui/somerset.js'
+import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
@@ -98,7 +98,7 @@ export async function analytics(out,config){
 // still without making a second request on every visit.
 export async function shareIndex(out){
   const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-  if(!cities.some(c=>c.id==='somerset'))cities.push(somerset())
+  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
   const assets=new Set()
   for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
   return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({

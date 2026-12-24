@@ -1513,9 +1513,10 @@ fn fragment_main(){
   color=vec4f(rgb,1.);
 }`};
 
-export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","clip":"vec2f","band":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
+export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","lot":"bool","clip":"vec2f","band":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
 var<private> drape:bool;
 var<private> hasDepth:bool;
+var<private> lot:bool;
 var<private> clip:vec2f;
 var<private> band:vec2f;
 var<private> vertical:vec3f;
@@ -1550,7 +1551,14 @@ fn fragment_main(){
       alpha=max(alpha,weight(origin.xy + z * ray.xy));
     }
   }
-  alpha=opacity * max(alpha,1. - smoothstep(.105,.204, - ray.z));
+  if(lot){
+    if(hasDepth && z < clip.y * .999 && abs(scene.a - 254. / 255.) > .00195){
+      alpha=max(alpha,scene.a * smoothstep(.16,.34,z * ray.z - origin.z));
+    }
+  }else {
+    alpha=max(alpha,1. - smoothstep(.105,.204, - ray.z));
+  }
+  alpha*=opacity;
   if(paint){
     var dz:f32=origin.z - z * ray.z;
     var flatClip:vec3f=vec3f(st * 2. - 1.,1.) * z + vertical * dz;

@@ -41,7 +41,7 @@ Compare the roof layout, setbacks, skylights, rooftop equipment and connections 
 
 When replacing a generated building, look up its existing evidence with `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. Use the full-detail tile and its zero-based building command number. Confirm the footprint in the original dataset and cite each input in the new object's own record. A generated building can span several records. For Jersey City, distinguish classified USGS returns from 2014 estimates and check for newer construction. See [survey records](../../../docs/sources.md#generated-buildings). Do not edit the archives for an object-only change.
 
-Before starting a new object, search `cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack. `new` rejects a place outside the city's frame, and a place without ground detail needs a new pack first. That is separate work.
+Before starting a new object, search `cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack, or stand on [its own lot](#a-building-on-its-own-lot). `new` rejects a place outside the city's frame. A whole neighborhood without ground detail needs a new pack first. That is separate work.
 
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
@@ -79,6 +79,14 @@ The data rules below still apply to every coordinate, outline and height.
 - Fit masks tightly around duplicate survey geometry. Recheck from above for missing adjacent buildings, trees or roads. Choose a clear default camera in `view=[x,y,z,zoom,pitch,bearing]`.
 - For movement, add ordered `motion=[[seconds,dx,dy,dz], ...]` on the object. At least two keys. Make the moving part its own object and keep wires, trees, point lights and draped faces on the stationary part. Use emissive surfaces on the traveler. Samples hold at the endpoints. Check both endpoints and the middle.
 - Inspect nearby examples or `compiler/art.py` for the exact calls. Prefer an existing material over an engine edit. For a new city or a survey gap, document the coverage needed separately from the object.
+
+## A building on its own lot
+
+A single home or building outside every city pack stands on the live world map. Follow [the Somerset example](../../../examples/somerset/README.md) and read [connect a lot to the map](references/lot.md). Do this step for every such building:
+
+- Add `replace` and `lot` to `PLACE`: the building's outline, the lot, and the line, width and color of the driveway or front path. Measure them from permitted sources, never from OpenStreetMap.
+- The map does the rest with live data. It leaves out its own copy of the building, continues the driveway to the street and fades the lawn. **Never model the public street or sidewalk, or stretch a driveway to reach the road.**
+- Run the model check and `shots`. They set the model on the live map, report what does not fit and save four views. Fix or explain each finding, and look at all four.
 
 ## Night windows at both detail levels
 

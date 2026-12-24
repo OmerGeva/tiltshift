@@ -1,6 +1,6 @@
 import {enableShare,viewport} from './ui/share.js'
 import {isNight} from './ui/theme.js'
-import {somerset} from './ui/somerset.js'
+import {homes} from './ui/homes.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
@@ -121,7 +121,7 @@ function attribution(cities){
 async function start(){
   const {createMap,loadCatalog,drawStill}=await import('./instant/instant.js')
   const catalog=await initialCatalog(loadCatalog)
-  if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
+  for(const home of homes())if(!catalog.cities.some(c=>c.id===home.id))catalog.cities.push(home)
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
   if(requested)viewpoint={}

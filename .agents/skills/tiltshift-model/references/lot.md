@@ -1,0 +1,54 @@
+# Connect a lot to the map
+
+A building outside the city packs brings only its own lot. Everything around it comes from the live world map. The SDK joins the two while the map is open:
+
+- It leaves out the map's copy of any building that the model covers by 30% or more. Neighbors stay, including attached ones.
+- It continues the driveway to the street ahead, up to 45 metres away.
+- It fades the lawn and flat paving into the ground around them.
+
+So the model holds **no street and no OpenStreetMap data**. Do not look up the building in OpenStreetMap, trace it, or record its ID. The map changes, and its data cannot go into a model. State the site facts from permitted sources, then let the check compare them with today's map.
+
+## In the recipe
+
+Copy the layout of `examples/somerset`: a project folder with `cities/ID/city.json`, `cities/ID/source.json` and one model. Add to `PLACE`:
+
+```python
+    replace=[[-7.4, -8.8, 7.55, 3.62]],
+    lot=dict(
+        ground=[-15, -22, 18, 22],
+        driveway=dict(path=[[-4.42, -9], [-4.42, -21.5]], width=6.16, color="484955"),
+    ),
+```
+
+All points are metres in the model's own frame, with the street on the negative Y side.
+
+- `replace` is the building's outline at ground level. It is required.
+- `ground` is the lot: a west, south, east, north rectangle, or a list of points. Stop at the lot line, short of the road. Its outer third, up to 12 metres, fades into the map.
+- `surface="plaza"` suits a city building that stands on the pavement. Keep `ground` about a metre wider than the building and leave `driveway` out.
+- `driveway.path` runs down the middle, from the garage to the lot line. `width` and `color` match the paving that the model draws. A front path works too.
+
+In the model, keep paving flat, under 15 cm high. Leave out the public sidewalk, the street and neighboring houses. The site is flat: a steep one needs separate work.
+
+## Check it on the live map
+
+```sh
+(
+  export TILTSHIFT_PROJECT=examples/ID TILTSHIFT_OUT="$PWD/.cache/ID-tiles"
+  .venv/bin/python compiler/lot.py ID &&
+    npm run model -- shots ID MODEL
+)
+```
+
+This writes `lot.json` beside the recipe. Commit it, and never edit it by hand. Mistakes in the lot itself stop the check. It then compares the site with the live map and prints `Fix or explain` when:
+
+- a map building stays and runs through the model
+- the lot reaches into the road
+- no street lies ahead of the driveway, or it crosses a neighbor
+
+Fix the site facts from your own evidence. Do not nudge the model to fit the map. If the map is wrong or out of date, say so in the handoff. Without a network the live part is skipped, so run it again before handoff.
+
+Open `lot-day.png`, `lot-night.png`, `lot-top.png` and `lot-wide.png`. The driveway should run straight out and meet the street as a real one would. Look for parts of an old building behind the model, a hard lawn edge and a change of color along the driveway.
+
+## Publish
+
+Add the lot to `site/ui/homes.js` with the address of its tiles. `npm run release` covers models inside a city pack only, so a maintainer uploads a lot's tiles first. Hand off the branch and say that they still need publishing. Other apps can pass the same `lot.json` to `lotRegion(lot, tiles)` from the SDK and add the result to their catalog's `cities`.
