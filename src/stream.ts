@@ -367,8 +367,30 @@ export class Stream {
     else this.pump();
     this.accelerate();
   };
+  private paused?:AbortSignal;
+  /** Free a landing scene's connection for a navigation. Keep the scene
+   * visible and its worker alive in case the browser restores this page. */
+  pauseDownloads(until:AbortSignal){
+    if(this.dead||this.preview||this.twin||until.aborted)return;
+    this.paused=until;
+    clearTimeout(this.rest?.timer);this.rest=undefined;
+    for(const {controller} of this.ahead.values())controller?.abort();
+    this.ahead.clear();
+    for(const [key,{controller,id,job}] of this.busy){
+      if(key==='overview'||this.messages.has(id))continue;
+      controller.abort();
+      this.busy.delete(key);
+      if(this.wanted.has(key))this.queue.push(job);
+    }
+    this.queue.sort((a,b)=>a.priority-b.priority);
+    until.addEventListener('abort',()=>{
+      if(this.paused!==until||this.dead)return;
+      this.paused=undefined;
+      this.pump();this.invalidate();
+    },{once:true});
+  }
   private pump(){
-    if (this.dead || this.workerFault) return;
+    if (this.dead || this.workerFault || this.paused) return;
     // Avoid competing with the central city block for bandwidth on a
     // cold mobile connection. A map and its featured model go first.
     const parallel=(this.started||this.pace.roomy)&&!this.transit?this.parallel:2;
@@ -528,7 +550,7 @@ export class Stream {
     clearTimeout(this.rest?.timer);
     this.rest=undefined;
     // A preview leaves the bandwidth to the map that replaces it.
-    if(!camera||this.preview)return;
+    if(!camera||this.preview||this.paused)return;
     const rest:Rest=this.rest={camera,budget,timer:window.setTimeout(()=>void this.collect(rest),restMs)};
   }
   private async collect(rest:Rest) {
