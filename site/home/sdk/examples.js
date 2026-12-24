@@ -4,7 +4,7 @@ function building(map, {color}) {
   const city = map.tiltshift
   const mark = city.highlightBuilding(
     'flatiron',
-    {color, opacity: 0.5}
+    {color, opacity: 0.3}
   )
   return mark
 }
