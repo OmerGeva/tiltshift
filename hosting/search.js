@@ -3,7 +3,7 @@
 import {tidy,worthAsking} from '../site/ui/query.js'
 
 const upstream='https://api.geoapify.com/v1/geocode/autocomplete'
-const most=80,shown=5,patience=3500
+const most=80,shown=5,patience=6000
 // Shared by everybody near one Cloudflare location.
 const kept=3600
 // What people type for a city that is not the one on screen, always last.
@@ -18,6 +18,7 @@ const names={
 // The service does not know these as cities.
 const short=[[/ sf(?=,? ca|$)/,' san francisco'],[/ nyc$/,' new york'],[/ dc$/,' washington dc']]
 
+const numbered=/^(\d[\d-]*[a-z]?)\s/
 // Without a number the service picks random houses, often across the river.
 const street=/^(?!\d[\d-]*[a-z]?\s)(?:broadway\b|\S.*\s(?:st|street|ave?|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|pl|place|pkwy|parkway)\b)/
 /** Does this name a street, and no house on it? */
@@ -29,17 +30,25 @@ const off=()=>say({off:true},503)
 export function area({origin:[lng,lat],scale:[x,y],bounds:[w,s,e,n]}){
   return [lng+w/x,lat+s/y,lng+e/x,lat+n/y].map(v=>+v.toFixed(4))
 }
-/** The city that the text ends with, or else the one on the map. Boston and
- * Austin are also streets, so a name right after the number does not count. */
+/** Where to look first: the city that the text ends with, or else the map.
+ * `near` is one of our cities or a rounded "lng,lat". Boston and Austin are
+ * also streets, so a name right after the number does not count. */
 export function where(text,near,cities){
   const known=id=>cities.find(c=>c.id===id&&names[id])
   const tail=' '+text.replace(/^(\d[\d-]*\s+)?\S+/,'').trim()
-  for(const id in names)if(names[id].test(tail)&&known(id))return known(id)
-  return known(near)
+  for(const id in names)if(names[id].test(tail)&&known(id))return known(id).origin
+  if(known(near))return known(near).origin
+  if(!/^-?\d{1,3}(\.\d)?,-?\d{1,2}(\.\d)?$/.test(near??''))return
+  const [lng,lat]=near.split(',').map(Number)
+  if(Math.abs(lng)<=180&&Math.abs(lat)<=90)return [lng,lat]
 }
+// How close to come for everything larger than a street.
+const zooms={country:4.6,state:6.4,county:9,city:12.2,postcode:13.5,district:13.5,suburb:14.2}
+// Most of the world writes the number after the street.
+const numberFirst=new Set(['us','ca','gb','ie','au','nz','fr','lu','in','za','sg','hk','my','ph','il','th'])
 // The service lists each business at an address. People asked for the address.
 export function results(found,text,cities){
-  const [,number]=/^(\d[\d-]*[a-z]?)\s/.exec(text)??[],seen=new Set(),out=[]
+  const [,number]=numbered.exec(text)??[],seen=new Set(),out=[]
   const plain=s=>s?.toLowerCase().replaceAll('-','')
   for(const r of found){
     if(!Number.isFinite(r.lon)||!Number.isFinite(r.lat))continue
@@ -47,29 +56,34 @@ export function results(found,text,cities){
       const [w,s,e,n]=area(c)
       return names[c.id]&&r.lon>=w&&r.lon<=e&&r.lat>=s&&r.lat<=n
     })
-    if(!city)continue
-    const line=[r.housenumber,r.street].filter(Boolean).join(' ')
-    const exact=!!number&&plain(r.housenumber)===plain(number)
-    const named=!number&&r.name&&r.name!==r.street
-    const title=named?r.name:line||r.name||r.address_line1
+    const us=!r.country_code||r.country_code==='us'
+    const parts=[r.housenumber,r.street].filter(Boolean)
+    const line=(us||numberFirst.has(r.country_code)?parts:parts.reverse()).join(' ')
+    const exact=!!number&&plain(r.housenumber)===plain(number),zoom=zooms[r.result_type]
+    // Abroad the number can come last, and it is still an address.
+    const said=number||r.housenumber&&(' '+text+' ').includes(' '+plain(r.housenumber)+' ')
+    const named=!said&&r.name&&r.name!==r.street
+    const title=zoom?r.name||r.address_line1:named?r.name:line||r.name||r.address_line1
     if(!title)continue
-    const town=[...new Set([r.suburb,r.city].filter(Boolean))].join(', ')
-    const detail=[named&&line!==title&&line,town,[r.state_code,r.postcode].filter(Boolean).join(' ')].filter(Boolean).join(' · ')
+    const town=[...new Set([r.suburb,r.city].filter(t=>t&&t!==title))].join(', ')
+    const code=us?[r.state_code,r.postcode].filter(p=>p&&p!==title).join(' '):r.country===title?'Country':r.country
+    const detail=[named&&!zoom&&line!==title&&line,!us&&r.housenumber?[r.postcode,town].filter(Boolean).join(' '):town,code].filter(Boolean).join(' · ')
     // A long street comes back once per block, and a tower once per tenant.
-    const key=(title+'|'+(r.housenumber?r.postcode??town:town)).toLowerCase()
+    const key=[title,...r.housenumber?[detail]:[zoom?'':town,r.state_code,r.country_code]].join('|').toLowerCase()
     if(seen.has(key))continue
     seen.add(key)
-    out.push({title,detail,center:[+r.lon.toFixed(6),+r.lat.toFixed(6)],city:city.id,
-      kind:r.housenumber?'address':r.result_type==='street'?'street':'place',rank:exact?0:number&&r.housenumber?2:1})
+    out.push({title,detail,center:[+r.lon.toFixed(6),+r.lat.toFixed(6)],...city&&{city:city.id},...zoom&&{zoom},
+      kind:zoom?'area':r.housenumber?'address':r.result_type==='street'?'street':'place',
+      rank:exact?0:!number?1:r.housenumber?2:zoom?4:3})
   }
   return out.sort((a,b)=>a.rank-b.rank).slice(0,shown).map(({rank,...r})=>r)
 }
 
-async function ask(text,city,env,signal,type){
+async function ask(text,origin,env,signal,type){
   const url=new URL(upstream)
   // More than we show, to have enough left without the repeats.
   const q={text,format:'json',lang:'en',limit:'12',apiKey:env.GEOAPIFY_API_KEY,
-    filter:city?'rect:'+area(city).join():'countrycode:us',...city&&{bias:'proximity:'+city.origin.join()},...type&&{type}}
+    ...origin&&{bias:'proximity:'+origin.join()},...type&&{type}}
   for(const name in q)url.searchParams.set(name,q[name])
   const answer=await fetch(url,{signal,headers:{origin:'https://tiltshiftmaps.com'}})
   if(!answer.ok){
@@ -89,10 +103,13 @@ export async function search(request,env,ctx,cities){
   if(raw.length>most)return say({error:'Too long'},400)
   let text=tidy(raw)
   if(!worthAsking(text))return say({results:[]})
-  const city=where(text,url.searchParams.get('near'),cities)
   for(const pair of short)text=text.replace(...pair).replace('washington washington','washington')
 
-  const copy=new Request(url.origin+'/search?'+new URLSearchParams({q:text,near:city?.id??''}))
+  // The nearest 350 5th Ave is the likely one. The nearest Eiffel Tower is in
+  // Virginia, so a name goes by how well known it is.
+  const only=streetOnly(text),local=only||numbered.test(text)
+  const origin=local?where(tidy(raw),url.searchParams.get('near'),cities):undefined
+  const copy=new Request(url.origin+'/search?'+new URLSearchParams({q:text,near:origin?.join()??''}))
   const store=globalThis.caches?.default
   const hit=await store?.match(copy).catch(()=>undefined)
   if(hit)return say(await hit.json(),200,'private, max-age=300',{'x-search':'cache'})
@@ -103,16 +120,15 @@ export async function search(request,env,ctx,cities){
   if(allowed.some(a=>a&&!a.success))return say({error:'Slow down'},429,'no-store',{'retry-after':'20'})
   try{
     const signal=AbortSignal.timeout(patience)
-    const only=streetOnly(text)
-    let list=results(await ask(text,city,env,signal,only&&'street'),text,cities)
-    // Not a street after all, or else in one of the other cities.
-    if(!list.length&&city&&(only||text.length>7))list=results(await ask(text,only?city:undefined,env,signal),text,cities)
+    let list=results(await ask(text,origin,env,signal,only&&'street'),text,cities)
+    // Not a street after all.
+    if(!list.length&&only)list=results(await ask(text,undefined,env,signal),text,cities)
     const data={results:list}
     if(store)ctx?.waitUntil(store.put(copy,say(data,200,'public, max-age='+kept)).catch(()=>{}))
     return say(data,200,'private, max-age=300')
   }catch(error){
     // Never the address of the request, which has the key and what was typed.
     console.warn(error.status?'Search returned HTTP '+error.status:'Search did not answer')
-    return say({error:'Unavailable'},error.status===429?429:502,'no-store',{'retry-after':'30'})
+    return say({error:'Unavailable'},error.status===429?429:502,'no-store',{'retry-after':error.status===429?'20':'3'})
   }
 }

@@ -50,7 +50,8 @@ const taps=[]
 for(const id of ['plus','minus','north','light','labels','next','prev'])$(id).onclick=()=>taps.push(id)
 let requested,locateRequested=false
 // Typing works right away. A choice waits for the map if it has to.
-const finder=addSearch($('search'),{city:()=>city.value})
+let whereabouts=()=>city.value
+const finder=addSearch($('search'),{city:()=>city.value,near:()=>whereabouts()})
 $('locate').onclick=()=>{locateRequested=true}
 function earlyMenu(id,placeId){
   const home=first?.[id]
@@ -376,11 +377,20 @@ async function start(){
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
   if(pendingPlace){pendingPlace=false;notify('');go()}
+  // About 10 km is enough to prefer nearby streets. A visitor's own location
+  // stays here, and there is no nearby when most of the globe is in view.
+  whereabouts=()=>{
+    // The search service only knows the cities of the published catalog.
+    if(layer.city!=='somerset'&&cities.some(c=>c.id===layer.city))return layer.city
+    if(privateView||locating()||map.getZoom()<6)return ''
+    const {lng,lat}=map.getCenter().wrap()
+    return lng.toFixed(1)+','+lat.toFixed(1)
+  }
   finder.connect(item=>{
     if(!item)return pin.clear()
     clearTimeout(clickTimer)
-    const away=city.value!==item.city
-    city.value=item.city
+    const to=item.city??regionAt(cities,[...item.center,17])?.id??'',away=city.value!==to
+    city.value=to
     if(item.kind==='landmark'){populate(item.id);go();return}
     // An address is not one of the landmarks in the menu.
     if(away)populate(undefined,true)

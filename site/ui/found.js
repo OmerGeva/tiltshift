@@ -29,21 +29,21 @@ export function addPin(map,{Marker}){
     unanchor?.();unanchor=undefined
     marker.remove()
   }
-  function fly({center,title,kind}){
+  function fly({center,title,kind,zoom:reach}){
     clear()
     const mine=turn,canvas=map.getCanvas(),from=layer.getView()
     element.setAttribute('aria-label',title)
     marker.setLngLat(center).addTo(map)
     // A pin that hides behind towers is no help.
     unanchor=layer.anchor(marker,{occlude:false})
-    const zoom=(kind==='street'?16.3:17.3)-(Math.min(canvas.clientWidth,canvas.clientHeight)<500?.5:0)
-    const view={center,zoom,pitch:50,bearing:from.bearing,altitude:8}
+    const zoom=(reach??(kind==='street'?16.3:17.3))-(Math.min(canvas.clientWidth,canvas.clientHeight)<500?.5:0)
+    const view={center,zoom,pitch:zoom<9?0:50,bearing:zoom<9?0:from.bearing,altitude:reach?0:8}
     const span=Math.max(canvas.clientWidth,canvas.clientHeight)*40075016.7*Math.cos(center[1]*Math.PI/180)/512/2**from.zoom
     const spans=metres(from.center,center)/span
     const duration=Math.min(2450,Math.max(600,560+290*Math.log2(1+spans)+95*Math.abs(zoom-from.zoom)))
     const {altitude,...camera}=view
     map.flyTo({...camera,elevation:altitude,duration,curve:1.2},{tiltshiftDestination:view})
-    if(kind==='street')return
+    if(kind==='street'||reach)return
     const color=async()=>{
       await layer.whenIdle()
       // Somebody may have moved on, or searched again.

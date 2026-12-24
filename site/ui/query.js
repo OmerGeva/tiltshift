@@ -18,8 +18,11 @@ const starts=(have,w)=>have.some(h=>h.startsWith(w)||h===brief(w))
 const numbered=/^\d[\d-]*[a-z]?(?=\s|$)/
 /** A number alone fits thousands of streets. Wait for some of the street. */
 export function worthAsking(text){
+  // A ZIP code is a place of its own.
+  if(/^\d{5}$/.test(text))return true
   const number=numbered.exec(text)?.[0]
-  if(number===undefined)return text.replace(/[^\p{L}\p{N}]/gu,'').length>2
+  // Tokyo is two letters at home.
+  if(number===undefined)return text.replace(/[^\p{L}\p{N}]/gu,'').length>2||/[\u3040-\u9fff\uac00-\ud7af]{2}/.test(text)
   return text.slice(number.length).trim().length>1
 }
 export const needsStreet=text=>numbered.test(text)&&!worthAsking(text)

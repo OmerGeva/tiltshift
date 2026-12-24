@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {area,results,search,streetOnly,where} from '../../hosting/search.js'
+import {results,search,streetOnly,where} from '../../hosting/search.js'
 import {fits,indexPlaces,matchPlaces,needsStreet,nextPace,pauseFor,settled,terms,tidy,worthAsking} from '../../site/ui/query.js'
 
 const at=(id,name,lng,lat,places=[])=>({id,name,origin:[lng,lat],scale:[84000,111000],bounds:[-20000,-20000,20000,20000],places})
@@ -15,7 +15,7 @@ const row=(housenumber,street,lon,lat,more={})=>({housenumber,street,lon,lat,cit
 
 test('asks only once there is enough to go on',()=>{
   for(const text of ['','ab','350','350 ','37-11','37-11 3','5'])assert.equal(worthAsking(text),false,text)
-  for(const text of ['moma','350 5t','37-11 35th','1 dr','12b main','5th ave'])assert.equal(worthAsking(text),true,text)
+  for(const text of ['moma','350 5t','37-11 35th','1 dr','12b main','5th ave','90210','東京'])assert.equal(worthAsking(text),true,text)
   assert.equal(needsStreet('350'),true);assert.equal(needsStreet('ab'),false)
 })
 test('waits by the pace of the typist and not for long',()=>{
@@ -44,18 +44,21 @@ test('landmarks match by word, initials and with one typo',()=>{
   assert.ok(settled(matchPlaces(index,'empire','new-york'),'empire'));assert.ok(!settled([],'empire'))
 })
 test('a city at the end of the text wins over the one on the map',()=>{
-  const id=(text,near='new-york')=>where(text,near,cities)?.id
+  const id=(text,near='new-york')=>cities.find(c=>c.origin===where(text,near,cities))?.id
   assert.equal(id('600 montgomery st, san francisco'),'san-francisco');assert.equal(id('600 montgomery sf'),'san-francisco')
   assert.equal(id('700 boylston boston ma 02116'),'boston');assert.equal(id('901 g st nw washington dc'),'washington-dc');assert.equal(id('901 g st nw dc'),'washington-dc')
   assert.equal(id('350 5th ave brooklyn','boston'),'new-york')
   for(const text of ['austin st','71 austin st','15 queens blvd','200 boston','boston'])assert.equal(id(text),'new-york',text)
   assert.equal(id('350 5th','somerset'),undefined);assert.equal(id('350 5th',''),undefined)
+  assert.deepEqual(where('10 downing st','-0.1,51.5',cities),[-.1,51.5])
+  for(const near of ['-0.12345,51.5','200,10','10,95','1,2,3','a,b',null])assert.equal(where('10 downing st',near,cities),undefined,near)
 })
-test('suggestions are addresses, once each and only in our cities',()=>{
+test('suggestions are addresses, once each and from anywhere',()=>{
   const list=results([row('352','5th Avenue',-73.985,40.748),row('350','5th Avenue',-73.98569,40.74818,{name:'Starbucks',result_type:'amenity'}),
     row('350','5th Avenue',-73.9857,40.7482,{name:'Another shop'}),row('350','5th Avenue',-73.984,40.672,{suburb:'Brooklyn',postcode:'11215'}),
-    row('350','5th Avenue',-87.6,41.8),{lon:'x'}],'350 5th ave',cities)
-  assert.deepEqual(list.map(r=>r.title+' '+r.detail),['350 5th Avenue Manhattan, New York · NY 10118','350 5th Avenue Brooklyn, New York · NY 11215','352 5th Avenue Manhattan, New York · NY 10118'])
+    row('350','5th Avenue',-87.6,41.8,{suburb:undefined,city:'Chicago',state_code:'IL',postcode:'60601'}),{lon:'x'}],'350 5th ave',cities)
+  assert.deepEqual(list.map(r=>r.title+' '+r.detail),['350 5th Avenue Manhattan, New York · NY 10118','350 5th Avenue Brooklyn, New York · NY 11215','350 5th Avenue Chicago · IL 60601','352 5th Avenue Manhattan, New York · NY 10118'])
+  assert.equal(list[2].city,undefined)
   assert.equal(list[0].city,'new-york');assert.equal(list[0].kind,'address')
   assert.equal(results([row('11','W 53rd',-73.977,40.761,{name:'MoMA Store'})],'moma',cities)[0].title,'MoMA Store')
 })
@@ -76,7 +79,7 @@ test('the key goes to the service only, with nothing about the visitor',async t=
   assert.equal(answer.status,200);assert.ok(!body.includes('secret-key'));assert.equal(JSON.parse(body).results.length,1)
   const [{url,headers}]=calls
   assert.equal(url.searchParams.get('apiKey'),'secret-key');assert.equal(url.searchParams.get('text'),'350 5th ave')
-  assert.equal(url.searchParams.get('filter'),'rect:'+area(cities[1]).join())
+  assert.equal(url.searchParams.get('filter'),null);assert.equal(url.searchParams.get('bias'),'proximity:'+cities[1].origin.join())
   assert.deepEqual(headers,{origin:'https://tiltshiftmaps.com'})
 })
 test('the switch turns it off without a request',async t=>{
@@ -97,10 +100,21 @@ test('other sites, long texts and too many requests stop here',async t=>{
   assert.equal(limited.status,429);assert.ok(limited.headers.get('retry-after'))
   assert.equal(calls.length,0)
 })
-test('looks in the other cities only after nothing was found',async t=>{
-  const {calls,ask}=setup(t,n=>Response.json({results:n===1?[]:[row('600','Montgomery Street',-122.4025,37.7954,{city:'San Francisco',state_code:'CA'})]}))
-  const {results:[first]}=await (await ask('600 montgomery')).json()
-  assert.equal(first.city,'san-francisco');assert.equal(calls.length,2);assert.equal(calls[1].url.searchParams.get('filter'),'countrycode:us')
+test('one request reaches the whole world, and a name ignores what is near',async t=>{
+  const {calls,ask}=setup(t)
+  await ask('500 new brunswick rd somerset nj');await ask('eiffel tower');await ask('10 downing st',{near:'-0.1,51.5'})
+  assert.deepEqual(calls.map(c=>[c.url.searchParams.get('bias'),c.url.searchParams.get('filter')]),[['proximity:'+cities[1].origin.join(),null],[null,null],['proximity:-0.1,51.5',null]])
+})
+test('places abroad read like places abroad',()=>{
+  const at=(more)=>({lon:2.35,lat:48.85,...more}),list=(found,text)=>results(found,text,cities).map(r=>[r.title,r.detail,r.kind,r.zoom>0])
+  assert.deepEqual(list([at({name:'Paris',city:'Paris',country:'France',country_code:'fr',state_code:'IDF',result_type:'city'}),
+    at({name:'Paris',city:'Paris',suburb:'Paris',country:'France',country_code:'fr',state_code:'IDF',result_type:'suburb'}),
+    at({name:'Paris',city:'Paris',country:'United States',country_code:'us',state_code:'TX',result_type:'city'}),
+    at({name:'France',country:'France',country_code:'fr',result_type:'country'})],'paris'),
+    [['Paris','France','area',true],['Paris','TX','area',true],['France','Country','area',true]])
+  assert.equal(list([at({name:'Asiamarkt',housenumber:'10',street:'Friedrichstraße',country:'Germany',country_code:'de'})],'friedrichstr 10 berlin')[0][0],'Friedrichstraße 10')
+  assert.deepEqual(list([at({housenumber:'10',street:'Friedrichstraße',city:'Berlin',country:'Germany',country_code:'de',postcode:'10969',result_type:'building'})],'friedrichstr 10 berlin'),
+    [['Friedrichstraße 10','10969 Berlin · Germany','address',false]])
 })
 test('a street without a number asks for streets, not random houses',async t=>{
   for(const text of ['park ave','w 23rd st','5th ave','broadway','park ave s','washington st boston'])assert.ok(streetOnly(text),text)
@@ -110,7 +124,7 @@ test('a street without a number asks for streets, not random houses',async t=>{
   const {results:list}=await (await ask('park ave')).json()
   assert.deepEqual(list.map(r=>[r.title,r.kind]),[['Park Avenue','street']]);assert.equal(calls.length,1);assert.equal(calls[0].url.searchParams.get('type'),'street')
   await ask('deli on park ave')
-  assert.equal(calls.length,3);assert.equal(calls[2].url.searchParams.get('type'),null);assert.equal(calls[2].url.searchParams.get('filter'),calls[0].url.searchParams.get('filter'))
+  assert.equal(calls.length,3);assert.equal(calls[2].url.searchParams.get('type'),null)
   await ask('350 5th ave');assert.equal(calls[3].url.searchParams.get('type'),null)
 })
 test('a repeated search is free, and a failure is not kept or logged with its text',async t=>{

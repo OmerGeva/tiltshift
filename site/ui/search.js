@@ -3,7 +3,7 @@
 // costs one small update per frame, the rows are reused and nothing blurs.
 import {fits,indexPlaces,matchPlaces,needsStreet,nextPace,pauseFor,settled,tidy,worthAsking} from './query.js'
 
-const rows=7,patience=6000,remembered=60
+const rows=7,patience=8000,remembered=60
 // Fast answers should not flash a placeholder.
 const grace=110
 const icons={
@@ -11,9 +11,10 @@ const icons={
   address:'M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
   street:'M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v3'
 }
-icons.place=icons.address
+icons.place=icons.area=icons.address
 
-export function addSearch(root,{city}){
+/** `near` is a city, or a rough position when the map is somewhere else. */
+export function addSearch(root,{city,near}){
   const $=name=>root.querySelector(name)
   const input=$('input'),panel=$('.found'),list=$('[role=listbox]'),bones=$('.bones'),note=$('.note'),credit=$('.credit'),clear=$('.clear')
   let index=[],open,queued
@@ -55,7 +56,7 @@ export function addSearch(root,{city}){
     const message=off&&text&&!items.length?'Address search is resting. Landmarks still work.':
       failed&&!remote.length&&!off?'Addresses are not answering. Try again in a moment.':
       needsStreet(text)?'Add a street name':
-      text&&!items.length&&!waiting&&answered===text?'Nothing found in our cities':''
+      text&&!items.length&&!waiting&&answered===text?'Nothing found':''
     write(note,message);show(note,!!message)
     show(credit,remote.length>0)
     show(clear,!!input.value)
@@ -67,7 +68,7 @@ export function addSearch(root,{city}){
     list.setAttribute('aria-busy',String(waiting))
   }
   const same=(a,b)=>a.title.toLowerCase()===b.title.toLowerCase()&&a.city===b.city
-  const key=()=>city()+'|'+text
+  const key=()=>near()+'|'+text
 
   function keep(name,value){
     cache.delete(name);cache.set(name,value)
@@ -89,9 +90,11 @@ export function addSearch(root,{city}){
     clearTimeout(timer);timer=undefined
     local=text?matchPlaces(index,text,city(),worthAsking(text)&&/^\d/.test(text)?2:4):suggestions()
     const known=cache.get(key())
-    if(known||!worthAsking(text)||off||now<resting){
+    // After a failure, the next answer waits for the service to recover.
+    const rest=resting-now,ready=!known&&worthAsking(text)&&!off
+    if(!ready||rest>4000){
       stop()
-      remote=known??[]
+      remote=known??[];failed=ready
       if(known){keep(key(),known);answered=text}
       paint();return
     }
@@ -103,7 +106,7 @@ export function addSearch(root,{city}){
       const quiet=settled(local,text)?700:grace
       bonesTimer=setTimeout(()=>{if(waiting){bones.dataset.due='yes';paint()}},quiet)
     }
-    timer=setTimeout(ask,pauseFor(input.value.trimStart().toLowerCase(),{pace,answered:settled(local,text)}))
+    timer=setTimeout(ask,Math.max(rest,pauseFor(input.value.trimStart().toLowerCase(),{pace,answered:settled(local,text)})))
     paint()
   }
   async function ask(){
@@ -115,7 +118,7 @@ export function addSearch(root,{city}){
     const late=setTimeout(()=>mine.abort(Error('Too slow')),patience)
     let found
     try{
-      const answer=await fetch('/search?'+new URLSearchParams({q:asked,near:city()}),{signal:mine.signal})
+      const answer=await fetch('/search?'+new URLSearchParams({q:asked,near:near()}),{signal:mine.signal})
       if(!answer.ok){
         const {off:closed}=await answer.json().catch(()=>({}))
         off=!!closed||answer.status===404
@@ -149,7 +152,11 @@ export function addSearch(root,{city}){
     }
     paint()
   }
-  const suggestions=()=>index.filter(p=>p.city===city()).slice(0,4)
+  // Away from our cities, offer the best known landmark of each.
+  function suggestions(){
+    const here=index.filter(p=>p.city===city())
+    return (here.length?here:index.filter((p,i)=>p.city!==index[i-1]?.city)).slice(0,4)
+  }
 
   function choose(item){
     if(!item)return
@@ -195,7 +202,11 @@ export function addSearch(root,{city}){
       if(timer)void ask()
       return
     }
-    choose(items[0])
+    if(items.length)choose(items[0])
+    else if(failed&&!off&&performance.now()>=resting){
+      failed=false;waiting=enter=true;bones.dataset.due='yes'
+      paint();void ask()
+    }
   })
   input.addEventListener('keydown',e=>{
     if(e.isComposing)return

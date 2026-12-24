@@ -78,6 +78,35 @@ await session(async(browser,origin)=>{
     assert.equal(await page.locator('#place').inputValue(),'');assert.equal(await page.locator('.pin').count(),1)
     assert.deepEqual(errors,[]);await page.close()
   }
+  async function abroad(){
+    const near=[]
+    const {page,errors,input,rows}=await open(()=>({json:{results:[{...row('Paris',[2.3483,48.8535]),city:undefined,detail:'France',kind:'area',zoom:12.2}]}}))
+    page.on('request',r=>{const u=new URL(r.url());if(u.pathname==='/search')near.push(u.searchParams.get('near'))})
+    await input.focus();await page.keyboard.type('paris');await page.keyboard.press('Enter')
+    await page.waitForFunction(()=>Math.abs(map.getCenter().lng-2.3483)<.001&&!map.isMoving(),null,{timeout:15000})
+    assert.ok(await page.evaluate(()=>map.getZoom())<13);assert.equal(await page.locator('.pin').count(),1)
+    assert.equal(await page.locator('#city').inputValue(),'');assert.ok(!new URL(page.url()).searchParams.get('city'))
+    await input.focus();await page.keyboard.type('10 rue de rivoli');await page.waitForTimeout(500)
+    assert.deepEqual([near[0],near.at(-1)],['new-york','2.3,48.9'])
+    await input.fill('');await page.waitForFunction(()=>document.querySelectorAll('#search li:not([hidden])').length===4)
+    assert.deepEqual(errors,[]);await page.close()
+  }
+  async function retry(){
+    let bad=true
+    const {page,asked,input}=await open(()=>bad?{status:502,json:{}}:{json:{results:[row('350 5th Avenue')]}})
+    await input.focus();await page.keyboard.type('350 5th ave',{delay:5});await page.locator('.note:visible').waitFor()
+    bad=false;await page.waitForTimeout(1100);await page.keyboard.press('Enter');await page.locator('.pin').waitFor()
+    assert.equal(asked.length,2);await page.close()
+  }
+  async function recovers(){
+    // The first answer fails while somebody is still typing.
+    let n=0
+    const {page,asked,input,rows}=await open(()=>++n===1?{status:502,json:{}}:{json:{results:[row('350 5th Avenue')]}})
+    const failed=page.waitForResponse('**/search?*')
+    await input.fill('350 5th');await failed
+    await input.focus();await page.keyboard.type(' ave',{delay:20})
+    await rows.first().waitFor({timeout:5000});assert.deepEqual(asked,['350 5th','350 5th ave']);await page.close()
+  }
   async function closed(){
     const {page,asked,input,rows}=await open(()=>({status:503,json:{off:true}}))
     await input.focus();await page.keyboard.type('350 5th ave',{delay:60})
@@ -89,7 +118,7 @@ await session(async(browser,origin)=>{
   }
   async function broken(){
     const {page,asked,input}=await open(()=>({status:502,json:{}}))
-    await input.focus();await page.keyboard.type('350 5th ave',{delay:5});await page.locator('.note:visible').waitFor()
+    await input.fill('350 5th ave');await page.locator('.note:visible').waitFor()
     assert.match(await page.locator('.note').textContent(),/not answering/)
     assert.equal(asked.length,1);await page.close()
   }
@@ -123,6 +152,6 @@ await session(async(browser,origin)=>{
   const failed=[]
   const run=f=>f().then(()=>console.log('ok',f.name),e=>{failed.push(f.name);console.error('not ok',f.name,e.message)})
   await Promise.all([typing,choosing,elsewhere].map(run))
-  await Promise.all([closed,broken,early,phone].map(run))
+  await Promise.all([closed,broken,early,phone,abroad,retry,recovers].map(run))
   if(failed.length)process.exitCode=1
 })
