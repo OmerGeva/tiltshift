@@ -55,15 +55,26 @@ await session(async(browser,origin,family)=>{
     const touch=(type,x,y)=>session.send('Input.dispatchTouchEvent',{
       type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1,force:.7}]})
     await touch('touchStart',145,520)
-    const start=performance.now(),duration=1800
-    // Keep input time independent of display refresh. Skip a late sample
-    // instead of queuing a burst of moves on an already busy browser.
-    for(let step=1;step<=108;){
-      await wait(Math.max(0,start+step*duration/108-performance.now()))
-      const fraction=step/108
-      await touch('touchMove',145+95*fraction+32*Math.sin(fraction*6.28),520-200*fraction)
-      step=Math.max(step+1,Math.ceil((performance.now()-start)*108/duration))
+    const start=performance.now(),duration=1800,samples=216
+    // Sample a continuous swipe at 120 Hz. Waiting for an acknowledgement
+    // after every move can skip a refresh even on an idle device. Bound
+    // outstanding moves and skip late samples so they never build up.
+    const pending=new Set()
+    let submitted=0,inputError
+    for(let step=1;step<=samples;){
+      await wait(Math.max(0,start+step*duration/samples-performance.now()))
+      const fraction=step/samples
+      if(pending.size<5){
+        const move=touch('touchMove',145+95*fraction+32*Math.sin(fraction*6.28),520-200*fraction)
+          .catch(error=>{inputError=error})
+        pending.add(move)
+        move.then(()=>pending.delete(move))
+        submitted++
+      }
+      step=Math.max(step+1,Math.ceil((performance.now()-start)*samples/duration))
     }
+    await Promise.all(pending)
+    if(inputError)throw inputError
     await touch('touchEnd')
     await page.waitForFunction(()=>window.track?.host&&map.tiltshift.getStats().groundTiles,null,{timeout:90000})
     const summary=await page.evaluate(async()=>{
@@ -80,7 +91,7 @@ await session(async(browser,origin,family)=>{
         p95:+gaps[Math.floor(gaps.length*.95)].toFixed(1),worst:+gaps.at(-1).toFixed(1),
         ground:stats.groundTiles,errors:stats.errors,gl:map.tiltshift.renderer.gl?.getError()??0}
     })
-    console.log(JSON.stringify({run:i+1,network:[+BPS,+RTT],cpu:+CPU,...summary}))
+    console.log(JSON.stringify({run:i+1,network:[+BPS,+RTT],cpu:+CPU,submitted,...summary}))
     assert.deepEqual(errors,[])
     assert.equal(summary.errors+summary.gl,0)
     assert.ok(summary.first<=summary.down&&summary.up<summary.host,'drag should begin and end in the preview')
