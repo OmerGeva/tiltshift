@@ -1,3 +1,4 @@
+import {enableShare,viewport} from './ui/share.js'
 import {isNight} from './ui/theme.js'
 import {somerset} from './ui/somerset.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
@@ -89,6 +90,7 @@ function updateURL(){
   if(city.value)search.set('city',city.value)
   if(place.value)search.set('place',place.value)
   if(viewpoint.center){
+    viewport(search)
     const {center,zoom,pitch,bearing,altitude}=viewpoint
     search.set('view',[...center.map(n=>n.toFixed(6)),zoom.toFixed(3),pitch.toFixed(2),bearing.toFixed(2),altitude.toFixed(1)].join(','))
   }
@@ -117,7 +119,7 @@ function attribution(cities){
 }
 
 async function start(){
-  const {createMap,loadCatalog}=await import('./instant/instant.js')
+  const {createMap,loadCatalog,drawStill}=await import('./instant/instant.js')
   const catalog=await initialCatalog(loadCatalog)
   if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
@@ -175,7 +177,7 @@ async function start(){
     if(!css.isConnected)document.head.append(css)
   }
   const timer=setTimeout(styleHost,1500)
-  const openingMap=createMap({
+  const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
     landCover:!query.has('local'),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
@@ -206,7 +208,16 @@ async function start(){
       if(pendingPlace)place.onchange()
       replay()
     }
-  })
+  }
+  if(query.has('still')){
+    document.body.classList.add('still')
+    if(await drawStill(options)){
+      clearTimeout(timer)
+      document.body.dataset.ready='yes'
+      return
+    }
+  }
+  const openingMap=createMap(options)
   // A world view has no preview. Start its stylesheet alongside the host.
   if(!$('map').querySelector('canvas'))styleHost()
   const map=await openingMap
@@ -253,6 +264,12 @@ async function start(){
   })()
   const compass=()=>north(map.getBearing())
   let riding,clickTimer,choosing=false
+  enableShare(map,()=>privateView||locating()||riding,notify)
+  if(query.has('still')){
+    document.body.classList.add('still')
+    layer.whenIdle().then(()=>requestAnimationFrame(()=>document.body.dataset.ready='yes'))
+  }
+  map.on('resize',()=>{if(viewpoint.center&&!privateView&&!locating())updateURL()})
   const stopRide=()=>{
     cancelAnimationFrame(riding)
     riding=undefined
