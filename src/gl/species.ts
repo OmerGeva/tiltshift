@@ -2,78 +2,81 @@
 // the 63 US city inventories (see docs/render/trees.md). The renderer scales each
 // artist-designed profile to the height from the tile.
 //
+// Use the greens in pigment() (3–7). A family or a height estimate
+// alone cannot tell us where or when a tree is in bloom.
+//
 // Width as a percentage of height, crown lift, flare towards the top,
 // rise of the outer boughs, pigment, lightness and foliage. The last field
 // selects larger leaves (0), small clusters (1), pine sprays (2) or
 // more steeply drooping evergreen branches (3).
 const forms=[
   [ 92, 7, 9,4, 5, 8,1], //  1 London plane
-  [ 88, 6,12,6,11, 8,1], //  2 Crape myrtle
+  [ 88, 6,12,6, 5, 7,1], //  2 Crape myrtle
   [ 84, 5, 5,4, 6, 6,0], //  3 Norway maple
-  [ 88, 8,13,5, 8,11,1], //  4 Honey locust
+  [ 88, 8,13,5, 6, 8,1], //  4 Honey locust
   [ 56, 4, 4,6, 4, 7,0], //  5 Callery pear
-  [ 76, 6,10,5, 6, 9,1], //  6 Green ash
-  [ 72, 5, 7,3, 5, 8,0], //  7 Red maple
-  [ 60, 3, 2,4, 5, 7,0], //  8 Sweetgum
-  [ 72, 4, 5,2, 7, 8,1], //  9 Littleleaf linden
+  [ 76, 6,10,5, 5, 8,1], //  6 Green ash
+  [ 72, 5, 7,3, 5, 6,0], //  7 Red maple
+  [ 60, 3, 2,4, 4, 7,0], //  8 Sweetgum
+  [ 72, 4, 5,2, 5, 6,1], //  9 Littleleaf linden
   [124, 7,11,2, 4, 5,0], // 10 Southern live oak
-  [ 72, 4, 2,2, 5, 6,1], // 11 Pin oak
+  [ 72, 4, 2,2, 4, 6,1], // 11 Pin oak
   [ 28,11, 7,4, 5, 8,0], // 12 Mexican fan palm
   [ 64, 2, 2,4, 3, 4,0], // 13 Southern magnolia
   [ 88, 7,15,6, 6, 8,1], // 14 Japanese zelkova
-  [ 84, 6, 9,3, 7, 8,1], // 15 Common hackberry
-  [ 76, 5, 7,4, 6, 9,0], // 16 Sugar maple
-  [ 84, 6, 8,3, 3,11,0], // 17 Silver maple
-  [ 64, 4,14,7,10,11,0], // 18 Ginkgo
-  [ 88, 7, 8,4, 8, 9,1], // 19 Chinese pistache
+  [ 84, 6, 9,3, 5, 8,1], // 15 Common hackberry
+  [ 76, 5, 7,4, 5, 7,0], // 16 Sugar maple
+  [ 84, 6, 8,3, 3, 8,0], // 17 Silver maple
+  [ 64, 4,14,7, 6, 7,0], // 18 Ginkgo
+  [ 88, 7, 8,4, 6, 7,1], // 19 Chinese pistache
   [ 96, 9,15,6, 5, 7,1], // 20 American elm
-  [100, 7,10,2, 6, 8,1], // 21 Chinese elm
+  [100, 7,10,2, 6, 6,1], // 21 Chinese elm
   [ 76, 6,12,5, 5, 9,1], // 22 White ash
-  [ 92, 6, 8,3, 4, 6,0], // 23 Northern red oak
-  [ 64, 4, 6,5, 7, 9,0], // 24 American basswood
-  [ 80, 6, 7,4,12, 7,1], // 25 Purple-leaf plum
+  [ 92, 6, 8,3, 4, 5,0], // 23 Northern red oak
+  [ 64, 4, 6,5, 6, 6,0], // 24 American basswood
+  [ 80, 6, 7,4, 3, 4,1], // 25 Purple-leaf plum
   [ 92, 7, 5,4, 5, 6,0], // 26 Camphor tree
   [108, 6, 9,2, 3, 5,1], // 27 Indian laurel fig
-  [ 68, 5, 3,5, 6, 8,0], // 28 Freeman maple
+  [ 68, 5, 3,5, 6, 6,0], // 28 Freeman maple
   [ 48, 7, 6,3, 7, 9,0], // 29 Queen palm
   [ 92, 6, 8,4, 4, 6,1], // 30 Carrotwood
-  [100, 6,12,6,13,10,1], // 31 Eastern redbud
+  [100, 6,12,6, 6, 8,1], // 31 Eastern redbud
   [ 92, 6,13,5, 6, 9,1], // 32 Siberian elm
-  [ 88, 8,10,4, 7, 9,1], // 33 Arizona ash
+  [ 88, 8,10,4, 6, 6,1], // 33 Arizona ash
   [ 24, 4,15,4, 3, 5,2], // 34 Italian cypress
   [ 60,10,13,2, 4, 7,2], // 35 Canary Island pine
   [ 96, 6, 9,4, 6, 7,0], // 36 Swamp white oak
-  [108, 8,13,4,15,10,1], // 37 Jacaranda
+  [108, 8,13,4, 4, 7,1], // 37 Jacaranda
   [ 80, 6, 8,4, 6, 7,1], // 38 Willow oak
-  [ 96, 8,11,3, 7, 8,1], // 39 Japanese pagoda tree
+  [ 96, 8,11,3, 5, 6,1], // 39 Japanese pagoda tree
   [ 64, 6, 5,5, 3, 6,0], // 40 Brisbane box
   [ 80, 5, 7,3, 5, 7,1], // 41 Evergreen pear
   [ 52, 5, 5,4, 6, 9,2], // 42 Bald cypress
-  [ 76, 6,10,6,14,11,1], // 43 Japanese tree lilac
+  [ 76, 6,10,6, 4, 9,1], // 43 Japanese tree lilac
   [116, 7, 9,2, 4, 5,0], // 44 Coast live oak
-  [ 52, 3, 8,4, 1,10,2], // 45 Colorado blue spruce
-  [ 56, 6, 5,5, 7,10,0], // 46 Tuliptree
-  [ 96, 7,10,5, 6,10,1], // 47 California sycamore
+  [ 52, 3, 8,4, 3, 6,2], // 45 Colorado blue spruce
+  [ 56, 6, 5,5, 5, 8,0], // 46 Tuliptree
+  [ 96, 7,10,5, 6, 6,1], // 47 California sycamore
   [104, 6, 9,3, 6, 6,0], // 48 Bur oak
   [ 64, 5, 6,3, 3, 7,0], // 49 Canary Island date palm
   [ 72, 6, 8,3, 4, 7,1], // 50 Victorian box
-  [100, 7, 9,3,13,11,1], // 51 Flowering cherry
-  [104, 6, 6,0, 8, 9,1], // 52 Weeping willow
+  [100, 7, 9,3, 4, 7,1], // 51 Flowering cherry
+  [104, 6, 6,0, 6, 8,1], // 52 Weeping willow
   [ 36, 3, 8,4, 6, 9,0], // 53 Columnar poplar
-  [ 80, 6,11,5,14,10,1], // 54 Flowering dogwood
+  [ 80, 6,11,5, 5,10,1], // 54 Flowering dogwood
   // Regional additions. The profile numbers below are not survey ranks.
-  [ 60, 5, 8,6, 5, 8,2], // 55 Eastern white pine
-  [ 64,11,14,7, 6, 7,2], // 56 Pitch pine
-  [ 56, 9,11,7, 7, 8,2], // 57 Virginia pine
-  [ 48,10, 8,6, 4, 8,2], // 58 Shortleaf pine
-  [ 56, 2, 7,2, 5, 7,3], // 59 Norway spruce
-  [ 48, 2, 5,3, 3,10,3], // 60 White spruce
-  [ 52, 3, 6,1, 4, 5,3], // 61 Eastern hemlock
+  [ 60, 5, 8,6, 4, 5,2], // 55 Eastern white pine
+  [ 64,11,14,7, 5, 5,2], // 56 Pitch pine
+  [ 56, 9,11,7, 5, 6,2], // 57 Virginia pine
+  [ 48,10, 8,6, 4, 4,2], // 58 Shortleaf pine
+  [ 56, 2, 7,2, 4, 5,3], // 59 Norway spruce
+  [ 48, 2, 5,3, 3, 7,3], // 60 White spruce
+  [ 52, 3, 6,1, 3, 4,3], // 61 Eastern hemlock
   [ 36, 3,11,3, 4, 5,3], // 62 Eastern redcedar
-  [ 32, 4, 9,4, 2, 9,3], // 63 Atlantic white cedar
-  [104, 6,11,3, 5, 8,0], // 64 White oak
-  [ 88, 6, 7,4, 4, 5,0], // 65 Black oak
-  [ 92, 3, 8,2, 6, 7,1], // 66 American beech
+  [ 32, 4, 9,4, 3, 6,3], // 63 Atlantic white cedar
+  [104, 6,11,3, 5, 6,0], // 64 White oak
+  [ 88, 6, 7,4, 4, 6,0], // 65 Black oak
+  [ 92, 3, 8,2, 6, 6,1], // 66 American beech
   [ 64, 4, 3,3, 4, 6,1], // 67 Black gum
 ];
 

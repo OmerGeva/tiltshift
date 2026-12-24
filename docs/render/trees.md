@@ -12,6 +12,8 @@ The additional profiles cover flowering cherry, willow, columnar poplar, dogwood
 
 The Hudson County [survey importer](../../compiler/hudson.py) records the heights of unclassified crown peaks. On the two detailed levels, a conservative window in the New York grid picks up those crowns west of the Hudson. A fixed one-in-eight seed rule puts evergreens into the existing conifer group when it is empty. This proportion is an artistic choice. The remaining crowns draw from regional broadleaves. The overview stays coarse. The New Jersey set draws on [Freehold Township](https://www.twp.freehold.nj.us/DocumentCenter/View/2867), the [D&R Canal Commission](https://nj.gov/dep/drcc/pdf/Native%20Vegetation%20Lists/DRCC%20Current%20Tree%20List%207-1-21.pdf), [Glen Rock](https://glenrocknj.net/media/attachments/2024/08/15/stac-recommended-trees-2024.pdf) and the [Pinelands Commission](https://nj.gov/pinelands/infor/educational/curriculum/pinecur/pnjp.htm). It includes native trees and planted ornamentals.
 
+All shared profiles use [shades of green](foliage.webp), including those for flowering species. The tile data cannot establish that an individual tree is in bloom. A landmark can depict a specific flowering scene in its own model, as the [Tidal Basin Cherry Walk](../../cities/washington-dc/landmarks/tidal-basin/model.py) does.
+
 ## Shape and lighting
 
 * [trees.ts](../../src/gl/trees.ts) builds each shared mesh once. Seven shallow, overlapping caps sit on separate branches of a broadleaf. Their centres stay in world space. Each cap faces the viewer or light and has a raised centre to ease intersections as the camera turns.

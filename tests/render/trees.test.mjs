@@ -49,6 +49,14 @@ test('profile selection keeps the seven-float layout and all 50 urban species re
   for(let rank=1;rank<=50;rank++)assert.ok(seen.has(rank),'missing rank '+rank)
 })
 
+test('shared crowns stay green even for flowering families and unclassified trees',()=>{
+  // Bits 16–19 select pigment. The sign only distinguishes conifers.
+  for(let rank=1;rank<profiles.length;rank++){
+    const hue=(Math.abs(profiles[rank])>>>16)&15
+    assert.ok(hue>=3&&hue<=7,'unexpected foliage pigment for profile '+rank)
+  }
+})
+
 test('New Jersey illustrations preserve survey positions, heights, rotations and ground on both detailed levels',()=>{
   const records=rows(0,14)
   for(let i=0;i<records.length;i+=7){
