@@ -5,7 +5,7 @@ description: Add, refine or publish a building, landmark, park, bridge, sculptur
 
 # Build a Tiltshift object
 
-Work from the root of a Tiltshift checkout. A contribution lives in **one folder** at `cities/<city>/landmarks/<id>/`. Give independent contributors separate checkouts or worktrees and nonoverlapping object IDs. If you have no assigned checkout, run `npm run work -- start object/CITY/ID TASK --install` at the root and move to the printed directory. See [parallel development](../../../docs/parallel.md). Find the existing folder before creating a new one. The name shown on the map is independent of the lowercase slug.
+Work from the root of a Tiltshift checkout. Aim for **one PR per landmark**. Inside a published pack, a contribution lives in **one folder** at `cities/<city>/landmarks/<id>/`. Give independent contributors separate checkouts or worktrees and nonoverlapping object IDs. For a standalone lot, use the [lot workflow](references/lot.md) from the start. For an in-pack model without an assigned checkout, run `npm run work -- start object/CITY/ID TASK --install` at the root and move to the printed directory. See [parallel development](../../../docs/parallel.md). Find the existing folder before creating a new one. The name shown on the map is independent of the lowercase slug.
 
 A request for a new model means the whole job, through to the live site, unless the user asks to stop earlier. It covers the merge and the release, so do not ask again. Stop and ask only if a check fails in a way you cannot fix, the rights are unclear, or the work grew beyond the request.
 
@@ -29,7 +29,7 @@ Modelling and `npm run model -- pr --dry-run` need no key. To open a PR, sign in
 
 If Cloudflare access is missing, finish the model and open the PR. If GitHub access is missing, leave a local dry run and report the missing access. Never ask for a key in chat.
 
-In a disposable clone, skip the worktree and use a plain branch named `ts/object/CITY/ID/model`. If the sandbox sets its own branch name, keep it and run `npm run work -- check object/CITY/ID` for the ownership check. If it blocks the browser download, set `CHANNEL=chrome` to use an installed Chrome.
+In a disposable clone, skip the worktree and use a plain branch named `ts/object/CITY/ID/model` for an in-pack object or `ts/integration/LOT` for a standalone lot. If the sandbox sets its own branch name, keep it and run `npm run work -- check object/CITY/ID` for an in-pack object or `npm run work -- check integration` for a lot. If it blocks the browser download, set `CHANNEL=chrome` to use an installed Chrome.
 
 ## Establish the site
 
@@ -41,7 +41,7 @@ Compare the roof layout, setbacks, skylights, rooftop equipment and connections 
 
 When replacing a generated building, look up its existing evidence with `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. Use the full-detail tile and its zero-based building command number. Confirm the footprint in the original dataset and cite each input in the new object's own record. A generated building can span several records. For Jersey City, distinguish classified USGS returns from 2014 estimates and check for newer construction. See [survey records](../../../docs/sources.md#generated-buildings). Do not edit the archives for an object-only change.
 
-Before starting a new object, search `cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack, or stand on [its own lot](#a-building-on-its-own-lot). `new` rejects a place outside the city's frame. A whole neighborhood without ground detail needs a new pack first. That is separate work.
+Before starting a new object, search `cities/*/landmarks` and `examples/*/cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack, or stand on [its own lot](#a-building-on-its-own-lot). `new` rejects a place outside the city's frame. A whole neighborhood without ground detail needs a new pack first. That is separate work.
 
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
@@ -55,7 +55,7 @@ This creates a draft recipe and **one singular `source.json` beside it**. Use `-
 
 Models are MIT, so only inputs that allow that may shape them. Read [licensing](references/licensing.md) before choosing sources. In short: public domain and open government data with credit may shape geometry. Photos and articles are for facts only. Nothing from OpenStreetMap, Google, Mapbox or a model library goes into a model, and neither does share-alike, noncommercial or GPL material.
 
-- For every dataset actually used, open the publisher's terms. Check modification, commercial use, redistribution and source-specific exceptions. Use the register's dataset key and the exact record, survey sheet, or reproducible selection. Run `npm run model -- cite CITY ID KEY "Record" "Specific use"` once for each. This copies the source URL, grant and evidence link. Verify the result. A dataset missing from the register needs separate data review.
+- For every dataset actually used, open the publisher's terms. Check modification, commercial use, redistribution and source-specific exceptions. Use the register's dataset key and the exact record, survey sheet, or reproducible selection. Run `npm run model -- cite CITY ID KEY "Record" "Specific use"` once for each. This copies the source URL, grant and evidence link. Verify the result. For a standalone lot, add supported inputs to its own register in the model PR. A new item, country or revision from a supported source needs no compiler change. New publishers and shared pack register changes still need data review.
 - For every factual or visual reference record the URL, the specific facts checked, `kind: reference` and `terms: reference-only`. Draw original geometry. Do not import or trace protected plans, photos, textures, logos, meshes or artwork. Keep proprietary, share-alike, noncommercial and uncertain data out of these packs, including copied map coordinates and way IDs. Independent verification does not clear geometry derived from a restricted input. Rebuild it from permitted measurements.
 - Complete `origin`, `checked` and `description` with the real basis, date and estimates. Use `survey` for a real site. MIT covers the original contribution. Preserve the actual upstream terms. Read [the object guide](../../../docs/objects.md) for examples, masks and materials. A passing check verifies the record, leaving rights review to a person. Read contributed Python and imports before executing them.
 
@@ -82,7 +82,9 @@ The data rules below still apply to every coordinate, outline and height.
 
 ## A building on its own lot
 
-A single home or building outside every city pack stands on the live world map. Follow [the Somerset example](../../../examples/somerset/README.md) and read [connect a lot to the map](references/lot.md). Do this step for every such building:
+A single home or building outside every city pack stands on the live world map. Include the lot register, city metadata, recipe, source record and generated `lot.json` together in one PR. For international landmarks, check for a usable [Wikidata P625 position](../../../docs/sources.md#wikidata-positions) before seeking a new publisher. Pin the revision and cite the statement. Use permitted measurements for dimensions and disclose estimates. Keep the compiler unchanged for each new Wikidata item.
+
+Follow [the Somerset example](../../../examples/somerset/README.md) and read [connect a lot to the map](references/lot.md). Do this step for every such building:
 
 - Add `replace` and `lot` to `PLACE`: the building's outline, the lot, and the line, width and color of the driveway or front path. Measure them from permitted sources, never from OpenStreetMap.
 - The map does the rest with live data. It leaves out its own copy of the building, continues the driveway to the street and fades the lawn. **Never model the public street or sidewalk, or stretch a driveway to reach the road.**
@@ -113,7 +115,7 @@ On a task branch, run `npm run work -- check` before handoff. Deliver the object
 
 Every model PR starts with **Light mode** and **Dark mode** side by side, at the same angle and zoom. Keep the images first. Follow them with the model and city, a one-sentence change summary, measured near and far triangle counts and compressed sizes, sources and accuracy, and validation. Never commit screenshots to the model branch.
 
-1. Inspect the final shots. Write the actual measurements and estimates in `source.json`’s `description`. Commit the object folder with a specific one-line summary. Include `Visual-review` and `Overhead` trailers with your actual findings or the reason an overhead comparison was unavailable. See the [commit example](references/publish.md#prepare-the-review).
+1. Inspect the final shots. Write the actual measurements and estimates in `source.json`’s `description`. Commit the object folder or complete standalone lot with a specific one-line summary. Include `Visual-review` and `Overhead` trailers with your actual findings or the reason an overhead comparison was unavailable. See the [commit example](references/publish.md#prepare-the-review).
 2. Use `npm run model -- pr --dry-run` for a local draft in `.cache/model-pr.md`. Check that the correct model, estimates and inspection notes appear. For standalone lots, keep the same project and output variables as for [shots](references/lot.md).
 3. For PR-only work run `npm run model -- pr`. For a full city release run `npm run release` directly. Both create or update the same review. Verify both images on GitHub and report the PR link. Keep extra notes below the generated section.
 
