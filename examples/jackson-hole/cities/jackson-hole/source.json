@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "city": "jackson-hole",
+  "checked": "2026-12-24",
+  "scope": "Lower aerial tram terminal at Teton Village, Wyoming. Digests cover the lidar EPT index and the elevation crop as row-major little-endian float32 samples. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP WY_NConverse_5_2020",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WY_NConverse_5_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Site placement, plan dimensions, roof and facade estimates",
+      "sha256": {
+        "ept.json": "221e4ee8b0ab161a7676559a389dffed08b229585c3ff7c1995351a471bc9165"
+      }
+    },
+    "usgs-dem": {
+      "name": "USGS 1 Meter 12 x51y483 WY_North_Converse_2020_D20",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/1m/Projects/WY_North_Converse_2020_D20/TIFF/USGS_1M_12_x51y483_WY_North_Converse_2020_D20.tif",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Ground heights along the terminal walls and canopy posts",
+      "sha256": {
+        "12_x51y483-col2049-row2077-3700x3700.f32": "ed3f05caf7f4f15233a10337fb83318b1fd10b0559f44cc041f171d5e26044da"
+      }
+    }
+  }
+}
