@@ -15,10 +15,10 @@ function mesh(bytes){
   return {triangles:data.readUInt32LE(10),bytes:bytes.length}
 }
 
-export async function measurements(models,{local=false,project=''}={}){
+export async function measurements(models,{local=false,project='',tiles='tiles'}={}){
   const rows=[],cities=new Map()
   for(const [city,id] of models){
-    const root=(local?overlay(city,id):'tiles')+'/'+city
+    const root=(local?overlay(city,id):tiles)+'/'+city
     if(local||!cities.has(root)){
       const {name,landmarks}=await json(root+'/city.json')
       if(local)cities.clear()

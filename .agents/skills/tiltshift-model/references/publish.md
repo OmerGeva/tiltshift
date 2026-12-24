@@ -33,9 +33,9 @@ npm run release
 
 `npm run release` finds every model on the branch that is not live and takes it live. A contributed recipe is code, so read it before you run this.
 
-1. Brings the branch up to date with `main` and refuses anything besides model folders.
+1. Brings the branch up to date with `main` and refuses anything besides model folders and lot projects in `examples/`.
 2. Compiles only the new or changed models.
-3. Uploads the changed files while it makes the portraits and license record. Nobody sees an upload until `main` names it.
+3. Uploads the changed files while it makes the portraits and license record. A lot gets its own address and an entry in `site/ui/lots.json` instead. Nobody sees an upload until `main` names it.
 4. Pushes the branch, opens or refreshes the screenshot-first PR, verifies the description and head, then merges it. A separate PR command is optional.
 5. Deploys tiltshiftmaps.com, then waits until the live site shows the release. The deploy includes anything else already on `main`.
 
@@ -48,8 +48,10 @@ To try everything without publishing, use `npm run release -- --dry-run` in a sc
 The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workflows/release.yml) does the same for one pull request, including one from a fork. No keys or checkout are needed. It takes longer, since GitHub builds the models again.
 
 1. Read the recipes in the pull request.
-2. Choose **Run workflow** and enter the number of the pull request. The first job builds without any key.
-3. Inspect `day.jpg`, `night.jpg` and the portraits in the release artifact. Approve the second job to publish both screenshots, refresh the same PR, merge, deploy and check the live site.
+2. Tick **Release to tiltshiftmaps.com** in the comment on the pull request. It takes write access and builds only the commit it names. A push clears the box. The first job builds without any key.
+3. Follow the link in the comment when it says **Ready to go live**. Inspect `day.jpg`, `night.jpg` and the portraits in the release artifact. Approve the second job to publish both screenshots, refresh the same PR, merge, deploy and check the live site.
+
+The comment appears on pull requests that hold nothing but models, except drafts. Run the **Release checkbox** workflow to add it where it is missing, or start the Release workflow with a pull request number.
 
 Only the reviewers of the `release` environment can approve. The second job never runs a recipe. It accepts only the files these models can have and refuses the build if the pull request or the models on `main` changed. Then start a new run. If only the deploy failed, use **Re-run failed jobs**.
 

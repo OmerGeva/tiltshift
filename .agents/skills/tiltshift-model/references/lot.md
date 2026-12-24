@@ -56,4 +56,6 @@ Open `lot-day.png`, `lot-night.png`, `lot-top.png` and `lot-wide.png`. The drive
 
 After committing, run `npm run model -- pr --dry-run` and then `npm run model -- pr` with the same `TILTSHIFT_PROJECT` and `TILTSHIFT_OUT` as above. The PR uses the live-map lot views.
 
-`npm run release` covers models inside a city pack only. For a lot, a maintainer runs `node scripts/lot-upload.mjs .cache/ID-tiles` and adds the lot to `site/ui/homes.js` with the printed address. Without that access, hand off the branch and say that the tiles still need publishing. Other apps can pass the same `lot.json` to `lotRegion(lot, tiles)` from the SDK and add the result to their catalog's `cities`.
+A lot goes live like any other model, with the checkbox on its pull request or `npm run release`. See [publish.md](publish.md). The release uploads the tiles and adds the lot to `site/ui/lots.json`, so leave that file out of your pull request. Keep to one model in each project folder, and give its city an ID that no other place has.
+
+Other apps can pass the same `lot.json` to `lotRegion(lot, tiles)` from the SDK and add the result to their catalog's `cities`.

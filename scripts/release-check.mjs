@@ -10,9 +10,9 @@ const built=path=>readFile('.cache/site'+path,'utf8')
 
 /** Verify one deployment. A retry checks all the records again, since two
  * successive attempts may have reached different versions of the site. */
-export async function liveRelease(models,{id,code,text,local=built}){
+export async function liveRelease(models,{id,code,text,local=built,lots=[]}){
   const [map,script]=await Promise.all([text('/map'),text('/instant/chunk.js')])
-  if(!map.includes(id)||script!==code)return false
+  if(!map.includes(id)||script!==code||!lots.every(address=>map.includes(address)))return false
 
   // A district can have thousands of records. Limit both open files and
   // connections, and stop taking new work as soon as one record is stale.
