@@ -10,6 +10,12 @@ A pinch follows the midpoint of the two fingers. When they land on a modeled lan
 
 `createMap` keeps the MapLibre camera and controls. A caller's `transformCameraUpdate`, `adaptivePitch: false`, reduced motion, terrain on the host or nonzero roll leaves interactive pitch to the host. Explicit camera calls such as `jumpTo` keep their values. Use `map.tiltshift.show('fenway-park', {city: 'boston'})` for a landmark flight. The separate city-only `tiltshift/scene` entry offers `zoomBy(delta, {around: [x, y]})` in CSS pixels.
 
+## Rotate and tilt
+
+Hold Command or Control and drag, or drag with the right button. Sideways turns the map and up or down tilts it. On a trackpad, swipe sideways with two fingers to turn, or hold Command and swipe up or down to tilt. A swipe keeps its first direction, so a slightly diagonal scroll does not turn and zoom at once.
+
+Safari also turns the map with a two-finger twist. Chrome and Firefox on a Mac do not report trackpad twists to web pages. Maps with `cooperativeGestures` leave swipes to the page, and `dragRotate: false` turns all of this off.
+
 ## Show the route while the map loads
 
 Use `tiltshift/route` on its own for a first view. It needs only your coordinates and the size of the map in CSS pixels. It works on a server and in a browser without a canvas, tile server or map library.
