@@ -52,10 +52,11 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/">Tiltshift</a>
+  <a class="brand" href="/">tiltshift</a>
   <nav aria-label="Main">
     <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/">Buildings</a>
+    <a href="/home/faq/">FAQ</a>
     <a href="https://github.com/tiltshift-maps/tiltshift">GitHub</a>
   </nav>
   <button id="theme" class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode">
@@ -68,6 +69,11 @@
 <section class="hero" id="hero">
   <canvas class="planet" id="planet" aria-hidden="true"></canvas>
   <div class="copy">
+    <button class="contribute" type="button" popovertarget="model-help">
+      <svg aria-hidden="true" viewBox="0 0 24 24" stroke="none"><path fill="#468cff" d="M3 7 13 2l8 4-10 5Z"/><path fill="#1252c9" d="M3 7l8 4v11l-8-4Z"/><path fill="#2475ff" d="m11 11 10-5v11l-10 5Z"/><path stroke="white" stroke-width="1.6" d="M16 11v5m-2-1.5 4-2"/></svg>
+      Help fill in the map
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>
+    </button>
     <h1>Beautiful, fast, immersive&nbsp;maps</h1>
     <p class="lead">The world in 3D, <span style="white-space:nowrap">open-sourced</span> &amp; built for the web.</p>
     <div class="actions">
@@ -98,6 +104,17 @@
     <a href="/map?city=boston&amp;place=fenway-park"><span><img src="/home/stills/fenway-park-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>Fenway Park</b></a>
     <a class="tall" href="/map?city=new-york&amp;place=empire-state"><span><img src="/home/stills/empire-state-day.webp" alt="" loading="lazy" width="700" height="1312"></span><b>Empire State Building</b></a>
     <a href="/map?city=new-york&amp;place=oculus"><span><img src="/home/stills/oculus-day.webp" alt="" loading="lazy" width="940" height="640"></span><b>The Oculus</b></a>
+  </div>
+  <div popover id="model-help" role="dialog" aria-labelledby="model-title">
+    <button type="button" popovertarget="model-help" popovertargetaction="hide" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="model-title">Help fill in the map</h2>
+    <p>Paste the prompt into your coding agent. It’ll ask which building to add or improve and show you a preview before submitting.</p>
+    <p>We strongly recommend <strong>Astra 6.3</strong> or <strong>Opus 5.6</strong>.</p>
+    <button class="button" type="button" id="copy-prompt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M15 5a3 3 0 0 0-2-1H7a3 3 0 0 0-3 3v6a3 3 0 0 0 1 2"/></svg><span aria-live="polite">Copy prompt</span></button>
+    <details>
+      <summary>View prompt</summary>
+      <p id="model-prompt">Help me contribute a building to https://github.com/tiltshift-maps/tiltshift. Ask for its name, address and any changes I want. Fork and clone the repo if needed, branch from main, read AGENTS.md and follow $tiltshift-model (.agents/skills/tiltshift-model/SKILL.md). Run npm run setup, confirm city coverage and check for an existing model. Add or improve it using permitted sources, document them, run the model checks and show me day and night previews. Wait for my approval, then open a pull request containing only the building’s folder. Do not merge or deploy.</p>
+    </details>
   </div>
 </section>
 
@@ -183,9 +200,9 @@
   <nav aria-label="Footer">
     <a href="/home/sdk/">Web SDK</a>
     <a href="/home/license/">Buildings</a>
+    <a href="/home/faq/">FAQ</a>
     <a href="/home/license/?view=data">Data sources</a>
     <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/docs/objects.md">Modeling guide</a>
-    <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
   </nav>
   <p><a href="/home/license/">Licenses and credits</a>. Not for surveying or safety decisions. <a href="/home/license/#globe">Globe data</a> from NASA Earth Observatory, NOAA ETOPO and Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston, DataSF and the City of Austin. Adapted from <a href="https://opendata.dc.gov/">Open Data DC</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </footer>
