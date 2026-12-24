@@ -246,3 +246,11 @@ export function locate([lon,lat],{x,y,radius,lat:tilt,lon:turn}){
   const east=Math.cos(phi)*Math.sin(delta),front=Math.cos(phi)*Math.cos(delta),up=Math.sin(phi)
   return [x+radius*east,y-radius*(up*Math.cos(tilt)-front*Math.sin(tilt)),up*Math.sin(tilt)+front*Math.cos(tilt)]
 }
+
+// Match a centered, cover-cropped still to the opening camera. The map's
+// focal length is max(1.58 × height, .82 × width). Keep its eye fixed as
+// the preview changes shape. Start close enough to see Flatiron in detail.
+export function openingView(width,height){
+  const scale=Math.max(height/400,width*.82/(1.58*400))
+  return {zoom:16.6+Math.log2(scale),pitch:24,bearing:-70}
+}
