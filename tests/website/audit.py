@@ -5,6 +5,7 @@ network and logs each file it opens. The result must equal the shipped bytes.
 --live also asks the publishers for the current license and building records.
 --changed keeps earlier results for models whose recipe, record and files are
 the same. A different kind of computer can round a few coordinates differently.
+--bundles only makes the downloads with credits again, and runs no recipe.
 
     PYTHON=.venv/bin/python; $PYTHON tests/website/audit.py --live
 """
@@ -158,6 +159,14 @@ def credit_bundle(model):
                            bytes=path.stat().st_size, sha256=sha(path))
 
 
+def bundles():
+    doc = json.loads(OUT.read_text())
+    for entry in doc["models"]:
+        entry.pop("bundle", None)
+        credit_bundle(entry)
+    OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False)+"\n")
+
+
 def main():
     records = sorted((ROOT/"cities").glob("*/landmarks/*/source.json"))
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -181,5 +190,7 @@ def main():
 if __name__ == "__main__":
     if "--rebuild" in sys.argv:
         rebuild(*sys.argv[2:5])
+    elif "--bundles" in sys.argv:
+        bundles()
     else:
         main()
