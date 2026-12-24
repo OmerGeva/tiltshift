@@ -145,7 +145,7 @@ export function snippet(id,state,theme,base=tiles,mode='snippet'){
   const parts=[]
   if(id==='start'||mode!=='snippet'){
     if(mode!=='html'){
-      parts.push("import { createMap } from 'tiltshift'")
+      parts.push("import { createMap } from '@tiltshift-maps/sdk'")
       if(marker)parts.push("import { Marker } from 'maplibre-gl'")
       parts.push("import 'maplibre-gl/dist/maplibre-gl.css'",'')
     }

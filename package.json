@@ -1,9 +1,27 @@
 {
-  "name": "tiltshift",
+  "name": "@tiltshift-maps/sdk",
   "version": "0.1.0",
-  "description": "Small, self-hosted 3D maps for the web and iOS",
+  "description": "3D city maps for the web, on top of MapLibre",
   "license": "MIT",
-  "repository": "github:tiltshift-maps/tiltshift",
+  "homepage": "https://tiltshiftmaps.com/home/sdk/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tiltshift-maps/tiltshift.git"
+  },
+  "bugs": "https://github.com/tiltshift-maps/tiltshift/issues",
+  "keywords": [
+    "maplibre",
+    "map",
+    "3d",
+    "webgl",
+    "webgpu",
+    "city",
+    "buildings"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/map.js",
@@ -27,7 +45,8 @@
     "./scene": {
       "types": "./dist/types/index.d.ts",
       "import": "./dist/tiltshift.js"
-    }
+    },
+    "./tiles.json": "./tiles.json"
   },
   "files": [
     "dist/map.js",
@@ -39,7 +58,8 @@
     "dist/worker.js",
     "dist/mesh.bin",
     "dist/types",
-    "NOTICE.md"
+    "NOTICE.md",
+    "tiles.json"
   ],
   "scripts": {
     "build": "node scripts/build.mjs && tsc --emitDeclarationOnly",

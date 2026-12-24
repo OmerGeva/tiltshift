@@ -160,7 +160,7 @@ export function playground({theme,setTheme,onReady}){
     const ready=new Promise((resolve,reject)=>{
       css.onload=resolve;css.onerror=reject;document.head.append(css)
     })
-    const [{createMap},lib]=await Promise.all([import('tiltshift'),import('maplibre-gl'),ready])
+    const [{createMap},lib]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl'),ready])
     library=lib
     const next=await createMap({
       container:screen,...opening('start',theme()),scrollZoom:false,cooperativeGestures:true,

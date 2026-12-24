@@ -93,3 +93,17 @@ The review folder contains an uncommitted merge. Inputs and the base branch stay
 `tiles.json` pins one tile release by the hash of its file list. `npm run tiles` downloads missing or changed files and checks each one. It never deletes extra local files. `npm run tiles -- check` compares without changing anything.
 
 Releases live in the `tiltshift-tiles` R2 bucket at `https://tiles.tiltshiftmaps.com/p/ID/`. A release never changes, so browsers and the CDN can keep it for a year. `npm run tiles -- publish` uploads only the files that changed, checks the public copy and then updates `tiles.json`. The new `city.json` leads to older releases for the rest, so keep all of them. It also uploads a [smaller copy of each new tile](codec/packed.md) under `k/`. `npm run site -- deploy` builds tiltshiftmaps.com against the pinned release. Follow [the publishing steps](../.agents/skills/tiltshift-model/references/publish.md).
+
+## The npm package
+
+The SDK is [`@tiltshift-maps/sdk`](https://www.npmjs.com/package/@tiltshift-maps/sdk). Raise the version with `npm version --no-git-tag-version` in a pull request. Once it is merged, publish from a clean checkout of `main` as a member of the npm organization.
+
+```sh
+npm ci --ignore-scripts
+npm run tiles
+npm test
+node tests/website/package.mjs
+npm publish
+```
+
+`npm publish` builds the SDK again. A published version can never change, so try the tarball from `npm pack` in an empty app first.

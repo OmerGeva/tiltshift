@@ -21,7 +21,7 @@ export async function download(id,state,theme){
     read('/maplibre-gl.css'),read('/home/sdk/license.txt'),read('/maplibre-license.txt')
   ])
   const code=snippet(id,state,theme,release.tiles,'html')
-  const imports=JSON.stringify({imports:{'tiltshift':sdk,'maplibre-gl':libre}})
+  const imports=JSON.stringify({imports:{'@tiltshift-maps/sdk':sdk,'maplibre-gl':libre}})
   // Imported geometry is inert data. A model can contain arbitrary text,
   // including a script closing tag. Only include it for the model example.
   const obj=id==='model'&&typeof state.model==='object'?JSON.stringify(state.model.obj).replaceAll('<','\\u003c'):''
@@ -42,7 +42,7 @@ export async function download(id,state,theme){
     '<script id="worker" type="text/plain">'+worker+'</script>',
     '<style>'+css+'</style>',
     '<script type="module">',
-    "import * as sdk from 'tiltshift'",
+    "import * as sdk from '@tiltshift-maps/sdk'",
     "import * as libre from 'maplibre-gl'",
     "const container = document.querySelector('#map')",
     'try {',

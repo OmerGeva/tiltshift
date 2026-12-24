@@ -1,11 +1,11 @@
 # The first view
 
-`tiltshift/instant` exports a `createMap` with the same options and result as
-`tiltshift`. It draws the city with Tiltshift's own renderer first, then
+`@tiltshift-maps/sdk/instant` exports a `createMap` with the same options and result as
+`@tiltshift-maps/sdk`. It draws the city with Tiltshift's own renderer first, then
 downloads MapLibre and hands over. The promise resolves after the handover.
 
 ```js
-import {createMap} from 'tiltshift/instant'
+import {createMap} from '@tiltshift-maps/sdk/instant'
 const map=await createMap({container:'map',city:'new-york',
   onFirstView(view){
     spinner.remove()
@@ -27,7 +27,7 @@ zoomIn.onclick=()=>map.zoomIn()
   A steep named shot with its own camera can let the houses in the top
   quarter of the screen wait for world tiles. It then hands over once they
   arrive, or after 2.5 seconds. Other views near the boundary start with
-  `tiltshift`.
+  `@tiltshift-maps/sdk`.
   So does a preview that fails.
   `onFirstView` then runs without a controller right before the promise resolves.
 - **Cost.** There are two graphics contexts until the handover, and the complete
