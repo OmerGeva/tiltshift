@@ -124,8 +124,21 @@ function openingFiles(){
   }]))
 }
 let hero,poster,cityReady=false
+async function sceneRenderer(){
+  if(typeof __SCENE__!=='undefined'){
+    // Load the same two modules as /map in parallel. Neither starts
+    // MapLibre. Keep the standalone entry for a mixed or older release.
+    const link=document.createElement('link')
+    link.rel='modulepreload'
+    link.href='/instant/chunk.js'
+    document.head.append(link)
+    const preview=await import('/instant/instant.js').catch(()=>{})
+    if(preview?.TiltshiftMap)return preview
+  }
+  return import('/tiltshift.js')
+}
 async function startHero(){
-  const {TiltshiftMap}=await import('/tiltshift.js')
+  const {TiltshiftMap}=await sceneRenderer()
   hero=embed(TiltshiftMap,$('hero-map'),{city:'new-york',place:'flatiron',labels:true,initialFiles:openingFiles(),
     ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
 
