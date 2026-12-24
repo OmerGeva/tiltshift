@@ -1,9 +1,17 @@
+import {crownPixels,tinyPixels} from './trees';
 import type {Camera} from '../camera';
 import type {Batch} from './renderer';
 import type {Quality} from '../types';
 import {Picker,WIDTH,type Sun} from './grove';
 
 type GL=WebGL2RenderingContext;
+
+// Both cullers emit these indices. Each entry is a kind and detail level.
+export const shapes=[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[0,1],[1,1],[2,1],[0,2],[0,3],[0,4]] as const;
+// Keep the camera-facing trees together, then the two-sided conifers,
+// then solid objects. Compute once to avoid state changes between levels.
+const pass=(i:number)=>shapes[i][0]===1?1:shapes[i][0]<3?0:2;
+export const drawOrder=shapes.map((_,i)=>i).sort((a,b)=>pass(a)-pass(b));
 
 // The GPU sees one tightly packed array for each shape, across all tiles.
 // A tree in the next street does not need as many triangles as a tree under
@@ -41,17 +49,15 @@ export class InstanceList {
 }
 
 export class Instances {
-  private groups:InstanceList[]=[];
+  private groups:InstanceList[];
+  private ordered:InstanceList[];
   private emit=(group:number,data:Float32Array<ArrayBuffer>,from:number,to:number)=>this.groups[group].append(data,from,to);
   private picker:Picker;
   constructor(gl:GL,quality:Quality){
     const high=quality==='high';
-    this.picker=new Picker({threshold:high?15:quality==='low'?42:25,tiny:high?6.2:13.3,shadow:high?42:16});
-    // Only the tree species need extra levels of detail.
-    for(let i=0;i<11;i++)this.groups.push(new InstanceList(gl,i<8?i:i-8,i<8?0:1));
-    this.groups.push(new InstanceList(gl,0,2));
-    this.groups.push(new InstanceList(gl,0,3));
-    this.groups.push(new InstanceList(gl,0,4));
+    this.picker=new Picker({threshold:crownPixels(quality),tiny:tinyPixels(quality),shadow:high?42:16});
+    this.groups=shapes.map(([kind,lod])=>new InstanceList(gl,kind,lod));
+    this.ordered=drawOrder.map(i=>this.groups[i]);
   }
   /** Extra planes bound the part of the view that anyone will look at. */
   collect(c:Camera,items:Batch[],shadow?:Sun,extra?:number[][]) {
@@ -71,7 +77,7 @@ export class Instances {
         picker.view(c,grove,type,batch.cover,glow||type===4?undefined:extra,emit);
       }
     }
-    return groups;
+    return this.ordered;
   }
   get lights(){return [this.groups[4],this.groups[7]];}
   destroy(){for(const g of this.groups)g.destroy();}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/hawthorn-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model using City of New York NYC Open Data. Street-aligned footprint with stepped east return. Simplified roof survey tiers at 169.2, 177.1 and 181.9 m take precedence over the single footprint height. Estimated podium and penthouse transitions, bay spacing, cladding, terrace projections, canopy, rooftop details and occupied rooms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1089447, DOITT 1260703, base_bbl 1011320035",
+      "use": "Photogrammetric footprint, street orientation, east steps and 590.16 ft roof cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1011320035, 160 WEST 62 STREET",
+      "use": "Address match, location and 54 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1260703 via new-york/3/1_7 building 63",
+      "use": "Roof planes, tower proportions, terrace and screen elevations, replacement location.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sbjgroup.com/p-hawthornpark.html",
+      "use": "Architect exterior views and project description for vertical limestone and brick piers, floor-to-ceiling glazing, upper terraces and louvered crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/lincoln-center/hawthorn-park-160-west-62nd-street/8451",
+      "use": "Southeast corner at Amsterdam, two-story base, beige brick and corner windows."
+    }
+  ]
+}

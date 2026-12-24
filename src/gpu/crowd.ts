@@ -1,3 +1,5 @@
+import {drawOrder,shapes as groups} from '../gl/instances';
+import {crownPixels,tinyPixels} from '../gl/trees';
 import type {Camera} from '../camera';
 import type {Geometry} from '../mesh';
 import {objectMesh} from '../objects';
@@ -6,9 +8,6 @@ import type {MeshBatch} from './batch';
 import {Block,bufferOf} from './device';
 import {INSTANCE} from './programs';
 
-/** Shape and level of detail of each draw. The order matches the groups in
- * src/gl/instances.ts. Only trees have levels past the first. */
-const groups=[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[0,1],[1,1],[2,1],[0,2],[0,3],[0,4]] as const;
 /** Street lamps and other lights are also drawn as glows, from the same instances. */
 const LAMPS=4,GLOWS=7,ARGS=5,LIGHT_ARGS=4;
 const LIGHTS=groups.length*ARGS;
@@ -55,7 +54,7 @@ fn replaced(p:vec2f,level:u32)->bool{
     if(any(abs(p-view.pivot.xy)>vec2f(view.radius+h))){return;}
     // Shadow detail follows the light's footprint. It remains fixed
     // within a cached shadow cell through any pan or zoom.
-    if(kind<3u&&h*select(16.,42.,view.high!=0u)<=view.radius){group=select(kind+8u,12u,kind==0u);}
+    if(kind<3u&&h*select(16.,42.,view.high!=0u)<=view.radius){group=select(kind+8u,12u,kind<2u);}
   }else{
     let cz=z+select(h*.53,0.,glow);
     let d=vec3f(p,cz)-view.eye;
@@ -66,7 +65,9 @@ fn replaced(p:vec2f,level:u32)->bool{
     let px=h*view.focal/max(depth,view.near);
     if(px<1.4||(kind==3u&&px<4.)){return;}
     if(kind<3u&&px<view.threshold){
-      group=select(select(select(8u,11u,px<11.),13u,px<view.tiny),kind+8u,kind>0u);
+      group=select(kind+8u,11u,px<11.);
+      if(px<view.tiny||(kind==1u&&px<11.)){group=13u;}
+      if(kind==2u){group=10u;}
     }
   }
   let slot=atomicAdd(&args[group*${ARGS}u+1u],1u);
@@ -171,9 +172,11 @@ export class Crowd {
       const bases=new Uint32Array(16);
       groups.forEach(([kind,lod],i)=>{
         // The sun sees full trees and one light plane level. A lens sees the rest.
-        const used=shadow?i!==11&&i!==13&&i!==8&&kind!==GLOWS:lod!==3;
-        bases[i]=base;this.present[i]=used&&counts[kind]>0;
-        if(this.present[i])base+=counts[kind];
+        const used=shadow?(lod===0&&kind!==GLOWS||i===10||i===12):lod!==3;
+        // Both tiny and shadow crowns may contain every conifer as well.
+        const count=counts[kind]+(i===12||i===13?counts[1]:0);
+        bases[i]=base;this.present[i]=used&&count>0;
+        if(this.present[i])base+=count;
       });
       this.offsets=[...bases];
       device.queue.writeBuffer(this.bases,0,bases);
@@ -203,7 +206,7 @@ export class Crowd {
     const {quality}=this,data=new ArrayBuffer(view.bytes);
     view.write(data,{right:c.right,up:c.up,forward:c.forward,eye:c.eye,bounds:c.city.bounds,
       extent:[c.width/(2*c.focal),c.height/(2*c.focal)],near:c.near,far:c.far,focal:c.focal,mpp:c.mpp,
-      threshold:quality==='high'?15:quality==='low'?42:25,tiny:quality==='high'?6.2:13.3,
+      threshold:crownPixels(quality),tiny:tinyPixels(quality),
       pivot:shadow?.pivot??[0,0,0],radius:shadow?.radius??0,shadow:!!shadow,high:quality==='high'});
     device.queue.writeBuffer(this.uniforms,0,data);
     device.queue.writeBuffer(this.args,0,this.template);
@@ -215,21 +218,23 @@ export class Crowd {
     }
     pass.end();
   }
-  /** Draws every shape. Tiny round crowns resolve their outline per fragment.
-   * Conical and simpler broad crowns are closed, so their far side can go. */
-  draw(pass:GPURenderPassEncoder,solid:GPURenderPipeline,round:GPURenderPipeline,closed=solid) {
+  // Only trees need cutouts. Conifer boughs need both sides.
+  draw(pass:GPURenderPassEncoder,solid:GPURenderPipeline,trees:GPURenderPipeline,twoSided=trees) {
     const {shapes}=this.crowds;
     let calls=0;
-    groups.forEach(([kind,lod],i)=>{
-      if(!this.present[i]||kind===GLOWS)return;
+    let active:GPURenderPipeline|undefined;
+    for(const i of drawOrder){
+      const kind=groups[i][0];
+      if(!this.present[i]||kind===GLOWS)continue;
       if(!calls++){
         pass.setVertexBuffer(0,shapes.vertices);
         pass.setIndexBuffer(shapes.indices,'uint32');
       }
-      pass.setPipeline(lod===4?round:kind===1||kind===0&&lod>0?closed:solid);
+      const pipeline=kind===1?twoSided:kind<3?trees:solid;
+      if(active!==pipeline){pass.setPipeline(pipeline);active=pipeline;}
       pass.setVertexBuffer(1,this.visible!,this.offsets[i]*INSTANCE);
       pass.drawIndexedIndirect(this.args,i*ARGS*4);
-    });
+    }
     return calls;
   }
   drawLights(pass:GPURenderPassEncoder,street:GPURenderPipeline,glow:GPURenderPipeline) {

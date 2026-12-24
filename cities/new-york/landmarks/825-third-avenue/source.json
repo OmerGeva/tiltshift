@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/825-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original geometry from NYC Open Data, City of New York. Simplified BIN 1081185 outline and 158.3 m roof, with 40 floors from PLUTO. USGS-derived tile steps inform shaft setbacks, 43.9 m deck and 13.2 m annex. Data available from U.S. Geological Survey, National Geospatial Program. Crown depth, floor spacing, glazing, lighting, planting, entrance and roof equipment are estimates. Other buildings on the lot remain in place.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 428602, BIN 1081185",
+      "use": "Placement, outline, bearing, replacement and 519.25 ft roof",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013247503",
+      "use": "Address match and 40 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "District 0_0, tile 3_3, command 144",
+      "use": "Survey step estimates for tower and lower roofs",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.durst.org/properties/825-third-avenue",
+      "use": "Entrance, dark mullions and planted wraparound terrace at floor 12."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.durst.org/uploads/properties/10/marketing_flyer/825Third_-_RoundUp_-_November_2021.pdf",
+      "use": "Street perspective, dark screened crown and contrast of podium and tower glazing."
+    }
+  ]
+}

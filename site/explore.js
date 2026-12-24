@@ -1,3 +1,4 @@
+import {somerset} from './ui/somerset.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
@@ -94,7 +95,8 @@ function updateURL(){
   if(!labels)search.set('labels','0')
   if(query.has('local'))search.set('local','')
   if(query.has('renderer'))search.set('renderer',query.get('renderer'))
-  history.replaceState(null,'','?'+search)
+  // Safari throws after 100 updates in 10 seconds. The next move catches up.
+  try{history.replaceState(null,'','?'+search)}catch{}
   drive.href='/navigation.html?'+new URLSearchParams({back:search.toString(),...(night?{theme:'night'}:{}),
     ...(query.has('local')?{local:''}:{}),...(query.has('renderer')?{renderer:query.get('renderer')}:{})})
   document.title=(place.value?place.selectedOptions[0].text:city.selectedOptions[0].text)+' · Tiltshift'
@@ -122,6 +124,7 @@ async function start(){
   css.href='./maplibre-gl.css'
   document.head.append(css)
   const catalog=await initialCatalog(loadCatalog)
+  if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
   if(requested)viewpoint={}

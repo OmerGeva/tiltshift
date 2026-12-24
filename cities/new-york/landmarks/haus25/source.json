@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/haus25",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of Haus25 at 25 Christopher Columbus Drive, Jersey City. Selected USGS laser returns constrain the skewed footprint, deck near 30 m, stepped roofs near 96, 163 and 183 m and plant rising to about 191 m. The mask follows the corresponding generated anchors. Terrace layout, garage elevations, rib spacing, mechanical screens, lighting and colors are estimates. The adjoining low school remains survey geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "hudson",
+      "record": "NJ_NE6Co_2_B23 K6D14 and K6D15, within 75 m of -74.03858282, 40.71761207. Tile 3/-8_-5 commands 64–71 (K6D14+K6D15/12,14,13 and K6D15/241,239,238,233,242 in order).",
+      "use": "Class 6 roofs against class 2 grade for placement, tier outlines, heights and replacement. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Hudson County 34017, tile 3/-8_-5 commands 64–71",
+      "use": "Inherited road, rail and water exclusions in the generated volumes used for the mask.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-boro",
+      "record": "Five boroughs, tile 3/-8_-5 commands 64–71",
+      "use": "Inherited NYC shore and island exclusion in the generated survey mask evidence.",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://verisresidential.com/wp-content/uploads/Haus25-PR.pdf",
+      "use": "Address, 56 stories and nominal 600-foot height comparison."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2021/06/the-charlottes-facade-nears-completion-at-25-columbus-drive-in-jersey-city.html",
+      "use": "Former Charlotte name, four bounding streets and adjacent school."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.eliccgroup.com/projects-main/haus25",
+      "use": "Corner and oblique views for contrasting white and gray frames, dark glazing, podium and stepped silhouette."
+    }
+  ]
+}

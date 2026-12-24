@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/two-new-york-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 125 Broad Street. The 67.0 by 43.2 m envelope and 12.64 degree rotation follow the footprint. Roof planes normalized to that center give a 156.1 m deck, roughly 151.5 m corners and plant to 164.3 m. Rib spacing, folds at the service floors, glazing recesses, lobby, roof trim and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1000006, DOITT 131404 (NYC OTI)",
+      "use": "Plan center, orientation, widths, mask and 511 ft roof check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000057501 (NYC DCP)",
+      "use": "125 Broad Street address and 40 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 131404 (NYC OTI), nine planes in new-york/3/-3_-8/0",
+      "use": "Roof tiers, corner returns, mechanical penthouse plan and elevations from the registered survey encoded in the full-detail tile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://westernspecialtycontractors.com/125-broad-street-new-york-ny/",
+      "terms": "reference-only",
+      "use": "Alias, aluminum panels, dark glazing and narrow elevation rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.witkoff.com/properties/125-broad-street",
+      "terms": "reference-only",
+      "use": "Long elevation, night appearance, recessed ground floor and alternating folded piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.newyorkbefore.com/place.php?building=two_new_york_plaza",
+      "terms": "reference-only",
+      "use": "Corner glass, intermediate mechanical break and pale roof screen."
+    }
+  ]
+}

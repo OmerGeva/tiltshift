@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/olympic-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry from NYC Open Data. The footprint fixes the southwest corner, -29.016 degree axis and 53.55 m south wall. CityGML tier dimensions aligned to that outline give a 13.4 m arcade wing, 87.9 m north shoulder, 184.7 m slab and 190.1 m screen (footprint roof field 189.6 m). Floor spacing, glazing modules, reflections, occupied rooms, entrances, louvers and roof equipment are illustrative estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 14834, BIN 1035481",
+      "use": "NYC OTI site, Fifth Avenue and East 51st Street bearing, base outline, 622 ft roof check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012877501",
+      "use": "NYC DCP address 641 5 Avenue and 51 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 14834, new-york tile 3/2_4 building 66",
+      "use": "NYC OTI survey roof tiers, rooftop screen and core dimensions, and replacement point from the matched building command.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Olympic_Tower",
+      "use": "North setback, two retail levels, 19 office and 30 residential stories, brown glass and black aluminum."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Tower_NY_by_David_Shankbone.JPG",
+      "use": "Visual comparison of broad and narrow elevations, bronze reflections and recessed roof screen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Olympic_Tower.JPG",
+      "use": "Street view of storefront glazing, paired horizontal rails and vertical framing."
+    }
+  ]
+}

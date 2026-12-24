@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/888-seventh-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry using NYC Open Data. Footprint axes and L plan from BUILDING, with quantized CityGML tiers aligned to those edges (about 1 m registration difference). Setback at 51 m, screen at 180.8 m and penthouses to 184.2 m. PLUTO floor count guides estimated spacing. Simplified roof recesses, equipment, lobby openings, canopy depths, fins, glazing colors, mechanical bands and occupancy are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "NYC OTI, BIN 1024895, DOITT 598929",
+      "use": "Location, street alignment, L footprint, mask and 592.22 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "NYC DCP, BBL 1010280029, 888 7 AVENUE",
+      "use": "Address, office use and 45 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "NYC OTI, DOITT 598929 via new-york/3/1_5/176, all 12 roof faces",
+      "use": "Setback, roof wells, screen and penthouse elevations and plan dimensions registered to footprint",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.vno.com/office/property/888-seventh-avenue/3311695/landing",
+      "use": "Vornado street and aerial photos for blue-green glazing, dark projecting vertical mullions, louver band at setback, red entrance trim and plaza context."
+    }
+  ]
+}

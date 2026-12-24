@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/599-lexington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original glass and aluminum tower based on NYC Open Data. Footprint aligned to street grid with small offsets reconciled to CityGML. Survey terraces at 26.8, 30.7, 133.6 and 167.5\u2013167.7 m (last pair averaged), deck 194.2 and perimeter 202.2 m retained over nominal 199.4 m footprint height. Floor spacing and count of visible strips interpret PLUTO's 47 floors and owner's 50 stories. Lobby recess, mullions, colors, lighting and roof equipment details estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036467, DOITT 193735, base_bbl=1013070023",
+      "use": "Placement, rotation, clipped Lexington corner, service notch and 654.14 ft roof cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan BBL 1013070023",
+      "use": "Confirm 599 Lexington Avenue in ZIP 10022 and O4 office use, 47 reported floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 193735, new-york level 3 tile 3_4 command 44",
+      "use": "Survey roof polygons and elevations for setbacks, screen and plant, and associated building position for replacement.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.599lex.com/overview",
+      "use": "Block frontage, 50-story description and tall lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2024/01/td-cowen-lease-599-lexington-avenue/",
+      "use": "Corner view showing recessed entrance, round support and diagonal upper silhouette."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2020/01/law-firm-shearman-sterling-reups-338k-sf-midtown-headquarters/",
+      "use": "Oblique facade view for blue-green glazing, transoms and silver pier rhythm."
+    }
+  ]
+}

@@ -51,7 +51,7 @@ for(const pre of document.querySelectorAll('main pre')){
   block.dataset.lang=label.textContent=pre.dataset.lang??'JavaScript'
   bar.append(label)
   const topic=pre.closest('section').id
-  if((id||topic==='popover')&&!pre.closest('section').querySelector('.code-heading a')){
+  if((id&&!examples[id].guide||topic==='popover')&&!pre.closest('section').querySelector('.code-heading a')){
     const link=document.createElement('a')
     link.textContent='Try it ↗';link.href='/?example='+(id??topic)+'#code';bar.append(link)
   }

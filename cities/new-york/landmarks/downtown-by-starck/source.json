@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/downtown-by-starck",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original masonry tower and terrace. NYC's combined footprint includes the low 23 Wall corner, retained here under one replacement mask. Simplified 31 survey faces into stepped wings and a chamfered mechanical crown at 168.8 m. Floor spacing, paired bays, stone courses, screen ribs, roof garden and circular deck feature are illustrative. NYC Open Data inputs retain their terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1078988, DOITT 184418, base BBL 1000260001",
+      "use": "NYC OTI footprint, Broad Street bearing, shared corner and 553.7 ft roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 184418, full-detail 3/-3_-8 building 56, 31 roof faces",
+      "use": "NYC OTI roof levels, wing depths, corner cutbacks, terrace and mask anchor from the matched survey.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Manhattan BBL 1000267501, 15 BROAD STREET",
+      "use": "NYC DCP lot address, location and 42-floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/15_Broad_Street",
+      "terms": "reference-only",
+      "use": "L-shaped plan relationship with 23 Wall, gray brick and limestone palette."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Broad_Street_P.jpg",
+      "terms": "reference-only",
+      "use": "Corner view of the narrow return, vertical piers, stepped shoulders and dark rooftop screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:15_Broad_Street_August_2017_02.jpg",
+      "terms": "reference-only",
+      "use": "Low corner portal, tall ground openings, paired upper lights and terrace trees."
+    },
+    {
+      "kind": "reference",
+      "url": "https://downtownbystarcknyc.com/",
+      "terms": "reference-only",
+      "use": "Condominium name, address and roof park."
+    }
+  ]
+}

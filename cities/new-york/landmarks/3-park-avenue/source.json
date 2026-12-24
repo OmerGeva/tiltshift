@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/3-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT geometry. NYC Open Data from OTI and DCP. PLUTO lot origin and 42 floors, footprint and CityGML levels from tile 3/1_1 building 128. The survey roof deck at 162.7 m is close to the footprint height of 161.7 m. The screen reaches 168.6 m. Simplified stepped school roofs and regularized tower about 44.5 degrees from the street grid. Bay depths, floor spacing, school openings, canopy, rooftop machinery, palette and occupied rooms are estimates. Photos and rendering consulted for appearance only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 599862, BIN 1087537",
+      "use": "Confirm school outline, grid rotation, diagonal frontages and roof height range.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008897501",
+      "use": "Address match, site origin, floor count and lot dimensions.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 599862 via new-york/3/1_1/128",
+      "use": "Decoded roof faces for tower widths and location, replacement anchor, terrace levels, crown and equipment heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/28758_500x650.jpg",
+      "use": "Scattered school windows and tall ground piers"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/41533_500x792.jpg",
+      "use": "Three office bays and corner glazing"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/1648_500x650.jpg",
+      "use": "Open crown, rooftop fans and sloping fins"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://citylimits.org/wp-content/uploads/2014/10/nt.jpg",
+      "use": "School entrance recess and doors"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/31155_500x650.jpg",
+      "use": "Glazing subdivisions and warm brick hue"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2016/11/3-park-nw-view-16-09-20.jpg?quality=80",
+      "use": "Office canopy design and metal cladding in entrance rendering"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2013/01/3parkavenue_aerial_mg.jpg",
+      "use": "Aerial check of upper parapet and school roof plant"
+    }
+  ]
+}

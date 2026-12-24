@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/633-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model of 633 Third Avenue based on NYC Open Data. PLUTO locates the 41-story condominium. Footprint and local CityGML roof faces simplified to the avenue grid, retaining the 27.3 to 43.6 m shoulders, 157.7 m slab and 160.8 m lift housing. Bay counts, floor spacing, glass and green brick colors, mullions, crown screens, canopy, rooftop equipment and room lighting estimated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037174, DOITT 832110",
+      "use": "Footprint, entrance recess, orientation, replacement and 515 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013147502, 633 3 AVENUE",
+      "use": "Site anchor, address and 41 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 832110, new-york/3/2_2/216",
+      "use": "Survey roof tiers, tower plan, rooftop bulkhead and mask position from local full detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://timeequities.com/properties/633-third-avenue",
+      "use": "Green glazed brick, tinted windows, vertical fins, street entrance and wings from avenue view."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://633third.net/wp-content/uploads/2023/11/633-Third-Exterior-Aerial-1.jpg",
+      "use": "Aerial appearance of crown vents, roof equipment, setbacks and recessed avenue facade."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/88-morgan",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of the western tower. USGS returns relative to median nearby ground constrain the roughly 38 by 31 m stepped tower, 20–24 m platform, 142 m bay setbacks, 164 m parapet and mechanical tiers up to about 178 m. Estimated facade divisions, colors, portico, pool arrangement and crown trim. The platform division is approximate to preserve the adjoining Bay Street tower.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "hudson",
+      "record": "USGS_LPC_NJ_NE6County_B23_K6D15.laz within 65 m of 40.71977328 N 74.03636892 W. Tile 3/-8_-5 commands 134–138, 143, 145 (3DEP/K6D15/320,289,290,301,298,304,317 respectively).",
+      "use": "Class 6 roofs and class 2 ground for position, tiers, orientation and heights. Generated outlines and anchors for partial podium cut and tower replacement. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Hudson County 34017, tile 3/-8_-5 commands 134–138, 143, 145",
+      "use": "Upstream road, rail and water exclusion in the generated survey geometry used to fit masks. U.S. Census Bureau.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-boro",
+      "record": "New York City, five boroughs, tile 3/-8_-5 commands 134–138, 143, 145",
+      "use": "NYC Open Data shoreline exclusion inherited through the generated building records used for masking.",
+      "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gace.net/projects/trump-plaza",
+      "terms": "reference-only",
+      "use": "Project identity, parking platform, stepped crown and side projections in the construction photograph."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hudsoncondos.com/communities/88-morgan-residences/",
+      "terms": "reference-only",
+      "use": "55 floors, pool terrace, warm buff piers, divided glazing and pale upper stories of the taller tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/jersey-city/88-morgan-residences-88-morgan-street/84871",
+      "terms": "reference-only",
+      "use": "Address at Washington, completion in 2008 and roof deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Trump_Plaza_(Jersey_City)",
+      "terms": "reference-only",
+      "use": "Former name and distinction from the later Bay Street phase."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Trump_Bay_Street",
+      "terms": "reference-only",
+      "use": "Shorter 50-story companion at 65 Bay Street excluded from scope."
+    }
+  ]
+}

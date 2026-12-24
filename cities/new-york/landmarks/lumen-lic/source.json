@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/lumen-lic",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of Lumen LIC at 23-15 44th Road. NYC Open Data footprint rotated into local axes and simplified at short edges, with PLUTO lot anchor and 753 ft (229.5 m) roof datum. Tower plate, offsets, podium recesses, floor spacing, balconies, landscaping, roof equipment and lighting estimated. Uses 66 visible stories per construction coverage, versus 67 in PLUTO.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1302905, BIN 4619459, BBL 4004360001 (3/8_2/13)",
+      "use": "Base outline, orientation, replacement mask and roof height of 753 ft",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "Queens BBL 4004360001, 43-30 24 STREET, PLUTO 26v3",
+      "use": "Lot coordinate for local origin and address match",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2025/12/lumen-lic-nears-completion-at-23-15-44th-road-in-long-island-city-queens-2.html",
+      "use": "Address alias and block identification, story count, reflective tower, red brick base and fifth-floor terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lumenlic.com/",
+      "use": "Visual reference for bronze framing, offset rounded balcony stack, glass grid and illuminated screened crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1716480313/MyListing/public/prod/rinzgb4zbkkupjegk56p.pdf",
+      "use": "Exterior illustrations on pages 1\u20133 for storefront rhythm, screened openings, recessed entries and terrace character on different sides."
+    }
+  ]
+}

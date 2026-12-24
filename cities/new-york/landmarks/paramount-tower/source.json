@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/paramount-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of the NYC Open Data footprint and surveyed roof tiers. The 526 ft footprint height is a cross-check against the 157.7 m terrace and 169.9 m crown. Simplified setbacks, estimated projecting bays, apartment spacing, occupancy, roof equipment and columned entry. City of New York data retain their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 937454, BIN 1087340",
+      "use": "NYC building identity, outline, alignment and 526 ft roof datum",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1009190014",
+      "use": "NYC address match, 52 floors and building dimensions for scale",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 937454 via new-york 3/2_1 building 383",
+      "use": "NYC roof planes for stepped plan, survey anchor, replacement mask and penthouse heights",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.glenwoodnyc.com/properties/midtown%2Beast/paramount-tower/",
+      "use": "Address, rose brick and limestone, driveway and 52-story count"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/murray-hill/paramount-tower-240-east-39th-street/4189",
+      "use": "Exterior and entry photographs for angled panes, grille strips, dark frames and colonnade"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/murray-hill/paramount-tower-240-east-39th-street/review/4189",
+      "use": "Through-block address and apartment use"
+    }
+  ]
+}

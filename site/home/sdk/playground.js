@@ -1,4 +1,4 @@
-import {colors,examples,initial,modelFor,opening,paint,snippet} from './examples.js'
+import {colors,examples,initial,modelFor,opening,paint,snippet,tint} from './examples.js'
 
 import {release} from './release.js'
 const $=id=>document.getElementById(id)
@@ -8,8 +8,9 @@ const copyLabel='Copy JavaScript'
 export function playground({theme,setTheme,onReady}){
   const tabs=[...document.querySelectorAll('[data-run]')]
   const screen=$('code-map'),tools=$('sample-tools'),status=$('map-status'),source=$('snippet').querySelector('code')
-  const state=initial()
-  let active=Object.hasOwn(examples,requested())?requested():'highlight'
+  const state=initial(theme())
+  let active=tabs.some(tab=>tab.dataset.run===requested())?requested():'highlight'
+  let picked=false
   let map,library,pending,overlay,version=0
 
   const setup=$('show-setup')
@@ -77,6 +78,7 @@ export function playground({theme,setTheme,onReady}){
     if(active==='highlight'){
       const names=['Coral','Blue','Jade','Violet','Pink']
       const swatches=options(colors.map((v,i)=>[v,names[i]]),state.color,value=>{
+        picked=true
         state.color=value;overlay?.update({color:value})
       })
       swatches.forEach((b,i)=>{
@@ -216,6 +218,11 @@ export function playground({theme,setTheme,onReady}){
   },{rootMargin:'250px'}).observe(screen)
   new ResizeObserver(()=>{if(examples[active].view)reset()}).observe(screen)
   new MutationObserver(()=>{
+    // Each light has its own first color until somebody picks one.
+    if(!picked&&state.color!==tint(theme())){
+      state.color=tint(theme())
+      if(active==='highlight'){overlay?.update({color:state.color});controls();code()}
+    }
     if(active==='start'||active==='night'){
       state.theme=theme();controls();code()
     }

@@ -7,6 +7,8 @@ import type {CityManifest,Landmark,LngLat,Point,View} from './types';
 
 export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
 export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'> {
+  /** Independent tile root for a region published outside the main release. */
+  tiles?:string;
   places:Place[];
   coverage:{width:number;height:number;values:string};
 }
@@ -57,7 +59,7 @@ export async function loadRegion(base:string,region:Region,signal:AbortSignal,te
 
 /** The overview is a fallback for missing tiles. Read it when it suits. */
 export function openRegion(base:string,region:Region,signal:AbortSignal,terrain:boolean,streetDetail:boolean) {
-  const root=base+region.id+'/';
+  const root=(region.tiles?rootURL(region.tiles):base)+region.id+'/';
   const files=arrivals.get(region);
   if(files)arrivals.delete(region);
   const binary=async(file?:string)=>file?(await get(root+file,signal,files)).arrayBuffer():undefined;

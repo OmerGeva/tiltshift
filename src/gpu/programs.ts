@@ -4,7 +4,7 @@ import {STRIDE} from '../mesh';
 
 /** Bytes of one tree or lamp: position, size, variation, turn and ground. */
 export const INSTANCE=28;
-const {offset:_,pageLevel:__,instanced:___,tinted:____,...shared}=surface.uniforms;
+const {offset:_,pageLevel:__,instanced:___,tinted:____,treeDraw:_tree,...shared}=surface.uniforms;
 
 export const blocks={
   surface:new Block(shared,{height:'f32'}),
@@ -26,17 +26,20 @@ struct Draw{offset:vec3f,page:i32}
 @group(0) @binding(5) var mirrored:texture_2d<f32>;
 @group(0) @binding(6) var linear:sampler;
 @group(0) @binding(7) var coverImage:texture_2d<f32>;
+@group(0) @binding(8) var foliage:texture_2d<f32>;
 /** Discarding costs hidden surface removal on a tiled GPU. Leave it out of
  * every pipeline that never needs it. */
 override paged=false;
 override clipped=false;
 override holes=false;
+override treeBatch=false;
 /** Values that a whole pass shares. As constants they remove branches and
  * free registers, so more fragments run at once. */
 override phase=0;
 override plain=false;
 override softness=-1;
 fn specialize(){
+  treeDraw=treeBatch;
   if(phase==1){night=0.;}
   if(phase==2){night=1.;shadows=false;}
   if(plain){reflectance=0.;farEnd=0.;}
@@ -53,6 +56,7 @@ fn sample_blockers(p:vec2f)->vec4f{
   return vec4f(textureLoad(shade,clamp(vec2i(flipped(p)*vec2f(size)),vec2i(0),size-1),0));
 }
 fn sample_mirrorImage(p:vec2f)->vec4f{return textureSampleLevel(mirrored,linear,flipped(p),0.);}
+fn sample_foliage(p:vec2f)->vec4f{return textureSample(foliage,linear,p);}
 fn sample_coverImage(p:vec2f)->vec4f{return textureSampleLevel(coverImage,linear,p,0.);}
 ${surface.code
   .replace('if(replaced()){','if(paged&&replaced()){')
@@ -99,7 +103,10 @@ fn place(slot:u32){
 @vertex fn object(@location(0) a:vec3f,@location(1) n:vec4f,@location(2) b:vec4u,@location(3) c:vec2f,@location(4) d:vec2u,
   @location(5) e:vec4f,@location(6) f:vec3f)->Varyings{
   load();
+  // The depth pipeline shares one object entry point with street
+  // furniture. Identify its trees by the four reserved materials.
   pageLevel=-1;instanced=true;
+  treeDraw=b.x==50u||b.x==51u||b.x==52u||b.x==55u;
   position=a;normal=n;properties=vec4f(b);uv=c;metric=vec2f(d);instance=e;orientation=f;
   return project();
 }
@@ -226,7 +233,8 @@ export class Programs {
       {binding:4,visibility:fragment,sampler:{type:'comparison'}},
       {binding:5,visibility:fragment,texture:{}},
       {binding:6,visibility:fragment,sampler:{}},
-      {binding:7,visibility:fragment,texture:{}}]});
+      {binding:7,visibility:fragment,texture:{}},
+      {binding:8,visibility:fragment,texture:{}}]});
     this.layout=device.createPipelineLayout({bindGroupLayouts:[this.surfaceLayout]});
   }
   module(label:string,code:string) {
@@ -239,7 +247,8 @@ export class Programs {
     return {label:'surface',layout:this.layout,
       vertex:{module,entryPoint:p.shape,buffers:layouts[p.shape]},
       fragment:{module,entryPoint:'lit',constants:{paged:+!!p.paged,clipped:+!!p.clipped,holes:+!!p.holes,
-        phase:p.phase??0,plain:+!!p.plain,softness:p.softness??-1},
+        // Among instanced objects, only trees use cutouts.
+        treeBatch:+(p.shape==='object'&&!!p.holes),phase:p.phase??0,plain:+!!p.plain,softness:p.softness??-1},
         targets:[{format:sceneFormat,...mode==='pane'&&{blend:{
           color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},
           // Keep the receiver flag of the opaque surface behind each pane.
@@ -336,7 +345,7 @@ export class Programs {
       }
       list.push(['cast '+shape+paged,this.caster({shape,paged})]);
     }
-    for(const p of [{shape:'object',cull:'back',samples},{shape:'full',mode:'flat',samples},{shape:'compact',mode:'flat',paged:true,samples},
+    for(const p of [{shape:'object',holes:true,cull:'back',samples},{shape:'full',mode:'flat',samples},{shape:'compact',mode:'flat',paged:true,samples},
       {shape:'full',mode:'pane',samples}] as const)add(p);
     list.push(['present'+samples,this.full('present'+samples,presentCode(samples))]);
     await Promise.all(list.map(([key,descriptor])=>this.compile(key,descriptor)));

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/museum-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the residential tower at 15 West 53rd Street, excluding adjoining museum wings. NYC OTI footprint edges measure 22.57 by 34.27 m at -28.65 degrees. Stepped crown simplified from NYC roof faces with the overlapping lower plant roof omitted. Estimated gallery base, entrance, loggia depth and extent, floor spacing, mullions, roof details, glass tones and occupied rooms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1034537, DOITT 1115019, objectid 55721",
+      "use": "Center, street bearing, rectangular outline and replacement anchor in tile 3/2_4 command 111. Roof height 589 ft (179.53 m) as a cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012697501",
+      "use": "Museum Tower Condominium lot identity and 52 floors. Lot address 5 West 53 Street differs from the residential entrance.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1115019 via new-york/3/2_4/111",
+      "use": "Roof faces at 159.8, 160.9, 167.7, 177.1 and 179.9 m and setback widths, aligned to the footprint.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/midtown-west/museum-tower-15-west-53rd-street/review/4579",
+      "terms": "reference-only",
+      "use": "Residential address, subtle blue and green glass variation, inset balconies and horizontal bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://museumtower-nyc.com/img/museum-NYC-Condos.jpg",
+      "terms": "reference-only",
+      "use": "Street view of dark stacked balcony recess and silver framing above the base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/planning/download/pdf/applicants/env-review/53_west_53/08_feis.pdf",
+      "terms": "reference-only",
+      "use": "MoMA block context, reflective metal and glass, and 52 stories."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/two-grand-central-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original through-block office tower. NYC PLUTO locates the lot and reports 43 floors (marketed as 44). BIN and address ranges agree despite a conflicting footprint name. Rotated the NYC footprint to street axes and simplified CityGML tiers to a 149.6 m roof with screens up to 159.1 m, compared with 150.4 m nominal footprint height. Corner radii, podium transition, floor rhythm, cladding, recessed entrances, mechanical detailing and occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 195296, BIN 1036176",
+      "use": "Footprint, orientation, mask and roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012990027",
+      "use": "Through lot, location, age and floor count",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 195296, New York tile 3/3_3 building 11",
+      "use": "Survey roof elevations and tier extents",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://nycpropertymarket.com/property/1012990027-147-east-44-street",
+      "use": "Cross-check the two street address ranges for the same BIN."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://azzets.com/teardowns/2-grand-central-tower",
+      "use": "Check the alternate 147 East 44th tax address for the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://investors.bxp.com/news-releases/news-release-details/boston-properties-completes-acquisitions-540-madison-avenue-and/",
+      "use": "Through-block identity and marketed floor count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/office/ny/new-york/140-east-45th-street/s239152s122142631-l",
+      "use": "Name at 140 East 45th Street and completion year."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.metro-manhattan.com/buildings/2-grand-central-tower/",
+      "use": "Street view of cylindrical supports, podium and continuous ribbon glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2018/03/metlife-lends-260m-140-east-45th/",
+      "use": "Opposite elevation, rounded setbacks, pinkish spandrels, glazed canopy and curved crown."
+    }
+  ]
+}

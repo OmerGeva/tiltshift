@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/three-lincoln-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT miniature of the condominium tower on the Amsterdam Avenue corner. NYC Open Data from the City of New York supplies footprint, placement and roof measurements. The contiguous Lincoln Center North wing and Rose Building remain survey geometry. Estimated stone courses, entrance, residential floor spacing, corner cuts, glazing, service equipment and occupancy. The roof survey takes precedence over the single footprint height.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 730756, BIN 1028836 and adjoining DOITT 626739, BIN 1077844",
+      "use": "Tower outline, street grid angle, center and joint with retained wing.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1011377501",
+      "use": "Match 160 WEST 66 STREET and Three Lincoln Center Condo to survey lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 730756 and 626739 via new-york/3/1_7 commands 23 and 22",
+      "use": "Tower roof tiers, mechanical screen, shared base heights and replacement mask for command 23 only.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/lincoln-center/3-lincoln-center-160-west-66th-street/7475",
+      "use": "Exterior photos of the pale gridded podium, grouped openings, gray glass, rose bands, clipped corner and vertical reveal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/lincoln-center/3-lincoln-center-160-west-66th-street/review/7475",
+      "use": "Tower identity, adjacent Rose Building and approximately 44 residential levels over ten base stories."
+    }
+  ]
+}

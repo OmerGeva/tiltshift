@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/100-united-nations-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original interpretation of 100 United Nations Plaza on East 48th Street. Rounded NYC block-aligned footprint and CityGML tiers. Used the 169.9 m survey high point over the 169.16 m footprint height. Interpreted 49 floors including lobby. Estimated wedge slopes, balcony profiles, facade divisions, finishes, canopy and room lighting. NYC data retains its own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "OTI BIN 1039205, DOITT 592308, object 499106",
+      "use": "Placement, grid angle, plan and mask. Compare height_roof 555 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "OTI DOITT 592308, 19 roof faces in new-york/3/4_3/310",
+      "use": "Podium, shaft extents, rear projections, terrace widths and elevations, wedge base and maximum height.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "DCP BBL 1013417503",
+      "use": "Cross-check lot and 49 floors against the 52-story marketing count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.newyorkitecture.com/100-united-nations-plaza/",
+      "terms": "reference-only",
+      "use": "Address, contrasting balcony patterns, wedge grilles, bronze bands and gabled entry as seen from multiple angles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/turtle-bay-united-nations/100-united-nations-plaza/review/94",
+      "terms": "reference-only",
+      "use": "East 48th Street location, 52-story description, triangular and wrap balconies, brass and glass canopy."
+    }
+  ]
+}

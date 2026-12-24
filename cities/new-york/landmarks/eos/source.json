@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "new-york/eos",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "EOS at 855 Avenue of the Americas. NYC Open Data (City of New York) supplies the lot point, rotated footprint, floor count and 497 ft roof datum (151.5 m). Original interpretation of the five-level podium and glass slab. Tower plan and offset, floor spacing, terraces, sash rhythm, colors, room lighting and mechanical equipment above the roof are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1281401, BIN 1088841",
+      "use": "Podium outline, street orientation, replacement mask and 497 ft roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008067502",
+      "use": "Address, lot coordinates and 41 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/855-6th-avenue/9895",
+      "use": "Address alias and exterior photographs showing paired white sashes, reflective glass, silver screen and asymmetric roof step."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imgs.6sqft.com/wp-content/uploads/2016/02/20031624/855-Sixth-Avenue-EOS-100-West-31st-Street-Durst-2-1024x768.jpg",
+      "use": "Storefront rhythm, office levels and terrace planting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imgs.6sqft.com/wp-content/uploads/2015/03/21003149/855-Sixth-Avenue-855-Avenue-of-the-Americas-Durst-Fetner-NYC-4.jpg",
+      "use": "Tower orientation relative to avenue and setback from podium."
+    }
+  ]
+}

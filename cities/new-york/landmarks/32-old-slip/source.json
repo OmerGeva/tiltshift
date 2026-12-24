@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/32-old-slip",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of 32 Old Slip. The footprint and tile center set the alignment and mask. City roof faces are regularized to symmetric steps around a 55 by 56 m base. The main roof is near the 167.84 m footprint height, inside a 174.4 m screen. Floor spacing, granite bands, glazing, arcade piers, doors, plant details and occupancy are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 301993, BIN 1000867",
+      "use": "Footprint, alignment, replacement center and roof height cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000350001, 77 Front Street",
+      "use": "Lot identity, 36 floors and construction date.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 301993, 32 roof faces in new-york/3/-3_-8/12",
+      "use": "Shoulder widths and elevations, octagonal screen, inset roof and mechanical enclosures.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/32_Old_Slip",
+      "use": "One Financial Square alias, block frontages, granite and glass construction and public arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/32-old-slip/2511",
+      "use": "Visual check of striped stepped elevations, dark chamfers and uninterrupted glass crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2020/05/policygenius-signs-for-85k-sf-in-rxrs-financial-district-tower/",
+      "use": "Oblique photograph for stone piers between ribbon windows, short returns and reflective corner framing."
+    }
+  ]
+}

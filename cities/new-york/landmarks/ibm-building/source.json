@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/ibm-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model based on NYC Open Data. Street-aligned footprint and simplified survey planes with a 178.7 m roof deck (footprint height 584.86 ft), 184.1 m parapet and 184.8 m plant. Uses the architectural count of 41 stories for visual spacing, while PLUTO lists 43. Entrance cut, bay and floor spacing, roof vents, glazing folds, garden planting and occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 372340, BIN 1035778",
+      "use": "Site coordinates, street alignment, outer footprint and roof height cross-check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012920015",
+      "use": "Address, office use and floor count cross-check",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 372340, tile 3/3_5 building 80",
+      "use": "Survey roof planes for tower, annex, atrium and rooftop equipment, and replacement position",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/590_Madison_Avenue",
+      "use": "41-story architectural count, three-story corner cantilever, granite and glass ribbons and bamboo garden."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/wp-content/uploads/sites/3/2017/02/590-madison-avenue.jpg?crop=1&h=489&quality=80&w=763",
+      "use": "South view showing folded garden roof, glazed framing and diagonal tower face."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.amazonaws.com/images.skyscrapercenter.com/thumbs/21598_500x650.jpg",
+      "use": "Corner view for glazing tint, horizontal spandrel rhythm and flush edges."
+    }
+  ]
+}

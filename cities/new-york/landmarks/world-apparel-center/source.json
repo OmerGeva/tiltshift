@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "new-york/world-apparel-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model based on NYC OTI and City Planning data. Regularized the stepped footprint about its survey anchor, aligning CityGML sections to footprint edges. Used 47.5 m wing roofs, 147.4 m recessed deck, 153 m rim and 156.5 m mechanical roofs. Floor distribution, fin pitch, colors, glazing, entrance, lights and roof equipment are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015275, DOITT 367643",
+      "use": "Photogrammetric perimeter, orientation, site center, replacement and 499.35 ft roof cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008150001",
+      "use": "Address identity and 42 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 367643, tile 3/0_3 building 107",
+      "use": "Survey roof sections for wing heights, east recess, parapet and rooftop plant.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.1411broadway.com/wp-content/uploads/2025/06/1411-Broadway-Brochure-V7.pdf",
+      "use": "Pages 2–5 photographs for pale vertical fins, dark spandrels, crown screen, flanking wings and glazed Broadway entrance beneath a slim canopy."
+    }
+  ]
+}

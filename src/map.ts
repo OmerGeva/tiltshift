@@ -5,6 +5,7 @@ import {Map as HostMap,LngLat as Position,type Map as LibreMap,type MapOptions} 
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {coverRoot,coverCredit} from './cover';
+import {bindRotation} from './camera/rotate';
 import {bindCamera} from './camera/host';
 import {profile} from './camera/perspective';
 import {loadCatalog,type Handover} from './catalog';
@@ -72,6 +73,8 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   }
   const settings:MapOptions&{webgpuDevice?:GPUDevice|null}={
     maxPitch:70,maxZoom:21.5,centerClampedToGround:false,
+    // A diagonal drag should not reverse its yaw as it crosses the horizon.
+    dragRotate:host.aroundCenter===undefined?{around:'center',movement:'linear'}:true,
     pixelRatio:Math.min(devicePixelRatio||1,compactView(quality??'auto',el.clientWidth,el.clientHeight)?1.5:2),
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
@@ -123,6 +126,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     map.on('error',error);map.on('style.load',loaded);
   });
   install();
+  bindRotation(map,host);
   if(adaptivePitch&&!host.transformCameraUpdate)bindCamera(map,layer,host);
   // Restoration starts an asynchronous style rebuild. The native route
   // layers and insertion points become available on its next style.load. The

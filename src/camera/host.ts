@@ -98,6 +98,7 @@ export function bindCamera(map:Host,layer:TiltshiftLayer,options:MapOptions){
     map.scrollZoom.setWheelZoomRate(rate);
   }
   map.on('wheel',event=>{
+    if(event.defaultPrevented)return;
     pinch=false;
     const c=map.getCanvas(),r=c.getBoundingClientRect(),e=event.originalEvent;
     point=aroundWheel?undefined:[(e.clientX-r.left)*c.clientWidth/r.width,(e.clientY-r.top)*c.clientHeight/r.height];

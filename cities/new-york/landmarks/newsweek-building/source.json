@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/newsweek-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model based on City of New York open data. Rounded CityGML tiers and notched plan with a 158.7 m crown versus 157.8 m footprint roof field. Small terrace differences are averaged. Pier spacing, windows, entrance, parapet trim, rooftop machinery and occupied rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035454, DOITT 329028",
+      "use": "Verify notched outline, orientation and 517.83 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012850015",
+      "use": "444 Madison Avenue, 42 floors and office use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 329028 via new-york/3/2_4/41",
+      "use": "Tile anchor, replacement, tower and setback dimensions and roof elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.skyscrapercenter.com/building/newsweek-building_nathaniel-lindsey1.jpg",
+      "use": "Nathaniel Lindsey, CTBUH. Narrow end bays, stepped shoulders and crown profile."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.skyscrapercenter.com/building/newsweek-building_nathaniel-lindsey2.jpg",
+      "use": "Nathaniel Lindsey, CTBUH. Paired dark windows and pale vertical piers along the broad face."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.optimalspaces.com/rent-office-444-madison-avenue/",
+      "use": "Limestone base, brick upper walls, glass lobby and steel canopy."
+    }
+  ]
+}

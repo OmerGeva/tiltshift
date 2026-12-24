@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/330-madison-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "330 Madison Avenue. Original simplified geometry from NYC OTI footprint and roof survey and DCP PLUTO. Local axes follow the footprint. CityGML terraces are regularized, merging minor rear steps. Main roof 151.4 m versus footprint height 150.6 m, with an open perimeter screen to 162.2 m. Floor spacing, mullion rhythm, colors, vents, lobby, roof equipment and night occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035348, DOITT 845432, base BBL 1012770014",
+      "use": "Name, footprint centre, alignment, replacement bounds and 494.16 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012770014, 330 MADISON AVENUE",
+      "use": "Address, lot dimensions and 40 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 845432, tile 3/2_3 building 2",
+      "use": "Surveyed setback edges and roof elevations including the high screen",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mdeas.com/330madison",
+      "terms": "reference-only",
+      "use": "Architect reference for reflective insulated overcladding, fine tower joints and pale lobby finishes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wwglass.com/project/330-madison-avenue/",
+      "terms": "reference-only",
+      "use": "Installer photos 3, 5, 9 and 11 for podium fins, lighter tower, dark mechanical grilles and three-bay entrance canopy."
+    }
+  ]
+}

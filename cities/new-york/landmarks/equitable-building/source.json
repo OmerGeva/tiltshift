@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/equitable-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "NYC Open Data lot point and simplified rotated footprint with east and west light courts. The 165.8 m survey roof sets the penthouse level. Estimated main cornice at 160 m and center cap at 169 m follow published proportions. Interpretive floor spacing, paired sash, granite portals, trim, terrace and rooftop plant. The 36 exposed levels follow architectural descriptions rather than the tax floor count.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 201736, BIN 1001026",
+      "use": "NYC footprint rotated into local metres for walls, courts and replacement mask. Roof 544 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000477501, MN block 47 lot 7501",
+      "use": "Confirm 120 Broadway, 1915, and locate origin at lot point.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 201736, new-york/3/-3_-7/3",
+      "use": "Provenance of generated roof geometry removed with the building. No planes copied.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Equitable_Building_(Manhattan)",
+      "terms": "reference-only",
+      "use": "Exterior levels, H above seventh story, paired bays, arched entrances, green spandrels, upper colonnade and relative penthouse heights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.silversteinproperties.com/portfolio-properties/120-broadway",
+      "terms": "reference-only",
+      "use": "Confirm building identity, restored Beaux-Arts character and rooftop amenities."
+    }
+  ]
+}

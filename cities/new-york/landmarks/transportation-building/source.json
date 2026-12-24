@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/transportation-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the Transportation Building. NYC Open Data footprint and CityGML terraces simplified into rectangular wings, projecting corner bays and a chamfered shaft with a 166.1 m roof. Intermediate ledges, crown split, floor spacing, rear fenestration, rooftop equipment, trim, colors and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 770512, BIN 1001241",
+      "use": "Site, rotation, street outline and roof height check (547.39 ft).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1000880018, Manhattan",
+      "use": "225 Broadway identity, 44 floors and frontage check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 770512, new-york 3/-3_-6 command 26",
+      "use": "CityGML roof faces via the survey tile for setbacks, roof levels, clipped corners and replacement center.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://braunmgmt.com/building/225-broadway/",
+      "use": "Name and Broadway elevation with paired bays, light base and awnings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Transportation_Building_225_Broadway.jpg",
+      "use": "Arched window heads, three-part crown and corbel bands.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.newyorkbefore.com/place.php?building=transportation_building",
+      "use": "Oblique view of brick coloration, corner setbacks and upper shaft proportions.",
+      "terms": "reference-only"
+    }
+  ]
+}

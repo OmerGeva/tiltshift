@@ -19,6 +19,7 @@ flat out vec4 highlight;
 uniform mat4 transform;
 uniform bool instanced;
 uniform bool groundOnly;
+uniform bool treeDraw;
 uniform vec3 viewRight;
 uniform vec3 viewUp;
 uniform vec3 offset;
@@ -28,6 +29,15 @@ out vec4 UV;
 flat out vec4 M;
 // Two programs share the seams of the city.
 invariant gl_Position;
+vec3 pigment(float hue,float value){
+  vec3 baseLeaf=vec3(.194,.587,.559)+min(hue,10.)*vec3(.04,.014,-.036);
+  if(hue==11.)baseLeaf=vec3(.95,.585,.491);
+  if(hue==12.)baseLeaf=vec3(.543,.289,.361);
+  if(hue==13.)baseLeaf=vec3(.933,.541,.612);
+  if(hue==14.)baseLeaf=vec3(.799,.837,.526);
+  if(hue==15.)baseLeaf=vec3(.634,.483,.829);
+  return baseLeaf+vec3(1.,.79,.36)*((value-8.)*.021);
+}
 void main(){
   highlight=tinted&&normal.w==0.?accent:vec4(0.);
   P=position+offset; N=normal.xyz; M=properties; UV=vec4(uv,metric/16.);
@@ -45,45 +55,142 @@ void main(){
   if(instanced){
     mat2 rot=mat2(orientation.x,orientation.y,-orientation.y,orientation.x);
     vec3 p=position;
-    M.y=mod(instance.w,256.);
-    M.z=floor(instance.w/256.);
-    if(M.x==50.&&M.w==254.){
-      float spread=.854+.218*fract(M.y*.382344);
-      if(M.z==1.||M.z==6.)spread*=1.136;
-      if(M.z==3.||M.z==5.)spread*=.852;
-      P=vec3(instance.xy,orientation.z+.635*instance.z+.14);
-      P+=instance.z*(viewRight*p.x*spread+viewUp*p.y*spread+cross(viewRight,viewUp)*p.z);
-      gl_Position=transform*vec4(P,1.);
-      return;
-    }
-    if(M.x==50.&&M.w>254.){
-      float seed=fract(M.y*.382344);
-      float spread=.851+.218*seed;
-      if(M.z==1.||M.z==6.)spread*=1.136;
-      if(M.z==3.||M.z==5.)spread*=.852;
-      P=vec3(instance.xy,orientation.z+.648*instance.z+.14);
-      P+=instance.z*(viewRight*p.x*.376*spread+viewUp*p.y*(.353+.026*seed));
-      UV.xy=p.xy;
-      gl_Position=transform*vec4(P,1.);
-      return;
-    }
-    if(M.x==50. || M.x==51. || M.x==52. || M.x==55.){
-      // Vary crown width, tilt and branching height without allocating
-      // a second instance stream for each genus.
-      float seed=fract(M.y*.382344);
-      float spread=.858+.215*seed;
-      if(M.z==1.)spread*=1.146;
-      else if(M.z==2.)spread*=1.074;
-      else if(M.z==3.)spread*=.687+.286*(1.-p.z);
-      else if(M.z==4.)spread*=1.044;
-      else if(M.z==5.)spread*=.61+.422*p.z;
-      else if(M.z==6.)spread*=1.226;
-      p.x*=spread;
-      p.y*=spread*(.871+.193*fract(M.y*.546));
-      if(M.z==2.)p.z+=.119*max(0.,.51-abs(.5-p.z));
-      if(M.z==6.)p.z-=.219*length(p.xy);
-      p.x+=max(0.,p.z-.056)*(.108*fract(M.y*.838)-.037);
-      p.z+=max(0.,.5-abs(.5-p.z))*(.2*seed-.096);
+    if(treeDraw){
+      // All levels, the sun and the mirror see the same packed crown.
+      uint tree=uint(abs(instance.w));
+      float size=(.12+.04*float(tree&31u))*(1.+.095*orientation.x);
+      float lift=.05*(float((tree>>5u)&15u)-6.)+.054*orientation.y;
+      float taper=.12*(float((tree>>9u)&15u)-8.);
+      float rise=.059*(float((tree>>13u)&7u)-4.);
+      M.z=float((tree>>16u)&15u);
+      M.y=4.+float((tree>>20u)&7u)+1.69*orientation.y;
+      // The two proxy meshes use 254 (shadow) and 255 (distant).
+      // UV.w holds the depth scale. Its sign flags the distant mesh.
+      bool proxy=M.x==50.&&M.w>=254.;
+      bool tuft=tree>=8388608u;
+      if(M.x!=52.)M.yzw=pigment(M.z,M.y);
+      if(proxy){
+        // Project a crown of revolution on the light or camera plane.
+        // A column viewed from above must still have a round footprint.
+        // The distant conifer borrows the same two triangles, with a
+        // miniature tiered silhouette in place of the round disc.
+        bool pine=instance.w<0.;
+        if(pine)M.x=55.;
+        float radius=(pine?.64:.46)*size;
+        float halfHeight=(pine?.41:.34)*(1.-lift);
+        float height=mix(radius,halfHeight,viewUp.z*viewUp.z);
+        float middle=1.-halfHeight+.2*rise;
+        P=vec3(instance.xy,orientation.z+middle*instance.z+.14);
+        P+=instance.z*(viewRight*p.x*radius+viewUp*p.y*height+cross(viewRight,viewUp)*p.z);
+        N=(p.x*viewRight+p.y*viewUp)*.73+vec3(0.,0.,middle-.647)*1.93;
+        UV.xy=p.xy;
+        if(viewUp.z<0.)UV.y=-p.y;
+        UV.z=middle+viewUp.z*p.y*height;
+        UV.w=-.31*instance.z;
+        gl_Position=transform*vec4(P,1.);
+        return;
+      }
+      float scale=size*(M.x==55.?2.36:M.x==51.?2.12:1.33);
+      scale*=1.+taper*(p.z-.59);
+      float edge=dot(p.xy,p.xy);
+      if(M.x==52.){
+        // The low fork stays rooted even when a high vase-shaped crown
+        // pulls the ends of the branches up.
+        scale=mix(clamp(size*1.27,.82,1.53),scale,smoothstep(.003,.028,edge)*smoothstep(.12,.31,p.z));
+        lift*=smoothstep(.16,.47,p.z);
+      }
+      if(properties.w==2.){
+        // Joints stay anchored. Spruces carry a heavy skirt, while
+        // the open pines splay their tips and lose the lower tiers.
+        float joint=metric.x/16384.;
+        float branch=metric.y/16384.-1.;
+        float irregular=max(0.,taper)*branch;
+        float fall=(tuft?1.083:1.016)-.38*rise-.476*irregular;
+        p.z=joint+lift*(1.-joint)+(p.z-joint)*fall;
+        p.z+=rise*edge*1.8;
+        scale*=1.+.33*irregular;
+      }else p.z+=lift*min(1.-p.z,2.4*p.z)+rise*edge*9.;
+      p.x*=scale;
+      p.y*=scale*(.93+.075*orientation.y);
+      float lean=.034*orientation.x+.004;
+      p.x+=max(0.,p.z-.06)*lean;
+      if(M.x!=52.&&properties.w==0.){
+        vec2 xy=rot*p.xy;
+        vec3 toward=cross(viewRight,viewUp);
+        if(dot(toward,vec3(transform[0].w,transform[1].w,transform[2].w))>0.)toward=-toward;
+        float width=metric.x*(scale/16384.);
+        float height=metric.y*((1.-lift)/16384.);
+        if(M.x==50.&&rise<-.2){
+          // Trailing willow boughs end above the ground.
+          height=min(.92*p.z,height+1.04*max(0.,.684-p.z));
+          width*=.82;
+        }else if(M.x==50.){
+          // Shift volume between the central leader of a pear and the
+          // outer branches of a vase-shaped elm, keeping the same tip.
+          float flare=.58*taper+.23*rise;
+          if(position.z>.768){
+            p.z+=height*.31*flare;
+            height*=1.-.31*flare;
+            width*=1.-.39*flare;
+          }else if(edge>.0){
+            width*=1.+.15*flare;
+            height*=1.+.31*flare;
+          }
+        }
+        float sizeY=mix(width,height,viewUp.z*viewUp.z);
+        vec2 face=normal.xy;
+        if(M.x==50.){
+          if(orientation.x+position.y<0.)UV.x=-uv.x;
+          if(tuft)UV.x+=2.;
+        }
+        vec3 side=viewRight*face.x+viewUp*face.y;
+        vec3 dome=viewRight*(face.x*width)+viewUp*(face.y*sizeY)+toward*(normal.z*width*.42);
+        P=vec3(instance.xy,orientation.z+.14)+(vec3(xy,p.z)+dome)*instance.z;
+        N=side*.738+vec3(xy,p.z-.647)*2.07;
+        UV.z=p.z+dome.z;
+        if(viewUp.z<0.)UV.y=-uv.y;
+        UV.w=.265*instance.z;
+        gl_Position=transform*vec4(P,1.);
+        return;
+      }
+      if(properties.w==2.){
+        P=vec3(instance.xy,orientation.z+.14)+vec3(rot*p.xy,p.z)*instance.z;
+        N=vec3(rot*normal.xy,normal.z);
+        // A depth-only shadow has no needle cutouts. Contract the
+        // unpainted corners towards the spine in the light projection.
+        if(transform[3].w==1.)P.xy-=rot*p.xy*(.14*instance.z*abs(uv.x));
+        UV.z=p.z;
+        UV.w=.134*instance.z;
+        gl_Position=transform*vec4(P,1.);
+        return;
+      }
+      if(properties.w==1.){
+        // Face each leaf to the camera along its own radial axis.
+        float root=metric.y/16384.;
+        root+=lift*(1.-root);
+        vec3 stem=vec3(rot*vec2(lean*(root-.06),0.),root);
+        vec3 axis=vec3(rot*p.xy,p.z)-stem;
+        vec3 side=normalize(cross(axis,cross(viewRight,viewUp))+vec3(.00001));
+        vec2 blade=transform[3].w==1.?vec2(uv.x-uv.y,uv.x+uv.y)*.5:uv;
+        // Crop the empty side of the palm card before rasterization.
+        // Its unused atlas space holds the distant pine silhouette.
+        if(M.x==51.&&transform[3].w!=1.){
+          blade.x=.65*uv.x+(side.z<0.?-.35:.35);
+          UV.x=side.z<0.?-blade.x:blade.x;
+        }
+        float width=metric.x/16384.;
+        vec3 q=stem+axis*(.5+.54*blade.y)+side*(width*scale*blade.x);
+        P=vec3(instance.xy,orientation.z+.14)+q*instance.z;
+        N=side*blade.x*.74+axis*2.72+vec3(0.,0.,.738);
+        UV.z=q.z;
+        UV.w=.147*instance.z;
+        gl_Position=transform*vec4(P,1.);
+        return;
+      }
+      N.z*=scale;
+    }else{
+      M.y=mod(instance.w,256.);
+      M.z=floor(instance.w/256.);
     }
     P.xy=instance.xy+(rot*p.xy)*instance.z;
     P.z=p.z*instance.z+0.14+orientation.z;
@@ -170,6 +277,7 @@ uniform vec2 haze;
 uniform float farEnd;
 uniform vec3 horizon;
 ${residency}
+uniform bool treeDraw;
 uniform vec3 viewRight;
 uniform vec3 viewUp;
 uniform float reflectance;
@@ -177,6 +285,7 @@ uniform vec3 plane;
 uniform vec2 resolution;
 uniform highp sampler2D mirrorImage;
 uniform highp sampler2D coverImage;
+uniform highp sampler2D foliage;
 uniform bool hasCover;
 uniform float mpp;
 uniform float cssFocal;
@@ -278,6 +387,71 @@ vec3 ground(int k){
   }
   return vec3(.922,.912,.871);
 }
+// The light sees a different side of the cap. A single depth lookup
+// measures the thickness of foliage between this surface and the sun.
+float treeShadow(float radius){
+  vec3 s=(light*vec4(P,1.)).xyz*.5+.5;
+  float edge=max(abs(s.x-.5),abs(s.y-.5));
+  if(edge>=.5||s.z>1.||s.z<0.)return 0.;
+  float depth=max(span,1200.)/.775;
+  float d=(s.z-texture(blockers,s.xy).r)*depth-texel*.38*span;
+  return (1.-smoothstep(.408,.499,edge))*(.34*smoothstep(.52*radius,1.65*radius,d)
+    +.57*smoothstep(2.18*radius,4.1*radius,d));
+}
+vec3 treeColor(int k,vec3 v){
+  vec3 n,base;
+  float lit,ambient;
+  if(k==52){
+    n=normalize(N+vec3(.00001));
+    lit=smoothstep(-.28,.91,dot(n,sun));
+    float wood=.947+.047*min(1.,M.z*.14)+.018*(M.y-8.)+.29*UV.x;
+    base=vec3(.561,.405,.295)*wood;
+    base*=.96+.115*smoothstep(.052,.19,UV.x);
+    base+=vec3(.066,.039,.017)*(1.-smoothstep(.0,.106,abs(UV.x-.33)));
+    ambient=.703+.3*smoothstep(0.,.087,UV.y);
+  }else{
+    vec2 q=UV.xy;
+    float light=.535;
+    float r=dot(q,q);
+    if(UV.w>0.||k==55){
+      vec2 st=.25+.25*vec2(q.x,-q.y);
+      if(k!=50)st.y+=.5;
+      if(k==51)st.x+=.5;
+      // Sample inside the 16 x 32 pine so tips survive minification.
+      if(UV.w<0.)st=vec2(.5625,.741)+vec2(.05,-.094)*q;
+      if(q.x>1.)q.x-=2.;
+      light=texture(foliage,st).r;
+      r=1.27-light;
+    }
+    if(r>1.)discard;
+    float puff=sqrt(max(0.,1.-dot(q,q)));
+    n=normalize(N+puff*v+vec3(.00001));
+    float tip=smoothstep(.29,1.,UV.z);
+    lit=smoothstep(-.376,.96,dot(n,sun));
+    float tint=light-.548;
+    base=M.yzw+vec3(1.,.52,.064)*(.247*(tip-.47)+.169*(puff-.55)+.465*tint);
+    base+=vec3(.131,.096,.06)*smoothstep(.61,.975,dot(n,sun));
+    ambient=.779+.141*tip+.101*puff+.693*tint;
+    if(k==55){
+      float fresh=.5-.5*UV.y;
+      ambient+=.36*fresh-.154+.36*tint;
+      base+=vec3(.183,.093,-.074)*fresh;
+    }
+  }
+  float shadow=0.;
+  if(shadows)shadow=treeShadow(k==52?.085:abs(UV.w))*(1.-smoothstep(3.4,5.,mpp))*(1.-smoothstep(.8,1.,night));
+  float ao=ambient*(1.-shadow*.059);
+  float lowSun=1.-smoothstep(.22,.69,sun.z);
+  vec3 sky=mix(vec3(.598,.604,.68),vec3(.757,.809,.907),n.z*.5+.5);
+  sky*=1.-vec3(.195,.18,.149)*lowSun;
+  vec3 direct=mix(vec3(.414,.339,.219),vec3(.775,.445,.115),lowSun);
+  vec3 day=base*(sky+direct*lit*(1.-shadow))*ao+vec3(.012,.015,.018);
+  if(k==52)day+=base*(vec3(.258,.164,.067)*lit+.121*smoothstep(.61,.98,dot(n,v)));
+  vec3 shadeColor=k==52?vec3(.176,.255,.398):vec3(.135,.39,.526);
+  vec3 dark=(base*shadeColor+vec3(.015,.027,.071))*(.772+lit*.325+max(0.,n.z)*.109)*ao;
+  return mix(day,dark,smoothstep(.0,.958,night))+
+    night*(1.-night)*4.*(vec3(.246,.081,.009)*lit*(1.-shadow)+vec3(.01,.0,.05));
+}
 vec4 surfaceColor(vec3 v) {
   // Form derivatives in uniform control flow, before any discard.
   vec3 dx=dFdx(P),dy=dFdy(P);
@@ -303,15 +477,9 @@ vec4 surfaceColor(vec3 v) {
     float footprint=sqrt(max(dot(dx.xy,dx.xy),dot(dy.xy,dy.xy)));
     return vec4(waterColor(k,v,dx.xy,footprint,river),soft==0?1.:${waterMark});
   }
+  if(treeDraw)return vec4(treeColor(k,v),1.);
   float var=M.y/255.;
   vec3 n=normalize(N+vec3(.00001));
-  if(k==50 && M.w>254.){
-    float r=dot(UV.xy,UV.xy);
-    if(r>1.)discard;
-    vec3 toward=cross(viewRight,viewUp);
-    if(dot(toward,v)<0.)toward=-toward;
-    n=UV.x*viewRight+UV.y*viewUp+sqrt(max(0.,1.-r))*toward;
-  }
   if(k>=96)n=normalize(cross(dx,dy));
   if (k>=64 && k!=69 && dot(v,n)<0.) n=-n;
   float cosine=dot(n,sun);
@@ -392,30 +560,8 @@ vec4 surfaceColor(vec3 v) {
     }
   } else if(k<48) {
     base=roof(k-40,var,n);
-  } else if(k==50 || k==51 || k==55) {
-    // Upper leaves catch the sun. The underside borrows colour from
-    // the grass and the crowns lower on the same branching structure.
-    float tip=smoothstep(.32,1.,UV.y);
-    if(k==50 && M.w>254.)tip=smoothstep(.32,1.,.648+n.z*.351);
-    float seed=fract(var*31.753);
-    float grade=var*.52+.48*tip;
-    vec3 deep=vec3(.186,.548,.402),pale=vec3(.643,.848,.409);
-    if(M.z==1.)pale=vec3(.513,.785,.398);
-    if(M.z==2.){deep=vec3(.341,.617,.302);pale=vec3(.722,.857,.372);}
-    if(M.z==3.)deep=vec3(.142,.468,.32);
-    if(M.z==4. && seed>.47){deep=vec3(.873,.458,.499);pale=vec3(1.,.891,.814);}
-    if(M.z==5.)pale=vec3(.856,.862,.318);
-    if(M.z==6.)pale=vec3(.68,.803,.486);
-    if(k==55){deep=vec3(.148,.413,.384);pale=vec3(.379,.701,.483);}
-    base=mix(deep,pale,grade);
-    if(k==51)base*=vec3(.931,.963,.989);
-    ambient=.767+.244*tip;
-    float back=pow(saturate(dot(-v,sun)),4.);
-    base+=vec3(.042,.059,.013)*back;
-    float fine=1.-smoothstep(.062,.247,mpp);
-    if(fine>.0)base*=1.+fine*.086*(noise2(P.xy*4.6+P.z*2.2)-.52);
   } else if(k<64) {
-    base=k==52?vec3(.54,.393,.26):k==54?vec3(.788,.485,.26):vec3(.337,.374,.391);
+    base=k==54?vec3(.788,.485,.26):vec3(.337,.374,.391);
     if(k==56){base=vec3(1.,.952,.8);emissive=vec3(1.3,1.08,.68);}
     if(k==57) base=vec3(.991,.647,.155);
     if(k==60) emissive=base=vec3(.968,.249,.103);
@@ -655,7 +801,7 @@ vec4 surfaceColor(vec3 v) {
   day+=mix(vec3(.766,.908,1.),vec3(1.,.71,.443),lowSun)*spec*glaze;
   vec3 shadeColor=vec3(.176,.255,.398);
   if (k>=64 && k<96) shadeColor=vec3(.391,.442,.59);
-  if (k==3||k==4||k==5||k==50||k==51||k==55||k==87) shadeColor=vec3(.135,.381,.502);
+  if (k==3||k==4||k==5||k==87) shadeColor=vec3(.135,.381,.502);
   if (road || k==20 || k==22 || k==24 || k==25 || k==26) shadeColor=vec3(.28,.328,.433);
   vec3 dark=(base*shadeColor+vec3(.012,.022,.064))*(.772+lit*.325+max(0.,n.z)*.109)*ao;
   dark+=glaze*spec*vec3(.23,.411,.717);

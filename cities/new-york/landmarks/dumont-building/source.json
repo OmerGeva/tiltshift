@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/dumont-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model using NYC Open Data. Street outline follows the footprint, with upper tiers simplified from the CityGML planes through 165.6 m versus 164.6 m in BUILDING. Small rear notches omitted. Floor spacing, piers, openings, entrance, crown, colors, occupancy and lattice antenna to 192.6 m are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035728, DOITT 272530",
+      "use": "L-shaped street footprint, bearing and roof height cross-check (539.99 ft).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012890021",
+      "use": "515 Madison Avenue identification and 42 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 272530, new-york/3/3_4/14",
+      "use": "Survey placement, replacement center, eight roof planes and setback dimensions.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gfpre.com/files/515-madison-avenue-v7-c1df907f.pdf",
+      "terms": "reference-only",
+      "use": "Pages 1 and 2 show the arched portal, bronze canopy, light masonry, crown fins and rooftop antenna."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forgotten-ny.com/2012/06/nycs-cable-stayed-bridges/",
+      "terms": "reference-only",
+      "use": "Madison frontage window rhythm, contrasting spandrels and broadcast history."
+    }
+  ]
+}

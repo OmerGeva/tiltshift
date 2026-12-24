@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/eagle-lofts",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of the converted factory and residential tower. NYC Open Data footprint rings simplified in a street-aligned frame around the PLUTO lot point. The 598 ft roof is taken as the bulkhead top. Tower extent inferred from the wider northeast wing and courtyard jog. Estimated loft height, floor spacing, window rhythm, blind wall, rooftop garden, pavilion, screens and entry details. No imagery incorporated.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4003487, DOITT 6378, base_bbl 4002660003",
+      "use": "Exterior and courtyard rings, street angle, replacement mask and 598 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "QN block 266 lot 3, 43-22 QUEENS STREET, version 26v3",
+      "use": "Address match, lot anchor and 54 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.slcearch.com/project/43-22-queens-street/",
+      "use": "Address, glass tower and reuse of the water tower as a pavilion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkyimby.com/2016/11/54-story-790-unit-eagle-electric-redevelopment-rises-to-18th-floor-at-43-22-queens-street-long-island-city.html",
+      "use": "Six warehouse stories and identification of the high roof as the bulkhead."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/the-new-skyline/another-sky-high-rental-tower-tops-out-long-island-city/11822",
+      "use": "Construction photographs and street rendering only, for blind end wall, factory bays and glass annex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rockrose.com/building/eagle-lofts/",
+      "use": "Roof deck photo for square pavilion, pale trim, planting and dark window frames."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Visual check of courtyard, planted roofs and tower orientation only."
+    }
+  ]
+}

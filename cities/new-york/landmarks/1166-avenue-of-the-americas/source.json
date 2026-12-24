@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/1166-avenue-of-the-americas",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original square curtain-wall tower on the NYC footprint, rotated clockwise 28.78 degrees. Survey roof faces at 174.4 and 182.8 m take precedence over the nominal footprint height. The 18-bay grid, mechanical rows, recessed lobby, canopy, roof fittings, finishes and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 188669, BIN 1071414, mappluto_bbl 1012617501",
+      "use": "Plan centre, rotation, footprint and replacement mask. Check nominal roof of 570 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012617501",
+      "use": "Confirm address and 44 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 188669, tile 3/1_3 command 72",
+      "use": "Main deck and offset plant enclosure dimensions and elevations from matched roof faces.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hoffarch.com/project/marsh-inc-headquarters-1166-ave-of-the-americas/",
+      "terms": "reference-only",
+      "use": "Curtain wall proportions, gray grid, blue reflections and interrupted dark louver rows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://1166aveofamericas.com/",
+      "terms": "reference-only",
+      "use": "Entrance photo for pale projecting canopy, glazed lobby and dark entrance piers."
+    }
+  ]
+}

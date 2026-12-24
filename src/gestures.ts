@@ -111,7 +111,7 @@ export function gestures(el:HTMLCanvasElement,controller:Controller) {
     const second=e.pointerType==='touch'&&lastTap&&last-lastTap.time<285&&length(origin,lastTap.point)<30;
     controller.stop();
     el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,origin);
-    right=e.button!==0||e.shiftKey||e.ctrlKey;
+    right=e.button!==0||e.shiftKey||e.ctrlKey||e.metaKey;
     moved=pointers.size>1;
     dragZoom=undefined;
     const c=controller.camera();

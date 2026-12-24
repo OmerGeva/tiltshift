@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/bristol-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original model of Bristol Plaza at 200 East 65th Street. NYC OTI footprint and 3-D survey with DCP PLUTO lot location and floor count. Simplified surveyed massing uses separate 159.7 m tower deck and 173.9 m open crown instead of the single 537.54 ft footprint height. Bay geometry, floor spacing, glazing, retail and entrance treatments, vault profile, dishes and lighting are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1076307, DOITT 453953",
+      "use": "Outer plan, street alignment, roof height check and replacement extent",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 453953, tile 3/4_5 building 437",
+      "use": "Survey roof partitions, setbacks, elevations and mask center",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1014197502",
+      "use": "Address, origin and 50 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/lenox-hill/bristol-plaza-200-east-65th-street/3371",
+      "use": "Exterior photographs from the plaza and entrance for bay arrangement, window trim, limestone base and awning colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/lenox-hill/bristol-plaza-200-east-65th-street/review/3371",
+      "use": "Third Avenue retail frontage, beige brick, midblock curved roof and open crown with dishes."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {leaves,side,levels} from './foliage';
 import {clipTime} from '../gl/scene';
 import { Camera, clamp, rad, displacement } from '../camera';
 import {Ranges,clipPlanes} from './ranges';
@@ -259,6 +260,7 @@ export class Renderer implements Scene.Engine {
   private ground:Batch;
   private target?:Target;
   private mirror?:Target;
+  private foliage:WebGLTexture;
   private empty:WebGLTexture;
   private land?:WebGLTexture;
   private pages?:WebGLTexture;
@@ -295,6 +297,14 @@ export class Renderer implements Scene.Engine {
     this.post=new Program(gl,fullScreen,post,true);
     this.bloomProgram=new Program(gl,fullScreen,bloomShader,true);
     this.lamps=new Program(gl,lightVS,lightFS,true);
+    this.foliage=gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D,this.foliage);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,side,side,0,gl.RED,gl.UNSIGNED_BYTE,leaves());
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,levels-1);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
     this.lightsVAO=gl.createVertexArray()!;
     const m=new Mesh();
     for(const [x,y] of [[-200000,-200000],[200000,-200000],[200000,200000],[-200000,200000]])
@@ -396,17 +406,24 @@ export class Renderer implements Scene.Engine {
       gl.uniform3fv(loc.viewRight,camera.right);
       gl.uniform3fv(loc.viewUp,camera.up);
     }
+    let treeDraw=false;
     for(const list of this.instances.collect(camera,items,shadow,aside)) {
       if(!list.count||list.kind===7)continue;
+      const tree=list.kind<3;
+      if(treeDraw!==tree){
+        treeDraw=tree;
+        gl.uniform1i(loc.treeDraw,+tree);
+      }
       const obj=this.objects[list.lod][list.kind];
-      // These crowns are closed. A palm leaf has two sides, and a near tree
-      // open twigs. In a mirror the water cuts every tree open.
-      cull(!shadow&&!mirror&&(list.kind===1||list.kind===0&&list.lod>0&&list.lod<4));
+      // Broadleaf caps and palm fronds face the eye. Folded conifer
+      // boughs need both sides, as do the cutaway trees in a mirror.
+      cull(!shadow&&!mirror&&(list.kind===0||list.kind===2));
       gl.bindVertexArray(obj.vao);
       list.bind(true);
       gl.drawElementsInstanced(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0,list.count);
       this.calls++;this.triangles+=obj.count*list.count/3;
     }
+    if(treeDraw)gl.uniform1i(loc.treeDraw,0);
     cull(false);
     if(!shadow&&items.some(item=>item.paneIndices)){
       gl.uniform1i(loc.instanced,0);
@@ -598,6 +615,7 @@ export class Renderer implements Scene.Engine {
       gl.uniform1i(l.shade,0);
       gl.uniform1i(l.pages,4);
       gl.uniform1i(l.coverImage,5);
+      gl.uniform1i(l.foliage,6);
       gl.uniform1i(l.hasCover,+!!this.land);
       gl.uniform1i(l.blockers,3);
       gl.uniform1f(l.span,this.shadowSpan);
@@ -608,6 +626,7 @@ export class Renderer implements Scene.Engine {
     };
     const slow=general&&uniforms(general);
     const l=fast?uniforms(fast):slow!;
+    gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,this.foliage);
     gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,this.land??this.empty);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shade);
     gl.activeTexture(gl.TEXTURE4);
@@ -785,6 +804,7 @@ export class Renderer implements Scene.Engine {
     this.wires?.destroy();
     this.sky?.destroy();
     this.lamps.destroy();gl.deleteVertexArray(this.lightsVAO);
+    gl.deleteTexture(this.foliage);
     this.mirror?.destroy();gl.deleteTexture(this.empty);gl.deleteTexture(this.shade);gl.deleteSampler(this.rawDepth);gl.deleteFramebuffer(this.shadow);
   }
 }

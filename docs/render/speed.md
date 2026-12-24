@@ -3,7 +3,7 @@
 Both renderers leave out what cannot be seen, and draw the rest as before.
 
 * **Trees and street furniture** (`src/gl/grove.ts`): each tile keeps them in runs of 64 neighbours with a box. A run outside the view is skipped, and one inside at a single level of detail is copied whole. Only runs at an edge are looked at one by one. WebGPU makes the same selection in a compute shader.
-* **Closed crowns**: the far side of a conical tree, or of a broad one past the first level of detail, is culled in the main view. Everything else is drawn from both sides, as it has open parts. That includes trees in a mirror, which the water cuts open, and shadows.
+* **[Tree crowns](trees.md)** use one set of instanced meshes for all cities. Broadleaf clusters and palm fronds face the camera. Folded conifer branches, reflections and the shadow pass keep both sides.
 * **Water** (`src/gl/pools.ts`): records are kept in runs like the trees. A mirrored view leaves out tiles under the water or behind the glass. Lamps stay, as their light reaches past them.
 * **Mirrored views** on WebGL use a shader specialized for day or night, as the main view does.
 

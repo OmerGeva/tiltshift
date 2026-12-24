@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/mima",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "Original MIT model of the shared MiMA and Yotel structure. NYC OTI footprint rotated to the street grid (121.4 by 51.5 m overall, 609.9 ft roof field). Rounded OTI 3-D roof planes govern the 187 m slab, 84 m wing, 15.4–24.6 m podium and 195.4 m crown. DCP PLUTO reports 59 floors versus 63 marketed by Related. Facade divisions, projecting glass accents, roof equipment, landscaping, entrances and lighting are estimates. NYC Open Data inputs retain their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1088437, DOITT 1158178",
+      "use": "Position, street bearing, L-shaped perimeter, replacement point and roof height cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1158178, tile 3/-1_4 command 53",
+      "use": "Roof planes for podium, hotel, tower, setbacks and mechanical enclosures.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010517502",
+      "use": "Lot identity and 59-floor count for facade spacing.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.related.com/our-company/properties/mima",
+      "use": "Confirm 450 West 42nd, glass tower, marketed story count and shared Yotel development. Exterior photo shows contrasting glass planes and flat skyline."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3-us-west-2.amazonaws.com/transparentcity/uploads/images/000/039/564/original/450_West_42nd_Street_Exterior1.jpg",
+      "use": "Street view photograph of reflective corner, warm horizontal cladding, ribbon windows and planted terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://static.verychic.com/images/29270/en/desktop/yotel_14.jpg",
+      "use": "Violet illumination and hexagonal rhythm around hotel corner."
+    }
+  ]
+}

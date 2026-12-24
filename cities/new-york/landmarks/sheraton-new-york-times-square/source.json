@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/sheraton-new-york-times-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "NYC Open Data, City of New York. Original simplified geometry aligned to the footprint and matched CityGML tiers. Use the 140.8 m slab, 60 m wing and 152.4 m upper roof from the survey in preference to a single footprint roof height of 494.09 ft (150.6 m). Podium corners simplified. Room spacing, number of visible bands, granite piers, canopy, screen treatment, materials and occupancy are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1023159, DOITT 541660",
+      "use": "Hotel identity, location, orientation, podium outline, replacement mask and roof height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1010050001",
+      "use": "Confirm 811 7 Avenue, hotel class and 49 recorded floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 541660, matched survey in new-york/3/1_5/9",
+      "use": "Bent slab, wing, podium and roof plant extents and elevations.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Sheraton_New_York_Times_Square_Hotel",
+      "use": "Confirm folded form, yellow brick bands, marble ends and granite podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://4.bp.blogspot.com/-zOUpqyaYB0Y/U50o4tqcyNI/AAAAAAAAAQA/uv-1vzJUSwg/s1600/6a00d83452166469e2017ee6651df4970d.jpg",
+      "use": "Check dusk appearance of ribbon windows, pale end wall and rounded corner hall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://image-cdn.didatravel.com/Image/US/1657/a8ee8bbb_b.jpg",
+      "use": "Check street-level glazing, framed entrance and wing finishes."
+    }
+  ]
+}

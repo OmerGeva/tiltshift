@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "new-york/mercantile-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-23",
+  "description": "10 East 40th Street. Original MIT geometry using NYC Open Data. The 22.1 by 60.8 m through-block footprint is aligned to the surveyed street wall. Rectangular tiers simplify the 13 packed roof faces, retaining their main setback heights and 188.8 m summit (618.72 ft footprint roof field). Floor spacing, side and rear bays, masonry details, terrace trim, lighting and the hip profile within the upper envelope are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 292236, BIN 1017601",
+      "use": "NYC OTI footprint corners, orientation, roof elevation above grade and replacement mask",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008690066",
+      "use": "NYC DCP address, through lot and 48 floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 292236, new-york/3/1_2/229",
+      "use": "NYC OTI CityGML via packed survey faces for terrace extents, levels and roof envelope",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:10_E_40th_St_New_York_City_2024.jpg",
+      "use": "Mercantile name, elevated view of copper hips, upper arcade, central arch, pale masonry and side window groups."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tower40nyc.com/wp-content/uploads/2022/10/intro-image.jpg",
+      "use": "Street perspective for paired outer bays, three central window stacks, belt courses and crown detailing."
+    }
+  ]
+}
