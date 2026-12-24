@@ -78,8 +78,9 @@ export async function createMap({onFirstView,terrainWindows,...options}:InstantO
   let map:Map|undefined;
   try {
     check();
-    if(!late)await preview?.complete;
-    const {createMap}=await library();
+    // The preview is interactive now. Load the host while the remaining
+    // buildings arrive, and let the preview finish before building the host.
+    const [{createMap}]=await Promise.all([library(),late?undefined:preview?.complete]);
     await preview?.quiet();
     const current=preview&&{...preview.display,...pose(preview.controls.getView())};
     map=await createMap({...options,catalog,...current},preview);
@@ -106,7 +107,7 @@ function covered(region:Region,view:View,width:number,height:number,top=0) {
   if(!(view.zoom>=12&&view.zoom<=21.5&&view.pitch<=70&&view.altitude>=0&&view.altitude<=650))return false;
   const flat={...region,relief:undefined,landmarks:[]} as unknown as CityManifest;
   const c=lens(flat,view,width,height);
-  const probes:Point[]=[],limit=solidAt(view.zoom);
+  const probes:Point[]=[],limit=solidAt(view.zoom,region);
   for(const x of [0,.5,1])for(const y of [top,.5,1]){
     const p=c.ground([x*width,y*height] as Point);
     if(!p.every(Number.isFinite)||coverageAt(region,p[0],p[1])<limit)return false;

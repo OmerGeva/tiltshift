@@ -76,7 +76,8 @@ export class Anchors {
         }
       } else if(e.options.occlude!==false&&this.map.getZoom()>=13.5&&this.map.getPitch()>10&&
         this.map.getLayer('bk-houses')&&this.map.getLayoutProperty('bk-houses','visibility')!=='none') {
-        hidden=this.map.queryRenderedFeatures(flat,{layers:['bk-houses']}).length>0;
+        hidden=this.map.queryRenderedFeatures(flat,{
+          layers:this.map.getLayersOrder().filter(id=>id.startsWith('bk-houses'))}).length>0;
       }
       const translate=delta[0]||delta[1]?delta[0].toFixed(2)+'px '+delta[1].toFixed(2)+'px':e.translate;
       const visibility=hidden?'hidden':e.visibility;

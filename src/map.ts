@@ -14,6 +14,7 @@ import {orbitLayer} from './gl/orbit';
 import {patient,wantsGPU,type Backend} from './backend';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
+export {lotRegion,type Lot} from './lot';
 export {TiltshiftLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
 export type {PositionBinding,MarkerOptions as PositionMarkerOptions} from './layer';
 export type {NavigationModel,NavigationPart,NavigationOBJ} from './gl/pointer/vehicle';

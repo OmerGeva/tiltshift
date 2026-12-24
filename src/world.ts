@@ -2,10 +2,11 @@ import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpe
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
+import {driveway,replaced,share,type Drive} from './access';
 import {coverCredit,coverIndex,hasCover,usOnly} from './cover';
-import {coverageAt,local,rootURL,solidAt,survey} from './catalog';
+import {coverageAt,local,rootURL,solidAt,survey,type Region} from './catalog';
 import type {TiltshiftLayer} from './layer';
-import type {Theme} from './types';
+import type {LngLat,Theme} from './types';
 
 /** An OpenMapTiles-compatible TileJSON URL or vector source, e.g. PMTiles.
  * The default service is external. Set false to use only bundled data. */
@@ -18,7 +19,7 @@ const imageryCredit='<a href="https://science.nasa.gov/earth/earth-observatory/"
   '<a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO</a>';
 const tone=(day:string,night:string):Expr=>['case',['==',['global-state','bk-night'],true],night,day];
 
-function lightScale<T extends string|number>(a:T,b:T,c:T,d:T,e:T):Expr {
+function lightScale<T extends string|number|Expr>(a:T,b:T,c:T,d:T,e:T):Expr {
   return ['interpolate',['linear'],['number',['global-state','bk-light']],0,a,.25,b,.5,c,.75,d,1,e];
 }
 
@@ -49,12 +50,41 @@ const streetScale=(overview:Expr,close:Expr):Expr=>['interpolate',['linear'],['z
 const key:Expr=['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name'],''];
 const kind=(name:string):FilterSpecification=>['==',['get','k'],name];
 const types=(...names:string[]):Expr=>['in',['get','class'],['literal',names]];
+
+/** OpenStreetMap colors range from a careful hex value to plain "yellow".
+ * Group them into muted day and night pairs. Each group is a layer with one
+ * color, so a theme change never has to rebuild the building tiles. */
+export const paints:Record<string,[string,string]>={
+  white:['#eeece8','#2a4070'],dark:['#94969d','#19294d'],
+  brick:['#c08a75','#403650'],clay:['#dcae93','#473e57'],
+  sand:['#c9bca5','#333b5a'],cream:['#e9dec4','#394466'],yellow:['#e8d198','#48495e'],
+  green:['#acc2a7','#20485d'],blue:['#a2b8c8','#23477a']
+};
+export const plaster:[string,string]=['#d2d0ce','#21355e'];
+/** The name of a group, or an empty string for gray, missing or unreadable
+ * colors such as "yellow;white". They keep the usual plaster. */
+export const paintOf:Expr=['case',['!',['has','colour']],'',
+  ['let','c',['to-rgba',['to-color',['get','colour'],plaster[0]]],
+  ['let','r',['at',0,['var','c']],'g',['at',1,['var','c']],'b',['at',2,['var','c']],
+  ['let','hi',['max',['var','r'],['var','g'],['var','b']],'lo',['min',['var','r'],['var','g'],['var','b']],
+  ['let','chroma',['-',['var','hi'],['var','lo']],
+    // From red at 0 to yellow at 1 while red is the strongest channel.
+    'warm',['/',['-',['var','g'],['var','b']],['max',1,['-',['var','hi'],['var','lo']]]],
+    ['case',
+      ['<',['var','chroma'],14],['case',['>=',['var','hi'],228],'white',['<',['var','hi'],115],'dark',''],
+      ['>',['var','b'],['var','r']],['case',['>',['var','g'],['+',['var','b'],6]],'green','blue'],
+      ['>',['var','g'],['+',['var','r'],6]],'green',
+      ['<',['var','warm'],.42],['case',['<',['var','hi'],205],'brick','clay'],
+      ['>=',['var','chroma'],105],['case',['<',['var','hi'],180],'brick','yellow'],
+      ['>=',['var','hi'],222],'cream','sand']
+  ]]]]] as unknown as Expr;
 const textPaint={
   'text-color':ink,'text-halo-color':halo,'text-halo-width':1.6,'text-halo-blur':.4
 };
 const typeface=['Arial','Helvetica Neue','sans-serif'];
 const bold=['Arial Bold','Arial','sans-serif'];
-const space='bk-label-space';
+const space='bk-label-space',drives='bk-drives';
+const driven=['service','minor','unclassified','living_street','residential','tertiary','secondary','primary','trunk'];
 
 // Use the regional map’s dark day ink and pale night ink from orbit.
 // Its place names take over from these labels as the user approaches.
@@ -194,7 +224,24 @@ function planetLayers():LayerSpecification[] {
   road('primary',6.4,['primary'],8.2,streetScale(lit('#999fa9','#986e60'),lit('#9da7b0','#5e5b6d')));
   road('express',5,['motorway','trunk'],10.7,streetScale(lit('#919ba6','#b67f60'),lit('#99a3ad','#685f6b')));
   const floor:Expr=['coalesce',['get','render_height'],7];
-  const layers:LayerSpecification[]=[...ground,...edges,...streets,
+  const houses=(id:string,paint:string,[day,night]:[string,string]):LayerSpecification=>({
+    id,type:'fill-extrusion',...base('building'),minzoom:12,
+    filter:['all',['!=',['get','hide_3d'],true],['==',paintOf,paint]],
+    // MapLibre adds ambient light to this material. Match the resulting
+    // roof to the low-rise survey in both themes, independent of height.
+    paint:{'fill-extrusion-color':lit(day,night),
+      'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
+      'fill-extrusion-opacity-transition':{duration:180},
+      'fill-extrusion-height':floor,
+      'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
+      'fill-extrusion-vertical-gradient':true}
+  });
+  const layers:LayerSpecification[]=[...ground,...edges,
+    // Over the curb and under the street, so no edge crosses the mouth.
+    {id:drives,type:'fill',source:drives,minzoom:13,paint:{'fill-color':lightScale<Expr>(
+      ...[0,.25,.5,.75,1].map((t):Expr=>['interpolate',['linear'],['literal',t],
+        0,['to-color',['get','day'],'#a2acb4'],1,['to-color',['get','night'],'#495575']]) as [Expr,Expr,Expr,Expr,Expr])}},
+    ...streets,
     {id:'bk-ferry',type:'line',...base('transportation'),minzoom:10,filter:types('ferry'),
       paint:{'line-dasharray':[3,3],'line-width':1.65,'line-opacity':.76,'line-color':lit('#218bb9','#4c94cc')}},
     {id:'bk-shadow',type:'fill',...base('building'),minzoom:12,
@@ -203,16 +250,9 @@ function planetLayers():LayerSpecification[] {
         'fill-translate':['interpolate',['exponential',1.85],['zoom'],12,['literal',[.55,.8]],16,['literal',[2.6,3.4]],20,['literal',[21,25]]],
         'fill-opacity':['case',['global-state','bk-streets'],.36,0],
         'fill-opacity-transition':{duration:180}}},
-    {id:'bk-houses',type:'fill-extrusion',...base('building'),minzoom:12,
-      filter:['!=',['get','hide_3d'],true],
-      // MapLibre adds ambient light to this material. Match the resulting
-      // roof to the low-rise survey in both themes, independent of height.
-      paint:{'fill-extrusion-color':lit('#d2d0ce','#21355e'),
-        'fill-extrusion-opacity':['case',['global-state','bk-streets'],1,0],
-        'fill-extrusion-opacity-transition':{duration:180},
-        'fill-extrusion-height':floor,
-        'fill-extrusion-base':['coalesce',['get','render_min_height'],0],
-        'fill-extrusion-vertical-gradient':true}},
+    houses('bk-houses','',plaster),
+    // Only z14 tiles carry colors.
+    ...Object.entries(paints).map(([name,pair])=>({...houses('bk-houses-'+name,name,pair),minzoom:13})),
     {id:'bk-waters',type:'symbol',...base('water_name'),minzoom:6,
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
@@ -338,7 +378,8 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       grid.calculateTileZoom=buildingZoom;
     }
     for(const entry of layers){
-      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building')continue;
+      if((entry.type!=='fill'&&entry.type!=='fill-extrusion')||entry['source-layer']!=='building'||
+        entry.id.startsWith('bk-houses-'))continue;
       const id=entry.id+'-blocks';
       if(early&&!map.getLayer(id))map.addLayer({...entry,id,source:blocks},entry.id);
       else show(id,early);
@@ -463,6 +504,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     if(need&&source&&!map.getSource(planet)){
       map.addSource(planet,typeof source==='string'?{type:'vector',url:source}:source!);
       map.addSource(space,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addSource(drives,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       // Only the ground passes through the survey mask. Keep every
       // glyph above it and preserve the order of caller-owned layers.
       const start=layer.id+'-ink-start';
@@ -489,12 +531,54 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   // The ground anchors travel with the map. Only send a new layout
   // when names change, rotate or resize, never for each frame of a fade.
   let previous:TiltshiftLayer['captions']|undefined,signature='';
+  // Fit the world around the lot on screen: join its driveway to a street
+  // and leave out the buildings that its model replaces. Tiles below z14
+  // are too coarse for either. While something is missing, look again now
+  // and then rather than on every frame.
+  const fits=new Map<string,{drives:Drive[];hidden:number[]}>();
+  let fitted:string|undefined,nextLook=0;
+  const fit=(region?:Region)=>{
+    const id=region&&(region.access||region.replace)?region.id:undefined;
+    let found=id===undefined?undefined:fits.get(id);
+    if(region&&id!==undefined&&!found&&map.getZoom()>=14&&performance.now()>=nextLook&&
+      map.isSourceLoaded(planet)&&map.getBounds().contains(region.origin)){
+      nextLook=performance.now()+500;
+      const streets=!region.access?[]:map.querySourceFeatures(planet,{sourceLayer:'transportation',
+        filter:['all',types(...driven),['!',['in',['get','brunnel'],['literal',['tunnel','bridge']]]]]}).flatMap(({geometry:g})=>
+        (g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[]) as LngLat[][]);
+      const footprints=(region.replace??[]).map(ring=>ring.map(p=>local(region,p))),hidden=new Set<number>();
+      if(footprints.length)for(const {id,geometry:g} of map.querySourceFeatures(planet,{sourceLayer:'building'})){
+        if(typeof id!=='number')continue;
+        const parts=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+        if(parts.some(p=>share(p[0].map(q=>local(region,q as LngLat)),footprints)>=replaced))hidden.add(id);
+      }
+      found={drives:(region.access??[]).map(a=>driveway(region,a,streets)),hidden:[...hidden]};
+      if(found.drives.every(d=>d.properties.joined))fits.set(id,found);
+    }
+    if(id===fitted||id!==undefined&&!found)return;
+    fitted=id&&fits.has(id)?id:undefined;
+    // New data draws a frame, and a frame leads back here.
+    const paved=JSON.stringify(found?.drives??[]);
+    if(paved!==drawn){
+      drawn=paved;
+      map.getSource<GeoJSONSource>(drives)?.setData({type:'FeatureCollection',features:found?.drives??[]});
+    }
+    const hidden=found?.hidden??[];
+    if(hidden.join()===without)return;
+    without=hidden.join();
+    for(const entry of layers)if('source-layer' in entry&&entry['source-layer']==='building'){
+      const own=entry.filter as FilterSpecification;
+      map.setFilter(entry.id,hidden.length?['all',own,['!',['in',['id'],['literal',hidden]]]] as FilterSpecification:own);
+    }
+  };
+  let without='',drawn='[]';
   const reserve=()=>{
     if(!live||!source)return;
     // The horizon can need world tiles even when the city already labels
     // the foreground. Don't fill its intentional gaps with a second layout.
     const region=layer.city&&layer.catalog?.cities.find(r=>r.id===layer.city);
-    const useCity=!!region&&coverageAt(region,...local(region,map.getCenter().toArray()))>=solidAt(map.getZoom());
+    const useCity=!!region&&coverageAt(region,...local(region,map.getCenter().toArray()))>=solidAt(map.getZoom(),region);
+    fit(region||undefined);
     if(localNames!==useCity){
       localNames=useCity;
       for(const id of cityNames)show(id,labels);

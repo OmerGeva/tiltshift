@@ -15,7 +15,7 @@ for(const city of await readdir('cities')){
 
 // A few buildings have one side everybody knows. The rest need nothing.
 // Trees hide a few others up close, so those use their view in the city.
-const inCity=['vessel','bow-bridge','copley-square','domino-square','washington-street',
+const inCity=['painted-ladies','vessel','bow-bridge','copley-square','domino-square','washington-street',
   'congress-avenue-bridge','pennybacker-bridge','pfluger-bridge','lamar-bridge','longhorn-dam',
   'barton-springs-pool','texas-memorial-stadium','q2-stadium','cota-tower','zilker-park',
   'zilker-botanical-garden','umlauf-museum','wildflower-center','mount-bonnell','mayfield-park',

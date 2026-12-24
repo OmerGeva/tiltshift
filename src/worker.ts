@@ -1,4 +1,5 @@
 import {narrow} from './tiles/clusters';
+import {shareCorners} from './mesh';
 import { decodeModel, decodeTile, decodeOverview } from './decode';
 import {Kernel} from './wasm';
 import type { Mask, Vec3 } from './types';
@@ -54,6 +55,7 @@ async function decode(job:Work) {
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);
     }
+    if(position&&!overview)shareCorners(mesh);
     const transfer=[mesh.vertices,mesh.indices.buffer,...mesh.instances.map(a=>a.buffer)];
     if(mesh.clusters)transfer.push(mesh.clusters.buffer);
     if(mesh.field)transfer.push(mesh.field.values.buffer);

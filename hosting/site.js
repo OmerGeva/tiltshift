@@ -7,10 +7,11 @@ import worker from './worker.js'
 export default {
   fetch(request,env){
     const url=new URL(request.url)
-    if(url.pathname==='/snapshot')return snapshot(request,env,()=>{
-      const {path}=describe(url,cities,false)
-      return env.ASSETS.fetch(new Request(new URL(path,url),{method:request.method}))
-    })
+    if(url.pathname==='/snapshot'){
+      const current=describe(url,cities,false)
+      const fallback=()=>env.ASSETS.fetch(new Request(new URL(current.path,url),{method:request.method}))
+      return snapshot(request,env,fallback,current.revision)
+    }
     const legacy=url.pathname==='/'&&['city','place','view','local'].some(k=>url.searchParams.has(k))
     if((url.pathname==='/map'||legacy)&&['GET','HEAD'].includes(request.method))
       return sharePage(request,env.ASSETS,cities,!!env.SHOTS&&!!(env.BROWSER||frame(url.searchParams)?.id))

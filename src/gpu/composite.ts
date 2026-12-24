@@ -1,5 +1,5 @@
 import type {Camera} from '../camera';
-import {coverageBand,field,type Region} from '../catalog';
+import {compact,coverageBand,field,type Region} from '../catalog';
 import type {Compositor} from '../gl/scene';
 import {combine,orbit,ripple} from './shading';
 import {Block,Uniforms,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
@@ -35,7 +35,7 @@ export class Composite implements Compositor {
   private waves?:{pipeline:GPURenderPipeline;uniforms:Uniforms;source?:ImageTarget;group?:GPUBindGroup};
   private frame?:ImageTarget;
   private previous?:ImageTarget;
-  constructor(private device:GPUDevice,region:Region) {
+  constructor(private device:GPUDevice,private region:Region) {
     const {width,height}=region.coverage;
     const usage=GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST;
     this.coverage=device.createTexture({size:[width,height],format:'r8unorm',usage});
@@ -59,8 +59,8 @@ export class Composite implements Compositor {
     let pipeline=this.pipelines.get(samples);
     if(!pipeline)this.pipelines.set(samples,pipeline=over(host,'composite',code(samples)));
     const axis=(v:number[])=>[v[0]/scale[0],v[1]/scale[1],v[2]];
-    this.uniforms.set({drape:!!ink,hasDepth:true,clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
-      limits:c.city.bounds,band:coverageBand(c.view.zoom),span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
+    this.uniforms.set({drape:!!ink,hasDepth:true,lot:compact(this.region),clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
+      limits:this.region.bounds,band:coverageBand(c.view.zoom,this.region),span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
       origin:[c.target[0]+(c.eye[0]-c.target[0])/scale[0],c.target[1]+(c.eye[1]-c.target[1])/scale[1],
         c.target[2]-c.view.altitude-c.eye[2]],
       right:axis(c.right),up:axis(c.up),forward:axis(c.forward),opacity});
