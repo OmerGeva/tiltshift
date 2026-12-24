@@ -52,7 +52,8 @@ export class Stream {
   private pace=new Pace();
   private ahead=new Map<string,Early>();
   private rest?:Rest;
-  private parallel=6;
+  /** During motion the current camera update sets the transfer limit. */
+  private parallel?:number;
   /** The camera moves on a link that is quick enough to fill the edge. */
   private sweeping=false;
   private transit?:Transit;
@@ -371,7 +372,11 @@ export class Stream {
     if (this.dead || this.workerFault) return;
     // Avoid competing with the central city block for bandwidth on a
     // cold mobile connection. A map and its featured model go first.
-    const parallel=(this.started||this.pace.roomy)&&!this.transit?this.parallel:2;
+    // A stationary view can have hundreds of small models left to fetch
+    // after the first tiles have told us how fast the link is. Follow
+    // changes in either direction while the camera stays still.
+    const limit=this.parallel??Math.max(6,this.pace.window);
+    const parallel=(this.started||this.pace.roomy)&&!this.transit?limit:2;
     while (this.busy.size<parallel && this.queue.length && this.uploads.length<Math.max(10,parallel)) {
       if(this.transit){
         // Allow only one district-sized transfer at a time. Leave
@@ -383,7 +388,7 @@ export class Stream {
           for(const {job} of this.busy.values())if(job.cell&&job.cell.level<=1)return;
         }
       }
-      const job=this.next();
+      const job=this.next(parallel);
       const req:Pending={job,id:++this.id,sent:performance.now(),controller:new AbortController()};
       this.busy.set(job.key,req);
       req.done=this.fetch(req);
@@ -392,12 +397,12 @@ export class Stream {
   /** A dense city has more landmarks in view than transfers. During a pan
    * they may hold a third of the link while the ground beneath them waits,
    * or the edge of the screen stays coarse. */
-  private next():Job {
+  private next(parallel:number):Job {
     const model=(job:Job)=>job.key.startsWith('m/');
     if(this.sweeping&&model(this.queue[0])&&this.queue[0].priority>-50){
       let models=0;
       for(const {job} of this.busy.values())if(model(job))models++;
-      if(models>=Math.max(2,Math.floor(this.parallel/3))){
+      if(models>=Math.max(2,Math.floor(parallel/3))){
         const ground=this.queue.findIndex(job=>job.cell&&!job.key.startsWith('paint/'));
         if(ground>0)return this.queue.splice(ground,1)[0];
       }
@@ -469,7 +474,7 @@ export class Stream {
     const overview=this.resident.has('overview');
     // Hold work back during a gesture only if the link can't carry it.
     const roomy=this.pace.roomy;
-    this.parallel=roomy?this.pace.window:fast?3:6;
+    this.parallel=!moving?undefined:roomy?this.pace.window:fast?3:6;
     this.sweeping=roomy&&moving&&!destination;
     this.prioritize(small&&overview&&lead&&!roomy?c:undefined,now);
     this.cache.limit=(small?3:12)*1024*1024;
