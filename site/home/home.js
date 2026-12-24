@@ -104,12 +104,29 @@ const downtown={center:[-122.4009,37.7937],zoom:16.05,pitch:58,bearing:-32,altit
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const heroNode=$('hero'),stage=$('stage')
 let stop=0,turn=0
-// WebKit can request a preloaded fetch twice. Let the scene fetch the
-// city once, after the globe starts, while the larger picture is on its way.
+// The release pairs the city and menu at the same immutable URL used on
+// /map. Start all three downloads together once the scene asks for one.
+// A missing copy falls back to that file's original URL on the tile host.
+function openingFiles(){
+  if(typeof __SCENE__==='undefined')return
+  const {root,files}=__SCENE__,pending=new Map()
+  const load=async(name,url,signal)=>{
+    const response=await fetch(url,{signal})
+    if(!response.ok)return
+    if(name!=='city.json')return response
+    const {city}=await response.json()
+    if(city?.id==='new-york'&&city.version===1)return Response.json(city)
+  }
+  return new Map(Object.keys(files).map(name=>[root+name,signal=>{
+    if(!pending.size)for(const [file,url] of Object.entries(files))
+      pending.set(file,load(file,url,signal).catch(()=>undefined))
+    return pending.get(name)
+  }]))
+}
 let hero,poster,cityReady=false
 async function startHero(){
   const {TiltshiftMap}=await import('/tiltshift.js')
-  hero=embed(TiltshiftMap,$('hero-map'),{city:'new-york',place:'flatiron',labels:true,
+  hero=embed(TiltshiftMap,$('hero-map'),{city:'new-york',place:'flatiron',labels:true,initialFiles:openingFiles(),
     ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
 
   // The credit line wraps as the city or viewport changes.
