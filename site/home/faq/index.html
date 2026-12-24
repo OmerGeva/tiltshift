@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ · Tiltshift</title>
+<meta name="description" content="Six one-minute videos about Tiltshift’s 3D maps, from compression and rendering to hosting and licensing.">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/home/home.css">
+<link rel="stylesheet" href="faq.css">
+<script>
+  let saved
+  try{saved=localStorage.getItem('bk-theme')}catch{}
+  const wanted=new URLSearchParams(location.search).get('theme')||saved
+  document.documentElement.classList.toggle('night',wanted?wanted==='night':matchMedia('(prefers-color-scheme:dark)').matches)
+</script>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/">Tiltshift</a>
+  <nav aria-label="Main">
+    <a href="/home/sdk/">Web SDK</a>
+    <a href="/home/license/">Buildings</a>
+    <a href="/home/faq/" aria-current="page">FAQ</a>
+    <a href="https://github.com/tiltshift-maps/tiltshift">GitHub</a>
+  </nav>
+  <button id="theme" class="switch" type="button" role="switch" aria-checked="false" aria-label="Night mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+  </button>
+</header>
+
+<main id="content">
+  <h1>FAQ</h1>
+  <p class="lead">Six questions about how Tiltshift works, each answered in a minute.</p>
+  <div class="films">
+    <article id="compression">
+      <div class="player">
+        <video playsinline preload="none" controls poster="compression.jpg" aria-labelledby="compression-title" src="https://media.tiltshiftmaps.com/compression-4b01c801b3.mp4">
+          <track kind="captions" label="English" srclang="en" src="compression.vtt">
+        </video>
+      </div>
+      <h2 id="compression-title">How do you shrink a city without moving a corner?</h2>
+      <p>Tiltshift stores tiny corrections to predicted corners. On this DC building, the fourth corner is just three grid steps west of the prediction.</p>
+    </article>
+    <article id="rust-wasm">
+      <div class="player">
+        <video playsinline preload="none" controls poster="rust-wasm.jpg" aria-labelledby="rust-wasm-title" src="https://media.tiltshiftmaps.com/rust-wasm-73004e88c6.mp4">
+          <track kind="captions" label="English" srclang="en" src="rust-wasm.vtt">
+        </video>
+      </div>
+      <h2 id="rust-wasm-title">What keeps the map responsive as I drag?</h2>
+      <p>A background worker turns map data into 3D shapes. See how Rust and WebAssembly handle the work while you move.</p>
+    </article>
+    <article id="hosting">
+      <div class="player">
+        <video playsinline preload="none" controls poster="hosting.jpg" aria-labelledby="hosting-title" src="https://media.tiltshiftmaps.com/hosting-d5d67bf3ec.mp4">
+          <track kind="captions" label="English" srclang="en" src="hosting.vtt">
+        </video>
+      </div>
+      <h2 id="hosting-title">What does it cost to serve a map?</h2>
+      <p>The first visit to a New York block fetched 27 files. The next fetched none. See how browser caching changes the hosting bill.</p>
+    </article>
+    <article id="webgpu">
+      <div class="player">
+        <video playsinline preload="none" controls poster="webgpu.jpg" aria-labelledby="webgpu-title" src="https://media.tiltshiftmaps.com/webgpu-34f58d4ba8.mp4">
+          <track kind="captions" label="English" srclang="en" src="webgpu.vtt">
+        </video>
+      </div>
+      <h2 id="webgpu-title">What changes with WebGPU?</h2>
+      <p>Tiltshift and MapLibre share a GPU. As the camera turns in Central Park, the GPU decides which objects to draw.</p>
+    </article>
+    <article id="rendering">
+      <div class="player">
+        <video playsinline preload="none" controls poster="rendering.jpg" aria-labelledby="rendering-title" src="https://media.tiltshiftmaps.com/rendering-a66b4d4510.mp4">
+          <track kind="captions" label="English" srclang="en" src="rendering.vtt">
+        </video>
+      </div>
+      <h2 id="rendering-title">How do thousands of trees fit in a frame?</h2>
+      <p>A tree five pixels tall takes just two triangles to draw. A bench under four pixels wide disappears entirely.</p>
+    </article>
+    <article id="licensing">
+      <div class="player">
+        <video playsinline preload="none" controls poster="licensing.jpg" aria-labelledby="licensing-title" src="https://media.tiltshiftmaps.com/licensing-168b44b6a6.mp4">
+          <track kind="captions" label="English" srclang="en" src="licensing.vtt">
+        </video>
+      </div>
+      <h2 id="licensing-title">Can I use the Flatiron Building in my app?</h2>
+      <p>Trace the model back to New York’s public records and see how the licenses for the code, data and building fit together.</p>
+    </article>
+  </div>
+</main>
+<footer>
+  <a class="brand" href="/">Tiltshift</a>
+  <nav aria-label="Footer">
+    <a href="/home/sdk/">Web SDK</a>
+    <a href="/home/license/">Buildings</a>
+    <a href="/home/faq/">FAQ</a>
+    <a href="/home/license/?view=data">Data sources</a>
+    <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/docs/objects.md">Modeling guide</a>
+    <a href="/navigation.html" data-drive>Ride down Fifth Avenue</a>
+  </nav>
+  <p><a href="/home/license/">Licenses and credits</a>. Not for surveying or safety decisions. <a href="/home/license/#globe">Globe data</a> from NASA Earth Observatory, NOAA ETOPO and Natural Earth. City data from USGS, the U.S. Census Bureau, NYC Open Data, MassGIS, the City of Boston, DataSF and the City of Austin. Adapted from <a href="https://opendata.dc.gov/">Open Data DC</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+<script type="module" src="faq.js"></script>
+</body>
+</html>
