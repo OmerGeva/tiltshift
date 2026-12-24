@@ -40,7 +40,7 @@
       <div><b>Draw and interact</b>
         <a href="#highlight" data-find="highlightBuilding buildingAt select paint tint color">Building highlights</a>
         <a href="#popover" data-find="popover inspectBuildings buildingAt closePopover tap click popup card">Inspect on click</a>
-        <a href="#route" data-find="addPolyline drape casing progress gradient line">Route lines</a>
+        <a href="#route" data-find="addPolyline drape casing progress gradient line">Navigation</a>
         <a href="#area" data-find="highlightArea polygon hole buildingOpacity zone">Neighborhoods</a>
         <a href="#model" data-find="positionMarker taxi arrow mesh OBJ Wavefront file model navigation RouteFollower">Navigation models</a>
         <a href="#fly" data-find="show viewFor catalog loadCatalog places flyTo jumpTo camera">Camera and places</a>
@@ -135,9 +135,11 @@ card.update({description: 'See you at noon'})</code></pre>
       <p>Titles and descriptions are plain text. Pass a trusted <code>HTMLElement</code> as <code>content</code> for live controls. Access the card through <code>card.element</code>. Opening another card, pressing Escape with the map focused or calling <code>card.remove()</code> closes it and releases its tint.</p>
     </section>
     <section id="route">
-      <h2>Color a route</h2>
-      <p>Use an array of points or a GeoJSON LineString’s <code>geometry.coordinates</code>. The line follows the ground beneath buildings. Supply a single color or an array of evenly spaced colors.</p>
+      <h2>Follow a route</h2>
+      <p>Use <code>RouteCamera</code> for the path and <code>RouteFollower</code> to keep the camera and arrow together. This example simulates a drive at 15 metres per second. For a live trip, supply the path and directions from your routing provider and call <code>driver.update</code> with the distance travelled in metres.</p>
       <pre data-recipe="route"></pre>
+      <h3>Style the route line</h3>
+      <p>Use an array of points or a GeoJSON LineString’s <code>geometry.coordinates</code>. The line follows the ground beneath buildings. Supply a single color or an array of evenly spaced colors.</p>
       <pre><code>line.update({progress: 0.5, remainingColor: '#8292af'})
 line.update({color: '#146eff', width: 7})</code></pre>
       <p><code>progress</code> is the fraction of the projected line to color, from 0 to 1. The gradient spans the whole line. Update <code>coordinates</code> to replace the path without creating another overlay.</p>

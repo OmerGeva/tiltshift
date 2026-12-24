@@ -33,7 +33,7 @@ export async function download(id,state,theme){
     '<div id="map" aria-busy="true"></div>',
     '<script>',
     '// Edit this example. Keep an internet connection for city tiles.',
-    'async function start({ createMap }, { Marker }) {',
+    'async function start({ createMap, RouteCamera, RouteFollower }, { Marker }) {',
     code.split('\n').map(line=>line?'  '+line:'').join('\n'),
     '  return map','}','</script>','',
     obj?'<script type="application/json" id="obj">'+obj+'</script>':'',

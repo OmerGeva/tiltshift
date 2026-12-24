@@ -16,21 +16,75 @@ function inspect(map) {
   return stop
 }
 
-function route(map, {progress}) {
+function route(map, {progress}, {Marker, RouteCamera, RouteFollower}) {
   const city = map.tiltshift
-  const style = {
-    color: ['#00a3ff', '#603cff', '#ff2368'],
-    width: 9,
-    progress
-  }
-  const line = city.addPolyline([
+  const path = [
     [-73.987748, 40.744074],
     [-73.988966, 40.742387],
     [-73.989320, 40.741922],
     [-73.990071, 40.740888],
     [-73.986902, 40.739551]
-  ], style)
-  return line
+  ]
+  const trip = new RouteCamera(path)
+  const driver = new RouteFollower(map, trip, {
+    pitch: 56, padding: {bottom: 78}
+  })
+  const line = city.addPolyline(path, {
+    color: '#146eff', width: 8
+  })
+  const marker = new Marker({anchor: 'center'})
+    .setLngLat(path[0]).addTo(map)
+  const icon = city.positionMarker(marker, {
+    follow: driver, model: 'arrow', maxWidth: 6
+  })
+
+  const turn = trip.distanceAt(3)
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.style.cssText = [
+    'position:absolute;top:14px;left:12px;z-index:2',
+    'border:0;border-radius:12px;padding:11px 14px',
+    'background:#12386b;color:white;cursor:pointer',
+    'font:600 14px system-ui'
+  ].join(';')
+  map.getContainer().append(button)
+
+  let frame, last
+  function display() {
+    const left = turn - driver.position
+    const remaining = trip.length - driver.position
+    const action = frame ? 'Pause' : 'Play'
+    const cue = left > 0
+      ? '↰ E 22nd St · ' + Math.ceil(left) + ' m'
+      : '↑ Finish · ' + Math.ceil(remaining) + ' m'
+    button.textContent = remaining <= 0
+      ? 'Arrived · Replay' : action + '  ·  ' + cue
+  }
+  function pause() {
+    cancelAnimationFrame(frame)
+    frame = last = undefined
+    display()
+  }
+  function tick(now) {
+    const dt = Math.min(now - (last ?? now), 100)
+    last = now
+    driver.update(driver.position + dt * 0.015)
+    if (driver.position >= trip.length) pause()
+    else frame = requestAnimationFrame(tick)
+  }
+  button.onclick = () => {
+    if (frame) return pause()
+    if (driver.position >= trip.length) driver.update(0)
+    driver.follow({duration: 0})
+    frame = requestAnimationFrame(tick)
+    display()
+  }
+  driver.addEventListener('progress', display)
+  driver.addEventListener('destroy', pause)
+  button.addEventListener('pointerdown', event => event.stopPropagation())
+  driver.update(progress * trip.length)
+  display()
+  return {driver, button, pause, line, marker, icon}
 }
 
 function area(map, {buildingOpacity}) {
@@ -110,8 +164,8 @@ function native(map, _, {Marker}) {
 export const examples={
   start:{title:'Start with a place',note:'Give your map a height and choose a landmark. Drag to explore the streets around it.'},
   highlight:{title:'Highlight a building',note:'Choose a color. The light and shadow on each facade stay visible.',run:building},
-  route:{title:'Color a route',note:'Drag the slider to move the end of the gradient along Fifth Avenue.',run:route,
-    view:{center:[-73.98912,40.74175],zoom:16.38,bearing:70,pitch:19}},
+  route:{title:'Navigate Fifth Avenue',note:'Press Play to follow a simulated drive past the Flatiron Building. Drag the slider to jump ahead or revisit the turn.',run:route,marker:true,
+    view:{center:[-73.98932,40.741922],zoom:18,bearing:209,pitch:56}},
   model:{title:'Swap the navigation icon',note:'Try the built-in models or open a Y-up OBJ up to 2 MiB. The file stays in your browser.',run:vehicle,
     view:{center:[-73.989061,40.742260],zoom:20.02,bearing:-127,pitch:54,elevation:1},marker:true},
   popover:{view:{center:[-73.98965,40.74102],zoom:17.02,bearing:-138,pitch:53,elevation:60},title:'Inspect a building',note:'Select a roof or facade. Rotate the map to see the card follow its building.',run:inspect},
@@ -124,11 +178,9 @@ export const examples={
     guide:true}
 }
 
-export const colors=['#ff6038','#146eff','#00a783','#8744ed','#e82776']
+export const colors=['#ffc21a','#146eff','#00a783','#8744ed','#e82776']
 export const modelFor=name=>name==='plane'?plane():name
-// Coral gets lost among the lit windows, so night starts with blue.
-export const tint=theme=>colors[theme==='night'?1:0]
-export const initial=(theme='day')=>({color:tint(theme),progress:.83,buildingOpacity:.34,model:'taxi',theme:'night'})
+export const initial=()=>({color:colors[0],progress:.35,buildingOpacity:.34,model:'taxi',theme:'night'})
 export const tiles='/tiles/'
 export const opening=(id,theme,base=tiles)=>({
   world:false,labels:false,theme,tiles:base,...(examples[id].view??{place:'flatiron'})
@@ -143,9 +195,12 @@ export function planeSource(){
 export function snippet(id,state,theme,base=tiles,mode='snippet'){
   const {run,marker}=examples[id]
   const parts=[]
+  const imports=[]
+  if(id==='start'||mode!=='snippet')imports.push('createMap')
+  if(id==='route')imports.push('RouteCamera','RouteFollower')
+  if(mode!=='html'&&imports.length)parts.push("import { "+imports.join(', ')+" } from '@tiltshift-maps/sdk'")
   if(id==='start'||mode!=='snippet'){
     if(mode!=='html'){
-      parts.push("import { createMap } from '@tiltshift-maps/sdk'")
       if(marker)parts.push("import { Marker } from 'maplibre-gl'")
       parts.push("import 'maplibre-gl/dist/maplibre-gl.css'",'')
     }
