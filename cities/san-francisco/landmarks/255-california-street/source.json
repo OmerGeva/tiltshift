@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/255-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "255 California Street, built as the John Hancock western home office and later the Industrial Indemnity Building. SOM, 1959. Original geometry from the DataSF footprint and classified USGS 3DEP returns. Measured from lidar, relative to median ground of 4.08 m: tower faces 35.5 m square, vault springing and wall base at 10.55 m, twelve window floors at 3.80 m pitch with sills from 11.45 m, eleven bays per face at about 3.14 m, crown ledge 59.05 m, gutter 60.45 m, roof rim 61.84 m, plant room 64.55 m maximum, terrace deck 4.75 m, planters 5.35 m, balustrade 5.45 m, terrace edges and roof shaft position. The 61.03 m DataSF median height agrees with the main roof. Estimated: pier width and vault curve, window width, colours, lobby and street openings, balustrade spacing, garden furniture, vents, small roof equipment and room lighting. The south garage opening is approximate. The USGS overhead image is coarse and undated in the service, with the surroundings partly in shadow, so small roof equipment relies on lidar and estimates. The terrace garden had a 2025 permit for new planting and paving, so its layout is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002283, filtered row 2282, pack san-francisco/3/2_3/20",
+      "use": "Building identity, tower footprint position, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through depth 11 within 62 m of -122.3995873, 37.792986",
+      "use": "Tower faces, floor pitch, window sill and head levels, bay spacing, arch springing, terrace levels and edges, roof steps, penthouse and terrace planting heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "USGS The National Map orthoimagery, mostly USDA NAIP. Exact capture date not given for this tile. Checked the pale square tower roof, a dark strip on the east side of the central plant room, small dark equipment to its southwest, the low terraces east and south of the tower and the separate taller neighbour across the east court. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/14531/",
+      "use": "Address, John Hancock identity, SOM design, granite cladding, massive columns and bronze window frames."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.docomomo-us.org/register/industrial-indemnity-building",
+      "use": "Search summary only, because the page returned no text. Industrial Indemnity name, 1959 completion, dark gray panels, arched concrete piers and second-level garden terrace on two sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://electrolight.com/project/255-california-street/",
+      "use": "Two-story entrance with arched concrete piers, concealed lighting on the arches, garden benches and fountain."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco-Union_Square-Financial_District_-_panoramio_(12).jpg",
+      "use": "Battery Street view. Checked dark polished panels, flush upright windows in dark frames, pale scalloped vault edge, terrace balustrade and garage opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://notes.husk.org/post/826050365594206208/adams-kodalith-sf",
+      "use": "Construction-era photograph. Checked eleven window bays per face, the round vaults and the corner half vaults. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0262 lot 013 through December 2026. Confirms the standing 14-story building at 255 California and the 2025 terrace work."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 0262013. Confirms address, office use, 14 stories and 1958 construction year."
+    }
+  ]
+}

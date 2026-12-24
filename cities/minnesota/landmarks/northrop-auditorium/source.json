@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "minnesota/northrop-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2 m USGS top surface plus interpolated 8 m ground, above a 258.2 m datum at local (-108, 272): hall 48 m wide with ridge 36.2 m and eaves 28.9 m, stage house 26.7 to 32.5 m, side wings 25.2 m, corner pavilions 17.5 to 19.4 m, portico 22.8 m, 2014 north extension 16.3 m with 14.4 m corners, east glass canopy 4.95 to 7.1 m. Plan edges carry about 1 m uncertainty from the survey grid. Estimated by eye: storey levels, window sizes, column diameter and capital form, entablature and door sizes, skylight and roof plant sizes, canopy supports, lit rooms, planting. The north elevation was not found in permitted photos, so it is left plain; the east bays follow the ten counted on the west side. The west porch is partly missing in the survey and its depth is estimated. Inscriptions, wreaths, flags and signs are omitted. The lidar predates the January 2023 east roof collapse; the repaired roof is modeled at its surveyed pre-collapse level.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MN_CentralMissRiver_4_B22 survey.npz · 2 m top surface and 8 m ground · local x -144 to -58, y 226 to 316 m",
+      "use": "Local bounds: hall x -132 to -84, y 240 to 296; stage house x -130 to -88, y 296 to 308; north extension y 308 to 316; side wings to x -140.5 and -75.5, y 248 to 288; pavilions to x -142 and -74; portico x -126.5 to -89.5, y 234 to 240; east canopy x -70 to -58, y 250 to 286. Heights are per-part medians listed in the description. Two flagpole returns reach 41.8 m and the porch steps fall from about 3.4 to 1.7 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MN_CentralMissRiver_4_B22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP Plus, viewed 2026-12-24 for the local window x -220 to 40, y 160 to 400. The service returned no capture date. Checked dark gabled hall roof, lower stage roof with two pale skylights, pale service roofs along both wings, lower north corners, east glass canopy, small west porch and clear gaps to neighboring buildings. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Northrop_Auditorium_Minneapolis_1.jpg",
+      "terms": "reference-only",
+      "use": "South front in 2010: ten Ionic columns, nine door bays, limestone attic, brick gable with stepped shoulders and raking band, three small windows, two flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cyrus_Northrop_Memorial_Auditorium,_Minneapolis,_MN_(49062870376).jpg",
+      "terms": "reference-only",
+      "use": "West side after renovation: ten bays, three window rows over a limestone base, attic piers, green-framed pavilion windows, four-door porch and three-bay north extension."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UMN-NorthropRepairs.jpg",
+      "terms": "reference-only",
+      "use": "East side in October 2023: hipped glass canopy, stone piers, glazed lobby, bay rhythm and repairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Northrop_Auditorium",
+      "terms": "reference-only",
+      "use": "Identity, 1929 building, 2014 reopening, January 2023 partial roof collapse and repairs finished by January 2024."
+    }
+  ]
+}

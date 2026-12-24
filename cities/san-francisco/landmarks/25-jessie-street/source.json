@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "san-francisco/25-jessie-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "25 Jessie Street, also One Ecker Square and the FDIC Building. Original stylized reconstruction. Measured from DataSF footprints and USGS laser returns: outline, rotation, pier grid, 7.75 m terrace, 14.3 m soffit, 17 window bands at 3.806 m spacing, 80.4 m main roof, 84.7 m mechanical enclosure and 91.1 m core crest above local ground (5.4 m survey elevation). Estimated: pane count, colors, lobby enclosure behind the piers, planters, stair, doors, guard rails, small roof seams, room lighting and ground lights. The 2025 NOAA overhead photo was inspected for roof layout only; the deep-shadowed street level could not be checked from it. No lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 5526, sf16_bldgid 201006.0005527, parcel 3708097",
+      "use": "Building identity, location, slab and core outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 60 m radius around -122.3986417, 37.7896687",
+      "use": "Measured pier positions, terrace and soffit levels, 17 band levels, projections, core profile, roof enclosure and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3708097.pdf",
+      "use": "San Francisco survey form for parcel 3708097. Checked address, names, 1982-83 construction, architect Jorge de Quesada, 17 stories, 279 ft, concrete, open two-story base with large piers, projecting ribbon windows, plain east core. The 2007 photo was viewed for proportions, clipped openings, colors and approximate pane rhythm. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 2025-02-05 to 2025-02-08, CC0-1.0, terms at https://www.fisheries.noaa.gov/inport/item/75476. Observed the pale three-sided sloped enclosure, dark open equipment well with white fan unit, flat east deck, perimeter roof, sunlit wedge on the east core and clear alleys to neighbors. Not traced, measured or used as texture."
+    }
+  ]
+}

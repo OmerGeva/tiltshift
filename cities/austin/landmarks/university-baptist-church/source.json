@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/university-baptist-church",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The 1921 church by Albert Kelsey, with its attached classroom wing. The municipal outline and 2017 lidar set the plan, roof slopes and heights. The two surveys sit about 2.2 m apart north to south, and the model follows the municipal outline so that it lines up with its neighbors. Opening sizes and positions, trim depths, colors, lit rooms, the west and alley windows, the playground railing and the chimney pot shapes are estimates. Two street trees follow lidar canopy heights with estimated trunk positions and form. Cast stone ornament is reduced to original scrolls, medallions, spiral columns and urns. Lettering, emblems, stained glass designs and door tiles are omitted, as is the narrow timber stair at the south end. Overhead photo: a public domain USGS orthophoto was inspected for roof layout only. It was captured June 8, 2022.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7430,30.2842,-97.7414,30.2855&bboxSR=4326&imageSR=26914&size=1200,1130&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from the USGS National Map (USDA NAIP item m_3009743_sw_14_060_20220608), captured 2022-06-08 at 0.6 m, viewed 2026-12-24. Shows the building standing, a red tile cross-gable with four valleys, lower side roofs, a flat stair tower at the northwest, the tiled wing along the alley, a chimney in the southwest corner, a pale round feature by the wing's bay, and the open play yard. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/98000955/98000955.pdf",
+      "terms": "reference-only",
+      "use": "National Register form: identity, address, 1921 date, Greek cross plan, tan brick, cast stone, clay tile, parapeted gables, three-bay entrance with four spiral columns, two-storey hipped wing and bay. Its photographs show the north, south and west sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_baptist_2007.jpg",
+      "terms": "reference-only",
+      "use": "Order of the Guadalupe front: three doors, three arched windows, upper window, finials and stepped gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UnivBaptistChurchAustinTX.JPG",
+      "terms": "reference-only",
+      "use": "Brick and stone colors, projecting eaves and the depth of the entrance screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ubcaustin.org/buildings-history",
+      "terms": "reference-only",
+      "use": "Current use by the congregation, architect, and the bell tower that was never built."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 699548 (3/0_3/54)",
+      "use": "Site selection, outline, axes and map registration. MAX_HEIGHT of 73.86 ft from the lower alley grade matches the chimney pots.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 323302 · 2130 GUADALUPE ST",
+      "use": "Address match. The point falls inside the selected footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7422505, 30.2847644",
+      "use": "Ridge, eave, aisle, parapet, stair tower, wing, bay and chimney heights, and grade change from sidewalk to alley. Canopy centers and heights of two street trees. Points are shifted about 2.2 m north to fit the municipal outline.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

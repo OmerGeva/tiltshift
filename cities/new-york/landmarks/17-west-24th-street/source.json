@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/17-west-24th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Plan, bearing and position come from the city footprint. Roof heights come from USGS lidar flown before the later renovation: about 17.7 m behind the cornice falling to 16.7 m at the yard, cornice top about 18.1 m, bulkhead top about 19.5 m. Lidar positions were shifted by eye to sit within the footprint. The east side extends 0.5 m beyond the footprint to close a sliver beside the neighbour in the city tiles, so the modeled width is 8.8 m. Floor levels, window sizes, cornice depth, shopfront divisions, materials and colours are estimates based on photographs viewed for facts only. The 2023 slate-grey facade is shown, not the earlier salmon one. The yard face was not seen and its regular windows are invented. The 2024 overhead photo has the roof in deep shadow, so the walkway and condensers are schematic in size, number and position. The chimney block is kept from lidar and could not be confirmed in 2024. Occupied rooms are illustrative. No lettering, signs or temporary scaffold are modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015599, DOITT 478716",
+      "use": "Position, bearing, 8.3 by 19.9 m plan, 58.32 ft roof height and replacement centroid.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008260028",
+      "use": "Address 17 WEST 24 STREET, 5 floors, 26 ft frontage, office class O5 with two residences.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 30 m of the site",
+      "use": "Roof fall from street to yard, cornice height, west bulkhead, its sloping stair roof and the chimney block.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "City of New York 2024 orthophoto, inspected at zoom 20. Shows a flat-looking pale roof between two much taller neighbours, a bulkhead against the west side, a long narrow pale strip down the middle rear, small plant units on the east side and an open rear yard. Mostly in shadow. Not traced or used as texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thefotisgroupnyc.com/listing/17-west-24th-street/",
+      "terms": "reference-only",
+      "use": "Broker page with a 2023 street photo: slate-grey masonry, three bays, hooded openings, small cornice blocks, wide second-floor window, dark shopfront with west door and two wall lamps. Also five storeys, lift, renovated roof and facade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://daytoninmanhattan.blogspot.com/2017/02/from-vile-women-gambling-to-pioneering.html",
+      "terms": "reference-only",
+      "use": "1852 Italianate house history, altered lower floors, retained upper storeys, unbuilt hotel proposal and the unobstructed shopfront arrangement in 2017 photos."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filing M00523695 for BIN 1015599, 2021 to 2025, lists the existing five-storey 59 ft building, so the 2014 demolition and hotel filings were not carried out."
+    }
+  ]
+}

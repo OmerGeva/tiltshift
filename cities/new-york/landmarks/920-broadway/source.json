@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "new-york/920-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1916-17 store and loft building at 912-920 Broadway, corner of East 21st Street. Outline and 65.6 m main roof come from the NYC footprint. USGS lidar supplied the rooftop bulkheads near 68-70 m, the cornice near 67 m and two tank tops near 75.75 m. LPC counts sixteen stories and PLUTO seventeen. The model uses sixteen: three in the stone base and thirteen above. Story divisions, window sizes, pier widths, cornice depth, tank supports, cooling unit height, terrace furniture, colors, shop interiors and occupied rooms are estimates. The carved entrance figures, signs and lettering are omitted. A plain recessed party-wall return about 1 m deep closes the slot beside the simplified neighboring survey mesh. It is a visual joint, not a surveyed wall.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016224, DOITT 430036 (tile 3/0_0, command 19)",
+      "use": "Site, outline, street wall alignment, replacement mask and 215.18 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008490063",
+      "use": "Lot match, lot address 912 Broadway, 1917 year and floor count check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT points within 32 m of -73.9894168, 40.7395726, all depths, relative to local class 2 ground median 12.34 m",
+      "use": "Main roof, cornice, bulkhead and water tank heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1016224, globalid 6979db3c-016c-4c9d-a612-c2047ff70bc0",
+      "use": "Rooftop cooling equipment position.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-tanks",
+      "record": "BIN 1016224, reporting year 2026",
+      "use": "Current 920 Broadway address and drinking water tank presence.",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report1_LPC_ladies_mile.pdf",
+      "terms": "reference-only",
+      "use": "LPC Ladies' Mile designation report, 912-920 Broadway: Schwartz & Gross, 1916-17, sixteen stories, five and four bays, stone base, brick shaft, terra-cotta courses, pilasters, entrance position and capitals on East 21st Street only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:920_Broadway_(50146907823).jpg",
+      "terms": "reference-only",
+      "use": "2020 corner view of both street facades. Paired windows, wide show windows, dark bracketed cornice and general colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:920_Broadway_at_Night_(51388696320).jpg",
+      "terms": "reference-only",
+      "use": "2021 night view. Scattered rooms, illuminated string courses and cornice uplights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:920_Broadway_entrance.jpg",
+      "terms": "reference-only",
+      "use": "Entrance proportions, bronze doors, brackets and segmental hood. Carving was not reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead visual check. Broad pale cornice on the two street sides, northwest terrace, paired round tanks with tan conical roofs, service bulkheads, and taller neighbors on the south and east. No pixels were measured or traced."
+    }
+  ]
+}

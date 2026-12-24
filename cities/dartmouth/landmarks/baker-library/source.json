@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "dartmouth/baker-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1928 Baker Library alone: four flat-roofed wings, two gabled cross ranges, main hall, rear range and clock tower. Plan, roof levels and tower ledges are measured from 2016 USGS lidar. Wall faces sit inside the measured cornice edges by an estimated 0.5 to 0.6 m. Estimates by eye: window sizes and sills, door cases, cornice profiles, balustrade, urns, spire taper, colours, lit rooms, tower floodlighting, east and west entrances, and the north-facing windows. Rear walls below about 5.4 m are hidden on site by the low connector to Berry Library, which is not modelled, nor are Berry, Sanborn and Carpenter. The local terrain mesh is about 1.5 to 2 m lower than the surveyed court, so the model is seated 0.45 m above terrain at its anchor and all heights are kept relative to the court. Three isolated returns 27 to 31 m high over the rear range, near local 30.6 E 150 N, are not explained by the photos and are omitted. The year numerals, carved arms, lettering and vane figures are left out. The panel is blank and the vane is a plain pointer.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_VT_Connecticut_River_2016_LAS_2018. survey.npz rows 556-600, cols 494-543 (local east -36 to 62 m, north 88 to 177 m), plus 28,917 EPT returns read directly from the same ept.json in local bounds east -45 to 75, north 65 to 175 m, all 14 octree nodes",
+      "use": "Position, 1.2 degree rotation, plan and heights. Front court 166.8 m. Above it: wing decks 13.0, wing parapets 13.35, cornices 12.2, cross-range ridges 15.6, main ridge 19.35, main flat roof 17.8, rear range 15.05 with 15.7 parapet, chimneys 21.1, tower ledges 20.4, 26.5, 35.05, 38.0, 43.2, lantern 47.5, highest vane return 59.45. Roof monitor spacing 2.76 m from a periodic fit to 39 raised returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_VT_Connecticut_River_2016_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Census TIGER/Line 2025 all roads, Hanover (Grafton County 33009), as compiled in the local pack",
+      "use": "Local street context, used only to check that the site is clear of roads. No model dimension comes from it.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-72.2908,43.7042,-72.2875,43.7066&bboxSR=4326&imageSR=26918&size=1200,1200&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo. USGS National Map NAIP, public domain. Capture date not returned by the service query. Scaffold is visible on the tower. Checked four white flat wing roofs, dark metal cross roofs with ridge skylights, white deck behind the front pitch, a row of about fifteen monitors on the north slope, chimneys at the ridge ends, a flat rear range and the separate low connector to Berry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Baker-Library-Dartmouth-College-Hanover-New-Hampshire-05-2018a.jpg",
+      "terms": "reference-only",
+      "use": "May 2018 front view. Five bays each side of the tower, three-bay wing ends, brick parapets above white cornices, dark bronze-coloured metal roofs after the restoration."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BakerLibrary.jpg",
+      "terms": "reference-only",
+      "use": "Earlier front view with green copper. Order of the tower stages, clock, balustrade, urns, louvred octagon, lantern, spire, ball and vane. Three-part window over the door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Baker-Berry_Library",
+      "terms": "reference-only",
+      "use": "Identity, 1928 opening, Larson as architect, and the published tower height of 200 feet, compared with 59.45 m (195 ft) in the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://campus-services.dartmouth.edu/news/2016/06/historic-baker-bell-tower-undergo-repairs",
+      "terms": "reference-only",
+      "use": "Search listing for the 2016 tower restoration, consistent with the roof colour change and scaffold."
+    }
+  ]
+}

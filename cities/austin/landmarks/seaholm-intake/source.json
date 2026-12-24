@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "austin/seaholm-intake",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Seaholm Intake, main 1950s pump house at 801 W Cesar Chavez St. MEASURED: the 45.1 by 12.4 m outline and axis from the municipal footprint; from 2017 USGS returns the parapet (145.78 m), shallow roof ridge (145.24 m) and eaves (144.97 m), lake ledge (about 131.85 m) and lawn beside the entrance (138.3 to 138.6 m); walk and entrance pad from the municipal impervious cover layer. ESTIMATED from photographs by eye: window sizes and sill heights, equal ten bay spacing, fin depth, pier relief, doors, surround, ladder, gate gear, rail and roof vents. Interior lights and paint tints are illustrative. ADJUSTED TO THE MAP: the 32 m terrain smooths the steep bank, so the ledge is raised about 1.8 m to stay visible and a small lawn bank restores the surveyed grade at the entrance, with estimated side slopes. The adjoining east intake block and the small accessory building are separate footprints and are left unchanged. Signs, graffiti and unbuilt phase two porch are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.75380,30.26470,-97.75215,30.26590&bboxSR=4326&imageSR=3857&size=1400,1180&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP served by USGS The National Map, captured 2022-06-08 at 0.6 m (m_3009742_se and m_3009743_sw). Viewed only: one long white roof without setbacks or large plant, light parapet edge, a few small fixtures toward the east end, pale lake ledge, a narrow gap to the separate gray-roofed east block, the small accessory building to the northeast, walk along the lawn front and tree canopy over the west lawn. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austintexas.gov/page/seaholm-intake-facility",
+      "terms": "reference-only",
+      "use": "City account of identity and history: cast concrete pump house built in 1950 and 1955, retired in 1989, new roof and restored windows completed in 2022, still standing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/downtown-austins-seaholm-intake-celebrates-first-phase-of-renovations/",
+      "terms": "reference-only",
+      "use": "September 2022 photos: lawn front window rhythm, recessed entrance with stepped surround, roof ladder, three recessed west bays, concrete panel joints and shallow roof frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thetrailconservancy.org/projects/seaholm-waterfront/",
+      "terms": "reference-only",
+      "use": "Lake view and 1955 view: ten narrow windows above ten recessed intake bays, projecting fins, central joint, ledge, rail, gate gear and three east windows."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 58649 (3/-2_-1/2)",
+      "use": "Site, outline, axis and recorded maximum height. OBJECTID 160140 and 24604 were read only to keep the neighboring buildings outside the mask.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 301190 and 302522",
+      "use": "Walk along the lawn front, link and entrance pad.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 127627 · 801 W CESAR CHAVEZ ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d4 and 3097424d2 · local centre -97.7530323, 30.2653019",
+      "use": "Parapet, roof slopes, lake ledge and surrounding lawn elevations.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

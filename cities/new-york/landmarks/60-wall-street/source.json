@@ -3,8 +3,8 @@
   "id": "new-york/60-wall-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The public survey locates the low wings, corner notches and equipment screen. The top includes the higher architectural cap. Spacing of the paired columns, upper vents and pane grids is approximate. The street base depicts the stone colonnade.",
+  "checked": "2026-12-24",
+  "description": "Survey roof planes set the eave (207.0 m), cooling well rim (218.5 m), notched upper plan, lower shoulders and west bulkhead. The model stops at the surveyed 218.5 m rim. A published architectural height of 227.1 m uses an unstated datum and has no matching roof plane, so the earlier cap above the rim was removed. Estimated by eye from photos: glass bay width and recess, granite band depth, octagonal crown bays, cornice profile, attic grilles, column spacing and size, solar array extent, louvre arches, fans and well depth. The survey draws the 24.1 m attic roof as continuous, while photos show it broken by the central glass, which the model follows. The base shows the original paired-column arcade. A recladding was approved, but no photo of a finished one was found. Night rooms and lobby panes are invented.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 575097, 21 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 575097, DA12 CityGML, 21 matched roof planes",
+      "use": "Eave at 207.0 m, cross-shaped well plan and 218.5 m rim, corner notches, shoulders at 37.1 to 44.8 m, wings near 29 m, attic at 24.1 m and west bulkhead at 46.7 m.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -43,7 +43,7 @@
       "kind": "reference",
       "url": "https://www.skyscrapercenter.com/building/wd/1151",
       "terms": "reference-only",
-      "use": "Architectural top of 227.1 m."
+      "use": "Published architectural height of 227.1 m, compared with the survey and not used for geometry."
     },
     {
       "kind": "reference",
@@ -61,7 +61,25 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "Provider NYC OTI, 2024 orthophoto, exact flight date not stated. Observed one notch per corner, a pale continuous cornice, a grey-green hip roof, an open cross-shaped well with four pairs of fans, solar arrays on the Wall Street and east slopes, and low arched openings on the Wall and Pine Street slopes. Compared by eye with a straight-down preview. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/60_Wall_Street",
+      "terms": "reference-only",
+      "use": "Four-storey base with paired columns on both streets, notched corners, column-like corners on the top eight storeys, copper hip roof about 12 m tall, rooftop solar array and renovation history."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:60_Wall_Street",
+      "terms": "reference-only",
+      "use": "Photos viewed for the banded granite corners, recessed central glass, octagonal crown bays, open void below the cornice, latticed attic and column pedestals."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.6sqft.com/60-wall-street-revamp-swaps-out-postmodern-atrium-for-a-skylight-and-massive-100-foot-green-wall/",
+      "terms": "reference-only",
+      "use": "Proposed recladding of the base, shown only as renderings and not modeled."
     }
   ]
 }

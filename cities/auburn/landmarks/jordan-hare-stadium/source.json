@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "auburn/jordan-hare-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the occupied stadium: green field and hedges, two-stage aluminum bowl, separate curved east and west upper decks on flared concrete piers, four corner ramp towers, both end boards, light masts, southwest support building and brick entries. Plan, axis, rake and roof heights were fitted to the 2018 USGS returns. The survey includes vegetation and does not classify roofs. Local ground varies from about -0.4 m at the north to 6.6 m at the east relative to the survey datum. Estimates: pier outline and depth of the wall below the upper decks (8.4 m behind the rim), suite and concourse openings, ramp levels, steel framing, bench and aisle counts, southwest windows and the back of the south board. West masts have two survey groups; the central west group and all east masts are placed by symmetry from photos. The north board opened in 2025, after the survey. Its 47 by 154 ft screen size is published by Auburn; its position on the end-zone axis, supporting frame and top height near 53 m are estimates and could be off by several metres. The south screen uses published 57 by 190 ft dimensions within the surveyed frame. Construction of the north addition began in 2026 and is due in 2029. Its changing site work and the unbuilt seven-level building are omitted, so the model shows the completed 2025 arrangement. The detached east plaza pavilion is also omitted. Boards, crest and brick entry panel are blank. Against first returns on a 1 m grid the full upper decks have a median difference under 0.1 m; bowl rows and aisles sit about 0.7 to 1.4 m high. The turf is raised about 1.2 m above the returns to stay clear of the pack's coarse terrain. The full mesh is about 19 KB, over the 17 KB guide, because the open bowl exposes every seating row, aisle and portal together with four different exterior sides. The overview remains under 4,000 triangles.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Central_2_2018 survey.npz height/ground, local bounds x -60..240 m, y -240..120 m, plus EPT returns x -62..222 m, y -245..55 m (all depths, 224,939 returns)",
+      "use": "Field centre local x 80.65, y -86.5 m, axis 31 degrees east of north. Above a 194.6 m datum: field 0.2-0.5, cross aisle about 8.1, north rim 21.7 (23.0 parapet), south rim 20.2, upper decks 27.7 front to 45.2 back with 47.5 parapets, corner ramps 27-30, south board 46.1 with crest 55.7, west light heads 57.8-60.7, southwest building 29.1 and 21.5, west gate 11.0. Overall about 221 m across upper decks.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Central_2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP Plus service, view -85.4916,32.6004 to -85.4864,32.6048. Capture date was not returned by the service; the view shows the southwest building and predates the 2025 north board. Checked the separate upper decks, four corner ramps, continuous north bowl, south board, field alignment and neighboring streets. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://fm.auburn.edu/wp-content/construction-updates/September-2025-Construction-Update.pdf",
+      "terms": "reference-only",
+      "use": "North board completed August 2025, 47 by 154 ft, carried on an open concrete frame. Photos checked for the frame, board color and exposed north steel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://auburntigers.com/news/2026/4/17/auburn-board-of-trustees-approves-jordan-hare-stadium-north-project",
+      "terms": "reference-only",
+      "use": "North addition approved in 2026 with completion planned for spring 2029."
+    },
+    {
+      "kind": "reference",
+      "url": "https://auburntigers.com/news/2026/09/9/auburn-athletics-introduces-football-gameday-enhancements-for-2026-season",
+      "terms": "reference-only",
+      "use": "North construction was underway during the 2026 season."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Jordan-Hare_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 251 South Donahue Drive address, deck history and the 57 by 190 ft south screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jordan-Hare_Stadium_Exterior_2017.jpg",
+      "terms": "reference-only",
+      "use": "East facade piers, concourse openings, brick center block and 3-4-3 mast grouping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jordan-Hare_Stadium_west.jpg",
+      "terms": "reference-only",
+      "use": "West concourse levels, ramps, portals, bowl materials and masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jordan-Hare_Stadium_south.jpg",
+      "terms": "reference-only",
+      "use": "Bowl aisles, corner ramps, steel frame and hedges."
+    }
+  ]
+}

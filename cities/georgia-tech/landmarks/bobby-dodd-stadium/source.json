@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "georgia-tech/bobby-dodd-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Bobby Dodd Stadium at Historic Grant Field, North Avenue and Techwood Drive, shown as used through the 2026 season. Measured from the 2018 USGS survey: pitch elevation, field walls, plan and rake of every stand, deck edges, lighting banks and masts, the south terrace and field house roofs, scoreboard envelope and the sloping links. The highest modeled point is 47.5 m above the turf (surveyed 326.8 m against 279.3 m). The pitch was centred from painted sidelines and turf limits in the lidar intensity, with standard American football dimensions. Changed since the survey: sections 218, 219 and part of 217 of the north upper deck were removed for the Fanning Center, which opened in 2026. The deck here stops at x=407 m, where the survey records a step in the seating. That cut line is an estimate. The Edge Center is gone and its replacement has no elevation data here, so neither neighbor is modeled and the northeast corner is open. Estimated: row counts, aisle and portal positions, window bays, suite and club floor levels, trusses under the decks, gallery bays, gold seat extent, materials and occupied rooms. The south field house is included because its north wall, terrace and scoreboard enclose the stadium. The refit announced for 2027, with a new south video board and chairbacks, is not shown. No report confirming that work had begun was found on 2026-12-24. All lettering, logos, field marks and screen content are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018 EPT and tiles/georgia-tech/survey.npz, pack-local x 260 to 470, y -390 to -135 m, 307,447 points",
+      "use": "Turf 279.3 m. Field walls x 347.0 and 417.6, y -337.2 and -218.6. Sidelines from intensity near x 359.2 and 407.3. West lower rake 281.4 to 294.2, upper 304.1 to 314.6 over x 313.6 to 293, y -347 to -211. East lower 280.6 to 285.2, upper 291.8 to 304.7 over x 435.9 to 457.6, y -342 to -213, gallery roof 296.8. North lower 280.3 to 285.0, club tier 287 to 291, upper 297.5 to 316.3 over y -187.6 to -150.4. South terrace 289.6, field house roofs 297.4 and 301.3, scoreboard 309.7 with centre points to 313.7. West light banks x 297 to 303, top 326.8. East banks x 456 to 459.4, top 311.8. Corner masts 324.8, 313.3, 315.1 and 323.5.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Fulton County 13121 roads around North Avenue NW and Techwood Drive NW",
+      "use": "Site identity and the street frontages on the south and east. No road geometry is drawn in the model.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo. USDA NAIP m_3308413_se_16_060_20231008 through USGS The National Map, captured 2023-10-08. Compared the angled northwest end of the north deck, separate east upper deck, three light banks on each side stand, four corner masts, gold east seats, curved south roof and scoreboard, and open northwest and southwest corners. It predates removal of the Edge Center. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ramblinwreck.com/bobby-dodd-stadium-renovation-faq/",
+      "terms": "reference-only",
+      "use": "Current status, planned refit after the 2026 season, new south video board and chairbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ramblinwreck.com/design-for-bobby-dodd-stadium-at-hyundai-field-renovation-is-complete/",
+      "terms": "reference-only",
+      "use": "June 2026 view used to understand the south field house, square openings in the terrace wall, club level and portals. The proposed changes are not modeled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ramblinwreck.com/fanning-center-officially-opens/",
+      "terms": "reference-only",
+      "use": "The neighboring athletic center opened in May 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bobby_Dodd_Stadium",
+      "terms": "reference-only",
+      "use": "Building history, synthetic turf from 2020 and removal of sections 218, 219 and part of 217."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bobby_Dodd_Stadium%2C_upper_north_stands.jpg",
+      "terms": "reference-only",
+      "use": "Steel legs, open underside and club block of the north deck, and the northwest mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bobby_Dodd_Stadium_west_stands.jpg",
+      "terms": "reference-only",
+      "use": "Suite levels, portals and three inclined lighting trusses on the west stand."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:East_Stands_of_Bobby_Dodd_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "Techwood Drive gallery, brick bays, raking struts, light towers and arched gate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Fanning_Center_construction%2C_Aug_2025_2.jpg",
+      "terms": "reference-only",
+      "use": "Shortened east end of the north deck, camera shelter, brick field wall and northeast mast."
+    }
+  ]
+}

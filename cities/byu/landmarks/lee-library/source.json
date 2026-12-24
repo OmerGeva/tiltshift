@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "byu/lee-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry of the Harold B. Lee Library alone. MEASURED from the 2013 USGS survey: plan limits, the 0.75 degree rotation, roof and terrace levels, the entrance pyramid, rooftop screen and cooling units, stair towers, side vestibules, courtyard roofs, raised lawns, four quad skylights and nearby crown positions. ESTIMATED by eye from reference photos: 32 window bays on the north block and 27 on the south block, window size, floor and soffit levels, undercroft recess, fins, stair-bay width, pierced-screen spacing, attic window sizes, glazing divisions, interior lamps and columns, colours, tree species and which rooms are lit. INFERRED: the east end walls repeat the stair bay seen on the west ends, based on the 1974 design model; the courtyard elevations repeat the north elevation. The south elevation is based on the 1974 design model and a distant photo, so its present entrance is not detailed. The relief panels at the entrances are artwork and are left out, as are signs. The survey predates later changes, but the 2021 photo and undated USGS orthoimage show the same massing. No generated building exists in this local pack, so replace is empty. The surrounding campus is not modelled. The night glow of the glass hall is intentional and follows the real building.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016 - tiles/byu/survey.npz height rows 340-446, columns 473-538 (local x -78 to 52, y -344 to -132 m); ground array at the same site",
+      "use": "Site, identity by position and massing, ground near 1405.0 m, falling to about 1403.3 m south of the building; skylight rows near y -168, -150, -132 and -113 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016 - EPT points in local x -100 to 50, y -345 to -165 m (26 nodes, 240,625 returns, class 7 noise excluded)",
+      "use": "Edges fitted in axes turned 0.75 degrees about local (-21, -250). North block 88.2 x 44.6 m, roof 13.06 m. South block 74.5 x 40.5 m, terrace 12.7 m, set-back top storey 65.4 m wide, roof 16.8 m. Link 26.4 m wide, 16.81 m. Two stair towers 6.6 x 9.1 m, 20.4 m. Entrance pyramid 28.5 x 28.2 m, eave about 6.0 m, apex about 9.8 m. Throat roof 5.04 m, clerestory 8.29 m. Vestibules 3.9 m. Roof screen 38.5 x 16.2 m, top 16.15 m. Cooling units 17.4 m. Courtyard roofs 4.6 and 3.35 m. Raised lawns about 0.6 to 1.0 m. Tree crown positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016 - EPT points in local x -40 to -4, y -182 to -100 m",
+      "use": "Four quad skylights about 7.7 m across, centred 81.5, 100.1, 118.3 and 137 m north of the model origin, with tips about 1.5 to 1.9 m above the datum.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-111.6500,40.2479,-111.6485,40.2495&bboxSR=4326&imageSR=26912&size=1000,1400&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Required overhead photo, USGS NAIP Plus, public domain, capture date not given by the service. Checked two flat blocks joined by a waist, twin stair towers, an off-centre rooftop well with cooling units, the narrow terrace on three sides of the south block, the teal pyramid with white side vestibules, courtyard shelters and four small quad skylights. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:LeeLibrary.JPG",
+      "terms": "reference-only",
+      "use": "North elevation: count of window bays, two window rows, white frame, recessed base, pyramid and the pierced panel on the rooftop screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HBLL_(33610319613).jpg",
+      "terms": "reference-only",
+      "use": "West elevation: blank pale end walls, dark stair bays with pierced screens, white doorway, link windows, pale-topped tan stair towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harold_B._Lee_Library_2021.jpg",
+      "terms": "reference-only",
+      "use": "Standing in April 2021. Rose brick between white fins, blank east wall, glazed base and white side portal."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harold_B._Lee_Library.jpg",
+      "terms": "reference-only",
+      "use": "Night appearance: fully lit glass hall, scattered lit windows behind it, ribbed hipped roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BYU_East.jpg",
+      "terms": "reference-only",
+      "use": "Southwest view of the south block: white fins, set-back tan top storey and pale fascia."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lib.byu.edu/about/history/",
+      "terms": "reference-only",
+      "use": "1961 photo and 1974 design model: overhang on columns, south elevation and stair bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Harold_B._Lee_Library",
+      "terms": "reference-only",
+      "use": "Identity, position in the centre of campus, current use as BYU's main library, 1961 opening, 1976 addition and later underground wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.byu.edu/article/byu-digs-into-library-expansion-project",
+      "terms": "reference-only",
+      "use": "Underground addition on the quad and its glass atrium entrance."
+    }
+  ]
+}

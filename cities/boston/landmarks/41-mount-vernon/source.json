@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "boston/41-mount-vernon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Seven-storey 1917 corner building at Joy and Mount Vernon Streets, converted to seven condominiums (Maison Vernon) in 2018. The Boston survey splits it: record 66G68 holds only the low rear ell, while the main block shares record ONPCV with the row houses at 31-37, which stay in the map. Measured from the Boston model and 2021 USGS lidar: footprint, roof, parapet, penthouse, chimneys, rear steps and the positions of larger rooftop objects. Estimated by eye: floor lines, window sizes and spacing, mouldings, porch depth, flagpole, materials and colours. North and courtyard windows, the basement openings on Joy Street, penthouse glazing pattern and garden furniture are illustrative. The entrance base is stretched about 1 m to meet the smoothed map terrain. Carving is reduced to plain shapes and the flag emblem is omitted. Night lighting is invented. Overhead review used MassGIS 2025 and 2023 imagery for the roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-1IPZD-QZ9GF-66G68 (BOS_H_4)",
+      "use": "Location, parcel 0501625000 and outline of the low rear ell. Replaced record.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-Y6R6K-40H0M-ONPCV (BOS_H_4)",
+      "use": "Outline of the tall corner block, roof and parapet levels, chimneys and the boundary with 31-37 Mount Vernon Street. Only the corner block is clipped.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 47,996 returns in a 58 by 40 m window at the site",
+      "use": "Roof 23.4 m, parapet 24.5 m, 2018 penthouse outline and 26.5 m roof, chimneys to 28.7 m, condensers, hedges and stepped rear wing, all above a 28.5 m datum.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured 18 March to 23 April 2025. Checked the L-shaped dark penthouse, eight condensers at the north end, green terrace, pale parapet, chimneys, south deck and the separate lower roofs to the east and north. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 overhead photo. Confirmed that the same roof features and rear courtyard were present from another angle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessing record for parcel 0501625000. Address 39-41 Mt Vernon St, built 1917, seven floors and seven units, flat roof, brick and stone exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://luxuryboston.com/Maison-Vernon",
+      "terms": "reference-only",
+      "use": "Exterior photographs. Checked storey and bay counts, limestone base, arched windows, porch, balustraded parapet, flagpole and brick colour. No image files incorporated."
+    }
+  ]
+}

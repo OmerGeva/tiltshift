@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/the-whitley",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 16-storey apartment building at 301 Brazos Street. Measured: municipal site outline and street axes, and 2017 lidar roof tiers, setbacks, garden deck and crown. The lidar roof ends about 3 m west of the 2023 municipal outline on the San Jacinto side, so the lidar edge is used. Estimated by eye from photos: facade bays, brick and stone colours, balconies, garage screens and shopfronts. The alley and east elevations were not seen in photos and continue the street rhythm. Room lights, planting, furniture and exact condenser positions are illustrative. No sign lettering is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 593096 (3/0_-1/19)",
+      "use": "Site, outline, street axes and recorded maximum height of 180.2 US survey feet (54.9 m).",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 22337 · 301 BRAZOS ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIP overhead photo, m_3009743_sw_14_060_20220608, captured 2022-06-08. Checked by eye: L-shaped white roof, open plant court inside the raised west roof ring, rows of condensers, east wing reaching Third Street, long pool with planting on the south deck, and the low building across the rear alley. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ktgy.com/Work/the-whitley/",
+      "terms": "reference-only",
+      "use": "Sixteen storeys, stone corner and base, sleeker upper materials, cutout balconies, screened garage and shaded pool deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/apartments/whitley",
+      "terms": "reference-only",
+      "use": "Identity, Third and Brazos location, floor count, stated 196 ft height and completion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/the-whitley-downtowns-next-apartment-tower",
+      "terms": "reference-only",
+      "use": "Design views of the podium, stone bays, pale top floor and floating roof. Used for material and rhythm only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://downtownaustinblog.org/2013/09/10/the-whitley-apartment-building-is-for-sale/",
+      "terms": "reference-only",
+      "use": "Exterior photo from Third and Brazos: rounded lit corner, brick tower, continuous middle balconies and garage screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://downtownaustinblog.org/2012/09/24/whitley-austin-apartments-website/",
+      "terms": "reference-only",
+      "use": "Sixth-floor pool deck, fireplace, planters and balcony railings in the design view."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3 · local centre -97.7418679, 30.2650149",
+      "use": "Roof tiers above local ground: garden deck 19 m, shade frame 22 m, main roof 55 m, lift overruns 59 m and west roof ring 59.9 m. Tower and wing edges read from cross sections.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

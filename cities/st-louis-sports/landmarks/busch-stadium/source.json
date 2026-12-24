@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "st-louis-sports/busch-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the active Busch Stadium (opened 2006, 700 Clark Avenue). MEASURED from classified-noise-filtered USGS lidar returns, heights relative to the playing field at 133.4 m survey elevation: field, infield and warning track limits from return intensity; seating deck edges and rakes; main canopy 40-41 m and left field canopy 35 m; terrace decks 27 m and 21 m; south roofs 31 m; twelve brick piers 32-36 m; six light towers at 60 m with plan position, direction and 14 m width; scoreboards to about 31 m, centre crest to 37.4 m; outfield bleachers, pavilions and Clark Avenue buildings. One return at 62.9 m on the east tower is modeled as a thin rod. ESTIMATED: seating surfaces hidden by canopies, steel member sizes, facade bays and arched windows, the entrance arch curve, lamp counts, colors, dugouts, flags, clock and night room lighting. The survey dates from about 2017, so later small alterations may be absent. The level field sits 1 m above its surveyed datum, and the outfield rim and bullpens up to about 4 m, because the shared 32 m rendered terrain grid cuts across the real sunken field; building, canopy and tower heights stay at survey values. No names, logos, sign lettering, advertising, sculpture or artwork are modeled and screens are blank. OVERHEAD REVIEW: a public-domain USGS/USDA NAIP orthophoto was opened and compared; it was not traced or measured. Exact capture date is not stated by the service. The pack contains no generated building here, so there is no replacement mask. The close mesh is over the 17,000-byte guide because the irregular bowl, open steel canopy, six lattice towers and twelve gate piers do not repeat; both levels stay within the triangle limits.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT USGS_LPC_MO_StLouis_2017_LAS_2018, noise class 7 excluded, plus tiles/st-louis-sports/survey.npz height and ground; pack-local bounds x -45..230 m, y -190..95 m around origin -90.194, 38.623",
+      "use": "Site, plan outline, deck, canopy, pier, light tower, scoreboard and field positions and heights. Field datum 133.4 m; tower tops 60.0-60.1 m; single rod return 62.9 m; canopies 35 and 40-41 m; street grade 0 to 8.5 m above the field.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-90.1962,38.6206,-90.1896,38.6246&bboxSR=4326&imageSR=3857&size=1400,1090&format=png&f=image",
+      "use": "USGS National Map NAIP Plus public-domain orthophoto (USDA NAIP / USGS), capture date not returned. Overhead check: dark two-part canopy open above the west gate, red seats, diamond near the southwest, rounded northwest, southwest and southeast corners, pale rooftop pavilions, twin outfield boards, bullpens in both corners, highway against the south side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_III,_St._Louis,_third_base_entrance.jpg",
+      "use": "West entrance composition, paired light towers, brick piers with arched windows, dark glazed bays and steel canopy frame.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_facade,_St._Louis_Cardinals_baseball.jpg",
+      "use": "Steel entrance arch, two galleries, column count, orange cornices and stone blocks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium,_Saint_Louis,_Missouri,_U.S.A.jpg",
+      "use": "Interior deck arrangement, green outfield wall, batter's eye, scoreboards, crest clock and lamp banks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Busch_Stadium_from_the_Gateway_Arch,_St._Louis,_September_10,_2017.jpg",
+      "use": "Oblique check of the bowl, canopy and surroundings in September 2017.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Busch_Stadium",
+      "use": "Identity, address, 2006 opening, continuing 2026 use, field distances and Eads Bridge inspiration for the west gate.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://baseballparks.com/indepth/buschiii/",
+      "use": "Seating levels, red seats and Gate 3 as main entrance.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ky3.com/2026/01/21/cardinals-want-major-stadium-upgrades-potentially-will-piggyback-bill-aimed-keeping-chiefs-royals/",
+      "use": "January 2026 status. Renovation discussed, no rebuilt exterior reported.",
+      "terms": "reference-only"
+    }
+  ]
+}

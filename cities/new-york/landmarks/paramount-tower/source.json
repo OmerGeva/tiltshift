@@ -3,8 +3,8 @@
   "id": "new-york/paramount-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original interpretation of the NYC Open Data footprint and surveyed roof tiers. The 526 ft footprint height is a cross-check against the 157.7 m terrace and 169.9 m crown. Simplified setbacks, estimated projecting bays, apartment spacing, occupancy, roof equipment and columned entry. City of New York data retain their own terms.",
+  "checked": "2026-12-24",
+  "description": "Original geometry from NYC survey data. Measured: terrace outline and 157.7 m level, folded south penthouse (161.7 m), north penthouse (161.8 m), lobed crown (169.9 m) with two open wells (164.5 m), and podium tiers of 5.8, 6.2 and 10.7 m, simplified slightly. The 526 ft footprint height is a cross-check. Estimated by eye: angled bays on the north wing and east flank, 3 m floor spacing, window widths, stone band and porch depth, piers, lobby openings, conical tank size, rooftop units, skylights, planters, railings, pool, fence and curved garden wall. Room lighting is illustrative. The 2024 city orthophoto was viewed for roof layout only, with no pixels measured or traced. City of New York data retain their own terms.",
   "sources": [
     {
       "kind": "data",
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 937454 via new-york 3/2_1 building 383",
-      "use": "NYC roof planes for stepped plan, survey anchor, replacement mask and penthouse heights",
+      "use": "NYC roof planes for the terrace outline, both penthouses, crown, open wells, podium tiers, anchor and replacement mask",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,19 +37,31 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.glenwoodnyc.com/properties/midtown%2Beast/paramount-tower/",
-      "use": "Address, rose brick and limestone, driveway and 52-story count"
+      "use": "Rose brick and limestone, 52 stories, and entrance photographs: square piers on granite bases, overhanging stone band, arched gold entry, pool with four jets, fence and garden"
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.cityrealty.com/nyc/murray-hill/paramount-tower-240-east-39th-street/4189",
-      "use": "Exterior and entry photographs for angled panes, grille strips, dark frames and colonnade"
+      "use": "Exterior photographs for angled corner panes, plain brick flanks with narrow windows, grilles and dark frames; terrace planters and railings"
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.cityrealty.com/nyc/murray-hill/paramount-tower-240-east-39th-street/review/4189",
       "use": "Through-block address and apartment use"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Top-down photo by NYC OTI, captured 2024 (day not stated). Observed folded south penthouse, lobed crown with two wells and a silver conical tank cover, pale planted terraces, roof units, podium skylights and a curved garden wall. No material incorporated."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compass.com/building/paramount-tower-manhattan-ny/281938961381774949/",
+      "use": "39th Street photograph: four front piers, central arch, deep stone band and five window bays"
     }
   ]
 }

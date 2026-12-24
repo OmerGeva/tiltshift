@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "berkeley",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar CA_AlamedaCo_3_2021",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_AlamedaCo_3_2021/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "ad5eb51fcae399d7295022922d963dc882cf15a1a3e598411bb382c78edfb642",
+    "survey.npz": "12b312afbe6a0f0ec64d4c7ffe604a441fcd75dc17bd0cfe7c593f2054192718"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 06001",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_06001_roads.zip": "5888fcf6b0e69220faf664fe0baa9f8123ff4b5e19ada1df77520de6eddd8a02"
+   }
+  }
+ }
+}

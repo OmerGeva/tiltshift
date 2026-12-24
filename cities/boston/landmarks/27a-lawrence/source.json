@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/27a-lawrence",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "27A Lawrence Street, the row-end house at Clarendon Street (parcel 0500945000, built about 2009). Measured: the 5.8 by 12.6 m roof outline from the Boston 3D model, and lidar elevations of the main roof (12.2 m), parapets (12.4-12.8 m), bay roof (9.3 m), entry canopy (9.7 m), air handler (13.6 m) and sidewalk (3.0 m). The Boston model measures from a low rear datum of 1.15 m, so the roof is 11.05 m high here to meet the adjoining survey row. Actual roof height above the street is about 9.2 m. Wall features are stretched evenly by about 1.2 to suit; this is a deliberate compromise. Estimated by eye: window sizes, mullions, soffit slope, bay height below its measured roof, deck size, panel sizes and colors. The Lawrence Street entry strip, rear elevation and occupied rooms are partly illustrative. The garden wall and gate are omitted. Overhead check: MassGIS 2025 and 2023 orthophotos were opened and compared by eye with a straight-down preview. Roof outline, recess, panel rows, hatch and equipment agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-OQWD4-8N2K0-7QCGA (BOS_H_5); adjoining row BOS-APNDO-AZ3YU-9Q33A",
+      "use": "Roof outline, rear corner step, orientation, location, height datum and the shared wall line with the neighboring row.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT points within 45 m of 71.0727972 W, 42.3460594 N, all octree levels",
+      "use": "Wall setback below the canopies, main roof, parapets, bay roof, entry canopy, deck, rooftop equipment and sidewalk elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead orthophoto, flown March 18 to April 23, 2025, 15 cm. White membrane roof, dark solar rows, hatch and equipment on the east side, recess midway along Clarendon, stepped rear corner, and direct contact with number 27."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 overhead orthophoto. Confirms the same roof arrangement in an earlier year."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nehomemag.com/past-as-prologue/",
+      "terms": "reference-only",
+      "use": "New England Home article and its published exterior photo. Three levels, red brick, wraparound corner glazing, beige canopies, projecting bay, granite base and planters. Viewed for facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.grassides.com/the-firm/list-of-projects/single-family/",
+      "terms": "reference-only",
+      "use": "Architect project list naming 27A Lawrence Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessor record 0500945000. Address, row-end type, three floors, brick or stone exterior, flat roof and 2009 construction."
+    },
+    {
+      "kind": "reference",
+      "url": "https://boston.gov/sites/default/files/embed/file/2018-08/27_lawrence_-_seldc_set_-_07-16-2018.pdf",
+      "terms": "reference-only",
+      "use": "Drawings for neighboring number 27. Notes confirm solar panels, hatch, air handler, parapet, deck and entry canopy at 27A. No dimensions or linework used."
+    }
+  ]
+}

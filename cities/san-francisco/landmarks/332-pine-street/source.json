@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/332-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Orient Building, 330-332 Pine Street, a nine-storey office building of 1912. The outline and mask are the DataSF footprint. Roof levels, belt course (22.3 m), main cornice (30.7 m), attic parapet (34.5 m), main roof (33.8 m), penthouse (37.5 m), rooftop unit positions and the 50.5 m mast top are measured from USGS laser returns, relative to the Pine Street pavement at about 5.65 m elevation. Laser positions were shifted about 0.5 m east and 0.7 m north to agree with the footprint. Sill heights follow laser returns to about 0.3 m. Five equal bays, window widths, ornament, flags, colours, equipment shapes, the mast's type and thickness, court and rear windows and all lighting are estimates or simplified by eye. No sign lettering or logos. Overhead check: USGS NAIP Plus imagery was opened. The service did not return its capture date (query failed). An earlier USGS basemap view was too coarse to use.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006728, Filtered row 6727, lot SF0260006. Pack san-francisco/3/2_3/120",
+      "use": "Placement, orientation, outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths to 10, 32 m half-width square about -122.4015035, 37.7923125",
+      "use": "Roof levels, setbacks, cornice and belt heights, rooftop equipment and mast height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph. Provider USGS / USDA NAIP, capture date not returned. Observed a tan rear roof with a stair head on its west side, pale penthouse and mechanical roofs, a darker strip along the east side, light courts on both sides and taller neighbors at the east. Not traced, measured or used as texture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0260006: 332 Pine, office, built 1912, nine storeys. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits to 2023 for 330-332 Pine: existing nine-storey office, 2013 rooftop telecom equipment, no demolition. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0260006 is active at 330-332 Pine Street. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/the-orient-building/",
+      "use": "Building name and public exterior photographs. Checked five bays, arched doors at both ends, four rows of framed windows, two-storey arches, bracketed cornice, attic piers, buff penthouse with arched windows, roof rail, two flags and materials."
+    }
+  ]
+}

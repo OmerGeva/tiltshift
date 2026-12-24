@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/640-sacramento-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "640 Sacramento Street, also entered at 637 Commercial Street. Three-story office with a ground-floor restaurant, assessed as built 1907. Measured: DataSF footprint and orientation. USGS laser returns give a main roof about 14.3 m, raised terrace 15.4 m, street parapets 16.1 m, equipment 15.7 to 17.7 m and planting to about 18.8 m above local ground near 8.0 m NAVD88. The laser roof extends about 1.7 m farther west than the city footprint north of a jog, so that strip is modeled and the overlapping edge of the neighboring survey shell is clipped. Lidar positions were moved about 0.5 m to match the footprint. Estimated: bay widths, window sizes, five Sacramento Street bays, upper Sacramento Street facade, storefront layout, colors, small roof units, terrace furniture and room lighting. Lettering, tenant banners and logos are omitted. Overhead check: 2022 USDA NAIP at 0.6 m through The National Map. Its coarse pixels and the leaning tower to the east limit small roof details. No sharper permitted overhead was located. Original geometry, no photo tracing or textures.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004434, block/lot 0227011, filtered row 4433. Pack san-francisco/3/2_3/139",
+      "use": "Location, orientation, street frontages and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths within 36 m of -122.4036751, 37.7939371",
+      "use": "Ground, roof, terrace, parapet, equipment and planting heights and positions. West edge of the wider northern half.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the pale roof, yellow bands around western equipment, semicircular planted terrace, eastern planters and adjoining tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for block 0227 lot 011. Confirmed both addresses, three stories, continued use through 2022, the roof deck, rooftop equipment and 2012 window replacement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor entry for parcel 0227011. Checked address, 1907 construction, office use and three stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0227011. Confirmed 637 Commercial Street and that the lot widens in its northern half."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Commercial_Street_1.jpg",
+      "use": "Commercial Street front. Noted the cream upper floors, wide eastern bay, four narrower bays and ochre pilasters with ornate capitals."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://abc7news.com/post/palio-how-family-legacy-35-years-authentic-italian-cooking-keeps-san-francisco-institution-thriving/18276249/",
+      "use": "Sacramento Street front. Noted the charcoal ground floor, granite reveals, ochre frieze insets, blade sign and pale upper windows with many panes."
+    }
+  ]
+}

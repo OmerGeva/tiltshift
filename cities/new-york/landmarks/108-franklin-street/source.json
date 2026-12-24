@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/108-franklin-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the paired 1861 store and loft at 108-110 Franklin Street. NYC footprint, PLUTO and address records identify the building. Measured inputs: 15.2 m frontage, orientation, 21.2 m street roof height, a roof falling to about 19.4 m at the rear, a main roof about 27 m deep, and the lift housing, flue and stair housing from 2017 lidar. The outline is shifted about 0.6 m along the street to the east and 1 m toward the street from the footprint record, to agree with the lidar roof edges and meet the adjoining buildings. Estimates: storey heights, opening sizes, ironwork, cornice relief, colors, the drop stair, occupied rooms, and the five condensers, hatches and vents placed by eye. The rear facade and low yard structures were not visible in photos, so their windows and brick are illustrative. A front-east roof object in the 2017 lidar is omitted because it is not evident in the 2024 photo. Address plates are blank and no lettering is modeled.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC Office of Technology and Innovation orthoimagery, captured 2024. Overhead check: pale roof, hipped housing at the street's west corner, slim flue, row of five condensers, dark square skylight, glazed stair housing on the east edge, taller west neighbor and roof decks next door. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1711.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report, pp. 150-151. Two structures with a party wall, about 50 by 90 ft, six bays, segmental lintels with keystones, stone cornice, cast-iron storefront, freight lift door in the west bay, stepped vault."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/wp-content/uploads/2016/03/108-110-Franklin2.jpg",
+      "use": "2016 street view. Window rhythm, tan stone, green-gray ironwork, paired cornice brackets, fire escape layout and storefront bay types."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2016/03/the-james-talcott-co-bldg-nos-108-110.html",
+      "use": "Capitals, address plates, sill brackets and largely unchanged upper floors."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 588168, BIN 1001982",
+      "use": "Outline, initial placement, orientation, 69.6 ft roof height and 13 ft ground elevation. Tightly bounds the replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001780007, 108 Franklin Street",
+      "use": "Lot identity, five floors, 1861 construction year and lot frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 30 m each side of E 583970.27 N 4508008.90 (EPSG:6347)",
+      "use": "2017 NYC lidar. Final placement from roof edges, roof slope, main roof depth, freight lift housing, flue and stair housing heights relative to street returns. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    }
+  ]
+}

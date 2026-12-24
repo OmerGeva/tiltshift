@@ -3,14 +3,14 @@
   "id": "austin/100-congress",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "High returns align with a narrow ridge down the centre of a long chamfered tower. Its details, window cadence and tints, stone bands, glass fins and the approach are estimated. The roof apex follows the observed return heights rather than the maximum site attribute.",
+  "checked": "2026-12-24",
+  "description": "Long office tower with square sawtooth corners, three nested roof tiers and three stacked glass gables at each end. Measured from USGS returns: strip spacing near 3.05 m, tier heights of 64, 75.7 and 87.1 m, the 98.9 m ridge, and the podium roofs near 13.9, 10.1 and 5.4 m. The plaza edge steps in squares in both the returns and the municipal footprint. Estimated: floor spacing, window sizes, sixteen small windows on each long side, arch dimensions, mullions, lobby bays and canopy, terrace openings, plaza planters and trees, tints and occupied rooms. The north end repeats the south, except for the red edge lights, which were only seen on the south gables. The slim rooftop mast seen in photographs is omitted because its height was not resolved in the returns. Overhead check: USDA NAIP, 8 June 2022, 0.6 m. The tower leans in that frame, so it was used only to compare roof layout and tone, not for measurement. The city's public map services listed no aerial imagery and the Texas statewide imagery endpoints returned no usable service.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 622486 (3/-1_-1/5)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, footprint axes, stepped plaza edge and comparison with the recorded maximum height. Tile references identify survey volumes at full detail.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3 · local centre -97.74478642, 30.26399283",
-      "use": "Laser sections show the notched base at 14 m, chamfered main facades reaching 64 m, steps to 76 and 87 m, and a gabled ridge at approximately 99 m running along the long axis.",
+      "use": "Classified returns give the stepped plan at each corner, tiers at 64, 75.7 and 87.1 m, gables rising one tier each to a 98.9 m ridge, podium roofs at 13.9, 10.1 and 5.4 m, and the stepped plaza edge.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -46,13 +46,37 @@
       "kind": "reference",
       "url": "https://sentechas.com/projects/100-congress/",
       "terms": "reference-only",
-      "use": "22-storey office tower, low structural glass fins and a renovated two-level lobby."
+      "use": "22-storey office tower. Rectangular lobby glazing between piers, vertical glass fins and a central revolving door after renovation."
     },
     {
       "kind": "reference",
-      "url": "https://images1.showcase.com/d2/MIerJJNuAZ5K8zR8ucY3lb1Lxf21nb-oFkEQl3uZvuk/document.pdf#page=1",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
       "terms": "reference-only",
-      "use": "Beige and brown exterior, angular roof and arches at the landscaped podium."
+      "use": "Overhead photo m_3009743_sw_14_060_20220608 (USDA NAIP, 8 June 2022). Dark ridge along the long axis between pale setback roofs, red-brown podium roof, street trees on the south and east edges. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:100Congress-2010-08-d.JPG",
+      "terms": "reference-only",
+      "use": "Sawtooth corners, continuous end glazing, punched long side and three end gables. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:100Congress-Jul2010-a.JPG",
+      "terms": "reference-only",
+      "use": "Dark gridded roof glazing, broad corner panes, window count and arches below rectangular podium windows. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:100Congrress-Mar2008.JPG",
+      "terms": "reference-only",
+      "use": "Floor bands and tier alignment at the south end, and the square opening in the top gable. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://transwestern.com/property/100-congress",
+      "terms": "reference-only",
+      "use": "Listing photograph. Podium window rhythm, pale setback roofs, granite tone and red edge lights on the south gables at dusk. Observation only."
     }
   ]
 }

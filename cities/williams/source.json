@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "williams",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_MA_ME_MA_QL2_UTM18_L1_2015_LAS_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MA_ME_MA_QL2_UTM18_L1_2015_LAS_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "4716118b53f1c20e311a47c2ae8fbd53c9006546046969469607d07aa85966ae",
+    "survey.npz": "f9e05caf7721cdcc001c4068c452d1824defbc8496deb6c65139bdd252f8908f"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 25003",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_25003_roads.zip": "fb0d8ae36507c14ff9170db4e7716b42459826def4e73ee46f6490e27ad568c4"
+   }
+  }
+ }
+}

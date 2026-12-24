@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "uci/langson-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS 2011 lidar, in metres of elevation: grade 25.7 at the west plaza, 28.3 north-west, 28.8 south-east and 26.8 to 27.9 north-east; terrace 29.9 over 69.5 by 48.7 m with a rail top near 31.0; flared lip 33.1 to 33.2; lower roof 41.7 over about 63.4 by 43 m; parapet tops 42.6 to 42.9; set-back eaves 44.8 over about 51 by 37 m; two hipped roofs rising from 45.2 to 46.95, with isolated ridge returns to 47.2; central open court 41.7, about 3.3 by 31 m. Model zero is 27.64 m, the pack terrain at the centre, so roof and terrace elevations match the lidar and the highest modelled point is 19.53 m. Bay counts of 36 and 24 are estimates: a weak 1.72 m repeat in the facade returns agrees with counting the partly hidden south-west front by eye. Slot windows, rib depth, arch curves, glass lines, undercroft columns, stair cheeks, rail members, materials and night occupancy are estimates. The two north-west flights follow returns between 29.8 and 28.4 m, though tree cover leaves their widths approximate. The south-east edge is a landing about 1 m above the yard and is read as a service landing. The two small roof curbs rest on a few returns and are uncertain. The pack terrain is a smoothed 32 m grid. It softens the drop beside the west corner and lies about 1 m below the paved courts on the long sides, so the stairs have 17 modelled risers in place of about 10, and the south-east landing stands higher than its measured 1 m. A straight-down preview was compared with the USGS orthoimage: orientation, paired roofs, court, pale perimeter and terrace agree. The survey predates the March 2026 front entry door replacement, which is not shown separately. The broad public steps west of the building, trees and neighbouring structures are left out. No names, logos or artwork are drawn. The model stands alone and replaces nothing.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_OrangeCo_2011 · tiles/uci/survey.npz window east 128..228, north 75..175 m, plus 23 EPT nodes (51,287 returns) in east 123..233, north 70..180 m",
+      "use": "Position (centre east 178, north 125), long axis 52.9° north of east, outline and every main roof and terrace elevation.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_OrangeCo_2011/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map orthoimagery, export of longitude -117.84235 to -117.83977 and latitude 33.64618 to 33.64816, viewed 2026-12-24, capture date not given. Two tan roof fields split by a pale narrow court, pale perimeter roof, projecting terrace, trees to the north-west and paved yard to the south-east. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UC_Irvine,_Langson_Library.JPG",
+      "terms": "reference-only",
+      "use": "Identity, tall slots with rounded ends, pebbled wall fields, arcade above an open undercroft, bracketed supports and scalloped upper eaves."
+    },
+    {
+      "kind": "reference",
+      "url": "https://modernistarchitecture.blogspot.com/2015/03/uc-irvine-singular-brutalist-vision.html",
+      "terms": "reference-only",
+      "use": "Identity and designers. Facade rhythm at the west corner, grouped corner ribs, red terrace tile, white rail and splayed stair walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://calisphere.org/item/ark:/81235/d82f9f",
+      "terms": "reference-only",
+      "use": "October 1966 view naming the Library-Administration building as today's Langson Library, with its set-back upper storey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fm.uci.edu/services/_files/Construction-Notification-LL-entry-door.pdf",
+      "terms": "reference-only",
+      "use": "Current status. Campus building 102 is in use, with front entry glass doors scheduled for replacement on March 23 to 28, 2026."
+    }
+  ]
+}

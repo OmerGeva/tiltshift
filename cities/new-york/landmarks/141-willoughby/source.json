@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/141-willoughby",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured: the five-sided outline, position and bearing from the 2023 city footprint. Estimated: the shaft edge, set at seven of twelve Willoughby Street bays and carried to the diagonal lot side, storey heights, terrace and shoulder levels, bay widths and all roof equipment. The city roof entry of 300 ft is a rounded manual value that does not fit 24 office floors above a double-height lobby and matches no visible roof step. The model instead divides the reported 360 ft between the counted floors. Room lighting, planting and terrace furniture are illustrative. Sign lettering is omitted. The small park on the separate lot to the north is not modeled.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead orthophoto, exact capture day not stated. Observed a long roof along Gold Street, a plain lower roof at the north end, a terrace on the Flatbush side with two brown decks and planters, a raised western service deck, paired fans and two round tanks. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architecturalrecord.com/articles/16799-fogarty-finger-creates-a-brooklyn-office-building-that-contributes-to-a-rapidly-changing-area",
+      "terms": "reference-only",
+      "use": "Floor count, double-height lobby, tenth-floor terrace, setback from Flatbush Avenue, bronze-hued bands that group one to five floors, and photos of the facade rhythm and entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2022/6/17/construction-update-141-willoughby",
+      "terms": "reference-only",
+      "use": "Glass and bronze-toned metal panel, paired panes, mullions, southeast corner and band sequence."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/141-willoughby-street/36719",
+      "terms": "reference-only",
+      "use": "Reported height of 360 ft, read through a search summary because the page blocks automated access."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1300494, BIN 3058246",
+      "use": "Site outline, position, bearing and replacement location. Construction year 2023. The rounded 300 ft roof entry was reviewed and not used for the height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020600001",
+      "use": "Check the lot address (141 WILLOUGHBY STREET), office class O4 and 24 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

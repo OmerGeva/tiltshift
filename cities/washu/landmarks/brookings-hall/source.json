@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "washu/brookings-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Brookings Hall alone, with its attached east terrace and stairs. Measured from USGS lidar in axes turned 7 degrees clockwise about local (82, 1) m, u east and v north: wing walls u -7.95 to 7.6; end blocks u -21.8 to 15.4, v 40.2 to 50.6 and -49.3 to -39.0; turret centres u +/-7.55, v 7.3 and -5.55, about 5 m across. Elevations: gutter 175.15 m, wing roof deck 178.5, end-block ridges 178.2, chimneys 181.9, tower roof 183.35, parapet 184.4, turret tops 190.5, quad 165.5, terrace 164.2, stair landing 162.15, stair foot 160.25. The tower turrets therefore stand about 26 m above the terrace. Estimated by eye from photographs: arch width and height, window sizes, bay counts, string courses, quoins, gable shape, clock size, flagpole height (no usable lidar returns), balustrade detail, garden walks and all colours. The north wing's quad front is partly hidden by a tree in the photographs, so its bays are inferred from the south wing. The map's 8 m ground grid is smoothed under the building, about 2 m too low at the quad wall, so a narrow lawn bank there grades from the surveyed 165.5 m wall level down to the map. The bank's slope is a fitting device; the real quad is nearly level. Inscriptions, carved shields, seals and flags are left blank or omitted. Overhead photo: USDA NAIP, 18 June 2022, 0.6 m, served by USGS. Lidar was flown in 2017, before that photo; the building outline agrees.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MO_StLouis_2017_LAS_2018; survey.npz and EPT points in local bounds x 30..170, y -120..110 m (78,412 returns)",
+      "use": "Position, 7 degree orientation, wall extents, roof planes, turrets, chimneys, parapets, terrace, stairs and grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP m_3809022_se_15_060_20220618, 18 June 2022. Shows the H-shaped roof, pale tower roof with four round-looking turrets, dark flat decks between slate slopes, cross chimneys, paired end chimneys, brick garden walks and paved axis."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Brookings_Hall",
+      "terms": "reference-only",
+      "use": "Identity, 1900-1902 construction, 1928 renaming, current administrative use, square tower with corner turrets and archway, clock on the west side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:WUBrook.JPG",
+      "terms": "reference-only",
+      "use": "East front: red stone, limestone quoins, great windows, frieze, terrace balustrade, stairs and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Brookings_Hall.jpg",
+      "terms": "reference-only",
+      "use": "Quad front: clock, archway, two storeys of mullioned bays, projecting bays, chimneys and coped gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Robert_S._Brookings_Hall_-_Danforth_Campus_of_Washington_University_in_St._Louis.jpg",
+      "terms": "reference-only",
+      "use": "Tudor arch, window divisions, roundels, shield position, crest and turret battlements."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commencement-archive.wustl.edu/app/uploads/2014/01/Quadrangle.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view: flat roof decks, slate slopes, end gables, chimneys and retaining wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://source.washu.edu/app/uploads/2007/09/6110.jpg",
+      "terms": "reference-only",
+      "use": "Terrace paving, brick walks, lawns and steps inside the arch."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/devlin-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the L-shaped 1924 science building, 140 Commonwealth Avenue, on the Boston College quad in Newton. Measured from the 2021 USGS laser survey: wall lines, eaves, the 24 m wing ridge, flat roof, monitor, dormer and gable positions, porch height and the spire, whose highest return is about 34 m above the map's ground at the model origin. The MassGIS outline gave the bearing and identified the generated block being replaced. Estimated by eye from photographs: window sizes and heights, buttress and tracery depth, lantern openings, cross and colors. No photograph of the east front was found, so its windows and door are estimates apart from surveyed gables and dormers. Carving, shields and lettering are omitted. The terrace wall along the quad belongs to the grounds and is left out. The map's 64 m terrain grid is smoother than the real terraces, so walls continue below ground.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 227226_898357",
+      "use": "L-shaped roof outline, bearing and replacement mask.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, Devlin Hall, 90 by 80 m about the site, octree depth 12",
+      "use": "Wall lines, eave and ridge heights, dormer and gable positions, flat roofs, spire tip and surrounding ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Required overhead photo. MassGIS, spring 2023, 15 cm, published with no restrictions. Checked the green slate slopes around a flat roof, pale-edged monitor, rooftop units by the wing, wing skylights, dormers, north-corner porch, raised east court, and the gap to Higgins Hall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Devlin_Hall_Landscape.jpg",
+      "terms": "reference-only",
+      "use": "Quad front: five triple-window bays over arches, stair gable, end bay, spire, porch, wing gable and green slates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Devlin_Hall_Spire.jpg",
+      "terms": "reference-only",
+      "use": "Open lantern, gabled tower shoulders, porch arches, buttress offsets and dormers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/archival_objects/4746",
+      "terms": "reference-only",
+      "use": "West front soon after construction: two paired bays, stair gable, five triple bays, wall dormers, skylights and oriel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/archival_objects/4728",
+      "terms": "reference-only",
+      "use": "1926 oblique aerial: south court, south door, corner annex and south-east gable windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.bc.edu/repositories/2/archival_objects/4734",
+      "terms": "reference-only",
+      "use": "Overall quad elevation and spire proportions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://vertical-access.com/projects/boston-college/",
+      "terms": "reference-only",
+      "use": "Completed 1924. Granite walls with limestone trim."
+    },
+    {
+      "kind": "reference",
+      "url": "https://answers.bc.edu/faq/136535",
+      "terms": "reference-only",
+      "use": "Address of the admission office in Devlin Hall, 140 Commonwealth Avenue, Chestnut Hill."
+    }
+  ]
+}

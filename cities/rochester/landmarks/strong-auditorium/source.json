@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "rochester/strong-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the 1930 auditorium as it stands today. Measured from USGS laser returns: position, 26.5 degree axis, stepped eave outline, eaves, roof pitches, flat deck, rooflight well, two chimneys, ventilation stack, parapet, porch floor and the depth of the steps. Estimated: 0.6 m eave overhang, wall faces under it, cornice and frieze divisions, column and pier sizes, window and door positions, chimney caps, the stage-end and rear windows (no photo of those faces was found, and any rear service doors are left out), lower auditorium windows, forecourt paving, and lit rooms. The west flank mirrors the photographed east flank without its side door. The eight foot by 18 ft 10 in auditorium windows use the published size. Zero is the forecourt at NAVD88 170.3 m, so heights are measured from the entrance. The pack's 32 m terrain grid is up to about 1.5 m off the fine survey beside the building, so exposed wall height at the rear is approximate. The seating and stage are enclosed and are not drawn. The donor inscription, all lettering and ornament artwork are left out. The generated city has no building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_FEMAR2_Central_3_2018 · survey.npz height rows 484-512, columns 477-505 (local x -70 to -12, y -56 to 2 m) and EPT returns in local x -85 to 5, y -70 to 25 m, 81,703 points, octree depths 3-12",
+      "use": "Building centre near local (-37.9, -22.5) m, front axis 26.5 degrees north of east. Eaves 25.9 m wide at the front, 24.4 m along the hall, 26.2 m at the stage, 22.2 m at the rear and 49.1 m long. NAVD88 heights: forecourt 170.3, porch 171.45, eaves 180.65, parapet 181.5 and 181.93, flat roof 184.5, rooflight well 182.2 to 184.2, chimneys and stack 187.4, rear ground about 165 m. Chimneys about 1.25 by 3 m, stack about 2.35 by 3 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FEMAR2_Central_3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2023. Checked by eye: hipped slate roof with a long grey flat deck, pale rooflight in a rear well, two front chimneys, one central stack, stepped flank outline, entrance walk to the south-east, no attachment to Todd Union or Lattimore Hall. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rochester.edu/maps/printable_maps/URmaps_RC.pdf",
+      "terms": "reference-only",
+      "use": "University campus map dated 4 September 2025. Identity and current status: Strong Auditorium stands south of Todd and west of Lattimore."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sas.rochester.edu/his/sites/campus-history/RC/Strong.htm",
+      "terms": "reference-only",
+      "use": "Opened October 1930, north side of Eastman Quadrangle, upper and lower auditoriums. 1930 photograph checked for the porch, chimneys and flank arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://rbscpexhibits.lib.rochester.edu/viewer/5932",
+      "terms": "reference-only",
+      "use": "1930 entrance photograph. Two columns between square piers, stepped parapet, two floors with two bays each side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://events.rochester.edu/strong_aud",
+      "terms": "reference-only",
+      "use": "Venue in current use. Recent exterior photo: red brick, pale limestone, white sashes, wooden doors, solid step cheeks, side door surround."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rochester.edu/newscenter/restoring-river-campus-original-strong-auditorium-174202",
+      "terms": "reference-only",
+      "use": "Six windows, each 8 ft wide by 18 ft 10 in high with 15 panels, restored in 2016. Photos checked for three windows on each side."
+    }
+  ]
+}

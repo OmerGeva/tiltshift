@@ -3,14 +3,14 @@
   "id": "new-york/municipal-building",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The surveyed wings and central tower precede progressively smaller circular tiers. A true passage crosses the ground floor. Spacing of the columns, roof profile and gilded finial are interpretive. A simple metal finial stands in for sculpture.",
+  "checked": "2026-12-24",
+  "description": "Measured from city survey records: the ten-sided court plan, position, bearing, 104 m main roof, wing roof positions and 168.37 m roof height. Published dimensions checked as facts: 25 bays west and 25 across the east fronts, three-bay ends, the roughly 11 by 15 m central arch, 16 m columns in a 20 m order, and the 25-foot figure. Estimated by eye from photographs: the depth and free-column spacing of the Centre Street screen, side arches, window sizes, 17 repeated office rows, upper order, tower tier heights and radii, corner turrets, hipped roof pitch, plant rooms and cooling units. Occupied rooms are an invented deterministic pattern shared by both detail levels. Civic Fame (Adolph Weinman, installed 1913) is reduced to an original simple gilded figure, and its direction is an estimate. Inscriptions, seals and relief sculpture are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 373634, BIN 1001394, nyc-buildings-000.csv line 385",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 168.37 m.",
+      "use": "Position, bearing, plan outline and replacement centroid. Survey roof height 552.40 ft (168.37 m). Live record rechecked by BIN on 2026-12-24.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 373634, 31 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "use": "Main roof level, wing roof positions and tower setback levels, retained from the earlier survey comparison.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -61,7 +61,43 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC Orthos 2024 (NYC OTI), exact capture day not stated. Overhead visual check: pale hipped metal roofs on both wings, round tower with four corner turrets, two brown-decked plant rooms on the east side, cooling fans by the north wing and equipment east of the tower. The Centre Street court is in deep shadow."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Manhattan_Municipal_Building",
+      "terms": "reference-only",
+      "use": "Bay counts, central arch and column dimensions, upper order, square and circular tower stages, four turrets, height of the figure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Manhattan_Municipal_Building_by_David_Shankbone_edited-1.jpg",
+      "terms": "reference-only",
+      "use": "Aerial view from the southwest: freestanding screen closing the court, hipped roofs, upper order and sequence of tower stages."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Manhattan_Municipal_Building_-_2026_(55314254485).jpg",
+      "terms": "reference-only",
+      "use": "Street view: columns, arched ground bays, paired windows and the entablature running from the wings across the screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Manh_Municipal_from_BB_jeh.jpg",
+      "terms": "reference-only",
+      "use": "East fronts: arched passage, flat piers without columns, grouped upper openings and conical turret roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chambers_St_Centre_St_td_(2019-11-26)_09_-_Manhattan_Municipal_Building.jpg",
+      "terms": "reference-only",
+      "use": "Dusk lighting: illuminated round tower, dark stone body and scattered occupied rooms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Civic_Fame_atop_the_Municipal_Building_01.jpg",
+      "terms": "reference-only",
+      "use": "Globe, raised crown, shield and gilded finish of the 1913 figure."
     }
   ]
 }

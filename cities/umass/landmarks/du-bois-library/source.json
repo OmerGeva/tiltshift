@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "umass/du-bois-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the W. E. B. Du Bois Library alone: the brick tower, its south entry pavilion and the plaza deck and courtyard that belong to its lower level. Measured from the USGS lidar in a frame centred at local (-101.9, 93.1) m and rotated 17.1 degrees counterclockwise: tower 34.2 m across each way with 3.2 m notched corners; seven bays of 3.71 m per face, folded pier crests 17.1 m and window planes 15.93 m from the centre; elevations of 71.9 m for the plaza, 162.15 m for the south roof (90.3 m above the plaza), 162.4 m for the parapet, 158.7 m for the north plant well, 165.1 m for two cooling units, 168.8 m and 170.67 m for the mast tips; brick band bottom near 159.5 m; pavilion 13.3 m wide projecting to 28.7 m south of centre with its top at 75.86 m; courtyard opening 28.8 by 28.7 m with a floor at 67.8 m; deck east edge 34.9 m from the centre, a planter ledge at 70.6 m and pond-side ground at 68.0 m. In the 2 m survey.npz raster the tower occupies local x -123..-81, y 73..113 with a median height of 90.3 m and a maximum of 98.8 m above grade. Estimated: 23 window storeys between the surveyed sill and lintel levels, pane and spandrel widths, louvre and joint spacing, pavilion columns and glazing, fan count, paving band spacing, curb and rail sections, planting, lamp positions, lower-level window rhythm, deck west, north and south limits (read from lidar return intensity and level), colours and all night lighting. The local pack's 32 m terrain grid has no courtyard void, so the courtyard floor is drawn about 0.4 m below its ledge instead of the surveyed 3.9 m; the deck stands slightly proud of the smoothed ground on its other sides. The published roof height of 286.5 ft agrees with the surveyed plant well floor (86.8 m above the plaza); the surrounding roof and parapet are higher. The courtyard sculpture and all lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MA_ME_MA_QL1_UTM18_L1_2015_LAS_2018, 281,332 EPT returns with local east -160..-30 m and north -10..150 m (nodes include 8-177-132-127 and 9-354-264-254), and tiles/umass/survey.npz rows 502-586, cols 442-496",
+      "use": "Tower outline, rotation, facade relief, roof levels, rooftop equipment, entry pavilion, plaza deck, courtyard and grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MA_ME_MA_QL1_UTM18_L1_2015_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USDA NAIP overhead image m_4207236_se_18_030_20230822, served by USGS. Top-down photo captured 2023-08-22. Checked notched corners, tan south roof, recessed north well with paired cooling units, small roof hatches, low south pavilion, square planted courtyard and paving grid. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:W.E.B._DuBois_Library.jpg",
+      "use": "W.E.B. DuBois Library, 2011 photo. South and west faces: seven window slots, tall attic openings with cream sills, brick band, white coping, entry canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:This_courtyard_of_low_benches_leads_to_the_the_W.E.B._Du_Bois_Library_tower_at_the_University_of_Massachusetts-Amherst,_by_Carol_M._Highsmith,_2019,_from_the_Library_of_Congress_-_master-pnp-highsm-57600-57657a.tif",
+      "use": "Library courtyard, Carol M. Highsmith, 2019. Pavilion piers and concrete canopy, dark openings at the tower base, concrete curbs and black railings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Massachusetts_at_Amherst_library_looking_up.JPG",
+      "use": "Library looking up. Folded brick piers, alternating panes and spandrels, sloping underside of the brick band.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:W.E.B_du_Bois_Library_plaza_5.JPG",
+      "use": "W.E.B du Bois Library plaza 5. Courtyard planting, ledge hedge, concrete fascia and brick piers.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UMass_Amherst_W.E.B._Dubois_Library_night_1.jpg",
+      "use": "Library at night 1. Individual lit panes in groups of floors, red roof beacon, lit lower level on the pond side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois_Library",
+      "use": "W. E. B. Du Bois Library, Wikipedia. Identity, architect, 1970s completion, published roof height of 286.5 ft, floors arranged in threes, and that the library is in use.",
+      "terms": "reference-only"
+    }
+  ]
+}

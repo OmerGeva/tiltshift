@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "florida/ben-hill-griffin-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Existing stadium before its approved renovation, on the 2018 lidar envelope. Measured from USGS returns: field axis and centre, both bowl rakes, upper deck edges and corner cuts, east and north rims, the bent west suite building and its lift core, south ramp gallery, both video board envelopes, east light frames, spiral ramp radii and climb, north lobby and tower, southwest football entrance. Estimated by eye from reference photos: row, aisle and portal counts, facade bays, floor levels, window positions, materials, club deck depth, roof light banks, antenna widths and rooftop plant grouping. The lower storeys of the east side are the least certain because no permitted photo of that facade was found. The map's 32 m terrain grid smooths the ravine and stands up to 3 m above the surveyed north field, so the pitch is drawn about 3.5 m above its surveyed level and the lowest rows are compressed to meet it. Decks, rims, roofs and boards from the first cross aisle upward follow the survey: on a 1 m comparison the west roof median is within 0.1 m, while stepped seating runs a median 0.8-1.6 m above the returns. Names, logos, end zone lettering and advertising are left out and the boards are plain colour panels. The full mesh is slightly over the 17,000 byte guide because about thirty separately raked, angled decks, two spiral ramps and the bent suite building share few repeated coordinates. Minor service walls and the sunken yard at the southeast are omitted. Changes built after the 2018 survey are not measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_FDEM_Alachua_2018 · tiles/florida/survey.npz local bounds x -120..200, y 60..400 m, plus EPT nodes to depth 10 in x -150..180, y 60..420 m (2,155,819 returns)",
+      "use": "Position, extent and heights. Field centre local (36.4, 212.1), goals at y 157.3 and 267.2, field elevation 40.0-40.3 m. East rim x 128.5 at 70.1 m, north rim y 322 at 78.9 m, south rim y 100 at 70 m. West roof 88-91 m, parapet 94 m, lift core 97.8 m. South board x 14-58 to 81.5 m, north board x 26-48 to 90.8 m, east light frames to 85.6 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Alachua_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS NAIP Plus, exported for -82.3510,29.6480 to -82.3463,29.6521. Capture date not identified in the query result. Checked roof steps of the west building, corner gaps beside the north deck, paired ramps, lobby, orange aisles and portal rows, both boards, and neighbouring pool, gym and arena. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ben_Hill_Griffin_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, field below grade, deck history by side, end zone boards, and the renovation announced in June 2026 with work due after the 2026 season."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UF_StadiumAerial.JPG",
+      "terms": "reference-only",
+      "use": "Oblique view from the northwest: brick and cream west building, lift core, concrete underside and twin ramps at the north, orange rim."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ben_Hill_Griffin_Stadium_exterior.jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner: brick blade, glass hall, cream suite end wall and open south gallery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dsg_UF_Ben_Hill_Griffin_Stadium_Outside_20050507.jpg",
+      "terms": "reference-only",
+      "use": "South gallery: concrete bands and columns, brick end bays and the back of the board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ben_Hill_Griffin_Stadium_Interior_2024.jpg",
+      "terms": "reference-only",
+      "use": "West side in use: two suite floors, club deck, midfield lounge, orange corner walls and roof light banks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Endzone_Scoreboard_during_Friday_Night_Lights_3.JPG",
+      "terms": "reference-only",
+      "use": "South end: two decks, shaded concourse, orange fascias and goal form."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:North_Endzone_BHG_2009.jpg",
+      "terms": "reference-only",
+      "use": "North end: upper deck with six portals, orange club seats, glass lounge and board layout. Lettering not reproduced."
+    }
+  ]
+}

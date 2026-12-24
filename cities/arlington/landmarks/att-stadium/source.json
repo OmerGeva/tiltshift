@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "arlington/att-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the stadium alone, in its closed-roof state. MEASURED from the 2 m USGS 3DEP grid (2018 collection), local to the Arlington pack: centre x -359 m, y -129 m (about -97.092831, 32.747837); long axis 21 degrees north of east; glass wall ledge 30.3 m above the 174.1 m plaza, reaching 122 m either side of the axis and about 159 m along it; roof edge 117.5 m from the axis at midfield and 142.5 m from centre over the plazas; fixed roof 78 m and closed panels 83 m above the plaza at their crests; panel pair 135 by 92 m; exposed arches falling from 41 m to 8 m between 142 and 185 m from centre, 41.4 m off the axis; thrust blocks 6 to 8 m high; bent plaza gateways 13 m high. The four quadrants agree within about 4 m. The fixed roof fit has 0.24 m RMS error. Ground north of the building is about 5.5 m lower. ESTIMATED from general proportions and written facts: 7.4 m inward lean at the wall base, clerestory setback, roof edge depth, arch truss depth and lacing, end wall recess, pane rhythm, door divisions, and all lighting. The single entry shown mid-flank on each side is schematic, and its true position was not surveyed. The interior tiers and screens are simplified, unmeasured shapes seen through the end glass. The sunken playing field is omitted because the closed roof and street level terrain hide it. The purpose of the plaza gateways was not confirmed. Names, logos and roof lettering are omitted, leaving a blank band over each door. The site has no generated building, so replace is empty. The 2022 overhead photo matches the 2018 survey layout. The full mesh exceeds the 17,000 byte guide because of the doubly curved roof, 120 leaning wall bays and four open truss ends on a building about 400 m long.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Pecos_Dallas_B3_2018 · survey.npz, local x -600 to -100 m, y -400 to 140 m · centre x -359, y -129, axis 21 degrees north of east",
+      "use": "Site, axis, wall and roof outlines, roof surface fit, panel extent, exposed arch profiles, thrust blocks, plaza gateways and ground level",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, m_3209716_sw_14_060_20220713, captured 2022-07-13. Checked the closed two-panel roof with a central seam and lengthwise ribs, straight roof ends, rail lines toward each plaza, four exposed arch ends, white roof, forecourts on both flanks and no attached neighboring building. No measurements were taken from it."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.walterpmoore.com/node/286",
+      "use": "Two box truss arches of 1,225 ft, a 256 by 410 ft roof opening, translucent fabric panels and five-panel glass doors of 180 by 120 ft at both ends."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/AT%26T_Stadium",
+      "use": "Identity, address at 1 AT&T Way, 2009 opening and current use. Includes 2026 World Cup matches and the April 2026 lease extension."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Dallas_Stadium_Support.JPG",
+      "use": "Open box truss, sloped concrete thrust block, leaning glass flank with horizontal shades and recessed end wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_2_(AT%26T_Stadium).jpg",
+      "use": "Overall form, white roof edge, set-back clerestory, varied pane tones and door mullions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium_2022-08-24.jpg",
+      "use": "Navy seating tiers and centre-hung screens inside."
+    }
+  ]
+}

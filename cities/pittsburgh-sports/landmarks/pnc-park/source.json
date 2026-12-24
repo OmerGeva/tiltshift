@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "pittsburgh-sports/pnc-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original PNC Park model, active home of the Pittsburgh Pirates in 2026. Plan and heights come from USGS 3DEP lidar flown for the 2019 western Pennsylvania project, read in the local pack and in EPT samples of the same survey. Heights are above the playing field, NAVD88 221.0 m. Measured: axes turned 13.4 degrees; upper deck lip 16.2 m, cross aisle 21.9 m, last row 27.5 m; narrow roof 36.8 m at the field edge falling to 34.2 m; five masts at 62.7 m and two scoreboard masts at 55.5 m; scoreboard crest 36 m; both rotunda crowns 30.3 m; street wings 13.4 m; lift towers 41.2, 36.9, 32.6 and 32.1 m; right field wall 6.4 m and stand 11.7 m; river walk 3.5 m; foul poles 27.6 to 28.0 m; pitcher's mound. Home plate and foul lines combine the surveyed poles and mound with published 325 ft and 320 ft lines. The field, bullpen and markings are draped on the map's 32 m terrain mesh, which stands up to about 1.2 m above the surveyed field at the left field corner; front walls are raised up to 0.9 m to clear it. Estimated: column spacing, truss members, arches, window rhythm, stair flights, lamp counts, awnings, rotunda deck levels, seat aisles, interior walls under the decks, field markings, flags, materials, colours and lighting. The left field display was replaced for 2023, after the survey. The model keeps the 2019 surveyed crest, width and position; the screen divisions and lower edge are estimated. Later small changes are not surveyed. The 22 m office block at Federal and General Robinson streets is left out because its relation to the ballpark could not be confirmed. Trees, the river landing and the Clemente Bridge are also excluded. All lettering, logos, advertisements and statues are omitted. The pack has no generated building here, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_WesternPA_2_2019 EPT, local bounds x 296..606 m, y -122..122 m; survey.npz height rows 451..572, columns 660..814",
+      "use": "Site, axes, all plan edges and heights. Selection: classes 1, 2 and 17 inside local x 296..606 m, y -122..122 m around -80.005696, 40.446910, rotated 13.4 degrees about local (450, -10). 1 m maxima and 2 m section percentiles gave the roof edge 36.8 m, roof back 34.2 m, masts 62.7 and 55.5 m, rotunda crowns 30.3 m, wings 13.4 m and field 221.0 m NAVD88.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_2_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto check. USDA NAIP through The National Map, item m_4008040_ne_17_060_20220509, captured 2022-05-09. Seen: narrow pale roof with a kink in left field, two round open-ribbed rotundas, vaulted tower roofs, dark flat street-wing roofs, seven mast shadows, terraced right field stand, green batter background and vaulted Federal Street awnings. Viewed only; not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/PNC_Park",
+      "use": "Identity, 2026 use, two decks, limestone and steel, field distances of 325 and 320 ft, 21 ft right field wall, entrances and rotunda role.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cbsnews.com/pittsburgh/news/pirates-and-pnc-park-install-new-scoreboard-and-announce-other-stadium-improvements",
+      "use": "A new left field scoreboard was installed for the 2023 season.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC-Park-exterior-in-evening-May-2020.jpg",
+      "use": "Street side: buff stone with darker courses, large arches, small punched windows, curved corner entry, stair towers, exposed blue frames and mast lattices.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_Pittsburgh.JPG",
+      "use": "River side: arcade of small arches, open deck end, foul poles, pylons and scoreboard bracing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Park_with_Roberto_Clemente_Bridge_May_2018.jpg",
+      "use": "Two-deck proportions, roof line, press level and mast arrangement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Pirates_park_(Unsplash).jpg",
+      "use": "Field surfaces, green walls, batter background, flagpoles, bleachers and scoreboard position.",
+      "terms": "reference-only"
+    }
+  ]
+}

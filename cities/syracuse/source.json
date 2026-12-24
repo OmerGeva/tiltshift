@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "syracuse",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar NY_FEMAR2_Central_3_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FEMAR2_Central_3_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "1c65c6ade293fab897a6a4534997675056b8d13302a10cc55a327b7fdbbb87e4",
+    "survey.npz": "86f378f98677082a25ee678b06ac34107a3bec7e3a1417ffb3757222eb2f4aed"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 36067",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_36067_roads.zip": "913c947db0f593f3f6102be388cc76a4d12b81c5f4af941c73ae03d0a9281840"
+   }
+  }
+ }
+}

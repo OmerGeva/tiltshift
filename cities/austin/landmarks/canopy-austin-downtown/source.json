@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "austin/canopy-austin-downtown",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Hotel at 604-612 West Sixth, opened in 2020. Measured: the 2023 municipal outline with its courtyard, street projections, axes and 23.03 m (75.56 ft) maximum height. The local 2017 lidar predates the hotel, so it was not used. Estimated: ground storey 5.4 m, upper storeys 3.2 m, parapet steps, the division between tan brick, red brick, stucco and slate volumes, window sizes and counts on the north, west and court sides, balconies, pool, pavilion, planters, court fittings and rooftop units. Lit rooms are illustrative. Lettering and signs are left out. The neighboring bar at 600 West Sixth is a separate survey building and stays in place.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 530377 (3/-2_0/59)",
+      "use": "Outline, courtyard, frontage axes and 75.56 ft maximum height, converted from US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 144706 · 604 W 6TH ST; OBJECTID 119079 · 612 W 6TH ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.74955,30.26955,-97.74815,30.27065&bboxSR=4326&imageSR=3857&size=1000,910&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through USGS The National Map. The service lists 0.6 m imagery from 2023; the exact capture date for this tile was not confirmed. Checked the pale flat roofs, small rooftop units, court open toward the southeast, second-level pavilion and pool east of the tan block, darker strip on the west side and the separate low building to the east. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/lake-flato-designed-canopy-by-hilton-hotel-opens-tomorrow-on-west-sixth/",
+      "terms": "reference-only",
+      "use": "Six stories, 140 rooms, 604 West Sixth. Photos show tan and red brick blocks, gray stucco behind, stacked steel balconies, the covered drive, planter wall, pavilion and pool deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.masonrymagazine.com/blog/2022/01/26/canopy-austin-downtown-hotel-celebrates-masonry-and-concrete-decor/",
+      "terms": "reference-only",
+      "use": "Two brick blends, inset brick panels, deeply recessed south windows, smaller west windows, larger north windows, stucco on north, west and court walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lakeflato.com/hospitality/canopy-hotel-austin",
+      "terms": "reference-only",
+      "use": "Six-story hotel, underground parking, central court, bar and restaurant on the street, second-level pool deck and event room."
+    }
+  ]
+}

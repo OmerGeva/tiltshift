@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "city": "william-mary",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR VA_SouthamptonHenricoWMBG_2_2019",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/VA_SouthamptonHenricoWMBG_2019_B19/VA_SouthamptonHenricoWMBG_2_2019/LAZ/USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG465250.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/VA_SouthamptonHenricoWMBG_2019_B19/VA_SouthamptonHenricoWMBG_2_2019/LAZ/USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG465250.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/VA_SouthamptonHenricoWMBG_2019_B19/VA_SouthamptonHenricoWMBG_2_2019/LAZ/USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG465265.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/VA_SouthamptonHenricoWMBG_2019_B19/VA_SouthamptonHenricoWMBG_2_2019/LAZ/USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG480250.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/VA_SouthamptonHenricoWMBG_2019_B19/VA_SouthamptonHenricoWMBG_2_2019/LAZ/USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18sug480265.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Classified ground.",
+   "sha256": {
+    "USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG465250.laz": "c805f07a191bf8f8022120b0fd0ca37eb6477d57332a46e5f974df08accc7556",
+    "USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG465265.laz": "5c80c156e45118bbf08933c0def7a8652df28af06e19058ba395707b7384cab4",
+    "USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG480250.laz": "c7648971c0b96388b81bde6d30b7864659218b67a350675525b728c8db60ee60",
+    "USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18sug480265.laz": "8ccaf28212edbba94cebfc848fcafb9890c20b004fbca3e072d30e59856bdd34",
+    "survey.npz": "4eb62411fe41c25295278d4ce61497f9bc31b938469e1253ea1e2484774d2011"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 51830",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_51830_roads.zip": "0f0d75f626750b15053a02bca4c6f73b7e2b913d7d6aa76b87c532bac8642ebf"
+   }
+  }
+ }
+}

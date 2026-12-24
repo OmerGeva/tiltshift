@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "northwestern/deering-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry for Deering Library alone, dimensioned from USGS lidar. MEASURED (heights above the 181.7 m NAVD88 sunken court; model axes turned 0.9 degrees clockwise from the pack grid): hall walls 14.4 x 63.2 m, west and east parapet 19.2 m, ridge 21.95 m, hips start 22.9 m from centre; four corner turrets centred 4.9 m and 30.6 m from the hall centre, about 2.8 m across, solid top 25.5 m; end piers stepping at 9.5, 17 and 20 m; west buttress spacing 4.85 m; stack wing to 39.2 m east of the hall centre and 42.6 m north to south, roof 14.05 m and parapet 15.0 m; low gable 17.0 m, skylight ridge about 16 m, penthouse 18.3 m; forecourt 3.55 m; flanking walls about 5.4 m. ESTIMATED by eye: all window, arch, door and tracery sizes, buttress widths, turret panels and pinnacles, 0.85 m metal turret finials above the last solid return (they reach 26.35 m), wall thicknesses, step count, colours, planting and which rooms are lit. The north wing windows are assumed to match the five-bay south side seen in 1944. No usable photograph of the east wing front or the upper east hall wall was found, so their slits, end windows and pilasters are plain placeholders. The survey is from 2017 and predates the 2024-25 renovation; published accounts describe interior work and no massing change. The base is offset 0.4 m because the 8 m ground grid averages the sunken court with its banks. Inscriptions, shields, carving and stained glass are omitted. The pack has no generated building here, so replace is empty. Neighbouring library towers, the octagonal pavilion at the southeast corner, plaza, paths and trees are outside this object.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IL_4County_Cook_2017_LAS_2019. survey.npz height rows 451-485, columns 488-514 (local x -48 to 6 m, y -122 to -52 m) and ground rows 108-125, columns 118-135; EPT samples of the same survey within local x -62 to 24 m, y -130 to -40 m: 27 nodes, 264,302 returns kept, class 7 noise excluded",
+      "use": "Site, rotation, plan extents, roof planes, parapets, turrets, end piers, buttress rhythm, rooftop volumes, forecourt and court levels. Elevations: court 181.7 m, forecourt 185.25 m, wing roof 195.75 m, wing parapet 196.7 m, hall parapet 200.9 m, ridge 203.65 m, turrets 207.27 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Required overhead photo. USDA NAIP via USGS, frame m_4208759_se_16_060_20190802, captured 2 August 2019, 0.6 m, public domain. Checked by eye: grey hall roof with hipped ends, pale stack roof, brown low gable, blue skylight with a pale ridge line, pale penthouse east of it, forecourt gap in the west wall and stepped east front. Oblique lean means it was not used for any position or size."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Deering_front.jpg",
+      "terms": "reference-only",
+      "use": "West front: eleven bays, tall three-light windows over low arches, three-arched entry, turret positions and stone colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Deering_Library_detail_Northwestern.jpg",
+      "terms": "reference-only",
+      "use": "Buttress weatherings, sloping sills, window bars and deep reveals."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Deering_Library_(3981947535).jpg",
+      "terms": "reference-only",
+      "use": "Turret crown, corner pinnacles, metal finial and end window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Northwestern_Deering_Library.jpg",
+      "terms": "reference-only",
+      "use": "Openwork parapet between turrets, end arch and gabled piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Deering_Library_(9389903679).jpg",
+      "terms": "reference-only",
+      "use": "Flanking planted walls and forecourt."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sites.northwestern.edu/nuarchitecture/?p=220",
+      "terms": "reference-only",
+      "use": "Identity, architect, limestone and Lannon stone, granite steps, and an oblique 1983 view of the end, buttresses, basement arches and sunken court."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architecture.library.northwestern.edu/image.php_iid=54.html",
+      "terms": "reference-only",
+      "use": "Oblique August 1944 view: five arched windows over rectangular ones on the south side of the stack wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Deering_Library",
+      "terms": "reference-only",
+      "use": "Identity, 1933 opening and Collegiate Gothic design."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.northwestern.edu/footnotes/issues/spring-2026/family-legacy-library.html",
+      "terms": "reference-only",
+      "use": "Current status: reopened in October 2025 after a 16-month renovation; style kept."
+    }
+  ]
+}

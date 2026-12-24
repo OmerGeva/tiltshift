@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/nyu-kimmel-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of 60 Washington Square South, also 566 LaGuardia Place. Measured from city footprint and USGS lidar: -32.83 degree axis, podium 6.25 m, body ledge 36.5 m, glass corners 32.25 m, six mansard levels to 46.9 m, park terrace 40.8 m, cores about 49.9 m, balcony 10.5 m, lower wing 15 m eave and 18.5 m roof, sloping stair roof 41.4 to 47 m. Plan edges are rounded to about 0.5 m. Estimated: 4.32 m storey rhythm, 13 avenue bays, window and blind panel sizes, canopy vault shape, theatre canopy position, south facade and hidden west facade openings, small roof hatches, planters, colors and night lighting. The 2024 city overhead photo was opened and compared with the roof layout. The adjoining Global Center (BIN 1088844) is not modeled or replaced. No lettering, logos or art.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 996392, BIN 1008662, base_bbl 1005380040",
+      "use": "Site, main outline, facade axis, year and 163.97 ft nominal roof. DOITT 1257105, BIN 1088844 checked as the separate adjoining building to preserve.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1005380040, Manhattan block 538 lot 40",
+      "use": "Owner, lot address 566 La Guardia Place, 11 floors, one building, year 2000.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 996392, new-york level 3 tile -1_-2 building 24, 7 faces",
+      "use": "Position of the generated building replaced, its extents and 49.9 m top.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity, 16 nodes to octree depth 13 within 75 m of 40.7299, -73.9979",
+      "use": "Terrace, mansard, core, balcony, wing, stair roof and mechanical elevations above local ground, and their plan limits.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 orthoimagery, level 20 tiles around the site. Visual check of the two roof levels, west stair recess, glass rim on the south and east, mechanical spine, planted east terrace, south skylights and gap to the Global Center. Exact capture day not published in the service."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bobst,_Kimmel.jpg",
+      "terms": "reference-only",
+      "use": "Park front: six bays, tall central window, glass corners, faceted top with recessed terrace, brick core and patterned stair glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kimmel_Center_for_University_Life_NYU.JPG",
+      "terms": "reference-only",
+      "use": "Paired windows, alternating corner glazing, bowed balcony, glass vault, marquee and stone colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://jimsteinhart.com/v/USNYC/NYE04182.HTM",
+      "terms": "reference-only",
+      "use": "LaGuardia Place front: blind panels, piers at street level, sloping glass wing roof and curved theatre canopy. Caption gives 11 floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wwglass.com/project/nyu-kimmel-center-lobby-entrance-and-canopy/",
+      "terms": "reference-only",
+      "use": "Entrance glass wall, curved canopy, revolving doors and address 60 Washington Square South."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architizer.com/projects/helen-and-martin-kimmel-center-nyu/",
+      "terms": "reference-only",
+      "use": "Search summary only, page blocked. Limestone exterior and two glass-enclosed upper floors."
+    }
+  ]
+}

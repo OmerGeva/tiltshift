@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/4-west-21st-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "17-story apartment building at 4 West 21st Street, finished about 2005-06. Outline and bearing are from the city footprint. Lidar gives the 43.5 m main roof, 52.9 and 56.6 m penthouse roofs, 60.9 m plant room, 61.8 m highest box, 43.4 m rear terrace and 4.6 m garden podium above local ground. Seven street bays and the flush and recessed sequence were counted by eye. Floor heights, pier and window sizes, projection depths, the vehicle door position, rear windows, duct routes, planting, colors and lit rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 996658, BIN 1087636, 185 ft roof, 41 ft ground",
+      "use": "Position, 31.1 by 28 m outline, bearing, roof height check and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008220045, 4 WEST 21 STREET",
+      "use": "Confirm address, 17 floors, 102 ft frontage, elevator apartment class and 2005 year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 36 m of -73.991422, 40.74041, all depths, classes 1 and 2",
+      "use": "Measured roof, setback, rear terrace, garden podium, bulkhead and cooling tower elevations and positions. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI overhead photo. Checked the full-width upper roof, central street-side projection, pale plant room, round cooling tower fan, looping white ducts, planted south terrace and party walls on both sides. Visual check only, no pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://brodsky.com/sales/chelsea/4-west-21st-street",
+      "use": "Owner page and street photo. Architect Hugh Hardy, pale piers, stainless ribbed spandrels, flush, recessed and half-width bays, grey framed lobby with revolving door."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/flatiron-union-square/4-west-21st-street/review/4163",
+      "use": "Seven-bay street front photo, cornice levels, floor count, two-story window rectangles and 100-car garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/carters-view/archives/new-chelsea-mid-block-condo-towers-slight-visiblity-avenue-creates-problem/260",
+      "use": "Four-story setback penthouse section and street cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://citylandnyc.org/new-18-story-building-approved-for-west-21st-street",
+      "use": "Landmarks approval, traditional grid with a second asymmetrical grid. The approved count of 18 stories differs from the 17 recorded by the city."
+    }
+  ]
+}

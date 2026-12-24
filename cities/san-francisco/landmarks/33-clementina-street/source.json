@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "san-francisco/33-clementina-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "33 Clementina Street, one through-block building that also has the 530-534 Folsom Street addresses. Measured: DataSF outline, and USGS lidar for both curved roofs, the west roof strips, northeast terraces, open stair roof, lift houses, plant and court level, rounded to about 0.1 m. The north wing terraces measure 12.7 and 13.5 m and share one 13 m level here. By eye from photographs: Clementina bays and materials, coral and yellow bands, mauve and cream north wing, window grids and northeast notches. Estimated: the whole Folsom Street facade, because no permitted street photograph of it was found, plus floor lines, court windows, stair framing, planters, colours and night lighting. City records conflict on age: the assessor lists 1907 for the Folsom lot and 2007 for the Clementina units. Original stylized reconstruction with no signs or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003010 (area_id 3010, SF3736156), filtered row 3009. Pack san-francisco/3/3_2/68",
+      "use": "Outline, orientation, courts and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 54 nodes through d9, 45 m half-width square centred on -122.3956614, 37.7868211",
+      "use": "Roof curves, terraces, stair roof, plant, court and street levels in NAVD88.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, terrain grid cell around the site in the published city pack",
+      "use": "13.5 m ground datum at the local origin.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 5658000 (Folsom Street), 5056000 (Ecker Street)",
+      "use": "Folsom Street bearing for the local axes and frontage check.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photograph. NOAA NGS 2025 orthomosaic, 0.25 m, captured 2025-02-05 to 2025-02-08. Two pale wings joined by a small square stair roof, dark courts on both sides, a white west roof strip with plant on the south wing, a lift house near Folsom, a grey cross strip on the north wing and notched northeast eaves. The low 528 Folsom roof is separate. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA record for the 2025 orthomosaic: dates, resolution and CC0 dedication."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead check with USGS NAIP Plus imagery. Same two wings, link and courts. Capture date not shown in the export."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://33clementina.mosaikrealestate.com/",
+      "use": "Listing photographs viewed for facts only: white projecting bays, terracotta and grey stucco, wood and tan base, garage and entry on Clementina, yellow and coral south wing, curved seamed roofs, square side windows and northeast notches."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3736156 is 33 Clementina Street, with 532 Folsom Street on the same base lot."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address points for 33 Clementina and 532 Folsom fall on this site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits from 2022 and 2025 describe an occupied five-storey building at 33 Clementina."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2023 roll: 2007 for the Clementina units, 1907 and four storeys for the 530-534 Folsom lot."
+    }
+  ]
+}

@@ -3,14 +3,14 @@
   "id": "san-francisco/mckesson-plaza",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "McKesson Plaza. DataSF footprint and mask. Estimated height reference 161 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "McKesson Plaza (One Post Street). Measured: tower outline, 0.45 m pier projection, 1.15 m pier width and 2.9 m pitch from the city footprint. Storey pitch of 3.975 m, office sill levels, two louvred bands, 161.7 m roof rim, 162.75 m pier tops, rooftop masses and the sunken court's outline, floor, stage and stair from classified and unclassified USGS returns, relative to a 12 m NAVD88 ground datum. Values are rounded and symmetrised. The published 161 m height is a comparison only. The survey block 201006.0162109 (6.9 m) is removed because the later laser survey records open air and the court floor there. Estimated: colors, window blinds, lobby division on the north, south and west fronts, shopfronts, tree positions, fan count, small roof equipment identity and night lighting. Lettering is left out. Original stylized reconstruction. Overhead photo: USGS NAIP Plus image opened and compared with a straight-down preview. The service did not return a capture date.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 2429 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/85",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "sf16_bldgid 201006.0002430 (row 2429, pack san-francisco/3/2_2/85) and 201006.0162109",
+      "use": "Tower outline, pier positions, orientation and replacement masks, including the obsolete block in the court.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1174.88, 1418.81 m, radius 61 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 10 within 75 m of -122.40266408, 37.78878296",
+      "use": "Storey and louvre levels, roof rim, rooftop masses, and the sunken court's outline, levels and stair.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,42 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40386,37.78785,-122.40146,37.78975&bboxSR=4326&imageSR=3857&size=1200,1200&format=jpg&f=image",
+      "use": "Overhead photo from USGS and USDA, The National Map (NAIP Plus). Capture date not returned by the service. Pale scalloped rim with cut corners, blue-grey deck split into quarters by pale strips, two plant houses in the north half, fans in the south-east quarter, no block standing in the plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:McKesson_Plaza_2021.jpg",
+      "use": "Grey granite piers, recessed dark glass, eight bays on the plaza front, plain ribbon corners, louvred band above eleven office rows, louvred crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Facing_southwest_in_One_Post_Plaza,_February_2021.jpg",
+      "use": "Tall lobby openings two bays wide, granite header, court walls with a deep granite band, dark station passage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Post_Plaza,_February_2021.jpg",
+      "use": "Red brick paving, raised stage with three granite steps, stair between granite walls, glass guards, court trees."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/07/number-26-one-post-street-in-san-franciscos-financial-district.html",
+      "use": "Granite cladding, set-back dark windows and the relation of the tower base to Market Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tclf.org/landscapes/one-post-plaza",
+      "use": "Octagonal two-level plaza with granite steps and a link to Montgomery Street Station."
     }
   ]
 }

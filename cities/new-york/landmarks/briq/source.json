@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/briq",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of BRiQ, 237 Duffield Street, a 21 storey apartment building with ground floor retail. Measured: footprint, bearing and roof height from NYC open data. The street terraces at 35.8, 38.7 and 44.6 m, main roof at 63.4 m, rear wing at 67 m, bulkheads at 70.2 and 73.6 m, the tower and wing walls and the one storey rear podium come from May 2017 lidar, flown after the frame topped out and before the facade was finished. Estimated: floor spacing between measured decks, parapet detail, bay spacing and window widths, slot windows, all east facade openings, the hidden north wall, shopfront divisions, canopy, colours, planters, furniture and rooftop unit sizes. Lit rooms are illustrative. No sign lettering is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1282922, BIN 3425660",
+      "use": "Footprint outline, bearing, placement and recorded 209 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001460007",
+      "use": "Address 237 Duffield Street, 21 floors, 110 residential units and lot identity.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987190.copc.laz, returns within 32 m of the footprint centroid",
+      "use": "Setback, terrace, main roof, bulkhead, rear wing and podium heights and extents relative to class 2 ground. Scaffold returns outside the footprint excluded.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by the City of New York, 2024 series, exact flight day not stated. Checked a street side setback strip, a pale furnished main deck, two brick rooftop houses toward the north, equipment on the northeast wing, walled rear terraces over the low podium, green turf in the northeast yard and party walls to the neighbours. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/neighborhood/downtown-brooklyn/brooklyn-apartments-for-sale-237-duffield-street-downtown-brooklyn/",
+      "terms": "reference-only",
+      "use": "Street facade photographs. Seven bays in a wide and narrow rhythm, red brick piers, grey spandrels, black windows and louvres, and terraces stepping up toward the north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cityrealty.com/nyc/market-insight/rental-building-offers/downtown-brooklyn/briq-debuts-downtown-brooklyn-no-fee-rentals-1-month-free/19981",
+      "terms": "reference-only",
+      "use": "Building name and southwest view. Mostly blank south wall with two columns of narrow windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.6sqft.com/tag/briq",
+      "terms": "reference-only",
+      "use": "Early rendering of the ground floor shopfront and canopy. Its upper floors differ from the completed building."
+    }
+  ]
+}

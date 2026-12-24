@@ -3,14 +3,14 @@
   "id": "austin/elisabet-ney-museum",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "A stepped composition of the historic Formosa studio, reception room and retreat. The heights and tower location follow the roof survey. Limestone texture, fine trim, skylight, window divisions and landscape are interpreted. No sculpture is reproduced.",
+  "checked": "2026-12-24",
+  "description": "The 1892 studio with its pedimented porch and low reception wing, and the 1902 studio, tower and raised balcony. Plan extents, roof and parapet levels, corner piers, porch gable, balcony deck, awning, rooftop ducts and flagpole position come from USGS lidar flown in 2017. Heights are relative to local ground near 186.1 m. Estimated: window and door sizes, sills, column diameter, trim depth, rear glazing bars (boarded during restoration in the reference photo), west wall bays, night occupancy, planting and flag size. The pole top is set at 13.65 m, although photos suggest it may stand about 1 m higher. The upper north wall of the tower and the north and west walls of the reception wing were not clearly visible in the references. They are left plain or simplified. Rooftop equipment shows the 2017 survey and may change with the restoration in progress in 2026. No sculpture, logo or sign lettering is reproduced. Overhead check: a USDA NAIP photo of 8 June 2022 at 0.6 m was inspected. It shows pale flat roofs and the red porch roof but is too coarse for small equipment. The higher-resolution layer in the same USGS service has no local detail and the Texas state imagery services require a token.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 1326800 (3/3_8/88)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, axes and comparison with the recorded maximum height of 41.35 ft. The outline omits the tower and balcony, so lidar sets the plan.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433a2 · local centre -97.72627808, 30.30665579",
-      "use": "Reception roof around 5 m, central studio 6 m and northeast volume about 9 m. High returns cluster between x 2.3 and 6.4 m, y −6.8 and −2.8 m on the stair tower.",
+      "use": "Roofs at about 4.9 m (reception wing), 5.9 m (1892 studio), 8.2 m (1902 studio) and 10.5 m (tower), with tower corner piers at 11.8 m. Plan extents, porch eaves and ridge, balcony deck at 4.5 m, awning slope, duct and unit positions, a pole return at 13.2 m, and nearby canopy extents and heights.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -37,7 +37,7 @@
       "kind": "data",
       "dataset": "atx-trees",
       "record": "Public trees beside walk 1010377, within 20 m of the studio",
-      "use": "Keep the approach open and thin the foreground crown beside the portico.",
+      "use": "Species context for public trees beside walk 1010377. Three nearby crowns are replaced at sizes estimated from lidar canopy returns.",
       "url": "https://datahub.austintexas.gov/d/wrik-xasw",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -62,6 +62,36 @@
       "url": "https://services.austintexas.gov/edims/document.cfm?id=362675#page=1",
       "terms": "reference-only",
       "use": "Rough limestone, flat roofs, entrance portico, lower reception wing on the left and stair tower on the right."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo m_3009743_sw_14_060_20220608, USDA NAIP, captured 2022-06-08. Pale roofs on all three main volumes, red porch roof on the south side, no blue skylight, path meeting the porch. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Elisabet_Ney_Museum_Front.jpg",
+      "terms": "reference-only",
+      "use": "Front, January 2018. Four-column pedimented porch, blind arched niches, stucco bays between pilasters, triple tower windows, corner piers and Texas flag."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Austin_-_Elisabet_Ney_Museum_-_20201006000619.jpg",
+      "terms": "reference-only",
+      "use": "Southeast side. Balcony with star panels, stone corner support, sloping metal awning, round window, two upper windows on the blank street wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Elisabet_Ney_Mansion,_a_museum_located_in_the_Hyde_Park_neighborhood_of_Austin,_Texas_LCCN2014632331.tif",
+      "terms": "reference-only",
+      "use": "Front, April 2014. Relative levels of openings, frieze and parapets, and white equipment on the studio roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thelawrencegroup.com/project/elisabet-ney-museum/",
+      "terms": "reference-only",
+      "use": "Rear during bridge construction. Three unequal upper windows, broad window below a segmental arch, single tall studio opening and a downpipe at the junction."
     }
   ]
 }

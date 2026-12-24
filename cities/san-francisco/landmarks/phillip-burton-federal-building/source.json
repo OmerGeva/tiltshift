@@ -3,14 +3,14 @@
   "id": "san-francisco/phillip-burton-federal-building",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Phillip Burton Federal Building. DataSF footprint and mask. Estimated height reference 103 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Phillip Burton Federal Building. Original stylized reconstruction, rebuilt from USGS laser returns. Measured: tower faces, 7.7 m pier spacing (16 by 6 bays), 0.48 m pier depth, 4.21 m storeys, 88.5 m roof, 89.65 m parapet, 95.6 m plant screen and its two open wells, cooling tower rows, larger rooftop boxes, 10.5 m entrance canopy, 14 m flagpole and the terrace slope, all above local ground. The earlier 103 m height and full-height south projection were wrong and are removed. The south projection in the footprint is the low entrance lobby. Estimated: colours, pane and spandrel proportions, granite slot pattern, lobby mullions and columns, hedge size, flag, lighting and occupied rooms. The sunken strips beside the lobby are not modelled. All sign lettering is omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 199 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-1_1/175",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, entrance outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -184.58, 657.26 m, radius 147 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 85 m half-width square centred on -122.41809519, 37.78192164",
+      "use": "Tower faces, pier and storey spacing, roof, plant screen, wells, equipment, entrance, terrace and flagpole dimensions.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -32,6 +32,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "NAIP overhead photo from USGS, viewed at the site. Public domain mosaic, service dated January 9, 2025, exact capture date not published by the service query. Checked the plain rectangular roof, low entrance roof, plant enclosure with an open well at each end, three cooling towers per well and the plaza. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillip_Burton_Federal_Building_%26_United_States_Courthouse.jpg",
+      "use": "June 2025 street photo. Checked full-height granite piers, four panes per bay, grey spandrels, dark louvred top rows, patterned granite base, thin entrance canopy, terrace and flag. Facts only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillip_Burton_Federal_Building.jpg",
+      "use": "March 2013 close photo. Checked pier depth, bronze mullions, spandrel position and staggered dark slots in the base. Facts only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Phillip_Burton_Federal_Building",
+      "use": "Checked the 21-floor count, 1964 completion, bounding streets and the published 95 m height against the laser survey.",
+      "terms": "reference-only"
     }
   ]
 }

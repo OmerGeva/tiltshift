@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/69-clementina-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "69 Clementina Street, an eight-story, 18-unit residential building completed in 2006. Plan width and angle follow the DataSF footprint. Main roof 22.2 m, southwest slab 24.8 m, tallest vent 25.65 m, lift house 24.0 m, canopy slope, terrace and balcony levels, bay depths and rear steps are fitted to USGS laser returns, measured above NAVD88 12.4 m near the site centre. The laser plan sits about 0.9 m southwest of the footprint, and the model keeps the footprint position. Window sizes, frame and guard spacing, colors, the screen bars, the hidden wall behind the balconies, rear and side openings and all night lighting are estimates. The rear openings are illustrative because no clear rear exterior photo was found. Original simplified geometry, with no lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0015347, MBLR SF3736159. Filtered row 15346. Pack san-francisco/3/3_2/26",
+      "use": "Placement, frontage angle, plan width and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 32 m of -122.3963963, 37.7864388",
+      "use": "Roof heights, canopy slope, balcony levels, projecting bays, rear steps and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits 200308273195 and 200510185858: conversion of the unfinished office project to 8 stories and 18 homes at 69 Clementina, completed 2006-03-24."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel record 3736159 at the site gives the address 69 Clementina Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 3736159: built 2006, still on the current roll."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 2025-02-05 to 2025-02-08, CC0, 0.25 m. Observed a bright raised front roof, open gray roof behind with scattered small units, two square rooftop blocks near the rear, stepped rear terraces and a lower open lot to the northeast. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead photo. USGS NAIP Plus, capture date not returned with the export. Same roof arrangement and neighbors. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lauraandkristin.mytheo.com/properties/dda8cced-6e7c-45df-aea6-841bda4eee62",
+      "use": "Listing photos viewed for facts only: balcony stack, three window bays, upright blade, wood soffit, dark side slab, frosted lobby glass, garage, and architect Ian Birchall & Associates."
+    }
+  ]
+}

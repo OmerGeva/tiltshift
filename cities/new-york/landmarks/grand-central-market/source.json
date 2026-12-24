@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/grand-central-market",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the low through-block market hall at 416 Lexington Avenue. Measured: 59.9 by 14.2 m rectangle and street alignment from the city footprint; roof deck 10.97 m, cornice 11.2 m and front plane 0.9 m east of the footprint, canopy extent and 3.66 m top, three rooftop units at 14.0 to 14.6 m, low ducts, two housings, a 15.07 m frame and the eagle's place and height from classified USGS returns above a 13.52 m street datum. The city roof attribute of 33 ft agrees after its 47 ft ground elevation. Estimated by eye: bay widths, mullions, bands, plinth, doors, plaques, bulbs, louvers, vents, guard rail, colors and occupancy. What the 15.07 m line of returns carries is unknown; it is drawn as an open equipment frame. The west end and party walls are plain because no usable view was found. The 2024 overhead photo shows the site in deep shadow, so it confirms the three units but not small roof fittings. The eagle is a simplified original drawing of an 1898 ironwork; lettering, banners and the interior sculpture are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 overhead photo, inspected at level 20. Three T-shaped rooftop units in a row with stubs on the north side, a long low roof between the Hyatt and Graybar walls, and no setbacks. Shadow hides small fittings. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:GCT_Market_3.jpg",
+      "use": "Street view of the front. Limestone jambs and frieze, olive metal bands, three-five-three glazing, central canopy with bulbs, brass doors, roof guard and eagle on a ball. No image reused."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
+      "use": "Identity, 1975 bank branch, 1998 conversion with limestone front, second storey and position between the Hyatt and Graybar buildings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Grand_Central_Terminal_art",
+      "use": "Eagle over the market entrance since 1999, from the former Grand Central Station, with a span of about 13 ft on a stone sphere."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 39530, BIN 1035384",
+      "use": "Plan, alignment, replacement area and roof height comparison.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012800154",
+      "use": "Address, 416 Lexington Avenue, and lot identity.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, octree depth 0 to 10, returns within -73.97650,40.75200,-73.97540,40.75262",
+      "use": "Street datum, roof deck, cornice, canopy, rooftop equipment and eagle heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

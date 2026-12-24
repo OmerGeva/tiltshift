@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/the-monarch",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Monarch, a 29-storey residential tower of 2008. Municipal outline and 2017 laser returns set the plan, floor spacing, sloping roof wings, their openings, terraces, plant and west deck. Model zero is 141.0 m in the laser elevation datum. The two long sides are drawn as one curved half and its 180-degree rotation, with a parabola fitted to the outline, so edges can differ from the survey by up to about half a metre. Window sizes, bay divisions, blade slots, lower-floor rhythm, colours, lit rooms and wing thickness are estimates. The east and south elevations are inferred from the north and west views and the measured rotational symmetry. The pool is confirmed by a photo; its size and position on the measured deck are estimated. The separate six-level garage to the east (OBJECTID 334134) remains generated map geometry. Building lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 271967 (3/-2_0/7)",
+      "use": "Site selection, curved outline, raked ends and comparison with the recorded maximum height of 337.15 ft above the low creek side.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 163194 · 801 W 5TH ST",
+      "use": "Address match. The point falls in the garage on the same property; 805 1/2 W 5TH ST (OBJECTID 409996) lies at the tower's east frontage.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · 2019 LAS release, USGS public EPT copy (usgs-lidar-public/USGS_LPC_TX_Central_B1_2017_LAS_2019) · returns within 45 by 60 m of -97.7521476, 30.2691159",
+      "use": "Roof level, slope and rims of both wings, eight openings, penthouse terrace, 3.05 m balcony spacing, plant blocks, arrival canopy, west deck and grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Texas Geographic Information Office StratMap, flown January 2021 by Surdex (CC0 per the TxGIO catalog). Checked two white wings split by a narrow slot at each end, four openings on each side, central recessed roof with duct and plant, arrival canopy on the east and the separate parking deck. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Second StratMap overhead photo, January 2020. Confirmed the same roof layout and the stacked balconies on the east side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/apartments/monarch",
+      "terms": "reference-only",
+      "use": "Identity, 2008 completion, 29 floors, 323 ft height and 305 units. Photo from the northwest: cream blade with staggered slots, long balconies, separate lower balconies, tan wing soffits and double-height penthouse bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.huitt-zollars.com/projects/monarch/",
+      "terms": "reference-only",
+      "use": "Common-area renovation. Round concrete columns, white arrival portal and a pool deck partly beneath the building."
+    }
+  ]
+}

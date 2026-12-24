@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "sacramento-ballpark/sutter-health-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2018 USGS survey: the plan and height of the curved club roof, open entry court, west wing, party-deck roof, shop, low ranges, clock tower, sign frame, roof board, scoreboard, tent, outfield buildings, fence, tiers and six light masts, plus the field layout. The first seat row is raised by up to 0.4 m to clear the 8 m terrain grid. Estimated by eye: facade openings, suite and concourse split near 11 m, columns, row and aisle counts, materials, lamp counts, solar rows, rooftop units, warning-track width, bullpen shelters and room lighting. The sign frame, boards and crest are blank. Changes after the survey are not measured: the long event tent beyond first base, the clubhouse additions and the premium-seating work for the Athletics are left out. The full model has a larger download than the guideline because the bowl, lamp racks, entry truss and curved suite front each need separate geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_NoCAL_Wildfires_B5a_2018 · tiles/sacramento-ballpark/survey.npz height rows 477-597, columns 467-575 (local x -90..126 m, y -70..170 m) and ground grid; 62 EPT nodes to depth 11 of the same survey over local x -130..190, y -130..190 m (633,571 returns)",
+      "use": "Site, plan and heights. Field elevation 6.53 m is Z=0. Mound centre (9.9, 35.4) and, from it, the plate (-3.2, 22.3); foul poles (-0.8, 123.6) and (96, 20.8), 15.3 m high; fence line at 2.4 m, 3.4 m and 1.5 m; seating rising to 5.7-6.0 m; concourse 6.8 m; club roof 16.0-16.4 m with 17.2 m parapet, north end 16.9 m; party-deck eaves 14.8 and 14.2 m, ridge 16.0 m, seats 9.5-11 m; low ranges 11.8 m; shop roof 11.9-13.9 m; sign frame 16.6 m; clock tower 24.3 m; roof board 19.3-26.4 m; scoreboard 35.2 m; batting building 5.4 m; six light masts at 47.8, 44.3, 37.5, 35.5, 44.7 and 43.4 m. Return intensity separates grass from infield dirt.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_NoCAL_Wildfires_B5a_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-121.516869,38.577748,-121.511131,38.582252&bboxSR=4326&imageSR=32610&size=1200,1200&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS NAIP Plus, public domain, capture date not returned by the service. Straight-down check of the curved club roof, open entry court, solar rows, ridged metal party-deck roof, hipped shop roof, tent, bullpens, two outfield buildings, scoreboard, aisle directions, mowing and dirt layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Sutter_Health_Park_in_2024.jpg",
+      "terms": "reference-only",
+      "use": "Overhead photo dated 2024-02-29, CC BY 4.0. Roof layout, board on the roof behind third base, dugout roofs and scoreboard position compared. Lettering left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutter_Health_Park_aerial_view_2023_(Quintin_Soloviev).jpg",
+      "terms": "reference-only",
+      "use": "Oblique view dated 2023-06-16. Cream suite band, tan masonry, dark green seats, lamp racks, scoreboard proportions and yellow foul poles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutter_Health_Park_view_on_an_off-day.jpg",
+      "terms": "reference-only",
+      "use": "View from the roof in August 2024. Columns and open concourse below the suites, lit rooms, field wall and dugout roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_Sutter_Health_Park.jpg",
+      "terms": "reference-only",
+      "use": "Entrance in March 2020. Clock tower crown, arched sign truss, stone piers, hipped green shop roof and arched windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Raley_Field.JPG",
+      "terms": "reference-only",
+      "use": "Entrance in 2007 under the former name. Curved gate canopy, piers and truss."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Sutter_Health_Park",
+      "terms": "reference-only",
+      "use": "Identity and status: 400 Ballpark Drive, opened 2000 as Raley Field, home of the River Cats and temporary home of the Athletics from 2025. Published fence distances of 330, 403 and 325 feet compared with the survey."
+    }
+  ]
+}

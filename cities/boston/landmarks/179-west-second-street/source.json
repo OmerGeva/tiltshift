@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/179-west-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the single townhouse at 179 West Second Street, South Boston. It is the southeast half of a semi-detached pair built in 2015. The scope is this address's own parcel, permit and survey model. The attached half at 177 has a separate parcel and survey record and is unchanged. Measured: placement, outline, orientation and ground elevation from Bos3D; roof deck, parapet, rear ledge, stair hatch and rooftop unit from classified USGS lidar. Bos3D gives a single 9.12 m roof plane. The lidar shows a deck at 10.0 m and parapet at 11.0 m above the same 5.65 m grade, so the model uses the lidar heights. Estimated: floor levels, window sizes and positions on all sides, the garage and door arrangement, panel joints, wall and trim colors, planting bed dimensions, and which rooms are lit. No usable street photo with suitable access was found, so the facade is an illustrative composition from the assessor's cement board finish, permits and a listing's text. Movable roof furniture, yard fences and the patio are omitted. MassGIS overhead images from 2021, 2023 and 2025 were inspected by eye for roof layout only. Nothing was traced or measured from them.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-3JDEM-JVMWO-VUSYG (179 W SECOND ST, tile BOS_I_5); adjoining BOS-CU52N-1GKCY-ZP44F checked only for the party line",
+      "use": "Placement, 7.3 by 10.4 m outline, orientation, ground elevation and replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 26 m Web Mercator half-width window centred on -71.0516535, 42.3415199, octree depth 0-11",
+      "use": "Heights above grade: roof deck 10.0 m, parapet 11.0 m, stair hatch and rooftop unit 11.1 m, rear ledge 9.55 m; hatch, unit and wall-face positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "use": "MassGIS overhead imagery, spring 2021. Two planted beds with pale surrounds at the rear of the roof, a framed glass stair hatch and small white unit by the southeast wall, pale parapet caps, a solid party parapet, and a parking lot to the southeast.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "use": "MassGIS overhead imagery, spring 2023. Confirms the beds and hatch on 179. The adjoining roof no longer has its beds.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "MassGIS overhead imagery, March to April 2025. Confirms the current roof layout and that both halves still stand.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "use": "City assessing record for parcel 0601278020: address, semi-detached single-family house, 3 floors, built 2015, flat rubber roof, cement board exterior, one parking space.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/approved-building-permits",
+      "use": "2013 to 2016 permits: two parcels created from 1278, 1279 and 1280, with a semi-attached single-family townhouse erected on each.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels25/MapServer/0",
+      "use": "2025 parcels: confirms 0601278020 (179) is the southeast lot and 0601278010 (177) is the northwest lot. No parcel geometry is used in the model.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://kopmanadler.com/properties/177-w-second-street-boston-ma-02127-72864457",
+      "use": "Listing text for the attached twin: drive-in garage, floor-to-ceiling living room windows facing the park, walk-out rear patio, roof deck with two garden beds. Photos were not available.",
+      "terms": "reference-only"
+    }
+  ]
+}

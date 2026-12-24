@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/175-federal",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the whole building at 175 Federal Street, formerly the Fiduciary Trust Building, a 17-story office block completed in 1977. Measured: the six-sided outline from the Boston survey, and the roof deck, parapet, penthouse, cooling unit and platform from 2021 laser returns. Heights are relative to the pavement around the building, which varies by about 1.4 m, and are about 1 m lower than the 2011 city model. Estimated: the underside of the overhang at 16.9 m, floor pitch, window sizes, precast joints and colors, judged from the floor count and photographs. The recessed street-level base is hidden from above and in no survey used here, so its plan, height and openings are estimates. The Federal Street and Purchase Street sides of the base are the least certain. A 2020 proposal would enclose the base in glass. No evidence of completion was found, so the base is shown as photographed around 2021. Lit rooms are illustrative. Bank signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023, level 20, opened at the site. Shows the six-sided plain grey roof, a long penthouse with a white roof on its south-east half and an open well with two round fans on the other, a grey railed platform to the east, and streets on every side with no attached neighbor. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://waymarking.com/waymarks/wm15GHG_175_Federal_Street_Boston_Massachusetts",
+      "terms": "reference-only",
+      "use": "Site name and history, the upper floors cantilevered over a narrow base, and visual study of its 2021 photographs: twelve ribbon-window floors above one floor of small windows, dark aggregate concrete, vertical joints, flat dark underside, and the stepped base with its banking hall. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/MA-01-FD14.2",
+      "terms": "reference-only",
+      "use": "Seventeen stories, cantilevered polygonal shape, dark brown glass and pebble-aggregate concrete."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bankerandtradesman.com/?p=92664",
+      "terms": "reference-only",
+      "use": "Address, 1977 date, architect, narrow base over transit tunnels, and the 2020 proposal to enclose the lower floors."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-KW84I-XLKB3-GKZXF (175 FEDERAL ST) and ground plan sheet BOS_H_4",
+      "use": "Six-sided outline, penthouse and cooling-unit plan, address, and location. Ground plan confirms the outline and shows no survey of the recessed base.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 returns within 62 m of -71.05633, 42.35329, octree depth 0-9",
+      "use": "Parapet, roof deck, penthouse, equipment-well and platform elevations above nearby ground returns, and a check of the outline.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

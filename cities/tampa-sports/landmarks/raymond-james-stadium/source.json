@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "tampa-sports/raymond-james-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Home stadium in use in 2026, modeled in its present layout. Measured from the 2007 lidar grid (heights above grade, 2 m cells, so plan edges are about +/-1-2 m): pitch centre at local x -31, y -28 m; lower bowl from 42 to 80 m either side of centre, rising 2.0 to 12.8 m with a cross aisle step near 65 m; end tiers 2.0 to 7.5 m; upper decks 82 to 108.5 m out, 27.6 m at the front, 30.2 to about 43 m of seating and a 44.2 m rim; light banks at 54.1 m; side lounges at 23.8 and 28 m with 32 and 35 m blocks and an atrium roof lifting to about 29.5 m; corner ramp towers with 26 m decks, 32.1 m canopies and 37.4 m stair towers; end buildings at 11.6 m; ship about 31 m long with masts near 28, 25 and 22 m. One isolated 56.3 m return on an east light bank is treated as an antenna and omitted. The survey predates the 2016 video boards. Their areas come from published figures (about 890 sq m at each end, 210 sq m in each corner). The 48.8 by 18.3 m and 10.7 by 20 m proportions and the 19 to 39.7 m end-board elevations are estimates, and the older 46 m scoreboard crowns in the survey are omitted. Also estimated: undersides and hidden walls, suite and ramp floor spacing, number of rows and aisles, glazing, light-bank struts, board legs, corner tunnels, village shopfronts and ship detail. Temporary 2022 south deck seating is excluded. All boards, canopies, banners, sails and turf are blank, and the ship is a generic design without figurehead or emblem.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_HillsboroughCo_2007 EPT, survey.npz height grid, local x -165 to 105 m, y -165 to 110 m (rows 429-566, cols 429-564)",
+      "use": "Placement, plan, seating rake, roof, ramp, light-bank and mast heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_HillsboroughCo_2007/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS/USDA NAIP tile m_2708204_ne_17_030_20230111, 0.3 m, captured 2023-01-11, viewed at -82.5058,27.9735,-82.5007,27.9783. Confirmed split upper decks, four diagonal ramp towers with blue canopies, eight light banks, bowed side atria turned half way round from each other, north cove with sand, water and brown ship, corner tunnels and aisle rhythm. South deck then held temporary seats. No measurement or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_footage_of_Tampa_and_Raymond_James_Stadium_(50904506243).jpg",
+      "terms": "reference-only",
+      "use": "Public domain oblique photo, 2 February 2021. Checked present video boards and paired legs, blue sign canopies, open concrete ramp floors, stair-tower screens and red seating."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Raymond_James_Stadium.JPG",
+      "terms": "reference-only",
+      "use": "2008 interior photo. Checked the three levels of club and suite glazing, light-bank struts, village roofs and ship position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Raymond_James_Stadium02.JPG",
+      "terms": "reference-only",
+      "use": "2007 interior photo. Checked upper deck fascia, vomitories, corner field tunnel and west rim booth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Raymond_James_Stadium",
+      "terms": "reference-only",
+      "use": "Address 4201 N Dale Mabry Hwy, 1998 opening, current use, 2016 video board areas, 103 ft ship, grass field and removal of the temporary south seating after 2022."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tbbwmag.com/2026/07/31/raymond-james-stadium-upgrade/",
+      "terms": "reference-only",
+      "use": "2026 renovation remains a proposal, so no future canopy or cove expansion is shown."
+    }
+  ]
+}

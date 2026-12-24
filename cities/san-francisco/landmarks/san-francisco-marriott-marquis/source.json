@@ -3,8 +3,8 @@
   "id": "san-francisco/san-francisco-marriott-marquis",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "San Francisco Marriott Marquis. DataSF footprint and mask. Estimated height reference 133 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Original stylized reconstruction of the hotel. Measured: DataSF footprint and replacement mask, and USGS laser returns for slab, step, vault, wing, court and deck outlines and roof levels, relative to a median local ground of 11.1 m. The glazed crown measures about 123 m at its corners and 127 m at its arches in that survey. Published height is 133 m, so the survey level is used and the difference is unresolved. Estimated by eye from photographs: 2.97 m floor spacing, bay counts and window sizes, fan and bay depths, glass and stone colors, podium window pattern, rooftop equipment, court planting and night occupancy. Signs and lettering are left out. The two room slabs share one recipe turned half a turn, as the survey shows matching levels, with separate step lists at their ends.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1009.10, 1042.15 m, radius 176 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, about 0.25 m spacing, 130 m around local centre 1009.10, 1042.15 m",
+      "use": "Slab, step, vault, crown, wing, court and skylight positions and roof heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
-      "use": "Skyline identification and height comparison for San Francisco Marriott Marquis."
+      "use": "Published height of 133 m and 39 floors, compared with the laser survey."
     },
     {
       "kind": "data",
@@ -38,6 +38,42 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph. USDA NAIP through USGS The National Map, image m_3712213_se_10_060_20220518, captured 2022-05-18, 0.6 m. Checked by eye: two offset stepped slabs, central crown roof with equipment, Fourth Street wing, low planted court, blue pyramid skylights on the raised deck and the narrow Market Street end. Nothing traced or measured from it."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Views_from_Howard_Street_hotel,_San_Francisco,_California_LCCN2013630374.tif",
+      "use": "Library of Congress photograph. Crown arches, glass corner blocks, punched window rhythm and dark Fourth Street wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sky_view_from_the_Moscone_Center_patio,_San_Francisco,_California_LCCN2013630090.tif",
+      "use": "Library of Congress photograph. Stacked fan windows on the Mission Street end, banded end windows and end crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Marriott_Marquis_San_Francisco_from_Market_Street_top.jpg",
+      "use": "Fan and bay construction, dark slots between slabs and tower, square glazing grid."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Marriott_Marquis_2021.jpg",
+      "use": "Podium at Fourth and Mission: red granite base, rose panels, glazed corner notch and arched Mission Street window."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_San_Francisco_Marriott_Marquis_Hotel_from_Yerba_Buena_Gardens.jpg",
+      "use": "Mission Street elevation, stone colour and stepped terraces."
     }
   ]
 }

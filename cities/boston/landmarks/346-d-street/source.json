@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "boston/346-d-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the two-storey brick and concrete building at 346 D Street, South Boston, parcel 0602784000, dated 1955 in the city model catalog. Measured: outline, bearing, roof, parapet and rooftop equipment heights. The municipal roof heights read 1.0 to 1.3 m above 2021 lidar for this building and the sheds in the same record, although both agree on street grade, so lidar heights are used. The survey record also contains metal sheds. Permit SF1774332 (September 2025) covers their removal while the main building remains, and occupancy permit COO1882084 (August 2026) cites that work, so the replaced record is not redrawn beyond the brick building. Judged by eye from the renovation renderings: ten by three bays, band and window heights, canopies, doors and colors. Estimated: the northwest elevation, the yard doors, canopy depths and the occupied-room pattern. Rooftop equipment follows the 2021 lidar and 2025 aerial. Any changes made during the 2025 to 2026 renovation are unknown. Signs, yard fence, vehicles and planting are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-1GSUX-LUGU4-J0HFI",
+      "use": "Position, bearing and 52.3 by 21 m outline of the brick building, the plan positions of its rooftop boxes, and the point used to replace the record. Its heights were not used.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, octree depth 11, 52 by 21 m roof at 71.04841 W, 42.34134 N and a surrounding strip",
+      "use": "Street grade near 2.96 m, roof at 9.4 m, parapet at 10.0 m, stair head at 11.75 m and smaller equipment heights above grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS, Commonwealth of Massachusetts, captured between 18 March and 23 April 2025. Flat white membrane roof with a light parapet, a square stair head left of center, three units beside it, two small units toward D Street, scattered vents, a canopy on the yard side, and metal sheds to the west still standing before their removal. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://boston.gov/sites/default/files/file/2024/12/346%20D%20St%20Application.pdf",
+      "terms": "reference-only",
+      "use": "November 2024 parking permit application. Address, two storeys, brick, bay count, window arrangement, white bands and piers, black canopies, door positions and planned shed demolition. Renderings and plans were viewed for facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/approved-building-permits",
+      "terms": "reference-only",
+      "use": "Permits SF1774332, ALT1666256, A1799958 and COO1882084. Confirm the main building remains, the sheds were to be removed, and the renovated garage and dispatch office was approved for occupancy on 11 August 2026."
+    }
+  ]
+}

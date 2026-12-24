@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "pitt/cathedral-of-learning",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1920s-30s limestone tower alone. MEASURED from USGS 3DEP lidar PA_WesternPA_2_2019 (pack survey.npz plus full-resolution EPT returns from the same survey), heights above 280.0 m, the grade at the northeast lawn entrance: centre at local x 161.0, y 40.4 m, axis 43.6 degrees; crossed shaft 26 m wide with roofs at 120.4-120.5 m; upper square 17.5 m with galleries at 148.1 m, crown roof 153.2 m and stone crests near 155.5 m; top antenna return 167.2 m; northwest and southeast arms 58.9 m; southwest arms 36.6 and 93.1 m; northeast arm 44.2 m; base roofs 13.4 and 17.1 m; pavilions 14.4 m; low projections 10.2-10.6 m; southern grade 3 to 6 m below datum. The pack raster stops at 150.0 m because higher returns are flagged class 18 in the EPT. Those flagged returns form a coherent crown and mast and were used directly for the top. ESTIMATED: parapet thickness, corner taper between sparse returns, bay widths, floor spacing, tracery, buttress depth, lower windows, doors, portal depth, terrace steps, skylights, fans, mast thickness, small equipment and night occupancy. Vegetation hides some lower wall edges. Published height is 535 ft (163 m), with an unstated datum. The 2022 overhead image shows work on the southwest terrace. The model shows a plain finished terrace, whose present finish was not confirmed. A straight-down preview was compared with that image for arms, pavilions, projections, fans and roof houses. No lettering, seals or sculpture reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_WesternPA_2_2019 EPT, local x 104..216 y -20..98 m; tiles/pitt/survey.npz rows 502-560 cols 564-619",
+      "use": "Plan position, 43.6 degree bearing, extents, setbacks, roof and mast heights, grades",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_2_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS NAIP Plus / USDA, scene m_4007933_nw_17_060_20220509, captured 2022-05-09. Checked cross plan, stepped roofs, pavilions, four fans on the low southwest roof, skylights, roof houses, crown equipment, terrace works and the separate green-roofed memorial to the southeast. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Cathedral_of_Learning",
+      "terms": "reference-only",
+      "use": "Identity, University of Pittsburgh ownership, 42 storeys, published 535 ft height, limestone cladding."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning,_northeast_face,_2022-09-14,_01.jpg",
+      "terms": "reference-only",
+      "use": "Northeast lawn face: bay count, paired side bays, portal position and central tracery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_Daytime_Wide.jpg",
+      "terms": "reference-only",
+      "use": "Southern silhouette, stepped arms and limestone colour, 2021."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rooftops_of_Oakland,2021-08-12.jpg",
+      "terms": "reference-only",
+      "use": "Crown galleries, small arches, mast and rooftop equipment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_from_Phipps_Conservatory_grounds,_2022-08-26,_01b.jpg",
+      "terms": "reference-only",
+      "use": "Southeast face bay rhythm and shoulders."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CathedralofLearningatDusk.jpg",
+      "terms": "reference-only",
+      "use": "Scattered room lighting at dusk."
+    }
+  ]
+}

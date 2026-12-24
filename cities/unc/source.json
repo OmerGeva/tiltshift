@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "city": "unc",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR NC_PHASE1B_2001",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_003177.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_003177.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_003178.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Terrain estimated from local minima.",
+   "sha256": {
+    "USGS_LPC_NC_PHASE1B_2001_003177.laz": "b6f1fb37ec95f1e1264ed36cfa0347d27c9610bc93fed733453dd21d99db8a10",
+    "USGS_LPC_NC_PHASE1B_2001_003178.laz": "e2162ae7fb4a922db35f1ecec14ebd9dcb4011a6df83e2f11c4f8ce309faf4f8",
+    "survey.npz": "2596ec3ae80a62eac143bbedd7d0cdcf577e9f4bc1bd75abc6666f720f411bb4"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 37135",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_37135_roads.zip": "b662b8d798919cc60cf5cb7df6e0a4d5da3d4af99324cfd3dbea40f77e1cff42"
+   }
+  }
+ }
+}

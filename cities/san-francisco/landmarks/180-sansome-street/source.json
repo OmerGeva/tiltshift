@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/180-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "180 Sansome Street (parcel range 160-180 Sansome), an 18-storey Hertzka & Knowles office tower of 1964-65. Measured: DataSF outline and position; 2023 USGS lidar levels above a 5.2 m NAVD88 street datum for the terrace, tower parapet (72.3 m), walk (70.8 m), penthouse and core parapet (78.0 m), southeast block and flagpole tip (90.9 m), plus the extent of the overhanging shaft, penthouse and core. Lidar plan positions were shifted about 0.6-0.8 m to agree with the city outline. Counted from photos: 16 office floors above the podium and, on the Pine and Sansome fronts, five narrow windows between broad corner panes. Estimated: 3.7 m floor pitch, pier and window widths, podium openings and joints, soffit slope, service landings, canopy sizes, colours and the occupied rooms at night. The east face repeats the street fronts. The core's south and east walls are kept plain because no close view was found. No lettering, logos or flags are modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003493, parcel mblr SF0267016. Filtered row 3492, pack san-francisco/3/2_3/9",
+      "use": "Location, orientation, podium and core outline, replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT returns within 50 m of the site through octree depth 11, class 18 noise removed",
+      "use": "Tower, penthouse, core, terrace, canopy and flagpole extents and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4182000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, 0.25 m, captured 5-8 February 2025. Checked the pale square penthouse roof set inside a perimeter walk, the narrower core roof joined on the south, the small brown rooftop box near that joint, the central flagpole, and separation from 100 Pine and 140 Sansome. Building lean and shadow hide the podium terrace. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher, resolution, capture dates and use constraints of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0267016 is active and carries the address range 160-180 Sansome. Identity check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://preview-prod.w.sfchronicle.com/bayarea/article/180-sansome-st-1964-tower-still-looks-relevant-5451277.php",
+      "use": "1964 date, Hertzka & Knowles, 18 stories, strong pedestal, concrete panels, glassy corners and notched floor lines."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialsearch.com/commercial-property/us/ca/san-francisco/180-sansome-street/",
+      "use": "1965 completion, side-core plan, and exterior photos for floor and bay counts, podium openings, cornice brackets, soffit, core landings, canopy and colours. Not traced or measured."
+    }
+  ]
+}

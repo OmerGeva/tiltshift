@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "tennessee/neyland-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Neyland Stadium, a continuous two-deck bowl sunk into its hillside, with a metal canopy over the north end, suite towers on both sidelines and an exposed steel frame. Position, axis, deck edges, rakes, canopy, tower envelopes, light gantry tops, south board, north ramp block, northwest gate and south ramp follow February 2016 USGS lidar. Estimated by eye: the 2021 north video board and social deck, which postdate the survey, plus frame spacing, concourse levels, window bays, lower street walls, brace pattern, door canopies and colours. Benches, aisles and stair mouths are grouped. The field uses regulation dimensions and is drawn 0.6 m high. The pack's 32 m terrain grid rises as much as about 6 m above the sunken field, so a ground cut opens only the area inside the enclosure. The same grid sits several metres above the surveyed grade on the east side and hides part of that base. All boards and rim panels are blank. Later work on the south concourse is not surveyed and is shown only as the open frame. The adjoining 865 Neyland development, under construction, is excluded. Slightly over the usual size guide because a curved bowl of 42 bays, its steel frame and two towers are all visible from outside and above.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz 'height' and 'ground' · local x -150..150 m, y -150..150 m around -83.92498643, 35.95498220",
+      "use": "Identity and extent check, grade around the building (about 272.5 m west, 258 m east) and field level (262 m).",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017 EPT, all nodes to depth 10 over local x -200..150 m, y -170..170 m · 500,722 returns, GPS time 6 February 2016",
+      "use": "Axis 36.75° counterclockwise from north, from sideline rows and goalposts 109.7 m apart. Heights above the 262 m field: upper deck front edge 144 by 192 m at 23 m, lower bowl 0.8 to 15 m, open south rim 39 to 40 m, canopy 43.0 falling to 41.6 m over 15.7 m, tower roofs 53.4 m and penthouses 58.4 m over a 92.6 m length, lights 61.7 m west and 64 m east, south board 40 m wide from 43 to 57.3 m, northwest gate towers 23.6 m, south ramp 20.7 to 11 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-83.9268,35.9536,-83.9234,35.9564&bboxSR=4326&imageSR=26917&size=1300,1300&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph from the USGS and USDA NAIP service, capture date not returned by the service. Shows the continuous canopy at the north end, open south deck, dark west roof with plant, pale east roof with two penthouses, curved club fronts, northwest gate, north ramp block, south board and ramp. Viewed only, with no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Neyland_Stadium,_home_of_Tennessee_Volunteers.jpg",
+      "terms": "reference-only",
+      "use": "Dated 24 February 2026. Confirms the present form, the north video board above a social deck, south board on two columns, eight rim panels, checkered end zones, bench colours, orange-edged stairs and light gantries."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Renovated_Neyland.jpg",
+      "terms": "reference-only",
+      "use": "West front: tan panels with orange courses, brick base, glazed slots, curved metal floors and projecting terrace on slanted struts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Neyland_Stadium,_University_of_Tennessee_at_Knoxville,_Fort_Sanders,_Knoxville,_TN.jpg",
+      "terms": "reference-only",
+      "use": "North side: four open levels, pale steel columns and braces, orange rails and concrete piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Neyland_Stadium_south_end.jpg",
+      "terms": "reference-only",
+      "use": "South side: exposed raking deck, frame, ramps, flagpoles and board supports."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Neyland_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, history of the decks and towers, checkered end zones, grass field and current capacity."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.enr.com/articles/60288-contractor-tackles-tangle-of-upgrades-for-u-of-tennessee",
+      "terms": "reference-only",
+      "use": "The north video board and social deck date from 2021. South concourse work continued through 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.utk.edu/current-projects/",
+      "terms": "reference-only",
+      "use": "The adjoining 865 Neyland project is under construction, with completion projected for fall 2028."
+    }
+  ]
+}

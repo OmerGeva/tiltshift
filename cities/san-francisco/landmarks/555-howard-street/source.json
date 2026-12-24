@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/555-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "555 Howard Street, the Kahn Building, a three-story reinforced concrete warehouse of 1911 (block 3736, lot 086). Measured: outline and mask from DataSF footprints. Street, roof, parapet, gable and stair tower elevations and rooftop unit positions from USGS lidar, NAVD88: Howard about 6.95 m, Tehama 9.0 m, main roof 19.3 m, coping 20.05 m, front gable 21.0 m, stair tower about 21.8 m. Lidar plan positions were shifted about 0.7 m northeast and 0.2 m northwest to sit on the city footprint. The survey outline is simplified by up to 0.6 m at the Howard corner. Estimated: bay widths, window sizes and sills, entrance hood, fire escape, wall relief, colors, equipment types and occupied rooms. Tehama bays are evenly spaced by design. Overhead comparison used public domain USDA NAIP of 2024-05-20, viewed only. No signs or lettering. Original geometry.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20240520",
+      "use": "Overhead photo, USDA NAIP, captured 2024-05-20, 0.6 m. Building standing. Bright white rectangular roof, dark transverse strip in the Howard half, parallel narrow units past the middle, small structure at the Tehama corner beside lot 107, darker tan roof on 557 Howard and open parking to the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commissions.sfplanning.org/cpcpackets/2015-008058DNXCUAVAR.pdf",
+      "use": "Existing Conditions street photos, PDF page 117, project team, 2017. Three Howard bays, six main window columns, shaped parapet, entrance hood, white Tehama front, fire escape, stair tower, green coping and materials. The Google images on other pages were not used for the model."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfmea.sfplanning.org/555%20Howard_Initial%20Study.pdf",
+      "use": "Identity, 1911 construction, three stories, reinforced concrete, replaced windows, Howard entrance and one Tehama vehicle opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Current status. Demolition permit 201709067031 cancelled 2022-11-14. Permit 202404159984 completed 2024-05-30 for the existing three-story office."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 4080, sf16_bldgid 201006.0004081, SF3736086. Pack san-francisco/3/3_2/60",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d12, within 36 m of -122.3968773, 37.7873876",
+      "use": "Street, roof, parapet, gable, stair tower and rooftop equipment heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

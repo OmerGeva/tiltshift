@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/162-columbus-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original low-polygon rendering of the 1884 Carter, Dinsmore & Company building, now offices, at 162-172 Columbus Avenue. MEASURED from the Boston 3D survey record: 20.85 by 30.63 m rectangle, 47.3 degree orientation, 24.2 m main roof, raised roof sections, brick enclosures and equipment boxes, 27.2 m maximum. The survey was read from the project's shipped tile for this Model_ID because the publisher's BOS_H_5 download returned 404 on the check date. It keeps rounding to 1/16 m in plan and 0.1 m in height. FROM REFERENCES: five storeys, brick, triple round-arched top windows above large arches, corbelled brick cornice, sparse segmental windows and downspouts on the armory alley. ESTIMATED: four front bays, storefronts, floor heights, spandrels, window counts and sizes, all southwest and rear openings, parapet and cornice height, flue height, small fans and vents, duct, railing, terrace membrane extent, colors and lit rooms. No clear full view of the front, southwest or rear walls was found from a permitted source. No signs or lettering are included.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from MassGIS, captured 18 March to 23 April 2025. Viewed at level 20, tiles x 317277-317281 and y 387875-387878. Checked the plain rectangular plan, open parking lot to the southwest, narrow armory alley to the northeast, pale raised roof at the south, two brick enclosures, bent white duct and equipment cluster by the alley. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 overhead photo, same tiles. Confirmed the same roof arrangement two years earlier."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address records 163646, 35495 and 156280 confirm 162-172 Columbus Ave on parcel 0501134000."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessing record for parcel 0501134000: 172 Columbus Av, one building, office of 3 to 9 storeys, brick exterior. Gives 1899 as the year built, which conflicts with the 1884 histories."
+    },
+    {
+      "kind": "reference",
+      "url": "https://baybottles.com/2020/04/20/carters-ink/",
+      "terms": "reference-only",
+      "use": "Company history quoting an 1883 notice: five storeys, 66 feet of frontage, front modeled on the New York Produce Exchange, and later reuse with a ground-floor restaurant. Its Google Earth image was not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://whenandwhereinboston.org/?p=40828",
+      "terms": "reference-only",
+      "use": "Address, 1884 date, architect Theodore Clark, original occupant and 1980 renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Boston_-_Armory_of_the_First_Corps_of_Cadets_05a.jpg",
+      "terms": "reference-only",
+      "use": "Partial view at the right edge. Brick color, narrow triple arched top windows over large arches, cornice, alley windows, downspouts and rooftop unit. Judged by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Armory_of_the_First_Corps_of_Cadets.jpg",
+      "terms": "reference-only",
+      "use": "Partial view of the alley wall, flue and raised rooftop unit. Judged by eye only."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-LCI8T-PVULD-I0CXI",
+      "use": "Building outline, placement, orientation, main roof height, raised roof sections and rooftop equipment heights.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    }
+  ]
+}

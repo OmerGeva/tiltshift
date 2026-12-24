@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/191-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "191 Second Street, also 594 Howard Street, block 3721 lot 022. Four-storey brick building of 1907 by Ross & Burgren. Measured: outline (DataSF, squared up by up to 0.3 m, rear wing widened 0.5 m to the laser-surveyed parapet), roof 17.7 m, parapet 18.8 m, equipment platforms, three radomes, stair house and larger rooftop units, and the 5.7, 9.3 and 13.0 m fire escape balconies (USGS laser survey). Counted by eye from a December 2019 street photo: four bays on Second, eight on Howard, three floors of paired sash windows, banded second floor, two string courses, corbelled cornice, green awnings, passage and corner sign box, drawn blank. Estimated: window sizes and sills, shopfront division, cornice projection, colours, small vents, night lighting, and all windows on the rear wing, which no source shows clearly. The awnings and shopfronts may have changed since 2019. Overhead check: USDA NAIP orthophoto of 2022 served by USGS, 0.6 m resolution, too coarse for small equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 6157, sf16_bldgid 201006.0006158. Pack san-francisco/3/3_2/43",
+      "use": "Location, orientation, L-shaped outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 10, within 45 m of -122.3981976, 37.7871083",
+      "use": "Roof and parapet heights, roof equipment positions and sizes, fire escape balcony levels and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39850,37.78684,-122.39790,37.78738&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP via USGS The National Map, tile m_3712213_se_10_060_20220518, captured 2022-05-18. Observed: L-shaped gray roof with rear wing, a tan equipment platform at the Second and Howard corner and another toward the rear wing, a pale cable run linking them, a lower roof to the northwest and an abutting building to the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/architects/ross/ross_191_second.asp",
+      "use": "Identity, 1907 date, architect and street photo dated 15 December 2019. Bays, floors, materials, awnings and fire escapes checked by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/5c8bcdc8-9079-4729-9007-202dc9791c4b",
+      "use": "Second and Howard Streets District nomination, entry for 191-197 Second Street. Four stories, light tan brick, banded second floor, corbeled cornice, two string courses, paired double hung windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3721 lot 022. Four existing stories, no demolition, rooftop antenna and radome work completed under permit 202201196207."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3721022 at 191 2nd Street confirms the address of the selected footprint."
+    }
+  ]
+}

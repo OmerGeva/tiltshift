@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/2410-san-antonio",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two-storey painted brick shop building at 2410 San Antonio Street, long the Whole Earth Provision Co. store and now a repair shop. Outline, axis and maximum height come from the 2023 city survey. Lidar gives the roof fall from about 7.3 m in the north to 6.6 m in the south, a street parapet near 7.65 m, rooftop equipment up to 8.6 m, two street awnings projecting about 1.6 m, and a low central stoop. Opening sizes are judged by eye. Only the southern part of the street front was visible in a reference photo, so the matching northern shopfront, central entrance, side and rear openings, cycle hoops, small vents and night lighting are estimates. Signs, logos and lettering are omitted, leaving a blank plaque.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 551002 (0/4_38 generated building)",
+      "use": "Municipal outline, axis, frontage and MAX_HEIGHT of 28.58 US survey feet above grade. Selects the single survey building replaced.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 284225 · 2410 SAN ANTONIO ST",
+      "use": "Address point falls inside the surveyed footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7425772, 30.2881867 (read from the matching USGS_LPC_TX_Central_B1_2017_LAS_2019 public Entwine copy)",
+      "use": "Roof fall, parapet, equipment positions and heights, awning projection and stoop height.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "use": "Top-down orthophoto inspected. Texas Geographic Information Office and partners, StratMap, January 2020, leaf-off. Pale membrane roof, scattered vents, larger equipment toward the street, narrow gap to the garage on the north, lower gray roof to the south and a paved patio with trees behind. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "use": "Top-down orthophoto inspected. USDA NAIP, May to September 2022. Confirms the same roof was standing. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rossmanngroup.com/images/2410_rossmann_store.jpg",
+      "use": "Occupant's storefront photo. Charcoal painted brick, black sloped awning, door left of a broad window in small square panes, tall upstairs window with a transom bar, cycle hoops and concrete steps. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rossmanngroup.com/data-recovery-austin",
+      "use": "Current occupant and address, on San Antonio Street between 24th and 25th Streets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?$where=original_address1=%272410%20SAN%20ANTONIO%20ST%27",
+      "use": "City permit list. Two floors, Whole Earth Provision occupancy, interior demolition in 2020 and sewer repair in 2023, with no permit for demolishing the building."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/166-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1900 Parfitt Brothers store and loft at 166 Fifth Avenue. Outline dimensions from the NYC footprint, shifted about 0.9 m onto the CityGML roof and lidar edges so the party walls meet the neighbors. Lidar above local street grade gives the cornice near 18.2 m, mansard and main deck 23.5 m, stair bulkhead 27.4 m, rear roof sloping from 22 to 20 m and rear extension 8.2 m. The gable crest near 24 m, floor spacing, bay widths, ornament, dormers, rear and side openings, small roof equipment, colors and room lights are estimates. Carving is simplified and signs carry no lettering. The 2024 overhead photo is partly shaded and shows some building lean, so it was used only to compare roof arrangement.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, opened at zoom 20. Building still stands. Dark mansard with two dormers behind a pale gable, bulkhead on the south party wall, skylight on the shaded rear roof and abutting neighbors on both sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.newyorkitecture.com/166-fifth-avenue/",
+      "use": "Seven floors, 1900 completion, architect. Photographs for three-bay rhythm, arched fifth floor, black cornice, gable, dormers, side wall and modern shopfront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2011/07/parfitt-brothers-no-166-fifth-avenue.html",
+      "use": "Architect, 1899 commission, mansard and gable description, altered ground floor. Photographs for scrolls, urns, round window and shell."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015536, DOITT 155819",
+      "use": "33.2 by 7.7 m outline, orientation, approximate site and 77.59 ft nominal roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008230042",
+      "use": "166 Fifth Avenue address, seven floors, office and store class, Ladies' Mile Historic District.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 155819, new-york 3/0_0/160, 2 roof faces",
+      "use": "Final roof alignment and party-wall position. Split between the 24.1 m loft and the 9.1 m rear extension.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 19 nodes to full depth within 28 m of the site",
+      "use": "Local ground, cornice, mansard slope, roof deck, bulkhead, sloped rear roof and extension levels. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/number-5-east-44th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Number 5, 5 East 44th Street (condominium built 2007-2009). Original MIT model. Measured: 9.0 by 30.4 m lot-wide outline from the NYC footprint; USGS lidar heights above local ground of about 5 m yard roof, 20.4 m base terrace, 43 m west shoulder, 61.5 m front roof, 64.3 m mechanical court, 67-68 m duplex roof and 70.4 m bulkhead, with a 3.1 m floor pitch. The 78 ft footprint height is a manual construction-period value and was not used; filings give 230 ft, consistent with the 70.4 m bulkhead. Lidar plan positions sit roughly 1-1.5 m off the footprint, so setback lines were fitted to the footprint and are approximate. Estimated: bulkhead coping and vent above 70.4 m, bay widths, spandrel depth, balcony projection, rear and party-wall openings, roof equipment size, colors and occupied rooms. The ground storey was not visible in the references and is an unlettered estimate based on the bays above.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1105689, BIN 1035368",
+      "use": "Lot-wide outline, frontage alignment and replacement mask. Its 78 ft roof height was rejected as a construction-period value.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012797501",
+      "use": "Address, 2007 year, condominium class, 22 floors and lot size.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 45 m of -73.9790754, 40.7546785, all octree depths",
+      "use": "Heights above local class 2 ground: yard roof, base terrace, shoulder, front roof, mechanical court, duplex roof and bulkhead. Setback positions and floor pitch.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, inspected at level 20 around the site (exact capture day not stated). Confirms the standing tower, planted front terrace, front roof with a pale unit, long west bulkhead, sunken equipment court to its east, rear roof terrace with white parapets, and low neighbor to the west. Viewed only; no pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-east/number-5-5-east-44th-street/32122",
+      "use": "Building photograph: red accent column on the base, yellow column above, white panel bands, west shoulder with six stacked balconies, tan party wall and window divisions. Judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/midtown-east/5-east-44th-street/review/32122",
+      "use": "Building name, architect Alan Ritchie, off-white metal panels, red and yellow accent columns and narrow 28 ft width."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.6sqft.com/surround-yourself-with-greenery-on-the-terrace-of-this-colorful-2-4m-midtown-condo",
+      "use": "Seventh-floor south terrace spans the base setback; confirms planting and accent colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "use": "DOB job filings for BIN 1035368: 22 stories and 230 ft existing height, as a cross-check."
+    }
+  ]
+}

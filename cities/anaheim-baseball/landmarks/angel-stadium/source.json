@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "anaheim-baseball/angel-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the current stadium. Heights are NAVD88 from USGS returns. B23 raw tiles matched the register's SHA-256 hashes and agreed with the pack's grid to a 4 mm median; they cover x < -374 m and the 2018 returns in survey.npz cover the rest. Measured in local pack metres: field 44.8-45.2 m; lower deck 46.0 to 49.5 m; club deck 55.8 to 57.8 m; upper deck from 63.6 m, 71.8 m at the canopy edge and 77.5 m beneath it; canopy 82.7 m at the inner edge falling to 80.5 m over about 14 m; rim racks to 88.8 m; left-field tower 97.8 m at (-429,-186); right-field tower 96.5 m at (-337,-282); left-field board top 71.2 m; right-field board top 78.4 m along (-350,-252) to (-333,-311); entry wall about 68 m and entry roof 65.7 m; cap pavilions 18.8 m across, tops 62.3 m, at (-580,-405) and (-538,-446); ramp towers about 65 m; office about 59.6 m; center deck 53.3 m. The RF foul-pole return is at (-375,-340). Estimated: seat-row count, frame spacing, facade openings, window occupancy, ramp slopes, steel bracing, board bottom edges (from published areas), boulder shapes, office elevations, strut layout, plaza pattern and its curb, leaf-canopy plans, colors. Published 347/350 ft foul lines conflict with older 330 ft figures; 330 ft from the surveyed RF pole fits the surveyed LF corner and backstop, so home plate uses it. The infield uses regulation dimensions. The pack's 32 m drawn terrain rises up to about 3 m above the true field near right field and cannot be cut by an object. Turf and fences are therefore draped on it, and the front rows near right field are lifted by up to about 3 m; all roof, tower and upper-deck heights stay at survey elevation. The 2018 survey covers the east side, so later changes there are checked only against the 2025 photo. Trees outside the entry palms, vehicles, tents, signs, logos, lettering and artwork are omitted. Size note: the three stepped decks, canopy ring, lattice towers and curved entry take the close model to about 27.5 KB compressed, over the 17 KB guidance. Triangle counts are within guidance at both levels.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_CaliforniaGaps_B23 tiles 11SMT417739, 417740, 417741, 418739, 418740, 418741 and USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019 as gridded in the pack's survey.npz; local bounds x -600..-284, y -462..-171 m",
+      "use": "Position, plan and heights of the bowl tiers, canopy, light racks, towers, boards, outfield decks, rock garden, entry wall, cap pavilions, ramps and attached office",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USGS/USDA NAIP Plus orthoimagery exported for the site on 2026-12-24 (capture date not stated by the export). Compared at the same north-up orientation with a straight-down model preview. Checked: pale segmented canopy ring open to the outfield, four rim light racks, bullpens in left-center, rock garden and lawn in center, right-field board with open steel frame behind, two round stair drums, two white leaf-shaped gate canopies, curved entry wall, two red cap pavilions, attached office building, foul lines close to the compass axes. No pixels measured, traced or used as texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Angel_Stadium,_home_of_the_Los_Angeles_Angels.jpg",
+      "terms": "reference-only",
+      "use": "August 2025 aerial view from center field. Current state, three seating decks, green steel, tan walls, canopy, boards, light towers, rock garden, lawn, deck and bullpen arrangement. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Angelstadiumfront2021.jpg",
+      "terms": "reference-only",
+      "use": "Home plate entry: curved tan wall, green arc canopy with slanting bat-shaped struts, banner bays, two cap pavilions, palms and paved infield motif. Facts only. Lettering, logos and player artwork omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Angelstadiummarch2019.jpg",
+      "terms": "reference-only",
+      "use": "Interior from behind home plate: board positions, lamp-bank towers, fence, seating bands and colors. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Angelstadiumrockpile.jpg",
+      "terms": "reference-only",
+      "use": "Rock garden: sandstone boulders, falls, green planting and batter's-eye lawn. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Angel_Stadium",
+      "terms": "reference-only",
+      "use": "Identity and address (2000 Gene Autry Way), 1966 opening, current team use, lease to 2032, 60.5 ft backstop, board areas (5,488 and 9,500 sq ft) and published field distances. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.foxsports.com/articles/mlb/los-angeles-angels-extend-their-lease-at-anaheims-angel-stadium-through-2032",
+      "terms": "reference-only",
+      "use": "Current status: lease extended through 2032. Facts only."
+    }
+  ]
+}

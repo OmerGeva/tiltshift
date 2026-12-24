@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/1151-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "1151–1153 Broadway, one city building record joining two older fronts. The municipal footprint gives a 25.7 by 15.7 m plan. Federal lidar, compared after correcting its roughly 0.9 m southward offset from that footprint, gives front roofs that rise from 14.5 to 15.4 m on No. 1151 and from 13.7 to 14.8 m on No. 1153, and rear wings near 5.0, 8.4 and 7.0 m. The finished model is placed 0.91 m south and 0.28 m east of the footprint layer to meet the neighboring roof survey. The northern rear wing is thinly sampled, so its western end is estimated. Bay counts and materials follow the references. Floor lines, window sizes, parapet steps, shopfront profiles, rear windows, roof equipment positions, colors and night occupancy are estimated. The shopfronts may have changed since the undated street photograph, because permits for tenant signs and fit-outs were filed in 2025. Signs are blank or omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Overhead check, NYC Office of Technology and Innovation, 2024 orthoimagery (exact day not stated). Two pale front roofs split by a party wall, lower red-brown rear decks, a dark skylight on the north deck, white service racks, small fans, condensers and a dark duct by the party wall. No tracing, pixel measurement or texture use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf",
+      "use": "Landmarks designation report entries for 1151 and 1153 Broadway: 1849-51 house and 1924 brick front, single grouped bay and stepped parapet at 1151, three bays, brownstone sills and lintels and dentilled wood cornice at 1153."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2026/04/premier-equities-sells-1151-broadway/",
+      "use": "Current identity and April 2026 sale. Published street photograph checked for exposed brick, four-light window groups, dark and pale shopfronts, lamps and relative floor levels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/w9ak-ipjd.json?bin=1015655",
+      "use": "Department of Buildings filings through 2026 confirm the building is in use and describe roof mechanical and storefront work. No full demolition filing found."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 371204, BIN 1015655",
+      "use": "Outline, orientation, party-line vertex, replacement mask and 49.68 ft roof height. Neighboring BINs 1015657 and 1015648 checked for shared walls.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008280051",
+      "use": "Address, four floors, office and retail class, lot frontage and historic district.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, all returns within 30 m of -73.9892059, 40.7443222",
+      "use": "Stepped estimates of front roof slopes, lower rear wings, party-wall line and rooftop equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 302231 and DOITT 653237, neighboring roofs",
+      "use": "Shared-wall alignment, read from the compiled neighbors 1155 and 1149 Broadway in tile 3/0_1.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "san-francisco/215-fremont-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "215 Fremont Street, an L-shaped 1920s concrete office building with a 1999-2001 seismic retrofit and rooftop addition, wrapped around the separate 199 Fremont tower. Measured from DataSF and USGS lidar: outline, wall planes, 29.2 m terrace deck, 33.7 m main roof, 34.9 m parapet and 37.9 m penthouse above the map ground at the anchor (4.76 m NAVD88), window ledge heights for floors 2 to 7, the outward lean of five alley bays, the canopy with its opening, light well and main roof equipment. Checked by eye in photos: glass wall on Fremont, stucco window bays on Fremont, Howard and the alley, projecting slot bay, braces behind glass, canopy columns and hoods. Estimated: window widths and exact spacing, glass and stucco colors, brace layout, arcade, shopfronts, terrace furniture, small vents and all lighting. The Beale Street facade had no usable permitted photo, so its four-bay window grid is an estimate continuing the other stucco faces. Windows on walls hidden against 199 Fremont are omitted. Tenant signs and lettering are omitted. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000372, block/lot 3738012. Filtered row 371 (zero-based). Pack san-francisco/3/3_2/83",
+      "use": "Building identity, plan outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 60 m square plus 48 m margin centred on -122.3943496, 37.7891839",
+      "use": "Wall planes, roof and terrace levels, window ledge heights, lean of the alley bays, canopy, penthouse, light well and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 5863000, 7031000, 2865001",
+      "use": "Cross-check of the Fremont, Howard and Beale Street frontages and address ranges.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39510,37.78870,-122.39360,37.78960&bboxSR=4326&imageSR=3857&size=1400,1063&format=png&f=image",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, viewed 2026-12-24. The capture date was not returned by the service. Checked by eye only: L-shaped white roof around 199 Fremont, lawn and round shrubs on the Howard terrace, angled top floor wall, cooling court and penthouse, light well, Beale terrace, planted alley corner and five bay tops. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/215-fremont-street/",
+      "use": "Three exterior photos viewed for floor count, bay rhythm, materials, canopy, slot bay and leaning alley bays. 1928 construction date. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/12502",
+      "use": "Seven-story concrete building by Albert F. Roller, completed in 1927, L-shaped plan, three-story tower over the elevator core, two floors added in the seismic retrofit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?$where=block='3738'%20and%20lot='012'",
+      "use": "Building permits for 215 Fremont through November 2026 confirm an existing office of 8 stories with a level 7 mezzanine, stucco cladding and curtain wall."
+    }
+  ]
+}

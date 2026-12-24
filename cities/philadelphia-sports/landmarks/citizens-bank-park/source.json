@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "philadelphia-sports/citizens-bank-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Citizens Bank Park at One Citizens Bank Way, open since 2004 and in use. Original geometry in the frame of the local survey. Measured from USGS lidar flown for the 2015 Delaware Valley project, NAVD88 metres, x and y in metres from the anchor at local east 300, north 560: field -1.7, street deck about 5.2, club deck front about 12, upper deck front about 20 around the infield and 19.4 in right field, roof canopy 39.3 inner and 38.1 outer edge at x -112 to 83 and y -125 to 21, right side canopy 34 to 33.1 at x 67 to 110 and y -47 to 58, four infield lamp towers and one in right field topping out at 57.9, left field tower 72.9, scoreboard frame about 55.4 and 43 m long, foul poles 25.9 at (-66.6, 29.4) and (72.9, 6.2), right center frame 36.8, Pattison Avenue block parapet 24 with vaults to 29.5 and a 32 m center bay, east base 16.9 with vaults to 23.4, northeast block parapet 15.8. Survey poles stand 141.4 m apart against 142.0 m implied by the published 329 and 330 ft lines, and home plate is solved from those distances. Estimated: window and pier spacing, seat row count, aisles, seating rake hidden below decks and roof, wall heights, dugouts, bullpen interiors, stair and ramp floors, frame bracing, gate paving limits and every color. The survey predates the 2023 video board. The present board is drawn blank on the surveyed frame, 43 m wide against a published 46 m, with an estimated 27 m height. Anything changed after 2015 needs newer elevation data. The ivy backdrop is simplified. Statues, team marks, sign lettering, display content and the bell in the right center frame are left out. A ground cut follows the building line so the field can sit at its surveyed depth. The city pack has sparse surroundings and no generated building here to replace. Mesh is over the usual compressed size because the faceted bowl has no repeated sections, with three aisled decks, seven street vaults and six lattice lamp towers.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 overhead imagery, opened and compared by eye. Confirms the faceted bowl, pale metal roofs with dark central slots on the street blocks, ramp wings, board position, bullpens and gate canopies. Exact flight date not stated in the service. Nothing traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Citizens_Bank_Park",
+      "use": "Identity, address, current use since 2004, gates, published foul line distances of 329 and 330 ft, and the 2023 video board size of 152 by 86 ft.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_2021.jpg",
+      "use": "Navy seats, three tiers, maroon light towers, wall and infield layout, right center steel frame. Looked at only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizensbankparkside.jpg",
+      "use": "Red brick piers, tall ground openings, paired upper windows and pale stone bases on the street front. Looked at only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_scoreboard_at_Citizens_Bank_Park.jpg",
+      "use": "Present board arrangement, sign position above it and lamp tower behind its right end. Looked at only, all display content omitted.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_third_base_gate_at_Pattison_Avenue_and_11th_Street.jpeg",
+      "use": "Paired portal light towers, open stair balconies, gate canopy and exposed steel. Looked at only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017. Pack survey.npz rows 730-881, columns 585-734 (local east 146 to 444 m, north 436 to 740 m), plus 1,090,235 EPT returns within local east 140-460, north 380-700 m, all levels 0-11, noise class 7 dropped",
+      "use": "Position, plan outlines, deck lines, roof edges and heights, light towers, scoreboard frame, field level and street level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

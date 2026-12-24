@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "landover/northwest-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Northwest Stadium, home of the Washington Commanders, opened in 1997 and was renamed in 2024. Three seating tiers, stepped sideline rims, a white tubular crown on V struts, eight light frames, glazed concourses, corner blocks, two towers and a football field are original geometry fitted to a 2014 lidar survey with 2 m cells. Heights are relative to the field, about 7.1 m below the plaza. The front row line, wall below the canopies, gate openings, tube sizes, row and aisle counts, facade divisions and the video wall size are estimates. The video wall postdates or is not resolved in the survey. Later changes to seating and roofs were checked only by eye against 2023 to 2025 photos. The model was compared by eye in a straight-down view with the 2023 overhead photo. Detached tents, pavilions, the low northwest service canopy, the solar parking canopy and signs are omitted. Panels are blank. The close view exceeds the 17,000-byte guide because three curved tiers, a full-circuit truss and eight light frames rarely repeat. The distant view is slightly over 4,000 triangles to keep the same rims, crown struts and masts, which define the silhouette.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected: USDA NAIP m_3807602_sw_18_030_20230901, taken 2023-09-01, served by USGS. Checked the closed oval bowl, eight light frames, tubular crown, four corner blocks, two sideline towers, the southeast hall, the southwest canopy, dark-red rim walks, gold and dark club seats, and the single northwest video wall. A concert floor covered the grass on that date. Nothing was traced or measured from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Clark_Construction_-_FEDEX_Field_(Jack_Kent_Cooke_Stadium)_Looking_NW.jpg",
+      "terms": "reference-only",
+      "use": "2018 oblique aerial. Checked the V-strut crown, glazed drum, blank panel positions on the corner blocks and tier colours. Advertising was left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:P20251109JB-0620_President_Donald_Trump_attends_an_NFL_game_between_the_Washington_Commanders_and_Detroit_Lions.jpg",
+      "terms": "reference-only",
+      "use": "November 2025 aerial. Confirmed football use, the grass field, one video wall at the northwest end, ribbon boards and red rim walks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Atlanta_Falcons_at_Washington_Commanders_2024_21.jpg",
+      "terms": "reference-only",
+      "use": "December 2024 street-level night view. Confirmed the current name, leaning masts, louvred deck underside, glazed concourse and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://meetstadium.com/stadiums/northwest-stadium/",
+      "terms": "reference-only",
+      "use": "Opened in 1997, renamed Northwest Stadium in 2024 and still listed as the team's home in 2026."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015 · survey.npz rows 418-534, columns 418-552 · local bounds x -188..80, y -188..45 m · centre -76.86448421, 38.90767572",
+      "use": "Bowl axis 30 degrees clockwise from east by mirror symmetry. Field 59.5 m and plaza about 66.6 m elevation. Above the field: club front about 14 m, upper deck front about 31 m, end rim about 38 m, sideline rim about 45 to 47 m, crown top 46 m, corner roofs 29 to 30 m with the southwest one 35 to 36 m, southeast hall 22 m, southwest canopy 18 m, towers about 42 m, highest light-frame return 55.8 m. Tier and crown radii are four-quadrant medians every 10 degrees.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

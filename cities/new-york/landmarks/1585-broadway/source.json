@@ -3,14 +3,14 @@
   "id": "new-york/1585-broadway",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Survey roof planes locate the western tower and lower stepped Broadway frontage. The cyan sloping roof rises to the reported architectural height. The ground panels and window rhythm are schematic, without corporate artwork.",
+  "checked": "2026-12-24",
+  "description": "City survey roof planes set the podium, bowed plant bay, square shaft, corner notches at about 140 m, shoulders at 180 m, four separate glass roof slopes and the open roof well. Survey coordinates are shifted 0.6 m west and 0.7 m north onto the city footprint, and heights use a 15.6 m ground datum so the rim meets the published 208.8 m. Estimated by eye from photographs: floor and bay spacing, louver sizes, spandrel depth, colors, storefronts, screens, fins, terrace planting, condenser banks and cooling fans. The podium was being reclad when last photographed from above in 2024, and no permitted source for its finished design was found. The model therefore keeps the last documented arrangement (2015 to 2021) with blank screens, and no lettering or logos.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 540234, BIN 1076193, nyc-buildings-000.csv line 35516",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 201.17 m.",
+      "use": "Position, bearing, street-level outline, replacement centroid and alignment of the survey planes. Survey roof height 201.17 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 540234, 30 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 540234, DA12_3D_Buildings_Merged.gml, roof and ground surfaces",
+      "use": "Plan breaks and levels of the podium, bowed bay, notches, shoulders, four roof slopes and open well.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,13 +37,13 @@
       "kind": "reference",
       "url": "https://donnallyarchitects.com/project/1585-broadway/",
       "terms": "reference-only",
-      "use": "Architect description of the three-part structure and visual check of the blue roof."
+      "use": "Architect description of the base, shaft and cap, the ticker bands, corner signs and vertical blades."
     },
     {
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/1585_Broadway",
       "terms": "reference-only",
-      "use": "Check the stepped massing, dark glass and contrasting bands."
+      "use": "Setbacks, louvered plant floors, silver spandrels, notched mirrored corners, four backlit roof panels, sign count and sizes, ten fins, and the podium renovation status."
     },
     {
       "kind": "reference",
@@ -55,7 +55,37 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, inspected at zoom 20. Shows four pale green glass slopes around an open well with an X brace and eight fans, flat notched corners, a planted terrace on the bowed bay, condenser banks, and podium construction. Visual check only, not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Morgan_Stanley_Times_Square.jpg",
+      "terms": "reference-only",
+      "use": "Striped flanks, blue central bays, dark louver bands, bowed bay and screen arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_162.jpg",
+      "terms": "reference-only",
+      "use": "2021 view from 47th Street. Floor rhythm, pale plant-floor panels and corner louvers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_174.jpg",
+      "terms": "reference-only",
+      "use": "2021 view from Broadway. Corner notches and spandrel color."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_189.jpg",
+      "terms": "reference-only",
+      "use": "2021 Broadway base. Ten projecting fins, dark windows and wide screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Morgan_Stanley_Building_(WTM_by_official-ly_cool_113).jpg",
+      "terms": "reference-only",
+      "use": "2008 night view. Lit storefronts, dark base windows and curved corner sign."
     }
   ]
 }

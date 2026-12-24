@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "san-francisco/182-198-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "182-198 Second Street and 600 Howard Street, a five-storey 1909 loft building on the northwest corner. Original stylized reconstruction. The DataSF footprint and 2023 USGS laser returns set the wall planes (24.1 x 24.2 m), cornice top (23.75 m), roof slope (22.4-23.0 m), highest roof unit (25.35 m), rooftop unit positions, awning depth, flag position and fire escape landings. Pier widths, window sizes, storey divisions between the measured landings, cornice profile, shopfront divisions, roof unit types, colors and lit rooms are estimates judged by eye. The brick lot-side wall is drawn plain because no permitted view shows it square on. Restaurant awnings are kept as blank canvas. No lettering, logos or flag emblems are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "area_id 4949, sf16_bldgid 201006.0004949, parcel 3722019, filtered row 4948. Pack san-francisco/3/2_2/79",
+      "use": "Site, orientation, outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths 0-10, within 40 m of -122.398641, 37.7867817",
+      "use": "Wall planes, cornice and roof heights, rooftop equipment, awnings, flags and fire escape landings.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/5c8bcdc8-9079-4729-9007-202dc9791c4b",
+      "use": "National Register nomination, property 21: address, 1909 date, five stories, stucco, brick mid-block wall, 3-4-3 double-hung bays, dentilled cornice with consoles at piers. Property 19: vacant lot next door."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/nat1999000894.aspx",
+      "use": "Corner photograph viewed for facade rhythm, colors, awnings, fire escape, flags and downpipe. Viewed only, not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS/USDA NAIP. Capture date not returned by the service. Viewed for the pale flat roof, three raised skylights, units along the northwest and southwest edges, dark brick lot-side wall, taller abutting Howard Street neighbor and open lot to the northwest."
+    }
+  ]
+}

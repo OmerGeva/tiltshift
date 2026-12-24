@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "ucdavis/shields-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the open university library, its four joined wings (1940 north, 1960s east and south, 1990 west), courtyard and west forecourt. Measured from the 2 m USGS lidar grid: wing edges, 12.3 degree rotation, roof tiers, penthouses, courtyard, forecourt lamp towers and tree heights. Edge positions are good to about 1 m, roof medians to about 0.2 m. The grid uses the highest return per cell, so vegetation hides part of the northwest stair drum, the north edge and the west courtyard bow. Small plant and duct shapes are simplified. Heights are above local grade; the ground varies by about 0.5 m around the site and the model uses one base level. Estimated by eye from reference photos: bay counts, window sizes, floor lines, sunshades, portal arch, glass-block bay, colours, forecourt level and paving outline. No photo was found that clearly shows the present north, east or south fronts in full. Their upper window rhythm is an interpretation from one partial night view and a historic view. The sculpture in the forecourt, lettering and logos are deliberately left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_NoCAL_Wildfires_B5a_2018, survey.npz height array, local bounds x 5..155 m, y -95..30 m",
+      "use": "Footprint and heights about local point (80,-32), axes turned 12.3 degrees. Overall about 122 x 92.5 m. Main roof 15.9 m, parapets 16.4 m, entrance 16.6 m, penthouses 20.1 m, highest roof 20.4-20.6 m, south monitor 19.7 m, southeast penthouse 19.6 m, north plant 18.8-19.7 m, northeast wing 10.0 m, northwest block 12.3 m, courtyard about 53 x 27 m, bow 12.1 m deck and 13.3 m parapet. Six forecourt towers 5.1-5.4 m. Tree peaks 13.7-24.1 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_NoCAL_Wildfires_B5a_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check, USGS/USDA NAIP Plus orthoimage exported for bbox -121.75069,38.53856,-121.74771,38.54090. Exact capture date not established (service text dated 2025-03-12). Confirms the closed courtyard ring, two west plant rooms, projecting entrance, south monitor, southeast penthouse, north duct run, two rounded north stair drums, bowed courtyard lobby and pale roofs. A straight-down north-up preview agreed on all of these. The photo shows more small roof seams and pipework, simplified here. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/location/peter-j-shields-library/",
+      "terms": "reference-only",
+      "use": "Identity, address at 100 NW Quad, and current status as the main library with an outdoor courtyard. Closed only for winter break through January 3, 2027."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/about/history/",
+      "terms": "reference-only",
+      "use": "North wing completed 1940, south and east wings added in the 1960s, west wing at the end of the 1980s."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Shields_Library",
+      "terms": "reference-only",
+      "use": "Four storeys, location, construction phases and the present west entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UC_Davis_Shields_Library.jpg",
+      "terms": "reference-only",
+      "use": "West front by eye: concrete portal, shallow arch, bowed glass-block bay, teal frames, pale louvres, roundels and vine-covered lamps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/wp-content/uploads/2022/02/Shields-Library-exterior-with-plantings_880x660.jpg",
+      "terms": "reference-only",
+      "use": "West front bay rhythm, forecourt steps, planters and plaza trees."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/wp-content/uploads/2022/08/shields-accessibility-safety_16-9.jpg",
+      "terms": "reference-only",
+      "use": "1960s wing: recessed glazed ground floor between piers, overhanging concrete panels and hooded slot windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/wp-content/uploads/2022/02/Diamond.jpg",
+      "terms": "reference-only",
+      "use": "1940 wing: smooth concrete, tall reading-room sash, small lower windows and glazed drum. Historic view."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.ucdavis.edu/?p=12578",
+      "terms": "reference-only",
+      "use": "Construction phase diagram, used only to understand which wings belong to which period. Not traced or measured."
+    }
+  ]
+}

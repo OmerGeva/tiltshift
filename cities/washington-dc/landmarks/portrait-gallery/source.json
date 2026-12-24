@@ -3,8 +3,8 @@
   "id": "washington-dc/portrait-gallery",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The Patent Office around the undulating Kogod Courtyard roof. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "The Patent Office with its four Doric porticos, corner pavilions, copper roofs and undulating Kogod Courtyard canopy. Survey data sets the outer walls, pavilion and wing setbacks, portico projections and stair extents. The 2024 height statistics check the overall scale. Estimated by eye: storey, column and cornice heights, bay sizes, roof slopes, roof lights, plant, canopy extent and curvature, the G Street terrace height, step counts and the flagpole. Window counts come from photographs on F Street, G Street and the north part of Ninth Street. The east front and the south part of Ninth Street repeat them. Banners, lettering, sculpture, the west entrance steps and the Metro entrance canopy are left out. Colors and lighting are illustrative.",
   "sources": [
     {
       "kind": "data",
@@ -19,8 +19,8 @@
     {
       "kind": "data",
       "dataset": "dc-footprints",
-      "record": "OBJECTID 11342",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/1_1/3.",
+      "record": "OBJECTID 11342, with stair pedestals 34489 and 13211",
+      "use": "Outer walls, setbacks and portico projections, stair pedestals, and replacement of generated building washington-dc/3/1_1/3.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -30,16 +30,50 @@
       "kind": "data",
       "dataset": "dc-heights",
       "record": "OID_ORIG 11342",
-      "use": "Roof scale check. Median 22.80 m, maximum 29.97 m. Numeric attributes only.",
+      "use": "Check of the main cornice and highest roof. Median 22.80 m, maximum 29.97 m. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
       "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
     },
     {
+      "kind": "data",
+      "dataset": "dc-walks",
+      "record": "OBJECTID 13703, 14993, 14118 and 16835, class Stairs",
+      "use": "Plan extents of the Seventh Street, F Street and G Street steps and the edges of the landing and terrace beside them.",
+      "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo by the DC Office of the Chief Technology Officer, flown May 6 and 10, 2023. Projecting corner pavilions, recessed middle wings, hipped copper roofs, one long roof light on the west wing, two and a small center light on the south, louvred bays on the north, four round vents on the east, diagonal canopy grid and plant at its west edge. No monumental stair on F Street. Viewed only, with no tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Old_Patent_Office_Building",
-      "use": "Greek Revival wings, contrasting stone and glass canopy over the courtyard.",
+      "use": "Greek Revival style, the Parthenon as the model for the main portico, removal of the south stairs for street widening, and the glass courtyard canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Patent_Office,_Washington,_D.C._2011.jpg",
+      "use": "F Street front: eight columns, five doors, five-window pavilions, six windows on each sandstone wing, pale stone ground floor and pavilions, flagpole.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Patent_Office_Building_2023.jpg",
+      "use": "G and Ninth Street fronts: six-column west portico, eight-column north portico, eight windows north of the west portico, pilasters, triglyphs, granite basement, raised terrace and pale stone on both sides.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://lostnewengland.com/?p=22359",
+      "use": "F and Seventh Street corner in 2021: marble pavilion beside the sandstone wing and the six-column east portico. The F Street stair was removed in 1936.",
       "terms": "reference-only"
     }
   ]

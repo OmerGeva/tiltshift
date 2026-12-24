@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "illinois/foellinger-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1907 auditorium in its present form. Position, plan extents, roof and ground heights come from USGS lidar. Local metres are measured from -88.22718062, 40.10593335 with zero at surveyed ground there (224.45 m). Measured: circular hall about 18.1 m wall radius, main block 29.3 by 52.2 m, stair wings about 6.3 m deep, cornice top 13.05 m, parapet 16.35 m, dome profile, crown 26.1 m, finial 28.25 m, porch floor 1.25 m, entrance stair, cheek walls, lamp height and forecourt balustrade. Estimated by eye: column size and spacing, porch depth, window and door sizes, string courses, tile insets, ornament, rib count and lamp count. The rear and hall sides are partly documented, so their blind brick bays are a restrained estimate and no rear service door is shown. The balustrade gate is omitted because its position was not confirmed. Two nearby stone sculptures, signs and lettering are left out. A summer 2026 lighting upgrade is listed by the university and its final appearance was not confirmed. The auditorium has no visible outdoor playing surface or seating bowl. The pack has no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz height rows 494-522, columns 492-516 (local x -40 to 10, y -36 to 22 m), ground cells around row 127, column 126; EPT samples from the same survey, local x -65 to 35, y -60 to 50 m, 144,922 returns",
+      "use": "Dome centre -15.4, -7.4 m by radial fit; roof profile by 0.5 m rings; block x -30.05 to -0.75, y -33.2 to 19.0; wing envelopes; cornice, parapet, rooftop hatches, stairs, forecourt arc of 11.75 m radius and local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IL_8County_PlusChampaign_B1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIP Plus overhead view, opened for -88.22825,40.1050 to -88.2262,40.1066. The service response did not give a capture date. Shows a round grey-green dome with concentric steps between dark flat roofs, pale rounded wings on both sides of the north block, three light rooftop hatches to the south, and a semicircular north forecourt. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Foellinger_Auditorium_University_of_Illinois_at_Urbana-Champaign_closer.jpg",
+      "terms": "reference-only",
+      "use": "North front, 2013: six Ionic columns grouped 1-2-2-1, three arched entrances, end pavilions, tile frieze, green parapet and ribbed dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Foellinger_Auditorium_-_UIUC_-_DSC09127.JPG",
+      "terms": "reference-only",
+      "use": "Oblique north front: porch recess, lamp standards, steps and stone balustrade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Foellinger_Auditorium_-_UIUC_-_DSC09129.JPG",
+      "terms": "reference-only",
+      "use": "Bowed side wing: three upper windows, stone panels and a small gabled entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Fountain_of_Creation,_UIUC_-_DSC09130.JPG",
+      "terms": "reference-only",
+      "use": "Brick pilasters, recessed panels and stone footing behind the sculpture. The sculpture is not modelled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Foellinger_Auditorium",
+      "terms": "reference-only",
+      "use": "Identity, 1907 date, address, 120 ft circular plan, copper dome, pineapple finial and 1983-85 backstage addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://registrar.illinois.edu/foellinger-history/",
+      "terms": "reference-only",
+      "use": "Use as an auditorium, 1980s copper dome, finial, backstage addition and north forecourt."
+    },
+    {
+      "kind": "reference",
+      "url": "https://docs.fs.illinois.edu/wp-content/uploads/2026/06/Summer-Construction-Map__2026.pdf",
+      "terms": "reference-only",
+      "use": "Current status: the summer 2026 project map lists a comprehensive lighting upgrade for this building."
+    }
+  ]
+}

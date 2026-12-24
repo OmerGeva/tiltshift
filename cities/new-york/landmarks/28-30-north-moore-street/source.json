@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/28-30-north-moore-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the seven-storey 1885 store and loft by Richard Berger, the eastern half of a unified facade shared with 32 North Moore Street. NYC footprint sets the 11.4 by 25.4 m plan and bearing. 2017 lidar sets the 27.3 m roof, 28.1 m parapet, 29.9 and 32.7 m bulkheads, roof partitions, condenser yard and 3 m deep street canopy. Facade photos predate the residential conversion and were used for bay count and character only. Exact bay and storey spacing, storefront joinery, platform and railing, fire escape, rear windows, roof furniture and planting, colors and occupied rooms are estimates. The canopy is retained because it appears in the 2017 survey. The 2024 overhead photo was used only to recognize the roof layout. No dimensions were taken from photos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 483754, BIN 1002145",
+      "use": "Position, 11.4 by 25.4 m plan, street bearing and 88.7 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001890028",
+      "use": "Address, 1885 construction, seven floors and residential use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_980200.copc.laz, 30 m each side of E 583816.93 N 4508111.19 (EPSG:6347)",
+      "use": "2017 NYC lidar. Roof, parapet, bulkhead, condenser and street canopy heights and extents relative to 4.2 m local grade. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophoto, exact flight date not checked. Inspected level 20 tiles covering the site: paved L-shaped terrace, dark bulkhead with raised center, two columns of condensers on the west, terrace partition, street-side furniture, separate roof of No. 32 and open gap over the one-storey building at No. 26."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf#page=323",
+      "terms": "reference-only",
+      "use": "NYC Landmarks Preservation Commission, Tribeca West report, p. 317 and plate P110. Architect, date, paired facade, two-bay pavilion, orange brick, arcades, sandstone imposts, tie-rod plates, cast-iron base, loading platform and windowless east wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyclandmarks.lunaimaging.com/MediaManager/srvr?mediafile=/Size4/NYClandmarks~2~2/1496/LP1713_991_26-30NorthMooreSt.jpg",
+      "terms": "reference-only",
+      "use": "LPC designation photo. Five bays, six upper floors, arch shapes, fire escape and stepped arcaded parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyclandmarks.lunaimaging.com/MediaManager/srvr?mediafile=/Size4/NYClandmarks~2~2/1496/LP1713_992_26-30NorthMooreSt.jpg",
+      "terms": "reference-only",
+      "use": "LPC designation photo. Oblique relief, street canopy and continuity with No. 32."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tribecacitizen.com/2012/09/28/nosy-neighbor-is-28-n-moore-going-residential/",
+      "terms": "reference-only",
+      "use": "2012 street photo of gray cast-iron columns, paneled piers, corrugated canopy and platform before conversion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tribecacitizen.com/2014/02/24/seen-heard-creperie-correction/",
+      "terms": "reference-only",
+      "use": "Posted conversion proposal. General arrangement of three and two storefront openings, platform guardrail and rooftop addition. Not copied or measured."
+    }
+  ]
+}

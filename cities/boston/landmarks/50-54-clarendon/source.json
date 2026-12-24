@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/50-54-clarendon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the three attached brick houses at 50, 52 and 54 Clarendon Street, which the city survey stores as one record named 52 Clarendon St. Measured: 11.45 by 16.85 m outline, placement and rotation from the city model; roof ridge 10.45 m, front cornice 8.0 m, dormer tops 9.75 m, six chimneys up to 12.15 m and the deck rail at 11.64 m above the Clarendon Street sidewalk from 2021 USGS lidar. The survey height of 11.86 m counts from a rear yard about 1.6 m below the street. The map terrain is nearly level here, so the lower yard and garden level are not shown. Estimated: window and door positions, stoops, door hoods, the shape of the second-floor bay below its measured roof, side and rear openings, dormer widths, chimney pots, deck furniture, colors and occupied rooms. No usable public photograph of the street front was found. The assessor lists a mansard only for number 54, while lidar shows the same sloped front on all three houses.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-B41SS-Z2C45-YJFZ6",
+      "use": "Rectangular outline of 11.45 by 16.85 m, placement, rotation, replacement extent, and a flat LOD 1.5 top 11.86 m above the lower rear yard. Sheet BOS_H_5, June 2026.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT returns within 25 m of longitude -71.07308, latitude 42.34596, octree depth 12",
+      "use": "Street grade, roof slope, front mansard profile, cornice height, six chimney positions and tops, roof deck, dormer tops and the bay of number 52.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 235177_899585, 235175_899590, 235179_899579. SOURCE City of Boston",
+      "use": "Confirm three separate structures in the survey block, party lines, and the front projections at numbers 52 and 54.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2025. Freestanding three-house block, continuous gray roof, dormers on the Clarendon side only, chimneys on the end and party walls, white-railed deck on number 50, paired condensers. Low neighbor to the south is separate. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Same roof layout, deck and neighbors as 2025. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Current addresses, three residential floors per house, brick or stone exterior, three units at each house, and mansard listing for number 54."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Current address points for 50, 52 and 54 Clarendon Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://elliman.com/listing/14462561",
+      "terms": "reference-only",
+      "use": "Classic brick row house with three stories, three units and a bay window in the second-floor living room of number 52."
+    }
+  ]
+}

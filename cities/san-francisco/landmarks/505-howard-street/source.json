@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "san-francisco/505-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "505 Howard Street (Foundry Square III), a ten-story office building completed in 2014 at First and Howard. Measured from public USGS laser returns: the L-shaped plan, terrace near 30.9 m, floor lines near 4.27 m apart, facade piers and window grid on all four sides, fin spacing, glass screen lines near 32.8 m, the folded roof between about 43 and 48.7 m, its raised centre and the open roof well. The DataSF footprint fixes the site and mask. Estimated: wall depths, arcade columns and lobby glazing, screen brackets, mullions between surveyed lines, west-side detail hidden by the neighbor, planting layout, plaza trees set from the surveyed canopy, benches, fan details, colors and night lighting. The pale color of the Howard and First Street frames is inferred from the visible west side. Signs, sculpture and the interior living wall are omitted. Overhead check: the USDA NAIP frame of 18 May 2022 shows the same notched corner, folded gray roof with one square well, and planted lower roof. Photos were used only for visual understanding.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000614, filtered row 613. Pack san-francisco/3/3_2/65",
+      "use": "Building identity, site outline, orientation check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 75 m of -122.3961175, 37.7879721",
+      "use": "Facade grid, floor lines, terrace, folded roof planes, roof well and heights above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 107000, First Street from Howard to Tehama",
+      "use": "Corner and cross-street check for the site.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo check. USDA NAIP frame m_3712213_se_10_060_20220518, 0.6 m, captured 2022-05-18, served by USGS. Notched plaza corner at Howard and First, offset folded roof planes, one roof well with fans, planted terrace on First Street, lower buildings to the southwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Foundry_Square",
+      "use": "Address, building name, ten-story count, 2014 completion and the four-corner plaza arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.webcor.com/projects/foundry-square-iii",
+      "use": "Ten levels above grade, 14-foot floor height, concrete structure, and public photos of the roof terrace, glass corner and round columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://studios.com/foundry-square.html",
+      "use": "Architect's public photos. Roof color and folds, twin fans, solid west bay, west window grid, terrace lawn and lavender, white facade grid."
+    }
+  ]
+}

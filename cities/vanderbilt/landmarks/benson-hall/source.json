@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "vanderbilt/benson-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Benson Hall is Science Hall (1880) joined to Old Central (about 1859) in 1983. Both parts are modeled. MEASURED from USGS lidar: position, 25 degree rotation, plan outline at the eaves, setbacks, roof edges and heights, tower, dormer positions, chimneys, monitor, link, front stair and porch deck area. ESTIMATED: walls sit about 0.4 to 0.9 m inside the surveyed eaves. Window, door, trim, bracket, baluster and porch post sizes are drawn by eye from facts in reference photos. The 0.7 m finial above the 32.0 m lantern cap is not in the survey. Window layouts on the north, south and rear sides are partly hidden by trees in photos and are interpreted. The north-west corner of Old Central is under a tree in the survey. Heights use local z=0 at 167.73 m, the ground at the tower front. The map terrain at the anchor is about 0.18 m lower, so absolute tops sit that much low. Old Central stands on ground about 2 m higher. The city pack has no generated buildings, so replace is empty. No plaques, lettering or artwork are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TN_DavidsonCo_1_2022 EPT, all returns in local x 205..312, y 190..285 m of the vanderbilt frame (38 nodes, 647110 points, classes 1, 2 and 6 used), with tiles/vanderbilt/survey.npz height rows 607..638, columns 626..652 and the ground grid",
+      "use": "Local bounds x 230..279, y 214..249 m. Axes turned 25 degrees. Front block about 13.9 x 26.9 m and rear wing about 16.3 x 12.5 m at the eaves. Eaves 14.7 m, roof deck 17.9 to 18.2 m, low shrubs beside the front stair, dormers to 17.7 m, tower cornice 22.2 m and about 6 m square, tower gables and pinnacles 25.8 m, lantern cap 32.0 m, rear chimney 23.6 m. Old Central eaves 11.6 to 11.7 m, ridges 13.2 to 13.4 m, chimneys 15.3 m on ground at 2.0 m. Front landing 3.1 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TN_DavidsonCo_1_2022/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP scene m_3608650_se_16_060_20211203, taken December 3, 2021. Compared by eye with a straight-down preview: T-shaped flat pale roof, monitor, tower position on the east front, rear chimney, separate cross-gabled lighter roof on Old Central and its corner porch. No measurements were taken from it. Tree shadow hides part of the east front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://storymaps.arcgis.com/stories/d0457660f7c343cb996c8eeb0fb75407",
+      "terms": "reference-only",
+      "use": "Identity, dates 1880 and about 1859, joining in 1983 and present use by English and History. Its front photo shows two pavilions, three lower and four upper windows each, arched door, tower stages, spire and stone basement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://storymaps.arcgis.com/stories/e46d35bf3d144b189b93f42547f466fc",
+      "terms": "reference-only",
+      "use": "Old Central photo shows a two-storey corner porch with arches and balusters, low roofs, arched windows, and the clipped west gable and tall chimney of Science Hall. States that both structures still stand."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vanderbilt.edu/facilities/pdc/past-projects/benson-hall/",
+      "terms": "reference-only",
+      "use": "2007 to 2008 renovation, departments in the building, brick and stone colors, bracketed cornice and dormer form."
+    },
+    {
+      "kind": "reference",
+      "url": "https://vanderbilthustler.com/2024/09/22/photos-of-the-week-falling-for-campus/",
+      "terms": "reference-only",
+      "use": "Building standing and unchanged in a photo dated September 7, 2024."
+    },
+    {
+      "kind": "reference",
+      "url": "https://exhibitions.library.vanderbilt.edu/strengthening-ties/item/old-science-and-old-central-2/",
+      "terms": "reference-only",
+      "use": "1890s photo. Arched side windows and stone basement continue around the ends."
+    }
+  ]
+}

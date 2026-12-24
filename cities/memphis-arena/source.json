@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "memphis-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_TN_ShelbyCo_2017_LAS_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TN_ShelbyCo_2017_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "8e0230366d89315aa51f43cd8532b094fd084e1916aa0397ebd96f33e770be2e",
+    "survey.npz": "46c42ba921581e17f3e95dd3977fbcd9125d2d8f37eafaa3559cb071b16a9c10"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 47157",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_47157_roads.zip": "f64cecba23951b5087e5f8fed2428fca852ce96493285a4b937a02ab3224cda6"
+   }
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/the-giovanni",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Giovanni at 81 Fleet Place. Measured: podium outline from the city footprint; roof and setback levels, balcony stacks, roof rooms, plant screen and cooling tower from 2017 lidar. Main west roof is 48.2 m, east roof 42 m, south step 35.9 m and cooling tower 58.3 m above local grade. Estimated by eye: bay widths, window sizes, facade colours, glass corner widths, shopfront spacing, roof terrace dividers, garden planting and pavilion height. The Fleet Place canopy position is an estimate. Lit rooms are an illustrative deterministic pattern. The 2024 city orthophoto was inspected for roof layout only and was not traced or measured. Signs are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1263549, BIN 3420464",
+      "use": "Podium outline, orientation, placement, 156 ft roof height, 29 ft grade and 2015 construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020610110",
+      "use": "Identity check: 81 Fleet Place, 15 floors, 205 homes, built 2015.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987190.copc.laz, returns within 45 m of BIN 3420464 (NAD83(2011) UTM 18N, NAVD88)",
+      "use": "Roof, parapet, setback, balcony, bulkhead, plant screen, cooling tower and raised garden levels and their extents, relative to nearby class 2 ground at about 9.2 m. Flown May 2017 after completion. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 3420464, two records with status New",
+      "use": "Checked for rooftop equipment. Positions lie off the visible tower, so the lidar position was used instead.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo (NYC_Orthos_2024). Observed two roof wings with private terraces and pale stair rooms, an open plant enclosure with a round cooling tower and green unit, a planted garden deck with a glazed pavilion, and a raised terrace at the southeast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "DOB job 320375116: new building, 15 stories, 156 ft, 205 homes, architect of record William Stein FAIA."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/development/checking-in-at-catsimatidis-fleet-place-build/",
+      "terms": "reference-only",
+      "use": "September 2014 construction photo: tan orange brick, alternating wide and narrow windows, grilles, and a blue glass corner with pale teal spandrels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/the-giovanni-81-fleet-place/57671",
+      "terms": "reference-only",
+      "use": "Exterior rendering and review: glass corner above a dark brick retail base, entrance marquee, and a glazed top at the south end of Fleet Place."
+    }
+  ]
+}

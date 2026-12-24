@@ -3,14 +3,14 @@
   "id": "new-york/brooklyn-point",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original interpretation of the glass tower and its folded double-height frames. The NYC roof measurement constrains the high corner. Window rhythm, the crown profile and pool proportions are estimated.",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the folded white frames, split crown and roof terrace. The podium outline and placement follow the NYC footprint. Its 745 ft roof record is assigned to the lift bulkhead, and the parapet peaks at the 720 ft reported by the architect. The 27 double-height tiers were counted by eye. Tier height follows from that count, the reported peak and an estimated 29.4 m podium deck. The tower plan is the footprint with an assumed 4 m setback, 2 m on the west so the parapet clears the surveyed cooling plant, and 2 m corner cuts. Estimated: one tier of recessed glazing, a crown of one and a half tiers with its low corners one tier down, bay and window widths, podium levels, canopy position, colours, and round-figure sizes and spacing for the other roof features, placed in their observed order. The south and west faces repeat the rhythm seen on the east and north.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "BIN 3396962",
-      "use": "Building footprint, roof record and placement.",
+      "use": "Podium outline, placement and the 745 ft roof height, read as the top of the bulkhead.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 3001497502",
-      "use": "Brooklyn lot identity check. Address, reported floor count or construction year where available.",
+      "use": "Lot identity, 138 Willoughby Street address and residential floor area as a plausibility check on the slimmer tower plan.",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,19 +28,46 @@
       "kind": "reference",
       "url": "https://www.kpf.com/project/brooklyn-point",
       "terms": "reference-only",
-      "use": "Folded surfaces, double-height panels, corner reveals, lobby and roof pool."
+      "use": "Reported 720 ft height, folded sheets, double-height frames, northeast and southwest reveals, retail podium, entrance canopy and landscaped terrace."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "Check the tower's orientation at the north end of the complex."
+      "use": "Top-down city orthophoto, 2024 series, exact flight date not stated. Checked by eye: twin cooling fans to the west, square bulkhead beside them, pool to the northeast with a timber deck to its south, broad white parapet, and a terrace around the tower above the podium. Neighbouring lawn roof to the south."
     },
     {
       "kind": "reference",
       "url": "https://www.architecturaldigest.com/story/7-luxurious-homes-for-sale-with-breathtaking-infinity-pools",
       "terms": "reference-only",
       "use": "Check the recessed roof terrace and pool orientation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "Second top-down city orthophoto, 2022 series, exact flight date not stated. Confirms the same roof layout and podium terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://e1.nmcdn.io/assets/kpf2024/wp-content/uploads/2018/07/2471_N309_placeholder_header-2160x1215.webp",
+      "terms": "reference-only",
+      "use": "Aerial photo from the east. Tier count, alternating wide and narrow windows, crown high at the southeast and low at the northeast, bulkhead above the parapet, podium grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thumbs.6sqft.com/wp-content/uploads/2021/05/17112558/Brooklyn-Point-infinity-pool-3-Credit-Evan-Joseph.jpg",
+      "terms": "reference-only",
+      "use": "Pool at the open northeast notch, timber deck with loungers, dark canopy and white parapets rising to either side."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 3396962, globalid a26cce68-df96-49b8-81d4-72a026df6f09",
+      "use": "Outline and position of the rooftop cooling plant.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     }
   ]
 }

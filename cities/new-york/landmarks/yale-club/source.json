@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/yale-club",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1915 Yale Club at 50 Vanderbilt Avenue. The outline, bearing, base elevation and 95.22 m main roof come from the city footprint. Public lidar gives the cornice (about 86 m), dining-room roof (89 to 92 m), plant blocks (95 to 97 m), cooling tower (101 m), rear court and 33 m wing. Their plan extents are approximate. The landmark report states 80 ft for the lower cornice. Bay and floor counts come from public photographs. Storey heights between those levels, window sizes, cornice projection, column profiles, the 11 m rear yard, court openings, colours and occupied rooms are estimates. The university emblem, motto, flags and shop lettering are omitted. The proposed 2026 terrace enclosure is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035374, DOITT 395453",
+      "use": "Site outline, bearing, 59 ft ground elevation and 95.22 m roof height. Neighbouring outlines for the replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012790028",
+      "use": "Address (50 VANDERBILT AVENUE), 22 floors and lot identity.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to full depth within 45 m of the site, relative to 17.98 m ground",
+      "use": "Levels of the cornice, terrace, dining room, plant blocks, cooling tower, rear court and low wing, and the approximate extent of each.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthoimagery, exact capture day not stated. Inspected at zoom 20. L-shaped upper roof around a northwest light court, sloping beige dining-room roof along Vanderbilt, bare white terrace frame on 44th Street, a two-fan cooling tower and a green copper eave on the two street sides only. The taller 52 Vanderbilt building adjoins to the north. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2579.pdf",
+      "terms": "reference-only",
+      "use": "Landmark report LP-2579. Limestone base, tan brick shaft, terra-cotta top and copper cornice, 80 ft lower cornice, seven Vanderbilt bays, floor arrangement and 2016 facade photographs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20260602/50-Vanderbilt-Avenue.pdf",
+      "terms": "reference-only",
+      "use": "Public hearing slides. Six 44th Street bays, thirteen regular bedroom rows, balcony positions, and 2019 and 2026 photographs of the roof terrace and plant. Counts and visual checks only. The drawings were not traced or measured."
+    }
+  ]
+}

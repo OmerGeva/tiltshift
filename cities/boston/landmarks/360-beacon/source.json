@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "boston/360-beacon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the southeast building of the four at 360-388 Beacon Street, now cooperative apartments. Measured from the Boston survey: position, 19.42 degree rotation, 18.4 by 17.0 m outline, rear notch, two street bays, and heights of the cornice (13.5 m), parapet (14.4 m) and penthouse (17.8 m). Bay centers and widths are regularized by up to 0.3 m. Estimated by eye: floor and window heights, trim depths, balconies, colors, small roof fittings, fence and path. The north side and rear notch windows are inferred, as no public view was found. The room light pattern is invented. The east side is the shared line with 354 Beacon and is left blank. The 370, 380 and 388 Beacon buildings and 354 Beacon keep their survey geometry. The roof was checked against the MassGIS spring 2025 overhead photo, for reference only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-TYTKJ-XWAE5-B5U71 (360 BEACON ST, sheet BOS_G_4)",
+      "use": "Outline, notched northeast corner, two street bays, and roof levels at 13.5, 14.4 and 17.8 m above local ground.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/360-388-beacon-2/",
+      "terms": "reference-only",
+      "use": "Identity, address, 1926-27 date, architect Ralph Harrington Doane, four separate three-unit buildings. 2014 photos viewed for bay and floor counts, brick and limestone trim, balconies, door, fence and penthouse. No image or text copied."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, flown March 18 to April 23, 2025. Pale flat roof with a low rim, one central square penthouse, small vents to its west and south, notched northeast corner, clear courts to the north and west, and 354 Beacon touching on the east. Not traced or measured. The service states reference use for maps. The MassGIS metadata page refused automated access, so its full terms were not opened."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Current address check. The city lists 360 Beacon St on parcel 0503490000, matching the survey record."
+    }
+  ]
+}

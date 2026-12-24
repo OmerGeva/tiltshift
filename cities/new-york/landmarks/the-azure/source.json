@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/the-azure",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Azure, also let as Canvas Albee Square, 430 (436) Albee Square. Measured: podium outline, bearing and 310 ft roof from the footprint record; tower plan, floor spacing, 9.9 m podium, 6 m rear wing and 105.5 m bulkhead top from 2017 lidar. Estimated by eye: window lines, glass bay widths and their floor steps, storefront and portal positions, guards, planting, rooftop furniture and equipment. The west facade steps are less certain than the east. Room lights are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1282921, BIN 3425729",
+      "use": "Site, bearing, 35.2 by 31.3 m podium outline and 310 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001467501",
+      "use": "Address 430 Albee Square, 28 floors, 150 units and 2016 year check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987190.copc.laz, returns within 40 m of the site",
+      "use": "Tower plan within the podium, slab spacing, podium, rear wing, roof and bulkhead heights.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, captured April 14 to May 2, 2018, zoom 20. Tower set back from the street, gravelled rear strip, two plant yards beside a rear terrace, open steel plant frame on the bulkhead, timber north terrace with overhead frame, angled south lounge and slanted street-side planting. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo, exact date not given. Same roof arrangement; One Willoughby Square now stands close to the north wall and the store roof abuts to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/development/brooklyn-development-oda-architects-436-albee-square-downtown-brooklyn/",
+      "terms": "reference-only",
+      "use": "ODA design, blank concrete end walls, projecting slabs, flush glass bays, ribbed entrance portal and canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/the-new-skyline/odas-downtown-brooklyn-high-rise-436-albee-square-tops-off-gets-glassed/5022",
+      "terms": "reference-only",
+      "use": "310 ft top-out, operable windows in the glass bays and glazed two-storey base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/the-azure-436-albee-square/69152",
+      "terms": "reference-only",
+      "use": "Building name, completed blue glass and stepped balcony pattern on both long faces, metal guards."
+    }
+  ]
+}

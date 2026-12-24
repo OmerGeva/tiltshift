@@ -3,14 +3,23 @@
   "id": "new-york/55-willoughby",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The lot address in PLUTO is 47 Willoughby. The published project height of 469 feet includes the crown above the 135 m survey roof. Pier spacing and crown profile are estimates.",
+  "checked": "2026-12-24",
+  "description": "Lot width, bearing, position and the 135.03 m roof come from the city footprint. PLUTO gives the 100 ft lot and building depth used for the podium, and lists the lot as 47 Willoughby. The 469 ft overall height and 18 ft eastern overhang are published by the structural engineer. The storey stack (2 podium, 11 shaft, 1 transfer, 27 upper, crown and penthouse) was counted in photographs and agrees with the published 43 stories and 14th-floor transfer beams. Estimates: equal 3.046 m storeys, tower depth of 16.1 m and its setbacks, bay and pilaster widths, facet depth, podium and terrace heights, bulkhead plan and roof furniture. The rear facade is assumed to repeat the street facade, since no photograph of it was found. The public 2024 overhead photo shows the site under construction, so it confirms the lot, neighbors and low deck but not the finished roof, which follows an oblique photo and published renderings. Murals and signs are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1305056, BIN 3430308, nyc-buildings-009.csv line 29396",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 135.03 m.",
+      "use": "Position, bearing, lot width, front line and replacement centroid. Survey roof height 135.03 m.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3000338, live dataset queried 2026-12-24",
+      "use": "Eastern neighbor's west wall and 79.87 ft roof, to confirm the overhang clears it.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +28,7 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 3001470044",
-      "use": "Check the building identity against the lot address (47 WILLOUGHBY STREET).",
+      "use": "Lot and building depth of 100 ft, frontage, and building identity against the lot address (47 WILLOUGHBY STREET).",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -34,13 +43,43 @@
       "kind": "reference",
       "url": "https://www.desimone.com/projects/55-willoughby-street",
       "terms": "reference-only",
-      "use": "Project address, 43 stories, overall height and apartment count."
+      "use": "43 stories, 469 ft overall height, 18 ft eastern cantilever and one-story transfer beams at floor 14. Oblique photos: 10 upper bays, 6 lower dark bays, pale four-window shaft, folded transfer band, pale crown, solid east wall with three rows of narrow openings, and bulkhead position."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 NYC OTI overhead photo, inspected at level 20. Shows a low construction deck with a central core opening on the lot, the narrow corner building to the west and the broad flat-roofed neighbor to the east. The finished roof is not yet visible."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "2022 NYC OTI overhead photo of the earlier low buildings, used to confirm the lot's neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.6sqft.com/43-story-downtown-brooklyn-rental-opens-lottery-for-89-apartments-from-3543-month/",
+      "terms": "reference-only",
+      "use": "Published renderings and text: podium screen with nine openings, planted deck, terrace, beveled panels, crown and roof terrace with pergola."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architectureoutfit.com/project/55-willoughby/",
+      "terms": "reference-only",
+      "use": "Search summary only, page not accessible: dark faceted aluminum panels alternating direction by floor, pale beveled panels on the base and cantilever."
+    },
+    {
+      "kind": "reference",
+      "url": "https://valexenterprises.com/55-willoughby/",
+      "terms": "reference-only",
+      "use": "Completed facade colors, six-bay terrace block, 43 stories and 295 units."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/house-55-55-willoughby-street/186411",
+      "terms": "reference-only",
+      "use": "Published renderings of the pale west end wall and the roof bulkhead."
     }
   ]
 }

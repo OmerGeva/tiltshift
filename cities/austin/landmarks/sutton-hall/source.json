@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "austin/sutton-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Sutton Hall, 305 Inner Campus Drive, completed in 1918. Roof plan and position follow the municipal outline. Eave, ridge, north monitor and vent heights are measured from the USGS returns. The returns sit about 1 m west and 2 m south of the municipal outline, so the model keeps the municipal position used by the surrounding map. Wall setback under the eaves, storey heights, bay spacing, window sizes, rafters, terracotta relief, colors, drainpipes and lit rooms are estimates. The west end repeats the east end, and the north entrances are simplified. Lettering is omitted and the south shield and frieze are plain original shapes. A straight-down USGS NAIP photo from June 2022 was inspected. The sharper Texas StratMap 2019 and 2021 services returned only a no-data pattern here.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 719571 (3/0_3/0)",
+      "use": "Site, 62.5 by 24.5 m roof outline, orientation and comparison with the 22.86 m maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 40564 · 305 INNER CAMPUS DR",
+      "use": "Address point inside the outline, confirming the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7408073, 30.2849697",
+      "use": "Grade, eave near 14.9 m, ridge near 20.4 m, vents near 22.3 m, hip slopes, and the raised monitor on the north slope.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USGS and USDA NAIP, tile m_3009743_sw_14_060_20220608, captured 2022-06-08. Red hipped roof, long dark glazed monitor on the north slope only, two pale vents along the ridge, street to the north, lawn and trees to the south, and clear gaps to neighboring halls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Sutton_Hall_(University_of_Texas_at_Austin)",
+      "terms": "reference-only",
+      "use": "Name, address and architect."
+    },
+    {
+      "kind": "reference",
+      "url": "https://soa.utexas.edu/news/sutton-hall-100",
+      "terms": "reference-only",
+      "use": "1918 completion, current use, limestone first floor with brick and terracotta above, tile roof, bracketed colored eaves, original south entrance and 1982 north entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cassgilbertsociety.org/works/utexas-austin-education-bldg/",
+      "terms": "reference-only",
+      "use": "Shallow hipped clay tile roof, lanterns and vaulted south arcade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutton_Hall_UT.JPG",
+      "terms": "reference-only",
+      "use": "Northeast corner. Five bays on the end, framed central bay, balconies, frieze and eaves."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutton_Hall_(University_of_Texas_at_Austin)_-_DSC08578.jpg",
+      "terms": "reference-only",
+      "use": "Southeast corner. End pavilion with one framed bay, blank brick and stepped joint."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutton_Hall_close.JPG",
+      "terms": "reference-only",
+      "use": "South front. Open arches, paired lanterns, benches, blue lattice panels and drainpipes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutton_Hall_from_HRC.JPG",
+      "terms": "reference-only",
+      "use": "Count of the south bays, four on each side of three open arches."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SuttonHallUTAustinTX.JPG",
+      "terms": "reference-only",
+      "use": "Five-bay end, central double doors and sill levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutton_Hall_-_University_of_Texas_at_Austin.jpg",
+      "terms": "reference-only",
+      "use": "Blue-green paneled doors, fan light, stone courses and window divisions."
+    }
+  ]
+}

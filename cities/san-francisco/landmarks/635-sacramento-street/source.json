@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/635-sacramento-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "635 Sacramento Street, the eight-storey rear building of the 550 California Street property (assessor year 1960). DataSF footprint gives outline, 9.5 degree rotation and mask. Heights measured from USGS laser returns above a mean street level of 8.7 m NAVD88: roof 33.5 m, parapet 34.5 m, lift core 38.2 m, stair head 36.9 m, bridge tops 20.8 and 33.0 m. Laser returns also give the 4 m storey spacing, window sill levels, bay spacing, the two bridge groups and the low passage. Estimated: bridge undersides, window head height, mullion counts, street storey openings, entrance screen, small rooftop equipment, colours and lighting. Facade character comes from a brochure illustration, as no permitted street photograph of this building was found. The garage entrance position is unconfirmed and omitted. Original stylized geometry without lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002923 (filtered row 2922, zero-based), block and lot 0240020",
+      "use": "Outline, placement, rotation and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT to depth 10, 59 m half-width around -122.4037233, 37.7935142",
+      "use": "Ground, roof, parapet, rooftop volumes, link bridges, low passage, window sill levels and bay spacing",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured 2022-05-18, 0.6 m. Observed a dark flat roof with a pale rim, one off-centre lift core, a smaller stair head on the south edge, pale equipment east of the core, scattered vents and a narrow link to 550 California Street. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://static.therealdeal.com/wp-content/uploads/2024/01/550-California-_-635-Sacramento-St_-San-Francisco-01.08.24.pdf",
+      "use": "Eight storeys, Spring Street on the west, continuous window ribbons on Sacramento Street, dark frame and street storey, pale panel bays, central entrance, and links between the two buildings. Facts only. Plans and artwork not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address points confirm that 635 Sacramento Street and 530 to 550 California Street share parcel 0240020."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits describe an eight-storey Sacramento tower in current office use from 2005 onward."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record for parcel 0240020, office use, built 1960."
+    }
+  ]
+}

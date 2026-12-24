@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "new-york/othmer-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "NYU's Donald F. and Mildred Topp Othmer Residence Hall, 101 Johnson Street (Tech Place in the lot record). Measured from city records and USGS lidar: 2.75 degree bearing, slab and lift-shaft outline, 50.7 m south roof, 55.2 m open plant deck, 59.1 m screen, 61.3 m cooling tower, two tank centers and tops. Upper walls follow lidar, which places the south face about 1.7 m beyond the city footprint, consistent with the street-level overhang seen in photos. Estimated: 16 equal ribbon floors, bay widths, window and spandrel proportions, columns, screen mullions, beams, small roof fittings, colors and lighting. The rear elevation, west wall joints and extent of glass on the shaft's north and east sides are inferred, because no permitted photo showed them clearly. Overhead comparison used the 2024 and 2022 city orthophotos by eye. No sign lettering is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1072935, BIN 3000244",
+      "use": "Identity, position, plan steps, 2002 construction year and replacement site. Recorded roof height 196 ft above 37 ft ground.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001310025",
+      "use": "Confirm the lot identity (101 Tech Place, New York University, 2002, 18 floors).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "Source ID 3212000097, BIN 3000244",
+      "use": "Cooling tower position and plan.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-tanks",
+      "record": "BIN 3000244, 101 Johnson Street, tanks 1 and 2",
+      "use": "Confirm two rooftop drinking water tanks and the Johnson Street address.",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 60 m of -73.9863408, 40.6951344",
+      "use": "Bearing, upper wall lines, roof and deck levels, parapets, cooling tower height, tank centers and tops, relative to 11.3 m street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead photo, exact day not stated. Standing building, tan south roof, sunken deck with cross beams, four fans in a row, two round tanks at the east, L-shaped solid roof over the lift shaft, and separation from the school on the west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "2022 NYC OTI overhead photo, exact day not stated. Second view of the same roof layout and the glazed east edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Polytechnic_School_of_Engineering_-_School_and_dorm.jpg",
+      "terms": "reference-only",
+      "use": "2011 street photo, viewed only. Ribbon-floor count, alternating wide and narrow panes, solid end pier, transparent rooftop screen and glass shaft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://meet.nyu.edu/locations/othmer-residence-hall/",
+      "terms": "reference-only",
+      "use": "Exterior photo and text. 18 stories, ivory precast panels, recessed ground floor, corner column, dark mullions and visible lobby slabs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://findingaids.library.nyu.edu/poly/poly_rg_026/images/x69p8mv5/",
+      "terms": "reference-only",
+      "use": "Photo dated about 2000. Row of square piers in front of the glazed ground floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://mwarch.net/othmer-residence-hall/",
+      "terms": "reference-only",
+      "use": "Precast concrete and glass exterior, with clear curtain wall around the elevator lobbies. It counts twenty stories, unlike NYU and the city."
+    }
+  ]
+}

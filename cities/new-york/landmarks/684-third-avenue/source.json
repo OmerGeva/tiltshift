@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/684-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the five-floor walk-up at 684 Third Avenue, also 151-153 East 43rd Street. Outline and orientation come from the footprint record. Public-domain lidar supplies the roof deck, parapet, open street court, balcony levels, awning heights and the main rooftop masses. Third Avenue bay count, arched heads, paint colours and red ironwork follow photographs by eye. The window rhythm and cornice detailing on East 43rd Street and in the court, storefront divisions, awning colours, small roof fittings, duct routes and the light pattern are estimates, because no usable photograph of that front was found. The lidar predates later antenna and storefront work. Sign faces are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 682176, BIN 1080446",
+      "use": "Site, outline, orientation, roof height of 57.35 ft and construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012980033",
+      "use": "Address, five floors, class C7, lot size and 1900 year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity, 24 m half-width window centred at -73.97421997, 40.75165203, all EPT depths, 10 nodes, 6409 returns",
+      "use": "Roof deck, parapet, street court, rooftop equipment, fire escape, cornice and awning heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead, exact day not stated. Confirmed the building stands, the court between two wings, the central air-conditioning platform and the stair bulkhead. The Third Avenue end is in deep shadow."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2018 overhead, exact day not stated. Checked by eye the equipment deck and edge antennas at Third Avenue, light cable trays and rear-wing exhaust ducts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2014/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2014 overhead, exact day not stated. Checked by eye the red fire escape on Third Avenue, red ironwork in the court, awnings along East 43rd Street and rooftop arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chrysler_Building%27s_head_in_the_clouds.jpg",
+      "terms": "reference-only",
+      "use": "Third Avenue front: four windows per upper floor, shallow arched heads, cream paint, dark-red cornice, red fire escape and roof-edge antennas."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chrysler_Building_New_York_City_from_3rd%2645th_by_PaulPangaro.jpg",
+      "terms": "reference-only",
+      "use": "Street-row context: the cream corner building is slightly lower than its tan neighbours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "DOB NOW permits for BIN 1080446: work permits issued in August 2026 and rooftop telephone equipment. No demolition permit was seen."
+    }
+  ]
+}

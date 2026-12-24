@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/rene-cazenave-apartments",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Rene Cazenave Apartments, 25 Essex Street at Folsom Street, completed 2013. Footprint and mask from DataSF. Tower edges, recess positions, roof at 25.7 m, parapet at 27.2 m, solar canopy to 30.3 m, vents to 30.8 m and low wings at 5.3 m, and street tree positions from USGS laser returns, above a local ground of 14.95 m. Floor spacing is divided evenly between surveyed levels. Window rhythm, occupied rooms, planting beds, skylight positions, shopfront bays, equipment under the canopy, the northeast face, courtyard level, entry canopy and colors are original estimates. Lettering is left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003006, block and lot 3749503, filtered row 3005. Pack san-francisco/3/3_2/13",
+      "use": "Building location, orientation, ground elevation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT returns through d9, local centre 1831.69, 1161.88 m, radius 50 m",
+      "use": "Roof, parapet, recess, solar canopy and low wing positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39595,37.78588,-122.39447,37.78705&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo check. USGS and USDA orthoimagery from The National Map, public domain, capture date not returned by the service. Two rows of solar panels with a darker centre row, pale parapet, planted wing roofs, open courtyard with trees, parking lot to the northeast. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lmsarch.com/projects/rene-cazenave-apartments/",
+      "use": "Architect's page and photos, facts only. Pale grey and aqua panels, teal recesses, slim and wide windows, green roofs, round skylights, entry canopy and rooftop solar canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/7982-rene-cazenave-apartments",
+      "use": "Eight stories, December 2013 completion, fiber-cement cladding, Folsom Street shops and solar panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://aeworldmap.com/2017/12/06/rene-cazenave-apartments/",
+      "use": "Confirmed that recesses occur on both long sides. No dimensions or geometry taken from the drawing shown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address check only. 25 Essex Street and 535 to 545 Folsom Street share lot 3749503."
+    }
+  ]
+}

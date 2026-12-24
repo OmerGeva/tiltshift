@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "new-york/24-east-22nd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the eight-story 1905 loft condominium at 24 East 22nd Street. Measured: position, rotation, 7.41 by 27.96 m plan (footprint fitted as a rectangle, centimetre-scale jogs dropped) and 34.14 m roof, from the city footprint. Estimated by eye: story heights, bay and pier widths, facade projections, cornice crest at 34.9 m, colors, west and rear window positions, and all rooftop equipment sizes and heights, including the water tank peaking near 40.9 m. Rear facade and occupied rooms are illustrative. No survey roof planes or lidar were consulted. The 2024 city orthophoto was viewed only to identify and arrange roof features, without tracing or pixel measurement. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI top-down orthophoto, 2024 (exact flight date not stated). Shows a round tank forward of center, ribbed blue-gray glass roof behind it, equipment along the east side, small bulkhead near the street, planted rear terrace, and abutting roofs on both sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/flatiron-union-square/24-east-22nd-street/review/8476",
+      "use": "Checked facade facts: eight stories, red brick, limestone frame, third-story pediment, flared lintels, eighth-story loggia with iron balcony, projecting cornice. Its exterior photo was viewed for bay count, colors, proportions and west lot-line windows."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016260, DOITT 204150",
+      "use": "Placement, rotation, rectangular plan, 112 ft roof height and survey replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008507504, 24 EAST 22 STREET, Manhattan",
+      "use": "Address, eight floors, 1905 construction year and 25 ft lot frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/555-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "555 Montgomery Street, an occupied 1985 office tower with the older one-storey Subtreasury front at 608 Commercial Street built into its south side. Measured from DataSF and USGS records: position, orientation, outline, street level, two terrace levels, parapets, main roof 85.9 m and parapet 87.0 m above mean street level, low front and raised court. The laser returns, and the DataSF curbs, sit about 1.3 m south of the DataSF outline, so the outline was moved south by that amount to keep the Clay Street sidewalk clear. Counted or judged by eye from reference photos: ten window bays on Clay Street, eight on Montgomery Street, grille bays, colours and materials. Estimated: 4 m floor spacing, 14 window rows, window sizes, blank attic height, west and south facade details, base openings on the west part of Clay Street, bay widths of the brick front, roof equipment sizes and night lighting. The NOAA image leans strongly, so roof features were compared by relative position and no pixels were measured for geometry. Logos and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo check. NOAA NGS 2025 orthomosaic of San Francisco, Oakland and Richmond, captured 5 to 8 February 2025, 0.25 m, CC0. Tile https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif. Shows the tower standing, stepped terraces on the north and south sides only, a pale flat roof, larger wells near the east and west ends, two small slots between them, small equipment by the east well, and ten window columns below a blank attic on the north face."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:555_Montgomery_Street,_San_Francisco.jpg",
+      "use": "Pinkish granite, reddish window frames, eight window columns and four grille bays on Montgomery Street, two grille bays and service openings on Clay Street."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-curb",
+      "record": "Curb lines beside block 0227 on Clay and Montgomery Streets, as built into pack san-francisco/3/2_3",
+      "use": "Sidewalk clearance check for the final placement.",
+      "url": "https://data.sf.gov/d/emxt-b6yg",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/emxt-b6yg"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:555_Montgomery_Facade_by_Dusk.jpg",
+      "use": "Bronze diagonal grilles and warm banking hall light after dark."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_Street_SF.jpg",
+      "use": "South side from Commercial Street: tall dark openings at the east end, raised court, trees and low brick front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/cal0087.asp",
+      "use": "History of 608 Commercial Street, rebuilt to one storey after 1906 and kept within the bank tower. Brick piers, stone cornice, brown doors and pilasters."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0227048: 555 Montgomery Street, office, built 1985, 20 stories recorded."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits issued or completed in 2025 and 2026 confirm the tower is in use."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002132, block and lot 0227048. Filtered row 2131, pack san-francisco/3/2_3/175",
+      "use": "Site, orientation, tower outline of about 39.9 by 32.6 m and the replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT to depth 10, 45 m around -122.4034339, 37.7944241",
+      "use": "North and south position, street, terrace, parapet and roof levels, step depths, roof wells, antenna height and the size of the low Commercial Street front.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

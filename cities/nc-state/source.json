@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "city": "nc-state",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR NC_PHASE1A_2001",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000472.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000472.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Terrain estimated from local minima.",
+   "sha256": {
+    "USGS_LPC_NC_PHASE1A_2001_000472.laz": "b4eb693e2e63202dffc223eef979cfb97829dbb351545d42738a31060e011c76",
+    "survey.npz": "b803bdfba9bccab1a0fc6bab3938faf80c880c4a4214baf32e748d02ee4319c5"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 37183",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_37183_roads.zip": "6f6561f7dd1797c6489b571dbd29c78cf87c3e4f28b92a4917f5a47a71ec3321"
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/122-bowdoin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "122-126 Bowdoin Street at Ashburton Place, a nine-storey brick apartment block of 1926 with ground-floor shops. The requested record BOS-O0RKY is only its rooftop penthouse. The main roof belongs to BOS-HYL5H, which also spans the separate 1968 office building at 20 Ashburton Place, so just the western part of that shell is cut and the office building is kept. Measured: outline, bend in the street front, rear notch, light court, penthouse and stack plan, and heights of 30.2 m to the roof, 31.2 m to the parapet and 36 m to the penthouse above the 26.3 m street. The city catalog uses a base 3 to 4 m lower, so the retained neighbor may stand higher in the map than its lidar height. Observed in photos: two-storey limestone base, three fan arches, teal shopfronts, green sashes, quoins, third-floor surrounds, sill course. Estimated: exact bay spacing, storey heights, all Ashburton Place bays, windows above the fourth floor, rear and court openings, upper cornice, lit rooms and small roof plant. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, collected between 18 March and 23 April 2025. Opened at the site. Pale parapet coping, bent street edge, notch at the rear, five-sided penthouse beside the light court, square stack with a round flue, equipment near the northeast corner and a small bulkhead at the bend. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Confirms the same roof features and the join with 20 Ashburton Place. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/BERDOParcels2025/FeatureServer",
+      "terms": "reference-only",
+      "use": "Assessing facts for parcel 0302813000: 122-126 Bowdoin Street, residential and commercial use, built 1926, brick. Parcel 0302814000 is separately 20 Ashburton Place, 1968 offices. No parcel geometry used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/71380981@N06/12254141906",
+      "terms": "reference-only",
+      "use": "Two-storey limestone base, fan arches, paired upper sashes, pilasters, lanterns, base cornice, teal shopfront and brick above."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/28232089@N04/52353542804",
+      "terms": "reference-only",
+      "use": "Background view of the south end of the Bowdoin Street front: triple and paired green sashes, stone quoins, third-floor surrounds and sill course."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Signs_for_2008_Election_(53829283589).jpg",
+      "terms": "reference-only",
+      "use": "Limestone corner at Ashburton Place, granite plinth and shopfronts on both streets."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Tile BOS_H_4, Model_ID BOS-O0RKY-F078G-4JO68, BOS-HPO0U-EDF2O-XGA6E and the western part of BOS-HYL5H-0HKPR-BYDE4",
+      "use": "Outline, wing, light court, five-sided penthouse and boiler stack positions, plus the replacement and shared-shell masks.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 45 m of 42.3588598 N 71.0627169 W",
+      "use": "Street ground near 26.3 m, roof 56.55 m, parapet 57.5 m, penthouse 62.4 m, stack about 62 m, light court floor and the wing's eastern parapet line.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

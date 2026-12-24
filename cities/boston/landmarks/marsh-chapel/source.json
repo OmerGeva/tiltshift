@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/marsh-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Marsh Chapel at 735 Commonwealth Avenue and the two attached arcades. Measured from the Boston 3D survey: position, 9.44 degree rotation, chapel and arcade outlines, ridge, eaves and gable heights, buttress spacing, corner rooms and pinnacle tops. Heights are lowered 1.6 m from the survey datum to match the coarser map terrain at the plaza. Estimated: window, door and arch sizes, tracery, arcade bay count and arch heights, steps, coping, cross, colors and all lighting. The rear window and rear corner openings are simplified because no clear rear photograph was found. The plaza sculpture, carved shields, portal figure, seals and lettering are omitted. A small fourth mask removes a 2011 flat-topped block that duplicates the chapel, arcades and both neighbors at one height. The neighbors keep their own detailed volumes from the same survey. One generic map lamp standing on the steps is cleared.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-LFALH-G0W9Q-8P023",
+      "use": "Site, outlines, rotation, roof and buttress heights of the chapel and arcades. Three volumes of this larger record are replaced for the chapel and two for the arcades.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-PGAZP-OZZVU-F6F5P",
+      "use": "Identify and mask the duplicate 23.9 m flat extrusion over the same site. No geometry reused.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Boston local terrain at the model origin",
+      "use": "Match the survey's vertical datum to the map's ground level.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Required overhead photo. MassGIS spring 2025 aerial imagery, captured between March 18 and April 23, 2025. Checked by eye: one dark pitched roof with a north-south ridge, side buttresses, narrower north end with low corner rooms, projecting bays near the north end, dark arcade roofs behind pale parapets, returns to both neighbors and central steps. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bu.edu/chapel/about/directions-contact",
+      "terms": "reference-only",
+      "use": "Street address, 735 Commonwealth Avenue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bu.edu/articles/2025/photo-gallery-marsh-chapels-history",
+      "terms": "reference-only",
+      "use": "Architect, 1949 completion, round window above the altar and front elevation photograph. Viewed for the order of the facade, materials and steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bu.edu/articles/2025/marsh-chapel-75th-anniversary/",
+      "terms": "reference-only",
+      "use": "Oblique plaza photograph. Viewed for the side buttresses, shoulders and west arcade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Boston_University_Marsh_Chapel,_Boston_MA.jpg",
+      "terms": "reference-only",
+      "use": "Front photograph. Viewed for the three-light window, twin doors, pierced gable and pinnacles."
+    }
+  ]
+}

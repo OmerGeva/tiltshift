@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "swarthmore/parrish-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Parrish Hall, Swarthmore College (built 1869, rebuilt 1881), in current use. Heights are metres above a 62.5 m survey datum; the pack terrain at the anchor is 62.4 m. MEASURED from USGS lidar: centre at local x -14.3, y 18.6; long axis 35.8 degrees counterclockwise from east; overall about 107 by 50 m; eaves near 12.8 m, wing ridges 17.0, link decks 16.6; centre ledge 16.6, cornice 21.3-21.6, convex roof to 27.8, lantern deck 30.1, masts 35.9-36.2; pavilion caps 19.4-20 and lanterns 21.9-22.8; rear block ridge 22.5; northern hall ridge 16.2; chimneys, dormer peaks, porch roofs (6.2 and 5.1) and the 4.5 lean-to. ESTIMATED by eye: window count, size and storey levels, mouldings, columns, steps, rail pattern, colours, night lighting and small dormer widths. The north-east stair tower is partly hidden by trees in the survey and mirrors the measured north-west one. The survey was flown in 2015, so later rooftop changes may be missing. No generated building exists here and nothing is replaced. Photographs were used for facts only and never measured or traced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValleyHD_5A_2015_LAS_2017. tiles/swarthmore/survey.npz, local bounds x -80..52, y -42..92 m, and the 14 intersecting EPT nodes (89,651 points)",
+      "use": "Plan extent, alignment, eaves, ridges, roof profiles, chimneys, dormer spacing, lantern and mast heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValleyHD_5A_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo check, USGS/USDA NAIP orthoimagery at 39.9052, -75.3542 (exported 2026-12-24). The service did not return a capture date. Shows three white-ribbed pavilion roofs, white flat links beside the centre, paired rows of dormers, the gabled rear block with its lower hall, and return wings at both ends.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.swarthmore.edu/self-guided-tour/parrish-hall",
+      "use": "Identity, 1869 date, 1881 fire and rebuilding, current use, and a November 2020 oblique view: slate mansards with white hips, dormer types, chimneys, lanterns, stair towers and the front porch.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.swarthmore.edu/campus-life/parrish-hall",
+      "use": "Current residential use and the setting above the front lawn.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/node/18003",
+      "use": "Granite walls and slate mansard, centre and wing hierarchy, pavilion porch, arched lower windows and square upper ones.",
+      "terms": "reference-only"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/124-east-40th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT geometry for the 1923 office building at 124 East 40th Street, also 348-352 Lexington Avenue. Measured from NYC Open Data: six-sided outline of 22.55 by 17.98 m with its rear step, street alignment, 35.6 m main roof, 38.5 m penthouse roof and penthouse outline with the 40th Street bulkhead. The footprint field gives 122.82 ft (37.4 m), between the two CityGML roof levels. PLUTO gives 11 floors. Estimated: 4.6 m ground floor and 3.1 m upper floors, bay positions and window sizes, 36.7 m cornice top, stone frames, arches, awnings, colors, lighting, rear, side and penthouse windows. The water tank, its 44.95 m top, the lift bulkhead height and the small rooftop units are estimates placed by eye. Signs are blank. The 2024 overhead photo was opened for comparison only and was not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 408619, BIN 1019491",
+      "use": "Building outline, street alignment, replacement position and roof height cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008950078",
+      "use": "Address, office class, 1923 date, 11 floors and lot dimensions.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 408619, tile 3/2_2 command 156",
+      "use": "CityGML main roof and penthouse planes, outlines and heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo. NYS ITS Geospatial Services natural color orthoimagery, spring 2024, exact day not stated. Pale main roof, set-back pale penthouse, round water tank near its middle, bulkhead reaching the 40th Street parapet, small rooftop units, rear step and open gap to the hotel on the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.solil.com/wp-content/uploads/2016/11/124-East-40th-Street_UPDATED.pdf",
+      "use": "Owner flyer and exterior photo. Address, penthouse, floor count, brown brick, red brick corner, bay rhythm, third-floor arches, stepped stone frames, entrance arches, storefronts, belt course and cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ny/new-york/124-east-40th-street-350-lexington-avenue/",
+      "use": "Listing and exterior photo. 1923 date, alternate address, corner position, window air conditioners, awning colors and west neighbor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/w9ak-ipjd.json?bin=1019491",
+      "use": "DOB NOW filings. Interior work permitted on floor 8 in 2026, used only to confirm that the building still stands."
+    }
+  ]
+}

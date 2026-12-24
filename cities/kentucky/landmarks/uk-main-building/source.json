@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "kentucky/uk-main-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS 3DEP lidar flown for the 2019 Eastern Kentucky project, in a frame centred at local x -77.6, y 264.9 m and turned 221.8 degrees. Ground reads 297.03 m; heights are above that. Measured: roof extent about 41.9 by 20.9 m, wing ridges 20.35 m, wing eaves about 17.5 m, centre eaves 16.65 and 17.0 m, louvred step 17.85 to 20.05 m, main ridge 21.5 m, tower peak 28.0 m, tower about 6.3 m square, rear decks near 3.05 and 7.95 m, seven deck posts to about 12.4 m, front landings near 2.0 and 0.8 m. Rotation is good to about half a degree and edges to about 0.4 m. Wall faces are set about 0.4 m inside the roof edge. Estimated by eye from reference photographs: window and pilaster sizes, floor courses, capitals, portal, balustrade, tower glazing, seams and colours. The end elevations were not seen in a photograph; their bay rhythm is inferred from the front, while the projecting centre bay and its small gable are in the lidar. Occupied rooms and the lit tower are invented. Sign lettering, banners and planting are left out. The building is standing and in use after the 2001 fire and 2004 reopening.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "KY_Eastern_B1_2019 · survey.npz rows 632-656, cols 460-486 (local x -102..-52, y 240..288 m) and 32,719 EPT returns around x -77.6, y 264.9",
+      "use": "Site, 221.8 degree axis, footprint, roof section, ridge and eave heights, tower, rear decks and posts, front landings, local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/KY_Eastern_B1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://kyraster.ky.gov/arcgis/rest/services/ImageServices/Ky_KYAPED_Phase3_3IN_WGS84WM/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from the Kentucky KyFromAbove program, Phase 3, 2022-2024 (exact flight date not stated). Two gabled wings with rear hips, small cross gables on the end walls, pale strip behind the main ridge, two small roof hatches beside the tower, glazed tower faces, seven rear posts, no attached neighbour. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Main_Building_(University_of_Kentucky)",
+      "terms": "reference-only",
+      "use": "Identity, location, 2001 fire, October 2004 reopening and current administrative use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main,_University_of_Kentucky,_Administration_Drive,_Lexington,_KY.jpg",
+      "terms": "reference-only",
+      "use": "Front: three-bay wings, paired arched bays each side of the entrance, portal, pilasters, metal tower with gabled glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Building_-_University_of_Kentucky_-_DSC09119.JPG",
+      "terms": "reference-only",
+      "use": "Front from an angle: colours, stone basement, tower sides, steps and handrails."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Bldg_UK.jpg",
+      "terms": "reference-only",
+      "use": "Rear: six arched bays, two open decks, tall steel posts, three-bay wings and the small rear tower window."
+    }
+  ]
+}

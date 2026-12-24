@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "brown/john-hay-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1910 marble library and its 1939 brick wing. Plan, bearing, roof levels, skylight, dormer peaks and terrace levels were measured from 2011 USGS lidar. Horizontal edges are good to about 0.4 m at the survey's point spacing. Facade heights below the cornice, window and pilaster sizes, bay spacing, door, trim depth, planting, roof unit height, night lighting and the small ventilators are estimates by eye. West faces are largely hidden by the neighbouring List Art Building and their windows are estimates. The two stack roof units postdate the survey. Carved capitals, garlands, medallions and the crest are plain shapes, and the inscription is omitted. Neighbouring buildings are not modelled. The pack has no generated buildings, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "ARRA-LFTNE_RhodeIsland_2011: tiles/brown/survey.npz height rows 522-546, columns 418-440 (local x -187..-143, y 21..69 m) and ground; plus raw EPT returns, 17 nodes, local x -215..-125, y 0..95 m",
+      "use": "Position, 5 degree bearing, footprint, terrace edges and every roof level. Origin local (-165, 41), map ground 33.49 m. In the rotated frame: cornice edges x -17.05/15.45, y -18.5/19.55; parapet x -16.4/14.85, y -17.7/18.95. Elevations: cornice 51.7, parapet 53.55, main roof 51.95-52.95, skylight ridge 54.6, north arm 51.2, stack block 50.2 with 51.85 coping, court 46.7, brick wing deck 45.9 and eave 42.1, dormers 44.8, front terraces 36.55, landing 37.3, south terraces 34.4 and 34.7 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/ARRA-LFTNE_RhodeIsland_2011/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.edc.uri.edu/rigis/rest/services/IMG/RI_202603_RGB_3in_web/ImageServer",
+      "terms": "reference-only",
+      "use": "Straight-down orthophoto, RIDOT/RIGIS via URI EDC, March 2026, opened 2026-12-24. Checked the L plan, hipped rectangular skylight, four ventilators, court, brick wing with slate edge and dormers, two newer white roof units on the stack block, terrace layout and gap to List Art Building. No measuring or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.edc.uri.edu/rigis/rest/services/IMG/RI_201104_RGBI_6in_web/ImageServer",
+      "terms": "reference-only",
+      "use": "Straight-down orthophoto, April 2011, same period as the lidar. Checked that the main roof and terraces match the 2026 layout and that five dormers face east."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Hay_Library_(Brown).jpg",
+      "terms": "reference-only",
+      "use": "2020 photo from the northeast. Bay count, paired corner pilasters, cornice, parapet and two-window garden end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Hay_Library_entrance_(Brown).jpg",
+      "terms": "reference-only",
+      "use": "2020 photo. Door, hood, arched window, lanterns, central screen and twin flights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Hay_Library_iso_(Brown).jpg",
+      "terms": "reference-only",
+      "use": "2020 photo from the southeast. Terrace levels and both public faces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Hay_Library_from_College_Street.jpg",
+      "terms": "reference-only",
+      "use": "2020 photo. Lower door under the middle bay, steps, gate piers with ball tops, basement windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2021_Brown_University,_John_Hay_Library.jpg",
+      "terms": "reference-only",
+      "use": "2021 photo. Seven south bays, seven east bays including the entrance, parapet medallions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/John_Hay_Library",
+      "terms": "reference-only",
+      "use": "Identity, 20 Prospect Street address, 1910 and 1939 phases, architects and marble and brick materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://liber-brunoniana.github.io/Articles/John%20Hay%20Library",
+      "terms": "reference-only",
+      "use": "History by a Brown reference work. Eight rear stack floors, and a 1939 red brick wing with five dormers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.brown.edu/hay/",
+      "terms": "reference-only",
+      "use": "Confirms the library is in use at 20 Prospect Street in 2026."
+    }
+  ]
+}

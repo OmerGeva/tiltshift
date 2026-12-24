@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/235-east-42nd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model of 235 East 42nd Street, the former Pfizer tower, in its documented form before the residential conversion that began in 2024. The present building is a construction site with an unfinished rebuild after structural damage in July 2026, so no current state is shown. 219 East 42nd Street next door is a separate survey building and is left in place. Measured from NYC Open Data: footprint and orientation, setback outlines, tier heights from 23.6 to 76.1 m, the 118.6 m plant deck, 123.9 and 124.7 m screen tops, and cooling tower positions. Tier outlines are squared to the street grid. Estimated: storey spacing of 3.855 m fitted between surveyed tiers, bay count near 2.94 m, lobby height and recess, core deck height inside the screen, equipment heights, dunnage, rails, colors, shop divisions, 43rd Street service doors and lit rooms. Signs, lettering and lobby artwork are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037552, DOITT 384864",
+      "use": "Footprint, alignment to 42nd Street, survey mask and 404.11 ft roof check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 384864, new-york/3/3_2/18",
+      "use": "Sixteen roof faces for setback outlines, tier heights, crown screen and plant deck, read from the local full detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013160023, 235 EAST 42 STREET",
+      "use": "Address, separate lot from 219 East 42nd Street, 1960 date and 2025 alteration record",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1037552, source_id 1212001119 and 1212002032",
+      "use": "Position and plan size of the two cooling towers",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "New York City 2024 orthophoto, tiles 20/394098-394100/308826-308828, compared with NYC_Orthos_2018. Checked gravel setbacks, stepped 43rd Street terraces, open crown, six fans in a row, small cooling tower at the southeast end, pale air handlers on the core and the stepped brick neighbor. Viewed only, no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:235_E42_St_2025_jeh.jpg",
+      "use": "2025 corner view. Checked three-part massing, dark glass, aluminum grid, two-storey dark crown, setbacks and corner posts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pfizer_world_HQ_jeh.JPG",
+      "use": "Entrance view before conversion. Checked paired panes, spandrel proportion, granite fascia, metal piers, white stone flanks and recessed glazed lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Pfizer_Building",
+      "use": "Emery Roth & Sons, 1960, 33 stories, 409 ft, setbacks at the 11th and 15th stories, glass and aluminum facade, conversion and July 2026 damage."
+    }
+  ]
+}

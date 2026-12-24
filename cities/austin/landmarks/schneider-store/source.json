@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/schneider-store",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two-storey brick store of 1873, now a restaurant. Measured: axes and east-west position from the 2023 city outline; ridge, eaves, parapets, finials, flue and rear canopy heights from 2017 USGS returns. The returns place the store about 1 m south of the city outline, so the model follows them north-south. Modeled wall plane is 9.44 by 21.64 m, with projecting trim. Estimated by eye: opening sizes, sill and floor lines, brick ornament, colors, entry canopy depth and rooftop equipment sizes. The west and south openings follow the 1979 written description, not a current view. The rear terrace has changed since 2017 and part of its roof opens; the full canopy shown is the surveyed 2017 state. Painted wall lettering and the hanging sign are blank. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 719620 (3/-1_-1/28)",
+      "use": "Site selection, east-west position, axes, 9.6 by 21.8 m envelope and 10.72 m maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 263552 · 401 W 2ND ST",
+      "use": "Address point inside the municipal outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · public point tiles (EPT) for USGS_LPC_TX_Central_B1_2017_LAS_2019 · 30 m around -97.74791972, 30.26515947",
+      "use": "North-south position, roof ridge, eaves, parapet and finial heights, bay stations, flue and rear canopy planes.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, StratMap 2021 by Texas Geographic Information Office and Capital Area Council of Governments, flown January 2021, listed as CC0 in the publisher's catalog. Visual check only: pale membrane with a lengthwise ridge, raised parapets on the two streets, small vents, equipment at the southwest corner, partly open rear terrace and a narrow slot beside the taller office block."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections_catalog?name__icontains=2021&limit=200",
+      "terms": "reference-only",
+      "use": "Publisher catalog entry giving CC0 1.0 terms and the January 2021 date for the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/79003014/79003014.pdf",
+      "terms": "reference-only",
+      "use": "1979 National Register nomination: 1873 date, two storeys, three north bays, six east bays, segmental upper windows with hoods, small arched ground windows, pilasters with brick finials, stringcourse, plain south and west sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Austin_August_2019_33_(J._P._Schneider_Store).jpg",
+      "terms": "reference-only",
+      "use": "2019 street view: buff brick, dark green frames, entry canopy, painted band, hanging sign and weathered finials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:J_P_Schneider_building_2005-01-22.jpg",
+      "terms": "reference-only",
+      "use": "2005 view of both street fronts, for bay rhythm and cornice pattern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lambertsaustin.com/",
+      "terms": "reference-only",
+      "use": "Current use at 401 West 2nd Street, upstairs venue and patio with a retractable roof."
+    }
+  ]
+}

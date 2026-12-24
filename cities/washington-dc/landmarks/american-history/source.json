@@ -3,8 +3,8 @@
   "id": "washington-dc/american-history",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "American History’s marble bays and deep entrance reveal. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "Broad marble piers, dark glass reveals and a flag-lined terrace. Measured from District and USGS surveys: roof plan 150.6 by 66.6 m, terrace and planting bed outlines, bay spacing taken from the bed and roof vertices, terrace level and the drop to Constitution Avenue. Height statistics are consistent with three roof tiers. The 16.6 m main roof, 20.5 m middle tier and 26.4 m top, setbacks of the upper tiers, reveal depth, rooftop equipment and skylight sizes, storefront openings, stair direction, canopy heights and 41 flagpoles are estimates judged by eye. Flags are plain color fields. Colors, occupied windows and night lighting on the recessed walls are illustrative. Museum lettering, banners and the two modern sculptures are left out. No photo was traced or measured.",
   "sources": [
     {
       "kind": "data",
@@ -19,8 +19,8 @@
     {
       "kind": "data",
       "dataset": "dc-footprints",
-      "record": "OBJECTID 3057",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/-1_0/0.",
+      "record": "OBJECTID 3057, 2992, 2993",
+      "use": "Roof plan and alignment of the museum (3057), and outlines of the two ramp canopies at its south corners (2992, 2993). Replaces generated building washington-dc/3/-1_0/0 and the two generated canopy blocks.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -29,12 +29,55 @@
     {
       "kind": "data",
       "dataset": "dc-heights",
-      "record": "OID_ORIG 3057",
-      "use": "Roof scale check. Median 20.53 m, maximum 27.73 m. Numeric attributes only.",
+      "record": "OID_ORIG 3057, 2992, 2993",
+      "use": "Roof tiers. The museum has mean 19.62 m, median 20.53 m and maximum 27.73 m. The two canopies report no height. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
       "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-walks",
+      "record": "OBJECTID 21267, 20812, 20813",
+      "use": "Terrace edge, planting beds, bay spacing and the two north stairs.",
+      "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Elevation point queries within 100 m of 38.89123, -77.03006",
+      "use": "Terrace near 9.2 m and Constitution Avenue forecourt near 3.2 m elevation.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo, District of Columbia OCTO, flown 27 March 2025. Checked nine slotted recesses on the long sides and three on the short sides, two set-back tiers, ten cooling fans in an open court, the central skylight, small roof lights, terrace flags and glazed ramp canopies.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_National_Museum_of_American_History.jpg",
+      "use": "Oblique aerial by Carol M. Highsmith, 2008. Checked ten piers, the ribbon of small windows on the middle tier, the south entrance at terrace level and the absence of grand stairs or a west tower.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_American_History_1.jpg",
+      "use": "South front. Checked glass between each pier and the wall behind, the continuous cornice and open slots above the recesses.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://flic.kr/photos/dalecruse/54490506536",
+      "use": "North front. Checked the terrace over the Constitution Avenue doors, three groups of openings and the flagpoles.",
+      "terms": "reference-only"
     },
     {
       "kind": "reference",

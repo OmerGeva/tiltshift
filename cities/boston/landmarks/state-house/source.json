@@ -3,14 +3,14 @@
   "id": "boston/state-house",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original State House massing. The gold dome, portico, side wings and rear annex use simplified geometry. The lantern, ribs, planting and forecourt ornaments are illustrative.",
+  "checked": "2026-12-24",
+  "description": "Original massing. Measured: the outline, setbacks, roof slopes, light court, skylight and penthouse positions follow the city model. Its elevations sit about 1 m above the lidar returns, so heights use the lidar level: portico deck, wing parapets and ridges, annex ridge, dome crown and pine cone about 49.4 m above the map ground at the anchor. The raised, terraced forecourt follows lidar ground returns, because the citywide terrain smooths it away. Estimated from public photographs: storey heights, window spacing, column and arch spacing, balustrades, materials and colors. Illustrative: lit rooms, trees and clipped beds, fence spacing, simplified standing figures and park planting shapes. The east wing outline mirrors the surveyed west wing. The model is over the 17,000-byte guide because it covers six connected facades, a detailed roof and the terraced grounds of a full city block.",
   "sources": [
     {
       "kind": "data",
       "dataset": "bos-3d",
       "record": "Model_ID BOS-1WKHX-X382F-V5VL1",
-      "use": "Compare the outline and 240 roof planes of the front and adjoining wings. Retain the hill-facing setbacks and clear only the duplicate civic block.",
+      "use": "Outline, setbacks and roof planes of the front, wings, annex and Memorial Hall. Light court, barrel skylight, roof skylights and penthouse positions. Clear only the duplicate civic block.",
       "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
       "terms": "PDDL-1.0",
       "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "MA_CentralEastern_1_2021, Massachusetts State House, 50 by 124 m section on Beacon Hill",
-      "use": "Locate the dome crest relative to the surveyed wings and check elevation near 76 m.",
+      "record": "MA_CentralEastern_1_2021, octree depth 0-9 within 125 m of -71.06383, 42.35859, classes 1 and 2",
+      "use": "Vertical level of the roofs, portico deck, dome, lantern and pine cone. Class 2 ground returns set the forecourt terraces, stair landings and side courts.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -35,6 +35,30 @@
       "url": "https://en.wikipedia.org/wiki/Massachusetts_State_House",
       "terms": "reference-only",
       "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Straight-down photo from MassGIS, spring 2025 (flown 18 March to 23 April). Checked by eye: open light court with a glazed pyramid behind the dome, pale annex roof terrace with a barrel skylight, slate perimeter slopes with separate skylights, round Memorial Hall roof, pale wing roofs, two forecourt lawns and Ashburton Park planting. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Massachusetts_State_House_Boston_November_2016.jpg",
+      "terms": "reference-only",
+      "use": "Front elevation checked by eye: twelve portico columns with paired outer columns, seven arches, three window bays each side, balustrades, attic and pediment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Massachusetts_City_State_House_2.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view checked by eye: roof materials, wing attics, courts, lawns and stair landings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ashburton_Park_Gate_(18808304995).jpg",
+      "terms": "reference-only",
+      "use": "Annex east front checked by eye: marble lower floor, buff brick above, arched windows and pilasters."
     }
   ]
 }

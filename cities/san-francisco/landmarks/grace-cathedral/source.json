@@ -3,14 +3,14 @@
   "id": "san-francisco/grace-cathedral",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Grace Cathedral. DataSF footprint and mask. Estimated height reference 53 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Paired towers, rose window and buttresses are approximate.",
+  "checked": "2026-12-24",
+  "description": "Grace Cathedral, rebuilt from its real massing. Measured from USGS laser returns, relative to map ground at the anchor (96.07 m): nave axis 9.16 degrees, wall and roof extents, eaves 25.8 m, nave ridge 36 m, transept ridge 34 m, aisle parapets 17.9 m, tower parapets 42.7 m with roofs to 45.4 m, fleche and cross 72.1 m, Chapel of Grace ridge 19.2 m, porch, vestries, garth walk, front landing and stair levels. The DataSF footprint, rotated into that axis, supplies the replacement mask. Estimated by eye: window sizes and tracery, buttress setbacks, belfry openings, gallery and rose window placement, door sizes, fleche tiers, clock, tread count, colors and night lighting. The map's smooth terrain sits up to 2.8 m below the real entrance plaza, so the landing and stairs carry their own surveyed levels and the terrace north of the stairs is omitted. Statuary, inscriptions and door reliefs are omitted. A straight-down model view was compared by eye with the overhead photo: cruciform roofs, faceted apse, twin towers, chapel, west vestries and south aisle array agree.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 549 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/0_3/49",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, footprint cross-check and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,17 +18,11 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 216.00, 1768.32 m, radius 126 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 75 m half-width around -122.4135482, 37.79193191",
+      "use": "Axis, plan extents, roof, tower, fleche, porch and stair heights from local returns.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
-    },
-    {
-      "kind": "reference",
-      "terms": "reference-only",
-      "url": "https://en.wikipedia.org/wiki/Grace_Cathedral,_San_Francisco",
-      "use": "Identity and architectural context of Grace Cathedral."
     },
     {
       "kind": "data",
@@ -38,6 +32,42 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Grace_Cathedral,_San_Francisco",
+      "use": "Published overall length, transept width, tower and fleche heights, concrete construction and building dates."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS/USDA NAIP Plus overhead photo, capture date not shown by the export, viewed 2026-12-24 for bounds -122.4145, 37.7912 to -122.4126, 37.7927. Checked cruciform roofs, apse, towers, chapel, vestries, pale aisle roofs and dark south aisle array. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Grace_Cathedral_-_San_Francisco,_CA_-_DSC02458.JPG",
+      "use": "Taylor Street front: open belfries, stair turrets, rose window, gallery, porch, stairs, clock and concrete color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Grace_Cathedral-San_Francisco-2.jpg",
+      "use": "Tower stages, twin openings per face, aisle bays and south side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Grace_Cathedral-San_Francisco.jpg",
+      "use": "Apse, Chapel of Grace, south transept, metal roofs and fleche tiers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:A_Foggy_Night_at_Grace_Cathedral.jpg",
+      "use": "Night character: a few faint stained-glass lights and an uplit fleche base."
     }
   ]
 }

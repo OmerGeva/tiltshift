@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "florida-state",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar FL_HurricaneMichael_4_2020",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_HurricaneMichael_4_2020/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "6153fa0160b8dcacaff239cad26db9a23c1152cd8dc531f8c048cef64aa79bce",
+    "survey.npz": "0f14499a42164cb13fa39c6c7445ccd419dac8595c2202c973ff94c693cdbc11"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12073",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12073_roads.zip": "053f517b1c015d36c4af033898330247911c654d85022898c9c3de6fe2330dc6"
+   }
+  }
+ }
+}

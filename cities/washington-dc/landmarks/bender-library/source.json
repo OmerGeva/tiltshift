@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "washington-dc/bender-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Bender Library at American University, a 1979 aggregate-concrete building. The outline is a symmetric generalization of the District footprint. The main parapet uses the surveyed median roof height of 13.17 m. The penthouse, roof monitors and cooling tower heights are estimates kept under the 18.92 m surveyed maximum. Roof layout was interpreted from the 2025 overhead photo and lined up with the surveyed plan. Offsets of the penthouse sides, monitors and cooling tower are rounded estimates informed by a rough scale reading of that photo, so a reviewer should confirm this use. The quad front follows public photos. The ground-level openings on the side and rear faces, the whole rear elevation, window heights, colors and lighting are estimates because no clear photo of them was found. Sign lettering and artwork are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 134640",
+      "use": "Outline, orientation and replacement of the generated library building.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 134640",
+      "use": "Roof scale. Median 13.17 m, maximum 18.92 m. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-places",
+      "record": "OBJECTID 35734688, MAR_ID 291517",
+      "use": "Site identification by the District place point for American University Bender Library.",
+      "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo by the DC Office of the Chief Technology Officer, flown March 27, 2025. Checked the notched plan, gravel roof and pale coping, notched penthouse, two white lean-to monitors, two-fan cooling tower, two solar arrays, rank of windows on the northwest side and the gaps to neighboring buildings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo service by the DC Office of the Chief Technology Officer, flown May 6 and 10, 2023. Located as an earlier alternative to the 2025 photo.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0/query?where=MAR_ID%3D291517&outFields=*&f=json",
+      "use": "Address record confirming an active place address on Nebraska Avenue NW, Washington, DC 20016, with its point at the center of this building.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://american.edu/admissions/first-year/images/Bender-Library-Spring-Garden-Evening.jpg",
+      "use": "Quad front: 15 narrow upper windows, two large glazed flanks, splayed entrance recess, bronze vestibule hood and blank angled corners.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://omeka.library.american.edu/s/auhist/item/1461",
+      "use": "Daytime front view. Checked concrete color, dark glazing and the soffit over the entrance.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://auprojectplaque.omeka.net/items/show/59",
+      "use": "Four stories, ground broken in 1977 and dedicated in 1979. The plaque photo shows exposed aggregate.",
+      "terms": "reference-only"
+    }
+  ]
+}

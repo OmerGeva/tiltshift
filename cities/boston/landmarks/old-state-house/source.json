@@ -3,14 +3,14 @@
   "id": "boston/old-state-house",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original brick shell, balcony, central lantern and simplified heraldic silhouettes. Masonry, roof trim and gilding are artistic.",
+  "checked": "2026-12-24",
+  "description": "Original geometry. Measured from the city survey: 34.08 by 11.46 m envelope, site, five dormers a side and their spacing. Measured from 2021 USGS lidar, relative to the drawn ground at the site centre: eaves 10.1 m, ridge 15.9 m, gable shoulders 12.6 m, chimneys 16.7 and 17.0 m, dormer ridges 13.9 m, tower cornices near 18.9, 23.9 and 27.1 m, and the balcony rail. The survey mesh generalizes the eaves and puts the tower stages higher, so lidar governs those heights. Estimated by eye from photographs: window, door and porch sizes, floor and belt heights, basement windows, trim, finial and vane height, colors and which rooms are lit. The lion, unicorn, eagle and scrolls are simplified forms of the building's historic ornament. The state arms are a blank oval without lettering. MassGIS spring 2023 orthophoto inspected for roof layout only. Tall neighbors shade most of the roof in it.",
   "sources": [
     {
       "kind": "data",
       "dataset": "bos-3d",
       "record": "Model_ID BOS-VOQKB-AY4S3-7DNA0",
-      "use": "Locate the 34.08 by 11.46 m envelope and 29.29 m tower using the public roof and wall survey.",
+      "use": "Locate the 34.08 by 11.46 m envelope, and place the dormers, ridge and tower from the public roof and wall survey.",
       "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
       "terms": "PDDL-1.0",
       "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
@@ -25,7 +25,64 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Old_State_House_(Boston)",
       "terms": "reference-only",
-      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+      "use": "Building history and general exterior form. No image files or text incorporated."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 returns within 34 m of -71.05747830, 42.35871984",
+      "use": "Eave, ridge, gable shoulder, chimney, dormer, balcony and tower stage heights and widths, plus street levels on each side.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS spring 2023 true-color orthophoto, tiles around the site at level 20. Checked by eye: central square tower with a gilded cap, small pitched dormers on both slopes, straight ridge between raised end walls, balcony at the east end and a free-standing site with streets on all sides. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_State_House,_Washington_St,_Boston_(493457)_(10773321993).jpg",
+      "terms": "reference-only",
+      "use": "2013 view of the east and north sides: eleven bays by three, stepped gable, clock, balcony with curved pediment, flag, north porch, downpipes and slate-sided dormers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_State_House,_Boston_(western_elevation_detail,_2026).jpg",
+      "terms": "reference-only",
+      "use": "2026 view of the west gable: round windows, oval arms, gold scrolls, chimney and eagle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_State_House_Boston_2025.jpg",
+      "terms": "reference-only",
+      "use": "2025 view of the west front: ground-level doorway, window rows and brick belts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_State_House,_Boston_(southern_entrance).jpg",
+      "terms": "reference-only",
+      "use": "2026 view of the south porch: granite pedestals and steps, columns, fanlight and dark green doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:USA-The_Old_State_House1.JPG",
+      "terms": "reference-only",
+      "use": "2013 view of the tower: single round-headed windows, two balustrades with urns, gilded bell roof, finial and vane."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Old_State_House_Lion_-_Boston.jpg",
+      "terms": "reference-only",
+      "use": "2024 view of the lion: gilding, crown, pose and white scroll base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Old_State_House_Unicorn_-_Boston.jpg",
+      "terms": "reference-only",
+      "use": "2024 view of the unicorn: silver finish, gold horn, pose and white scroll base."
     }
   ]
 }

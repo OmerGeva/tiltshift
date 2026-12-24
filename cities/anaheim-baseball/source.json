@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "city": "anaheim-baseball",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019 and CA_CaliforniaGaps_2_B23",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Siting and dimensions from local lidar. B23 infill on the west and southwest takes precedence in overlap. Use 2018 returns elsewhere. Classified ground at 8m intervals and top returns at 2m. Trees may be present. Check dimensions against current structure and references.",
+   "sha256": {
+    "ept.json": "a479e0294a5472a12e5f12e660ee3e1df93d5dcfc0ecd3d9aa89e485abbcab8c",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SMT417739.laz": "3b1075654c4b57ed2174d1660f38817b01f8eb62fa9aeb80feb0fada9bc42d03",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SMT417740.laz": "6a7300f73b87f68633bd5c32480d23b9d78ef0110b60ff191f9eb68b9e10b7eb",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SMT417741.laz": "31c3576943ce78da16f0e3ebbb05f6689222ec99d001c0aa42bd29c2dc4fea9c",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SMT418739.laz": "42b2497db38bcfd45de49e6bccea10906983d5927a97f441d2cfe26e9195bfac",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SMT418740.laz": "1b485770e6c1d84bafbf2a31e0e0a1a06723093560b148c5bfd58d8ab0ec7797",
+    "USGS_LPC_CA_CaliforniaGaps_B23_11SMT418741.laz": "8198598200d2f349029e47642f95e2cb10e08a60d9d1c5e97d6e2d5df7cc98b8",
+    "survey.npz": "6aa205746d4276cbdf4d2cd684bb49a8fff3098d100decbfc7b509871dfcab53"
+   },
+   "tiles": [
+    "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B1_2018_LAS_2019/ept.json",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_CaliforniaGaps_B23/CA_CaliforniaGaps_2_B23/LAZ/USGS_LPC_CA_CaliforniaGaps_B23_11SMT417739.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_CaliforniaGaps_B23/CA_CaliforniaGaps_2_B23/LAZ/USGS_LPC_CA_CaliforniaGaps_B23_11SMT417740.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_CaliforniaGaps_B23/CA_CaliforniaGaps_2_B23/LAZ/USGS_LPC_CA_CaliforniaGaps_B23_11SMT417741.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_CaliforniaGaps_B23/CA_CaliforniaGaps_2_B23/LAZ/USGS_LPC_CA_CaliforniaGaps_B23_11SMT418739.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_CaliforniaGaps_B23/CA_CaliforniaGaps_2_B23/LAZ/USGS_LPC_CA_CaliforniaGaps_B23_11SMT418740.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_CaliforniaGaps_B23/CA_CaliforniaGaps_2_B23/LAZ/USGS_LPC_CA_CaliforniaGaps_B23_11SMT418741.laz"
+   ]
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 06059",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_06059_roads.zip": "a72c5c40271959e9e09e45b3937ad69d74e0b0561e6b0999b3e6a38d9420362f"
+   }
+  }
+ }
+}

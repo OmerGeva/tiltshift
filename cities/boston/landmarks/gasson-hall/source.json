@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/gasson-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Gasson Hall, on the Newton side of Boston College's Chestnut Hill campus. The campus postal address is 140 Commonwealth Avenue. Measured from USGS lidar: 15.4 degree rotation, two 47 m gabled ranges, 21.1 m ridges, 16 to 17 m flat roofs, the 9 m south and 11 to 12 m north blocks, the 11.2 m wide tower, its 38.7 m deck, 42 m parapet and 50.2 m highest return, porches and projecting bays. Estimated by eye: window sizes and rows, belts, doors, clock, belfry openings, tracery, pinnacle details and colors. Finials reach 51.2 m. Published heights of about 61 m do not match the survey. No permitted photo of the east or west front was found, so their window layout and the frontispiece window are estimates that follow the north and south fronts. The occupied rooms at night are invented. The column and eagle to the north are outside this model.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 Aerial Imagery, spring 2023, 15 cm orthophoto opened at zoom 20. Checked by eye: green slate on two parallel ranges with a crossing range, dark flat roofs beside them, two low flat blocks, copper roof boxes on the inner south slopes, one northwest chimney, gabled bays on the outer fronts, east and west porches, and clear gaps to every neighbor. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Gasson_Hall",
+      "terms": "reference-only",
+      "use": "Name, Newton location, Gothic Revival style, four floors, quarried stone with cast-stone trim, restoration dates, and the published height that the survey contradicts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gasson_Hall,_Boston_College,_Chestnut_Hill_MA.jpg",
+      "terms": "reference-only",
+      "use": "South front and tower: paired belfry openings, open iron clock, pinnacles, chapel-like gable, pointed window, sash groups and stone colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gasson_Hall_in_Boston_College.jpg",
+      "terms": "reference-only",
+      "use": "North front: five arched hall windows, buttresses, stepped doorways and grouped gable-end sashes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BC_Campus_Green.jpg",
+      "terms": "reference-only",
+      "use": "South front as a whole: window rows, low block, two ground-level doorways, green roof and belfry seen open to the sky."
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 227159_898401 (ROLTA roofprint, 2011)",
+      "use": "Confirm the site, angle and overall outline. The roofprint sits about 3 m east of the lidar walls, so lidar sets the final position.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT octree nodes to depth 11 within 110 m of -71.17055, 42.33555, classes 1-6",
+      "use": "Walls, ridges, eaves, flat roofs, tower, pinnacles, porches, projecting bays, chimney and local ground heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

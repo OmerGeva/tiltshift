@@ -3,14 +3,14 @@
   "id": "new-york/renaissance-plaza",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The large podium and the position of the southern tower follow the public roof measurements. The atrium, window strips, service screen and roof garden are simplified.",
+  "checked": "2026-12-24",
+  "description": "The tower outline, both levels of corner terraces, plant screens, tank enclosure, U-shaped hotel, court floor and podium blocks follow the published roof planes, simplified to straight edges. Heights are relative to the survey model's ground at 37.24 ft, on the lower side of the site. The separate footprint record uses 48 ft, which explains its 3.3 m lower roof height. Floor spacing (3.74 m), window sizes, bay counts, green glass limits, parapet steps, driveway soffit and columns, storefronts, louvers, fans, tank shape, roof vents, planters, passage lamps and lit rooms are estimates informed by photos. The north service wall and court windows are inferred, since no clear photo was found. Signs, artwork and the gateway south of the tower are left out.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 127517, BIN 3000259, nyc-buildings-002.csv line 49606",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 133.70 m.",
+      "use": "Identity, position, bearing, outline and replacement centroid. Roof height 438.66 ft (133.70 m) above ground elevation 48 ft, built 1997.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 127517, 31 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 127517, DA19, 31 roof planes",
+      "use": "Plan and height of the tower (124.4 m), corner terraces (105 and 116.7 m), plant screen (132.4 m), tank enclosure (136.5 m), hotel (32.2 m), court (18 m) and podium roofs.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 3001407501",
-      "use": "Check the building identity against the lot address (350 JAY STREET).",
+      "use": "Check the lot address (350 JAY STREET), 32 floors and 1997 construction.",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,13 +37,49 @@
       "kind": "reference",
       "url": "https://muss.com/property/brooklyn-renaissance-plaza/",
       "terms": "reference-only",
-      "use": "Hotel and office program at the Brooklyn Renaissance Plaza complex."
+      "use": "32 floors, office and hotel program, white cladding, ribbon windows, central glass spines, stepped green glass corners and tall top windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://muss.com/property/new-york-marriott-at-the-brooklyn-bridge/",
+      "terms": "reference-only",
+      "use": "Hotel facade on Adams Street: five room levels, stepped parapet, projecting lounge blocks and scattered night lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2017/11/nyc-doe-extends-64k-sf-office-lease-at-muss-brooklyn-renaissance-plaza/",
+      "terms": "reference-only",
+      "use": "Building seen from Jay Street: corner terraces, bay rhythm, blue-grey hotel spandrels and the projecting three-storey shop block."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Marriott_at_the_Brooklyn_Bridge.jpg",
+      "terms": "reference-only",
+      "use": "Adams Street driveway beneath the lounge, square columns, grouped windows and blank end wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jay_St_Bklyn_td_54_-_Marriott.jpg",
+      "terms": "reference-only",
+      "use": "Jay Street shopfronts, two window levels, precast panels and paired path lamps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jay_St_Bklyn_td_60_-_Marriott.jpg",
+      "terms": "reference-only",
+      "use": "Glazed 350 Jay Street entrance, plain lintel and planters."
+    },
+    {
+      "kind": "reference",
+      "url": "https://apops.mas.org/pops/k020002/",
+      "terms": "reference-only",
+      "use": "Public passage south of the tower, blank stone bays with a grille, lamps, benches and planting."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI overhead photo, 2024, exact day not given. Stepped corners, cross-shaped white plant screen, tan tank, cooling towers, dark court, two hotel roof rooms and the Jay Street projection. Visual comparison only."
     }
   ]
 }

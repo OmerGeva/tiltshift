@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "okc-arena/paycom-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Closed-roof arena, in use when checked on 2026-12-24. A replacement is planned across Reno Avenue, with 2028 the earliest target. Measured from USGS 3DEP lidar (2018 collection), above a street level of 364.8 m: roof axis 44.65 degrees counterclockwise from east; barrel vault 61 m wide with its crown at 33.1 m; end vaults falling from 29.8 m to 26 m; drum about 101 by 136 m with a 26.8 m lip; outer wall about 112 by 148 m; ring decks at 19.5 and 23.4 m; north-east screen wall 57.6 m long; entry wing roofs at 5.35, 9.65 and 13.75 m; street canopy at 4.5 m; atrium roof tilted from about 20 to 23 m; atrium canopy 5.4 m; loading court about 7 m below street. The roof is closed, so the court and seating bowl are not visible and are not modeled. Estimated or interpreted from photographs: brick course and window heights, bay counts, glass lean and mullions, sunshades, door positions, strut attachment heights, video screen height above ground, colours, night lighting and dock doors. Names, logos, screen content, banners and the plaza sculpture are omitted. Lidar predates the 2021 naming change; 2021 to 2025 photographs and undated NAIP imagery show the same massing.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.518,35.461,-97.512,35.466&bboxSR=4326&imageSR=26914&size=1100,1110&format=png&bandIds=0,1,2&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph from USGS and USDA NAIP. Exact capture date was not returned by the service. The completed hotel to the south places it after the 2018 lidar. Checked the white oval roof, one raised band crossing from south-west to north-east, four units beside its edge, grey atrium roof, two stepped wings and the recessed service court. No dimensions were taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.paycomcenter.com/about-the-arena/fast-facts",
+      "terms": "reference-only",
+      "use": "Address, 2002 opening, 108 ft exterior height as a check on the survey, and brick exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.paycomcenter.com/about-the-arena/improvements",
+      "terms": "reference-only",
+      "use": "Later multi-story atrium entrance and the published 75 by 21 ft size of the north video display."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Paycom_Center",
+      "terms": "reference-only",
+      "use": "Identity, former names, current tenants, continued use and planned replacement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paycom_Center_exterior_aerial_view.jpg",
+      "terms": "reference-only",
+      "use": "2024 oblique view: stepped north-east wing, tan and dark brick, concrete ring, screen wall, canopy struts and display."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paycom_Center,_Oklahoma_City_(Sep._2021).jpg",
+      "terms": "reference-only",
+      "use": "South-west atrium, teal portal, white fascia, sunshades and column-supported canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paycom_Center.jpg",
+      "terms": "reference-only",
+      "use": "2021 dusk view: blue-washed drum, green roof and canopy light lines, dark atrium with few lit rooms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Chesapeake_Energy_Arena_2017.jpg",
+      "terms": "reference-only",
+      "use": "North front: pale brick courses, windows, louvres, canopy struts and display position between struts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Oklahoma_City_May_2016_14_(Chesapeake_Energy_Arena).jpg",
+      "terms": "reference-only",
+      "use": "North-west wing and grouped upper windows."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OK_Panhandle_B1B_2018, tiles/okc-arena/survey.npz rows 480-566, columns 458-554 (local east -108 to 84 m, north -64 to 108 m), plus EPT returns in local east -110 to 90 m, north -55 to 135 m",
+      "use": "Siting, roof axis, wall and roof outlines, tier boundaries and all principal heights. Street datum 364.8 m, crown 33.1 m above it.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OK_Panhandle_B1B_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

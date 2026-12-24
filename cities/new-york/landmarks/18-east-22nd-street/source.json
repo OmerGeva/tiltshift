@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/18-east-22nd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified rendering of the five-story metal-fronted building at 18 East 22nd Street. Measured: 8.18 by 20.4 m plan, 29.45 degree clockwise rotation and 17.53 m main roof from NYC footprints. USGS lidar supplies the roof bulkhead about 2.6 m above the main roof, the two diagonal sloping monitors about 1.0 to 1.5 m high, their approximate plans, and the 0.45 m raised front. Lidar positions were shifted about 0.3 m to agree with the footprint. Estimated: storey heights, bay widths, cornice depth, ground floor behind the neighbor's canopy, entire rear facade, deck furniture, pole heights, monitor glazing, colors and lit rooms. The 2024 and 2022 NYC orthophotos were opened and compared by eye only. No photo pixels, plans, logos or lettering were used. PLUTO records 1925, which may be an approximate date.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016263, DOITT 853274",
+      "use": "Outline, rotation, main roof height and survey replacement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008500063",
+      "use": "Address, five floors, class O8, 26 foot frontage and recorded 1925 date.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 28 Web Mercator metres of the site",
+      "use": "Heights and plan of the roof bulkhead, two sloping roof monitors, front deck and parapet, relative to the main roof.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC Office of Technology and Innovation 2024 orthophoto, opened at zoom 20, with exact day not stated. Confirms the standing building, tan front deck with planters, brown stair enclosure, two pale ribbed diagonal monitors, two slim poles at the street parapet, taller white-roofed neighbors on both sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "NYC 2022 orthophoto. Confirms the same roof features two years earlier."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compass.com/building/20-e-22nd-st-manhattan-ny-10010/281902030912505205/",
+      "use": "Neighbor listing photo shows No. 18 to the right: blue-gray metal piers with rivets, three-part wide windows, paneled spandrels, small brackets and projecting sills. Facts by eye only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://openigloo.com/building/nyc/1016264-1008500064/manhattan-chelsea-12-east-22-street-10010",
+      "use": "Neighbor listing photo shows the dark bracketed top cornice and a strong cornice below the fifth floor of No. 18."
+    }
+  ]
+}

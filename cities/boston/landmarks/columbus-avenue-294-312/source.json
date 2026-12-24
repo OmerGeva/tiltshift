@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/columbus-avenue-294-312",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the attached row at 294–312 Columbus Avenue. The assigned city record is named 304 304A Columbus Av, but its single mesh covers the whole party-wall row, so the whole row is replaced. City address and parcel records list the houses separately. Measured: outline, bays and roof divisions from the city 3D model; heights and wall positions from 2021 USGS lidar. Heights are above the front sidewalk at about 4.2 m elevation. The city record uses the lower rear grade of 1.23 m, so its stated heights are about 3 m greater. 294 follows the lidar because its roof is about 6 m higher there than in the 2011 city model. Estimated: floor levels, window sizes, all rear openings, the Columbus fronts of 294 and 296, upper floors of 304–312, garden end walls, stoops, fences, colors and the exact form of roof equipment. The lower yards behind the row are not modeled. Lit rooms are illustrative. No sign lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-9K0DY-DO31T-5B42J (sheet BOS_H_5, catalog name 304 304A COLUMBUS AV)",
+      "use": "Row outline, placement, bay positions, roof divisions and replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT depth 11, class 2 and class 6 returns within 50 m of -71.074212, 42.3463987",
+      "use": "Sidewalk grade, wall and bay positions, cornice, parapet, mansard and roof heights, rooftop masses, and the current height of 294.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS spring 2025 overhead photo, captured between 2025-03-18 and 2025-04-23, no restrictions stated. Checked the continuous row, pale green bay roofs on 298–304, the tall mass and slatted canopy at 298, roof decks, the pale flat roof of 296 and the rounded ends of 294. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS spring 2023 overhead photo. Confirmed that the same roof layout and decks were present in 2023."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "City address records. Confirmed current addresses 294, 296, 298, 300, 302, 304–304A, 306–310 and 312 Columbus Ave."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lrgboston.com/prop-print/73490794",
+      "terms": "reference-only",
+      "use": "Listing photos of 300 Columbus and parts of its neighbors. Red brick, round bow, raised basement, arched brownstone entry, pale lintels, green cornice, slate mansard and dormers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.coldwellbankerhomes.com/ma/boston/306-columbus-ave-2/pid_65544787",
+      "terms": "reference-only",
+      "use": "Listing photo of the lower fronts of 304, 306 and 308. Tan stucco at 304, orange brick, dark grouped windows, doors at grade and iron fences."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hellocondo.com/boston-ma/community/312-columbus-avenue-02116",
+      "terms": "reference-only",
+      "use": "Listing photos of 312. Wide low stoop, brown stone entry, red brick and projecting bay."
+    }
+  ]
+}

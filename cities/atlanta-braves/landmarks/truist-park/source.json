@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "atlanta-braves/truist-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Truist Park, 755 Battery Avenue SE, home of the Atlanta Braves and in use in 2026. Original geometry shaped only by the USGS survey. MEASURED: field datum, field wall line, second-deck front, canopy plan, section and height, light towers, floodlight racks, both video boards, right-field terrace, outfield seating slopes, brick outfield range, restaurant roof and the position of the three gate canopies and paired gate towers. ESTIMATED: decks hidden below the canopy (levels carried in from the open ends and scattered returns), row and aisle counts, facade bay spacing and windows, column and strut layout, screen undersides, batter's eye height, water feature, tower lattice, dugouts, materials and colours. COMPROMISE: the field and first rows sit 2.35 m above their true level because the 32 m map terrain cannot hold the sunken bowl. Every roof, board and tower keeps its surveyed height above the true field, but the bowl reads slightly shallower than it is. The survey is from 2018, so left-field and bullpen seating added in 2025 and 2026 is not modelled. The Battery buildings next to the left-field corner, including the flat-roofed block touching it, are left out because the survey cannot show where the ballpark ends. SIZE: about 25 KB, over the 17 KB guideline, because the 28 irregular surveyed sections, four seating decks, canopy frame and four lattice towers share few repeated dimensions. Triangle counts are within the guideline at both levels. No names, logos, sign lettering, statues or screen artwork are drawn; signs are blank carriers. The overhead comparison used the public USGS/USDA NAIP photo listed below.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018 · tiles/atlanta-braves/survey.npz rows 430-570, columns 460-610 · EPT returns in local x -110..180, y -160..120 m (346,068 points, noise class 7 dropped)",
+      "use": "Field datum 294.17 m (median of 2,569 returns). Field wall, front of the second deck and both canopy edges at 6 degree steps around local (25,-25). Canopy 45.7 m at the lip, 44.7 m in the trough, 45.1 m at the rear, about 28-30 m wide. Decks near 10.6-15.5, 20.8-24 and, where open to the sky, 30-36 m. Floodlight racks to 49 m, rooftop sign returns to 52.2 m, main board to 47.5 m, smaller board to 34-36 m, four light towers to 63.4 m, right-field terrace 26.9 and 31 m, brick outfield range 12 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Truist_Park",
+      "terms": "reference-only",
+      "use": "Identity, 755 Battery Avenue SE, opening in 2017, renaming in 2020, field distances of 335 and 325 ft at the poles, sunken site, brick and precast exterior and a canopy over most seats."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/press-release/press-release-new-and-upgraded-offerings-at-truist-park-and-the-battery-atlanta-for-2026",
+      "terms": "reference-only",
+      "use": "Current name and use for the 2026 season. New left-field seating areas postdate the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP m_3308405_sw_16_060_20231007, captured 7 October 2023. Pale seamed horseshoe canopy with both ends open to the outfield, uncovered upper seats past the left-field end, separate right-field stack, red warning track, two shadows from the left-centre light towers, tree-lined street side and the parking deck to the north-east. Compared by eye; nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/project/suntrust-park",
+      "terms": "reference-only",
+      "use": "Architect's page. Overlapping decks, canopy ribs and raking struts, floodlights on the lip, lattice light towers and the restaurant below them, dark board backs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Suntrust_Park_3B_gate,_May_2017.jpg",
+      "terms": "reference-only",
+      "use": "Paired brick towers, cream cornices, tall divided panes, steel arch and flat entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Suntrust_Park_LF_gate,_May_2017.jpg",
+      "terms": "reference-only",
+      "use": "Repeated gate design, plain precast walls and narrower brick bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Suntrust_Park_viewed_from_Circle_75_Parkway,_May_2017.jpg",
+      "terms": "reference-only",
+      "use": "Right-field brick wall above a metal band, and the smaller board hung between two lattice towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SunTrust_Park_viewed_from_outfield,_May_2017.jpg",
+      "terms": "reference-only",
+      "use": "Order of seating decks, dark green seats, pale aisles, columns behind the top row and mowing pattern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SunTrust_Park_view_behind_home_plate,_May_2017.jpg",
+      "terms": "reference-only",
+      "use": "Relative position of the boards, light towers, dark batter's eye, pavilion seats and foul pole."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/500-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Ten-storey office building at Howard and First, also called Foundry Square IV. The 2023 USGS lidar and DataSF footprint set the plan, 45 degree bearing, 31.2 m terrace, 27.7 m bay, 33.3 m corner screens, 9.8 m west wing and the folded roof planes between 43.9 and 49.1 m. Heights are above the median lidar ground return beside the building, 6.21 m in the survey datum. Floor lines divide the measured terrace height into a tall lobby and six equal floors. Window counts, bay widths, wall colours and materials follow public photos by eye. The northwest face, ground-floor openings, terrace planting, cooling plant details, column spacing and lit rooms are estimated. Tenant signs, the entrance number and the plaza sculpture are omitted. The overhead image was inspected but not traced or measured.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39745922648584,37.7879,-122.39594077351416,37.7891&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead photo served by USGS, captured 2022-05-18, raster m_3712213_se_10_060_20220518. Shows the pale folded roof, a recessed plant well west of centre, a planted and decked terrace toward First Street, the low bay roof, two glass screens around the corner plaza and the narrow west wing beside a parking lot."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Foundry_Square",
+      "terms": "reference-only",
+      "use": "Identity as Foundry Square IV at 500 Howard Street, ten floors and completion in 2003."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.clarkpacific.com/project/foundry-square-iv",
+      "terms": "reference-only",
+      "use": "Red precast panels on Howard Street, punched and grouped window counts, white upper grid, portico columns and corner glass screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://studios.com/foundry-square.html",
+      "terms": "reference-only",
+      "use": "Folded roof and beige west core in the aerial view, plus the general double-wall glass system of the complex."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/foundry-square-iv/",
+      "terms": "reference-only",
+      "use": "Completion year, glazed First Street bay over an arcade and the red section north of it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Anthropic_Headquarters,_San_Francisco",
+      "terms": "reference-only",
+      "use": "January 2020 street view of the west side: blank beige core, glazed slot, red corner and roof valley."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000836, area_id 836, mblr SF3721119",
+      "use": "Site, outline, bearing and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23, EPT depth 6 to 10, longitude -122.3976 to -122.3958, latitude 37.7878 to 37.7892",
+      "use": "Ground, roof planes, terrace, bay, screen and wall positions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "austin/stones-throw-condominiums",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two stepped shed-roofed wings, two lower cross gables and a small open court. The outline is municipal. Roof planes, breaks, eaves and the 13.2 m high point were fitted to 2017 laser returns, with walls moved about 0.4 m to agree with them. The June 2022 NAIP overhead photo was opened and compared for roof layout and colour. No open exterior street photo was found: several listing pages refused access. Floor levels, stucco colour, window positions, parking openings, court galleries, balcony locations, the patio fence and night lighting are therefore estimates, informed by interior listing photos and facts. No rooftop equipment could be resolved in either the photo or the laser data, so none is shown. Nearby trees come from the city map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 550612 (3/-1_4/14)",
+      "use": "Site selection, stepped outer outline, open court, axis and comparison with the recorded maximum height of 44.33 US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 437846 · 2311 NUECES ST",
+      "use": "Address match. The point lies inside the footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7433865, 30.2873257",
+      "use": "Classified ground and building returns: six shed roof planes, two cross gables, gallery roofs, court opening, eaves near 9.2 m and a 13.2 m maximum above local ground.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 545397, 546006 and 602290",
+      "use": "Paved parking on the Nueces side and along the alley, and the court patio.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP orthophoto m_3009743_sw_14_060_20220608, served by USGS, captured 2022-06-08 at 0.6 m. Pale grey metal roofs, dark open court toward the west, higher south-east wing, paved alley to the east, and heavy tree cover on the north, west and south. No clear rooftop equipment. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://neuhausre.com/properties/austin/2311-nueces-st-4480971",
+      "terms": "reference-only",
+      "use": "Built 1981, stucco exterior, metal roof, slab foundation, balcony and covered assigned parking. The interior photo shows a sloped top-floor ceiling, sliding balcony door and green metal railing with horizontal bars."
+    },
+    {
+      "kind": "reference",
+      "url": "https://neuhausre.com/properties/austin/2311-nueces-st-02140116080012/",
+      "terms": "reference-only",
+      "use": "Private patio. The interior photo shows windows grouped three across and two high beside a sliding door and a board fence."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.forrentuniversity.com/tx/austin/stones-throw-condominiums/b5zh5z8",
+      "terms": "reference-only",
+      "use": "Search listing summary only, since the page itself refused access: Stones Throw Condominiums, 12 units on three storeys, built 1981."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "alabama/bryant-denny-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Closed bowl with four separate upper decks, two pitched sideline canopies, corner ramp drums and brick entry towers. Measured from the 2015 lidar: bowl centre and 2 degree clockwise axis, front and rear seating rings, deck fronts, canopy lips and eaves, end deck rims, tower tops, ramp drums, east annex and two flagpole tops. Heights are relative to a field level near 68.3 m. The model field sits 1.05 m higher so the interpolated terrain cannot cover it. Estimated from photos or structure: under-canopy seating rake, slab thickness, suite levels, sideline concourse floors and arches, portals, piers, window bays, video board size, unmeasured flagpole heights and all night occupancy. The survey predates the 2020 renovation. A low roof added beside the north entry, visible in 2023 imagery, has no permitted height and is omitted. A further premium seating project is planned and its completion was not confirmed. The close mesh is about 20 KB, above the 17 KB guide, because the aisles, portals, concourse bays and rim ribs around a 265 m bowl differ in angle and compress less than a regular building. The straight-down preview was compared with the 2023 overhead. Tier outlines, axis, canopies, ramps and crimson seating blocks agree. No names, logos, seals, statues or field lettering are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_AL_3County_2015_LAS_2017 · tiles/alabama/survey.npz height and ground arrays · local bounds x -630..-385, y -515..-225 m · bowl centre x -508, y -371",
+      "use": "Fitted in a frame turned 2 degrees clockwise. Lower bowl top at 87 m east and west, 98.5 m north and south, 14 m above the field. Canopy lip at 97 m and eave at 111 m, tops 47.8 m west and 49.2 m east. End deck rims 46.8 m north and 49.0 m south. North towers 36.5 m, south towers 38 m, corner ramps 28 m, east annex 34.5 and 16.5 m. Pole returns at 55.9 m north and 58.4 m south.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_AL_3County_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. USDA NAIP through USGS The National Map, tile m_3308752_ne_16_060_20230628, captured 2023-06-28. Confirms four upper decks, pale sideline canopies, corner ramp drums, two north towers, crimson west chairback blocks, a south crimson band and radial aisles. The field was bare or covered. Viewed for layout only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_University_of_Alabama_football_stadium,_Tuscaloosa,_Alabama_LCCN2011646781.tif",
+      "terms": "reference-only",
+      "use": "2010 oblique aerial. Canopy light strips on both sidelines, open end decks, corner video boards, ribbon boards, crimson end zones and rim flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bryant%E2%80%93Denny_Stadium,_Tuscaloosa_AL,_North_view_20160714_1.jpg",
+      "terms": "reference-only",
+      "use": "North front. Brick towers with pale crowns and open landings, three glazed bays, blank portal form, stepped parapet, ribbed deck underside, round ramps and seven poles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bryant-Denny_south_2010-09-04_Altered.jpg",
+      "terms": "reference-only",
+      "use": "South front. Brick arches below a row of tall pale piers, tower landings and cantilever ribs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BDS_West_2010-11-26.jpg",
+      "terms": "reference-only",
+      "use": "West seating colour, canopy over the upper deck, ribbon board and mid-bowl portals."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bryant%E2%80%93Denny_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address at 920 Paul W. Bryant Drive, expansion dates, grass field and current use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://buildingbama.ua.edu/projects/bryant-denny-stadium-renovations-and-addition",
+      "terms": "reference-only",
+      "use": "Scope and dates of the 2020 renovation, which followed the lidar survey."
+    }
+  ]
+}

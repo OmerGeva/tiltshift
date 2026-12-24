@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/146-lawrence",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the paired four-storey row houses at 146-148 Lawrence Street, Downtown Brooklyn, one building in the city records. Measured from public surveys: plan, the 12.3-13.2 m sloping front roof, 13.8 m street parapet, 6.4 and 6.7 m rear roofs, party walls, 146 stair bulkhead, chimney, hatch, condenser row and the storey projecting about 1 m over the shops. Judged by eye from photos: six narrow windows on each upper floor, wall units, stucco color, second-floor openings, awnings and roof colors. Estimated: window sizes, shopfront divisions, all rear and yard windows, balcony railings, small vents, and the position and height of the newer bulkhead on the 148 roof and skylight sheet at the rear, which postdate or are absent from the survey returns. Signs are blank. The lidar and aerial predate the finished 24-storey neighbor at 150 Lawrence Street, which the current city pack omits, so the south party wall is exposed here.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3000397, DOITT 370521",
+      "use": "Site identity, lot frontage and rear extent.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 370521",
+      "use": "Plan and split between the front block and the lower rear block, from the matched roof faces in the city pack.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001510035",
+      "use": "Address, lot frontage and depth, four floors and commercial and residential use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT returns within 26 m of 40.69177, -73.98657",
+      "use": "Roof slope, parapets, stair bulkhead, chimney, hatch, condenser row, rear balconies and the projection over the shops.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophotography, exact capture day not published in the service. Overhead check at zoom 20: white roofs on 146, tan roofs on 148 with a white front strip on its rear block, shadowed drop between front and rear blocks, five condensers in a row, stair bulkhead on the party line, separate grey bulkhead on 148, grey enclosure at the southwest corner. No pixel measurements or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forum.newyorkyimby.com/t/new-york-150-lawrence-street-ft-floors/22817",
+      "terms": "reference-only",
+      "use": "Street photo posted January 18, 2026 looking south on Lawrence Street, and 2024 construction photo. Six narrow windows per upper floor, wall units between top windows, grey stucco, dark coping, projecting second floor, red canopy at 148 and dark green barrel awning at 146."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/history/row-houses-at-146-148-lawrence-st-in-downtown-brooklyn",
+      "terms": "reference-only",
+      "use": "Article text only: former row houses with later stucco front, new windows and commercial storefronts. Its Google images were not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filings for BIN 3000397: existing four storeys and 45 ft, restaurant renovation at 148 with status updated in 2026. Confirms the building still stands."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/415-red-hook-lane",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of The Lane, a 21-storey apartment building finished in 2017. Footprint edges come from the city survey. 2017 lidar gives the rear roof at 9 m, lower roof near 43.5 m, main roof near 64 m, parapets near 45 and 65 m, plant screen near 74.6 m and equipment to 76.2 m, plus the lane setback and the depth and width of the projecting front. Upper walls are held to the surveyed party line where returns run slightly past it. The 2.863 m residential floor pitch is derived by fitting 19 equal floors between the measured podium and main roof. Window sizes and offsets, frame rhythm, storefronts, supports, rear podium openings, north and east window layout, terrace furniture, planting, colours and lit rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1284470, BIN 3425971",
+      "use": "Site, bearing, street edges, party walls, replacement centroid and 2018 construction year. Roof height 210 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001547501",
+      "use": "Address 415 Red Hook Lane, 21 floors, 108 homes and retail use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 3425971, globalid 658347ad-96d6-437d-9033-b046831e5620",
+      "use": "Position of the cooling equipment in the east half of the roof plant enclosure.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_985190.copc.laz and 20170504_987190.copc.laz, returns within 45 m of the site",
+      "use": "Measured rear, lower and main roof levels, parapets, lane setback, projecting front and open rooftop plant enclosure.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2017/8/24/tour-415-red-hook-lane-ennead",
+      "terms": "reference-only",
+      "use": "Identity, Ennead as architect, 2017 completion. Glass front facing south, brick with paired punched windows elsewhere, glazed west corner, dark two-storey frames and recessed retail floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cityrealty.com/nyc/market-insight/features/the-new-skyline/new-downtown-brooklyn-rental-415-red-hook-lane-tops-off-construction-gets-composite-facade/5049",
+      "terms": "reference-only",
+      "use": "Published 210 ft roof and 244 ft bulkhead heights, brick and window-wall materials, retail base and former buildings cleared in 2015."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 overhead orthophoto, opened and inspected. Exact capture day not stated. Shows a pale lower terrace on the south and west, a furnished main roof terrace, a tapered open plant enclosure split in two with twin cooling fans on the east, a low shaded rear roof and close party walls with the older neighbors."
+    }
+  ]
+}

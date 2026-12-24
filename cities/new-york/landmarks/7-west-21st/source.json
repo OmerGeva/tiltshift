@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/7-west-21st",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified rendering of the 2017 through-block residential building at 7 West 21st Street. The city footprint supplies the outline. Returns from the May 2017 laser survey supply the roof, terrace, bulkhead and courtyard heights; they were shifted by up to about 1.5 m to sit on the city outline. Floor spacing divides those measured heights evenly. Facade member sizes and depths, parapet and cornice heights, storefronts and bay windows on 22nd Street, small lot-line windows, courtyard glazing, planters, furniture, trees and lit rooms are estimates or invented. The survey was flown during completion, so roof furniture follows the general arrangement seen in later city orthophotos. No image, drawing, sign lettering or protected plan is embedded or traced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1090231, DOITT 1279565",
+      "use": "Placement, plan outline, wing and lot-line dimensions, removal of the survey duplicate. The recorded 144 ft roof height was not used because the later laser survey shows the upper floors.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008237507",
+      "use": "Address, 18 floors, frontage and lot check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "EPT nodes intersecting 48 m around -73.9911297, 40.7409481, flown May 2017 (NOAA 9306)",
+      "use": "Heights above ground of both main roofs, the rear terraces, bulkheads, courtyard deck, lounge roof and sunken court, with their offsets.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1090231, two records",
+      "use": "Positions of the two rooftop cooling towers.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "City of New York orthophoto, 2024 capture, opened at the site. Checked two separate slabs, the planted court between them, rear terraces, twin-fan cooling tower in a screened well on the north roof, bulkheads at the west side of both roofs, small east stair heads, and the lower building beside the south wing. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "City of New York orthophoto, captured April 14 to May 2, 2018. Checked the finished roof planting, paving and equipment arrangement, and the sunken court. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ma.com/7-west-21st.html",
+      "terms": "reference-only",
+      "use": "Architect's page. Checked completion in 2017, two 18-story buildings, white and gray terracotta, granite-colored base, zinc cornice, aluminum storefront, bay windows, gray brick court walls and the window rhythm of each street front. No drawing or photo was traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/flatiron-union-square/7w21-7-west-21st-street/58905",
+      "terms": "reference-only",
+      "use": "Exterior photo. Checked the 21st Street rhythm of one wide, three groups of five and one wide bay, and the small windows in the pale east wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.citylandnyc.org/new-adjmi-designed-through-block-building-proposed-for-vacant-site/",
+      "terms": "reference-only",
+      "use": "Checked the 185 ft design height, absence of street setbacks, courtyard, materials and the revised 22nd Street base."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "dartmouth/memorial-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Memorial Field, renamed Buddy Teevens Stadium at Memorial Field in 2024, in use. The 2016 lidar postdates the 2015 west stand and 2006 east stand. MEASURED from lidar, relative to the pitch at 153.0 m: axis 12.55 degrees west of north; field centre from both goalposts; west stand 112.5 by 26.7 m, seating 2.15 to 14.2 m, rail 15.4 m; press block 34.9 by 6.6 m with roof at 19.35 m; projecting centre pavilion 15.0 m wide, top 21.9 m; press roof lamps about 22.2 m; three masts at 18.9, 19.1 and 21.1 m; east stand about 129 m long, 2.1 to 7.35 m; south bleachers 51.7 by 5.7 m, top 2.96 m; scoreboard 11 m wide, 5.05 to 10.0 m. Gate positions come from gaps in the seating returns. REGULATION: football field 120 by 53.33 yards, goal width and a 400 m, eight-lane track fitted between the measured stand fronts. ESTIMATED: arch sizes and spacing within the measured wings (nine bays per side counted from photographs), row counts, window divisions, plant, vines, gates, colours, lamp counts, night occupancy, sprint chutes, end openings and concourse interior. The survey shows a level pitch, but the pack's displayed 32 m ground grid rises about 1 m at the northwest bend. The pitch and track follow that ground, so that bend is slightly tilted. OMITTED: Floren Varsity House and its roof lamps, the practice hall, other separate buildings, names, numerals, emblems and artwork. North end bleachers seen in 2025 and stored bleachers are omitted because the survey does not support their game-day position. The south bleachers are portable and absent in the overhead photo. Changes after 2016 are not measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_VT_Connecticut_River_2016_LAS_2018 · survey.npz height and ground, local x 280 to 480, y -430 to -200 m · EPT nodes at depth 6 to 11 over the same bounds, 195,982 returns",
+      "use": "Site and axis, stand cross-sections, press block, pavilion, masts, scoreboard, goalposts, portable bleachers and pitch level at 153.0 m. Local centre x 382.14, y -300.44 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_VT_Connecticut_River_2016_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, NAIP Plus, exported over local x 240 to 560, y -480 to -160 m. Capture date not established because the image catalog query timed out. Opened to check two unequal stands, seating notches, central chairback block, press roof, green north and red south bends, sprint chutes and a shallower south part of the east stand. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Field_(Dartmouth)",
+      "terms": "reference-only",
+      "use": "Identity, 4 Crosby Street address, 2024 renaming, current use, 2006 turf and eight-lane track."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Field_exterior,_Dartmouth_College.jpg",
+      "terms": "reference-only",
+      "use": "Crosby Street front: two tiers of arches, nine bays per side, tall central arch, cornice, raised brick centre."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Buddy_Teevens_Stadium_at_Memorial_Field,_Dartmouth_College.jpg",
+      "terms": "reference-only",
+      "use": "October 11, 2025 view: green east seating, end bleachers, scoreboard, yellow goalposts and white field border."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.engelberth.com/portfolio/dartmouth-college-memorial-field-west-stands-renovation/",
+      "terms": "reference-only",
+      "use": "Preserved brick front, precast west stand, glazed press rooms, rooftop lamps and plant, portals, walkway and guard rail."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stadiumjourney.com/stadiums/memorial-field-dartmouth-big-green",
+      "terms": "reference-only",
+      "use": "South scoreboard, light masts, end piers and overall appearance."
+    }
+  ]
+}

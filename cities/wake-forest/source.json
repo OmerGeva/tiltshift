@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "wake-forest",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "0d495fbd08e54320c2a3256c6d6eff39406cf946b2dceb4ac67d7371f11b2105",
+    "survey.npz": "2c12e902261b29cc010a66f0f36c027d208d3c02f2c74943fd6252a190783850"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 37067",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_37067_roads.zip": "3e140f5f8dd5db6528c73dfcb6184749a539bdb2efc538ce784626871cf54325"
+   }
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/kohl-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Kohl Building (Alvinza Hayward Building), 400 Montgomery Street, San Francisco Landmark 161. Outline from the DataSF footprint. Wall planes, the 44 m cornice, 45.3 m parapet, 47.7 m penthouse, 51.7 m bulkhead, ledges, typical sills, street bay centres and low rear roofs measured from USGS laser returns, rounded. Heights are above local ground. Estimated: window sizes, ground and mezzanine openings, moulding profiles, column sizes, court and rear window layout, small roof equipment, colours and night lighting. Carved ornament is reduced to plain blocks and all lettering is omitted. The low north annex and rear roofs inside the same footprint record are simplified. The 2025 overhead photo is overexposed and the taller neighbour leans over the north wing in it, so that wing's roof relies on laser returns.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, captured 5-8 February 2025, CC0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked the pale flat roof, narrow west recess, central bulkhead, dark plant enclosure south of it, small frame at the west parapet and abutting taller neighbours to the north and east. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanning.s3.amazonaws.com/default/files/meetingarchive/planning_dept/commissions.sfplanning.org/hpcpackets/2011.0808A.pdf",
+      "use": "City planning report. Checked address, lot, landmark number, 11 storeys, 1901 and 1907 dates, Colusa sandstone, lion head course above the third floor, ninth floor water table and the arrangement of bays. Drawings not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf161.asp",
+      "use": "Checked H-shaped plan, three-part composition, giant order and street-corner appearance, including seven California Street bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://artandarchitecture-sf.com/the-haywardkohl-building.html",
+      "use": "Checked facade colour, painted base, arched Montgomery Street entrance, banded columns and bracketed cornice."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003076, block/lot 0239009. Filtered row 3075, pack san-francisco/3/2_3/147",
+      "use": "Site, orientation, H-shaped outline, ground level and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths through d10, 60 m square radius around -122.4025818, 37.7931566",
+      "use": "Wall planes, cornice and ledge heights, sill heights, bay positions, court depths, annex roofs and rooftop volumes.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "boston/northeastern-isec",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original six-storey science building at 805 Columbus Avenue. Measured from the city survey, which rests on March 2021 aerial photogrammetry: the two-lobed pod outline, laboratory bar corners, 27.6 m pod roof, 28.5 m veil edge, 30.5 m raised roof, three lightwells, 40.5 m and 35.9 m bar roofs, 36.9 m service block, plant well and stacks. Estimated by eye: storey heights, veil curvature, fin count and width, window bays, occupied rooms, entrance canopy, stair, small fans, beds and trees. The garage-side windows and loading doors had no clear photo and are assumed. Fins are fewer and wider than the real ones. The separate EXP building, the neighbouring garage, the footbridge and the shared plaza are left to the city map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-AI0MX-XI3VR-YVDWE, sheet BOS_G_5",
+      "use": "Position, outline, roof levels, lightwells, plant well and stacks, and the footprint replaced on the map.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "MassGIS spring 2025 orthophoto, flown between 18 March and 23 April 2025, viewed straight down through the Massachusetts_Aerial_Imagery_2025 tile service. Observed a white pod roof with a raised inner tier, three glazed lightwells, a dark fin edge around both lobes, an open plant well with two large fans at the rail end, a row of round exhaust fans towards the avenue, and clear gaps to the garage and EXP. No imagery is traced, measured or bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.payette.com/?p=1363",
+      "terms": "reference-only",
+      "use": "Architect project page. Bronze solar veil over glazed offices, zinc-coloured laboratory bar, two lower veils parted by a glazed slot, avenue stair, recessed ground storey and night appearance. Visual study only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Interdisciplinary_Science_and_Engineering_Complex",
+      "terms": "reference-only",
+      "use": "Address, six storeys, central atrium, fixed solar shading and separate footbridge and EXP building. Facts only."
+    }
+  ]
+}

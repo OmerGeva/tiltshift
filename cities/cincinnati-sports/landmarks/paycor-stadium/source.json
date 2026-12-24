@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "cincinnati-sports/paycor-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Paycor Stadium (Paul Brown Stadium until 2022), the open home of the Cincinnati Bengals. Measured from the USGS survey: placement, a long axis 39.5 degrees counterclockwise of north, field level 146.2 m, bowl and deck edges, both canopies (crest about 60.6 m east and 59.8 m west above the field), shell decks near 33.4 m, display roofs near 40 and 46 m, a mast near 52 m, the upper concourse near 10.6 m and the southeast wing near 19.6 m. The survey records top returns only. Estimated from photos by eye: seating hidden below the canopies, suite levels, facade panel layout, openings, display faces and undersides, strut form, colors, entries and lighting. Row, aisle and column counts are simplified. The football field uses regulation dimensions and its center is inferred from the surrounding bowl. The exterior follows the 2021 survey and 2023 overhead image. Seat replacement and a larger videoboard announced for 2027 are not shown. Team marks, roof lettering, field artwork, advertising and signs are omitted. The field is raised 0.8 m to stay clear of the smoothed terrain. The mesh is over the 17,000 byte guide because it carries two 228 m canopies with their struts, three seating levels, both display roofs and the concourse. The pack has no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OH_StatewideP3_6_B21 top returns and ground in tiles/cincinnati-sports/survey.npz. Pack-local bounds x -540 to -150 m, y -270 to 130 m, about lon -84.51824 to -84.51373, lat 39.09357 to 39.09717. Stadium center x -345.23, y -67.36 m",
+      "use": "Placement, axis, plan and heights. Canopy inner edge 90.5 m and outer edge tube 123.6 m from the long axis at midfield. Canopy tips 228 m apart. Shell deck 33 to 34 m, club deck front 13 to 14 m, visible upper deck front 28 to 29 m, northwest deck 14 to 32 m. All heights above field level",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_StatewideP3_6_B21/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-84.51824210900611,39.09356794691526,-84.51373391916836,39.09717098852228&bboxSR=4326&imageSR=26916&size=1300,1330&format=jpg&f=image",
+      "use": "Straight-down USDA NAIP photo via USGS, frame m_3908460_ne_17_030_20230522, captured 2023-05-22. Checked two white pointed canopies with an outer lattice, open corners, the split northwest stand, angled display roofs, southeast wing, plaza and curved northwest walk. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Paycor_Stadium",
+      "use": "Identity, 2000 opening, current use by the Bengals, 2022 name change, open corners, artificial turf and planned 2027 seat and videoboard work.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Cincinnati-paul-brown-stadium2.jpg",
+      "use": "Downtown facade materials, raking canopy struts, lift core, seating tiers and mast by eye. Public domain photo.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_interior_2017.jpg",
+      "use": "Dark green seats, three sideline levels, white fascias, suite band and display frame by eye.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_2022b.jpg",
+      "use": "River elevation, canopy profile and white, mesh and glass panels by eye.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bengals.com/news/2026-paycor-stadium-renovations-first-look",
+      "use": "Current status. The 2026 work was mainly suites, clubs and interiors, with seats and a larger videoboard planned for 2027.",
+      "terms": "reference-only"
+    }
+  ]
+}

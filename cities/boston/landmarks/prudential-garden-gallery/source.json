@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/prudential-garden-gallery",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the glazed lean-to gallery on the South Garden side of the Prudential Center's Belvidere retail wing, north of The Belvidere at 100 Belvidere Street. It has no separate street number in the city's address points; the survey lists it under the complex address, 800 Boylston Street. It is a separate survey model from the retail wing, tower and residences, which are left alone. Measured: outline and bearing (2011 survey), roof slope and garden deck (2021 lidar). The roof meets the wing 10.7 m above the map's local grade, and flashing brings the model to 10.84 m, against 10.6 m in the survey. The true garden is a deck 4.9 m above that grade. The map draws the garden at grade, so an invented plain stone base spans the difference. Estimated: 17 roof ribs, wall bays, mullions, rails, gutter size, glass tint, purlins, party walls and occupied bays. No doors were confirmed, so none are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-XXBYL-4ZMWM-7BCM9 in sheet BOS_G_5",
+      "use": "Site, curved footprint, bearing, and comparison with the 10.6 m survey height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, octree returns within 20 m of 71.0825179 W, 42.3464032 N",
+      "use": "Roof plane from 15.3 to 13.5 m NAVD88, garden deck at 9.5 m, adjoining wing roof at 15.7 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n43w072, sampled through the published 64 m Boston terrain grid",
+      "use": "Local grade of 4.6 m used to set the deck and roof heights.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2025, exact day not stated. The gallery is present, with a glass roof, parallel light transverse ribs, a rounded north end, a pale garden edge and no rooftop equipment. It touches the retail wing on the west and The Belvidere on the south. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023, exact day not stated. Same roof layout and connections. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://aknextphase.com/bostons-hidden-gems-pru-garden/",
+      "terms": "reference-only",
+      "use": "Garden photographs and center map. White roof edge, slim pale framing, tall glazing, and the Belvidere Arcade beside the garden."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/MA-01-BB80",
+      "terms": "reference-only",
+      "use": "Context for the 2000-2001 redevelopment and the adjoining residences."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gis.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Address check. 100 Belvidere St is the neighboring residence; no separate address point was found for the gallery."
+    }
+  ]
+}

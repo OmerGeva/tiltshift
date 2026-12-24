@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/199-new-montgomery",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "199 New Montgomery, a 16-story residential building of 2004 at Howard and Natoma streets. DataSF gives the footprint and mask. USGS laser returns, taken from local ground near 8.0 m, give the main roof at 45.7 m, wing parapet 47.1 m, Howard Street parapet 48.15 m, core wall 52.4 m and plant screen 52.95 m. Regular returns support a floor spacing near 2.72 m. Bay widths, pier relief, base levels, roof plant shapes, rear window layout, colors and night lighting are estimates. Facade rhythm was counted by eye from public photos. The entrance sculpture and artist-made wall lights are left out. Plain lamps stand in for the lights.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 5 to 8 February 2025, CC0-1.0 per https://www.fisheries.noaa.gov/inport/item/75476. Checked the L-shaped roof with rear notch, pale parapets, open braced plant screen at the Howard end, framed plant beside the core, two pale roof rooms, planted deck and lower neighboring roof. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hellermanus.com/199-new-montgomery",
+      "use": "Architect page and photos. 16 stories over retail, brick above a pale base, belt courses, four bays on Howard, taller corner with paired brackets, and plain core wall behind. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfhighrises.com/building/199-new-montgomery",
+      "use": "Building identity, 16 floors, roof deck, and photo check of the New Montgomery and Natoma elevations. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3722083 is 199 New Montgomery Street. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record 3722099 gives 2004 as year built. Date check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002567, mblr SF3722083. Filtered row 2566, pack san-francisco/3/2_2/75",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 11, 124 m square centred on -122.3991092, 37.7866055",
+      "use": "Wall faces, roof levels, parapets, plant screen, core wall and maximum height above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

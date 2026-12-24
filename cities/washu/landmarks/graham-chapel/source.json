@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "washu/graham-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Graham Chapel alone, a stylised original model. Position, axis, roof, battlement levels, turret and pinnacle heights, buttress spacing, west porch, north entry block and landing were measured from the 2017 USGS lidar. The pack has no procedural building here, so nothing is replaced and nearby buildings and trees are not modelled. Estimated by eye: window sills, arch heights and tracery, turret stages between the measured shaft and tip, string courses above the lower buttress stages, quoins, doors, lanterns, gable merlon count, annex openings, ramp details and all colours. Carved bosses, shields and the stained glass scene are left out or reduced to plain blocks. The lit panes are illustrative. The overhead check used the MSDIS 2023-2024 leaf-off image and an undated USGS NAIP Plus view; no exact capture date is given by either service. Nothing was traced or measured from imagery. The lidar is from 2017; the later overhead photo shows the same building outline, and the university listed the chapel as open for daily reflection in 2024.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MO_StLouis_2017_LAS_2018 EPT depth 0-9, 25,760 returns at local x -290..-210, y -5..50 m; survey.npz rows 516-533, columns 372-401 (x -280..-220, y 8..44 m)",
+      "use": "Placement, 7.2 degree clockwise axis and form above local grade 167.45 m: turret centres 38.5 by 14.9 m apart, tips 23.8-24.0; ridge 15.8, roof slope 0.44; side battlements 12.9/13.5; seven buttresses per side at about 4.57 m spacing, stages at 3.5 and 8.8, pinnacle returns to 16.9 (one south group with overhanging tree returns excluded); gable battlement 17.6, west pinnacle 19.0; west porch deck 4.2 and parapet 5.1; north annex 14.6 by 5 m, roof 3.6, parapet 3.9-4.4; landing 0.6, walls 1.5.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/79003636_text",
+      "use": "National Register text: identity, 121 by 45 ft rectangle (cross-check only), corner turrets, eight buttressed bays, west main front, large east window; campus red granite, limestone trim and pale green slate."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://stateimagery.msdis.missouri.edu/arcgis/rest/services/Missouri_6inch_Statewide_2023_2024_Dynamic/ImageServer",
+      "use": "Overhead photo, Missouri Spatial Data Information Service, 2023-2024 leaf-off, exact date not stated. One plain gabled slate roof without skylights or equipment, four pale corner turrets, regular south buttresses and pinnacles, west porch, detached neighbours to the southwest and south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS NAIP Plus, capture date not stated in the export. Confirms the low north entry block and landing near the east end, which lie in shadow in the state image."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vinci-hamp.com/wp-content/uploads/2016/05/Graham-ext-.jpg",
+      "use": "North side: turret stages, four-light windows, stepped buttresses, crocketed pinnacles and annex openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vinci-hamp.com/wp-content/uploads/2016/05/graham-entry.jpg",
+      "use": "Annex west doors, battlements, lanterns, landing and ramp walls."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vinci-hamp.com/wp-content/uploads/2016/05/historic-.jpg",
+      "use": "Domed turret caps, east gable without a central pinnacle, eight side windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://source.washu.edu/app/uploads/2016/08/graham_chapel.jpg",
+      "use": "West gable: raking battlement, seven-light window, pinnacle and open lanterns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://source.washu.edu/app/uploads/2003/11/399_t.jpg",
+      "use": "Whole west front: porch with arched timber doors and terrace parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orsel.washu.edu/2024/05/09/graham-memorial-chapel/",
+      "use": "Current use as a campus chapel open on weekdays."
+    }
+  ]
+}

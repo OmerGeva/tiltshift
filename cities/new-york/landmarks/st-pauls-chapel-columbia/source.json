@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/st-pauls-chapel-columbia",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the chapel at 1160 Amsterdam Avenue on Columbia's Morningside campus (BIN 1084464). Measured from the NYC footprint: orientation, 43.4 m by 25.1 m plan, cross arms, corner bays and 6.15 m apse radius, rounded to a symmetrical plan. Measured from USGS lidar, above 45.3 m NAVD88 grade: side roofs 11.9 m, gable eaves 16.7 m, ridges about 19.1 m, lower dome eave 25.3 m, upper eave 27.4 m, dome crown 31.1 m and lantern to about 35.2 m. The lidar and footprint centers differ by about 1 m, and placement follows the footprint. Estimated by eye: column sizes and spacing, drum wall setbacks, window and door openings, bands, balustrades, steps, lamps, colors and night lighting. The local map ground is level, so the lower Amsterdam Avenue grade (about 2 to 3 m down in the lidar) hides part of the apse base. One survey tree whose canopy cut through the porch balustrade is cleared; the overhead photo shows low planting there. The inscription, stained glass scenes and relief carving are omitted; the west medallion is a blank disc.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYC Office of Technology and Innovation, collected in 2024, exact day not stated. Sixteen dome ridges, green tiled dome and cross roofs, gray half-cone over the apse, pale flat porch roof, sunken side roofs, no rooftop plant or skylights, and clear gaps to Avery, Fayerweather and Philosophy halls. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/St._Paul%27s_Chapel_(Columbia_University)",
+      "terms": "reference-only",
+      "use": "Name, location, red brick with limestone trim, green glazed clay roof tile. Its count of 24 dome windows was not used: the overhead and exterior photos show 16 drum bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_University_-_St._Paul%27s_Chapel_(48170364046).jpg",
+      "terms": "reference-only",
+      "use": "West porch: four columns, two end blocks, balustrade, round gable panel, lamps and steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Columbia_jeh.JPG",
+      "terms": "reference-only",
+      "use": "Layered cornices, drum tiers, arched drum windows and lantern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Garden_and_apse_of_St._Paul%27s_Chapel,_Columbia_University,_New_York_City.jpg",
+      "terms": "reference-only",
+      "use": "Large round window and doorway in a gabled arm, side balustrades and evening light in the lantern and drum."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Paul%27s_Chapel,_Columbia_University,_Howells_%26_Stokes_(14581469790).jpg",
+      "terms": "reference-only",
+      "use": "Early view from the east: apse window bays, round panels, attic piers, corner bays and lower drum panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_of_Paul_Chapel_restoration_jeh.jpg",
+      "terms": "reference-only",
+      "use": "Street number 1160 Amsterdam Avenue posted at the site."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 593730, BIN 1084464",
+      "use": "Site, orientation, plan dimensions, apse radius, survey replacement mask and roof height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 96 m square centered at -73.9610, 40.80795",
+      "use": "Porch, side roof, gable, apse, drum, dome and lantern elevations, and the grade on each side.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

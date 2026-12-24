@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/agganis-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the enclosed arena at 925 Commonwealth Avenue. Plan corners, roof tiers, towers, canopies, rooftop units and screens follow the Boston 3D survey (2011 photogrammetry). Heights are survey values less 7.3 m, which moves the catalog ground of 5.28 m to the 12.6 m terrain at the origin and was checked against 2021 laser returns. The generated buildings next door keep the catalog ground, so they stand about 7 m taller than surveyed relative to this model. A survey slab beside the arena is redrawn as a street level brick plaza because laser ground returns there match the street. Estimated: window and pier counts, facade openings on the west, east and north sides, loading doors, lobby mullions, flag count and colors, planters, mall trees, lawn edge and night lighting. The roof is opaque, so the ice and seating are not visible and are not modeled. Sign lettering, sponsor marks and the statue at the corner are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, flown 18 March to 23 April 2025. Checked the long white roof with rounded ends, eight white rooftop units in two groups of four, four dark tower roofs, white cross ducts on the east side, glazed strips in the corner canopies and the brick mall with planters. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Second view of the same roof layout and the gap between the arena and the recreation center."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Agganis_Arena",
+      "terms": "reference-only",
+      "use": "Address, 2005 opening, enclosed ice arena use and capacity. Its exterior photo shows curved brick over a stone base, tall windows between stone piers, raked flagpoles and a broad metal canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://wileen-kao-nd12.squarespace.com/boston-university-student-village-arena",
+      "terms": "reference-only",
+      "use": "Visual check of the southwest entrance, glass band and pale panels above the canopy, planters, brick paving and the blank northeast wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stadiumjourney.com/stadiums/agganis-arena-s1213",
+      "terms": "reference-only",
+      "use": "Visual check of the entrance lighting at dusk and the closed roof over the ice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.engr.psu.edu/ae/thesis/portfolios/2007/AMK316/FINAL%20Background.pdf",
+      "terms": "reference-only",
+      "use": "Search summary only: brick and precast panels, punched windows and curved north and south facades."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-E6DAH-DDRMN-TBTTN, 899 - 925 COMMONWEALTH AV, sheet BOS_E_4",
+      "use": "Arena outline, roof, tower, canopy, screen and rooftop unit corners and heights, less the 5.28 m catalog ground. Also the outline of the plaza slab beside it.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT nodes to depth 9 within 110 m of -71.1178, 42.3522",
+      "use": "Check of roof, canopy and tower heights. Street and plaza returns near 13.1 m show that the 8.8 m slab is ground level paving.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Local terrain grid, tile n43w072",
+      "use": "Ground elevation of 12.6 m at the model origin.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

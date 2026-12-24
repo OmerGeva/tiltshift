@@ -3,14 +3,23 @@
   "id": "new-york/520-park-avenue",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The public footprint bounds the thin tower. The projected bay windows, upper balconies, setbacks and open crown are stylized. The top of the corner piers follows the survey height.",
+  "checked": "2026-12-24",
+  "description": "Original geometry. Measured: the 18.2 by 20.5 m ground footprint, position, bearing and 238.05 m roof height, the 20.8 m roof of the Grolier Club beneath the overhang, and the two rooftop fans. Published facts: the tower stands 15 feet (4.6 m) behind its street front, has oriels on three sides, and cantilevers over the Grolier Club. Estimated: the footprint record stops at the lot line, so the 9.1 m width of the overhang and its 25 m underside are judged by eye and from an indexed report of 30 added feet. Storey levels, the 202.8 m shoulder, the crown levels, window widths, water tank sizes, the rear garden and the little-documented west and lower east walls are also estimates. The crown sits west of center with four chimneys and open screens, beside a copper-roofed pavilion. Balcony count follows the seven homes described above the 39th floor. The rooms lit at night are invented.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1262645, BIN 1090526, nyc-buildings-000.csv line 44504",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 238.05 m.",
+      "use": "Position, bearing, ground footprint, replacement centroid and 238.05 m roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1040804, DOITT 424463",
+      "use": "Outline and 20.8 m roof height of the Grolier Club, to keep it in place below the overhang.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -25,22 +34,37 @@
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
     {
-      "kind": "reference",
-      "url": "https://www.ramsa.com/expertise/project/520-park-avenue-0",
-      "terms": "reference-only",
-      "use": "Limestone cladding, orientation of bay windows and balconies high on the tower."
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1090526, globalid 03ea7804-81e5-4e69-a717-7da7814e644a and 5e3ca653-5d07-4444-a11c-90fb8ac422d1",
+      "use": "Position and plan size of the rooftop cooling equipment.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
     {
       "kind": "reference",
-      "url": "https://www.skyscrapercenter.com/building/520-park-avenue/14878",
+      "url": "https://www.ramsa.com/expertise/project/520-park-avenue-0",
       "terms": "reference-only",
-      "use": "Check roof piers, window proportions and the deeper openings at the crown."
+      "use": "Limestone cladding, three-storey base, 15 foot setback, oriels on the south, east and north, corner chimneys, copper-roofed pavilion, balconies, arched entrance with bronze canopy and rear garden. Window rhythm and crown composition checked by eye in the project photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/park-fifth-ave-79th-st/520-park-avenue/review/37601",
+      "terms": "reference-only",
+      "use": "The right to cantilever over much of the Grolier Club, the asymmetric top and the water tank enclosure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/520-park-avenue-upper-east-side039s-tallest-building-nears-completion-flaunts-limestone-base/20881",
+      "terms": "reference-only",
+      "use": "Street photos of the finished base. Count of base windows, balustrade, grouped lower windows and the large arched window under the overhang."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 overhead orthophoto, exact capture day not stated. Opened and inspected: four corner chimneys, two round tanks and two fans in the open crown, a dark hipped pavilion on the eastern shoulder, and a roof extending east over the Grolier Club. Visual check only."
     }
   ]
 }

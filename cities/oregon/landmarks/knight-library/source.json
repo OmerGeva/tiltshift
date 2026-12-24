@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "oregon/knight-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Knight Library with its 1937, 1950, 1966 and 1994 parts. Plan extents, roof decks, parapets and rooftop volumes are measured from the 2008 USGS lidar; Facade divisions, opening sizes, string-course heights, entrance steps, colors, lit rooms and roof joints are estimates by eye from photographs. The dark 1966 rooftop returned few laser points, so its deck level relies on sparse returns and the measured rim. The height of the masts rests on one return at the east pavilion, repeated at the west. The west end of the north recess is mirrored from the east because a tree hides it. The south and Kincaid street elevations have the least photographic coverage. Lettering, portrait heads and relief artwork are omitted. No generated building exists here to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OR_WILLAMETTE_VALLEY_OLC_2008 tile 002093 (SHA-256 0d8b6a6f…5874) and survey.npz; local bounds x -434.8..-330.3, y -266.0..-140.7 m from the oregon pack origin",
+      "use": "Footprints, roof edges, decks, parapets and base elevations. Survey elevations in metres: ground about 136.4 west, 138.8 north, 142.6 southeast; 1937 wings 144.5 deck/145.5 parapet; 1937 core 153.0/154.7; court 149.9; tower 155.9; 1950 stack 153.3; 1966 lower roof 149.2; rooftop storey 153.8/154.6; Kincaid wing 148.7/150.0, octagon 152.5, finial 156.7; east shaft 157.1; south addition 149.2, 153.8/154.6 and 159.4/159.9; pavilion vents about 159.5, single mast return 162.9. Edges read from 0.25 m height profiles.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002088.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Permitted federal overhead photo (USDA NAIP via USGS NAIP Plus, exported 2026-12-24 for -123.0795,44.0420 to -123.0760,44.0445; frame capture date not stated in the export). Checked the U-shaped dark jointed rooftop storey, white lower roofs, brown central south roof, two hipped south pavilions, octagonal Kincaid roof, west dish, court and rooftop units. Layout agrees with the 2008 lidar. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cpfm.uoregon.edu/knightlibrary2025",
+      "terms": "reference-only",
+      "use": "2025 University survey form: identity, 1501 Kincaid Street, current library use, 1937/1950/1966/1994 phases, three storeys, brick and cast stone, 2021-2024 brick and roof restoration."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cpfm.uoregon.edu/sites/default/files/kl_prelim_hp_assessment.pdf",
+      "terms": "reference-only",
+      "use": "2022 photographs of all sides: seven-window north front, two entrances, west and east wing windows, green-seam south attic, paired pavilions with masts, south bays. Drawings seen in the report were not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UO_KnightLibrary_Front.jpg",
+      "terms": "reference-only",
+      "use": "Seven tall windows, three balconies, plaques, corbel arcade, tile squares and cresting. Lettering, portrait heads and reliefs are omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UO_KnightLibrary_West.jpg",
+      "terms": "reference-only",
+      "use": "West wing bays and panels, roof dish, brick 1966 block and pale upper storey with relief panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Knight_Library,_University_of_Oregon_(2025)_-_1.jpg",
+      "terms": "reference-only",
+      "use": "2025 condition of the west side and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:KnightLibraryEast.JPG",
+      "terms": "reference-only",
+      "use": "Northeast entrance pavilion, window grouping and bronze lanterns."
+    }
+  ]
+}

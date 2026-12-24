@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "princeton",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "337ac530dafee090ca40eae745df8cf3f0db7fd5628d4d720a8cba715432840e",
+    "survey.npz": "686426333b0b28697159f8c8814d4646bae93d83ade06d4b2bd9e0db43dc2eda"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 34021",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_34021_roads.zip": "e039a56f24d2a5ed82da47ed3b2d373d804ff01d11c172794b1915368b2489f8"
+   }
+  }
+ }
+}

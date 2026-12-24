@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/226-powell-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "226-230 Powell Street, a three-storey 1910 retail building on parcel 0314009. Outline from DataSF. Measured from USGS returns: roof about 12.2 m at the street falling to 11.4 m at the back, side parapets 12.7 m, front parapet 13.3 m, cornice projection about 1 m, roof hatch and vent positions. The city outline extends onto the department store roof, which accounts for the 41.4 m maximum. The rear wall stops at the shared boundary with the separate Macy's model. Estimates: storey heights, three-bay window spacing, storefront divisions, mouldings, fire escape position, colours and lighting. No unobstructed photo of the finished front after its 2021-2022 renewal was found; permits record repainting, canopy removal and new ground-floor tile. No signs or lettering modelled. Overhead imagery was inspected for facts only, not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0013539, filtered row 13538. Pack san-francisco/3/1_2/99",
+      "use": "Location, outline, orientation, lot width and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre 716.00, 1208.49 m, radius 45 m",
+      "use": "Ground, roof slope, parapet, cornice and rooftop heights, and neighbouring roof levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Top-down photo, NOAA National Geodetic Survey, captured 5-8 February 2025, 0.25 m, CC0. Shows a plain white roof with a few small vents and no skylights or setback, the taller hotel to the north, a lower dark roof to the south and the tall blank store wall behind.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA record for the overhead photo: capture dates, resolution and CC0 terms.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0314009",
+      "use": "Parcel identity and address range, 226-230 Powell. Active parcel.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0314009&closed_roll_year=2025",
+      "use": "2025 assessor roll: commercial retail, three storeys, built 1910, 35 ft frontage.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0314&lot=009",
+      "use": "Permit facts: three existing storeys, 2021 facade repainting, canopy removal and ground-floor tile replacement. Filings through December 2026 show no demolition.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:200_Powell_Street,_San_Francisco.jpg",
+      "use": "August 2022 view: three-storey massing, white painted side wall, deep white bracketed cornice, raised corner and ladder over the cornice. Front partly behind scaffold.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Storefronts,_Powell_Street,_San_Francisco_(June_2012).jpg",
+      "use": "June 2012 view: parapet above the cornice, broad upper windows with transoms, separate door at the uphill end.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_St._San_Francisco_-_panoramio.jpg",
+      "use": "September 2014 view: cornice blocks, light brick, upper window rhythm and fire-escape balconies.",
+      "terms": "reference-only"
+    }
+  ]
+}

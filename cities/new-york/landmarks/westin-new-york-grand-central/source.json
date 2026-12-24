@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/westin-new-york-grand-central",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of 212-214 East 42nd Street, built 1980 and formerly the New York Helmsley Hotel. Measured from city footprints, CityGML roof faces and USGS lidar: the 38.6 by 50.3 m podium, L-shaped tower with cut corners and east recess, 16.9 m podium roof, 12.0 to 18.4 m sloped roofs on both streets, 115.4 m deck, 117.2 m parapet, 110.1 m plant court, 124.3 m elevator house, 126 m tank, cooling units and 5.5 m entrance canopy. Heights are above the 42nd Street sidewalk near 11.6 m NAVD88. Counted or read by eye from photos: five bays and four pale piers on 42nd Street, five-part windows with two broad panes per bay, windowed cut corners, blank pale side walls, two rows of bronze mirror glass, steel columns and flagpoles. Estimated: 35 tower storeys of 2.745 m, pane and pier widths, column spacing, colors, lit rooms, canopy depth, equipment strips and all elevations facing 41st Street, the light court and the east recess, for which no permitted facade photo was found. The painted mural, sign lettering and flag designs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 186293, BIN 1037547",
+      "use": "Site, alignment, podium outline, and neighboring outlines for the replacement mask",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 186293, new-york/3/3_2/1",
+      "use": "CityGML roof faces for the L-shaped tower plan, cut corners, east recess, plant court, elevator house and tank enclosure",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013150044",
+      "use": "Lot address, 40 floors and 1980 construction year",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 60 m of -73.973995, 40.750166, octree depth 11",
+      "use": "Street level, both sloped roofs, podium, tower deck, parapet, plant court, elevator house, water tank, cooling unit and canopy elevations and extents",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2024 (exact day not stated). Inspected at the site and compared with the same publisher's spring 2018 and 2022 services. L-shaped roof, cut corners, three-fan plant court at the northwest, elevator house beside an open tank enclosure with a round tank, east notch, light court with one raised fan unit, and dark equipment strips on the south terrace. Sloped 41st Street roof is clearest in 2018. Neighboring stepped tower abuts on the west. Viewed only, no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Westin_New_York_Grand_Central_2022.jpg",
+      "use": "42nd Street elevation from the northwest. Bay and pier count, sash rhythm, spandrels, windowed northwest corner, blank west wall, sloped roof ribs, mirror glass and columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.marriott.com/en-us/hotels/nyczw-the-westin-new-york-grand-central/photos",
+      "use": "Exterior photos of 42nd Street from the northeast. Five-part windows, pale brick east end, sloped roof profile, stone entrance wall, canopy, flagpoles and arcade lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Westin_New_York_Grand_Central_Hotel",
+      "use": "Former names, 40 storeys, Emery Roth & Sons and 1981 opening."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "austin/varsity-theater-block",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One municipal building record covers the attached row at 2402–2426 Guadalupe Street, so the replacement models the whole row, led by the former Varsity Theater. Outlines come from the city survey and roof levels from laser returns. Those returns sit about 1 m from the municipal outline and were shifted to it. Facade divisions, window and door sizes, colors, awnings and lit rooms are estimates judged by eye. The fronts of 2414, 2416 and 2424 were rebuilt or altered from 2015 and no usable later street photograph was found, so their storefronts are simplified designs. The color of 2426 follows a 2015 view and may have changed. The 24th Street mural is omitted and all signs are blank. A USGS overhead photograph was inspected. The Texas StratMap 2021 image service returned a blank test pattern for this site.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 591550 (3/0_4/12)",
+      "use": "Site, combined outline, frontage lines, canopy projection, setbacks and replacement mask.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 55476, 249114, 460639, 316041, 38375, 284222, 237267 · 2402, 2404, 2406, 2414, 2416, 2424 and 2426 GUADALUPE ST",
+      "use": "Address match for each storefront in the surveyed row.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7418562, 30.2881573",
+      "use": "Theater roof climbing from 8.1 to 11.3 m, 11.7 m front parapet, sign top near 13.5 m and marquee at 3.6 m. Shop roofs at 4.9, 8.4, 3.5, 5.5–6.3, 4.9 and 5.9 m, open passage, rear lean-to and rooftop plant.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph from USGS and USDA, The National Map. Capture date not stated in the service response. Checked the separate pale and gray roofs, open passage, rear courtyard, stepped rear walls, rooftop units and detached building to the west. No tracing or pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thedailytexan.com/2023/02/09/stories-of-stories-why-theres-a-marquee-on-the-cvs-building/",
+      "terms": "reference-only",
+      "use": "Identity, 1936 opening, surviving marquee and Varsity sign, and use as a pharmacy in 2023."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinchronicle.com/screens/for-12-years-theres-been-a-gap-in-one-of-austins-most-famous-murals-12944357/",
+      "terms": "reference-only",
+      "use": "South elevation: stepped parapet, pale wall, red pharmacy base, brown corner, pale canopy, blue upper windows. Mural noted and left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=355845",
+      "terms": "reference-only",
+      "use": "East front: fluted center, slot recesses, blade sign, marquee, corner base and night lighting. The sheet includes a proposal, so sign details remain approximate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinchronicle.com/news/urban-outfitters-annexes-block-of-the-drag-12094700/",
+      "terms": "reference-only",
+      "use": "2015 view of the Guadalupe row: awnings at 2404, tall upper windows at 2406, and ochre piers, stone base, central arched door and awnings at 2426."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thedailytexan.com/2015/11/06/urban-outfitters-expands-introduces-space-24-twenty-on-guadalupe-street",
+      "terms": "reference-only",
+      "use": "Courtyard, clothing store and restaurants behind and beside 2406."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json",
+      "terms": "reference-only",
+      "use": "City permit facts: 2015 demolition and new retail building at 2424, new restaurant at 2416, storefront change at 2416 in 2025, one-storey work at 2414 and pharmacy conversion at 2402. No later demolition listed in the addresses checked."
+    }
+  ]
+}

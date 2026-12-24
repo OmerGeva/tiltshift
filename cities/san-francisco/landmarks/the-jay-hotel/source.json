@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/the-jay-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Jay hotel, 433 Clay Street, on the block-lot 0229020 that also carries 333-375 Battery Street. Measured from public laser returns in a frame turned 9.2 degrees: eight 4.25 m sawtooth bays, 3.04 m balcony pitch, nine descending southern terraces, main roof 76.5 m and penthouse 82.6 m above the street, 8.1 m podium deck and the open Clay Street entrance frame. Estimated: balcony depth and slots, room glazing, street-floor glazing and columns, wood fins, deck furniture, fan sizes, colors and lighting. No lettering or artwork. Overhead photos were compared by eye with no tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1824, sf16_bldgid 201006.0001825, mblr SF0229020. Pack san-francisco/3/2_4/47",
+      "use": "Site, orientation, podium extent and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, local centre 1350.06, 2078.44 m, radius 45 m",
+      "use": "Bay outline, balcony spacing, terrace steps, roof equipment, deck and entrance frame heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey, captured February 5-8, 2025. Checked the sawtooth north and south edges, taupe main roof, pale penthouse roofs, tan cooling court with a twin-fan unit, east equipment enclosure, abutting tower to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher record for the 2025 overhead photo. Checked capture dates and CC0 terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS NAIP Plus service, capture date not shown in the export. Checked the terraces on the south side, east enclosure and podium deck in sunlight."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Checked that block-lot 0229020 is active and spans 333-375 Battery Street. No parcel geometry used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Checked that 433 Clay Street is an address on block-lot 0229020."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Jay_Hotel",
+      "use": "Checked present and former names, 1988 opening, architect John Portman and reported 81 m height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Le_M%C3%A9ridien_San_Francisco.jpg",
+      "use": "Viewed for concrete finish, slotted balcony fronts, blank folded east walls and dark central slot. Nothing traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://wallpaper.com/travel/hotels/the-jay-hotel-san-francisco-avroko-design",
+      "use": "Checked the jagged concrete exterior and the third-floor terrace with planting and fire pits."
+    }
+  ]
+}

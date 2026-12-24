@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/165-ofarrell-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "165 O'Farrell Street, a six-story commercial building of 1908 on block 0327 lot 018, recently the ONE65 restaurant building. Measured: DataSF outline, and 2023 USGS returns for the 39.0 m roof, 40.5-40.7 m parapets, 40.0 m cornice, 25.5 m belt course, fire-escape landings at about 22.0, 25.5, 28.8, 32.1 and 35.4 m, the 42.9 m roof housing and the main equipment. Survey elevations are converted using the map's 15.0 m ground at the lot centre. Estimated: exact facade plane, bay widths and projection, window sizes, ground and second-floor glazing, rear and light-well windows, colors, ornament, equipment shapes and night lighting. Original simplified geometry with no signs or lettering. A permitted overhead photo was inspected and is listed below.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 10280. sf16_bldgid 201006.0010281, area_id 10281, mblr SF0327018. Pack san-francisco/3/1_2/97",
+      "use": "Site, outline, orientation, survey height range and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d8, 48 m half-width square centred on -122.4073563, 37.7862434",
+      "use": "Roof, parapet, cornice, belt course, fire-escape landing, penthouse and equipment positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled from the shipped terrain grid at the lot",
+      "use": "Ground reference of 15.0 m for converting surveyed elevations to model heights.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo, USDA NAIP served by USGS, captured 2022-05-18, 0.6 m. Observed a long narrow roof with pale parapets on all sides, a housing at the northwest, equipment along the middle and across the south end, a deep light well to the west, a taller block to the southeast and parking decks to the east. Not traced or measured.",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4081563,37.7856134,-122.4065563,37.7868734&bboxSR=4326&imageSR=3857&size=1100,1100&format=png&f=image",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Assessor facts: 1908, six stories, commercial office class.",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0327018",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Current address and active parcel status.",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0327018",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Permit facts: six existing stories, food uses since 2015, in-kind windows, west property-line windows, rear windows and a decommissioned fire escape whose landings remain. No demolition permit seen.",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0327&lot=018",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Facade photo viewed for canted bays, navy trim, pale masonry, gilt panels, black bracketed cornice and central fire escape. Text checked for the address, six floors and glazed shopfront. Not traced or measured.",
+      "url": "https://www.fb101.com/?p=40551",
+      "terms": "reference-only"
+    }
+  ]
+}

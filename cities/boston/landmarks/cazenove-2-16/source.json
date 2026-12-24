@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/cazenove-2-16",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the eight joined rowhouses that the city survey records as one building. Measured from the city outline and USGS laser returns: position, bearing, overall plan, cornice, roof, chimney and bulkhead heights. Heights are above the sidewalk. The city model measures from the lower garden side, so its roof heights read about 2.1 m greater. The highest return is a stair bulkhead at 13.6 m. Party wall spacing is an even division checked against the address order. Estimates: window and door sizes, bay divisions between Nos. 4 and 6, the fronts of Nos. 2 to 12 (inferred from the photographed neighbors, survey bays and assessment records), rear openings, deck rails, small roof equipment, colors and lit rooms. A lettered plaque on the facade is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-V8B0F-XNFYH-F6UV0",
+      "use": "Placement, orientation, outline with three canted street bays, and the split between the taller southern roofs and lower northern roof.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, octree depth 11, 60 by 64 m window centered on 71.0725188 W, 42.3470817 N",
+      "use": "Heights above the sidewalk: cornices, mansard, roof planes, parapets, chimneys, stair bulkhead, decks and rear projections. Street wall line of Nos. 8 to 16.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Address check. City address points 2, 4, 6, 8, 10, 12, 14 and 16 Cazenove Street fall along this single survey volume. No coordinates incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 records, parcels 0501038000 to 0501045000. Nos. 2, 4 and 6 are three storeys, brick, with slate mansards. Nos. 8 to 16 are two storeys, brick, with flat roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023, 15 cm, opened at level 20. Eight roofs in line, wood and pale roof decks on Nos. 2, 4 and 6, decks near the center of the low run, scattered skylights, chimneys and condensers, a gap at each end and gardens behind. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2021, 15 cm. Same roof arrangement with less tree cover, for comparison with the 2021 laser survey. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://mytownandcountryrealty.com/ma-real-estate/boston/16-cazenove-street-mls-73214242",
+      "terms": "reference-only",
+      "use": "2024 exterior photos of Nos. 14 and 16. Red brick, three bays with the door on the south side, dark stone heads and sills, corbelled brick band, black cornice, tie plates, blank north wall with concrete base and two chimneys, arched rear windows. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://boston.gov/sites/default/files/embed/file/2018-08/2_cazenove_street_landmarks_submission_073018.pdf",
+      "terms": "reference-only",
+      "use": "2018 landmarks submission for No. 2. Confirms the canted bay continuing as a dormer, a roof deck with black metal rail and a garden level below the street. No drawing or dimension copied."
+    }
+  ]
+}

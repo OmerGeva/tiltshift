@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "austin/silicon-labs-400-cesar-chavez",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Six-storey sandstone and glass offices around a south court, with a parking structure behind. Built as the western of two matching CSC buildings. Measured from 2017 lidar: wall lines, 26.4 m parapet and 25.2 m roof above the anchor grade, canopy at 20.7 m, penthouse at 29.8 m, parking deck, sloping tray and low eastern roof. The municipal outline sits about 1.7 m east and 2 m north of the lidar walls, consistent with roof lean in aerial imagery, so placement follows the lidar. The municipal maximum height of 179.18 ft is about twice the surveyed roof and was not used. Estimated by eye: bay widths, storey belts, pier width, stone color, mullions, crown panels, retail lights, court planting, stall lines and parked cars. The west side and most of the Second Street side repeat the rhythm seen on the photographed sides. The preserved Schneider store at the northeast corner is a separate survey building and remains in place.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 592780 (3/-2_-1/19)",
+      "use": "Site selection, U-shaped envelope, axis and replacement mask. Its 179.18 ft MAX_HEIGHT conflicts with lidar and was not used.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 176287 · 400 W CESAR CHAVEZ ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3 · local centre -97.7483903, 30.2650138",
+      "use": "Wall lines, courtyard, roof, parapet, canopy, penthouse, parking deck, sloping tray, corner enclosures, low eastern roof and street levels.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098 · map terrain at the anchor",
+      "use": "Datum for converting lidar elevations to heights above local grade.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7496,30.2640,-97.7471,30.2661&bboxSR=4326&imageSR=26914&size=1200,1200&format=png&f=image&bandIds=0,1,2",
+      "terms": "reference-only",
+      "use": "Overhead photograph. USDA NAIP through USGS The National Map, scenes m_3009742_se_14_060_20220608 and m_3009743_sw_14_060_20220608, captured 2022-06-08. Checked the south court open to the street, tan gravel roof, long penthouse, striped rooftop parking with a raised tray, round vents at the two eastern corners and the separate low store to the northeast. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://larryspeck.com/architecture/computer-sciences-corporation/",
+      "terms": "reference-only",
+      "use": "Architect's page and exterior photographs. Checked the twin buildings, lakeside courts, preserved historic store, sandstone piers, two limestone belts, tall glass bays, glass crown and dark projecting canopy with paired struts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Austin_August_2019_33_(J._P._Schneider_Store).jpg",
+      "terms": "reference-only",
+      "use": "Second Street corner in 2019. Checked the stone corner, dark louver strip, continuing glass bays and canopy, and that the brick store is a separate building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gensler.com/projects/silicon-labs-headquarters",
+      "terms": "reference-only",
+      "use": "Current use as Silicon Labs headquarters at 200 and 400 West Cesar Chavez."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026001565",
+      "terms": "reference-only",
+      "use": "Recent state project record for an interior fit-out at 400 West Cesar Chavez, evidence that the building stands."
+    }
+  ]
+}

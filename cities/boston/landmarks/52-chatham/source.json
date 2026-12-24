@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/52-chatham",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the electric substation at 52-54 Chatham Street, one physical building on two adjoining parcels. Measured from the city model and 2021 lidar: outline, wall alignment, base belt at 8.1 m, attic sill at 19.3 m, cornice at 23.9 m, roof at 24.8 m, parapet at 25.4 m, tallest vent at 26.26 m above the surrounding street, and vent positions. The 2011 photogrammetry gives a top of 26.9 m above its own ground value. The newer lidar was used. The east attic, brick reveals, south blind arches and stone colors follow a public photo by eye. Estimated: the north front layout, the west window widths, the lower storeys, opening sizes, colors, wall lamps and night lighting. No clear street-level photo of the north or west front was found. Overhead photo comparison used Commonwealth imagery from 2023 and spring 2025.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-T5KPF-9M81T-BLR8I, 52 54 CHATHAM ST, sheet BOS_I_4",
+      "use": "Four-corner building outline, position, alignment and rooftop vent locations. Cross-check of overall height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 32 m of the building",
+      "use": "Street, ledge, sill, cornice, roof and parapet heights. Wall offsets, west front pier spacing and rooftop vent sizes and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, collected 18 March to 23 April 2025. Checked the pale flat roof, continuous light coping, vent cluster at the west end, two larger exhausts, clear alleys on three sides and no link to neighbors. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, spring 2023. Confirmed the same roof layout and separate neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Quincy_Market_from_Custom_House.jpg",
+      "terms": "reference-only",
+      "use": "Photo of 25 June 2016 from the Custom House. Checked the five attic openings on the east front, cornice returns, brick alley wall with four groups of blind arches, stone color and vent types."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0303741000. Checked the address, electric substation use, 1986 construction, brick exterior and 2023 remodel year. Parcel 0303742000 at 55-56 Chatham Street has the same use."
+    }
+  ]
+}

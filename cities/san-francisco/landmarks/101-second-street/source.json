@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "san-francisco/101-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "101 Second Street, a 26-story office building at Second and Mission. Measured from DataSF and USGS lidar: outline, 44.867 degree orientation, curved core and bar plans, 110 m veil rim, 99 m bars, 47 m wing, 19.7 m pavilion, podium levels, roof wells and 4 m slab spacing. Ground is about 6.6 m in the lidar datum. Estimated by eye: colors, mullion and window spacing, stone bands, facade notches, storefront bays, upper frame, veil fins, skylight, pavilion trees, equipment detail and lighting. Pavilion artwork, logos and lettering are omitted. The separate building to the south is retained.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4000055,37.7874085,-122.3983009,37.7887599&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "Overhead photo from USGS and USDA, The National Map NAIP Plus. Capture date not established. Checked the lens-shaped crown with a pale rim and two plant wells, tan bar roofs, white mid-rise roof, corner pavilion with a long dark roof strip, and the separate southern neighbor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/?p=16297",
+      "use": "Architect's page and photographs. Checked 26 stories, 354 ft height, limestone core with punched windows, glass office volumes, illuminated glass veil and entry pavilion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/101_Second_Street",
+      "use": "Name, address, completion in 2000, 26 floors and 108 m roof height."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "area_id 912, sf16_bldgid 201006.0000912, block/lot 3721089. Filtered row 911. Pack san-francisco/3/2_2/23",
+      "use": "Site, orientation, outline, replacement mask and comparison height. area_id 7591 on lot 3721071 confirms the separate southern neighbor.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 62 m around -122.3991532, 37.7880842",
+      "use": "Ground and roof elevations, curved plan stations, setbacks, wells, podium levels and floor spacing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

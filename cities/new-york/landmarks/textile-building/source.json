@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "new-york/textile-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the former Importer's Building, now the Textile Building, at 66 Leonard and 239-245 Church Streets. The footprint sets the 36.7 m Church and 29.1 m Leonard fronts. The main terrace at 45.2 m, first penthouse at 49.3 m, upper roof near 52.8 m and bulkheads near 55 m follow simplified CityGML and 2017 lidar. Story heights, opening sizes, moldings, colors, court and party-wall windows, penthouse glazing, pool dimensions, planting and occupied rooms are estimates. Cartouches and spandrel ornament are plain original shapes without the building's emblems. Temporary sidewalk scaffolding, flag graphics and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1001877, DOITT 687587",
+      "use": "Position, street bearing, L-shaped plan with light court, replacement centroid. Checked against the 169 ft roof field.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001737501, 66 LEONARD STREET",
+      "use": "Match the address and condominium lot. 14 floors, built 1901, altered 1999.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 687587, roof faces via new-york/3/-3_-5/113",
+      "use": "Terrace, first penthouse and upper penthouse outlines at 44.8, 48.4 and 52.6 m.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 32 m each side of E 583983.21 N 4507857.52 (EPSG:6347)",
+      "use": "2017 NYC lidar. Roof levels relative to 6.95 m local grade, bulkheads, pool gap, south parapet volume and light court. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1001877, source_id 1212000178 and adjacent record",
+      "use": "Rooftop equipment positions.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1711.pdf#page=89",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report p. 84. Identity, 1900-01 date, Hardenbergh, twelve original stories, two-window end bays, five and three tripartite center bays, arcades at floors three to five, sill courses, limestone base and both entrances."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "use": "2018 NYC overhead photo, inspected at zoom 20. Continuous north and west terrace, pool along Leonard Street, setback penthouses, skylights, open mechanical well with two-fan unit, hollow south parapet volume and light court."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC overhead photo, inspected at zoom 20. Building still standing with the same roof layout. The pool is covered and most of the roof is in shadow."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Textile_Building_(55313998828).jpg",
+      "use": "2026 street photo. Window rhythm, rusticated pavilions, fluted top-story pilasters, paired attic windows, parapet crests, dark sash, pale brick and limestone. Photo not copied or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Textile_Building,_Tribeca_Historic_District_(15_October_2005).jpg",
+      "use": "Corner view confirming central Church Street portal, base bays and cartouche locations."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/tribeca/the-textile-building-66-leonard-street/review/2868",
+      "use": "1999 conversion with added penthouse. Corner photo of flared base piers and three Leonard Street arches."
+    }
+  ]
+}

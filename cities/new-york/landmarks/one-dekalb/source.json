@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/one-dekalb",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One DeKalb Avenue is the four-storey first phase of City Point. The city footprint gives plan and position. USGS lidar flown in 2014, after this building opened, gives main roof 27.3 m, parapet 28.5 m, terrace 20.5 m, terrace parapet 22.1 m, plant screen about 32.7 m and joint roofs about 30.9 m above the plaza. The north edge is held back about .25 m to clear the neighbouring podium. The later podium was under construction during the flight, so the raised roofs at the joints are less certain. Window positions, storey lines, cladding tones, roof steel, small units, planting and lit rooms are estimates or original design. The rooftop sign lettering is left out. The 2018 and 2024 city overhead photos were inspected and used only to check the arrangement of roof features.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2024 (day not checked). Pale roof, grey rectangular plant lid, open steel south, north and east of it, low L-shaped curb on the west, planted triangular terrace on the south and direct contact with the City Point podium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, April 14 to May 2, 2018. Same roof arrangement as 2024, with the terrace planting and plant lid easier to see."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/2014/10/22/citypoint",
+      "terms": "reference-only",
+      "use": "Four storeys and 50,000 square feet. White and pale grey terracotta. Photos of the DeKalb Avenue, Fulton Street and Albee Square West sides show the order of windows and clay screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/356758/city-point-cookfox",
+      "terms": "reference-only",
+      "use": "COOKFOX photos of the finished first phase. Dark window reveals, corner display window, horizontal clay rods and dark coping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cookfox.com/projects/city-point/",
+      "terms": "reference-only",
+      "use": "Architect and later photos of the south front, terrace planting and high wall behind it."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1250308, BIN 3396776",
+      "use": "Position, plan, replacement centroid, 2011 construction year and a roof height of 106.73 ft (32.53 m).",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001497501",
+      "use": "Identity check. Lot address 7 DEKALB AVENUE, built 2011. The lot covers this building and the attached podium.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT points within 60 m of -73.9832109, 40.6902643, classes 1 and 2, all depths",
+      "use": "Heights of roof, parapets, terrace, plant screen and joints above the median local ground return. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

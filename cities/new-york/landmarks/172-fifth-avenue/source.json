@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/172-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the six-story corner apartment house at 172 Fifth Avenue. Measured from city survey data: 30.6 by 7.5 m plan, orientation, 2.5 m west bay split and 23.9 m roof height. The plan follows the city 3-D model, about 0.9 m from the footprint file, so the party walls meet the generated neighbours. Estimated: 22.4 m eave, 1.5 m roof rise, floor heights, chimney and bulkhead sizes, window sizes, night lighting, and the exact order of wide and narrow windows and fire escape positions on West 22nd Street and the rear. The survey averages the west bay at 12.6 m. The landmarks report describes it as one story, so it is drawn 5.2 m high. Awning count comes from a 2023 permit; their spacing is estimated and the blue follows the 2024 aerial. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "BIN 1015561, DOITT 329611, two matched roof faces",
+      "use": "Plan rectangle, orientation, west bay split and roof height. Adjoining faces of BIN 1015562 checked for the party wall.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015561, DOITT 329611",
+      "use": "Site identity, footprint and roof height cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008240036",
+      "use": "Address, lot dimensions and floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYC OTI, 2024 (exact day not published). Green standing-seam roof with a long central ridge and hipped ends, flat service roof at the northwest, bulkhead and chimney, low west bay, blue awnings, taller parapet of 174 Fifth Avenue alongside. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYC OTI, 2018. Same roof form in pale metal, clearer view of the northwest service roof and corner chimney. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1609.pdf",
+      "terms": "reference-only",
+      "use": "Ladies' Mile designation report, page 301. Date, architects, six stories, red brick over cast stone, two Fifth Avenue bays, arcaded lintels on floors 3 and 5, beltcourses, corbelled band, two street fire escapes, narrow bathroom windows, arched entrance bay and rear wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commercialobserver.com/2014/09/thor-scores-fifth-avenue-building-for-28m",
+      "terms": "reference-only",
+      "use": "Press photo of the Fifth Avenue front. Window proportions, corner entrance, balconies, brick colour and eave relative to the neighbour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1_West_22nd_Street.jpg",
+      "terms": "reference-only",
+      "use": "Arched stone entrance bay with fanlight, terrace railing and rear brick wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "DOB permits for BIN 1015561. Existing building with repairs in 2022 to 2024, seven awnings, chimney extension, no demolition."
+    }
+  ]
+}

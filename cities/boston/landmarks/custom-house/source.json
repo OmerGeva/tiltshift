@@ -3,14 +3,14 @@
   "id": "boston/custom-house",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original granite porticoes, raised tower, clock stages on four sides and pyramidal peak. The hands, ornament and night lighting are estimates.",
+  "checked": "2026-12-24",
+  "description": "Original granite temple base, shaft, loggia, eagle terrace, clock stage and pyramid. Measured from the city survey mesh: site, rotation, the 30.7 by 44.1 m cross-shaped envelope, gable eaves near 16.57 m and ridges at 19.79 m, the 22.75 by 20.16 m tower footing, the shaft cornice at 96.55 m, the balcony at 122.24 m, the pyramid slope and the 151.16 m apex. Estimated: storey levels between those marks (spaced from a floor count), window and column sizes, cornice depths, a single eave level on both arms, engaged columns at the inner corners, stair runs, the clock hands, colors, ornament, room occupancy and night lighting. Eagles and palmettes are simplified from the 1915 building. The low structure beside the northwest wall in the 2025 overhead photo is not modeled because its height is unverified.",
   "sources": [
     {
       "kind": "data",
       "dataset": "bos-3d",
       "record": "Model_ID BOS-MFQR8-QVJIQ-WA52G",
-      "use": "Locate the lower building and tower using the center and rotation of the 30.7 by 44.1 m envelope. Check the roof steps against 33 planes.",
+      "use": "Locate the building from the center and rotation of the 30.7 by 44.1 m envelope. Set gable eaves and ridges, tower footing, shaft and clock stage widths, cornice levels, pyramid slope and apex.",
       "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
       "terms": "PDDL-1.0",
       "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
@@ -32,15 +32,33 @@
     },
     {
       "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "MassGIS true-color overhead orthophoto, captured between March 18 and April 23, 2025, inspected through its tile service (ArcGIS item a3bbd504c80746ac9aedc7b5ca4e0d00). Shows pale stone gables on both arms with raised joints running down the slopes, corner blocks, a terrace behind the tower parapet, 3-2-1 rows of pyramid openings, a small square cap and a parking court close to the west portico. Nothing traced or measured. No imagery bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loc.gov/item/2016814167/",
+      "terms": "reference-only",
+      "use": "Detroit Publishing Co. view of the completed tower. Counts of six engaged columns and five two-storey bays on the end, three grilles, twelve paired-window floors in three bays, two Ionic loggia columns, stair slots, eagles, five windows under the dial and the 3-2-1 pyramid openings."
+    },
+    {
+      "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Custom_House_Tower",
       "terms": "reference-only",
-      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+      "use": "Construction dates, Doric order, original column count and 22 ft dial diameter."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Custom_House_Tower_Clock_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "Night floodlighting on the crown and cornices, the blue dial rim and amber hour marks."
     },
     {
       "kind": "reference",
       "url": "https://www.bostoncentral.com/customs-house-boston-observation-deck-views",
       "terms": "reference-only",
-      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+      "use": "Present-day daylight color of the granite and the green balcony cresting."
     }
   ]
 }

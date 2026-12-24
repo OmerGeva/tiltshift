@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/177-huntington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the 1973 concrete tower, formerly the Christian Science Administration Building. Outline and bearing are from the city model, dated from 2011 aerial photogrammetry. Lidar gives the parapet at 108.2 m and roof deck at 106.95 m above ground, highest return 110.25 m, a sunken cooling well, a 32.1 m wide screen and floor edges every 3.52 m on the Huntington Avenue face. The matching screen levels on the plaza face, the top two floors, glass depth, column width, joints, slot windows, entrance arch, canopy, roof frames and lit rooms are estimates by eye. The city record's 113.1 m is measured from a lower datum than the plaza, so lidar sets the height. Overhead comparison used the spring 2023 MassGIS orthophoto for roof layout only. No lettering or logos are modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-L3Z17-FZ91W-G0R9M",
+      "use": "Position, bearing, building outline and roof extent.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT returns within 33 m of the tower",
+      "use": "Ground level, floor edge spacing, facade setbacks, parapet, roof deck, cooling well and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. White roof, two round fans in a central sunken well, raised cross beams, three open steel frames, rounded cores at opposite ends and a slot beside each. Viewed for layout only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/7706-177-huntington-avenue",
+      "terms": "reference-only",
+      "use": "Current name, 26 stories, opaque Huntington Avenue base, colonnade on the plaza and 2014 renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/177_Huntington",
+      "terms": "reference-only",
+      "use": "Current address, former name, 1973 opening and architects."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:177_Huntington_Street,_Boston_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "2025 view of the plaza face. Eleven bays, 23 floor edges, tall ground floor, top loggia and blank upper wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-0322-Christian_Science_Administration_Building-02.jpg",
+      "terms": "reference-only",
+      "use": "2023 view of the southwest end. Concrete color, sharp blade and one window per floor in the slot."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Prudential_Skywalk_-_Christian_Science_Administration_Building_(SbW).jpg",
+      "terms": "reference-only",
+      "use": "High oblique view. Roof equipment and the windowless northeast core."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Christian_Science_Administration_Building_177_Huntington_Avenue_Boston.jpg",
+      "terms": "reference-only",
+      "use": "2018 dusk view. Vertical amber lighting cove, arched entrance, canopy and scattered lit offices."
+    }
+  ]
+}

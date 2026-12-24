@@ -3,14 +3,14 @@
   "id": "new-york/new-york-public-library",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The main Schwarzman Building uses the measured court and reading-room positions. The marble courses, entablature, windows, stepped entry and skylight spacing are an original simplification. Sculptures are omitted.",
+  "checked": "2026-12-24",
+  "description": "The Schwarzman Building rebuilt from its surveyed roof planes: 23.1 m wing cornice, 24.9 m eaves and 27.4 m ridges, two courts, the 30.5 m entrance pavilion, the south-east lantern, and the reading room and hall with 35.4 m eaves and 41.1 m ridges. Bay counts and architectural order follow published descriptions and photographs. Estimates: window and column sizes, floor and porch levels, the entrance cornice (aligned with the wings, where the survey has a lower 21.5 m ledge), terrace level and depth, steps, planting, urns, flagpole positions and heights, room lighting and colours. The lions and attic figures are generic simplified forms. Fountain and pediment sculpture, lettering and banners are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 556382, BIN 1034194, nyc-buildings-000.csv line 17283",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 38.18 m.",
+      "use": "Position, bearing, outer plan dimensions and replacement centroid. Survey roof height 38.18 m above its own higher ground datum.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 556382, 63 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 556382, 63 roof planes in DA12_3D_Buildings_Merged.gml",
+      "use": "Dimensions and heights of wing, pavilion, reading-room and hall roofs, ridges, lanterns, court floors and infill, relative to the 67.08 ft survey ground surface.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -49,7 +49,49 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, inspected visually at level 20. Hipped standing-seam roofs on the reading room and wings, a gabled hall between two courts, pale inner north-east roof, south court infill, cooling units, three dark recesses on the porch roof, front steps and side fountains. No skylights on the reading room. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/New_York_Public_Library_Main_Branch",
+      "terms": "reference-only",
+      "use": "Facts only. Six porch columns and three arches, five bays each side, eleven-bay side elevations, nine reading-room windows above narrow stack windows, terrace about 90 ft deep, and sculptor names (Potter, Bartlett). Sculpture dates were not confirmed here."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hdc.org/buildings/the-new-york-public-library-stephen-a-schwarzman-building/",
+      "terms": "reference-only",
+      "use": "Triple-arched porch, coupled Corinthian columns, five arched windows per wing, wall niches, attic and pedimented end pavilions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_the_New_York_Public_Library_Main_Branch.jpg",
+      "terms": "reference-only",
+      "use": "Visual check of porch depth, column spacing, attic and steps. Not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_as_seen_from_building_across_intersection_of_E._42nd_Street_and_Fifth_Ave.,_showing_front_and_east_facades,_as_well_as_automobile_and_pedestrian_traffic_LCCN2003675411.jpg",
+      "terms": "reference-only",
+      "use": "Early Library of Congress view for the bay rhythm, pediments, roof hierarchy, terrace wall and flagpoles. Not traced."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "source_id 1212001132 and the 2120 record with globalid 920cbf1c-f751-4db8-97ed-b1c05a1ea0c2, BIN 1034194",
+      "use": "Plan position and size of the two cooling units",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-sidewalk",
+      "record": "source_id 12380002001",
+      "use": "Sidewalk edge that bounds the Fifth Avenue terrace",
+      "url": "https://data.cityofnewyork.us/d/52n9-sdep",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     }
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/115-119-marlborough",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Three attached row houses that share one survey record: 119, 117 and 115 Marlborough Street. The outline and roofs follow the Boston 3D model and 2021 USGS lidar. Heights use the survey's 1.55 m ground level so the roofs meet the neighboring houses. The real front pavement is about 1.6 m higher, and that difference is spread through the lower storeys. Floor levels, window sizes, moldings, dormers, stoops, railings, colors, garden planting and roof furniture are estimated by eye from the references. The brick rear walls and their windows are illustrative because no rear photograph was found. 115 is used together with 113, which belongs to a separate survey record and is not modeled here. House numbers, carved ornament and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-0ZS9F-53Q5K-55RRM (tile BOS_G_4, catalog name 117 MARLBOROUGH ST)",
+      "use": "Outline, party divisions, bay projections, roof tiers and the height datum of the attached houses at 119, 117 and 115.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 24 m of -71.0775278, 42.3534116, octree depth 11",
+      "use": "Current roof levels, setbacks, front cornices, rear bays, chimneys, rooftop room and equipment at 115, and front yard depth.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, flown March 18 to April 23, 2025. Checked the pointed cap over the bay and single skylight at 119, the red-brown roof deck and front terrace at 117, and the grey-green hipped rooftop room, two skylights, equipment and dark front roof at 115. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo from spring 2023. Confirmed that the same roof arrangement was present in both years. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/119-marlborough/",
+      "terms": "reference-only",
+      "use": "Construction in 1873, the front door lowered to street level in 1924, brownstone front, three-window bay on the left and slate mansard with scrolled dormers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/117-marlborough/",
+      "terms": "reference-only",
+      "use": "Construction in 1872–1873, brownstone front, bay on the west side, arched entrance porch, copper cornice, roof terrace and setback top floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/115-marlborough/",
+      "terms": "reference-only",
+      "use": "Construction in 1872–1873, patterned slate mansard with gabled dormer, plain slate storey added above, and remodeling with 113 from 2017."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/MapServer/0",
+      "terms": "reference-only",
+      "use": "Checked the current street addresses and parcel numbers 0502712000, 0502713000 and 0502714000. No coordinates used."
+    }
+  ]
+}

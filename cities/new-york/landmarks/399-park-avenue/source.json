@@ -3,8 +3,8 @@
   "id": "new-york/399-park-avenue",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original interpretation of the stepped 399 Park Avenue block. NYC OTI footprint and CityGML roof faces establish the rotated plan, 26.3 and 49.5 m podiums and 161.2 m tower rim. DCP PLUTO identifies the lot. Simplified mechanical wells and terrace pavilion. Bay spacing, floor divisions, glazing, lobby recess, canopy, planting and occupancy are estimates.",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the stepped 399 Park Avenue block. NYC OTI footprint and CityGML roof faces establish the rotated plan, 26.3 and 49.5 m podiums, 30.2 and 31.1 m side roofs, 55 m pavilion and its link, and the 161.2 m tower deck around a sunken mechanical well with 149.6 to 161.9 m levels. DCP PLUTO identifies the lot. A 2024 NYC overhead photo and exterior photographs were inspected by eye for roof arrangement and facade character. Nothing was traced or measured from them. Bay spacing, floor divisions, pier and spandrel sizes, glazing, lobby depth, street piers, fan sizes and heights, small roof equipment, skylights, terrace furniture, planting and night occupancy are estimates. Lettering is omitted.",
   "sources": [
     {
       "kind": "data",
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 492421, 13 roof faces in 3/3_4 command 56",
-      "use": "Rotated plan dimensions, tower offset, roof elevations and setbacks.",
+      "use": "Rotated plan dimensions, tower offset, roof elevations, setbacks, perimeter deck, mechanical well and pavilion link.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,13 +37,25 @@
       "kind": "reference",
       "url": "https://www.bxp.com/properties/399-park-avenue",
       "terms": "reference-only",
-      "use": "Exterior photographs from street and above for silver ribs, window groups, crown, stepped base and green terrace pavilion."
+      "use": "Exterior photographs from street and above for silver piers, four windows per bay, fluted crown, stepped base, corner hedges and green-roofed terrace pavilion."
     },
     {
       "kind": "reference",
       "url": "https://www.techmenity.com/projects-399-park",
       "terms": "reference-only",
-      "use": "Glass entrance, metal columns and projecting canopy."
+      "use": "Entrance photograph for the recessed glass lobby, square ribbed metal piers, flush steel fascia, dark soffit and light lines."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:399_Park_Avenue_(55282695042).jpg",
+      "terms": "reference-only",
+      "use": "Park Avenue and 53rd Street corner view for pier alignment through the setbacks, four tower bays, five base window rows, shopfronts and terrace tree."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead photo, exact capture day not stated. Checked perimeter roof deck, two fans at each end of the central well, plain side roofs, two southeast skylights, green pavilion roof, four planters to its east and the garden south of the tower."
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "tennessee",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "c000762416c415777996d21e396a136d94fff991b4fdb9baa4e1443ce5e59e1f",
+    "survey.npz": "775b95595a9adbd374a2809fc25f220cbb4cab930021950ebafaa8437666b7d8"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 47093",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_47093_roads.zip": "9b9613b184cd7e76b3815c4e35874cff5a3828d05f48d08568e13524da1a6a5a"
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "washu",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_MO_StLouis_2017_LAS_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "965cf109f374bbfd8b489f3be12677e3b075c2211f5c57074c6bbf1951c5faf0",
+    "survey.npz": "220a5228765475b5fd8a6f04be4255accc71092b69a0ec33dc92874ed3e8f350"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 29189",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_29189_roads.zip": "ef4ac32e3fe01ecbcf1e6e3fc940dcfe5f706721f8fe96598fc78126378c4933"
+   }
+  }
+ }
+}

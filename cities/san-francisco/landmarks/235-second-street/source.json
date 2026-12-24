@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "san-francisco/235-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "235 Second Street, a six-storey office building of 2001. Original stylized reconstruction. Measured from USGS laser returns and rounded: orientation, wall planes, plaza recess, belts at 8.6 m, eave at 22.1 m, roof at 26 m, parapet at 26.75 m, entrance roof at 28.25 m, light well, ducts, enclosures and equipment, all above a 10.9 m street datum. Seen in photos: mixed tan and red brick, steel windows, shallow arches, cream belts, concrete plinth, sloped metal top floor and green glass entrance. Estimated: bay counts away from Second Street, window sizes, the two lower storeys, the whole facade beside the bus ramp, light well glazing, colors and lit rooms. Tenant names, address numerals and logos are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000404 (filtered row 403). Pack san-francisco/3/3_2/11",
+      "use": "Building identity, location, survey shell and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 124 m square centred on -122.3970561, 37.7865092",
+      "use": "Orientation, wall planes, plaza recess, belts, cornice, roof and parapet heights, light well, ducts and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, city terrain grid at the site",
+      "use": "Ground datum of 10.9 m and the slope between Tehama and Clementina.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "City address record 365617 confirms 235 02ND ST. Identity only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3736123 is listed as 235 02ND and contains the footprint. Identity only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://transwestern.com/property/cbs-interactive",
+      "use": "Listing for 235 2nd Street gives six stories and 2001 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA public domain overhead photo, exported for the site, capture date not shown. Checked rectangular roof, open south corner, central light well, looping ducts and separate neighbors across Tehama and Clementina."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/WMTSCapabilities.xml",
+      "use": "City of San Francisco overhead photo, layer p2025_rgb8cm, 2025, exact day not given, linked from the DataSF aerial photo entry 3keh-kpm9. Checked four air handlers with fans, curved ducts, long skylight, chillers, pale roof repairs, raised entrance roof and the adjoining bus ramp. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/6/15/proc/7495_af6e3_5768b0b289e95.jpg",
+      "use": "2016 street photo. Four brick window bays on Second Street, cream cornice, dark sloped top floor and green glass entrance. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/7/9/proc/9122_ace59_578128129a5e8.jpg",
+      "use": "2016 street photo. Entrance hall facing the plaza, green spandrels, door canopy and arches at the recess. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/7/9/proc/9122_aaf18_5781280ed974b.jpg",
+      "use": "2016 street photo. South corner brick mix, shallow arches and cream belt. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/7/9/proc/9122_61275_578128166adec.jpg",
+      "use": "2016 street photo. Clementina plinth, brick piers and broad steel windows. Viewed only."
+    }
+  ]
+}

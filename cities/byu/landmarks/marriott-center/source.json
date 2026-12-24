@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "byu/marriott-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2013 USGS lidar grid: roof plan about 117.6 x 105.2 m (2 m cells, so each edge is within about 1 m), eave 1432.85 m and peak 1435.35 m elevation, or 17.3 m and 19.8 m above the 1415.55 m concourse terrace; a 5 percent hipped roof with a 12 m ridge; six rooftop units; lower mid-side courts and the two western corner stairs. A symmetric hip fits the roof returns to 0.07 m mean error. Published size is 380 x 340 ft. Estimated: roof corner radius (6.5 m), soffit and beam heights, depth and curve of the recessed glass ring, bay subdivision, door, dock and rail positions, colours, lighting and lit rooms. The published count of 38 columns is laid out as ten by nine even bays; another account says 42. The map terrain is smoothed at 32 m, so the banks are designed to join it and the north forecourt sits 0.6 m above its surveyed level at the middle and up to 1.5 m above at its east edge, and the stair feet are within about 0.3 m of survey. The roof is closed, so the court and seating bowl are not visible and are not modeled. The separate 2017 Annex to the east postdates the lidar and is omitted. No lettering or logos. Overhead check: USGS NAIP Plus image, inspected and not traced. The service returned no capture date; the Annex shows it is later than 2015.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016, tiles/byu/survey.npz, local bounds x -126 to 42 m, y 252 to 434 m",
+      "use": "Roof plan x -87.5 to 30.1 m, y 286.9 to 392.1 m; eave 1432.85 m, peak 1435.35 m, concourse 1415.55 m elevation. Rooftop units, lower courts and corner stair positions and levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_WasatchFault_L3_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-111.650998,40.252891,-111.647707,40.255413&bboxSR=4326&imageSR=26912&size=1400,1400&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, NAIP Plus. Capture date not returned by the service. Checked the plain white rounded-rectangle roof, crossing expansion joints, four corner rooftop units, west service court, diagonal corner stairs, north forecourt and separate Annex to the east. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ur.byu.edu/marriott-center",
+      "terms": "reference-only",
+      "use": "Recent aerial and Annex photos: tan-brown brick box, white roof edge, pale beam, ten bays on the north front, two-level glass at the lower north forecourt, curved balustrades and warm concourse lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://intermountainhistories.org/items/show/315",
+      "terms": "reference-only",
+      "use": "Published 380 by 340 ft size, space-frame roof, 42-column account, and historic exterior photos showing round columns, curved recessed glass and the dark joint below the brick."
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.byu.edu/?p=40612",
+      "terms": "reference-only",
+      "use": "Fiftieth anniversary account and seating plan orientation. Identity and continued use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Marriott_Center",
+      "terms": "reference-only",
+      "use": "Identity, 1971 opening, current basketball use, 2022 seating change and the separate Annex."
+    }
+  ]
+}

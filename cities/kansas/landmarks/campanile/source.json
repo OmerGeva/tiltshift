@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "kansas/campanile",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "World War II Memorial Campanile, 1450 Memorial Drive, dedicated 1951 and standing. MEASURED from USGS lidar: centre, 22 degree clockwise rotation, 6.76 m shaft width, chamfered corners, 1.17 m slot half width, central ribs ending near 23 m, 31.7 m shoulder and four diagonal fins reaching 36.86 m above 301.82 m ground. The nominal published height is 120 ft (36.6 m). Fin thickness and flare are fitted to sparse returns. ESTIMATED by eye: slot head at 29.6 m, spandrel spacing, slab levels, dark base height, door surround trim, bell and frame arrangement, rail, thin lightning rods (0.5 m above the fins), stone colours and all night lighting. The model shows a representative set of bells rather than all 53. Bronze door reliefs are protected artwork and are replaced by plain panels, without names or lettering. The plaza, planting and 2024 seating wall are not modelled. The survey predates the 2024 to 2025 stone, roof and bell-steel repairs, and completion of the 2025 work was not confirmed. No generated building exists here, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_KS_SCentral_L1_2015_LAS_2017 · tiles/kansas/survey.npz rows 620-624, columns 600-604 (local east 176-186 m, north 216-226 m; pack maximum 37.5 m) · matching EPT returns within local east 155-207 m, north 195-247 m · centre -95.246918906, 38.960000321",
+      "use": "Position, rotation, ground level, shaft width, corner chamfers, slots, ribs, shoulder height and the plan, profile and height of the crown fins.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_KS_SCentral_L1_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://places.ku.edu/buildings/memorial-campanile-carillon",
+      "terms": "reference-only",
+      "use": "Identity, address, 120 ft nominal height, Kansas limestone, 53 bells and 1951 dedication. KU photos (2015-2021) checked for the open slots, ribs, belfry frame and white crown fins."
+    },
+    {
+      "kind": "reference",
+      "url": "https://places.ku.edu/artwork/memorial-campanile-doors-memory-and-doors-kansas",
+      "terms": "reference-only",
+      "use": "Paired bronze doors at the north and south entrances, each leaf 9 ft by 3 ft 3 in. Relief artwork is omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.ku.edu/news/article/campanile-area-upgrades-improve-access-aesthetic-and-functionality",
+      "terms": "reference-only",
+      "use": "2024 plaza work and oblique photo: dark base, door facing Memorial Drive and continuous slots."
+    },
+    {
+      "kind": "reference",
+      "url": "https://kualumni.org/stories/ku-campanile-preservation/",
+      "terms": "reference-only",
+      "use": "November 2025 status: stone replacement, repointing, roof and bell-steel repairs under way."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto from USGS The National Map (NAIP Plus), viewed 2026-12-24, capture date not reported by the query. Shows four white fins in a diagonal cross, a chamfered square roof, a free-standing tower and a paved plaza. Not traced or measured."
+    }
+  ]
+}

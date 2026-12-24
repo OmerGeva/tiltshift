@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "auburn/samford-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original low-detail rendering of Samford Hall, 182 South College Street, Auburn, facing east. MEASURED from USGS 3DEP GA_Central_2_2018 returns (survey.npz plus EPT samples), in the pack frame with grade 214.6 m: roof outline x 663.55-687.45, y 163.4-213.9; main eaves 18.2-18.3 m; main ridge 23.75 m at x 675.3; end-wing ridges 24.3-24.6 m at y 168.65 and 208.7; centre gable ridge 24.1 m at y 188.6 reaching x 691.2; clock tower eaves 34.3-34.7 m, y 193.1-200.85, west edge x 683.16, highest return 42.0 m; south tower eaves 27.4-27.8 m, y 176.7-183.7, west edge x 683.7, highest return 33.1 m; five west dormers near y 176.3, 182.6, 188.8, 195.1, 201.1 with 21.1 m eaves and about 22.4 m tops. ESTIMATED: walls sit 0.4-0.65 m inside the measured eaves; both towers are assumed square because returns are sparse on their east edges; both spire tips, finials and the weathervane (to 45.9 m) extend above the last returns; storey bands, window sizes and counts, clock size, arches, stairs and brackets are judged by eye, not measured from photographs. The west wall openings and west door are the least certain: no usable rear photograph could be opened. Ground-floor openings on the north and south are partly hidden by trees in the photos. No names, letters, logos or carved artwork are drawn. No neighbouring building, tree or path is added or replaced. Overhead check: a USDA NAIP photo served by USGS was inspected for roof layout only. No generated building exists in this local pack, so replace is empty.",
+  "sources": [
+    {
+      "url": "https://www.loc.gov/pictures/item/2010639190/",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "Library of Congress, Highsmith photograph 07374, east front. Identity, east front bay count, brick and pale stone, unequal towers, two arched entrances and gable layout"
+    },
+    {
+      "url": "https://www.loc.gov/pictures/item/2010639188/",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "Library of Congress, Highsmith photograph 07372, northeast view. North roof gable, two north dormers, cresting and north window grouping"
+    },
+    {
+      "url": "https://www.loc.gov/pictures/item/2010639192/",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "Library of Congress, Highsmith photograph 07376, clock tower. Clock surround, corner slate, pediments, patterned roof bands and weathervane character"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:AuburnUniversity-SamfordHall.jpg",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "Wikimedia Commons, Samford Hall photograph, 2004. Secondary visual check of the northeast tower and window types"
+    },
+    {
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-85.4832,32.6043,-85.4822,32.6052&bboxSR=4326&imageSR=26916&size=1000,1060&format=png&f=image",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "USGS The National Map, USDA NAIP orthophoto. Top-down photo. The service index lists 0.6 m USDA NAIP m_3208529_nw_16_060_20231008, captured 2023-10-08. Observed two east towers, three east gables, hipped end wings with three features on each end slope, five west dormers, no large rooftop plant and no attached neighbouring building"
+    },
+    {
+      "url": "https://calendar.auburn.edu/Samford_Hall",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "Auburn University Calendar, Samford Hall. Address and current use as the administrative headquarters"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Samford_Hall",
+      "kind": "reference",
+      "terms": "reference-only",
+      "use": "Wikipedia, Samford Hall. History, 1888 construction, two entrances and taller clock tower"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Central_2_2018 survey.npz, local bounds x 655 to 702, y 156 to 222, with EPT samples in x 645 to 705, y 145 to 230",
+      "use": "Position, roof outline, eaves, ridges, dormers and tower heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Central_2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

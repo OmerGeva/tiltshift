@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/155-prince",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two-storey 1953 commercial building. Position, bearing, plan and roof height come from the city footprint. Parapet heights, the shallow front gable, window sizes, the lower rear strip, rear windows and roof tubs are estimates judged by eye. The street floor is hidden by a sidewalk shed in the 2010 photo, so its doors and windows are illustrative. Status on 2026-12-24: the city footprint still lists the building as constructed. A full demolition plan was approved on 2026-04-15 (DOB job B01308973), but the open permit list shows only a sidewalk shed and a construction fence, with no demolition permit issued. No 2026 photo of the building was found. The model shows the building before that work and omits the temporary shed and fence. Recheck the status before release.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 269562, BIN 3058260",
+      "use": "Position, bearing, 22.9 by 7.8 m plan, 7.37 m roof height, 1953 construction year and replacement centroid.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020620005",
+      "use": "Identity check: 155 Prince Street, two floors, built 1953, altered 2009, 25 ft frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo. Tan roof deck, raised pale strip along Prince Street with a dark gap behind it, partition near mid-roof, four rows of dark tubs to the east, lower strip at the rear, 147 Prince Street attached to the north and an open alley to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2018 overhead photo. Confirms the same roof layout, with planted tubs and terrace furniture that is gone by 2024."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Toren_150_from_Willoughby_jeh.JPG",
+      "terms": "reference-only",
+      "use": "January 2010 street photo, right edge, CC0. Pale painted front, small upper sash windows, tall blank wall above them, low shoulders and a shallow central rise in the parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BMT_Pwrhouse_FBAX_Prince_jeh.jpg",
+      "terms": "reference-only",
+      "use": "January 2011 street photo, left edge, CC0. Dark brick south wall without visible openings beside the transit substation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/w9ak-ipjd.json?bin=3058260",
+      "terms": "reference-only",
+      "use": "DOB NOW job filings. Demolition plan approval and its date."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?bin=3058260",
+      "terms": "reference-only",
+      "use": "DOB NOW issued permits. Shed and fence only as of 2026-12-24."
+    }
+  ]
+}

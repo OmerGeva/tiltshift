@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami/richter-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1962 library with its later clock tower and pavilion. Measured from the supplied USGS 2 m lidar grid, edges about 1 m, in building axes centred at local x -64, y 24 and turned 42 degrees: podium u -67.3..56, v -26.5..30 at 6.0 m; middle block to u 23.3 at 15.1 m; east roofs at 10.5-10.8 and 13.5-14.1 m; stacks u -58..-28.8, v -18.8..20.7 with a 32.6 m edge, penthouse 36.2 m and west enclosure 38.2-38.9 m; clock tower canopy u -15.5..-5.5, v -33.1..-14.8 at 21.4 m with a box to 22.8 m. Ground is nearly flat at 4.2 m elevation. Estimated by eye: pleat depth, window and pier spacing, wall setbacks, passage width, east wing and north facades, small roof plant, colours and lit rooms. The pleats on the north side repeat the south side. The west enclosure is in the lidar but not in the January 2023 overhead photo, so its use and permanence are unknown. Carrying it down to the ground is an assumption. Lettering is omitted. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/miami/survey.npz, 2 m height grid, local bounds x -140..16, y -50..90 m (LAZ tiles 319645 and 319945)",
+      "use": "Position, 42 degree axis, roof extents and roof heights. Fitted tower 29.2 x 39.5 m, edge 32.6 m, enclosure 38.2 to 38.9 m, wing 15.1 m, podium 6.0 m, clock canopy 21.4 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319645_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS, item m_2508022_ne_17_030_20230111, captured 2023-01-11. Checked roof layout: pleated stacks on the west, pale podium, tan trays on the east roofs, clock tower canopy on the south, round roof units, west service yard. A straight-down model view at the same orientation agrees on these, apart from the west enclosure. No pixel measurements used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://fop.miami.edu/ref-departments/cpd/historical-resources/notable-buildings/index.html",
+      "terms": "reference-only",
+      "use": "Identity, 1962 date, architects, covered walkway, interlocking cornice, breezeway and sawtooth stacks with windows on alternate faces"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.miami.edu/richter/",
+      "terms": "reference-only",
+      "use": "Current library page. Its exterior photo was used to count 13 pleats and to check the clock tower, canopy and slab edges"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Miami_Otto_G._Richter_Library.jpg",
+      "terms": "reference-only",
+      "use": "Public domain 2006 photo from the lawn. Passage position, cornice blocks and ribbon windows"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.miami.edu/about/master-plan.html",
+      "terms": "reference-only",
+      "use": "2022 plan cover photo. Entrance and lower rows of stack windows. Current plans and status"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.miami.edu/50/images/index.html",
+      "terms": "reference-only",
+      "use": "1980s view of the stacks and overhang"
+    }
+  ]
+}

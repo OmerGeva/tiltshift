@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "purdue/memorial-union",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Exterior model of the Purdue Memorial Union, 101 N Grant St, in the purdue pack frame (origin -86.916, 40.427; local east/north metres). Measured from the 2 m survey grid: plan position of the main blocks, tower 16 x 16 m at x 408-424, y -270 to -254 with parapet 19.4-19.8 m and deck 18.2 m; portal balcony 7.4 m and pylons 10.3-11.0 m; southwest slate ridge 13.7 m; flat ballroom roof 12.5 m with two light wells near 2.8 m; west pavilion parapet 16.1 m; east gable ridge 14.0 m; low arcade hall 6.6 m; Grant Street pavilion ridge 7.3 m. Walls are good to about 1-2 m because cells are 2 m wide. A cell-by-cell comparison of modelled roofs with the survey gave a median difference of 0.2 m, with larger differences at wall edges, trees and omitted equipment. Estimated by eye: window sizes and rhythm, belt courses, arch proportions, eaves hidden between cells, stairs, lamp standards, colours and occupied rooms. The courtyard-facing elevations have little photographic cover and follow the pattern of the visible fronts. The dining terraces, pergola and umbrellas date from the 2020-22 renovation, after the 2017 survey, so their position and size are estimates and they are set at grade rather than sunken. Roof heights assume no change since 2017. Omitted: isolated survey returns of 19.7-21.7 m near x 399, y -199 and x 413-417, y -221 (narrow lines, absent from the 2022 aerial, probably temporary equipment), low 2017 structures at the terrace sites, the canopy east of x 463 and all trees. The Union Club Hotel is physically joined to the building. Its low early ranges south of y -166 share the Union roofline and are included; the separate five-storey north wing beyond that line (18-22 m) is excluded, leaving a plain joint wall. The exact ownership line between Union and hotel is uncertain. Relief figures on the pylons, carved ornament, lettering and letter-shaped hedges are omitted; plain stone panels stand in. No generated building exists in this pack, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IN_Statewide_Opt2_B2_2017 · tiles/purdue/survey.npz height rows 374–432, cols 690–744 · local x 356–464, y −276–−160",
+      "use": "Position, extent, wall lines, roof shape and heights above grade. Tower rows y -269 to -255, columns x 409 to 423; west pavilion x 365-377, y -213 to -203; east gable x 447-457, y -267 to -235; north wing x 365-419, y -185 to -171. The ground array gives grade 187.0-188.5 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IN_Statewide_Opt2_B2_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo, USDA NAIP via USGS, tile m_4008633_se_16_060_20220620, captured 2022-06-20, 0.6 m. Checked by eye: square tower with recessed deck, pale membrane roof with light wells, dark slate on the south, north and east wings, white west pavilion, east aisle, brick terraces either side of the entrance, pergola strip, hotel wing joined at the north-east. Straight-down preview compared in the same orientation: outline, roof order and court positions agree; the roof east of the tower was corrected to dark and the Grant Street pavilion to a pitched roof with a cross-gable, its form confirmed in the survey. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Memorial_Union_Purdue_University_2016_01.jpg",
+      "terms": "reference-only",
+      "use": "Tower front: clipped corners, stone bands, arched five-light window, lower window group, portal arch, paired pylons, globe lamps and night floodlighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Student_Union.JPG",
+      "terms": "reference-only",
+      "use": "Daytime brick and limestone colours, steps and lamp pedestals."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/History/west-terrace.jpg",
+      "terms": "reference-only",
+      "use": "Current southwest front after renovation: arched and triple windows, gabled pavilion, balustrade, four-arch hall, dormers and pergola."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/History/south-terraces-full-view-rendering.jpg",
+      "terms": "reference-only",
+      "use": "Arrangement of the south front, dormers and terraces in the renovation design."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.purdue.edu/operations/pmu/about/history/",
+      "terms": "reference-only",
+      "use": "Identity, Pond & Pond as architects, 1924 opening, later wings, 2020-21 ground-floor renovation reopened in 2022, building in use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.purdue.edu/newsroom/releases/2020/Q3/the-union-club-hotel-at-purdue-university-reopens-following-35-million-renovation.html",
+      "terms": "reference-only",
+      "use": "Union Club Hotel began in 1929 as an addition to the Union; five-storey north wing added 1955."
+    }
+  ]
+}

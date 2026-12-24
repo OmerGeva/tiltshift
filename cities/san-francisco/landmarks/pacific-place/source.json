@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/pacific-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Pacific Place, the 16-floor office tower at 22 Fourth Street. Measured from classified USGS laser returns in the 2023 San Francisco collection: wall planes, a 45 degree turn, tower parapet 68.5 m, roof plant to 70.2 m, terraces at 60.3, 56.6, 52.9, 49.2 and 45.65 m, entrance wing 31.2 m, light-court roof 10 m, shop pavilion, plaza canopy and pavilion, 3.65 m floor spacing and the extents of ribbon windows and blank walls. DataSF outlines give the site and two replacement masks, because the survey splits this tower into two footprints. The larger survey footprint also covered open plaza, which now stays open. Estimated: mullion spacing, colors, small ledges, portal details, planting, railings, pavilion glazing and lit rooms. Lower-floor window heights are approximate. Sign lettering and the bird mural are left out. The Pacific Building next door is a separate survey object and is unchanged. Overhead comparison used the public NAIP image taken 2022-05-18. Its 0.6 m pixels do not resolve small plant, and tall roofs lean slightly.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13626225.4,4548970.8,-13626035.4,4549160.8&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo by USDA NAIP, served by USGS, frame m_3712213_se_10_060_20220518, taken 2022-05-18. Checked L-shaped main roof, four narrow terraces, the planted deck by Fourth Street, ribbed light-court roof and links to the Pacific Building. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://fletcher.studio/22-4th-st",
+      "use": "Address, 16 floors, roof gardens on floors 9 and 13, planted entrance screen, white shop pavilion, pale wall panels and 2014 renovation."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Place_-_March_2023_-_Sarah_Stierch.jpg",
+      "use": "Current identity in March 2023, dark lower wall, pale upper wall, dark stone portal and glazed doors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/pacific-place/",
+      "use": "Name, 22 4th Street address and 1981 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/2168/",
+      "use": "The Pacific Building at 801 Market Street is a separate 1907 building at the corner."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 1361 and 4908 (sf16_bldgid 201006.0001362 and 201006.0004909). Pack san-francisco/3/1_1/122 and 167",
+      "use": "Site, orientation and two replacement masks.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 75 m around -122.4056118, 37.784772, noise classes removed",
+      "use": "Wall planes, roof and terrace heights, roof plant, floor spacing and window extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "atlanta-sports/state-farm-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the arena as it stood after the 2018 renovation. Plan, roof curvature, roof elevations, street and court levels are measured from the supplied USGS lidar survey. The ground array steps from 303 to 322 m under the building, so roofs were fitted in absolute elevation. Isolated spikes up to 6 m above the main roof follow the 8 m ground-cell boundaries and were treated as gridding artifacts, not equipment. The main roof crest is 355.06 m, or 38.6 m above the 316.5 m terrain at the anchor. Survey edges are good to about 2 m. Estimated by eye: roof and canopy thickness, wall setbacks under the overhangs, column size and spacing, window grids, doors, west bay sizes, skylight strips, small roof units, the north annex use, materials and lighting. Lower walls and decks extend to the pack terrain because the surrounding viaducts are absent from this sparse map. The street columns are an abstract rhythm of raking pairs and posts and do not spell the word seen on the building. The sign support is left empty. Roof branding, names and logos are omitted. The seating bowl, tiers and court are enclosed by the permanent roof and are not modeled. The adjoining CNN Center and pedestrian bridges are excluded. No generated building exists in this pack, so there is no replacement mask.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018 EPT, survey.npz arrays height and ground. Local bounds x 73 to 232 m, y 41 to 215 m",
+      "use": "Absolute surface is height plus ground. Main roof corners near (133.5,58) (221,144.5) (156,213) (76.5,141), cylinder fit crest 355.06 m, residual 0.15 m. Lower vault crest 349.45 m, residual 0.19 m. Street canopy peak about 343.5 m falling to 333 m at its east end. Service block roof 343.1 m, x 75.5 to 197 m, y 87.5 to 209 m. Street walk 325 m, west walk 320.4 m, court 321 m, shade lattice 326.8 m, sign frame top about 346.8 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS and USDA orthoimagery from The National Map, public domain. Capture date not given by the service, but the roof shows the post-2018 name. Checked the diagonal main roof over a lower vault, white northwest block roof with small units, skylight strips at northeast, end joints, five west bays, street canopy and court lattice. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/State_Farm_Arena",
+      "use": "Identity, location, opening in 1999, 2018 renaming and renovation, active home of the Atlanta Hawks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Farm_(Philips)_Arena,_Atlanta,_GA_(46558861525)_-_2019.jpg",
+      "use": "Light metal raking columns, curved canopy, glass lobby and rooftop sign support.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Farm_(Phillips)_Arena,_Atlanta,_GA_(47421277452).jpg",
+      "use": "Eastern canopy end, ribbed canopy roof and glass clerestory below the main vault.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:State_Farm_(Phillips)_Arena,_Atlanta,_GA_(47474209661).jpg",
+      "use": "Southwest corner, stepped roof overhangs, tall glazing and beige stone block.",
+      "terms": "reference-only"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/750-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model of 750 Third Avenue as it stood before its residential conversion. NYC Open Data gives the footprint, grid angle, setback plan, roof and terrace levels from 7.4 to 133 m, and cooling tower positions, rounded to straight tiers. Estimated by eye: 1.56 m bays, 3.34 m floors, glass and fin colors, crown louver belt, entrance size and depth, storefronts, loading doors, rear brick color and windows, parapets, tanks, equipment heights and room lighting. No permitted view of the rear facade was found. NYC OTI overhead photos from 2018 and 2024 were inspected for roof layout. They were not traced or measured. Conversion scaffolding, the sidewalk shed, signs and lettering are left out. NYC inputs keep their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036207, DOITT 738386",
+      "use": "Site anchor, outline, grid angle, replacement position and 431.24 ft roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013010033, 750 3 AVENUE",
+      "use": "Address match, single building, 1957 date and 34 reported floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 738386, new-york/3/3_3/38",
+      "use": "Survey roof tiers, setback plan, crown, lift housing and enclosure elevations from the local full-detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1036207, source_id 1212001036 and 1212001037",
+      "use": "Plan positions and sizes of the two cooling tower units",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI overhead photo, 2024, exact date not stated. Shows wraparound terraces, narrow steps to both side streets, four rooftop fans in one line, square lift housing, a tank beside it and a second tank in the western enclosure. A shed covers the Third Avenue sidewalk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "use": "NYC OTI overhead photo captured April 14 to May 2, 2018. Confirms the same roof layout, tan terrace paving, connection to 485 Lexington Avenue and a clear Third Avenue sidewalk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://slgreen.com/properties/750-third-avenue/",
+      "use": "Owner facts: 35 stories, full block front between 46th and 47th Streets, four-story atrium entrance, 1958 Emery Roth & Sons design, setbacks and vertical steel fins. The exterior photo shows pale spandrels, dark window bands, a black shop base, a granite portal and a crown louver belt."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://slgreen.com/wp-content/uploads/2020/09/750_Building_Spec.pdf",
+      "use": "Tinted vision glass, opaque spandrel panels, glazed brick on the western facade, 47th Street loading dock and central cooling tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://skyline-demo.squarespace.com/case-study-750-third-avenue",
+      "use": "Facade retrofit with new windows and exterior cladding. Interior photos show windows in regular groups."
+    }
+  ]
+}

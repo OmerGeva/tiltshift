@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/pompee-clarke-cook-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "City landmark at 506 West 22nd Street, earlier recorded as 510. The 2023 outline fixes location, axes and overall size. 2017 lidar fixes the hipped roof planes, flat corner roofs and eave levels; its local roof fit was shifted under a metre to agree with the later outline. The recorded maximum of 10.34 m is retained at both detail levels. Wall insets, porch depth, window sizes, the east and rear openings, rear landing, small ridge projections, planting and room lighting are estimates. White siding, sage trim and blue rails follow a photograph published in 2018 and may have been repainted. Chimneys drawn in the 2018 filing are omitted because neither lidar nor the aerial photos show them clearly. A 2017 lidar surface about 5 m high just outside the east wall is absent from the 2023 outline and is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 613667 (3/-1_3/28)",
+      "use": "Location, axes, broad outline and recorded maximum height of 33.94 feet. Adjacent building 613461 checked for overlap.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 sidewalks 641210 and 644263",
+      "use": "Entrance walk position and the edges of the yard along West 22nd and Nueces.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7437184, 30.285326",
+      "use": "Hipped roof planes, ridge and eave levels, two flat roof sections and small ridge projections.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=446627",
+      "terms": "reference-only",
+      "use": "March 2025 city landmark inspection. Name, address 506 W 22nd Street, case C14H-2000-2051 and a passing result."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=79345",
+      "terms": "reference-only",
+      "use": "2001 landmark ordinance. Identity and the earlier address, 510 West 22nd Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=306580",
+      "terms": "reference-only",
+      "use": "Pages 10 and 14 to 17 of a 2018 planning filing. Move to this corner in 1999, two storeys, white siding, sage trim, front porch, window rhythm and surrounding construction. Facts only, with no tracing or pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead photo, flown May to September 2022, from the Texas Geographic Information Office. Brown hipped roofs, pale flat roofs at the southeast and northeast, courtyard tree, yard and the taller neighbor on two sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/TOP/TOP15_NCCIR_50cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Texas Orthoimagery Program overhead photo, flown October 2014 to August 2015. The same roof arrangement before the neighboring building was replaced."
+    }
+  ]
+}

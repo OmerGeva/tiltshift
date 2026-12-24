@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "stanford/memorial-church",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the church alone. Measured from class 6 USGS lidar returns relative to local ground at 27.72 m: the 12.63 degree clockwise axis, crossing roof 18.8 m square with eaves at 22.15 m and skylight peak at 28.0 m, nave, transept and chancel ridges at 20.9 m and eaves near 14.2 m, 9 m apse eave radii, four corner blocks at 14.7 m, aisle roofs, front block 22.4 m wide, turrets to 17.2 m, small conical rounds, round room to 9.2 m and its link. Modeled roofs differ from 12,000 sampled returns by 0.09 m at the median and 0.46 m at the 90th percentile. Estimated by eye: wall lines below the eaves where returns are sparse, porch depth, all openings and their sizes, buttresses, string courses, colors and lit windows. The transept window count is inferred from oblique views. The cross peaks near 24.5 m in a few off-centre returns and is centred on the gable. The large front mosaic and spandrels are blank gold fields by choice, with no figures, lettering or artwork. The adjoining quad arcades are left out. No generated building exists here, so nothing is replaced. The close model is about 5 percent over the 17,000 byte guide because every side is exposed and different: three windowed apses, the arcaded front with real openings, turrets, buttressed aisles and the round room.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FRONT_(NORTHEAST_WALL)_-_Stanford_University_Memorial_Church,_Stanford_University_Campus,_Stanford,_Santa_Clara_County,_CA_HABS_CAL,43-STANF,10-A-19_(CT).tif",
+      "terms": "reference-only",
+      "use": "HABS photograph, listed as public domain. Three entrance arches, broad central window between two groups of three lights, plain corner blocks and the gable cross."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:REAR_AND_TRANSEPTAL_APSES_-_Stanford_University_Memorial_Church,_Stanford_University_Campus,_Stanford,_Santa_Clara_County,_CA_HABS_CAL,43-STANF,10-A-8.tif",
+      "terms": "reference-only",
+      "use": "HABS photograph. Three chancel windows, square crossing with skylight, corner blocks and the round room to the west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_OF_REAR_(SOUTHWEST_END)_-_Stanford_University_Memorial_Church,_Stanford_University_Campus,_Stanford,_Santa_Clara_County,_CA_HABS_CAL,43-STANF,10-A-6.tif",
+      "terms": "reference-only",
+      "use": "HABS photograph. Transept windows in two tiers with paired upper lights, arched ring stones and downpipes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:REAR_FROM_THE_WEST_-_Stanford_University_Memorial_Church,_Stanford_University_Campus,_Stanford,_Santa_Clara_County,_CA_HABS_CAL,43-STANF,10-A-9.tif",
+      "terms": "reference-only",
+      "use": "HABS photograph. Low conical stair round, round room and its link, weathered buttresses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTHEAST_SIDE_FROM_THE_SOUTH_-_Stanford_University_Memorial_Church,_Stanford_University_Campus,_Stanford,_Santa_Clara_County,_CA_HABS_CAL,43-STANF,10-A-10.tif",
+      "terms": "reference-only",
+      "use": "HABS photograph. Aisle windows and buttresses, paired clerestory lights and the conical turret."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Stanford_Memorial_Church_(2025)-L1007381.jpg",
+      "terms": "reference-only",
+      "use": "Dated 16 June 2025. Checked that the front, cross, tile roofs and colors match the current building. No image content used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Stanford_Memorial_Church",
+      "terms": "reference-only",
+      "use": "Identity, cruciform plan, buff sandstone, terracotta tile, loss of the spire in 1906, repairs after 1989 and continued use."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SantaClaraCounty_2020 EPT, class 6 returns from nodes to depth 11, window x -85 to 30 m, y -195 to -85 m from the pack origin. Church bounds x -72.5 to -17.5, y -151.6 to -90.7. Cross-checked in tiles/stanford/survey.npz rows 436-466, columns 475-503: crossing 28.0 m, nave and arms 21.1 m, round room 9.4 m",
+      "use": "Placement, axis bearing, footprint extents and every roof ridge, eave and parapet height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SantaClaraCounty_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by USGS and USDA, The National Map, exported around longitude -122.1703, latitude 37.4267. Capture date not returned by the service. Checked the square crossing roof with a central grey skylight, three rounded tiled arms, straight tiled nave, pale flat corner blocks, round room to the southwest and arcades meeting the front block. Not traced or measured."
+    }
+  ]
+}

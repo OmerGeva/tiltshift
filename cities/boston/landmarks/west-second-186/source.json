@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/west-second-186",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Whole three-storey, nine-unit residential building at 186 West Second Street, South Boston 02127, on the combined 184 and 188 parcels (0601264000 and 0601263000). Measured from USGS lidar flown 9 April 2021: wall lines and light slots, two street bays from 3.5 m up, two projecting panel boxes, 10.35 m roof field, 10.6 m roof edge, four raised decks and four stair bulkheads to about 11.4 m. The city survey gives one flat 11.5 m block with a similar outline. A single 13.3 m lidar cluster on one deck looks like a patio umbrella and is left out. Estimated: floor heights, window sizes and spacing on the side and rear walls, southeast ground-floor windows, balcony depths, deck guards near 11.7 m, condenser positions, colors and night lighting. House numerals are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-TBTJ2-7QIXG-PR2DU",
+      "use": "Whole-building position, outline, mask and 11.5 m overall height. Six corners compared with the later lidar outline.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 34 m around -71.0512135, 42.3416431, flown 2021-04-09, all octree depths",
+      "use": "Wall setbacks, front bays and boxes, roof field, edge, four decks, stair bulkheads and ground grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS spring 2025 imagery, flown between 18 March and 23 April 2025. Checked by eye: dark roof, four pale decks in two pairs, metal stair hatches between them, two street bays with a two by three window grid, rear corner step and open lots on both sides. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS 2023 imagery. Confirms the same roof layout and that the building stands clear of its neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/approved-building-permits",
+      "terms": "reference-only",
+      "use": "City permits ERT656899 and COO857401 for 186 W Second St. Lots 1263 and 1264 combined, three storeys, nine units, garage, side, rear and roof decks, occupancy certificate issued 27 July 2018."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcels 0601263000 and 0601264000 under one owner, 188 and 184 W Second St, built 2017."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.luxuryboston.com/Boston-ma/South-Boston/186-West-2nd-St/72793502",
+      "terms": "reference-only",
+      "use": "Listing photos viewed for facade facts: sage lap siding, white shingled bays, staggered golden panel boxes, dark brick base, black window frames, glass balcony guards, recessed glazed garage door and lobby, small high garage windows."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/widener-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of the 1915 brick and limestone library. Measured from the MassGIS roofprint and 2021 USGS returns: position, orientation, outline steps, stair run and cheek walls, water table at 4.4 m, main cornice at 18.1 m, attic at 22.5 m, copper crest at 24.8 to 25.7 m, courts, rotunda, skylights and penthouse. Heights are above a local grade of 8.7 m in the survey. The outline is made symmetrical about the entrance axis. Counted in photographs: twelve portico columns, eleven rear bays and four columns in each side temple front. Estimated: thirteen side bays, column diameters, entablature divisions, window sizes and floor lines, attic ornament, small roof equipment, colors and lit rooms. Inscriptions, the door carving and the two salvaged granite pinnacles are omitted. No overhead pixels were traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231581_902620",
+      "use": "Site, orientation and roofprint outline. The active row is a ROLTA roofprint, not an archived or GOOGLE ORTHO row.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 27 EPT nodes to depth 12 within 95 m of -71.1165, 42.37344",
+      "use": "Local grade, stair run, porch, cornice, attic, copper roof planes, glazed courts, rotunda and penthouse elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer/tile/20/387781/317146",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo flown between 18 March and 23 April 2025, opened with its neighboring tiles at levels 19 and 20. Green copper roof planes around a white inner roof, two glazed courts, a round central roof between two square skylights, a northern rooftop plant area with chamfered corners, dark roofs over the north and south centre blocks, the north stair, and clear gaps to Boylston, Weld, Wigglesworth and Houghton. Terms: no restrictions, acknowledgement appreciated. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HarvardUniversity_WidenerLibrary_ExteriorFront_c1915.jpg",
+      "terms": "reference-only",
+      "use": "North and west fronts about 1915. Count of twelve portico columns, four-column side temple fronts, attic windows, corner blocks, roof ornament and stair cheeks. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HarvardUniversity_WidenerLibrary_MassachusettsAvenueEntrance_c1915.jpeg",
+      "terms": "reference-only",
+      "use": "South front from Massachusetts Avenue about 1915. Pilasters, tall windows and attic rhythm. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:WidenerLibrary_HarvardUniversity_PostcardRearView.jpg",
+      "terms": "reference-only",
+      "use": "Count of eleven rear bays and the small attic windows above them. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Widener_Library,_Cambridge,_Massachusetts_(2019)_-_016.jpg",
+      "terms": "reference-only",
+      "use": "Recent north front. Red brick, pale stone, three central doors and window rows. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loc.gov/item/2016814160/",
+      "terms": "reference-only",
+      "use": "Detroit Publishing view of the north and west fronts about 1914. Column, window and basement arrangement. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Widener_Library",
+      "terms": "reference-only",
+      "use": "Site opposite Memorial Church, 250 by 200 by 80 ft overall size as a check on the survey, brick and limestone, Corinthian front and courts enclosed by 2004. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.harvard.edu/libraries/widener",
+      "terms": "reference-only",
+      "use": "Address, 1 Harvard Yard, Cambridge, MA 02138."
+    }
+  ]
+}

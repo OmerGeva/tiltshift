@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "st-louis-arena/enterprise-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2017 USGS lidar grid (2 m cells) in the local site frame, origin -90.203, 38.627. The model origin is local x 33, y -20, where ground is 144.26 m. The connected roof covers x -42..110 and y -82..42 m, rises to 36.2 m above local grade (180.35 m elevation, 36.1 m above the model origin), and is about 26 m high along the northwest edge. A quartic surface fitted to 3,752 cells reproduces it with 0.13 m RMS residual. Stone parapet tops, the south terrace, the raked southeast corner in plan, the lower roof beside the opera house and a 3.8 m foot projection are also measured. Edges carry about 2 m horizontal uncertainty. Estimated from reference photos by eye: the west end of the glass wall, glazing beneath the southeast overhang, its rake at street level, soffit depth and slope, the drum behind the terrace, floor rows, silver panel steps, window heights, doors, blue pylons, plant box, dishes and flags. Flag tops follow isolated lidar returns near 25 m. The roof is permanent and opaque, so the ice, seating bowl and tiers are not visible and were not modeled. The adjoining Stifel Theatre and west garage are separate structures and are left out. Sign bands are blank. The survey predates the 2018 renaming and later interior work. No evidence of a later change to the roof or massing was found, but current facade details were not confirmed by a dated recent photo. The overhead photo has no capture date in the service response used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MO_StLouis_2017_LAS_2018, survey.npz height and ground cells, local bounds x -46..127 m, y -91..46 m",
+      "use": "Roof outline (15,008 m2 of connected roof returns, x -42..110, y -82..42), quartic roof surface (170.9 to 180.35 m elevation, RMS residual 0.13 m), stone parapets at 165.5 and 168.4 m, south terrace 164.0 m, northeast link roof 159.9 m, projection 3.8 m above grade, local ground 142.7 to 145.1 m",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, mostly USDA NAIP, capture date not given. Export viewed over the site. Checked the plain pale roof without skylights or large plant, rounded west end, pointed southeast corner, exposed south terrace, tan northeast link roof, and separate theatre to the north and garage to the west. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Enterprise_Center",
+      "terms": "reference-only",
+      "use": "Identity, 1401 Clark Avenue address, 1994 opening, former names, hockey use and operating status."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Scottrade_2015.jpg",
+      "terms": "reference-only",
+      "use": "South view. Raked glass wall, dark sign band, stone drums, floating roof, blue entry pylons, flags and dishes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Scottrade_center_2010.jpg",
+      "terms": "reference-only",
+      "use": "Southwest view. Stone steps, pale fascia panels, foot openings and roof tilt."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Scottrade_Center_3Apr2005.jpg",
+      "terms": "reference-only",
+      "use": "Northeast view. East stone wall, wide window near the theatre, glass return and deep southeast overhang."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Louis_Missouri_Metro.jpg",
+      "terms": "reference-only",
+      "use": "Stepped silver panels and horizontal fins on the south glass wall."
+    }
+  ]
+}

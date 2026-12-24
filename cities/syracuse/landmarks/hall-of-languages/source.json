@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "syracuse/hall-of-languages",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2018 USGS lidar, relative to 172.6 m local grade: overall eave outline 54.6 by 30.4 m, axis turned 0.35 degrees clockwise, wing eaves 14.15 m, attic roof edge 16.7 m rising to 18.2 m, centre eaves 19.0 m, mansard rim 23.7 m and roof to about 25 m, outer chimneys 19.4 m, centre chimneys 25.5 m, end towers 25.5 m and centre tower 31.7 m, rear vestibule roofs 6.5 to 8.3 m, front steps about 1.5 m high. Walls are set 0.7 m inside the measured eaves, an estimate. Estimated by eye from reference photos: window sizes, floor lines, bay positions, cornice depth, tower stage heights between the measured cornices, dome curve, clock size, portal relief, side stairs and the 0.6 m iron cresting above the measured tower tops. The rear window layout is the least certain, since no clear current rear view was found. Lettering over the entrance and all signs are omitted. Trees and the floodlighting seen in one photo are not modelled. The site had no generated building, so nothing is replaced. The local terrain grid is 8 m, so walls run below grade on the falling east side.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_FEMAR2_Central_3_2018. survey.npz height rows 534-551, columns 476-504, local x -72 to -14 and y 44 to 80 m. EPT points to depth 11, local x -80 to 22 and y 35 to 95 m",
+      "use": "Eave outline x -69.9 to -15.3 and y 47.8 to 78.2, axis, eave, roof, chimney and vestibule heights. Tower maxima 25.6, 31.6 and 25.4 m in the 2 m grid, 25.53, 31.72 and 25.50 m in the points. Ground 173.2 m west, 172.7 m north, 171.7 m south and about 170.5 m east.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FEMAR2_Central_3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Onondaga County 36067 all roads, 2025",
+      "use": "Local orientation and approach only. No dimension taken.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+      "terms": "reference-only",
+      "use": "New York State ITS Geospatial Services orthoimagery, 2022 collection, top-down. Compared by eye: H-shaped roof, three north towers, four centre and four outer chimneys, two small rear chimneys, row of four skylights and a hatch on the centre roof, two glazed rear vestibules. No pixels measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.syracuse.edu/special-collections-research-center/university-archives/buildings/hall-of-languages/",
+      "terms": "reference-only",
+      "use": "Identity, 1871-73 construction, limestone, slate mansard, 1886 centre tower, 1979 rebuilding with rear glass vestibules and 2019 clock restoration."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.syr.edu/blog/2023/05/08/the-hall-of-languages-a-legendary-landmark-turns-150",
+      "terms": "reference-only",
+      "use": "Still in use in 2023 by the College of Arts and Sciences."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Syracuse_University_Hall_of_Languages,_front_view_at_sunset,_August_2024.jpg",
+      "terms": "reference-only",
+      "use": "Condition in August 2024. Front bays, lit clock and tower stages."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hall-of-Languages-Syracuse-Univ-2014.jpg",
+      "terms": "reference-only",
+      "use": "North front window rhythm, mansard, belfry louvres and cresting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HallofLanguage.JPG",
+      "terms": "reference-only",
+      "use": "Full north front, end tower stages and attic lights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Languages_Syracuse_University_Side_View.JPG",
+      "terms": "reference-only",
+      "use": "West side, attic windows, round dormers, chimneys and slate domes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SU-Hall-of-Languages-main-entrance-2014-05.jpg",
+      "terms": "reference-only",
+      "use": "Entrance piers, green doors, pale tympanum, swept cornice and globe lamps. Lettering not copied."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loc.gov/pictures/item/ny1011.photos.121007p/",
+      "terms": "reference-only",
+      "use": "HABS NY-5446 view of the east side. Three middle bays between chimneys, roundels, side doors and paired end bays."
+    }
+  ]
+}

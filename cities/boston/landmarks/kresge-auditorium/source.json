@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "boston/kresge-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original parametric model of MIT Building W16, 48 Massachusetts Avenue, Cambridge. Measured from USGS lidar: shell radius 35.29 m with a 2.6 cm median residual, axis, 33.9 degree edge planes, crown about 14.8 m above the podium, crown disc radius 6.1 m, raised edge lip, podium radius, step drop, light wells, loading deck and ramp extent. Estimated by eye from photos: 60 glazing bays per side, six glazing rows, seam spacing, 0.95 m edge depth, door sizes and positions, exterior cone lights, bearing shape, railings and colours. The south door is inferred by symmetry with the northwest side. Occupied panes at night are illustrative. The service ramp lies about 2 m below grade in reality and is drawn at the map surface. Local zero is 2.7 m NAVD88 and the model is lifted 0.15 m to clear the map's coarse terrain. It is about 20 KB compressed, over the 17 KB guide, because the curved glazing grid and radially cut copper seams carry the recognizable rhythm and share few coordinates. The coarse terrain is lower than the surveyed lawn on the east, so the podium edge is slightly exposed there. The address sign and all lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233360_900928",
+      "use": "Confirm the site, identify the generated building this model replaces, and set the replacement mask.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT returns to depth 10, within 130 m of -71.0950, 42.3581",
+      "use": "Fit the spherical shell, its axis, three cutting planes, crown disc and raised lip. Measure the podium, steps, four light wells, loading deck and ramp.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured 18 March to 23 April 2025, no restrictions stated on the publisher item. Checked the three-cornered copper roof, dark crown disc with six radial battens, small outlet on the east side, round brick podium, four light wells, southwest loading deck and ramp, and separation from every neighbor. Not traced or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "MassGIS terms, capture dates and description for the 2025 overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kresge_Auditorium",
+      "terms": "reference-only",
+      "use": "Address, architect, dates, copper cladding, three supports, glass walls and brick platform."
+    },
+    {
+      "kind": "reference",
+      "url": "https://capitalprojects.mit.edu/projects/kresge-building-w16",
+      "terms": "reference-only",
+      "use": "Building number, 2015 to 2016 renovation, stainless steel glazing and rebuilt brick plaza."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kresge_Auditorium_-_MIT_(54960889194).jpg",
+      "terms": "reference-only",
+      "use": "East front: glazing rhythm, six rows, two entrances, cone lights, seam direction and roof outlet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kresge_Auditorium_-_Side_-_MIT_(54960889209).jpg",
+      "terms": "reference-only",
+      "use": "North corner, ridge batten, edge flashing, bearing shoe, door frames and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Kresge_Auditorium_(MIT_Building_W16),_48_Massachusetts_Avenuie,_Cambridge,_Massachusetts_2_south_corner.jpg",
+      "terms": "reference-only",
+      "use": "Corner bearing, grating, concrete edge and vertical glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Kresge_Audtorium_(MIT_Building_W16),_48_Massachusetts_Avenue,_Cambridge,_Massachusetts_3_rear.jpg",
+      "terms": "reference-only",
+      "use": "Rear steps, single rear door, loading deck railing and cone lights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kresge_Auditorium,_MIT,_Cambridge,_MA_-_night.JPG",
+      "terms": "reference-only",
+      "use": "Night character: dark upper glass, scattered lobby light and grazing downlights."
+    }
+  ]
+}

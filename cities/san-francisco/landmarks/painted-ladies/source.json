@@ -3,14 +3,14 @@
   "id": "san-francisco/painted-ladies",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Painted Ladies. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Seven adjacent homes treated as a single landmark. Roofs and trim are estimates.",
+  "checked": "2026-12-24",
+  "description": "Painted Ladies, seven houses in order from the Grove Street corner uphill: 722, 720, 718, 716, 714, 712 and 710 Steiner Street. MEASURED: outlines and replacement masks from DataSF footprints; gable widths, 45 degree roof pitch, front and rear ridge levels, eaves, the 722 hips, tower, two north gables and pavilion deck, rear additions of 716, 714 and 712, chimney and flue positions, skylights, sidewalk grade and stair slope from USGS returns. Front ridges step up the hill at 75.05, 75.7, 76.5, 77.05, 77.6 and 78.05 m NAVD88 from 720 to 710; the rear roof of each is 0.25 to 0.45 m higher. A single 62.64 m datum keeps those relative levels and meets the map terrain at each sidewalk within about 0.4 m. ESTIMATED: floor levels, window and bay sizes, balcony and porch depth, trim, finial shapes, rear and Grove Street window layout, garage doors, height of the rear addition at 710 and which rooms are lit. Facade proportions were judged by eye, not measured from photos. The palette is an estimate based on a 2022 photograph and two views from San Francisco Travel, including slate blue and white at 722 and warm ivory and russet at 714. The open stair rail and simplified cornice insets at 722 are estimates. Subsequent repainting is possible. Roof tints of 716 and 714 follow the later overhead images. Five street trees are redrawn at DataSF inventory positions with canopy heights rounded from USGS returns. Signs, lettering, stained glass patterns and carved ornament are left out or reduced to plain shapes. Original stylized geometry.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 52850,110064,109791,112684,112734,93067,105611 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-3_0/240, san-francisco/3/-3_0/239, san-francisco/3/-3_0/236, san-francisco/3/-3_0/235, san-francisco/3/-3_0/233, san-francisco/3/-3_0/232, san-francisco/3/-3_0/231",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Location, orientation, outline of each house and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,11 +18,20 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -1476.61, 30.57 m, radius 77 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths to d10, local centre -1476.61, 30.57 m, 84 m square, classes 1 and 2",
+      "use": "Ridge, eave and hip levels, tower, rear additions, chimneys, flues, sidewalk grade, stair slope and tree canopy heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-trees",
+      "record": "Tree IDs 63057, 138978, 138979, 138980, 94582",
+      "use": "Positions and species of the five street trees in front of 720 to 710.",
+      "url": "https://data.sf.gov/d/tkzw-k3nq",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/tkzw-k3nq"
     },
     {
       "kind": "reference",
@@ -38,6 +47,60 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map orthoimagery, opened 2026-12-24 for the bounds -122.43345,37.77590,-122.43215,37.77665. Capture date not confirmed. Six parallel gabled roofs with ridges at right angles to Steiner Street, a hipped and turreted 722, roof tints by house, skylights, and no link to the apartment block to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/69582",
+      "use": "Overhead photo, NOAA NGS mosaic, 4 to 7 August 2022, tile 549000e4182000n. Covers the rear and the whole of 722, 720 and 718. Checked rear gables, rear additions, skylights and reddish roofs at 716 and 714. The street side of the upper row lies outside its edge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/2013630348/",
+      "use": "Carol M. Highsmith, 2012, Library of Congress. House order, gable ornament, bays and earlier paint scheme from the park."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/2013630349/",
+      "use": "Carol M. Highsmith, 2012, Library of Congress. Close check of each facade, porch, balcony, sash and roof fixture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/2013630350/",
+      "use": "Carol M. Highsmith, 2012, Library of Congress. Oblique check of bay depth, overhanging gables, finials and the stepped rooflines."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Alamo_Sq_Painted_Ladies_1,_SF,_CA,_jjron_26.03.2012.jpg",
+      "use": "jjron, 26 March 2012. Stairs, pedestals, garage doors and the corner pavilion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Painted_Ladies_San_Francisco_January_2013_panorama_2.jpg",
+      "use": "King of Hearts, January 2013. Mix of lit and dark rooms at dusk and the setting of the corner house."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Painted_Ladies_--_2022_--_3059.jpg",
+      "use": "Dietmar Rabich, Wikimedia Commons, 2022, photo 3059. Visual check of the sequence of facade colors, corner entrance and contrasting trim. No pixels, tracing or measurements used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sftravel.com/things-to-do/attractions/iconic-sf/painted-ladies",
+      "use": "San Francisco Travel, daytime view credited to @todomevale and dusk view. Cross-check of the blue corner house, warm gables, light blue paired attic and window lighting. Photo dates uncertain. Visual reference only."
     }
   ]
 }

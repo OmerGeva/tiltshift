@@ -3,14 +3,14 @@
   "id": "san-francisco/moscone-south",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Moscone South. DataSF footprint and mask. Estimated height reference 31 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Moscone South as rebuilt in 2015-2018. Measured from 2023-survey USGS lidar: block edges, roof levels, terraces, roof-edge canopy, mechanical screen and units, curved Third Street lobby, passage links and East Bridge. The highest surveyed line, the mechanical screen, is 42.9 m NAVD88, about 33 m above Howard Street and 30.5 m above the map ground at the anchor. The DataSF outline predates the expansion, so it supplies only location, orientation and the replacement mask, not the new Howard Street massing. Estimated: facade bay spacing, fold size, column positions, floor lines below the canopy, undersides of the links, solar panel divisions, the extent of the southern solar field, colors, planting and night lighting. The East Bridge ends at its north support because the generated Moscone North has no matching lobby. Overhead photo reviewed: USGS National Map NAIP orthophoto, post-expansion, exact capture date not established. It was compared by eye and not traced or measured. All sign lettering, logos, banners and public artwork are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 27 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_1/82",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Site location, orientation and replacement mask for the pre-expansion outline.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1366.06, 852.73 m, radius 184 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, classes 1 and 2, within 115 m east-west and north-south of 122.40049407 W, 37.78368276 N",
+      "use": "Building edges, roof and terrace elevations, canopy, rooftop equipment, curved lobby, links and East Bridge.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13625725.16106709,4548747.861765042,-13625396.18436791,4549076.838464223&bboxSR=3857&imageSR=3857&size=700,700&format=jpg&f=image",
+      "use": "Overhead photo from USGS The National Map, NAIP imagery. Observed the large west solar field with four short strips beside it, four solar quarters on the south roof, rows of air handlers in the east yard, the garden-side terrace, the open passage with links, the curved Third Street lobby roof and the East Bridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/projects/moscone_center_expansion",
+      "use": "Three storeys, stated 95 ft height, terraces, glass-enclosed East Bridge and open West Bridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archdaily.com/953026/moscone-center-expansion-skidmore-owings-and-merrill-plus-shannon-krick",
+      "use": "Exterior photos viewed for the projecting second floor, V-shaped columns, recessed third-floor terrace, wrapped roof edge, glazed corner and folded perforated panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sfpuc.gov/about-us/news/20-year-partnership-sfpuc-and-moscone-centers-solar-journey",
+      "use": "Solar arrays on both the South Lobby and Esplanade Ballroom roofs, and the smaller array after expansion."
     }
   ]
 }

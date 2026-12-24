@@ -3,14 +3,14 @@
   "id": "austin/franklin-barbecue",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The restaurant follows the irregular municipal outline, including its oblique back wall. Post-fire smokehouse stacks refer to the more recent survey height. Cooker positions, canopy pitch, access rails, colors and the blank two-tone sign are approximate.",
+  "checked": "2026-12-24",
+  "description": "Low white-over-teal dining room, lean-to porch along Branch Street and raised rear smokehouse. Measured: the municipal 2023 outline, and 2017 lidar levels for the front roof (about 4.65 m above the model anchor), the porch roof (3.5 to 4.05 m) and the west edge of the rear roof (4.55 m). The municipal maximum height of 9.49 m starts at the low rear grade of 152.86 m, so the recorded top is about 7.1 m above the anchor. The slender flues stop at 7.2 m. Estimated by eye: the post-fire rear roof pitch, clerestory, flue positions, posts, stairs, openings, rooftop units, sign dimensions, east and north wall details and the storage volume below the loft. The smoothed map terrain falls less than the real lot, so the clearance below the smokehouse is reduced. The sign is an unlettered board. Overhead comparison used public domain USDA NAIP imagery of 2022-06-08 at 0.6 m. The 2021 Texas StratMap service returned only a placeholder for this site.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 732343 (3/2_0/53)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, outline of the front and post-fire rear wings, axes, base elevation and maximum height.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c2 · local centre -97.73126223, 30.27017622",
-      "use": "Front and rear roof levels in the 2017 returns. Used for scale only at the rebuilt smokehouse.",
+      "use": "Front roof, porch pitch, west edge of the rear roof and street grades in the 2017 collection. The rear wing was rebuilt after the August 2017 fire, so its upper forms are estimates.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -41,15 +41,39 @@
     },
     {
       "kind": "reference",
-      "url": "https://www.eater.com/2018/5/2/17293270/franklin-barbecue-aaron-franklin-austin-fire-reopened-recovery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
       "terms": "reference-only",
-      "use": "Dining room in front, with the rebuilt smokehouse and steel cookers behind it."
+      "use": "Overhead photo, USDA NAIP m_3009743_sw_14_060_20220608, captured 2022-06-08. Bright front roof, greyer porch strip beside Branch Street, pale angled rear roof with a dark flue group, open lot to the east. Not traced or measured."
     },
     {
       "kind": "reference",
-      "url": "https://cdnc.heyzine.com/files/uploaded/v3/e252a62821077b9175a5531fd5065c9e4ad05ad5.pdf#page=123",
+      "url": "https://commons.wikimedia.org/wiki/File:Franklin_Barbecue_Austin_About_to_Open.jpg",
       "terms": "reference-only",
-      "use": "Teal low frontage with a darker roof edge, stair rails and hanging oval sign."
+      "use": "Photo of 17 February 2019. White and teal walls, porch posts, corner steps, red stair, smokehouse on braced posts, five short and two slender flues, clerestory, rooftop units and hanging sign."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Franklin_Barbecue_-_Austin.jpg",
+      "terms": "reference-only",
+      "use": "Photo of 13 March 2015. Length of the porch, fall of Branch Street and sign position at the 11th Street corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://communityimpact.com/central-austin/dining/franklin-barbecue-to-reopen-dining-room-on-11th-street-in-austin/",
+      "terms": "reference-only",
+      "use": "Charcoal kidney-shaped board held between two rusted pipes on a pole. Lettering omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://familydestinationsguide.com/texas-best-brisket-joint/",
+      "terms": "reference-only",
+      "use": "Current corner view with teal roof edge, condensers, corner steps, black guards and the 11th Street window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.texastribune.org/2023/05/05/out-of-the-ashes-comes-franklin-smoke/",
+      "terms": "reference-only",
+      "use": "Two-level smokehouse with ground-floor storage and cooking room above, damaged by fire in August 2017."
     }
   ]
 }

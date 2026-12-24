@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "nashville-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar TN_DavidsonCo_1_2022",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/TN_DavidsonCo_1_2022/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "2dff854ba15528a9e850c2a7e2ab590538155b1a294cf695980f92b0424a442e",
+    "survey.npz": "1f9edeca7e359a6911b17c388efccde9f84b90858624542504c0a452c5b7fac0"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 47037",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_47037_roads.zip": "364f991ec49b4953fba5734c09782170db4bb391fa5fa56aa28f17cf2e632c5f"
+   }
+  }
+ }
+}
