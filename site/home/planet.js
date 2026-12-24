@@ -7,6 +7,7 @@ void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-
 const fragment=`#version 300 es
 precision highp float;
 uniform vec2 size,centre;
+uniform vec4 box;
 uniform float radius,ratio,night,clock,lat,lon,ready;
 uniform sampler2D dayMap,nightMap;
 out vec4 color;
@@ -31,6 +32,8 @@ float clouds(vec3 p){
 }
 void main(){
   vec2 at=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/ratio;
+  // The live city covers most of the close-up planet on a phone.
+  if(all(greaterThan(at,box.xy))&&all(lessThan(at,box.zw))){color=vec4(0.,0.,0.,1.);return;}
   vec2 page=size/ratio;
   vec2 v=vec2(at.x-centre.x,centre.y-at.y)/radius;
   float d=length(v),edge=1.2/radius;
@@ -40,7 +43,7 @@ void main(){
   vec3 dayTop=vec3(.60,.79,.95),dayLow=vec3(.93,.976,1.);
   vec3 blue=mix(dayTop,dayLow,smoothstep(0.,.62,at.y/page.y));
   vec3 space=mix(vec3(.018,.034,.088),vec3(.035,.066,.152),at.y/page.y);
-  for(int k=0;k<2;k++){
+  if(night>0.)for(int k=0;k<2;k++){
     float cell=k==0?17.:43.;
     vec2 id=floor(at/cell),in_=fract(at/cell);
     float pick=seed(id+float(k)*71.);
@@ -91,6 +94,68 @@ void main(){
   color=vec4(mix(ground,sky,smoothstep(1.-edge,1.+edge,d)),1.);
 }`
 
+// A full globe can finish at the same time as the first city. Even the
+// promise-based bitmap decoder can stall an animation frame in Safari.
+// Start the worker while the response body is still arriving.
+async function decodeGlobe(body){
+  let worker,timer
+  try{
+    worker=new Worker('/home/texture.js')
+    const result=new Promise(resolve=>{
+      worker.onmessage=event=>resolve(event.data)
+      worker.onmessageerror=()=>resolve()
+      worker.onerror=event=>{event.preventDefault();resolve()}
+    })
+    worker.postMessage(await body)
+    // Allow a local retry if the browser silently suspends this worker.
+    return await Promise.race([result,new Promise(done=>{timer=setTimeout(done,1500)})])
+  }catch{
+    // A blocked worker or an unsupported transfer can use the page decoder.
+  }finally{
+    clearTimeout(timer)
+    worker?.terminate()
+  }
+}
+
+// Uploading an HTML image can synchronously decode the WebP a second
+// time, even after image.decode(). Give the decoder the original bytes.
+async function surface(url,priority){
+  const opening=window.__GLOBE__
+  if(opening?.url===url)delete window.__GLOBE__
+  const response=await (opening?.url===url?opening.response:fetch(url,{priority}))
+  if(!response?.ok)throw Error('Globe image unavailable')
+  const body=response.blob()
+  if(priority==='low'&&typeof createImageBitmap==='function'){
+    const decoded=await decodeGlobe(body)
+    if(decoded)return decoded
+  }
+  const file=await body
+  if(typeof createImageBitmap==='function'){
+    try{return await createImageBitmap(file)}catch{}
+  }
+  // Some WebKit versions can display more formats than they can turn
+  // into a bitmap. Keep the same bytes for the fallback.
+  const image=new Image(),src=URL.createObjectURL(file)
+  try{image.src=src;await image.decode();return image}
+  finally{URL.revokeObjectURL(src)}
+}
+
+// At 300 kB/s the city and the full texture both fit in the zoom.
+// Count the whole opening burst. The small globe shares the connection
+// with the font, page scripts and visit counter. Cached bodies do not
+// measure bandwidth, including revalidations with only a header transfer.
+export function fastOpening(sample,resources){
+  if(!sample?.transferSize||!sample.responseStart||sample.responseEnd<=sample.responseStart)return false
+  let start=sample.responseStart,end=sample.responseEnd,bytes=0
+  for(const file of resources){
+    if(!file.transferSize||!file.responseStart||file.startTime>sample.responseEnd||file.responseEnd<sample.responseStart)continue
+    start=Math.min(start,file.responseStart)
+    end=Math.max(end,file.responseEnd)
+    bytes+=Math.min(file.encodedBodySize,file.transferSize)
+  }
+  return bytes>=300*(end-start)
+}
+
 export function createPlanet(canvas,{theme},changed=()=>{}){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!gl)return null
@@ -98,10 +163,14 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
     const shader=gl.createShader(kind)
     gl.shaderSource(shader,text);gl.compileShader(shader);gl.attachShader(program,shader)
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(shader))
+    gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+    console.warn(gl.getProgramInfoLog(program))
+    gl.deleteProgram(program)
+    return null
+  }
   gl.useProgram(program)
   const at=new Proxy({},{get:(memo,name)=>memo[name]??=gl.getUniformLocation(program,name)})
   const slots=['day','night'],textures={},loads={}
@@ -113,16 +182,23 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   })
   // A quarter of the pixels is enough to start from afar. The full picture
   // follows and replaces it before or soon after the planet is close.
-  const load=name=>loads[name]??=put(name,'-small').then(()=>{put(name,'').then(changed,()=>{})},()=>put(name,''))
+  const load=(name,scene)=>loads[name]??=put(name,'-small').then(url=>{
+    // On slow or unknown connections, let the city go first.
+    const sample=performance.getEntriesByName(new URL(url,document.baseURI).href,'resource').at(-1)
+    const fast=fastOpening(sample,performance.getEntriesByType('resource'))
+    const next=scene&&!fast?Promise.race([scene,new Promise(done=>setTimeout(done,2500))]):Promise.resolve()
+    next.then(()=>put(name,'')).then(changed,()=>{})
+  },()=>put(name,''))
   const put=async(name,size)=>{
-    const image=new Image()
-    image.src='/home/earth-'+name+size+'.webp'
-    await image.decode()
+    const url='/home/earth-'+name+size+'.webp'
+    const image=await surface(url,size?'high':'low')
     gl.activeTexture(gl.TEXTURE0+slots.indexOf(name));gl.bindTexture(gl.TEXTURE_2D,textures[name])
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)}
+    finally{image.close?.()}
     gl.generateMipmap(gl.TEXTURE_2D)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE)
+    return url
   }
 
   let width=1,height=1,ratio=1,view={x:0,y:0,radius:1,lat:0,lon:0},night=+(theme==='night'),ready=0
@@ -130,14 +206,19 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
     width=canvas.clientWidth;height=canvas.clientHeight
     // The surface is soft. A bounded buffer keeps large displays cool.
     ratio=Math.min(devicePixelRatio||1,1.75,Math.sqrt(2600000/Math.max(1,width*height)))
-    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio)
+    const w=Math.round(width*ratio),h=Math.round(height*ratio)
+    if(canvas.width!==w)canvas.width=w
+    if(canvas.height!==h)canvas.height=h
   }
   return {
     load,resize,
     set(next){Object.assign(view,next)},
     light(value){night=value},
     reveal(value){ready=value},
-    draw(seconds){
+    draw(seconds,box){
+      // Leave the rounded corners and a margin for subpixel placement.
+      if(box)gl.uniform4f(at.box,box.x+12,box.y+12,box.x+box.w-12,box.y+box.h-12)
+      else gl.uniform4f(at.box,0,0,0,0)
       gl.viewport(0,0,canvas.width,canvas.height)
       gl.uniform2f(at.size,canvas.width,canvas.height)
       gl.uniform2f(at.centre,view.x,view.y)
