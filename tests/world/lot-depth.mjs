@@ -6,12 +6,12 @@ import {session,watch,webgpu} from '../engine.mjs';
 await session(async(browser,origin)=>{
   const page=await browser.newPage({viewport:{width:900,height:700}}),errors=watch(page);
   await page.goto(origin+'/map.html?theme=day&view=-110.8279,43.58754,18.6,66,197,0');
-  await page.waitForFunction(()=>window.map?.tiltshift?.among&&map.areTilesLoaded(),null,{timeout:30000});
+  await page.waitForFunction(()=>window.map?.tiltshift?.sites?.some(s=>s.among)&&map.areTilesLoaded(),null,{timeout:30000});
   assert.equal(await page.evaluate(()=>map.tiltshift.backend),webgpu?'webgpu':'webgl2');
   const shot=async(name,among,visible)=>{
     await page.evaluate(async({among,visible})=>{
       map.setLayoutProperty('tiltshift','visibility',visible?'visible':'none');
-      map.tiltshift.setWorldDepth=()=>{};map.tiltshift.among=among;map.triggerRepaint();
+      const layer=map.tiltshift;layer.setWorldDepth=()=>{};layer.arrange(layer.sites.map(s=>({...s,among})));layer.move();
       await new Promise(done=>setTimeout(done,1200));
     },{among,visible});
     const path=process.env.SHOTS&&process.env.SHOTS+'/lot-depth-'+name+'.png';

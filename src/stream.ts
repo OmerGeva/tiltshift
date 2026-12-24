@@ -1,7 +1,7 @@
 import {trailingCars} from './tiles/consist';
 import type {Camera} from './camera';
 import type { Geometry } from './mesh';
-import type { CityManifest, Landmark, Mask, Vec3 } from './types';
+import type { CityManifest, Landmark, Mask, Point, Vec3 } from './types';
 import {prepareTrees} from './gl/species';
 import type { Batch, Engine } from './gl/scene';
 import { type Cell, coverage, limits, mobile, visibleCells, shownModels, modelAsset } from './tiles/spatial';
@@ -9,6 +9,7 @@ import {compactView} from './quality';
 import {CompressedCache} from './tiles/cache';
 import {Pace} from './tiles/pace';
 import {around} from './tiles/around';
+import {groundAt} from './terrain';
 import {packedURL,tileURL} from './tiles/store';
 import { Predictor } from './tiles/predictor';
 import { PageTable, selectResidents } from './tiles/pages';
@@ -28,6 +29,7 @@ export interface Job {
   cell?:Cell;
   position?:Vec3;
   landmark?:string;
+  site?:{at?:Point;level:number};
 }
 interface Resident { batch:Batch; frame:number }
 interface Pending {job:Job; controller:AbortController; id:number; sent:number; done?:Promise<void>; plain?:boolean}
@@ -145,7 +147,7 @@ export class Stream {
     };
     const partial=preview?.elevations;
     const send=(window?:[number,number,number,number])=>this.worker.postMessage({
-      grid:window?{...city.relief,window}:city.relief,ways:city.landmarks.flatMap(l=>l.replaceWays??[])});
+      grid:window?{...city.relief,window}:city.grounds?undefined:city.relief,ways:city.landmarks.flatMap(l=>l.replaceWays??[])});
     send(partial?.bounds);
     if (!workerURL) URL.revokeObjectURL(String(url));
     this.worker.onmessage=({data:{id,mesh,error,expand,ready,plain}}:MessageEvent<Decoded>)=>{
@@ -323,7 +325,7 @@ export class Stream {
         if(this.dead)return;
       }
       this.messages.set(id,req);
-      this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position},[data]);
+      this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position,site:job.site},[data]);
       this.accelerate();
     } catch(e) {
       if (this.dead||controller.signal.aborted) return;
@@ -438,7 +440,7 @@ export class Stream {
     if(this.resident.has(key)||this.busy.has(key)||this.failed.has(key)||this.uploads.some(a=>a.job.key===key)) return;
     // A camera update revisits the resident blocks and their predictions
     // every frame. Only a new request needs to resolve a release URL.
-    this.queue.push({...job,url:job.landmark?this.at(key.slice(2)):this.tile(key)});
+    this.queue.push({...job,url:job.landmark||job.site?this.at(key.slice(2)):this.tile(key)});
   }
   private request(cell:Cell,c:Camera,forecast=false,edge=false) {
     const {x,y,key,priority}=cell;
@@ -483,7 +485,8 @@ export class Stream {
     const other=file===m.overview?m.file:m.overview;
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
     const priority=(distance<1.8&&pp>35?-4:pp>33?.9:4.5)+distance*.24-Math.min(2,pp/220);
-    this.add({key,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
+    this.add({key,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id,
+      site:this.city.grounds&&{level:groundAt(this.city.relief,x,y)}});
     return [key,other?'m/'+other:''];
   }
   update(c:Camera & {sunAltitude?:number},moving=false,destination?:Camera) {
@@ -503,13 +506,15 @@ export class Stream {
     this.prioritize(small&&overview&&lead&&!roomy?c:undefined,now);
     this.cache.limit=(small?3:12)*1024*1024;
     this.wander(moving?undefined:c,budget);
-    this.cells=visibleCells(c,budget);
+    const {grounds}=this.city;
+    this.cells=grounds?[]:visibleCells(c,budget);
     this.wanted.clear();this.queue=[];
     // A low custom sun can throw a shadow beyond the two-height margin.
     // Use the incoming view, never the renderer's previous light. Without
     // that angle, keep the original square just as for reflected views.
     const trim=small&&(c.sunAltitude??0)>=30;
     this.models=shownModels(c,trim).map(m=>this.model(m,c,small));
+    for(const {file,at,level} of grounds??[])this.add({key:'g/'+file,priority:-100,site:{at,level}});
     this.overlays.clear();
     for(const cell of this.cells)this.request(cell,c);
     const next=destination||lead;
@@ -519,7 +524,7 @@ export class Stream {
       // A quick link has room for the whole edge that a pan is about to show.
       // These blocks can't be evicted, so stop where the memory budget does.
       const edge=roomy&&!destination&&this.gpuBytes<this.budget;
-      for(const cell of visibleCells(next,budget))this.request(cell,next,true,edge);
+      if(!grounds)for(const cell of visibleCells(next,budget))this.request(cell,next,true,edge);
       for(const m of shownModels(next,trim))this.model(m,next,small,2);
     }
     if(fast&&overview&&!roomy){
@@ -556,7 +561,7 @@ export class Stream {
     clearTimeout(this.rest?.timer);
     this.rest=undefined;
     // A preview leaves the bandwidth to the map that replaces it.
-    if(!camera||this.preview||this.paused)return;
+    if(!camera||this.preview||this.paused||this.city.grounds)return;
     const rest:Rest=this.rest={camera,budget,timer:window.setTimeout(()=>void this.collect(rest),restMs)};
   }
   private async collect(rest:Rest) {
@@ -639,12 +644,13 @@ export class Stream {
     this.pump();
     if(this.uploads.length)this.invalidate();
     const {active:selected,partial,missing}=selectResidents(this.cells,this.lastCells,key=>this.resident.has(key));
+    const lawns=(this.city.grounds??[]).flatMap(({file})=>this.uploaded('g/'+file)??[]);
     this.refining=missing;
     if(!this.showFirst(selected.length))return [];
     // Draw streets once, then use all available buildings on the very
     // next frame, even while surrounding tiles and vegetation are loading.
     if(this.groundOnly&&this.groundTiles)this.groundOnly=false;
-    this.lastCells=selected;this.groundTiles=selected.length;
+    this.lastCells=selected;this.groundTiles=selected.length+lawns.length;
     if(this.groundOnly&&this.groundTiles)this.invalidate();
     const overview=missing?this.uploaded('overview'):undefined;
     this.overview=!!overview;
@@ -655,6 +661,7 @@ export class Stream {
       if(batch.field)batch.field.cover=batch.cover;
       return batch;
     });
+    active.push(...lawns);
     if(overview){
       overview.cover=masks![0];
       active.unshift(overview);

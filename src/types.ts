@@ -98,6 +98,8 @@ export interface CityManifest {
   attribution: {name: string; href: string}[];
   /** Where a published release keeps the files it shares with older ones. */
   store?: import('./tiles/store').Store;
+  /** @internal Ground of several lots in one scene, in place of tiles. */
+  grounds?: {file:string; at:Point; level:number}[];
 }
 export interface Animation {
   /** Milliseconds. Zero jumps immediately. */

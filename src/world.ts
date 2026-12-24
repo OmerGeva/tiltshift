@@ -2,6 +2,7 @@ import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpe
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
 import {ease,mix} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
+import {plotID} from './plots';
 import {driveway,replaced,share,type Drive} from './access';
 import {coverCredit,coverIndex,hasCover} from './cover';
 import {coverageAt,local,rootURL,solidAt,survey,type Region} from './catalog';
@@ -535,57 +536,67 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   // and leave out the buildings that its model replaces. Tiles below z14
   // are too coarse for either. While something is missing, look again now
   // and then rather than on every frame.
-  const fits=new Map<string,{drives:Drive[];hidden:number[]}>();
-  let fitted:string|undefined,nextLook=0;
-  const fit=(region?:Region)=>{
-    const id=region&&(region.access||region.replace)?region.id:undefined;
-    let found=id===undefined?undefined:fits.get(id);
-    if(region&&id!==undefined&&!found&&map.getZoom()>=14&&performance.now()>=nextLook&&
-      map.isSourceLoaded(planet)&&map.getBounds().contains(region.origin)){
+  interface Fit {drives:Drive[];hidden:number[];done?:boolean}
+  const fits=new Map<Region,Fit>(),apart=new Set<Region>();
+  let nextLook=0,soon:number|undefined;
+  const look=(region:Region,streets:()=>LngLat[][],buildings:()=>{id:number;rings:LngLat[][]}[]):Fit=>{
+    const footprints=(region.replace??[]).map(ring=>ring.map(p=>local(region,p)));
+    // Tiles with a lot carry an id for this. See plots.ts. Other tiles can
+    // join many buildings. Those stay, unless the lot replaces them all.
+    const hidden=!footprints.length?[]:buildings().filter(b=>b.rings.length&&
+      b.rings.every(ring=>share(ring.map(q=>local(region,q)),footprints)>=replaced)).map(b=>b.id);
+    const found=(region.access??[]).map(a=>driveway(region,a,streets()));
+    return {drives:found,hidden:[...new Set(footprints.length?[plotID(region),...hidden]:[])],done:found.every(d=>d.properties.joined)};
+  };
+  const fit=(lots:readonly Region[])=>{
+    const near=map.getZoom()>=14,sites=lots.filter(r=>r.access||r.replace),now=performance.now();
+    // Its own id can hide a building before anybody looks at the tiles.
+    for(const r of sites)if(!fits.has(r))fits.set(r,{drives:[],hidden:r.replace?[plotID(r)]:[]});
+    const open=near?sites.filter(r=>!fits.get(r)!.done&&map.getBounds().contains(r.origin)):[];
+    // A new lot gets its first look also when the map has come to rest.
+    if(now<nextLook&&soon===undefined&&open.some(r=>fits.get(r)!.done===undefined))
+      soon=window.setTimeout(()=>{soon=undefined;map.triggerRepaint();},nextLook-now);
+    if(open.length&&now>=nextLook&&map.isSourceLoaded(planet)){
       nextLook=performance.now()+500;
-      const streets=!region.access?[]:map.querySourceFeatures(planet,{sourceLayer:'transportation',
+      let ways:LngLat[][]|undefined,houses:{id:number;rings:LngLat[][]}[]|undefined;
+      const streets=()=>ways??=map.querySourceFeatures(planet,{sourceLayer:'transportation',
         filter:['all',types(...driven),['!',['in',['get','brunnel'],['literal',['tunnel','bridge']]]]]}).flatMap(({geometry:g})=>
         (g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[]) as LngLat[][]);
-      const footprints=(region.replace??[]).map(ring=>ring.map(p=>local(region,p))),hidden=new Set<number>();
-      if(footprints.length)for(const {id,geometry:g} of map.querySourceFeatures(planet,{sourceLayer:'building'})){
-        if(typeof id!=='number')continue;
-        const parts=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
-        if(parts.some(p=>share(p[0].map(q=>local(region,q as LngLat)),footprints)>=replaced))hidden.add(id);
-      }
-      found={drives:(region.access??[]).map(a=>driveway(region,a,streets)),hidden:[...hidden]};
-      if(found.drives.every(d=>d.properties.joined))fits.set(id,found);
+      const buildings=()=>houses??=map.querySourceFeatures(planet,{sourceLayer:'building'}).flatMap(({id,geometry:g})=>
+        typeof id!=='number'?[]:[{id,rings:(g.type==='Polygon'?[g.coordinates[0]]:
+          g.type==='MultiPolygon'?g.coordinates.map(p=>p[0]):[]) as LngLat[][]}]);
+      for(const r of open)fits.set(r,look(r,streets,buildings));
     }
     // The new filter reaches the tiles in the next frame. Wait until they
     // have dropped the old building, then let its neighbors cover the lot.
-    const near=fitted!==undefined&&id===fitted&&map.getZoom()>=14;
-    if(!near)apart=false;
-    else if(fresh)fresh=false;
-    else if(!apart)apart=map.isSourceLoaded(planet);
-    layer.setWorldDepth(near&&apart);
-    if(id===fitted||id!==undefined&&!found)return;
-    fitted=id&&fits.has(id)?id:undefined;
+    for(const r of apart)if(!near||!sites.includes(r))apart.delete(r);
+    if(fresh)fresh=false;
+    else if(near&&sites.some(r=>fits.has(r)&&!apart.has(r))&&map.isSourceLoaded(planet))
+      for(const r of sites)if(fits.get(r)?.hidden.every(id=>without.includes(id)))apart.add(r);
+    layer.setWorldDepth(r=>apart.has(r));
+    const found=sites.flatMap(r=>fits.get(r)??[]);
     // New data draws a frame, and a frame leads back here.
-    const paved=JSON.stringify(found?.drives??[]);
+    const paved=JSON.stringify(found.flatMap(f=>f.drives));
     if(paved!==drawn){
       drawn=paved;
-      map.getSource<GeoJSONSource>(drives)?.setData({type:'FeatureCollection',features:found?.drives??[]});
+      map.getSource<GeoJSONSource>(drives)?.setData({type:'FeatureCollection',features:found.flatMap(f=>f.drives)});
     }
-    const hidden=found?.hidden??[];
-    if(hidden.join()===without)return;
-    without=hidden.join();fresh=true;
+    const hidden=[...new Set(found.flatMap(f=>f.hidden))].sort((a,b)=>a-b);
+    if(hidden.join()===without.join())return;
+    without=hidden;fresh=true;
     for(const entry of layers)if('source-layer' in entry&&entry['source-layer']==='building'){
       const own=entry.filter as FilterSpecification;
       map.setFilter(entry.id,hidden.length?['all',own,['!',['in',['id'],['literal',hidden]]]] as FilterSpecification:own);
     }
   };
-  let without='',drawn='[]',fresh=false,apart=false;
+  let without:number[]=[],drawn='[]',fresh=false;
   const reserve=()=>{
     if(!live||!source)return;
     // The horizon can need world tiles even when the city already labels
     // the foreground. Don't fill its intentional gaps with a second layout.
     const region=layer.city&&layer.catalog?.cities.find(r=>r.id===layer.city);
     const useCity=!!region&&coverageAt(region,...local(region,map.getCenter().toArray()))>=solidAt(map.getZoom(),region);
-    fit(region||undefined);
+    fit(layer.regions);
     if(localNames!==useCity){
       localNames=useCity;
       for(const id of cityNames)show(id,labels);

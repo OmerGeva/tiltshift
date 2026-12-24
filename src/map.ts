@@ -2,6 +2,7 @@
 // The host's declarations use the GeoJSON namespace even when an app
 // opts out of automatic ambient types. The standalone scene stays separate.
 import {Map as HostMap,LngLat as Position,type GeoJSONSource,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
+import {plots} from './plots';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {coverRoot,coverCredit,dataCredit} from './cover';
@@ -107,6 +108,8 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??stock
   };
+  const apart=style?undefined:plots(()=>directory.cities,host.transformRequest);
+  if(apart)settings.transformRequest=apart.route;
   const earth=stock&&!settings.bounds&&!settings.hash&&(settings.zoom??0)>12?laterEarth(stock):undefined;
   const cover=coverRoot(landCover);
   if(settings.attributionControl!==false){
@@ -125,6 +128,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   catch(error){device?.destroy();throw error;}
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
+  if(apart)map.once('remove',apart.remove);
   const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,
     id,catalog:directory,onError,landCover:cover});
   layer.preview=preview;

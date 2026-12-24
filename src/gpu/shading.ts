@@ -1513,13 +1513,14 @@ fn fragment_main(){
   color=vec4f(rgb,1.);
 }`};
 
-export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","lot":"bool","clip":"vec2f","band":"vec2f","host":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
+export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","lots":"i32","clip":"vec2f","band":"vec2f","host":"vec2f","tile":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
 var<private> drape:bool;
 var<private> hasDepth:bool;
-var<private> lot:bool;
+var<private> lots:i32;
 var<private> clip:vec2f;
 var<private> band:vec2f;
 var<private> host:vec2f;
+var<private> tile:vec2f;
 var<private> vertical:vec3f;
 var<private> span:vec2f;
 var<private> shift:vec2f;
@@ -1537,24 +1538,58 @@ fn weight(xy:vec2f)->f32{
   var edge:vec2f=min(uv,1. - uv) * vec2f(size_coverage());
   return smoothstep(band.x,band.y,mask) * smoothstep(0.,1.,min(edge.x,edge.y));
 }
+fn lawn(box:vec4f,corner:vec2f,xy:vec2f)->f32{
+  var uv:vec2f=(xy - box.xy) / (box.zw - box.xy);
+  var grid:vec2f=tile * vec2f(size_coverage());
+  var edge:vec2f=min(uv,1. - uv) * grid;
+  if(min(edge.x,edge.y) <= 0.){
+    return 0.;
+  }
+  var mask:f32=sample_coverage(corner + clamp(uv,.5 / grid,1. - .5 / grid) * tile).r;
+  return smoothstep(band.x,band.y,mask) * smoothstep(0.,1.,min(edge.x,edge.y));
+}
 fn fragment_main(){
   var p:vec2f=(st - .5) * span - shift;
   var ray:vec3f=forward + p.x * right + p.y * up;
   var range:f32=origin.z / min(ray.z, - .001);
-  var alpha:f32=weight(origin.xy + range * ray.xy);
+  var alpha:f32=select(weight(origin.xy + range * ray.xy),0.,lots > 0);
   var scene:vec4f=sample_image(st);
   var z:f32=range;
   var paint:bool=drape && scene.a < 1. && abs(scene.a - 254. / 255.) > .00195;
-  if(hasDepth && (lot || paint || alpha < 1.)){
+  if(hasDepth && (paint || alpha < 1.)){
     var d:f32=sample_zbuf(st).r;
     z=clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
-    if(alpha < 1. && d < 1.){
+    if(lots == 0 && alpha < 1. && d < 1.){
       alpha=max(alpha,weight(origin.xy + z * ray.xy));
     }
   }
-  if(lot){
-    if(hasDepth && z < clip.y * .999 && abs(scene.a - 254. / 255.) > .00195){
-      alpha=max(alpha,scene.a * smoothstep(.16,.34,z * ray.z - origin.z));
+  var level:f32=0.;var among:f32=0.;
+  if(lots > 0){
+    var solid:bool=hasDepth && z < clip.y * .999;
+    var best:f32= - 1e9;var plane:f32=range;
+    for(var i:i32=0;i < lots;i++){
+      var row:f32=(f32(i) + .5) / 32.;
+      var box:vec4f=sample_sites(vec2f(.25,row));
+      var info:vec4f=sample_sites(vec2f(.75,row));
+      var reach:f32=(origin.z + info.z) / min(ray.z, - .001);
+      var cover:f32=lawn(box,info.xy,origin.xy + reach * ray.xy);
+      var spot:vec2f=origin.xy + (select(reach,z,solid)) * ray.xy;
+      var own:f32=select(cover,lawn(box,info.xy,spot),solid);
+      alpha=max(alpha,max(cover,own));
+      var rank:f32=own * 1e4 - distance(spot,(box.xy + box.zw) * .5);
+      if(rank > best){
+        best=rank;
+        level=info.z;
+        among=info.w;
+        plane=reach;
+      }
+    }
+    range=plane;
+    if( ! solid){
+      z=range;
+    }
+    if(solid && abs(scene.a - 254. / 255.) > .00195){
+      alpha=max(alpha,scene.a * smoothstep(.16,.34,z * ray.z - origin.z - level));
     }
   }else {
     alpha=max(alpha,1. - smoothstep(.105,.204, - ray.z));
@@ -1570,7 +1605,7 @@ fn fragment_main(){
       scene.rgb=scene.rgb * (1. - nativeLine.a) + nativeLine.rgb;
     }
   }
-  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),lot);
+  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),among > .5);
   color=vec4f(scene.rgb * alpha,alpha);
 }`};
 
