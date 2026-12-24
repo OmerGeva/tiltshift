@@ -35,6 +35,10 @@ In a disposable clone, skip the worktree and use a plain branch named `ts/object
 
 Find the matching map pack and check its `cities/CITY/source.json` register before measuring. Jersey City, Williamsburg and Downtown Brooklyn share the New York metro pack (`new-york`). Identify longitude, latitude, frontage, height and silhouette. Compare several angles and separate measured dimensions from estimates. For existing work, trace the actual inputs including locations, parts, masks and movement paths. An old model with unknown sources needs fresh measurements or must stay out of the release.
 
+**Top-down reference photos are required when available.** Before building or refining a real site, look for a clear overhead photograph. Start with the local government's aerial imagery or orthophoto archive. Check [licensing](references/licensing.md) and the publisher's terms before use. Open and inspect a permitted photo that shows the site in the period being modeled. A roof survey, lidar, an oblique photo or a top-down model render alone does not satisfy this step.
+
+Compare the roof layout, setbacks, skylights, rooftop equipment and connections to nearby structures. Record the photo URL, provider, capture date if known, and specific observations in `source.json` as `kind: reference`, `terms: reference-only`. Never trace the photo, measure pixels or use it as a texture. Use approved survey data for dimensions and coordinates. If no usable, permitted overhead photo is available, note where you looked and why in `description`, identify any resulting estimates and continue with permitted evidence.
+
 When replacing a generated building, look up its existing evidence with `npm run model -- lookup CITY TILE_X TILE_Y NUMBER`. Use the full-detail tile and its zero-based building command number. Confirm the footprint in the original dataset and cite each input in the new object's own record. A generated building can span several records. For Jersey City, distinguish classified USGS returns from 2014 estimates and check for newer construction. See [survey records](../../../docs/sources.md#generated-buildings). Do not edit the archives for an object-only change.
 
 Before starting a new object, search `cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack. `new` rejects a place outside the city's frame, and a place without ground detail needs a new pack first. That is separate work.
@@ -92,6 +96,8 @@ npm run model -- preview CITY ID
 ```
 
 `check` reports compressed bytes and triangles. It warns above 20,000 triangles up close, 4,000 at a distance or 17,000 compressed bytes. Stay under, or say why in `description`. `shots` uses the installed Playwright browser. Inspect the four PNGs in `.cache/models/CITY/ID/shots/`. The preview runs on its own loopback port. Rerun `check` and reload after changes. Check lit windows, nearby occlusion, placement, detail transitions and any motion. Stop the temporary server after use unless the user wants it left up.
+
+When an overhead photo was available, compare a straight-down preview with it at the same orientation before handoff. Check roof features and neighboring structures, investigate discrepancies against permitted evidence, and report the comparison or the reason no photo was available.
 
 On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, `tiles.json`, generated previews and downloaded references stay out of an object-only change. `npm run release` updates them. If the skill was installed globally, use `docs/objects.md` in the active checkout.
 
