@@ -134,17 +134,23 @@ await session(async(browser,_origin,family)=>{
     await page.waitForFunction(()=>new URLSearchParams(location.search).get('place')!==null&&!map.isMoving());
     assert.equal(await page.locator('#status').isHidden(),true);
     await page.close();
-    // Buttons pressed during the preview take effect once, afterwards.
-    hold=true;
-    ({page,errors}=await open('/map?city=boston'));
-    await page.locator('#status').waitFor({state:'hidden'});
-    const first=await page.locator('#place').inputValue();
-    await page.locator('#next').click();await page.locator('#light').click();
-    release();
-    await page.waitForFunction(()=>window.map?.tiltshift&&document.body.classList.contains('night'));
-    assert.equal(await page.evaluate(first=>{const p=document.getElementById('place');return p.options[p.selectedIndex-1]?.value===first;},first),true);
-    assert.deepEqual(errors,[]);
-    await page.close();
+    // A single tap during preview must still be reflected after
+    // handover, both for a default night map and an explicit daytime link.
+    for(const [suffix,night] of [['',true],['&light',false]]){
+      hold=true;
+      ({page,errors}=await open('/map?city=boston'+suffix));
+      await page.locator('#status').waitFor({state:'hidden'});
+      const dark=()=>page.evaluate(()=>document.body.classList.contains('night'));
+      assert.equal(await dark(),night);
+      const first=await page.locator('#place').inputValue();
+      await page.locator('#next').click();await page.locator('#light').click();
+      assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false,'the tap occurs during preview');
+      release();
+      await page.waitForFunction(before=>window.map?.tiltshift&&document.body.classList.contains('night')!==before,night);
+      assert.equal(await page.evaluate(first=>{const p=document.getElementById('place');return p.options[p.selectedIndex-1]?.value===first;},first),true);
+      assert.deepEqual(errors,[]);
+      await page.close();
+    }
     console.log(family,'preview, drag, held finger, handover, fallback and explorer passed');
   }finally{app.close();app.closeAllConnections();}
 });
