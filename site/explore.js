@@ -5,6 +5,8 @@ import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
 import {loadStations,placesFor,stationCredit} from './ui/places.js'
+import {addSearch} from './ui/search.js'
+import {addPin} from './ui/found.js'
 
 const $=id=>document.getElementById(id)
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
@@ -47,6 +49,8 @@ $('labels').setAttribute('aria-pressed',labels)
 const taps=[]
 for(const id of ['plus','minus','north','light','labels','next','prev'])$(id).onclick=()=>taps.push(id)
 let requested,locateRequested=false
+// Typing works right away. A choice waits for the map if it has to.
+const finder=addSearch($('search'),{city:()=>city.value})
 $('locate').onclick=()=>{locateRequested=true}
 function earlyMenu(id,placeId){
   const home=first?.[id]
@@ -124,6 +128,7 @@ async function start(){
   if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
+  finder.index(cities)
   if(requested)viewpoint={}
   const at=viewpoint.center&&regionAt(catalog.cities,[...viewpoint.center,viewpoint.zoom])
   const region=viewpoint.center?at:cities.find(c=>c.id===(requested||preferred))||
@@ -336,8 +341,11 @@ async function start(){
   map.on('moveend',()=>{zoomTarget=undefined})
   $('plus').onclick=e=>stepZoom(1,e)
   $('minus').onclick=e=>stepZoom(-1,e)
+  const pin=addPin(map,library)
   function go(){
     stopRide()
+    pin.clear()
+    finder.reset()
     viewpoint={}
     privateView=false
     refreshLabels()
@@ -368,6 +376,20 @@ async function start(){
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
   if(pendingPlace){pendingPlace=false;notify('');go()}
+  finder.connect(item=>{
+    if(!item)return pin.clear()
+    clearTimeout(clickTimer)
+    const away=city.value!==item.city
+    city.value=item.city
+    if(item.kind==='landmark'){populate(item.id);go();return}
+    // An address is not one of the landmarks in the menu.
+    if(away)populate(undefined,true)
+    place.value=''
+    stopRide()
+    privateView=false
+    refreshLabels()
+    pin.fly(item)
+  })
   replay()
   if(!status.hidden){
     // Let adjoining tiles join the first street tile for up to 80 ms.

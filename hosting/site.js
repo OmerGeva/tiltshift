@@ -3,10 +3,12 @@ import {frame,snapshot} from './snapshot.js'
 import cities from '../.cache/share-index.json' with {type:'json'}
 import {describe,sharePage} from './share.js'
 import worker from './worker.js'
+import {search} from './search.js'
 
 export default {
-  fetch(request,env){
+  fetch(request,env,ctx){
     const url=new URL(request.url)
+    if(url.pathname==='/search')return search(request,env,ctx,cities)
     if(url.pathname==='/snapshot'){
       const current=describe(url,cities,false)
       const fallback=()=>env.ASSETS.fetch(new Request(new URL(current.path,url),{method:request.method}))

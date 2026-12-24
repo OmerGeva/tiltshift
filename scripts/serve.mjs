@@ -1,7 +1,7 @@
 import http from 'node:http';
 import {pathToFileURL} from 'node:url';
 import {createReadStream} from 'node:fs';
-import {stat} from 'node:fs/promises';
+import {readFile,stat} from 'node:fs/promises';
 import {extname,resolve,sep} from 'node:path';
 import {createGzip} from 'node:zlib';
 import {brotli,encodings} from './delivery.mjs';
@@ -9,9 +9,19 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'t
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4',
   '.woff2':'font/woff2','.ico':'image/x-icon','.webm':'video/webm'};
 const port=Number(process.env.PORT||4827),host=process.env.HOST||'127.0.0.1';
+/** Address search as on the public site, with the key from the environment or
+ * from .env.local. Without a key the page only finds landmarks. */
+async function suggest(req,res){
+  try{process.loadEnvFile('.env.local')}catch{/* Optional */}
+  const {search}=await import('../hosting/search.js');
+  const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'));
+  const answer=await search(new Request(new URL(req.url,'http://localhost'),{method:req.method,headers:{'sec-fetch-site':req.headers['sec-fetch-site']??''}}),process.env,undefined,cities);
+  res.writeHead(answer.status,Object.fromEntries(answer.headers)).end(Buffer.from(await answer.arrayBuffer()));
+}
 export function server({tiles=resolve('tiles'),overlay,site='dist'}={}) { return http.createServer(async (req,res)=>{
   try {
     const url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    if(url==='/search'){await suggest(req,res);return;}
     const loose=/^\/(tiles|media)\//.test(url);
     const layer=url.startsWith('/tiles/');
     const base=layer?resolve(tiles):resolve(loose?'media':site);
