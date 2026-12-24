@@ -87,9 +87,11 @@ export class TiltshiftMap {
     this.renderer=new Renderer(this.canvas,options.quality??'auto',undefined,options.detailFade);
     // The files travel while the shaders compile.
     this.ready=this.setCity(options.city??'new-york',options);
-    try{this.renderer.check();}
-    catch(error){this.cityAbort?.abort();this.ready.catch(()=>{});this.renderer.destroy();throw error;}
     if(seed)this.renderer.specialize=false;
+    else{
+      try{this.renderer.check();}
+      catch(error){this.cityAbort?.abort();this.ready.catch(()=>{});this.renderer.destroy();throw error;}
+    }
     node.appendChild(this.surface);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(node);
@@ -428,6 +430,14 @@ export class TiltshiftMap {
     }
     const batches=this.visible=this.stream.draw();
     this.active=batches.length;
+    // The instant preview is hidden until it has ground. Let the worker
+    // build those tiles while the driver links the shaders, and avoid
+    // allocating render targets or drawing anything behind the veil.
+    if(this.seed&&!this.rendered){
+      if(!this.stream.groundTiles){this.settle();return;}
+      try{this.renderer.check();}
+      catch(error){this.emit('error',error as Error);return;}
+    }
     const landCover=this.stream.takeLand();
     try{
       this.calls=this.renderer.render({camera:this.camera,batches,night:this.dark,landCover,groundOnly:this.stream.groundOnly,
