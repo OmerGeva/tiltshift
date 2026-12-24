@@ -372,6 +372,7 @@ export class TiltshiftMap {
     this.dark=clamp(amount,0,1);this.theme=this.dark>.5?'night':'day';
     this.time=options.time??this.time;
     this.sun=options.sun??this.options.sun;
+    if(this.camera&&this.camera.sunAltitude!==(this.sun?.[1]??51))this.dirty=true;
     this.aperture=clamp(options.aperture??0,0,260);
     this.focus=clamp(options.focus??1,.01,10);
     this.invalidate();return this;
@@ -431,6 +432,7 @@ export class TiltshiftMap {
     if(this.dirty){
       const destination=this.flight&&!this.flight.subject?
         this.frame(this.camera.city,this.flight.at(1)):undefined;
+      this.camera.sunAltitude=this.sun?.[1]??51;
       this.stream.update(this.camera,this.moving,destination);
       this.dirty=false;
     }

@@ -675,6 +675,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     if(this.changed||!this.camera||this.moving!==moving){
       this.changed=false;
       this.camera=camera(map,s.city,this.getView());
+      this.camera.sunAltitude=this.options.sun?.[1]??51;
       s.update(this.camera,moving,this.destination?camera(map,s.city,this.destination):undefined);
     }
     const c=this.camera;
