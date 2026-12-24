@@ -27,7 +27,7 @@ The free plan has 3,000 credits a day and up to 5 requests per second. One reque
 
 - The page waits for a number and part of a street, then for a pause of 140 to 320 ms that follows the pace of the typist. It keeps recent answers in memory.
 - The Worker keeps answers for an hour at each Cloudflare location. That uses no credit.
-- It looks in the city on the map, or the one at the end of the text. Only if that finds nothing does it use a second credit to look in the others.
+- It looks in the city on the map, or the one at the end of the text. Only if that finds nothing does it use a second credit to look in the others. A street without a number first looks for streets, then for anything in the same city.
 - One visitor gets 60 requests a minute, and one Cloudflare location 240. These limits are approximate and there is no daily cap. After an error the page rests for 10 to 60 seconds.
 
 ## Privacy and credit

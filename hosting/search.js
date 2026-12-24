@@ -18,6 +18,11 @@ const names={
 // The service does not know these as cities.
 const short=[[/ sf(?=,? ca|$)/,' san francisco'],[/ nyc$/,' new york'],[/ dc$/,' washington dc']]
 
+// Without a number the service picks random houses, often across the river.
+const street=/^(?!\d[\d-]*[a-z]?\s)(?:broadway\b|\S.*\s(?:st|street|ave?|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|pl|place|pkwy|parkway)\b)/
+/** Does this name a street, and no house on it? */
+export const streetOnly=text=>street.test(text)
+
 const say=(data,status=200,cache='no-store',more={})=>Response.json(data,{status,headers:{'cache-control':cache,...more}})
 const off=()=>say({off:true},503)
 
@@ -60,11 +65,11 @@ export function results(found,text,cities){
   return out.sort((a,b)=>a.rank-b.rank).slice(0,shown).map(({rank,...r})=>r)
 }
 
-async function ask(text,city,env,signal){
+async function ask(text,city,env,signal,type){
   const url=new URL(upstream)
   // More than we show, to have enough left without the repeats.
   const q={text,format:'json',lang:'en',limit:'12',apiKey:env.GEOAPIFY_API_KEY,
-    filter:city?'rect:'+area(city).join():'countrycode:us',...city&&{bias:'proximity:'+city.origin.join()}}
+    filter:city?'rect:'+area(city).join():'countrycode:us',...city&&{bias:'proximity:'+city.origin.join()},...type&&{type}}
   for(const name in q)url.searchParams.set(name,q[name])
   const answer=await fetch(url,{signal,headers:{origin:'https://tiltshiftmaps.com'}})
   if(!answer.ok){
@@ -98,9 +103,10 @@ export async function search(request,env,ctx,cities){
   if(allowed.some(a=>a&&!a.success))return say({error:'Slow down'},429,'no-store',{'retry-after':'20'})
   try{
     const signal=AbortSignal.timeout(patience)
-    let list=results(await ask(text,city,env,signal),text,cities)
-    // Nothing here, so it may be in one of the other cities.
-    if(!list.length&&city&&text.length>7)list=results(await ask(text,undefined,env,signal),text,cities)
+    const only=streetOnly(text)
+    let list=results(await ask(text,city,env,signal,only&&'street'),text,cities)
+    // Not a street after all, or else in one of the other cities.
+    if(!list.length&&city&&(only||text.length>7))list=results(await ask(text,only?city:undefined,env,signal),text,cities)
     const data={results:list}
     if(store)ctx?.waitUntil(store.put(copy,say(data,200,'public, max-age='+kept)).catch(()=>{}))
     return say(data,200,'private, max-age=300')

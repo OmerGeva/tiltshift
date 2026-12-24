@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {area,results,search,where} from '../../hosting/search.js'
+import {area,results,search,streetOnly,where} from '../../hosting/search.js'
 import {fits,indexPlaces,matchPlaces,needsStreet,nextPace,pauseFor,settled,terms,tidy,worthAsking} from '../../site/ui/query.js'
 
 const at=(id,name,lng,lat,places=[])=>({id,name,origin:[lng,lat],scale:[84000,111000],bounds:[-20000,-20000,20000,20000],places})
@@ -101,6 +101,17 @@ test('looks in the other cities only after nothing was found',async t=>{
   const {calls,ask}=setup(t,n=>Response.json({results:n===1?[]:[row('600','Montgomery Street',-122.4025,37.7954,{city:'San Francisco',state_code:'CA'})]}))
   const {results:[first]}=await (await ask('600 montgomery')).json()
   assert.equal(first.city,'san-francisco');assert.equal(calls.length,2);assert.equal(calls[1].url.searchParams.get('filter'),'countrycode:us')
+})
+test('a street without a number asks for streets, not random houses',async t=>{
+  for(const text of ['park ave','w 23rd st','5th ave','broadway','park ave s','washington st boston'])assert.ok(streetOnly(text),text)
+  for(const text of ['350 5th ave','37-11 35th ave','12b main st','st patricks','moma','empire state','ave','union sq'])assert.ok(!streetOnly(text),text)
+  const {calls,ask}=setup(t,(n,url)=>Response.json({results:url.searchParams.get('type')&&url.searchParams.get('text')==='park ave'
+    ?[10016,10178].map((postcode,i)=>row(undefined,'Park Avenue',-73.98+i/1000,40.747,{name:'Park Avenue',result_type:'street',postcode})):[]}))
+  const {results:list}=await (await ask('park ave')).json()
+  assert.deepEqual(list.map(r=>[r.title,r.kind]),[['Park Avenue','street']]);assert.equal(calls.length,1);assert.equal(calls[0].url.searchParams.get('type'),'street')
+  await ask('deli on park ave')
+  assert.equal(calls.length,3);assert.equal(calls[2].url.searchParams.get('type'),null);assert.equal(calls[2].url.searchParams.get('filter'),calls[0].url.searchParams.get('filter'))
+  await ask('350 5th ave');assert.equal(calls[3].url.searchParams.get('type'),null)
 })
 test('a repeated search is free, and a failure is not kept or logged with its text',async t=>{
   const saved=new Map(),waits=[]
