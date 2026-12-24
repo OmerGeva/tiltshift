@@ -10,6 +10,7 @@ import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
+import {directory,listedLot,sitemap} from '../hosting/search.js'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
@@ -99,11 +100,11 @@ export async function analytics(out,config){
 // still without making a second request on every visit.
 export async function shareIndex(out,files){
   const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
+  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push({...home,listed:listedLot(home.id)})
   const assets=new Set()
   for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
-  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({
-    id,name,origin,scale,bounds,coverage,places:places.map(({id:key,name,center})=>{
+  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
+    id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
       const revision=files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
@@ -118,7 +119,7 @@ export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
   await rm(out,{recursive:true,force:true})
   await cp('dist',out,{recursive:true,filter:f=>!/^dist[\\/]types([\\/]|$)/.test(f)})
-  for(const file of ['NOTICE.md','hosting/_headers','hosting/_redirects'])await cp(file,out+'/'+file.split('/').pop())
+  for(const file of ['NOTICE.md','hosting/_headers','hosting/_redirects','hosting/robots.txt'])await cp(file,out+'/'+file.split('/').pop())
   let changed=0
   for await(const file of glob('**/*.{html,js,mjs,css,json}',{cwd:out})){
     const text=await readFile(out+'/'+file,'utf8'),next=address(text,list,base,pin.id)
@@ -129,6 +130,11 @@ export async function stage(out){
   await cp('hosting/shares',out+'/share',{recursive:true})
   const index=await shareIndex(out,files)
   await writeFile('.cache/share-index.json',JSON.stringify(index))
+  await writeFile(out+'/sitemap.xml',sitemap(index))
+  const gallery=out+'/home/license/index.html',grid='<div id="buildings" class="grid"></div>'
+  const listing=await readFile(gallery,'utf8')
+  if(!listing.includes(grid))throw Error('Missing building gallery')
+  await writeFile(gallery,listing.replace(grid,()=>grid+'\n  '+directory(index)))
   // Cached HTML can still request the old JPEG. Only those image requests
   // need a redirect. No image jobs run during deployment.
   const redirects=[]

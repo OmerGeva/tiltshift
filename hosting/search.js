@@ -1,0 +1,49 @@
+// What search engines read. See docs/integration/search.md.
+export const site='https://tiltshiftmaps.com'
+
+// Lots outside the city packs can be private homes. One is only listed in
+// search results once it is named here.
+const publicLots=new Set(['jackson-hole','ann-arbor-burton','hualalai'])
+export const listedLot=id=>publicLots.has(id)
+
+export const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+
+/** The one address for a city or a place, whatever camera or theme a link has. */
+export const mapLink=(city,place)=>site+'/map?'+new URLSearchParams({city:city.id,...place?{place:place.id}:{}})
+
+export const description=(city,place)=>place?
+  `Explore ${place.name} in 3D. Turn, tilt and zoom an interactive, open-source map of ${city.name} in your browser, by day or night.`:
+  `Explore ${city.name} in 3D. An interactive, open-source map of its buildings, streets and landmarks that runs in your browser.`
+
+/** Schema.org facts for a map page. Only what the catalog knows for certain. */
+export function facts(city,place,image){
+  const url=mapLink(city,place),area={'@type':'Place',name:city.name,url:mapLink(city)}
+  const spot=place?{'@type':'Place',name:place.name,url,image,hasMap:url,containedInPlace:area,
+    geo:{'@type':'GeoCoordinates',latitude:place.center[1],longitude:place.center[0]}}:{...area,image,hasMap:url}
+  const trail=[['Tiltshift',site+'/'],[city.name,area.url],...place?[[place.name,url]]:[]]
+  return {'@context':'https://schema.org','@graph':[spot,{'@type':'BreadcrumbList',
+    itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}]}
+}
+// A name with a closing tag in it must not end the script.
+export const script=data=>'<script type="application/ld+json">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>'
+
+const listed=cities=>cities.filter(c=>c.listed!==false)
+const pages=['/','/home/sdk/','/home/license/','/home/faq/','/navigation']
+
+/** Every page worth finding, with a picture for each place. */
+export function sitemap(cities){
+  const entry=(url,image)=>'<url><loc>'+escape(url)+'</loc>'+
+    (image?'<image:image><image:loc>'+escape(site+image)+'</image:loc></image:image>':'')+'</url>'
+  const picture=(city,p)=>p.portrait?`/home/license/portraits/${city.id}/${p.id}-day.webp`:
+    p.still?`/share/${city.id}/${p.id}-day.jpg`:undefined
+  return ['<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...pages.map(path=>entry(site+path)),
+    ...listed(cities).flatMap(city=>[entry(mapLink(city)),...city.places.map(p=>entry(mapLink(city,p),picture(city,p)))]),
+    '</urlset>',''].join('\n')
+}
+
+/** Plain links to every place, for readers and crawlers without scripts. */
+export const directory=cities=>'<noscript>'+listed(cities).map(city=>
+  `\n<h2><a href="${escape(mapLink(city).slice(site.length))}">${escape(city.name)}</a></h2>\n<ul>`+
+  city.places.map(p=>`<li><a href="${escape(mapLink(city,p).slice(site.length))}">${escape(p.name)}</a></li>`).join('')+'</ul>').join('')+'\n</noscript>'

@@ -2,3 +2,16 @@
   X-Content-Type-Options: nosniff
 /start/*
   Cache-Control: public, max-age=31536000, immutable
+# Only the real address belongs in search results. Previews and the Worker's
+# own address serve the same pages.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+# Test pages
+/detail
+  X-Robots-Tag: noindex
+/render
+  X-Robots-Tag: noindex
+/speed
+  X-Robots-Tag: noindex
+/world
+  X-Robots-Tag: noindex

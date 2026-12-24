@@ -35,7 +35,7 @@ const initialView=credit(location.hash)?'software':'buildings'
 let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('city')||'',found=[],drawn=0
 $('search').value=query.get('q')||''
 
-const card=b=>`<button type="button" class="card" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></button>`
+const card=b=>`<a class="card" href="/map?city=${esc(b.city)}&amp;place=${esc(b.id)}" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></a>`
 const row=d=>`<tr><th scope="row"><a href="${esc(d.url)}">${esc(d.name)}</a></th><td>${esc(d.by)}</td><td>${esc(d.use)}</td><td><a href="${esc(d.terms)}">${esc(d.license)}</a><small>${esc(d.allows)}</small></td></tr>`
 function more(){
   if(view==='software'||drawn>=found.length)return
@@ -108,7 +108,7 @@ async function open(key){
   history.replaceState(null,'','#'+key)
 }
 const attempt=key=>open(key).catch(error=>{console.error(error);$('said').textContent='That building could not be loaded. Try again.'})
-$('buildings').onclick=e=>{const b=e.target.closest('.card');if(b)attempt(b.dataset.key)}
+$('buildings').onclick=e=>{const b=e.target.closest('.card');if(b&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();attempt(b.dataset.key)}}
 sheet.onclick=e=>{if(e.target===sheet||e.target.closest('.close'))sheet.close()}
 sheet.onclose=()=>history.replaceState(null,'',location.pathname+location.search)
 addEventListener('hashchange',()=>attempt(location.hash.slice(1)))
