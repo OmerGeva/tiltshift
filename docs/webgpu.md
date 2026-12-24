@@ -19,7 +19,7 @@ map.tiltshift.backend // 'webgpu' or 'webgl2'
 
 The explorer selects WebGL 2 for the entire session so users can pan into mountainous areas. An explicit `?renderer=webgpu` skips world terrain. SDK callers can opt in with `createMap({container: 'map', worldTerrain: 'us'})`. This requires the stock world style and takes priority over the renderer preference. A custom style still manages its own terrain and should specify WebGL 2 when using it.
 
-At zoom 9 and closer, the camera follows [Mapzen elevation](sources.md#us-world-terrain) at natural scale. The map checks regional bounds after movement ends. These include neighboring areas across borders. City pack rectangles retain their local relief. Standalone models remain rigid and use elevation at their anchor, so the entire footprint need not meet a steep slope. The existing `terrain` option controls local city relief independently.
+At zoom 9 and closer, the camera follows [Mapzen elevation](sources.md#us-world-terrain) with 1.25× vertical exaggeration. The map checks regional bounds after movement ends. These include neighboring areas across borders. City pack rectangles retain their local relief. Standalone models remain rigid and use elevation at their anchor, so the entire footprint need not meet a steep slope. The existing `terrain` option controls local city relief independently.
 
 ## WebGPU parity work
 

@@ -29,6 +29,7 @@ test('terrain follows settled moves and leaves caller-owned terrain alone',()=>{
   };
   bindTerrain(map,cities);
   assert.equal(sources.get(terrain.source).encoding,'terrarium');
+  assert.equal(terrain.exaggeration,1.25);
   assert.equal(clamp,true);
   events.moveend();
   assert.equal(changes,1);

@@ -35,7 +35,7 @@ export function bindTerrain(map:Host,regions:Region[]){
         attribution:credit
       });
       map.setCenterClampedToGround(true);
-      map.setTerrain({source,exaggeration:1});
+      map.setTerrain({source,exaggeration:1.25});
     }else{
       map.setTerrain(null);
       map.setCenterClampedToGround(clamp);
