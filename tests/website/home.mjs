@@ -85,10 +85,24 @@ await session(async(browser,origin)=>{
     await shot('8-boston');
     await page.locator('#build').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>document.querySelector('#steps').children[3]?.getAttribute('aria-pressed')==='true',null,{timeout:12000});
-    await page.waitForFunction(()=>document.querySelector('#build img.on')?.dataset.key.startsWith('4-'));
+    await page.waitForFunction(()=>document.querySelector('#build img.on')?.dataset.key.includes('/4-'));
     await page.locator('#steps button').first().click();
-    await page.waitForFunction(()=>document.querySelector('#build img.on')?.dataset.key.startsWith('1-'));
+    await page.waitForFunction(()=>document.querySelector('#build img.on')?.dataset.key.includes('/1-'));
     await shot('9-extend');
+    // Every example builds itself, and the code beside it follows.
+    const examples=await page.locator('#examples button').count();
+    assert.equal(examples,6);
+    for(let i=1;i<examples;i++){
+      await page.locator('#examples button').nth(i).click();
+      const steps=await page.locator('#steps button').count();
+      await page.waitForFunction(n=>document.querySelector('#steps').children[n-1].getAttribute('aria-pressed')==='true'&&
+        new RegExp('/'+n+'-').test(document.querySelector('#build img.on')?.dataset.key),steps,{timeout:12000});
+      assert.equal(await page.locator('#build img.on').count(),1);
+      assert.match(await page.textContent('#source'),/\d+-line recipe/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' example overflows');
+      await page.waitForTimeout(600);
+      await shot('9-extend-'+(i+1));
+    }
     assert.deepEqual(external,[],'no outside requests');
     assert.deepEqual(errors,[]);
     await page.close();

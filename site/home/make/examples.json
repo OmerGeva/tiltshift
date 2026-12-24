@@ -1,0 +1,143 @@
+[
+ {
+  "id": "harbor-light",
+  "name": "Lighthouse",
+  "alt": "lighthouse",
+  "sample": true,
+  "lines": 22,
+  "steps": [
+   {
+    "title": "Pier",
+    "code": "m.column(0, 0, 0, 13, 3, masonry(\"b9b3a8\"), 8)"
+   },
+   {
+    "title": "Tower",
+    "code": "for i in range(5):\n    color = \"e8513a\" if i % 2 == 0 else \"f7f3ea\"\n    m.column(0, 0, 3 + i*5, 5.4 - i*.5, 5,\n             ceramic(color), 28, upper=4.9 - i*.5)"
+   },
+   {
+    "title": "Lantern",
+    "code": "m.column(0, 0, 28, 4.6, .6, metal(\"35405b\"), 28)\nm.column(0, 0, 28.6, 2.3, 4, lit(\"ffcf79\"), 12)\nm.dome(0, 0, 32.6, 3, 2.4, metal(\"35405b\"))"
+   },
+   {
+    "title": "Light",
+    "code": "m.light(0, 0, 30.6, 110, \"ffbf84\", True)"
+   }
+  ]
+ },
+ {
+  "id": "flatiron",
+  "name": "Flatiron",
+  "alt": "Flatiron Building",
+  "lines": 153,
+  "steps": [
+   {
+    "title": "Footprint",
+    "code": "def outline(q=0):\n    return (arc(16.12,-20,2.78+q,-90,23,5) +\n            arc(-5.86,28.52,3.73+q,23,180,8) +\n            arc(-6.48,-19.65,3.13+q,180,270,4))\n…\n    m.prism(shape,0,5.2,BRONZE)\n    m.prism(shape,5.2,14.5,BASE)"
+   },
+   {
+    "title": "Walls",
+    "code": "m.prism(shape,14.5,70.65,ashlar(LIME) if m.detail else masonry(LIME))\nm.prism(shape,70.65,84.25,\"d8bb9c\" if m.detail else masonry(\"d8bb9c\"))"
+   },
+   {
+    "title": "Windows",
+    "code": "for row in range(14):\n    z=15.33+row*3.90\n…\n    wall.panel(mid,z-.12,ww+.26,2.9,\"c09a74\",.035)\n    wall.panel(mid,z,ww,2.6,pane,.095)"
+   },
+   {
+    "title": "Cornice and plaza",
+    "code": "m.prism(outline(.62),86.84,87.24,CREAM,cap=\"dac9b1\",bottom=True)\n…\nplaza(m)"
+   }
+  ]
+ },
+ {
+  "id": "chrysler",
+  "name": "Chrysler",
+  "alt": "Chrysler Building",
+  "lines": 225,
+  "steps": [
+   {
+    "title": "Base",
+    "code": "mass(m,plinth,-1,27,7)\nmass(m,main,27,67,11)\nmass(m,upper,67,90,6)\nmass(m,step,90,101,3)\nmass(m,rectangle(X,Y,26.7,37.8),101,113,3)"
+   },
+   {
+    "title": "Shaft",
+    "code": "body=rectangle(X,Y,27.1,32.5)\nm.prism(body,113,204,PEARL if m.detail else masonry(PEARL),cap=SHADE)\nm.box(X,Y,204,26.6,31,9.5,LIME)"
+   },
+   {
+    "title": "Crown",
+    "code": "tiers=[(13.5,14,250.55,11),(12.02,13.3,256.81,9),(10.49,12.15,263.29,9),\n       (9.13,11.36,269.52,7),(7.04,10.66,276.63,5),(4.39,9.63,284.2,3),\n       (2.77,10.54,292.17,3)]\n…\n    vault(m,r,h,z,STEEL if j%2==0 else NICKEL,26 if m.detail else 10,z-h-2.)"
+   },
+   {
+    "title": "Spire",
+    "code": "m.lathe(X,Y,[(1.38,287),(1.12,293),(.88,295.39),(.9,296.25),\n             (.55,302.72),(.37,312.83),(.128,318.89)],SILVER,12)\nm.column(X,Y,318.64,.23,.3,lit(\"ffc186\"),6)\nm.light(X,Y,318.96,3.76,\"ffd398\",True)"
+   }
+  ]
+ },
+ {
+  "id": "hearst-tower",
+  "name": "Hearst Tower",
+  "alt": "Hearst Tower",
+  "lines": 48,
+  "steps": [
+   {
+    "title": "Stone base",
+    "code": "arcade(m, SITE, 10.5, ivory, warm(\"665441\"), arch=True, bay=5.65)\nfacade(m, SITE, 10.5, 28.9, masonry(\"dbc6a7\"), ivory, bay=4.8,\n       pier=1.12, floors=5, crown=washed(\"f7cf92\"))"
+   },
+   {
+    "title": "Folded glass",
+    "code": "wide = rectangle(-2,-.4,48,36)\n…\n    z,top = 37+k*14.5, 37+(k+1)*14.5\n    a = outline(wide, .15 if k%2 else 6)\n    b = outline(wide, 6 if k%2 else .15)\n    m.sides(a,z,b,top,glasswork)"
+   },
+   {
+    "title": "Steel diamonds",
+    "code": "for j in range(count):\n    u,v = j/count,(j+1)/count\n    if (j+k)%2:\n        u,v = v,u\n    m.beam(low.pt(low.length*u,z,.31), high.pt(high.length*v,top,.31),\n           .65,steel,4)"
+   },
+   {
+    "title": "Roof",
+    "code": "m.edge(b,181.7,.37,washed(\"c4dfeb\"),4)\nfor x in (-15,-4,7):\n    mechanical(m,x,-1,182,8,11,.8,\"94a4aa\",vents=1)"
+   }
+  ]
+ },
+ {
+  "id": "oculus",
+  "name": "Oculus",
+  "alt": "Oculus",
+  "lines": 74,
+  "steps": [
+   {
+    "title": "Hall",
+    "code": "points=profile(u,s)\n…\n        m.quad(last[j],points[j],points[j+1],last[j+1],\n               (SKY,WHITE,WHITE,\"bdd4dd\",\"bbd2dc\",SKY)[j])"
+   },
+   {
+    "title": "Steel ribs",
+    "code": "tip=(x*1.114,s*(21.12+(1.1+s*.52)*9.18*t+5.6*u*s),fz+14.42+(6.59+s*.45)*t+u*s*4.54)\nstart=points[2]\nroot=(x,s*2.45,fz-.11)\nmain=along(root,tip,.28)\n…\npath=[start,points[3],points[4],root,main,tip,rim]\n…\n    m.quad(left[j],left[k],right[k],right[j],EDGE if j==3 else WHITE)"
+   },
+   {
+    "title": "Doors and lights",
+    "code": "m.box(53.49*s,0,0,.26,14.93,6.6,warm(\"678796\"))\nm.box(54.28*s,0,5.67,2.82,15,.97,WHITE)\n…\n    m.light(54*s,0,5.35,9.18,\"ffdea1\")"
+   }
+  ]
+ },
+ {
+  "id": "perelman",
+  "name": "Perelman Center",
+  "alt": "Perelman Performing Arts Center",
+  "lines": 20,
+  "steps": [
+   {
+    "title": "Dark plinth",
+    "code": "m.box(0,4.13,0,50.74,40.6,10.48,\"423e39\")"
+   },
+   {
+    "title": "Marble cube",
+    "code": "m.box(0,0,10.26,51.12,48.93,32.34,alabaster(\"f7ddb6\"),top=\"cecabe\")"
+   },
+   {
+    "title": "Steps",
+    "code": "for i in range(34):\n    m.box(-5.17,-31.29+i*.427,0,25.8,.45,.21*(i+1),\"635d57\",top=\"8f877d\")"
+   },
+   {
+    "title": "Lights",
+    "code": "m.box(0,-14.37,7.64,49.54,4.82,2.67,warm(\"876b57\"))\nm.box(0,-20.32,10.11,50.97,8.13,.23,lit(\"ffcc83\"))\n…\nfor x in (-15,0,15):m.light(x,-21.1,8.5,20.3,\"ffb95f\")"
+   }
+  ]
+ }
+]
