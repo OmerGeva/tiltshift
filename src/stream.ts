@@ -404,12 +404,14 @@ export class Stream {
     }
     return this.queue.shift()!;
   }
-  private add(job:Job) {
+  private add(job:Omit<Job,'url'>) {
     const {key}=job;
     if(this.wanted.has(key)) return;
     this.wanted.add(key);
     if(this.resident.has(key)||this.busy.has(key)||this.failed.has(key)||this.uploads.some(a=>a.job.key===key)) return;
-    this.queue.push(job);
+    // A camera update revisits the resident blocks and their predictions
+    // every frame. Only a new request needs to resolve a release URL.
+    this.queue.push({...job,url:job.landmark?this.at(key.slice(2)):this.tile(key)});
   }
   private request(cell:Cell,c:Camera,forecast=false,edge=false) {
     const {x,y,key,priority}=cell;
@@ -421,7 +423,7 @@ export class Stream {
       if(this.transit?.moving&&center&&cell.level===0&&c.mpp>mobile[1]&&!this.resident.has(key)){
         let cold=0;
         for(const sub of cell.children)if(!this.resident.has(sub.key))cold++;
-        if(cold>=3)this.add({key,url:this.tile(key),priority:-110,cell});
+        if(cold>=3)this.add({key,priority:-110,cell});
       }
       for(const sub of cell.children) this.request(sub,c,forecast,edge);
       return;
@@ -431,7 +433,7 @@ export class Stream {
     // The rest of the incoming edge queues behind blocks as near on screen.
     const rank=center?(forecast?-46:-100):far?priority+1:forecast?priority-.93:
       !this.presented&&this.preview?.has(key)?-99:priority;
-    this.add({key,url:this.tile(key),priority:rank,cell});
+    this.add({key,priority:rank,cell});
     if(forecast)return;
     if(this.pavement && cell.size===512 && c.mpp<.89){
       const [w,s,e]=c.city.bounds;
@@ -442,7 +444,7 @@ export class Stream {
       const pad=height ? coverage(c.city)(3,Math.floor(x/512),Math.floor(y/512)).pad : 0;
       if(height && c.intersects(x,y,256+pad,height)){
         const extra='paint'+key.slice(1);
-        this.add({key:extra,url:this.tile(extra),priority:6+priority,cell});
+        this.add({key:extra,priority:6+priority,cell});
         this.overlays.set(key,extra);
       }
     }
@@ -454,7 +456,7 @@ export class Stream {
     const other=file===m.overview?m.file:m.overview;
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
     const priority=(distance<1.8&&pp>35?-4:pp>33?.9:4.5)+distance*.24-Math.min(2,pp/220);
-    this.add({key,url:this.at(file),priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
+    this.add({key,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id});
     return [key,other?'m/'+other:''];
   }
   update(c:Camera,moving=false,destination?:Camera) {
@@ -476,7 +478,10 @@ export class Stream {
     this.wander(moving?undefined:c,budget);
     this.cells=visibleCells(c,budget);
     this.wanted.clear();this.queue=[];
-    this.models=shownModels(c).map(m=>this.model(m,c,small));
+    // A low custom sun can throw a shadow beyond the two-height margin.
+    // Keep the square selection there, as for views with reflections.
+    const trim=small&&(this.renderer.sceneLight?.sun[2]??1)>=.5;
+    this.models=shownModels(c,trim).map(m=>this.model(m,c,small));
     this.overlays.clear();
     for(const cell of this.cells)this.request(cell,c);
     const next=destination||lead;
@@ -487,7 +492,7 @@ export class Stream {
       // These blocks can't be evicted, so stop where the memory budget does.
       const edge=roomy&&!destination&&this.gpuBytes<this.budget;
       for(const cell of visibleCells(next,budget))this.request(cell,next,true,edge);
-      for(const m of shownModels(next))this.model(m,next,small,2);
+      for(const m of shownModels(next,trim))this.model(m,next,small,2);
     }
     if(fast&&overview&&!roomy){
       // Across a fast zoom, favour broad coverage on the way out
