@@ -1,6 +1,6 @@
 // Worldwide land color. Try it locally with
 //   npx wrangler@4.176.0 dev --config hosting/cover/wrangler.jsonc
-// It has no public address yet, so a deploy alone exposes nothing.
+// The site does not use this address yet. See docs/integration/land-cover.md.
 {
   "name": "tiltshift-cover",
   "account_id": "bdc13f4444d49354abf4a8e14a6b9060",
@@ -15,5 +15,6 @@
   "r2_buckets": [{"binding":"TILES","bucket_name":"tiltshift-tiles"}],
   // New tiles for each visitor and minute. Stored tiles have no limit.
   "ratelimits": [{"name":"LIMIT","namespace_id":"131","simple":{"limit":300,"period":60}}],
+  "routes": [{"pattern":"cover.tiltshiftmaps.com","custom_domain":true}],
   "vars": {"US_ROOT":"https://tiles.tiltshiftmaps.com/cover/us-2021-v200/20261223-2/"}
 }

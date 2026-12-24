@@ -2,7 +2,7 @@
 
 `hosting/cover` is a Worker that serves land color for the whole world. It draws a tile from [ESA WorldCover](../sources.md#us-land-cover) the first time someone looks at a place, saves it in R2 and serves the saved copy from then on. No world build or bulk upload is needed. US tiles that lie fully inside the border come from the existing release. Border tiles are drawn whole, with both sides.
 
-This is a prototype. It has not been deployed, and the site still uses the US tiles.
+A test deployment runs at `https://cover.tiltshiftmaps.com/`. The site still uses the US tiles.
 
 ## Add a city
 
@@ -32,10 +32,21 @@ npx wrangler@4.176.0 dev --port 8791 --persist-to .cache/cover-dev --config host
 TILTSHIFT_COVER=http://127.0.0.1:8791/ npm run preview
 ```
 
-## Before going live
+## Deploy
 
-1. Give the Worker an address, such as a route on `cover.tiltshiftmaps.com`, in `hosting/cover/wrangler.jsonc`. It needs the paid Workers plan.
-2. Deploy it, then run `node scripts/cover-world.mjs warm URL` once to draw the wide views and listed cities.
-3. Set that address as `hosted` in [src/cover.ts](../../src/cover.ts), and drop `usOnly` and `nearUS`.
+This publishes only the Worker. It needs the paid Workers plan.
 
-Each visitor can request 300 new tiles a minute. Saved tiles do not count. When the palette or sampling changes, raise the number at the end of `PREFIX` in `worker.js` and the matching line in `credits.txt`.
+```sh
+npx wrangler@4.176.0 deploy --config hosting/cover/wrangler.jsonc --profile tiltshift
+```
+
+On 24 December 2026, new z12 tiles took a median of 38 ms of CPU time and z4 tiles up to 543 ms. Twelve z4 tiles at once stayed within the memory limit.
+
+## Switch the site over
+
+1. Run `node scripts/cover-world.mjs warm https://cover.tiltshiftmaps.com/` once to draw the wide views and listed cities.
+2. Set that address as `hosted` in [src/cover.ts](../../src/cover.ts), and drop `usOnly` and `nearUS`.
+
+The limit of 300 new tiles a minute for each visitor is only a rough brake. Cloudflare counts it approximately and separately in each location, and 1,200 new tiles in under a minute all passed in a test. The set of tiles is finite, so a script could at most fill in the rest of the world. Use a Durable Object if a strict limit is needed. Saved tiles never count.
+
+When the palette or sampling changes, raise the number at the end of `PREFIX` in `worker.js` and the matching line in `credits.txt`.
