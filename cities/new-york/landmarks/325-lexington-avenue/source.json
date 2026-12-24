@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "new-york/325-lexington-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT geometry on the NYC Open Data footprint. Measured from city records: outline corners, 14.4 m street frontage, 3.2 m tower setback, 3.2 m north overhang, alignment and the 115.5 m (379 ft) roof. The outline does not say at which level each step occurs, so assigning its front strip to the seven-story base and its north strip to the overhang follows photographs. Estimated: 28.7 m base, even floor spacing for 21 tower levels, 4.8 m penthouse, 4.3 m equipment screen (119.8 m top, agreeing with a published 393 ft), bay widths, penthouse notch, rooftop equipment sizes, rear and south elevations, colors and lit rooms. Published descriptions give 31 stories, the PLUTO lot record 33. Storefront lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1262804, BIN 1088713",
+      "use": "Outline corners, base frontage, tower setback and north overhang, street alignment, replacement mask and 379 ft roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008947504",
+      "use": "Condominium identity, 325-327 Lexington Avenue lot, residential use, retail area and year",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 citywide orthophoto, level 20 tiles around the site, exact capture day not stated. Looked at the roof arrangement only: open front corner, central equipment court with one round tan tank and one fan unit, dividing wall, furnished deck across the garden end, lower terrace on Lexington, close low neighbors. Not traced or used as a texture. Roof divisions and equipment positions were judged by eye as rough fractions of the city footprint and are estimates."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/murray-hill/325-lex-325-lexington-avenue/review/57211",
+      "use": "31 stories, seven-story base, setback, slight cantilever to the north, H. Thomas O'Hara as architect"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/murray-hill/325-lexington-avenue/57211",
+      "use": "Gallery photographs for blue glass, pale slab lines, notched penthouse, metal roof screen, accent lights and deck furniture. Completed 2014, no balconies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.carmelpartners.com/wp-content/uploads/2022/11/Gallery-1-325Lex.jpg",
+      "use": "Developer's street photograph for three window columns in gray metal, floor count, copper-colored column, timber doors, hung canopy, roofed loggia"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/325-lex/15083",
+      "use": "Published 393 ft height and 31 floors from the search listing, used only as a cross-check. The page itself refused automated access."
+    }
+  ]
+}

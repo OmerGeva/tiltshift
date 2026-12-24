@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/first-precinct",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1912 station house and stable. NYC footprint supplies the outline, court and orientation; the CityGML and footprint roof heights are 16.6 m and 16.3 m. Estimated by eye: the 10.7 m stable and west wing roof, storey and bay spacing, low roof pitch, garage roof in the court, chimney top at 18.0 m, rooftop equipment, court windows, colors and lit rooms. The surveyed height covers a single level, so the lower wings follow the LPC storey counts and overhead photos. Incised name and door lettering are omitted and the shield and swags are plain simplified shapes. The 2020, 2022 and latest composite overhead views are mostly in shadow, so roof layout relies on 2008 to 2018 views.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 265947, BIN 1002168",
+      "use": "Outline, court, placement, orientation, 1912 date and 53.6 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001900033, 14 Beach Street",
+      "use": "Site identity, police ownership, three floors and lot frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 265947, New York tile 3/-3_-5 building 240",
+      "use": "16.6 m roof height, applied to the ridge.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca West report, 16-20 Ericsson Place entry (report pp. 331-332). Identity, Hoppin & Koen, 1912, three-storey station and two-storey stable, buff cast stone, yellow brick west wall, water table, stringcourse, modillioned cornice, quoins, swag plaques, lanterns, vehicle entrance and garage in the court."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer",
+      "use": "NYS ITS Geospatial Services orthoimagery, 2018 New York City flight, exact day not stated. Clearest view. L-shaped tall roof with diagonal seams, lower pale west and stable roofs, court, chimney at the court corner, hatch, vents, U-shaped duct and tall neighbors to the west and south. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2016/MapServer",
+      "use": "NYS ITS Geospatial Services orthoimagery, 2016 New York City flight, exact day not stated. Same roof layout, white court edge flashing and green street cornice. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2014/MapServer",
+      "use": "NYS ITS Geospatial Services orthoimagery, 2014 New York City flight, exact day not stated. Low garage roof within the court and shadow showing the lower west wing. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer",
+      "use": "NYS ITS Geospatial Services orthoimagery. Composite of 2022 to 2025. Building still present, roof largely shaded. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/the-history-of-tribeca-buildings/the-history-of-16-ericsson-place/",
+      "use": "2016 corner photograph. Window and entrance counts on both streets, blue doors, stable arch, green cornice, lamps and flag."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2010/10/1912-first-precinct-station-house.html",
+      "use": "Varick Street and Ericsson Place photographs. Six Varick bays, recessed panels, swag plaques, air conditioners, central shield and staff."
+    }
+  ]
+}

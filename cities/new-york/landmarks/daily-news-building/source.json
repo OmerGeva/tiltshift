@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "new-york/daily-news-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the Daily News Building, 220 East 42nd Street, with its printing plant and 1950s annex. Measured: NYC OTI footprint and 25 CityGML roof faces set the plan, every terrace, the 148 m tower screen, the 71.9 m annex, 57.7 m addition, 39 m plant and 13.7 m podium. Cooling tower positions are surveyed. Edges within about 0.1 m were joined. Estimated: storey spacing, bay counts and widths, pier depth, canopy, corner paving, storefronts, heights and shapes of rooftop equipment, dishes and whip antennas, colors and occupied windows. Current identity was checked against the city footprint name and PLUTO address. The entrance carving, frieze ornament, logos and lettering are omitted. The straight-down New York State orthophoto was opened and compared by eye only, never traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 800556, BIN 1037546",
+      "use": "Building name, status, site, alignment, outline and roof height comparison.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 800556, new-york/3/3_2/71",
+      "use": "CityGML roof faces in the district tile for terrace outlines and elevations, tower screen, roof enclosures and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013157501",
+      "use": "Address 220 East 42 Street, 37 floors, 1928 construction and later alterations.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1037546, source_id 1212001122 to 1212001125 and globalid 673d1f19-e7c9-475e-8689-32991b9da7f8",
+      "use": "Plan position and size of four annex cooling towers and one unit on the plant terrace.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer/export?bbox=-73.97400,40.74915,-73.97225,40.75050&bboxSR=4326&imageSR=2263&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, NYS ITS Geospatial Services, a 2022 to 2025 composite with no exact capture date shown. Observed the sunken tower roof with three white dishes, raised north deck, patterned south terrace, four fan units on the annex, pale roof bulkheads on the tan addition, the lower plant terrace and fins along Second Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Daily_News_Building",
+      "use": "Setback sequence, brick colors, five-bay granite entrance, grouped plant bays, annex dates and aluminum piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Building_facade.jpg",
+      "use": "Eleven bays on 42nd Street, entrance proportions, lit pylons and pier ends."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Building_Nov_2021_28.jpg",
+      "use": "Upper tower bays, windowless lift bays and annex fins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Building_Nov_2021_34.jpg",
+      "use": "Junction of the tower, annex and podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Building_Nov_2021_07.jpg",
+      "use": "Corner canopy, columns and recessed glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Building_Nov_2021_19.jpg",
+      "use": "Podium storefront levels and railing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Daily_News_Bldg_41_%26_Tunnel_Exit_Sts_jeh.jpg",
+      "use": "41st Street setbacks, paired storefronts, long and short piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_OF_UPPER_STORIES_-_Daily_News_Building,_220-226_East_Forty-second_Street,_New_York,_New_York_County,_NY_HABS_NY,31-NEYO,99-1.tif",
+      "use": "South and east silhouette, plant bays in threes and the blank stair tower."
+    }
+  ]
+}

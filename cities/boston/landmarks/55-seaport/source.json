@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/55-seaport",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the four-story building finished in 2016 at 55-57 Seaport Boulevard. Measured from 2021 USGS lidar: outer walls 26.1 by 15.2 m, roof 16.75 m and parapet 17.57 m above the Seaport Boulevard sidewalk, and the place, size and height of the main rooftop units. Orientation comes from the MassGIS record. That record follows the parcel and is 5.5 m longer than the building, so its length was not used. Estimated by eye: floor and window heights, bay widths, panel seams, shades, duct routes, small rooftop units and colors. The alley and party walls are plain because no permitted view showed them. The lit window pattern is invented. Signs and logos are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 237251_900331",
+      "use": "Building identity, orientation and the generated outline being replaced.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, classified returns within 60 m of -71.0478613, 42.3525862, all octree depths",
+      "use": "Outer walls, roof, parapet, sidewalk height and rooftop units.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, flown between March 18 and April 23, 2025. Checked the plain rectangular roof, pale membrane and parapet, long air handler west of center, bent ducts on its alley side, darker plant beside it, small units toward Seaport Boulevard, no skylights or setbacks, and the low church annex against the west wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Same roof layout as 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bginvestors.com/projects/55-seaport/",
+      "terms": "reference-only",
+      "use": "Developer page and photos. Four stories, finished 2016, two retail floors below two office floors. Four window bays on Seaport Boulevard and two on Farnsworth Street, four panes each, dark metal panels, sunshades, corner pier and stone base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City assessing parcel 0602640100. Confirms the address 55-57 Seaport Boulevard, an active building record and construction in 2016."
+    }
+  ]
+}

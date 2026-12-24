@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/mit-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of MIT Building W15 at 48 Massachusetts Avenue, Cambridge. Measured from USGS 3DEP laser returns: drum centre and outer radius (8.28 m fitted, 8.24 m drawn), parapet 10.35 m and roof 9.6 m above the lawn, narthex 3.6 m wide and 3.05 m high, long wall 51 m by 2.95 m with its 24.3 degree orientation, moat curb radius, and landing levels. Estimated by eye: arch count on the hidden sides, arch widths and heights, glazing bars, door size, skylight size, roof seams, brick relief, colors and lit panes. The moat water is drawn 0.26 m above grade, inside a curb raised to match, because the map has no hole. The survey basin is about 0.5 m below grade. Theodore Roszak's 1956 bell tower and spire is a protected sculpture and is intentionally omitted, so the roofline differs from the real chapel. Signs are omitted. The Boston tiles contain no generated building here, so no building is replaced. The 2023 overhead photo was inspected only for layout.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 90 m square centred on -71.09415, 42.35835, all 18 intersecting octree nodes, 103,207 returns",
+      "use": "Position and radius of the drum, parapet, roof and skylight, narthex width and height, long wall line and height, moat curb radius, ramps and local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 Aerial Imagery, spring 2023, 15 cm, levels 20, rows 387838-387844, columns 317208-317214. Overhead photo: round white roof with thin rim, skylight and bell tower toward the west side, pale moat ring, narrow roofed passage running east-northeast to a straight wall beside a drive, tree groves north and south. MassGIS states that no restrictions apply. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://capitalprojects.mit.edu/projects/mit-chapel-building-w15",
+      "terms": "reference-only",
+      "use": "Address, 1955 date, 2015 renewal, rebuilt moat and skylight, glass walls in painted steel frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/MIT_Chapel",
+      "terms": "reference-only",
+      "use": "Windowless brick cylinder on low arches, shallow concrete moat, stated 50 ft diameter and 30 ft height, plane tree groves and Saarinen wall to the east. Spire by Theodore Roszak, 1956."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sgh.com/project/massachusetts-institute-of-technology-the-chapel-building-w15/",
+      "terms": "reference-only",
+      "use": "Bell tower described as a Roszak sculpture. Skylight and moat repairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:MIT_Chapel",
+      "terms": "reference-only",
+      "use": "Photos viewed for the order and proportions of the arches, tan infill, brick color, narthex glazing, oak doors and ramps. No images incorporated."
+    }
+  ]
+}

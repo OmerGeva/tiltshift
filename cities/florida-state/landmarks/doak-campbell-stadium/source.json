@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "florida-state/doak-campbell-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry of the brick stadium and its attached University Center ranges. Plan corners, orientation, bowl slope, roof levels, towers, canopy peaks and both video boards were measured in the 2020 USGS lidar. The west seating was rebuilt for 2025, after that survey. December 2025 overhead photography shows the same outer shell, towers, suites and canopies, so the surveyed envelope is kept. The west field club terrace, its 3 m rise, dark chairback areas and any small change to the west rake are estimates. Window counts and sizes, arches, tile skirts, frontispiece details, club glazing, interior floor levels, light heads, aisles and portals are simplified by eye, not surveyed. End zones, boards and gables are blank. The seal, clock, lettering and the separate Unconquered sculpture are omitted. The full mesh exceeds the 17,000 byte guideline and the overview exceeds 4,000 triangles because one object holds the full bowl and six attached building ranges over a 280 by 317 m site, and the overview keeps every tower, canopy cone, light bank and lit room.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_HurricaneMichael_4_2020 EPT, all nodes to depth 10 crossing local x -890..-530, y -600..-260 m (1,534,298 returns), and tiles/florida-state/survey.npz height and ground",
+      "use": "Centre at local x -711.77, y -427.80 m, long axis 44.73 degrees counterclockwise from north. Playing surface 19.2 m elevation. Heights above it: seat rims 21-23.3, outer decks 26.2, west suites 39.5, east suites 35.3, west towers 43.5 with coping 47 and tips 48.6, east towers 40.6, 43.1 and 45.1, west gable 42.8, canopy peaks 37.5, south board 48.6-49.4, north board 43.6-44.9, south headhouse 32, wings 22.8 m. Footprint about 278 m across and 317 m along the field axis.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_HurricaneMichael_4_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Imagery_2026_Color_Leon_County_FL/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Provider Tallahassee-Leon County GIS, captured by EagleView 19 December 2025. Checked the current shell, four towers, suite roofs, eight canopy cones, the rebuilt west seating with a pale field terrace, dark midfield chairbacks, silver benches and unpainted end zones. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo before the renovation. USGS NAIP mosaic, exact date of the displayed frame not established. Compared roof layout, tile roofs, vomitory pattern, garnet end zones and connections to neighbouring ranges."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pdc.fsu.edu/node/91",
+      "terms": "reference-only",
+      "use": "The west stands were rebuilt and the south stands remodeled. Construction began in November 2023."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/article/an-improved-gameday-experience-awaits-seminoles-fans-as-2025-26-season-begins",
+      "terms": "reference-only",
+      "use": "A field-level west club with operable glass walls, loge boxes, Founders Suites and mesh chairbacks opened for 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Doak_Campbell_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address, brick exterior, end zone boards and current capacity."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Doak_Campbell_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "West elevation. Three central gables, faceted corner towers, tiled skirts, concourse arches and roof lights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Doak_Campbell416.jpg",
+      "terms": "reference-only",
+      "use": "East elevation. Glazed central bay, two rose gables, window rhythm and tower pinnacles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Unconquered_Statue_and_south_entrance_of_Doak_Campbell_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "South elevation. Glazed stair towers, pale lower window bays and square pavilions. The sculpture is not modeled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Champions_Club_renovations_at_Doak_Campbell_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "South club tiers, canopy cones, forward light masts and the braced board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Renovated_North_End_zone_of_Doak_Campbell_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "North board bracing, garnet suite bands, corner ramps and brick field wall."
+    }
+  ]
+}

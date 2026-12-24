@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/austin-playhouse-west-campus",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Education building of University Baptist Church, home of Austin Playhouse West Campus. Outline, axis, roof tiers and grade are measured. Window sizes and spacing, facade levels, porch depth, awnings, planter, cornices and rooftop units are estimates by eye from one public view of the 22nd Street and alley sides. The San Antonio Street, court, cloister and rear wing openings were not visible and are illustrative, as are the occupied rooms at night. The Fogel mural and Umlauf relief are omitted, along with signs and letters. The small detached room in the court has its own survey record and is unchanged. Overhead check: 2015 and 2022 photographs were inspected. The sharper 2019 and 2021 StratMap services returned only a placeholder pattern here.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 714509 (3/0_3/55)",
+      "use": "Site, building outline, axis and recorded maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 49666 · 405 W 22ND ST; OBJECTID 61851 · 2113 SAN ANTONIO ST",
+      "use": "Both address points on the surveyed outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7426116, 30.2848",
+      "use": "Roof tiers near 9.0, 9.2, 10.0, 10.2, 11.2 and 12.1 m, low rear wing near 3 m, cloister ridge above 4 m and fall of the ground toward the alley. Returns moved about 1.4 m north to agree with the municipal outline.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP 2022 via Texas Geographic Information Office. White north roof, tiled lobby and cloister, grey rear wing, court tree and separation from the church across the alley."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/TOP/TOP15_NCCIR_50cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Orthoimagery Program 2015. Step between the west and auditorium roofs, tiled strip at the south end and small rooftop units on the rear wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ctxlivetheatre.com/news/20220613-austin-playhouse-moves-to-interim-locatio/",
+      "terms": "reference-only",
+      "use": "Building identity, third floor auditorium, exterior view with orange brick, dark stone panel, twelve arched windows, awnings, white corner porch and planter."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinplayhouse.com/accessibility",
+      "terms": "reference-only",
+      "use": "Current address, 1949 construction, three floors and accessible entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinplayhouse.com/event-list",
+      "terms": "reference-only",
+      "use": "Venue name and address on the operator page for its 2026-2027 season, confirming the building remains in use."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "tropicana/tropicana-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Tropicana Field, the domed ballpark, shown reopened with its replacement white membrane. The 2018 lidar shapes that identify it are a 212 m roof ring leaning 6.3 degrees, 24 radial pleats, four helical ramps and a round glazed entrance. Measured from lidar: roof plan, tilt, pleat phase and heights, crown at 77.43 m NAVD88 (65.7 m above terrain at the roof center), ring width, concourse roof outlines and levels, penthouse, canopies, ramp radii, pitch and landings, and the sloping rotunda roof. Estimated by eye from photos: ring beam depth, wall setback, column diameter, bow-shaped openings, facade bands, window positions, dishes, parapets, sails, planting, colors and lighting. The survey predates Hurricane Milton, so the replacement roof is assumed to repeat the surveyed shape. No permitted post-repair elevation survey or overhead photo was found. The dome is fixed and opaque, so the field, seating tiers and catwalks are not visible and are not modeled. The overhead check used a January 2023 USDA NAIP photo. No names, logos, signs, tile mosaic or banner artwork are drawn. The file is about 1.6 KB over the usual 17,000 compressed bytes because the 24 pleats, tilted ring and four open helical ramps share few repeated coordinates. The detached blue shelter east of the creek and the parking lots are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_Pinellas_2018 EPT, class 6 returns, and tiles/tropicana/survey.npz. Local bounds x -170 to 126 m, y -122 to 150 m",
+      "use": "Placement, plan, heights and terrain datum. Ring center x -26.76, y 13.37 m, corner radius 106.9 m, ring 38.0 to 61.3 m NAVD88, crown 77.43 m. Ramps 14.0 m outer and 7.0 m inner radius, landings 27.1 m, 4.34 m per turn. Rotunda center x 92.31, y 58.37 m, radius 10.76 m, roof 23.9 to 34.5 m. Concourse roofs 15.0, 18.95, 23.2 and 31.8 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_Pinellas_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP via USGS The National Map, item m_2708211_se_17_030_20230111, captured 2023-01-11. Checked 24 radial pleats, small crown cap, light gutter ring, white concourse roofs, blue skylights on the west, four open spiral ramps, green glazed rotunda roof on the east-northeast and blue shelter beside the west ramp. No pixels measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tropicana_field_from_air.JPG",
+      "use": "2009 oblique view from the southeast. Checked columns at the ring corners, dishes above them, ramp planting, bow-shaped opening above the south concourse and entrance position.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TropGround.jpg",
+      "use": "Checked beige wall bays, exposed columns, deep ring beam, wide bow-shaped opening and white parapet below it.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tropicana_Field,_St._Petersburg_-_panoramio.jpg",
+      "use": "Checked white upper wall, navy bays, light blue pilasters and ribbon windows on the concourse block.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tropicana_Field_the_day_after_Hurricane_Milton.jpg",
+      "use": "October 2024 view. Checked that the ring, walls, columns and crown drum remained after the membrane was damaged.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TropicanaFieldEntrance.JPG",
+      "use": "Checked round concrete entrance, high slot windows, banner zone and white tensile sails. Lettering and artwork omitted.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wusf.org/sports/2025-11-22/trops-top-is-back-24th-and-final-replacement-roof-panel-is-in-place",
+      "use": "Current status. 24 white replacement panels, last one installed November 2025.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Tropicana_Field",
+      "use": "Identity, slanted fixed dome, main rotunda on the east end and April 2026 reopening.",
+      "terms": "reference-only"
+    }
+  ]
+}

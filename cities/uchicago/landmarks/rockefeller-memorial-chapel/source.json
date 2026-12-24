@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "uchicago/rockefeller-memorial-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Rockefeller Memorial Chapel, 5850 S. Woodlawn Ave. MEASURED from the USGS 3DEP 2017 Cook County lidar, metres above a 181.0 m local grade: 1.09 degree axis; nave between wall faces at 8.9 m either side of the ridge and from 38.3 m south to 38.4 m north of the origin; ridge 29.8, eaves about 25.2, parapets 25.4 to 26.4; south gable 31.0; south turret tips 32.5; side buttress lines at y -36.5, -32.5, -20, -8 and 28.5; west transept to x -15.4 with a 25.5 roof; aisle roofs 5.8 to 8.2; north-east wing ridge 16.9; carriage porch about 5; tower base x 7.2 to 19.7, y 3.1 to 17.4, ledge 27 to 28.4, shaft about 10.6 square, buttress setbacks near 33, 40, 44 and 51, corner turrets 60.4 and metal pyramid 61.6. ESTIMATED by eye from reference photos: every opening width, sill and arch height, louvres, mullions and tracery, doors, buttress widths and gablets, moulding depths, colours and which windows are lit. The west and north elevations are the least certain: their windows are simplified from the documented south and east sides. Carved figures, shields and lettering are left out and shown as blank niches. Seasonal ivy, hedges and trees are not modelled. The survey pack has no generated building here, so replace is empty. The published 207 ft tower height is about 63 m and another source gives 200.7 ft (61.2 m); the lidar value is used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IL_4County_Cook_2017_LAS_2019 (ept.json); tiles/uchicago/survey.npz and EPT returns, local bounds x 222..284 m, y -212..-114 m from -87.6,41.79",
+      "use": "Position, 1.09 degree axis, plan extents, buttress lines, roof and tower heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map orthoimagery (public domain), USDA NAIP tile m_4108712_sw_16_060_20190802, captured 2019-08-02 at 0.6 m, exported around 41.78853,-87.59705. Checked by eye: grey slate ridge along the nave, small cross ridge to the tower, low grey west transept roof, canted north end, pale tower with a darker pyramid apex, slate north-east wing in shadow. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rockefeller.uchicago.edu/the-spaces/rockefeller-architecture/",
+      "terms": "reference-only",
+      "use": "Identity, limestone construction, entrances, published length 265 ft, width 102 ft and tower height 207 ft as a sanity check"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Rockefeller_Chapel",
+      "terms": "reference-only",
+      "use": "Identity, 1925 to 1928 construction, Bertram Goodhue as architect, current use and 200.7 ft tower height"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Chapel_UofChicago.jpg",
+      "terms": "reference-only",
+      "use": "South-east view: bay rhythm, buttress steps, porch, tower stages"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GoodhueRockefellerChapel.jpg",
+      "terms": "reference-only",
+      "use": "South front: four-light window, paired doors, gable and turrets"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Chapel_by_Matthew_Bisanz.jpg",
+      "terms": "reference-only",
+      "use": "South front and tower proportions, stone colour"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rockefeller_Chapel_fa%C3%A7ade,_University_of_Chicago,_Illinois,_US_(PPL1-Corrected)_julesvernex2.jpg",
+      "terms": "reference-only",
+      "use": "East tower face: tall arch, louvred pairs, ledge and north-east wing slate"
+    }
+  ]
+}

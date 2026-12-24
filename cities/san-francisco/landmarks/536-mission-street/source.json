@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/536-mission-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "536 Mission Street, the Golden Gate University campus: a 1979 stepped concrete and brick wing, a glazed link behind a sunken court and an altered 1920s loft at Ecker Street. Standing when checked; a replacement tower is proposed. Measured: footprint from DataSF; roof outlines, parapets at 25.9 m and 22.0 m, roof plant, sloped shaft tops, terrace openings, canopy slope and court depth from USGS laser returns, rounded. Counted from photographs: seven and five floors, three loft bays on Mission Street, materials and curved brick corner. Estimated: floor heights, projections of individual floors, 12 Ecker bays, west and alley facades, stair, plant finishes, colors and lit rooms. The federal NAIP mosaic was inspected as the overhead photo; the service gives no capture date for this spot and the southwest wing is partly in shadow. Sign lettering, banners and murals are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 784, sf16_bldgid 201006.0000785, parcel 3708098. Pack san-francisco/3/2_2/47",
+      "use": "Location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 62 m half-width square around -122.3989141, 37.7892735",
+      "use": "Roof and parapet heights, roof plant, shafts, canopy and court level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo. USGS/USDA NAIP orthoimagery, 0.6 m class, public domain; capture date not exposed. Checked by eye: pale L-shaped loft roof with ducts, bright sloped screen beside two round cooling towers, dark open court on Mission Street, light round shaft at the alley, shaded flat wing roof and the separate tower across Ecker Street. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2026/02/brutalist-building-at-536-mission-street-deemed-eligible-for-historic-designation-san-francisco.html",
+      "use": "Building identity, 1979 and 1923 dates, seven and five floors, floors stepping outward at front and rear, concrete, brick and dark glazing, round shafts, sunken court, bridge, curved stair and glass canopy. Photographs viewed for facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfstandard.com/2026/10/01/golden-gate-university-contemporary-jewish-museum/",
+      "use": "Sale of the campus in 2026 and the later tower proposal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address check: 536 Mission Street on parcel 3708098, matching the footprint record."
+    }
+  ]
+}

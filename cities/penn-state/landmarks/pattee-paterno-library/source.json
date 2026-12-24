@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "penn-state/pattee-paterno-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Joined Pattee and Paterno Libraries as one complex. Plan edges, axis and every main roof level come from the 2019 USGS lidar, good to roughly 0.5 m in plan. Original geometry. Window counts on the mall front, east entrance and West Pattee front follow photos by eye; their sizes and sills are estimates. No usable photo was found for the north stacks wall, the west wall, Paterno's east wall or its southwest corner frames, so the bay counts and glazing there are estimates that continue the documented patterns. Pier spacing is divided evenly inside the porch opening measured by lidar. The 2019 survey also shows a colonnade beside Curtin Road (top 373.8). It is left out because the university announced its removal for 2023 and its proposed plaza drawing has none; the undated overhead photo still appears to show it, and no later photo confirming removal was found. The lower garden added at West Pattee in 2019, bus shelters, the stairwell beside the east entrance, the Stacks sculpture, carved reliefs, names and seals are omitted. The pack's terrain is a 32 m grid, so ground beside the walls can differ from the survey by about 1 m. The site has no generated building, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_Northcentral_B4_2019 · tiles/penn-state/survey.npz and EPT returns inside local bounds x -530..-320, y -330..-110 m",
+      "use": "Survey PA_Northcentral_B4_2019, NAVD88 metres. Local pack bounds x -500..-335, y -300..-115 (survey.npz rows 362-454, columns 262-344). The 2 m grid located the complex. 256,000 EPT returns (about 4 per square metre) within x -530..-320, y -330..-110 set the edges. Axes 44.75 degrees counterclockwise from east, about local anchor (-415, -205). In building axes u,v from that anchor: West Pattee u -111.7..-66.6, v -27.8..13.3, roof 379.98, plant 383.85. Stacks u -66.3..2.3, v to 13.3, roof 380.02. 1940 wings eave 380.35, ridge 381.3. Portico u -48.5..-16.3, v to -39.3, top 380.3, open porch u -39.4..-25.4 with floor 368.67. Attic u -42.5..-22.3, v -34..-18.6, eave 388.68, peak 389.95. Link u 2.4..27.6, v -30.2..-0.9, roof 373.85. Paterno u 27.6..77.8, v -37.2..27.2, roof 387.25, east wing to u 101.2 at 383.55, roof heads 390.52, 391.12 and 392.55 (highest). Terrace 367.2, lawn edge 365.7. Tree heights beside the south wall.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_Northcentral_B4_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS/USDA NAIP, export of longitude -77.86764..-77.86361, latitude 40.79694..40.79982. Capture date not returned by the service. Checked green copper hips over the 1940 front, three pyramid skylights, brown and grey roof fields, pale roof joints, copper-clad plant, the southwest corner frames and the separate neighbors to the south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pattee_library_main_entrance.JPG",
+      "terms": "reference-only",
+      "use": "Mall front: four square piers, five attic windows, three bays over doors, window and relief panel in each solid end, stone cornices, steps. Carved reliefs and lettering omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Penn_State_University_Paterno_Library_2.jpg",
+      "terms": "reference-only",
+      "use": "Mall front in July 2017: three tall windows in each flanking wing, hedges and steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Penn_State_University_Paterno_Library_1.jpg",
+      "terms": "reference-only",
+      "use": "Paterno brickwork and the narrow window panes stepped round a vertical recess."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:East_Entrance_Penn_State_Library_University_Park_Campus.jpg",
+      "terms": "reference-only",
+      "use": "East entrance: three double doors between stone piers, glazed bay above, window groups by floor. Sculpture omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://onwardstate.com/2019/08/22/photo-story-library-renovations-unveiled-before-fall-semester/",
+      "terms": "reference-only",
+      "use": "West Pattee south side: glazed ground floor, stone belt, slot windows and upper window band."
+    },
+    {
+      "kind": "reference",
+      "url": "https://onwardstate.com/2019/10/15/onward-debates-which-side-of-the-library-is-the-front/",
+      "terms": "reference-only",
+      "use": "Gridded glass wall on the Curtin Road side of Paterno."
+    },
+    {
+      "kind": "reference",
+      "url": "https://onwardstate.com/2024/03/22/photo-story-pattee-paterno-libraries-after-dark/",
+      "terms": "reference-only",
+      "use": "Night view of the mall front in March 2024: lit porch, scattered occupied windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.psu.edu/news/university-libraries/story/paterno-library-entrance-summer-closure-improve-plaza",
+      "terms": "reference-only",
+      "use": "2023 east plaza project and the proposed layout, drawn without the street colonnade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.psu.edu/news/office-physical-plant/story/summer-construction-plans-set-university-park",
+      "terms": "reference-only",
+      "use": "Planned removal of the overhead colonnade in 2023."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Pennsylvania_State_University_Libraries",
+      "terms": "reference-only",
+      "use": "Identity and phases: 1940, 1953 stacks, 1966 West Pattee, 1973 East Pattee, 2000 Paterno."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.psu.edu/news/university-libraries/story/university-libraries-summer-2026-hours-begin-sunday-may-10",
+      "terms": "reference-only",
+      "use": "Current use: the libraries published summer 2026 opening hours."
+    }
+  ]
+}

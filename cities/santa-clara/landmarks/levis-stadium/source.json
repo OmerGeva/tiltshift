@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "santa-clara/levis-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the open-air football stadium at 4900 Marie P DeBartolo Way. Measured from the 2020 USGS survey, in metres above the playing surface (3.95 m elevation) and in a frame rotated 28.5 degrees counterclockwise: local centre E 18.78 N 19.68; lower deck 2.4 to 10.4, second deck 14.75 to 22.5, small upper rows 28.8 to 32.4, east upper deck 35.3 to 50.4, light gantry to about 58.6; west tower 168 m long, roof terrace 44, solar trellis 51.4; both video boards about 60 m wide and topping out near 54; entry decks 11.05 above two 7 m public stairs; south ramp levels about 7.05 apart. Structure behind and below the top surfaces is partly occluded in the survey. Column and brace spacing, facade bay divisions, louvers, lamps, railings, seat rows, aisles, speaker housing, escalator flights, planting beds and field markings are designed or estimated from reference facts. The survey predates the 2024-2026 renovation: replacement board dimensions and any new rooftop suite volume are unmeasured and not separately modeled. Creek bridges, parking canopies and neighboring facilities are omitted. The playing surface is drawn 1 m above measured grade to clear the map's coarser terrain. A straight-down render was compared by eye with the 2022 overhead photo: tower, terrace, stairs, tiers, open corners, boards and ramp agree; equipment, banners and temporary event fittings are left out. All boards and facades are blank, with no names, logos or artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SantaClaraCounty_2020 survey.npz rows 415-625, cols 443-601 (local E -138..178, N -194..226 m), plus 50 EPT nodes to depth 10 in E -130..170, N -215..170 m",
+      "use": "Placement, 28.5 degree axis, footprints, tier breaks, roof heights, stairs and ramp levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SantaClaraCounty_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through USGS, item m_3712133_sw_10_060_20220519, captured 2022-05-19 per the catalog. Opened at the site: tower and solar roof on the west, planted terrace, open north-west and south-west entry stairs, continuous east upper deck, boards at both ends, separate south ramp and red seating. No measurement or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Levi%27s_Stadium",
+      "terms": "reference-only",
+      "use": "Address, open-air football venue, natural grass, green roof, solar panels, 2026 events and current name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_Stadium_2026_FIFA_World_Cup_Australia_v._Paraguay.jpg",
+      "terms": "reference-only",
+      "use": "2026 interior: three stacked east decks, fascia ribbon displays, continuous light gantry and end video board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_Stadium_from_parking_lot.jpg",
+      "terms": "reference-only",
+      "use": "West elevation rhythm of white portal, louver panels, open stairs and central glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_Stadium_1_2023-11-14.jpg",
+      "terms": "reference-only",
+      "use": "West elevation at dusk: lit stair landings, central glass, dark board backs and raked end masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Side_Levi_Stadium_Santa_Clara_Ca._-_panoramio.jpg",
+      "terms": "reference-only",
+      "use": "South ramp, exposed white structure, raking columns and rear of the video board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Tomas_Aquino_Creek_and_Levi%27s_Stadium.JPG",
+      "terms": "reference-only",
+      "use": "West facade ribs, propped terrace edge, louvers and trellis."
+    }
+  ]
+}

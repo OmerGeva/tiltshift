@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/liu-humanities",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Humanities Building (building 4) at LIU Brooklyn, 1 University Plaza. Measured: plan outline, bearing and the 41.32 m roof height from the city footprint. The city CityGML files were searched by DOITT ID, BIN and location and contain no solid for this building, so all heights above the roof are estimates: skylight ridges 44.9 m, stair towers 43.3 m, entrance bay 45.2 m, north shafts 45.4 m and plant screen 47.3 m. The nine storeys follow the bands visible on the stair towers. Window bay counts, ribbon heights, colours, occupied rooms and rooftop equipment are illustrative. The north and east faces had no clear photograph and repeat the west and south treatment. The skybridge runs between surveyed corners of this building and the neighboring building. Its width, 8.6 m underside and height are estimates. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 334446, BIN 3350165",
+      "use": "Position, bearing, plan outline, surveyed roof height 41.32 m and replacement location.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 400234, BIN 3058407; DOITT 783098, BIN 3338885; DOITT 982221, BIN 3338889",
+      "use": "Neighboring outlines, used to set the skybridge landing and keep clear of the student building.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020850001",
+      "use": "Campus ownership and lot address check (75 DeKalb Avenue, Long Island University).",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthoimagery, overhead check only. Four parallel sawtooth roofs with ridges on their north sides, flat strips along both long sides, a projecting south bay between two stair towers, two north shafts beside a chamfered plant enclosure, and a pale-roofed bridge leaving the southeast corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://liu.edu/content/files/LIU-Brooklyn-Campus-Map.pdf",
+      "terms": "reference-only",
+      "use": "Building identity and number, regular pale bands on the stair towers, ribbon windows in the south bay, dark window walls on the west and the bridge connection. Illustration consulted for facts and not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyctourism.com/places/kumble-theater-for-the-performing-arts",
+      "terms": "reference-only",
+      "use": "Entrance photograph by Marley White: dark brown brick, recessed double-height glass entry under a projecting bay, pale bands, name of the hall and the glazed steel bridge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mitchellgiurgola.com/portfolio/projects/kumble-theater-long-island-university",
+      "terms": "reference-only",
+      "use": "Building name, theater and phased renovation of the Schwartz Building for the Humanities."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "boston/singer-building-temple-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the six-storey Singer Building at 53-55 Temple Place (Little & Russell, 1926). Measured from the Boston 3D Smart Model: a 6.56 m front, 6.27 m rear, 24.5 m depth, roof at 25.0 m, front top at 26.0 m projecting 0.9 m, and an L-shaped stair house to 28.6 m. The survey joins the whole block under one Model_ID, so only the faces matching the 55 Temple Place parcel are used. The masks remove two generated volumes, the main block and stair house. Estimated by eye: storey heights, window sizes, mouldings, balcony, shopfront, rear openings and escapes, quoin return, copings, terrace surfaces, rails and roof units. Colours, lit rooms and shop lighting are illustrative. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/40977752-c703-43a6-94f3-262a367742df",
+      "terms": "reference-only",
+      "use": "Temple Place Historic District nomination: name, address, 1926 date, architects, six storeys, three bays, balcony, festoon panels, pulvinated frieze, balustrade and storefront features."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/ee38a653-bd4b-4e2d-88c4-74d40c307d91",
+      "terms": "reference-only",
+      "use": "Blake and Amory Building nomination, 2012 photographs 5 and 10: neighbouring front, balcony bows, stone corner return, buff side wall and red-brick rear with escape balconies."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MBTA_route_SL5_bus_on_Temple_Place,_September_2024.jpg",
+      "terms": "reference-only",
+      "use": "Recent facade material, dark sashes, moulded surrounds and festoon panels. No image incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0304809000: current address 55 Temple Place, six floors, residential and commercial condominium, flat roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels_current/MapServer",
+      "terms": "reference-only",
+      "use": "Parcel 0304809000 compared with the survey faces to confirm which part of the block is this building. No parcel coordinates used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead orthophoto, captured between 18 March and 23 April 2025. Shows a tan front terrace, light copings, a grey-roofed L-shaped stair house on the west side, a second terrace at the rear and direct contact with both neighbours. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cdn.repliers.io/mlspin/IMG-73519098_19.jpg",
+      "terms": "reference-only",
+      "use": "Unit 4 listing photograph: a rear door and three dark sash windows on an upper floor."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-ASL9G-43D3Y-T4EM8, 25.0 m, 26.0 m and 28.6 m roof faces around -71.0617672, 42.354847",
+      "use": "Plan, main roof level, projecting front, stair house and replacement masks for 55 Temple Place only.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    }
+  ]
+}

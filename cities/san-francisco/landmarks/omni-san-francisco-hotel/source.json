@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/omni-san-francisco-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Omni San Francisco Hotel, 500 California Street, the former Financial Center Building of 1926. The plan simplifies the DataSF footprint to right angles. Measured from USGS lidar (NAVD88): roof 68.5 m, stone ledge 69.0 m, parapet 69.7 m, penthouse 72.6 m, cooling plant 75 m, rear annexe 19.8 m, sidewalks 8.3 m at the west end of California Street to 5.7 m on Montgomery Street. The bay count, window grouping, arcade, portal and materials were checked by eye in photos. Estimated: every storey level between the sidewalk and roof, window and arch sizes, mouldings, colours, court and party wall windows, minor roof plant and lighting. Ornament is reduced to plain discs and blocks. Flags, planters, sign lettering and logos are left out. The USGS NAIP overhead image was used only to compare roof layout. It is coarse, so small roof equipment follows lidar.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001979, block/lot SF0240003, filtered row 1978. Pack san-francisco/3/2_3/142",
+      "use": "Outline, orientation, placement, ground and height statistics, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 34 m of -122.4031246, 37.7930907",
+      "use": "Roof, ledge, parapet, penthouse, plant, rear annexe and street elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40395,37.79245,-122.4023,37.79375&bboxSR=4326&imageSR=26910&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo. Provider USGS The National Map, NAIP Plus, capture date not returned by the service. Shows an L-shaped roof with a pale ledge on both street sides, a lighter penthouse on the east wing, a square equipment well near the southeast corner, plant at the north end and a low roof in the northwest court."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0240003",
+      "use": "City parcel record. Confirms block 0240 lot 003 is 500 California Street and that the northwest court belongs to the lot."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0240003&closed_roll_year=2025",
+      "use": "2025 assessor roll. Hotel, built 1926, 17 storeys, 362 units. Confirms the building is current."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Omni_San_Francisco_Hotel",
+      "use": "Name, corner site, 1926 to 1927 construction, stone lower floors, red brick above, arcaded top storey, 2002 restoration and rear addition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Omni_San_Francisco_Hotel.jpg",
+      "use": "2019 California Street view. Bay and floor counts, paired windows, arcade, blind west wall, corbelled cornice and colours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.historichotels.org/us/hotels-resorts/omni-san-francisco",
+      "use": "Exterior photos of both street fronts. Ten bays on Montgomery Street, one wide arch near its north end, entrance canopy and stepped plinth."
+    }
+  ]
+}

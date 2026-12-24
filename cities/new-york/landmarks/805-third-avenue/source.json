@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "new-york/805-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 805 Third Avenue, two city footprints on one lot. Outline and roof tiers rounded from NYC Open Data. The footprint file repeats the tower height on the rear annex, so its 11.7, 8.2 and 5.7 m roofs come from USGS lidar, confirmed low in the 2024 overhead photo. Tower steps at 106.1 and 114.4 m, penthouse 117.7 m. Estimated: 14.6 m soffit, 25 shaft floors below the step at 3.66 m, pane count, shopfront slopes, 50th Street base, rear facades, glazing bars, small roof equipment, colors and lit rooms. Lettering omitted. Upstream data keep their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1038243, DOITT 230188 and BIN 1088785, DOITT 1117889",
+      "use": "Plan of tower and rear annex, orientation, placement and replacement limits. The 382 ft field repeated on the annex was rejected.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013230047, 805 3 AVENUE",
+      "use": "Address, both buildings on one lot, 1980 and 29 reported floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 230188 via new-york/3/3_3/100",
+      "use": "Tower outline, stepped roof tiers from 106.1 to 117.7 m, cooling yard and low 50th Street roofs.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "Source 1212000975 and 1212000976, BIN 1038243, and unnumbered units",
+      "use": "Cooling tower and small roof unit positions.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to depth 9 within 75 m of -73.9705135, 40.7551248",
+      "use": "Heights of the annex, 11.6 m falling to 8.2 m then 5.7 m, atrium eaves at 5.4 m, roof decks and cooling equipment. Site grade 11.6 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 overhead photo, viewed at zoom 20. Checked the lower avenue-side roof, two penthouses, twin rows of six fans, window-washing rig, dark roof slots, rear glass grid, brown low roof and glass pyramid. Day of capture not stated. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "use": "NYC OTI 2018 overhead photo. Checked that the roof layout is unchanged and the lower deck was previously dark."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.noahre.com/805-3rd-avenue-office-space-lease",
+      "use": "Street photos and text. Silver glass grid, seven round steel columns, tubular corners, recessed dark story, splayed shopfronts, white lattice canopy and 1982 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apops.mas.org/pops/m060051/",
+      "use": "Public space record. Current name, Third Avenue and 50th Street entrances, glass atrium wall and ceiling, white lattice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.metro-manhattan.com/buildings/805-third-avenue-the-crystal-pavilion",
+      "use": "Text only. Emery Roth & Sons, 1982, 31 marketed stories, corner location."
+    }
+  ]
+}

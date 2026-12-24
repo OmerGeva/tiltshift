@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "id": "milwaukee-arena/fiserv-forum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Fiserv Forum, 1111 Vel R. Phillips Avenue, open since 2018 and in use. The April 2020 lidar postdates completion and shows the finished arena, with the cleared Bradley Center block empty to the south. Measured from lidar, in metres east and north of the pack origin and above 181.1 m street elevation: main roof corners near (-109.2,-61.0), (45.6,-63.6), (69.0,46.4), (-107.4,62.7), curved north edge reaching y 68.4, crown 37.9 to 38.2, north skin 23.5 at its outer edge, south eave 29.7 with six gaps about 24.4 apart, west range roofs at 6.4, 9.2, 12.1 and 13.9, east canopies about 4.5 and six rooftop housings. The inward lean of the lower north wall and the wall planes under the eaves rest on sparse returns, so allow 1 to 2 m. Estimated by eye: brace feet and thickness, facade bay spacing, terrace frame outline, louvres, doors, panel joints, the south glazing limits, hood thickness, roof rails and all colours. The roof is closed, so the court, seating tiers and scoreboard cannot be seen and are not modelled. The skywalk across the street to the parking structure, plaza planting, isolated antenna returns, raised roof lettering, signs, logos and advertising are left out. Against 32,669 sampled roof returns the arch has a median error of 0.04 m, with 90 percent between -0.27 and 0.16 m. The survey cannot show changes after April 2020. No buildings are generated in this pack, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "noaa-lidar",
+      "record": "NOAA 9842, 2020 SEWRPC Milwaukee County. survey.npz height rows 474-549, columns 442-549, and EPT points in local bounds x -150 to 85, y -72 to 100 m",
+      "use": "Position, roof outline and section, eave gaps, annex levels, canopies, ledges and rooftop housings. Credit: Ayres Associates, Southeastern Wisconsin Regional Planning Commission (SEWRPC), distributed by NOAA Office for Coastal Management.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/9842/ept.json",
+      "terms": "NOAA-9842",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/70056",
+      "credit": "Ayres Associates, Southeastern Wisconsin Regional Planning Commission (SEWRPC), distributed by NOAA Office for Coastal Management."
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 TIGER/Line roads, county 55079, shown in the site pack",
+      "use": "Check of street orientation and block position only. No model dimension comes from it.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-87.9196,43.0432,-87.9146,43.0468&bboxSR=4326&imageSR=3857&size=1000,986&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USGS NAIP Plus service, public domain. The mosaic's capture date was not confirmed. Shows the finished arena, white membrane roof with fine east-west lines, curved north edge, slanted east edge, lower west range with an open equipment yard, skywalk at the northwest and an empty block to the south. Compared by eye, no pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Fiserv_Forum",
+      "terms": "reference-only",
+      "use": "Name, address, 2018 opening, current tenants and seating capacity."
+    },
+    {
+      "kind": "reference",
+      "url": "https://emke.uwm.edu/?p=4097",
+      "terms": "reference-only",
+      "use": "Arena stands directly north of the former Bradley Center site. Weathered zinc bends over the north side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/project/fiserv-forum",
+      "terms": "reference-only",
+      "use": "Zinc clad wave-like roof, cream brick, six-storey atrium. Exterior photo checked for east facade glass, angular terrace frame and hood."
+    },
+    {
+      "kind": "reference",
+      "url": "https://walterpmoore.com/node/7591",
+      "terms": "reference-only",
+      "use": "Roof curves in two directions and turns into the north facade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Doors_Open_Milwaukee_2022_31_(Fiserv_Forum).jpg",
+      "terms": "reference-only",
+      "use": "Southeast oblique view: paired braces, metal and glass bays, stepped eave, terrace frame."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Doors_Open_Milwaukee_2023_08_(view_of_Fiserv_Forum_from_Milwaukee_City_Hall).jpg",
+      "terms": "reference-only",
+      "use": "Elevated oblique view: roofline, white roof, order of south bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FiservForum.jpg",
+      "terms": "reference-only",
+      "use": "Northwest view: leaning north skin, glazed cuts, west cladding, corner entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wisconsin_Entertainment_and_Sports_Center_-_Southwest_view.jpg",
+      "terms": "reference-only",
+      "use": "Southwest view: brick service base, west wall and brace arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Fiserv_Forum_IMG_0230.jpg",
+      "terms": "reference-only",
+      "use": "North wall: three-light glazed cut, staggered zinc planks and brick base below."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/26-west-23rd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Six-story converted dwelling of 1853 with a 1919-20 white terra-cotta front by Harry Hurwitz. Measured: footprint, rotation and centre from the city survey, and roof deck, bulkhead, vent and flue heights and approximate positions from USGS returns. Flue height rests on a single return. Estimated by eye: floor and sill levels, pane widths, battlement steps, shopfront divisions, shield size, colors, low roof curbs and skylight. The rear windows, side brick and lit rooms are illustrative. Store signs and the shield monogram are omitted. Overhead check: New York State orthophotos of spring 2024 and 2022 were opened and compared by eye. The state publishes them for public viewing without a stated reuse license, so they are reference-only and were neither traced nor measured. Tall neighbors shade the rear half of the roof, so equipment there follows the lidar. NYC map tiles returned a moved-service notice.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015574, DOITT 104202",
+      "use": "Footprint, centre, rotation, survey replacement. Roof height 78.94 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008240053, 26 WEST 23 STREET, release 26v3",
+      "use": "Address, six floors, 27 by 99 foot dimensions, 1853 year and 1988 alteration.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT NY_NewYorkCity, returns within the footprint of BIN 1015574 and adjoining ground, octree depth to 9",
+      "use": "Main roof 23.7 m above class 2 ground, parapet returns to 24.9 m, bulkhead position and 25.9-26.4 m top, rear vent and flue heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=986684.4,209429.1,986884.4,209629.1&bboxSR=2263&imageSR=2263&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2024. Pale front roof, brown bulkhead against the east side about a third of the way back, round flue at its rear, low curbs in shadow, lower roof to the east and much taller building to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer/export?bbox=986684.4,209429.1,986884.4,209629.1&bboxSR=2263&imageSR=2263&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2022. Same roof layout, no visible change by 2024."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report2_LPC_ladies_mile.pdf",
+      "use": "LPC Ladies' Mile designation report, page 915. Six stories, 1853 and 1919 dates, Hurwitz, terra-cotta cladding, two-story base, fixed and pivoting windows, crenellated Tudor Revival parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2019/04/the-merwin-hulbert-building-26-west.html",
+      "use": "History and street photos. Five upper window bands, six-pane rhythm, dark frames, double-height shop, shield, stepped parapet and blue posts checked by eye."
+    }
+  ]
+}

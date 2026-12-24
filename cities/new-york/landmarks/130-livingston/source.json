@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/130-livingston",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1989 office building also called Livingston Plaza. Measured from USGS laser returns: outer wall lines, two drum centres and radii, roof slabs at about 34.7, 38.3, 42.0 and 45.8 m, plant room at 50.4 to 52.1 m, tank and cooling plant positions. Heights are above the city's 45 ft ground elevation, and the 52.1 m main roof matches the city roof height. The city footprint sits about 1.2 m north of the laser wall lines, so the laser lines were used. Estimated: 8.1 m base, 3.8 m storeys, window widths and spacing, stripe count, column spacing, rounded lower corners at Smith/Schermerhorn and on Livingston, materials, small roof units, fan counts and night lighting. Units up to 53.3 m were measured on two small boxes and are lowered to 52.2 m so both detail levels share one roofline. The temporary sidewalk shed seen in 2024 and 2025 is omitted, and plaza planters are left to the map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 616505, BIN 3319419",
+      "use": "Identity, site, 1989 construction year, footprint cross-check, 45 ft ground elevation and 170.92 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 70 m of -73.9887397, 40.6903921",
+      "use": "Wall lines, drum centres and radii, four roof tiers, plant room, tank and cooling plant heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001630001",
+      "use": "Address (130 LIVINGSTON STREET), office class, 12 floors and 1989 year built.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead orthophoto, tiles 20/394328-394332/308778-308782. Observed two round corner towers, three pale terraces, central plant room, tan round tank at the west, two banks of cooling fans at the east, condenser rows behind the plaza parapets and a sidewalk shed. No measurement or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/architecture/building-of-the-128",
+      "terms": "reference-only",
+      "use": "Murphy/Jahn as architect, 1989, striped black and white brick and corner tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://apops.mas.org/pops/k020001/",
+      "terms": "reference-only",
+      "use": "Livingston Plaza name, surrounding public plaza, dark ground-floor columns and tall glazing. Sidewalk shed present in a 2025 photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(lNoUSbtyAsdX6uYPQDqejz)_(mapboy)_2024-04-04_15H02M32S165.jpg",
+      "terms": "reference-only",
+      "use": "Street view of the facade: dark round towers with ribbon windows, pale stripes and wide punched windows. Facts and materials only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(lNoUSbtyAsdX6uYPQDqejz)_(mapboy)_2024-04-04_15H02M33S667.jpg",
+      "terms": "reference-only",
+      "use": "Street view of the facade: dark round towers with ribbon windows, pale stripes and wide punched windows. Facts and materials only."
+    }
+  ]
+}

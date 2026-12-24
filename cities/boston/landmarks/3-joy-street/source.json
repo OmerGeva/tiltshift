@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/3-joy-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "3 Joy Street, the middle of five attached bow-fronted brick houses at 1-5 Joy Street. The plan comes from the city survey. The roof, dormers, chimneys, rear terraces and garden levels come from 2021 lidar, which postdates the 2017-19 conversion. The 2011 rear wing in the city survey was superseded. The ridge is 19.7 m and the tallest chimney 21.55 m above grade at the origin. The generated row around it is set about 3.9 m too high by its base elevation, so the adjoining roofs stand above this one on the map. Only this house is clipped from the row. Facade composition follows public photos by eye. Storey heights, window sizes, all rear windows, planting, colours and lit rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS_H_4 sheet, Model_ID BOS-OFA9F-38JON-FHN58",
+      "use": "Identify 3 Joy Street, its party-wall plan and bow. Replacement of generated building boston/3/0_0/76.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS_H_4 sheet, Model_ID BOS-ZBALY-YMTB1-2GV21, third house from the south only",
+      "use": "Plan of front, bow and rear wall, and the clip limits against the adjoining houses in boston/3/0_0/74.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 20 m of the site, octree depth 11",
+      "use": "Current eave, ridge, dormer, chimney, terrace, rail and garden elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "use": "MassGIS 2023 aerial imagery, spring 2023, 15 cm. Overhead check: middle of five houses, gabled slate roof, green copper over the bow, paired chimneys on both party walls, one large rear dormer, front dormers, rear garden and planted front yard. Nothing traced or measured from it.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lakehomes.com/massachusetts/frog-pond/3-joy-street-boston-ma-02108-lhrmls-00603233",
+      "use": "Listing photo of the numbered entrance: three ground-floor bow windows, curved iron balcony, belt course, bracketed brownstone doorway, black double doors, steps, garden fence and brick path. No shutters.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://buildingsofnewengland.com/tag/joy-street-boston/",
+      "use": "1 Joy Street in the same row: 1832, Cornelius Coolidge, four storeys, brick and brownstone, paired upper bow windows and brick cornice.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/approved-building-permits",
+      "use": "Address and the 2017-19 conversion of 3 Joy Street from a private club to three homes.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonmagazine.com/property/2022/02/10/joy-street-penthouse/",
+      "use": "Current residential use, former Appalachian Mountain Club ownership and private terrace.",
+      "terms": "reference-only"
+    }
+  ]
+}

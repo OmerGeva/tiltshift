@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/bcec-cooling-towers",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the paired cooling towers and connecting pipe platform in the convention center's equipment yard, on Boston parcel 0602769024 off the haul road. The survey gives each tower its own record. A catwalk at fan deck level joins them, so both are modeled as one installation. City assessing lists the parcel as Haul Rd, without a street number, owned by the Massachusetts Convention Center Authority. No published record naming these towers was found, so the name is descriptive and the use is read from the fan stacks in overhead photos. Measured: 7.3 m squares 19 m apart from Bos3D; 7.7 m fan decks, 9.6 m stack rims, 7.7 m catwalk and platform, stair landings at 1.7, 3.95 and 6.3 m, pipe tops at 6.3 and 7.1 m, service boxes and barrier lines from 2021 lidar. Bos3D heights here (9.4 m deck, 10.9 m rim) read 1.3 to 1.7 m above lidar, so lidar heights are used. Estimated: casing joints, side air inlets and slats, basin, legs, bracing, blade pitch, lower pipework, exact barrier spacing and colors of unseen faces. No lights are added; street lamps come from the city layer. The separate cooler skids to the northeast stay in the survey layer.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-RIAZM-0CQMK-MI3R7 and BOS-12YPO-161AH-G64MH, sheet BOS_I_5",
+      "use": "Two tower squares, position, street angle, circular stack plan and replacement masks. Survey heights compared but not used.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, all nodes to the deepest level present (11), about 44 m around 71.04671 W 42.34725 N",
+      "use": "Fan deck, stack, fan, catwalk, platform, stair flights and landings, service box, pipe and barrier heights and positions above local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "MassGIS overhead photo, spring 2025 (March 18 to April 23). Visual check of two cream square decks, round stacks, six pale blades with white hubs, a small service box southeast of each stack, open gridded platform, southeast white pipes and barriers. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "use": "MassGIS overhead photo, 2023. Visual check that both towers, deck railings, platform, northwest stair and neighboring cooler skids were present."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels26/MapServer/0",
+      "use": "City parcel lookup. Site lies on parcel 0602769024, separate from the convention center parcel 0602798010."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "use": "City assessing record for parcel 0602769024: Haul Rd, no street number, state property, owner Massachusetts Convention Center Authority."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/MapServer/0",
+      "use": "City address lookup. 415 Summer St belongs to the adjoining convention center parcel. No address found for the tower parcel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seaportalliance.org/SAND/Archive/000424bcec.html",
+      "use": "2000 planning letter discussing a chiller facility and cooling towers near the convention center west side and haul road. Proposal-stage context only."
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "id": "san-francisco/275-battery-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "275 Battery Street. DataSF footprint and mask. Estimated height reference 123 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "275 Battery Street (formerly Embarcadero West). Measured: DataSF footprint, position and mask, about 41 by 37 m. USGS laser returns give the stepped gable profile: terraces at 106.2, 109.7 and 113.2 m with sloped sections between them, repeated 7.05 m higher on each inner strip, to a 127.1 m top terrace above local ground. The profile was centred on the footprint because the returns sit about 0.5 m west and 1 m south of it. The published height is 123.1 m; the survey height is used. From photographs, by eye: six bays per face, four windows in end bays, tall dark glass strips in the inner bays, pale piers, pinkish spandrels, glazed slopes and terrace rails. Estimated: 3.53 m floor spacing, pier and rib widths, strip start and end floors, colors, roof wells, night lighting, and the street storey including the Battery Street entrance and solid granite bays. No signs or lettering. Overhead photo: USGS NAIP Plus, viewed 2026-12-24. Its capture date could not be retrieved, and building lean hides part of the lower roof edges.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1369.45, 1983.58 m, radius 66 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through d11 within 75 m of -122.40045557, 37.7938713",
+      "use": "Terrace heights, slope breaks, strip widths, roof wells and local ground level.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -27,8 +27,8 @@
     {
       "kind": "reference",
       "terms": "reference-only",
-      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
-      "use": "Skyline identification and height comparison for 275 Battery Street."
+      "url": "https://en.wikipedia.org/wiki/275_Battery_Street",
+      "use": "Former name, 30 floors, 123.1 m published height and 1989 completion."
     },
     {
       "kind": "data",
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo by USGS and USDA, capture date not established. Five roof strips from north to south, pale flat terraces alternating with dark slotted slopes, roof equipment in the centre strip, separate buildings on all sides. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:275-Battery-street-crown.jpg",
+      "use": "Crown viewed from above: three gable steps, six bays, window rhythm, glass strips, coping, slope fins and rails."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Embarcadero_West.jpg",
+      "use": "Street view: piers reaching the ground, spandrel color, lower windows and solid granite bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://275batterystreet.com/",
+      "use": "Crown at dusk: stepped gables on the opposite face, stone color and scattered lit rooms."
     }
   ]
 }

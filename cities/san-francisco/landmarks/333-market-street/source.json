@@ -3,14 +3,14 @@
   "id": "san-francisco/333-market-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "333 Market Street. DataSF footprint and mask. Estimated height reference 144 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "333 Market Street, a 33-storey office tower by Gin Wong Associates. Original stylized reconstruction. Measured: the outline, the 4.56 m column grid (eleven columns on Market Street and the rear, nine on Beale and Fremont) and the replacement mask come from the DataSF footprint. USGS laser returns above local ground give the main roof at 135.85 m, parapet at 137.05 m, the notched penthouse at 145.25 m, its open yard, the sunken plant floor at 143.75 m, ledges and roof boxes. Lidar plan positions were moved about 0.7 m east and 0.7 m north in local axes to sit on the footprint. Estimated: 32 equal storeys of 4.08 m over a 5.4 m arcade, lobby setback, spandrel height, louvre bay extent, fan count, materials, colors and lit rooms. The low annex on Fremont Street is a separate survey building and is unchanged.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 1372 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_3/65",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, outline, column positions and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1638.75, 1769.51 m, radius 73 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, all available nodes (to d10) over a 150 m Web Mercator square centred on -122.39739875, 37.79194268",
+      "use": "Main roof, parapet, penthouse, yard and rooftop box heights and extents, from returns relative to median ground at 3.81 m.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, captured 5 to 8 February 2025, 0.25 m, CC0 (metadata: https://www.fisheries.noaa.gov/inport/item/75476). Shows an L-shaped light penthouse roof wrapping a dark recessed plant area on the Beale side, two pale roof boxes, a pale perimeter track, column tips projecting past the parapet, the open rear plaza and the separate low annex. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/04/number-39-333-market-street-soma-san-francisco.html",
+      "use": "Diamond-shaped precast concrete columns running from street to parapet, open corner arcade, dark glass with two panes per bay, rear plaza, 33 storeys and the shorter annex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:333_Market_Street_2021.jpg",
+      "use": "Chamfered corner piers, column count, lighter spandrel rows, ground arcade and the louvred bay on the Beale side. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:333_Market_Street.JPG",
+      "use": "Market and Fremont faces, column count and pale concrete against dark reflective glass. Viewed only."
     }
   ]
 }

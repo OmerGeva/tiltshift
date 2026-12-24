@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "austin/district-cooling-plant-3",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Austin Energy District Cooling Plant #3 (812 Electric Drive, surveyed as 812 W 2nd St), completed in 2021. The outline, bends, narrow link and 20.24 m overall maximum come from the city's early 2023 building survey. The survey has one height per building, so the 11.2 m hall, 12.45 m cooling wing, 16.7 m screen, 18.6 m stair, base height, link height, fin count, openings, tile pattern and light positions are estimates judged by eye from published photos. The high rooftop box is assumed to be the recorded maximum. The east side of the hall, the east fins and the wing's deck details are simplified. The 2017 lidar predates the building and was not used. The utility sign is a blank panel. The adjacent Cloud Pavilion sculpture is deliberately omitted because it is recent public art.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 217159 (3/-3_0/39)",
+      "use": "Site, complete outline including the narrow east link, axes, and the recorded maximum height of 66.404 US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 453758 · 812 W 2ND ST",
+      "use": "Address point inside the surveyed outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, NAIP Plus (USDA NAIP; the service lists 0.6 m frames of 27-28 May 2023 here). Opened at -97.7545,30.2669 to -97.7529,30.2681. Checked a separate south wing with a single row of round fans, a low pale gap, a plain gray hall roof bending along the railway, and a taller north end. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/district-cooling-plant/",
+      "terms": "reference-only",
+      "use": "Identity, 812 Electric Drive, 2021, Cotera+Reed Architects, nine cooling tower cells and blue ceramic tile. Its photos were viewed for the concrete base, three tiers of angled fins, stair glazing, metal roof screen, doors and relative heights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://eeace.com/project/downtown-austin-district-cooling-system/",
+      "terms": "reference-only",
+      "use": "Narrow curving site beside the railway, 40 ft height limit at this location, acoustical louvers and velocity recovery stacks on the cooling towers."
+    }
+  ]
+}

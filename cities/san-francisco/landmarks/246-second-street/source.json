@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/246-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "246 Second Street, a 17-floor residential building completed about 2000. DataSF footprint and parcel identify the site. USGS 2023 laser returns give the stepped plan, 3.03 m floor spacing and heights above local street grade: podium 13.3 m, wings 43.7 m, bays 50.1 m, parapet 54.1 m, roof eave 56.8 m, peak 60.2 m, vent 60.5 m. Balcony positions on the sides follow projecting returns. Window sizes and counts, street floor openings, rear facade, colors, roof louvers and night lighting are estimates. Original stylized geometry. Overhead photo reviewed for the roof layout only.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "NOAA NGS overhead orthophoto, captured 2025-02-05 to 2025-02-08, 0.25 m, CC0. Shows the site standing, a square pale parapet, a recessed four-sided pyramid roof with small vents near the peak, lower wings and a rear terrace. Terms: https://www.fisheries.noaa.gov/inport/item/75476"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2nd_Street_in_San_Francisco.jpg",
+      "use": "Street view from Folsom. Ochre stucco, faceted corner with wrapping windows, stacked balconies, punched windows and a double podium cornice over tall slots."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.rubyhome.com/san-francisco-ca/246-2nd-street/",
+      "use": "Search summary only, page not opened. Reports 17 floors and 94 homes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 3735065 and its condominium lots. Confirms the address 246 2nd St and that the lots are active."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003487, SF3735065. Filtered row 3486, pack san-francisco/3/3_2/6",
+      "use": "Building location, orientation, outline check, median height check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 45 m around -122.3973789, 37.7857749",
+      "use": "Stepped plan, floor spacing, balcony projections, roof form and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

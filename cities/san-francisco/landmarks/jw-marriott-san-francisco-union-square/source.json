@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/jw-marriott-san-francisco-union-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "JW Marriott San Francisco Union Square, 500 Post Street (also 515 Mason Street), designed by John Portman and opened in 1987. Measured from DataSF and USGS lidar: plan, 8.88 degree rotation, wall faces, 3.05 m floor pitch, parapet, hipped roof, cross-shaped penthouse and skylight, north plant block, sunken east terrace, podium band and canopy depth. Heights are lidar elevations less the 32.6 m map ground at the centre. Penthouse 76.85 m, skylight peak 77.7 m. Isolated returns above 112 m elevation were treated as glass reflections and left out. Counted by eye from photos: sixteen guest floors, bay rhythm on Post and Mason, paired podium windows, cowled lights, colonnade and canopies. Estimated: reveal depth, small trim, column spacing, recessed ground floor, colours, lighting and the plain window layout on the west and north lot-line walls, for which no permitted photo was found. Canopy colour follows 2010 photos and may have changed. All sign panels are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1441, sf16_bldgid 201006.0001442, parcel 0297028. Pack san-francisco/3/0_2/277",
+      "use": "Location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 60 nodes through d10, 55 m around -122.41047, 37.78832",
+      "use": "Roof planes, parapet, penthouse, terrace, wall faces, floor pitch, podium levels, canopy projection and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto from USGS / USDA, The National Map, viewed over longitude -122.41125 to -122.40968, latitude 37.7877 to 37.78895. Primary tile m_3712213_se_10_060_20220518, captured 18 May 2022. Checked pale hipped roof, cross-shaped penthouse with a central skylight and four corner skylights, north plant block, dark cut in the east slope, two narrow north light wells and canopies along Post Street. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/JW_Marriott_San_Francisco_Union_Square",
+      "use": "Identity, address, architect, 1987 opening and later names."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://portmanarchitects.com/project/jw-marriott-san-francisco",
+      "use": "Counted sixteen guest floors and facade bays. Checked brick, pale attic with open slots, rounded corners and podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:JW_Marriott_SF_Union_Square_exterior_1.JPG",
+      "use": "Mason Street bays, podium windows and canopies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:JW_Marriott_SF_Union_Square_exterior_2.JPG",
+      "use": "Ground-floor columns, arches, cowled lights and canopy framing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:JW_Marriott_SF_Union_Square_exterior_3.JPG",
+      "use": "Post Street and Mason Street bay rhythm and corner treatment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Checked that 500 Post Street and 515 Mason Street both fall at this building."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "arizona/old-main",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Old Main alone. Replaces nothing, because the pack has no generated buildings. MEASURED from classified USGS lidar (2021), as local metres from the pack origin: porch eaves x -343.4..-303.8, y -32.2..4.0 on the main block and x -333.4..-313.9, y -48.7..20.5 on the wings. Heights above 742.61 m: porch eave 6.85, porch roof at the wall about 8.0, mansard foot 9.1, mansard top 11.5, centre of white roof 12.35, east and west tower eaves 11.6 and peaks 15.4, north and south tower peaks about 14.6, eight chimneys 12.5, porch deck and stair landings 3.2. Chimney, dormer, skylight and stair positions are also from the returns. Model zero is the pack terrain at the anchor, 742.9 m, so model heights are 0.3 m lower. ESTIMATED by eye: window sizes and spacing, wing end openings, porch post spacing between corners, rails, brackets, trim, tower wall inset below the eaves, colours, occupied rooms and the small north porch stair. The walkway around the lower storey is really 1.5 to 4 ft below grade. The terrain mesh cannot be cut, so it is drawn as a shaded floor behind a low stone kerb. Entry lettering is omitted. Trees, fountain and paths are outside the object. The overhead photo is a USGS NAIP mosaic whose service returned no capture date for this point.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "AZ_PimaCo_2_2021 EPT, all nodes to depth 9 in local x -385..-265, y -85..55 m (168,765 returns), and survey.npz rows 485-525, columns 337-363",
+      "use": "Position, cross plan, porch, roof, tower, chimney and stair dimensions and ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_PimaCo_2_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIP overhead orthophoto, public domain, viewed 2026-12-24. Capture date not returned. Shows a cross plan, white membrane centre, red-brown metal perimeter, dark tower peaks on all four sides, two skylights in line, chimneys, stairs only to east and west, and no attached neighbours. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://businessaffairs.arizona.edu/sites/default/files/2025-03/UA_Old_Main_Pres_Plan_2011_web.pdf",
+      "terms": "reference-only",
+      "use": "2011 preservation plan. Facts: 12 ft wrap-around porch, four pyramidal towers, doubly curved mansard, fish-scale tower shingles, eight brick chimneys, stone lower storey, brick piers, sunken walk. No drawing used for geometry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_May_2019_09_(Old_Main).jpg",
+      "terms": "reference-only",
+      "use": "West front after renovation: paired windows, arched entry, twin louvers, rails and colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main_Eastern_Fa%C3%A7ade.jpg",
+      "terms": "reference-only",
+      "use": "East front after renovation: solid stair flanks, roof colour, dormers and chimneys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main,_north_view.jpg",
+      "terms": "reference-only",
+      "use": "North wing: porch wraps the end, smaller tower and corner stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tucson_Old_Main_University_of_Arizona.jpg",
+      "terms": "reference-only",
+      "use": "Porch posts, railings, brackets, dormers and chimney form before renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sundt.com/projects/university-of-arizona-old-main-renovation/",
+      "terms": "reference-only",
+      "use": "Renovation completed spring 2014, exterior restored, metal roof replaced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://president.arizona.edu/contact-us",
+      "terms": "reference-only",
+      "use": "Current status: Office of the President, Old Main, Room 200, 1200 E. University Blvd."
+    }
+  ]
+}

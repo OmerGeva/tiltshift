@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/19-clementina-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "19 Clementina Street, live/work lofts built 2005. Outline measured from the DataSF footprint. Heights above Clementina measured from USGS laser returns: main roof 21.05 m, parapet 22.15 m, penthouse 24.15 m, west roof stair 23.7 m, lift 26.1 m, street jetties 10.1 m, entrance soffit about 7.8 m. Roof features moved about 1 m northeast to register the laser survey with the footprint. The north corner entrance, yellow and grey stucco, ivy, pale panels and wall vents follow a public photo in simplified form. Window sizes and positions, garage doors, blue bay cladding, the south and east facades, roof partitions, small vents, lighting and exact colors are estimates. No sign lettering.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20240520",
+      "use": "Top-down photo. USDA NAIP, captured 2024-05-20, 0.6 m. Wedge plan and narrow northeast tip, brown-grey flat roof, five blue-edged street bays, tower block near the tip, long jointed penthouse with a south wing, three small pale skylights in a line and a lower pale roof to the southwest. Compared by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20220518",
+      "use": "Second USDA NAIP top-down photo, captured 2022-05-18. Confirms the penthouse joints, skylights and roof terraces on the east side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://thegridclementina.com/",
+      "use": "Identity, address and one entrance photo. Yellow and grey stucco, recessed glazed entry, ivy, pale panels between grey piers, silver window frames and wall vents."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 19 Clementina. 32 live/work units, four lofts later recorded as eight levels, and records for the standing building through 2023."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll, parcel 3736124. Built 2005."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address point for 19 Clementina Street."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3859, sf16_bldgid 201006.0003860, parcel 3736124. Pack san-francisco/3/3_2/78",
+      "use": "Outline, street bays, orientation, placement and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre 1809.50, 1239.75 m, 110 m square",
+      "use": "Street, roof, parapet, penthouse, stair and lift heights. Bay jetty, tower and entrance recess levels from wall returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

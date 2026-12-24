@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "buffalo-sports/highmark-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The 2026 Highmark Stadium, opened June 23, 2026 on the west side of Abbott Road. No permitted elevation survey shows this building. The USGS lidar is from 2019, before the June 2023 groundbreaking, and shows parking lots here and the old bowl across the road, which was not used as a footprint. PLACEMENT IS COMPUTED, NOT SURVEYED. A county noise study states distances from the new stadium to four neighboring buildings (about 1,000, 1,080, 1,475 and 525 ft). Those buildings were located in the 2019 lidar with Census roads and address ranges, and a 730 x 880 ft rounded outline was fitted to the four distances. The fit has a 3.8 m RMS residual (largest about 6 m). Allow 10 to 15 m of position error. The filing says the field faces north-northwest. The distances fit bearings from about 6 to 22 degrees west of north almost equally well (3.1 to 4.9 m RMS). The 12 degrees used is an estimate inside that range, chosen by eye against the overhead photo, so allow about 10 degrees. Length and width are the approximate 2022 design figures, not as-built measurements. Highest roof point is 116 ft (35.4 m) above grade from the 2026 state completion release. The 2022 filings said about 190 ft and the noise study 190 to 210 ft, which are treated as superseded. ESTIMATES: the outline curve, the dip of the canopy toward the end zones (7.4 m), canopy width and opening, tier heights and rakes, 72 facade bays, entry width, video board size and the lit-room pattern. They are original simplifications guided by eye from photos, with nothing traced or measured from pixels. The real field is about 35 ft below grade. The map terrain cannot be cut, so the field sits 1.4 m above local grade and the lower tiers are compressed. The exterior keeps its stated height. Names, logos, lettering, artwork, the bison sculptures and the wider plazas are left out. SIZE: about 25 KB compressed, above the 17 KB guide, because the continuous curved bowl, canopy and leaning facade have few repeated coordinates. Triangle counts are within the guides at both levels. OVERHEAD PHOTO: the New York State spring 2024 orthophoto was inspected and shows the bowl under construction. The state 2025 service returned no image for this site, and no permitted straight-down photo of the finished roof was found. The finished roof was checked against the official June 2026 oblique aerials instead.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_3County_2019 EPT, survey.npz sha256 f6439f5e, local bounds x -330..-300 y 306..346 (motel roof), x -700..-604 y -290..-114 (campus roofs), x -298..-284 y -702..-688 (Big Tree Road house), x -20..-6 y -365..-349 (Abbott Road house); ground x -300..-30 y -260..45",
+      "use": "Pre-construction 2019 survey, used only for four neighbouring roof positions that fix the site, and for ground level (231.9 m at the anchor, about 231 to 234 m under the footprint). It does not contain this stadium. No stadium dimension or roof height comes from it.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_3County_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_36029_roads: Abbott Rd, Southwestern Blvd, Big Tree Rd, US Hwy 20A",
+      "use": "Road alignment, matching of neighbouring street frontages and clearance of the footprint from the Abbott Road centerline (about 46 m).",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www3.erie.gov/environment/sites/www3.erie.gov.environment/files/2024-06/15-ghd-noise-impact-study.pdf",
+      "terms": "reference-only",
+      "use": "Stated distances to 3940 Southwestern Blvd (1,000 ft), the campus student centre (1,080 ft), 5122 Big Tree Rd (1,475 ft) and 4129 Abbott Rd (525 ft). Bowl about 35 ft below grade with the main concourse at grade, brick base, perforated metal above, 360-degree canopy. Text only. Its plans were not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www3.erie.gov/environment/sites/www3.erie.gov.environment/files/2024-06/final-revised-technical-addendum-11.2023.pdf",
+      "terms": "reference-only",
+      "use": "Stated size of about 880 ft north to south by 730 ft, north-northwest field orientation, entries on the east sideline and north end, cladding materials, lights beneath the canopy, and the superseded 190 ft height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.governor.ny.gov/news/touchdown-governor-hochul-buffalo-bills-and-erie-county-announce-completion-new-21-billion",
+      "terms": "reference-only",
+      "use": "Completion in June 2026, 116 ft height above grade, 60,108 seats, canopy over 64 percent of the bowl and two video boards."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.buffalobills.com/news/impressed-by-every-aspect-of-it-bills-officially-open-highmark-stadium-with-ribbon-cutting-ceremony",
+      "terms": "reference-only",
+      "use": "Identity and status: opened June 23, 2026, natural grass, across the street from the previous stadium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://esd.ny.gov/sites/default/files/media/document/highmarkstadiumphotos.pdf",
+      "terms": "reference-only",
+      "use": "Two official oblique aerials of the finished building (file dated June 22, 2026). Silver canopy dipping at both ends, blue-gray rolled edge, black fins, light upper panels over a dark base, recessed north opening, red and navy seats, board below the upper deck. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYS ITS Geospatial Services spring 2024 overhead orthophoto. Bowl under construction west of Abbott Road, long axis slightly west of north, no overlap with the old stadium. Viewed only, with no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/highmarkstadium",
+      "terms": "reference-only",
+      "use": "Canopy dips toward the end zones and rises at the center, valley-shaped roof, metal-clad columns from ground to canopy, iron-spot brick base, main opening on the north end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2025/ADDRFEAT/tl_2025_36029_addrfeat.zip",
+      "terms": "reference-only",
+      "use": "Address ranges used only to identify which surveyed roofs match the street addresses in the noise study."
+    }
+  ]
+}

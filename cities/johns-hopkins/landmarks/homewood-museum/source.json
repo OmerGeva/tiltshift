@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "johns-hopkins/homewood-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Homewood (Homewood Museum), 3400 N. Charles Street, the 1801-03 Carroll house on the Johns Hopkins campus. Identity rests on the matching five-part plan, address and coordinates; the operator's visitor page lists regular museum hours, with a holiday closure from 24 December 2026 to 4 January 2027. MEASURED from USGS lidar in the local frame, x 156-198 and y 64-104 m around (176.3, 83.4): axis 37.2 degrees counterclockwise from east (fits of separate parts ranged 35.5-37.5); main eave rectangle 18.0 x 15.95 m; two wings 7.1 x 11.7 m; whole length about 40.7 m; hyphen depth 6.7 m; south portico roof 6.1 m wide projecting 2.5 m; north porch roof 7.5 m wide projecting 3.1 m. Heights above 75.5 m survey elevation: main eave 6.9, upper deck edge 8.95, deck 9.1, four chimneys 10.65, portico ridge 8.05, dormer crowns 8.3, porch roof 6.35, wing eaves 5.7, wing ridges 7.15, wing chimneys 8.7, hyphen ridges 5.2. The matching survey.npz cells over the main roof (rows 549-557, columns 596-604) mostly read 7-9.4 m with a 10.8 m chimney maximum. ESTIMATED by eye from reference photographs: window, door, shutter, column and trim sizes, floor level, stair tread count, railings, cornice profile, wall offset inside the eaves, rear flank windows, outer wing window count, colours and which rooms are lit. Uncertainty about 0.3 m in plan, 0.2 m in roof height and 1 degree in axis; the west wing chimney has only two returns and is matched to the east one. Lidar dates from the 2014 campaign. The overhead photograph agrees on five hipped or gabled parts, light upper deck, four main and two wing chimneys, dormers on every slope, portico and pale north porch. Its capture date could not be retrieved because the catalog query failed. No imagery was traced or measured. The pack has no generated building here, so replace is empty. The pack draws a Census road centerline at illustrative width that runs under the west wing and hyphen; the overhead photograph shows no road there, and it is left unmasked as a known pack limitation. Trees, the drive and lawn furniture are not modelled. No lettering or artwork is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_PA_SandySupp_2014_LAS_2016 EPT tiles over local x 156-198, y 64-104 m (17 nodes to depth 12, node 12-1766-1935-4074 deepest) and tiles/johns-hopkins/survey.npz height rows 544-563, columns 590-610",
+      "use": "Axis, eave rectangles, ridge, dormer, porch and chimney heights, ground elevation and placement",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_PA_SandySupp_2014_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-76.61926,39.32955,-76.61866,39.33002&bboxSR=4326&imageSR=26918&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead photograph, USGS National Map NAIP Plus, capture date not retrieved. Checked five-part roof layout, light upper deck, six chimneys, eight dormers, portico, pale north porch and absence of a road under the west wing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loc.gov/item/md0084/",
+      "use": "Historic American Buildings Survey MD-35. Identity, address, 1801-03 date and five-part plan. Measured drawings were not opened or used.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/md/md0000/md0084/photos/204899pv.jpg",
+      "use": "HABS MD-35-25, south elevation. Bay count, portico columns, shutters, tablets, dormers and basement windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/md/md0000/md0084/photos/204900pv.jpg",
+      "use": "HABS MD-35-26, southeast view. Flank windows, stair, iron railing and chimneys.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/md/md0000/md0084/photos/204914pv.jpg",
+      "use": "HABS MD-35-40, west wing and hyphen. Arched door, three-part arched windows, wing windows and chimney.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/md/md0000/md0084/photos/204923pv.jpg",
+      "use": "HABS MD-35-49, northwest view. Kitchen wing service door and north porch.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/md/md0000/md0084/photos/204926pv.jpg",
+      "use": "HABS MD-35-52, north elevation. Porch columns, fanlight, balustrade, pediment and hyphen windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/md/md0000/md0084/photos/204928pv.jpg",
+      "use": "HABS MD-35-54, north porch entablature and round-headed dormer.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://museums.jhu.edu/homewood-museum/visitor-info/",
+      "use": "Current museum status, address and opening hours, read 24 December 2026.",
+      "terms": "reference-only"
+    }
+  ]
+}

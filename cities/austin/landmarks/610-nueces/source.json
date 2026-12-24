@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/610-nueces",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Three attached premises share one municipal outline: the two-storey bar with a covered upper deck at 610 Nueces, the lean-to shop at 612 and the Ranch 616 restaurant at West Seventh. Outline, street axis, roof tiers, shed slope and vault profile are measured from the 2023 footprint and 2017 lidar. The 2017 returns are older than some patio work, but the 2023 maximum and the USGS overhead image retain the same main roofs. Heights use a local grade of 147.1 m, about 0.7 m above the lowest grade in the footprint record. Window and door positions, wall openings beside neighbors, deck posts, rafters, furniture, stair, forecourt walls, planting, colors and lighting are estimates. The gateway is plain and may have changed with the tenants. The snake sculpture, neon signs and all lettering are deliberately omitted, so the tall narrow returns at the north edge have no counterpart. The overhead image is coarse and a neighboring tower hides part of the west side.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 587544 (3/-2_0/62)",
+      "use": "Site selection, attached outline, street axis, base elevation and maximum height of 39.06 US survey feet above the lowest grade.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 396160 · 610 NUECES ST; 375481 · 612 NUECES ST; 40097 · 616 NUECES ST",
+      "use": "Address match for the three attached premises in the shared outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · public EPT copy USGS_LPC_TX_Central_B1_2017_LAS_2019 · returns within 45 m of -97.7484461, 30.2703715",
+      "use": "Shed roof rising south from 8.4 to 10.8 m, 7.5 m core, 5.2 m flat restaurant roof, 9.3 m barrel vault, 612 lean-to from 4.1 to 3.1 m, and local grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS National Map NAIP Plus overhead image centred on -97.7484, 30.27035, from NAIP tile m_3009743_sw_14_060_20220608, flown 8 June 2022 at 0.6 m. Inspected for a broad gray single-pitch roof at 610, a separate low gray roof at 612 with a light strip north of it, a curved pale canopy along the Nueces side of 616, an open forecourt at the southeast and the tower to the northwest. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json",
+      "terms": "reference-only",
+      "use": "City of Austin issued permits. 610 Nueces has two floors and a covered second-floor deck permitted in 2011, 616 is a one-floor restaurant with a covered dining patio added in 2015, and no demolition permit for these addresses was found."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinchronicle.com/music/rattle-inn-closes-12098856/",
+      "terms": "reference-only",
+      "use": "Former bar at 610 Nueces with a rooftop patio. Photo shows block and timber walls, sloping exposed rafters, string lights, a rough stone forecourt wall and a brick door surround."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.culturemap.com/news/restaurants-bars/04-24-18-rattle-inn-closure-shutter-live-music-venue-ray-benson-fbr-management",
+      "terms": "reference-only",
+      "use": "Photo shows the curved steel gateway, high south side of the roof and mesh-sided stair at the left."
+    },
+    {
+      "kind": "reference",
+      "url": "https://communityimpact.com/central-austin/dining/ranch-616-the-birthplace-of-ranch-water-and-old-austin-eats/",
+      "terms": "reference-only",
+      "use": "Restaurant reported in 2026. Photo shows the corrugated barrel vault, cream wall and green service bar. The snake sculpture and neon are identified as artworks and left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ranch616.com/",
+      "terms": "reference-only",
+      "use": "Current restaurant at 616 Nueces. Photo shows the open vault end, rust-colored planters and succulents."
+    }
+  ]
+}

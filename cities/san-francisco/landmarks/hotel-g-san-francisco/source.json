@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/hotel-g-san-francisco",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Hotel G (former Hotel Fielding and Hotel Frank), 386 Geary Street at Mason, with the two-storey shop at 366-370 Geary. One DataSF footprint covers both, so both are modelled to keep the street wall whole. Measured from the DataSF outline and USGS lidar: placement, wall faces, light well, main roof 46.8 m, parapet 48.3 m, set-back top floor 50.8 m, highest plant 53.5 m, shop roof 8.8 m, canopy and low rear rooms, all above street level near 24.0 m and rounded. Judged by eye from photos: white walls, slate string course, slanted mezzanine bars, black ground floor, canopy, window form and air conditioners. Estimated: seven bays on Geary and five on Mason, eleven 3.42 m guest-room rows, all of the Mason base, side and rear windows, top-floor windows, lights, small vents and the shop's current front. The shop photo is undated and may show an earlier tenant. Lettering and artwork are left out. The overhead photo is 0.6 m NAIP, enough for roof tones, terraces and massing but not small equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004079 (filtered row 4078, pack san-francisco/3/1_2/6, mblr SF0307007)",
+      "use": "Location, orientation, outline of the hotel and shop pair, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 55 m half-width square around -122.409569, 37.7873786",
+      "use": "Wall faces, roof, parapet, penthouse, plant, canopy and shop heights from local returns over street level near 24.0 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP m_3712213_se_10_060_20220518, captured 2022-05-18, public domain. Checked the white main roof and raised top floor, blue-grey terraces at the southwest and east, rear light well and the low shop between the hotel and the St. Francis. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_G_San_Francisco,_San_Francisco,_California,_US.jpg",
+      "use": "Photo dated 2024-12-06. White wall, two-part windows with sills and air conditioners, slate band, mezzanine bars and piers, black base and canopy on Geary."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Geary_st._-_panoramio.jpg",
+      "use": "366 Geary: white glazed brick, dark cornice, upper display panel, blank sign band position and three ground openings with awnings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, lots 0307007 and 0307006. Address, 1909 and 1917 build years, 13 and 2 storeys, hotel and retail use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits at 386 Geary through 2025 list an existing 13 to 14 storey hotel. Confirms it still stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://hotels-g.com/san-francisco/?p=397",
+      "use": "Identity and history: Fielding Hotel of 1909, four floors added in 1939, reopened as Hotel G in 2014."
+    }
+  ]
+}

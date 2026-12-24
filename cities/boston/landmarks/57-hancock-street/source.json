@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/57-hancock-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the corner house at 57 Hancock and Myrtle Streets. The city's 3D survey splits it between a rear solid and the end of a longer Myrtle Street solid. Measured from those records: roof outline, three street bays, cupola plan, party line and annex plan. Measured from 2021 lidar: eaves, 20.6 m roof, cupola, stacks, porch top and annex, relative to the survey's 19.18 m ground, then set on the map's ground. The survey extrudes the annex to 18.8 m, but lidar shows a mostly 6.3 m roof. The annex plan crosses the current lot line, and its western part may belong to 1 Myrtle Street. It is kept so the replaced solid leaves no gap. Estimated: wall and cornice offsets, floor levels, window sizes, all south and north openings and dormers, porch details, roof deck shapes, deck rails, rooftop units, annex openings, colors and lit rooms. No lettering or plaque text is included.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, flown March 18 to April 23, 2025. Checked the octagonal cupola, pale decks north and south of it, a row of small units by the south-west edge, one box at the north-west, three street bays, and a low rear wing with two skylights. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 overhead photo. Checked the three street dormers, the stone mansard edge and the raised blocks at the north and south ends before the pale decks appeared."
+    },
+    {
+      "kind": "reference",
+      "url": "https://aknextphase.com/bostons-egyptian-revival-part-2/",
+      "terms": "reference-only",
+      "use": "Street photo and text. Checked four brick floors below the mansard, window rhythm and hoods, sandstone bands, dentils, narrowing dormer windows, paired papyrus columns and the balcony. Facts and general appearance only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/MA-01-BH29",
+      "terms": "reference-only",
+      "use": "Address, 1870 to 1874 date, William Washburn as architect, brick with sandstone trim, and the high mansard."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-XWBK8-XKNWI-COWM6",
+      "use": "Outline of the rear annex and the address, 57 Hancock Street. Its 18.8 m extrusion was replaced with the lower lidar height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-XGEDM-15XMA-54922",
+      "use": "Main block at the east end of this Myrtle Street solid. Roof outline, street bays, octagonal cupola, party line and adjoining gable.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 20 m of -71.06452, 42.35945",
+      "use": "Heights of the eaves, mansard, roof, cupola, stacks, porch and rear annex, and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels_current/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Compared current lot lines with the survey to identify the main block and note that the annex plan crosses the lot line. No parcel coordinates are used."
+    }
+  ]
+}

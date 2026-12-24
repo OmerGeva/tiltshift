@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "newark-arena/prudential-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Prudential Center, 25 Lafayette Street, opened October 2007 and in use in 2026. Original geometry in a frame rotated -20.3 degrees about local east -6 m, north -40 m. MEASURED from the 2014 USGS survey (local z is above the 8.8 m interpolated grade at the origin; adjacent streets are 0.3 to 1.4 m higher): main block about 147 by 151.5 m with a stepped northwest corner, deck 36.5 m, parapet 37.8 m; two corner towers of about 11.7 m radius, top about 37.3 m; 15-point outline of the high roof and its single-direction crown, about 49.2 m at the ridge; lower west strip; south wings at 26.4, 17.4 and 13.6 m; rooftop unit positions and heights; two masts reaching about 58 m. The masts are single returns with matching heights, supported by photos of two rooftop poles. Other isolated returns from 58 to 82 m were rejected as noise. ESTIMATED: facade bay counts, recess depth, brick panel extents, louvres, doors, video slat count, colours, mullions, lit rooms, mast thickness and wall details. The north and west facades had no clear photo and are interpreted. The closed roof hides the ice and seating bowl, so no interior is modelled. The short west bridge to the neighbouring garage is omitted because the garage is outside this object. No names, logos, H marking, murals or the entrance statue are drawn; plain fascia bars stand where signs are. Overhead comparison used the State of New Jersey 2020 orthophoto for layout only, with no tracing or pixel measurement. The survey predates the 2020 and 2026 photos, which show the same massing.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015; survey.npz local bounds east -120 to 110 m, north -180 to 60 m, plus 283,092 EPT returns within 130 m of local east -6 m, north -55 m",
+      "use": "Site, axis -20.3 degrees, plan edges, tower circles, roof outline and crown, deck, wing, rooftop unit and mast heights; adjacent ground elevation",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://img.nj.gov/imagerywms/Natural2020?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Natural2020&STYLES=&SRS=EPSG:4326&BBOX=-74.17396,40.73175,-74.16804,40.73625&WIDTH=1200&HEIGHT=1200&FORMAT=image/jpeg",
+      "terms": "reference-only",
+      "use": "Top-down photo by the New Jersey Office of GIS, 2020 (service access constraints: none). Checked the white crowned roof turned within the block, two round white-roofed towers on the east corners, angled duct runs, southwest landing pad, stepped south wings and northwest step."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Prudential_Center",
+      "terms": "reference-only",
+      "use": "Address, 2007 opening, current tenants, cylindrical Mulberry Street entrances and slatted exterior screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Prudential_Center_(55183935068).jpg",
+      "terms": "reference-only",
+      "use": "March 2026 east front: slate frame, red panels, recessed glass, dark vertical screen slats, louvre band and glazed ground floor. Confirms current status."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Prudential_Center_-_Newark_Skyline_(55183937688).jpg",
+      "terms": "reference-only",
+      "use": "March 2026 oblique view of the southeast tower and east front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Prudential_Center_outside_corner.jpg",
+      "terms": "reference-only",
+      "use": "Southeast corner, October 2007: south recessed glass wall, tower proportions and rooftop pole."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pudcentnewarkjeh.JPG",
+      "terms": "reference-only",
+      "use": "Northeast tower, metal roof screen, louvres and street-level glazing, April 2008."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Jersey_-_Newark_-_Prudential_Center_IMG_2292.jpg",
+      "terms": "reference-only",
+      "use": "Distant east view, June 2018: roof crown above the parapet and two rooftop poles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Brodeur.statue.Prudential_01.jpg",
+      "terms": "reference-only",
+      "use": "Red brick of the low Lafayette Street wing only. The statue is excluded."
+    }
+  ]
+}

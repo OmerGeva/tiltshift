@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/element-boston-seaport",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Element Boston Seaport hotel, 391-395 D Street. Measured from Bos3D: plan, axis, 21.4 m main roof, 6.5 m podium and court notch, 8.2 m podium screen, 25.7 m plant enclosure, 27.1 m highest unit, stair head, air handlers, roof screens and the 5.3 m D Street canopy. The survey outline is squared by up to 0.3 m. Six storeys and the entrance and D Street bay rhythm were read by eye from public photos, so floor heights, window sizes and bay positions are estimates. The northeast canopy, portal depth, whole southwest elevation, court elevations, D Street base and court furniture are also estimates. The brand emblem and all lettering are omitted. The green-roofed utility shed on the lawn is a separate structure and is not modeled. The 15-storey hotel approved for the adjoining parking lot is a different project. MassGIS overhead photos from 2025, 2023 and 2021 were opened and compared by eye only.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured March 18 to April 23, 2025. White U-shaped roof, two ribbed roof screens beside the court, stair head and ducts on the northeast wing, open plant enclosure with two large fans on the southwest wing, low podium with one unit and an open court. Separate shed on the lawn, no connection to the taller hotel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, 2023 series. Canopy wrapping the north corner, white entrance portal, court furniture and regular windows on dark court walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, 2021 series. Same roof layout as in 2023 and 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.marriott.com/en-us/hotels/bosel-element-boston-seaport-district/photos",
+      "terms": "reference-only",
+      "use": "Exterior photo: six storeys, cream and charcoal panels, ribbed dark end walls, green window reveals, white portal and number 395 at the entrance. Lawn photo: corner glazing and spacing of dark bays on D Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address points 391, 395 and 391-395 D St at building 216792, parcel 0602839010. Neighboring 401 D St is a separate building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonplans.org/Projects/Development-Projects/391-D-Street",
+      "terms": "reference-only",
+      "use": "Separate 15-storey hotel project proposed beside the existing Aloft and Element hotels."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-Z8LBL-KUBF7-JQGXE (3/3_-3/16)",
+      "use": "Site, outline, axis, roof levels, podium, canopy and rooftop volumes.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    }
+  ]
+}

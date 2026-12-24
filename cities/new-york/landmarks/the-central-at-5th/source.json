@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/the-central-at-5th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original depiction of The Central at 5th by Hilton Club, 12 East 48th Street. City of New York, NYC Open Data. Measured inputs: the NYC footprint gives the 15.5 m wide north lot, the 8.2 m wide through-block strip to East 47th Street, orientation and the 378 ft (115.2 m) maximum height. The survey 3D model predates the building, so its massing above the footprint is estimated: 3.6 m front terrace setback, 24.6 m tower depth, 6.9 m rear extension stopping near 104 m, 113.6 m roof screen, 3.3 m floors, 11.4 m rear wing. PLUTO records 33 floors while published accounts give 31 to 33. The model has two base levels, 29 room rows and two screened plant rows. Window widths, the point where bays widen, fold depth, south facades, 47th Street front, tank and equipment sizes, colors and occupied rooms are estimates. No lettering is drawn. Overhead check used the city's 2024 orthophoto by eye only. It was not traced or measured. The low rear wing is in deep shadow there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1090691, DOITT 1290007",
+      "use": "Site, outline, orientation, replacement mask and 378 ft maximum height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012837501",
+      "use": "12 East 48 Street address, through-block lot, hotel condominium identity check and recorded floors",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthoimagery, inspected overhead. Two large round tanks on the west half, two fans at the north-east, pale bulkhead to the south-east, continuous roof screen, lower narrow rear extension and low wing to 47th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://handelarchitects.com/project/the-central-at-5th",
+      "use": "Architect's account of the folded aluminum rain screen, framed floor-to-ceiling windows and openings that widen with height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3-us-west-2.amazonaws.com/handel-architects/images/_large/01.109.11.001.jpg",
+      "use": "Street view of the 48th Street face: alternating window rows, projecting picture-window base and glass terrace rail."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3-us-west-2.amazonaws.com/handel-architects/images/_large/01.109.11.002.jpg",
+      "use": "Upper north face, wider staggered bays, dark frames and blank pale side wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rinaldinyc.com/yimby-12-east-48th-streets-metallic-facade-panels-continue-to-climb-in-midtown-east/",
+      "use": "31-story hotel identity, staggered panels and outward fold on each window centerline."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/hidrock039s-hilton-grand-vacation-hotel-rises-midtown-east/16584",
+      "use": "Dark recessed street level, central glazed entry and concrete frame photographs. The article's commercial map view was not used."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/west-sixth-512-520",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One municipal outline joins a tan-brick wine shop at 512 with the bar and covered patios at 520. Plan edges, axes and position are measured from the City outline. Roof tiers are medians of 2017 USGS returns above local grade (145.14 m NAVD88): shop roof about 4.15 m with a 4.5 m coping, shop equipment 5.3-5.6 m, bar roofs 4.25 and 3.5 m, flat patio roof 3.8 m, tall pavilion 5.4 m rising to 5.8 m at the street. The returns sit about 1.2 m south of the City outline here, so they were shifted to that outline. The municipal MAX_HEIGHT of 8.67 m matches tree crowns over the rear, so it was not used. Estimated: bay widths, posts, fence, doors, sign boards, furniture, planting, lamps, equipment shapes, exact positions of the shade cloth, colors and night occupancy. Signs carry no lettering. The separate canopy to the west (OBJECTID 655571), the rear sheds and movable containers remain survey geometry or are omitted. Overhead comparison used a CC0 state orthophoto from January 2021 for understanding only. No pixel measurements or tracing were used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 587877 (3/-1_0/37)",
+      "use": "Joined outline of the brick shop and the bar, axes and plan position. MAX_HEIGHT (28.46 ft) was not used for the roofs because 2017 returns show overhanging tree crowns.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 375132 · 512 W 6TH ST; OBJECTID 285299 · 520 W 6TH ST",
+      "use": "Address match for the two tenancies in the joined outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7479863, 30.2697473",
+      "use": "Roof tiers, pavilion slope, awning height, rooftop units and local grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down orthophoto, Texas Geographic Information Office and partners, flown January 2021, listed CC0 by the publisher. White shop roof with three units and ducts, red street awning and side canopy, corrugated gray bar roofs in two levels, two slate patio roofs, green and white shade cloths, separate white canopy to the west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down USDA NAIP image, 8 June 2022, public domain. Same roofs still present after the earlier photo, parking to the east and trees over the rear."
+    },
+    {
+      "kind": "reference",
+      "url": "https://theaustinwinemerchant.com/",
+      "terms": "reference-only",
+      "use": "Shop still listed at 512 West Sixth. Its exterior photos show tan brick, slim pale coping, two dark glazed groups, long burgundy awning, gooseneck lamps and a rounded side canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://littlewoodrows.com/locations/west-6th/",
+      "terms": "reference-only",
+      "use": "Bar still listed at 520 West Sixth. Patio photo shows yellow stucco, timber posts, plank fascia and fence, artificial grass, string lights and dark green shade cloth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?original_address1=520%20W%206TH%20ST",
+      "terms": "reference-only",
+      "use": "City permits: existing bar patio additions and trellis finalized in 2013, and a gas line repair issued 27 July 2026 and finalized. No demolition permit was found at 512 or 520."
+    }
+  ]
+}

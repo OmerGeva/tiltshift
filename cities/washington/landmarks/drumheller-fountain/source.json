@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "washington/drumheller-fountain",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Drumheller Fountain (Frosh Pond), the circular pool on Rainier Vista at the University of Washington, Seattle. MEASURED from USGS lidar: centre, circular plan, coping radii, coping height, water level, walk level and the walk's outer limit. The pool's local east bounds are -89.1 to -28.8 m and north bounds -162.8 to -102.4 m. The pack terrain is averaged on an 8 m grid and is .34 m below the surveyed walk at the pool centre, so a shallow circular ground cut lets the water sit at its surveyed level. The walk is draped on that terrain and can differ from its surveyed level by about .2 m. ESTIMATED: the jets were not running in the survey. The 15 m plume is an illustrative height, about half of the 100 ft maximum published by UW Facilities, and actual height varies with operation. The 10 to 30 ft published range of the outward jets informed the 3 m and 9 m arcs. Eight nozzles in each outer bank, the 5 m pipe ring radius, coping joint spacing, colours and the soft night light are also estimates. No hedges, rose beds, benches, seasonal duck ramp, plaque or lettering are modeled, and neighboring buildings are left alone. Overhead check: the public domain USGS orthophoto agrees on the circular pool, pale ring walk and lack of any solid central structure. King County's 2025 aerial was not consulted for the model because it is governed by a county license with EagleView. Status: photographed operating in September 2024. No report of removal was found, but operation in December 2026 was not confirmed, and the fountain is normally off in winter. Shown running.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 23 nodes intersecting a 104 m square centred at -122.307783, 47.653806; 117,044 returns. Also survey.npz height rows 430-460 and columns 467-497, local x -89 to -29, y -163 to -103 m",
+      "use": "Circle fit to 2,017 rim returns: centre local x -58.92, y -132.59 m, radius 29.65 m, residual .26 m. Coping from about 29.0 to 30.2 m radius, median top .42 m and 95th percentile .48 m above the walk at 37.24 m elevation. Water returns at a median .28 m below the walk. Paved walk near level out to about 35.6 m radius. No fixed return over .15 m above the walk inside 28 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.30885,47.65309,-122.30671,47.65453&bboxSR=4326&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead orthophoto by USGS The National Map, capture date not stated in the export. Checked the round dark pool, pale ring walk, radial approaches, planted beds outside the walk and small central spray. No measurement or tracing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.uw.edu/blog/node/174",
+      "use": "Three banks of jets, central jet capable of up to 100 ft, two outward banks of 10 to 30 ft, 1961 gift, and the usual operating season.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Drumheller_Fountain",
+      "use": "Identity, campus location, 1909 origin, 1961 naming and the Frosh Pond nickname.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.washington.edu/news/?p=13664",
+      "use": "Decorative capstone on the pool wall and the 2006 liner and walk repairs.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle,_September_15,_2024_-_12.jpg",
+      "use": "Operating state on that date, rounded pink-grey coping over a plinth, jet arrangement and general proportions. Photo not used as a texture.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Drumheller_Fountain,_May_2016.jpg",
+      "use": "Pipe ring at the waterline and the short arcs beside flatter outward sprays, seen from the south.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UW_DrumhellerFountain.JPG",
+      "use": "Coping block joints, rounded edge and granite colour.",
+      "terms": "reference-only"
+    }
+  ]
+}

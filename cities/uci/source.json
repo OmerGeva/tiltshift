@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "uci",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar CA_OrangeCo_2011",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_OrangeCo_2011/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "3a5d0f4a8b06f0d3acd06aae92b326531621a5c08ca9b2d0340183917c85475c",
+    "survey.npz": "c7ed2ec6e16a241b49001f1d9823a815d985d121c6b7ac9a46f4a9962921ecd6"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 06059",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_06059_roads.zip": "a72c5c40271959e9e09e45b3937ad69d74e0b0561e6b0999b3e6a38d9420362f"
+   }
+  }
+ }
+}

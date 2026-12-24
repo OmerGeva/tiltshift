@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "amherst/johnson-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Johnson Chapel, College Row, Amherst College, dedicated 1827, extended east in 1933 and standing in September 2025 photographs. Measured from the USGS point cloud (local survey bounds x -101 to -60, y -26 to -5 m, elevations in metres): roof plan 39.7 by 19.1 m turned 0.85 degrees, ridge 124.4, fitted slopes 0.44 and 0.45, eaves about 120.1, east wall and west front planes, belfry about 5.7 m square, lower cornice 7.5 m square at 129.9 to 130.15, clock stage about 5.1 m square, upper cornice 6.5 m square at 136.25, balustrade 137.3, flagpole return at 145.1, flag returns near 143.2, south chimney top 125.0, ridge ventilator 125.1 and grade from 107.5 at the west to 105.2 at the east. Model zero is 106.75. Estimated: side wall planes (few returns, about 0.4 m), portico depth, column diameter and height, entablature depth, floor and window heights, eleven side bays, the north side matching the south, door sizes, step count, dial size, corner finials, true pole tip, flag size, colours and lighting. Tower scroll ornament and clock numerals are simplified to plain shapes. The survey predates the 2021 and 2023 overhead photographs, which show the same roof layout. The hillside stairs, North College and South College are outside this object. MassGIS terms pages refused automated access; public search excerpts state public use and distribution for the 2019, 2021 and 2025 imagery, and no 2023 statement was seen, so both photographs served as visual checks only. There is no generated building here to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz height rows 499-510, cols 461-482; ept.json nodes clipped to local x -125..-45, y -40..20 m (84,118 returns)",
+      "use": "Site, orientation, footprint, roof planes, tower stages, flagpole and grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MA_ME_MA_QL1_UTM18_L1_2015_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "use": "MassGIS spring 2023 overhead photo, opened and inspected. Tower stands near the west gable, one south chimney and a small brick curb east of it, a ridge ventilator, plain gable roof, free-standing between two hipped halls. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "use": "MassGIS spring 2021 overhead photo, second check of the same roof features and the east pilasters with three bays. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_1827_Johnson_Chapel_at_Amherst_College,_a_private_liberal-arts_college_in_Amherst,_Massachusetts,_by_Carol_M._Highsmith,_2019,_from_the_Library_of_Congress_-_master-pnp-highsm-57800-57814a.tif",
+      "use": "West front in May 2019: four columns, door, round window, two window columns, louvres, clock, balustrade, corner finials and flag.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Greek_Revival_-_Amherst,_MA_-_Amherst_College_(Johnson_Chapel)_(2).jpg",
+      "use": "Tower, clocks on adjoining faces and flag present in September 2025. Current status check.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Johnson_Chapel_at_the_Amhest_College_Main_Quad._-_panoramio.jpg",
+      "use": "East front in 2011: granite basement, four pilasters, three bays, balcony, blank tablet position and pediment.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jchap1.JPG",
+      "use": "West portico steps, end blocks and railings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.waymarking.com/waymarks/wmTWCB_Johnson_Chapel_Amherst_College_Amherst_MA",
+      "use": "2016 view of the south side: brick wall, stacked sash windows and an exposed granite basement toward the east.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mass.historicbuildingsct.com/?p=4044",
+      "use": "Identity, 1826-27 construction, 1933 eastward extension and a 2011 west front photo.",
+      "terms": "reference-only"
+    }
+  ]
+}

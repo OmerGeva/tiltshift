@@ -3,14 +3,14 @@
   "id": "austin/victory-grill",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Low East Eleventh Street frontage and a longer flat-roofed room to the rear. The window pattern, maroon roof apron, blank projecting sign and entry lighting are simplified. The mural is omitted.",
+  "checked": "2026-12-24",
+  "description": "The 1947 street block has a mitred shingle mansard on three sides, a sloping membrane roof, and a lower flat-roofed music room behind. Measured: plan, west recess and east wing from the 2023 footprint; roof levels, front slope and the step between blocks from 2017 lidar. The footprint sits about 1.3 m west of the lidar roof, so the footprint is used for position to match the surrounding map. Estimated by eye from photos: bay widths, window and door heights, mansard overhang, canopy, blade sign, ventilators, cooling units, racks, colours and wall base below the sloping lot. The east wing's height is an estimate because trees cover it in lidar and aerial imagery. The facade shows the arrangement photographed from 1998 to about 2019; no clear exterior photo after the 2024 restaurant reopening was found. All lettering and the west wall mural are omitted, leaving a blank sign panel and plain stucco. Night lighting is illustrative. Overhead check: 2022 NAIP at 0.6 m was usable, with trees hiding the east side. The sharper Texas StratMap 2021 service returned only a placeholder image.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 506135 (3/2_0/281)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Plan outline, west recess, east wing, axes and position. Recorded maximum height of 19.15 ft (5.84 m) above the low rear grade checks the roof levels.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,22 +28,34 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c2 · local centre -97.7285986, 30.26918087",
-      "use": "2017 roof is approximately 3.8 m above the lot at the rear and rises by just over 1 m along the front.",
+      "use": "2017 roof levels above the 11th Street sidewalk: rear roof flat at 3.0 m, front roof falling from 4.2 m at the street to 3.7 m at the step. Rear grade is about 1.3 m below the sidewalk.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
     },
     {
       "kind": "reference",
-      "url": "https://atlas.thc.texas.gov/NR/pdfs/98001226/98001226.pdf#page=4",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/98001226/98001226.pdf#page=6",
       "terms": "reference-only",
-      "use": "Historic south frontage and masonry commercial building with later additions."
+      "use": "Three doors and three windows, covered west door with an electric meter, canopied lounge entry at the east end, mansard on the front and part of both sides, lower addition roof, west wall recess, cooling units and rear ventilation fan. 1998 photos on pages 27 to 35."
     },
     {
       "kind": "reference",
       "url": "https://thc.texas.gov/sites/default/files/2026-09/Overcoming_Travel_Challenges_Jim%20Crow_Texas_Instructor_Guide.pdf#page=10",
       "terms": "reference-only",
-      "use": "Cream walls, dark red sloped roof and contrasting red upper band."
+      "use": "Order of openings, dark red band above cream walls, red sill course, shingle mansard, pale canopy, blade sign and sidewalk racks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Victory_grill_2011.jpg",
+      "terms": "reference-only",
+      "use": "2011 view from the southwest: mansard return on the west side, metal roof edge, three turbine ventilators, sign square to the street and lower rear block. Mural not reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead photo m_3009743_sw_14_060_20220608, captured 2022-06-08. Pale grey roofs on both blocks, west recess, a small pale unit toward the southwest of the rear roof, open lot to the west, trees over the east side and no adjoining building."
     }
   ]
 }

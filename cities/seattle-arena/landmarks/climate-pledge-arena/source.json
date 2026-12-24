@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-arena/climate-pledge-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Climate Pledge Arena, in use as a sports and concert venue. Geometry was measured from USGS 3DEP WA_KingCo_1_2021. The prepared survey.npz identified the structure. A further 592,189 first-party EPT returns from 35 nodes to depth 10 were read for local x -110..105, y -115..105 m in the seattle-arena frame. Measured, NAVD88 metres: plaza about 37.5; roof centre x 1.6, y 11.1, turned 0.3 degrees clockwise; eaves 61.5 m from centre on each side; four bilinear roof quadrants fitted with 0.04 m standard deviation, from a nominal 73.1 at centre to 54.0 on each ridge and 48.3 on the hips at 51.5 m; eave top 50.0 at mid-side and 46.2 at corners; ridge spines about 0.5 m proud; west, east and north buttresses falling from 47 to 38.6 between 62.5 and 76 m from centre; atrium 121 m wide with its front fold 89 m south of centre and roof from about 48.6 to 44.1; four outward leaning roof sign frames reaching 76.33, so the model top is 38.8 m above the plaza. Voids in the returns located the atrium glazing and small skylight. The south buttress and columns are enclosed by the atrium and omitted. Estimated by eye from photos: eave depth, glass line 51 m from centre, column section, lean and equal spacing, bay counts, doors, canopies, solar panel layout, crown details, colours and night room pattern. The seating bowl, ice or court, scoreboards and lower levels sit below grade under an opaque roof and are not visible, so they are omitted. Signs are blank light bars with no lettering, logos or artwork. Nearby pavilions, plaza sculpture, paving and trees are outside this model. No generated building exists here, so nothing is replaced. NAIP 2023 was opened as the overhead reference. The 2023 King County orthophoto was not used because it is licensed from EagleView.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT and tiles/seattle-arena/survey.npz, local bounds x -61..64, y -80..90 m",
+      "use": "Site, extents, roof surface, eave, atrium, buttress and roof-sign heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Checked the square white rim and grey core, four green ridge spines, central crown, projecting buttresses on three sides, pointed south atrium with a glazed triangle, solar bands and one small skylight east of the fold. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Climate_Pledge_Arena",
+      "terms": "reference-only",
+      "use": "Identity, current tenants, retained roof, 20 Y-columns and four buttresses, south atrium entry"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2023/01/seattle-arena-expanded-below-grade-to-protect-landmark-exterior",
+      "terms": "reference-only",
+      "use": "Retained landmark roof and curtain wall, 400 ft nominal roof, seating bowl mostly below grade"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_N.jpg",
+      "terms": "reference-only",
+      "use": "Atrium front, two central canopies, solar bands and glazing"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_NE.jpg",
+      "terms": "reference-only",
+      "use": "Roof tile grid, crown, buttress and column rhythm, short-side canopy"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_NW.jpg",
+      "terms": "reference-only",
+      "use": "East side columns, small atrium skylight"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_SE.jpg",
+      "terms": "reference-only",
+      "use": "North and west buttresses and deep white rim"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_W.jpg",
+      "terms": "reference-only",
+      "use": "East elevation, equal column spacing and tripod buttress"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_September_2024.jpg",
+      "terms": "reference-only",
+      "use": "Leaning columns, dark curtain wall and roof sign frames"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Climate_Pledge_Arena_at_Night.jpg",
+      "terms": "reference-only",
+      "use": "Lit concrete, dark upper glazing, occupied concourse and green and blue roof sign light"
+    }
+  ]
+}

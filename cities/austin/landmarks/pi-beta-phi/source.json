@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "austin/pi-beta-phi",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Three-storey sorority house confirmed at 2300 San Antonio Street by the city address point and the UT chapter directory. Measured: plan axes, outline, portico extent, front walks (municipal 2023 survey); eaves 10.2 m, ridge 12.0 m, portico roof 10.2-10.35 m, alley wing 7.5 m, chimney tops 13.8 m and front fence line and height (2017 USGS returns, above local ground). Estimated: wall setback under the eaves, column diameter and the even spacing of six columns, floor levels, window positions and sizes, the central entrance bay, fence pier spacing, awning detail and shrubs. The west and south window rhythm was not visible in any permitted photo and is illustrative. Overhead check: public-domain USDA NAIP photos of 21 August 2024, 18 October 2020 and 8 June 2022. Lettering is omitted. Photos were used for facts only and no photo was traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 463418 (3/-1_4/7)",
+      "use": "Outline, axes, east portico extent, and MAX_HEIGHT 45.1352 US survey feet (13.76 m) for the building being replaced.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 596598, 585193, 536487 and 705674",
+      "use": "West deck, walks and parking around the house, to keep the model within its site.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 454137 · 2300 SAN ANTONIO ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7430045, 30.2868617",
+      "use": "Ridge, eave, portico, west wing and chimney heights above local ground.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/tx/2024/tx_060cm_2024/30097/m_3009743_sw_14_060_20240821.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through Microsoft Planetary Computer, captured 2024-08-21. House still standing. Pale metal hip roof with a west wing, lower roof over the street portico, six white columns, two chimneys at the ridge ends, two brick walks, white front fence and a blue-grey flat roof at the alley."
+    },
+    {
+      "kind": "reference",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/tx/2020/tx_060cm_2020/30097/m_3009743_sw_14_060_20201018.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP, captured 2020-10-18. Confirms the hips, both chimneys, the portico roof step and rooftop equipment on the alley wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/tx/2022/tx_060cm_2022/30097/m_3009743_sw_14_060_20220608.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP, captured 2022-06-08. Same roof layout and the gap to the building on the north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://deanofstudents.utexas.edu/sfl/chapter_orgpage.php?id=26",
+      "terms": "reference-only",
+      "use": "Identity and address of the active chapter."
+    },
+    {
+      "kind": "reference",
+      "url": "https://texaspanhellenic.com/pi-beta-phi",
+      "terms": "reference-only",
+      "use": "Address and chapter photos. White painted brick, multi-pane sash with pale green frames, white entrance surround with transom, black iron balcony, wall lanterns, white brick fence piers with black railings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/homedetails/2300-San-Antonio-St-Austin-TX-78705/1G6PGV_pid/",
+      "terms": "reference-only",
+      "use": "Three storeys, built in 1958."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/d/3syk-w9eu",
+      "terms": "reference-only",
+      "use": "Issued Construction Permits for 2300 SAN ANTONIO ST. Issued permits at the address. Three floors in 2004 and no new-building permit found."
+    }
+  ]
+}

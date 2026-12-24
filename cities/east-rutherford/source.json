@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "east-rutherford",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "54912ad6fe302401a2523314a8168fb98dad588f16c263b8e4d381bc496d8a9d",
+    "survey.npz": "9a4a7145852488405ea26833552cef6fb2322644bf77eb772be6bdea99698dee"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 34003",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_34003_roads.zip": "5e97ac2cd12771e4abcd944f9a0aec2273a63e328b87ca71791444858453f237"
+   }
+  }
+ }
+}

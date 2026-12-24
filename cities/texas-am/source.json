@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "texas-am",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_TX_RedRiver_3Area_B2_2018_LAS_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TX_RedRiver_3Area_B2_2018_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "c93f13157ec691e9871d8043680a358586478d279408ed0b46a2921e184dead8",
+    "survey.npz": "8fbfc69d0930426ed5051659120b12db09a4a78fc345cf5746e4560370b7bbee"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 48041",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_48041_roads.zip": "b74a8c5fbef0b9e74f58842573b7c3e14502fb3bc497e473eaeb4176a35de545"
+   }
+  }
+ }
+}

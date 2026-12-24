@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "wrigley/wrigley-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Wrigley Field ballpark alone, an original stylized reconstruction in the wrigley survey frame. Heights are above the playing field, median survey ground 181.4 m. Survey heights below are above local grade. Measured from 2 m lidar cells: grandstand facade x -52 on the west and y -78 on the south, roof front x -22 / y -48, roof back x -40 / y -65.5, roof 24.2 to 26 m, terrace band 14.1 to 15.4 m with raised rooms to about 18 m, upper deck front about 12.4 m, six light racks topping 36 to 38.9 m, left screen x 43..73, y 106..111, top 25.8 m, right screen x 127..131, y 3..27, top 21.6 m, scoreboard line (104,104) to (122,86), top about 27 m, mast 40 m, outfield wall 3.6 m, bleachers to 13.8 m, promenade 6.3 to 10.9 m. Pole returns near (2,97) and (121,3) with published 355 and 353 ft foul lines give home plate at (14.5,-9.5), rotated 6.7 degrees, about 2 m uncertain. The 400 ft centre field distance then meets the surveyed wall. Estimated: seating profile hidden under the roof, upper deck tiers, row and aisle counts, facade bay spacing, canopy, windows, truss members, screen undersides, scoreboard underside, dugouts, colours and lighting. Survey is from 2017. Later work, including the southeast corner additions and the west plaza frontage, is not dimensioned and is left out. No names, logos, numerals, advertising, statues or artwork are drawn. The pack has no generated building here, so replace is empty. The pack's 32 m terrain grid rises about 1 m into the foul ground, so the level field is drawn 1.06 m above the anchor to stay clear. Dimensions above the field stay in the survey frame. The compressed size exceeds the 17 kB guide because one object carries two seating tiers, six lattice light racks, the bleachers, scoreboard, two screens and four street fronts.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IL_4County_Cook_2017_LAS_2019, survey.npz height and ground. Local bounds x -54..136, y -80..114 m in the wrigley frame (origin -87.656, 41.948)",
+      "use": "Position, plan outline, roof and terrace heights, light rack lines, foul poles, outfield wall, bleacher, screen and scoreboard positions, field and street levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-87.658412,41.946650,-87.652623,41.950251&bboxSR=4326&imageSR=26916&size=1440,1200&format=png&f=image",
+      "use": "Overhead photo, USGS and USDA NAIP Plus, The National Map. Service text dated March 2025, capture date not returned. Checked the open bowl to the northeast, grey roof on two sides, three light racks on each side, stepped terrace roofs behind, curved scoreboard in centre, planted batter's eye, clay warning track and the plaza at Addison and Sheffield. No measuring or tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wrigley_Field_S.jpg",
+      "use": "2022 oblique aerial. Checked lattice light racks, faceted scoreboard back, both screens on frames, exposed roof trusses, open rear of the upper deck and dark green seating."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cincinnati_Reds_at_Chicago_Cubs_(September_28,_2024),_Wrigley_Field_in_Chicago_IMG075_(54300316640).jpg",
+      "use": "2024 view of Clark and Addison. Checked order of tile canopy, cream wall, paired windows, brick band, open concourse, cream fascia, terrace rail, setback rooms and red marquee outline."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wrigley_Field",
+      "use": "Identity, active Chicago Cubs venue, foul line and centre field distances, ivy wall, basket, screen areas and restoration history."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.npr.org/2017/08/12/542585335/inside-wrigley-field-the-scorekeepers-stay-true-to-baseballs-beginnings",
+      "use": "Scoreboard size of 27 by 75 feet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nbcnews.com/sports/mlb/chicago-cubs-host-2027-mlb-star-game-wrigley-field-rcna222480",
+      "use": "Current status. Selected to host the 2027 All-Star Game."
+    }
+  ]
+}

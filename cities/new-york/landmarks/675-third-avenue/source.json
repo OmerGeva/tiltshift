@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "new-york/675-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model of the 1966 office slab at 675 Third Avenue, also 201 East 42nd Street, shown before its residential conversion. NYC Open Data supplies the footprint, avenue angle and roof tiers at 8.3, 21.9, 67.1 and 110.7 m, the 114.5 m lift housing and the cooling tower plan. Floors use the published 11 ft 4 in slab height above an estimated 8.2 m street storey, which agrees with the surveyed tiers. Window pairs per facade follow photographs by eye, with spacing divided evenly. Fin depth, colours, crown panel height, roof deck levels below the parapet, water tank, membrane areas, street bays, canopy, planters and room lighting are estimates. The blank lift core and window bays on the east face, and the whole north face, are partly inferred because available photographs do not show them fully.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037549, DOITT 255079",
+      "use": "Site, footprint check, avenue orientation, 1966 date and 373.88 ft roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013160001, 675 3 AVENUE",
+      "use": "Address, lot, office class and floor count check",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 255079, new-york/3/3_2/6",
+      "use": "Roof tiers, tower and wing plans, lift housing and mask position from local full-detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "source_id 1212002033, BIN 1037549",
+      "use": "Position and plan size of the rooftop cooling tower",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, exact capture date not stated. Overhead check of the slab, brown lift housing against the east edge, pale roof membrane, round tank near the northwest corner, three-fan cooling tower in the south well, and abutting building to the east. Visual facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "NYC OTI 2022 orthophoto. Clearer overhead check of the avenue wing strip, north shoulder, low retail roof and rooftop layout. Visual facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "use": "NYC OTI 2018 orthophoto. Planted roof on the north shoulder and the open corner plaza. Visual facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.durst.org/uploads/properties/7/marketing_flyer/675Third_Roundup_2022-03-01__1_.pdf",
+      "use": "Southwest exterior photo. Ten windows on 42nd Street, paired bays with taller covers through the crown, four-storey avenue wing, corner plaza, piers and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.terrapinbrightgreen.com/wp-content/uploads/2014/03/Midcentury-unModern_Terrapin-Bright-Green-2013.pdf",
+      "use": "Emery Roth & Sons, 32 storeys, 11 ft 4 in slab height, anodized aluminum spandrels, V-shaped column covers and tinted glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2018/02/temp-agency-stays-put-at-675-third-avenue/",
+      "use": "Southeast exterior photo. East facade fins beside a blank wall section, and the adjoining brick building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2026/11/northwind-metroloft-david-wener-675-third-avenue/",
+      "use": "Conversion to apartments financed in November 2026 and described as an interior fit-out without structural work. The model shows the earlier office building."
+    }
+  ]
+}

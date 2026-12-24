@@ -3,14 +3,14 @@
   "id": "austin/o-henry-museum",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "A cottage at the East Fifth Street walk in Brush Square. The roof and porch step within the city envelope. The cross gable, spindle profiles, individual windows, colour trim and garden beds are interpreted.",
+  "checked": "2026-12-24",
+  "description": "An 1886 frame cottage facing the East Fifth Street walk in Brush Square. Measured: roof plan, ridges, valley, eaves and porch roof level from the 2017 USGS returns, fitted with one 0.6 pitch. 88% of the 833 returns near the fitted roof lie within 0.2 m. The returns extend farther east and south than the simplified 2023 municipal outline, and the state overhead photographs agree, so the outline sets only the site, axes and survey mask. Estimated by eye: wall setback under the eaves, floor height, chimney size and position, window and door sizes, truss, posts, balustrade cutouts, colors and planting. The rear openings, the spacing of the east windows, room lighting and porch light are interpreted, since no permitted view of the rear was found. Trees stand at public inventory points. Heights are reduced from the 10 to 14 m canopy in the returns, and the crape myrtles are kept low, so the roof and porch stay visible.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 568924 (3/0_-1/23)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, axes, survey mask and comparison with the recorded maximum height of 20.35 ft, taken as the chimney tops.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -27,8 +27,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · local centre -97.73911536, 30.26568098",
-      "use": "The roof is mostly below six metres. The few much higher returns over the east side disagree with the municipal survey and were not used for the ridge.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · 14 m around -97.73911536, 30.26568098",
+      "use": "Roof planes: ridges near 5.25 m, eaves near 3.4 m, the valley between the rear wings, the hipped west bay, the low porch roof and local ground. Returns above 5.6 m over the east wing are oak canopy.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -36,8 +36,8 @@
     {
       "kind": "data",
       "dataset": "atx-trees",
-      "record": "Public tree points within 20 m of the cottage, west of the East Fifth walk and at the east wall",
-      "use": "Check the sightline to the porch and thin the overlapping crowns immediately beside it.",
+      "record": "Live Oak 45 in, 9.3 m east and 3.9 m south of the origin in model axes · Crapemyrtle 11 in and 9 in beside the front walk",
+      "use": "Positions and species of the three trees drawn with the model.",
       "url": "https://datahub.austintexas.gov/d/wrik-xasw",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -46,7 +46,7 @@
       "kind": "data",
       "dataset": "atx-surfaces",
       "record": "2023 walkway OBJECTID 489808",
-      "use": "Front walk to East Fifth and the north edge of the cottage.",
+      "use": "Position of the walk to East Fifth, used to align the front steps, and of the west walk that meets the accessible ramp.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -55,19 +55,43 @@
       "kind": "reference",
       "url": "https://limbacher-godfrey.com/project/o-henry-house-museum-restoration/",
       "terms": "reference-only",
-      "use": "The 1886 frame cottage was moved to Brush Square. The Eastlake porch includes turned posts, brackets and cutout balustrades."
-    },
-    {
-      "kind": "reference",
-      "url": "https://travelthruhistory.com/texas-exploring-o-henrys-austin/",
-      "terms": "reference-only",
-      "use": "Cream siding on the cottage."
+      "use": "Moved 1886 frame cottage. Photographs checked for the open gable truss, paired shutters with slate surrounds, screened door, steps beside the gable, flat scroll-saw balustrade, spandrels and lattice."
     },
     {
       "kind": "reference",
       "url": "https://www.brushsquaremuseums.org/the-museums",
       "terms": "reference-only",
       "use": "Mature oaks in Brush Square."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:O_henry_museum_2007.jpg",
+      "terms": "reference-only",
+      "use": "West side: projecting hipped bay, two brick chimneys, clapboards and the ramp to the porch end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:O._Henry_Museum,_oblique_view_-_Austin,_Texas_-_DSC09190.jpg",
+      "terms": "reference-only",
+      "use": "East side windows, gable overhang, king post and half-wheel ornament."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:O._Henry_Museum,_oblique_view_-_Austin,_Texas_-_DSC09301.jpg",
+      "terms": "reference-only",
+      "use": "Low metal porch roof below the shingle eave, porch post spacing and front walk."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph. Texas Geographic Information Office, January 2021, leaf-off, listed by the publisher as CC0. Shows a pale porch roof strip on the north side, a cross ridge meeting the rear wing, a hipped west bay and evergreen oak over the east wing. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead photograph, January 2020. Same roof layout, with the walks north and south of the cottage."
     }
   ]
 }

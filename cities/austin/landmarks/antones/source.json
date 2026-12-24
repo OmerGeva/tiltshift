@@ -3,14 +3,14 @@
   "id": "austin/antones",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The city survey combines several buildings and its maximum overstates the roof height above this club. The model separates the old dealership from the adjoining lower shops. Roof heights use the 2017 returns. The blue sign frame, doors and brick colors are interpretations without logos.",
+  "checked": "2026-12-24",
+  "description": "The low East Fifth Street block as the early 2023 city survey recorded it, with the club at its centre. Heights, party walls, deck slopes, stepped parapets and the larger rooftop units come from the 2017 lidar returns. The street and alley lines and the east end keep the 2023 municipal outline, because the returns sit about 1.6 m south of it. Estimated by eye from photographs: bay widths, sills, window bars, cornice, entrance recess, marquee size and all colors. The openings of the brown brick corner to the west and the party walls are plain estimates, since no permitted photograph of them was found. The marquee boards, sign tube and faded wall bands carry no lettering or logo, and the painted mural next door is reduced to plain red brick. 307 and 311 East Fifth, east of the club, were approved for demolition in 2023 for the Hotel Trinity. They remain here to match the period of the surrounding survey. The hotel needs its own measured object. The roof layout was compared with the January 2021 StratMap orthophoto, which was not traced or measured.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 503420 (3/0_-1/25)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, municipal outline, axes, street and alley lines, and the survey volume that this object replaces.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -27,29 +27,53 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · local centre -97.74031782, 30.26604771",
-      "use": "The upper band of the central roof runs from approximately x −14 to x +1, at about 8.2 m above grade. Distinguishes the venue from shorter adjacent storefronts in the same municipal outline.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · 63,758 returns within 70 by 50 m of -97.74031782, 30.26604771",
+      "use": "Heights above the Fifth Street walk. Club front parapet 8.74 m, side parapets stepping from 8.7 to 7.9 m, deck 7.9 m falling to 7.5 m. 307 East Fifth deck 4.5 to 3.7 m, stepped parapet to 6.12 m. 311 front parapet 5.21 m with a rear roof about 0.9 m lower. West buildings 5.1 and 4.2 to 4.5 m. Party wall breaks and positions and sizes of the larger rooftop units.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
     },
     {
       "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph. Texas Geographic Information Office, StratMap, flown by Surdex in January 2021, listed as CC0 1.0 in the TxGIO catalog. Checked five roofs in a row, white decks on the club, 311 and the corner, a grey deck on 307, scattered small coolers, twin ducts on the roof west of the club and a flat parapet line along the street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.culturemap.com/news/entertainment/03-03-15-antones-nightclub-venue-new-location-downtown-east-fifth-street",
+      "terms": "reference-only",
+      "use": "Pale brick, three wide bays on two floors, central entrance, corbelled cornice below a plain parapet, sign bands and an angled marquee in the 2015 proposal image. The former Maxey Glass building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.culturemap.com/news/entertainment/antones-nightclub-50-year-lease",
+      "terms": "reference-only",
+      "use": "The built front at night. Dark steel sash, open recessed entrance, white V-shaped reader boards, amber bulbs below and blue neon above the west board."
+    },
+    {
+      "kind": "reference",
       "url": "https://antonesnightclub.com/about/location-directions-parking/",
       "terms": "reference-only",
-      "use": "305 East Fifth frontage."
+      "use": "305 East Fifth frontage. The header photograph shows the marquee projecting over the walk with bracing above."
     },
     {
       "kind": "reference",
-      "url": "https://austin.culturemap.com/01-12-16-exclusive-photos-first-inside-look-antones-new-location-fifth-steet-downtown/?rebelltitem=8",
+      "url": "https://austin.towers.net/demolition-pending-for-downtown-austin-hotel-planned-at-fifth-and-trinity/",
       "terms": "reference-only",
-      "use": "Former automobile dealership."
+      "use": "October 2023 report. Stepped red front with tan window frames at 307, charcoal walls with stone piers and ribbon windows at 311, and the approved demolition of both."
     },
     {
       "kind": "reference",
-      "url": "https://static1.squarespace.com/static/69287181e692df576ee55337/t/692e25120dbd986fd44dd877/1764631827027/AustinsMusicScene-1stEd-Galley-Nov25.pdf#page=17",
+      "url": "https://austin.towers.net/new-downtown-austin-hotel-tower-planned-at-fifth-and-trinity-corner-site/",
       "terms": "reference-only",
-      "use": "Blue neon at the Fifth Street address."
+      "use": "Both eastern buildings date from the 1920s and the club is outside the hotel site. Street views of 307 and the Trinity corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hospitalitynet.org/announcement/41015396/hotel-trinity-autograph-collection-to-open-in-late-2026",
+      "terms": "reference-only",
+      "use": "The hotel at 311 East Fifth is announced to open in late 2026."
     }
   ]
 }

@@ -3,14 +3,14 @@
   "id": "san-francisco/exploratorium",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Exploratorium. DataSF footprint and mask. Estimated height reference 14 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Surveyed pier structures with simplified rooflines.",
+  "checked": "2026-12-24",
+  "description": "Exploratorium campus, Piers 15 and 17. Original stylized reconstruction. Measured from classified USGS lidar on a 0.5 m grid, using a local deck near 3.7 m NAVD88 as zero: shed outlines, roof slopes, clerestory monitors, canopies, bulkhead pavilion, observatory, water court and footbridges. DataSF supplies the location, orientation and replacement mask; its older outline joins the piers. Estimated by eye from photos: arch size, window and door spacing, portal size, mullions, solar panel divisions, materials, colors. Night occupancy is invented. Simplified rooftop equipment. Water court and curb follow the map ground instead of tide level. Lettering, logos, outdoor exhibits, artworks and moored boats are omitted. No photo was traced, measured or used as a texture.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 4 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_5/3",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation and extent of the replaced survey building.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1602.70, 2862.82 m, radius 277 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 175 m half-width window centred on -122.397808, 37.80179295",
+      "use": "Outlines, deck edges, roof elevations and slopes, monitors, canopies, observatory and bridges. Median height per 0.5 m cell.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4000,37.8003,-122.3956,37.8033&bboxSR=4326&imageSR=26910&size=1500,1294&format=png&f=image",
+      "use": "Overhead photo. USGS National Map NAIP Plus, USDA tile m_3712213_se_10_060_20220518, captured 2022-05-18. Checked two separate sheds, open water and two footbridges between them, solar fields split by the monitor and expansion joints, the detached observatory, and Pier 17 roofing that changes color at mid-pier."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Exploratorium_entrance_at_Pier_15,_SF_(Sep_2018).jpg",
+      "use": "Bulkhead arch, gabled parapet, pale scored stucco, gridded glazing and doors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Exploratorium_-_South_Side.jpg",
+      "use": "Three-bay south end of the bulkhead, two window sizes, darker shed walls with high sash."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Exploratorium_Pier_15_(San_Francisco).JPG",
+      "use": "Dark metal entrance portal, concrete shed and canopy at the plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/design/buildings/exploratorium-designed-by-ehdd_o/",
+      "use": "Full-length clerestory, photovoltaic roof, two-story glass observatory and removal of decking between the piers."
     }
   ]
 }

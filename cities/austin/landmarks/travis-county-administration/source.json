@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/travis-county-administration",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Office tower at 700 Lavaca Street with two low wings. Measured from the 2023 municipal outline: placement, street axis, the 60 degree parallelogram (about 35.5 by 70.6 m) and the wing corners. The recorded top elevation of 735.96 ft (224.3 m) sits 64.2 m above the map's 160.1 m grade at the anchor. The record's 222.4 ft height counts from the lowest grade on the sloping site. Estimated by eye from photographs: the split between main roof (59.0 m) and rooftop enclosure, 3.86 m storeys, 13.2 m wings, blade and notch depths, enclosure size, cooler, wing glazing extent, forecourt and colours. The north wing glazing assumes the half-turn symmetry of the plan because no permitted north photo was found. The base map supplies the plaza paving. Lettering, seal and flag emblems are omitted. Night rooms are illustrative. The overhead comparison uses January 2021 StratMap imagery. No later permitted overhead photo was found.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 504304 (3/-1_0/14)",
+      "use": "Outline, street axis, tower and wing corners, replacement anchor, and ELEVATION and MAX_HEIGHT for the highest point.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 394815 · 700 LAVACA ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, Texas Geographic Information Office and Capital Area partners, acquired by Surdex in January 2021. Viewed for a sheared tower roof, notched short ends, eleven tapered piers on each long front, a central parallelogram enclosure with an open southwest cooling yard and two fans, pale low roofs north and south, a joint in the north roof edge and brick forecourt squares. No measurements or pixels taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:700_Lavaca_Street_Austin_Texas_Travis_County_Offices.jpg",
+      "terms": "reference-only",
+      "use": "February 2019 street view from Seventh and Lavaca. Tan brick piers, six and twelve bay fronts, reflective glass with darker spandrels, open base, dark glazed low corner beside a brick wall, green wall and paired flags."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loopnet.com/property/700-lavaca-st-austin-tx-78701/48453-194308",
+      "terms": "reference-only",
+      "use": "Search summary only, page not opened: 15 storeys, built 1981, 366,376 sq ft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.statesman.com/story/news/local/2012/09/22/appraisal-countys-contract-price-reasonable-for-700-lavaca/9760571007/",
+      "terms": "reference-only",
+      "use": "Search summary only, article not opened: 15 storey county office building with an adjacent garage and a Lavaca Street plaza."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.traviscountytx.gov/tnr/contact-us",
+      "terms": "reference-only",
+      "use": "Search result listing the county's current use of 700 Lavaca Street."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098, sampled from the pack terrain at -97.7452395, 30.2703111",
+      "use": "Local grade of 160.1 m, subtracted from the recorded top elevation.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

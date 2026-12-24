@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/601-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "601 Montgomery Street, 20-storey office tower at Montgomery and Clay. Measured: DataSF footprint, orientation and mask. USGS laser returns give a 77.4 m roof and 78.6 m parapet above the Montgomery Street ground, lowered 0.8 m to the ground at the centre, plus the 3.97 m storey pitch, sloping sills, roughly 3.7 m bays, eight-sided roof rail, plant frames and 84.9 m penthouse. The laser walls sit about 0.7 m south of the footprint. The model keeps the footprint position to match its neighbours. Estimated: corner cut size, window and rib widths, two-storey base divisions, small roof equipment, colours and night lighting. The lower west wall behind the adjoining building is left plain. Bank signs are omitted. Photos were used for facts only, without tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002076, lot 0208026. Filtered row 2075. Pack san-francisco/3/2_4/87",
+      "use": "Placement, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 60 m square radius around -122.4035254, 37.7948453",
+      "use": "Roof, parapet, maintenance rail, plant and penthouse heights and positions, 3.97 m storey pitch, facade relief and bay spacing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4042,37.7943,-122.4028,37.7954&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, tile m_3712213_se_10_060_20220518, captured 2022-05-18. Observed a red roof deck out to a pale parapet, cut corners, an eight-sided inner frame, dark gridded wells east and west, a pale central penthouse, plant to the south, small pale roof pads to the north, and a separate lower roof to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/601-montgomery-street/",
+      "use": "Exterior photos checked for beige precast walls, dark windows wrapping the cut corners, sloping sills, bay counts and the two-storey colonnade. Lists 1978."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.emporis.com/buildings/118849/601-montgomery-street-san-francisco-ca-usa",
+      "use": "Search summary only: 20 storeys, completed 1979."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0208&lot=026",
+      "use": "Building permits for the lot. 20 existing storeys, office use, and filings through September 2026 show the building still stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?mapblklot=0208026",
+      "use": "Parcel 0208026 carries the address 601 Montgomery St."
+    }
+  ]
+}

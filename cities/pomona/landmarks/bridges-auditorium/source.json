@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "pomona/bridges-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Bridges Auditorium. Measured from USGS lidar, in pack metres about origin -117.714, 34.098 and heights above the west plaza at 367.71 m: lower building x 141.3-214.0, y -15.6..42.6; auditorium block x 157.4-198.1, y -6.6..33.5 with its parapet at 22.4 m; entrance roof 14.4-15.1 m; side wings 13.3 m with 14.0 m parapets; west corner rooms 13.8 m; east roof 15.8 m; east penthouse 19.35 m; conical roof 19.3-25.1 m; ventilator top 26.4 m; ledge 12.6 m; south terrace 0.3-0.4 m with stair landings at -1.2 m; street to the south about -3 m. Lidar returns on the arcade walls give five openings on each of the west, south and north sides, with pier spacing near 5.53 m west and 5.42 m north and south. Model heights are raised 0.52 m because the pack's 32 m terrain grid lies that far below the plaza at the origin. The north loggia floor is raised about 0.2 m and the foot of the southeast stair about 0.5 m so that the smoothed terrain does not cover them. Estimates: arch springing and crown heights, wall thickness, copper crown radius, trim, doors, windows, dentil spacing, handrails, colours and night lighting. The north arcade doors and the east windows were not seen in a photograph and are interpretations. Composer names, relief panels, sign lettering and posters are omitted. The nearby cypresses and oaks are not modelled. No generated building exists in this pack, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, tiles/pomona/survey.npz sha256 105218f0...4190, local bounds x 130..230 m, y -40..60 m, plus 181,880 EPT returns in the same bounds (EPT depths 0-12, classes 1, 2 and 18)",
+      "use": "Site position, plan edges, roof levels, parapets, arcade pier spacing, terrace, stairs and ground levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-117.712808,34.097459,-117.711291,34.098721&bboxSR=4326&imageSR=4326&size=800,800&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from The National Map, USGS and USDA NAIP, capture date not reported by the service. Checked by eye: pale square roof with a round green crown, broad parapet, small equipment at the northwest and southeast roof corners, penthouse on the east roof, projecting corner rooms, south terrace with stairs, detached neighbours. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridges_Auditorium_march.jpg",
+      "terms": "reference-only",
+      "use": "West front: five arches, three central doors with round windows above, five attic panels, red and cream dentil band, ribbed upper parapet, reddish vault."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pomona.edu/node/8692",
+      "terms": "reference-only",
+      "use": "May 2026 article and photos. In use, with a larger restoration planned. Aerial view checked for the south arcade, roof cone, green crown, terrace and corner windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bridges_Auditorium",
+      "terms": "reference-only",
+      "use": "Identity, 450 N. College Way, architect William Templeton Johnson, completed 1931, porticos on the front and sides, current ownership."
+    }
+  ]
+}

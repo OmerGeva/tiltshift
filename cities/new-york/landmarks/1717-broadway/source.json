@@ -3,15 +3,33 @@
   "id": "new-york/1717-broadway",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "A simplified rotated shaft above the surveyed corner parcel. The screened roof goes to the hotel’s 753 ft height. Floor bands, the two hotel sections and the canopy are estimated.",
+  "checked": "2026-12-24",
+  "description": "Two turned glass shafts and a rotated plant screen over a Broadway podium. Measured: podium footprint, plan corners of both shafts, the penthouse and the side bays, and their roof levels (27.2, 113.1, 208.4 and 231.9 m above the surveyed base), from NYC CityGML roof planes. Those planes were moved 0.55 m west and 0.78 m north to meet the building footprint, then trimmed by up to about 0.2 m at party walls. Estimated: storey and mullion spacing, belt positions, lobby height, parapet depth, canopies, columns, small roof equipment, colours, blue edge lighting and lit rooms. Cooling tower sizes are approximate and the pair is centred in the screen. Signs, flags and lettering are left out. The 2024 orthophoto was compared by eye with a straight-down preview; it was not traced or measured.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1262648, BIN 1024849, nyc-buildings-000.csv line 12983",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 224.94 m.",
+      "use": "Podium outline, position, bearing and replacement centroid.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 1262648, BIN 1024849, DA_WISE_GMLs/DA12_3D_Buildings_Merged.gml",
+      "use": "Roof and wall planes for the podium, both shafts, side bays, penthouse and their heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "source_id 1212001165 and 1212001166, BIN 1024849",
+      "use": "Number, approximate size and bearing of the two rooftop cooling towers.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
@@ -26,21 +44,45 @@
     },
     {
       "kind": "reference",
-      "url": "https://www.1717bway.com/home",
-      "terms": "reference-only",
-      "use": "Check overall height and street frontage."
-    },
-    {
-      "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/1717_Broadway",
       "terms": "reference-only",
-      "use": "Shape of the hotel tower, split between hotels and color of its glass."
+      "use": "68 floors, two hotels split at the 35th floor, glass cladding."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, opened at the site. Shows a rotated open plant screen with two fan units, an angular upper roof, a wedge terrace on the Broadway side and a deeper podium terrace along 54th Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1717_Broadway_(55282698152).jpg",
+      "terms": "reference-only",
+      "use": "2026 street corner view. Podium glass, bronze columns, canopies and shaft setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1717_Broadway_001.jpg",
+      "terms": "reference-only",
+      "use": "2022 view. Dark mullion grid with paired sill lines and brown belts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1717_Broadway_002.jpg",
+      "terms": "reference-only",
+      "use": "2024 view. Pale vertical fins on the plant screen, belts and chamfered corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1717_Broadway_Feb_2017.png",
+      "terms": "reference-only",
+      "use": "Dusk view. Blue edge lighting on the parapets and belt positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Courtyard_by_Marriott_New_York_Manhattan-Central_Park_2023_jeh.jpg",
+      "terms": "reference-only",
+      "use": "54th Street side. Dark party wall, bronze bands, canopy and columns."
     }
   ]
 }

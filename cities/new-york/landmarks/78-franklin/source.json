@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/78-franklin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the middle of three matching 1866-68 marble store and lofts. Measured: footprint, frontage angle and roof height from NYC data, and 2017 lidar roof fall, party parapet, cross screen and bulkhead heights. The lidar sits 1 to 2 m off the footprint, so roof features were moved to fit and their plan positions are approximate. Estimated: floor heights, window sizes, molding depths, storefront infill, fire escape details, rear wall, colors and occupied rooms. PLUTO lists six floors and the landmark report five. The street front shows five and is modeled that way.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 258177, BIN 1001920",
+      "use": "Plan, placement, frontage angle, 79.64 ft roof height and construction year.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001750004, 78 Franklin Street",
+      "use": "Address, lot frontage, class S9 and age.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 30 m each side of E 584088.95 N 4507939.13 (EPSG:6347)",
+      "use": "2017 roof levels, party parapets, cross wall and front bulkhead heights above the Franklin Street roadway. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1711.pdf#page=139",
+      "use": "NYC LPC Tribeca East report pp. 134-135 and plate P18. Address, 1866-68 date, attribution to Samuel A. Warner, five stories, three segmental bays, marble facing, sill courses, paneled balustrades, bracketed metal cornice and cast-iron storefront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, level 20 around the site, inspected 2026-12-24. Plain gray seamed rear roof, paler front deck with dark joints, bulkhead by the east parapet, cross screen, small hatch, thicker parapet at the northeast corner, taller no. 80 to the west and tan roof of no. 76 to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_January_2023_064.jpg",
+      "use": "Head-on view of nos. 80, 78 and 76. Light cornice on no. 78, window rhythm, end piers, two-over-two sash and fire escape on the two west bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_January_2023_063.jpg",
+      "use": "Oblique view of cornice brackets, sill courses and stair direction."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_November_2021_082.jpg",
+      "use": "Cream storefront with three columns between end piers, and drop ladder."
+    }
+  ]
+}

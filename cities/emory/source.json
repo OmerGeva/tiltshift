@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "emory",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar GA_Statewide_B3_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B3_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "d05e21875913cd7596299aea478292d0d188f3076fdaae8f0cd28e3e8c9802c1",
+    "survey.npz": "c3bc0fd72ee0093cb95fae723657c77735f9101d6b13895d04e54a1e8afd7340"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 13089",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_13089_roads.zip": "f4f3cb524a136a2cb81bf0bc0f56f770c557094e1129e4bee0b066108e9e0c6a"
+   }
+  }
+ }
+}

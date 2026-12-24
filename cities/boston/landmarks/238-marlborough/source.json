@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/238-marlborough",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the single five-storey rowhouse at 238 Marlborough Street. The survey record covers the whole row and is named 240 Marlborough St, but its Parcel_ID, the supplied coordinate, the city's current parcel and address layers and the one raised roof section all identify 238. Measured from Boston 3D: width between party walls (about 8.1 m), main depth (16 m), bearing, roof at 21.4 to 22.1 m, stair penthouse at 23.8 m and the light well. The model is 8.4 m wide so its party walls cover the seams with both neighbours. The survey flattens the front bay of this house, so its plan is estimated from the measured bays next door. Estimated by eye: storey heights, eave line, front and rear slate slopes, bay slate cap, window sizes, entrance, stoop, fire balconies, hedge and roof deck extent. The rear facade was not seen in a street-level photo and its window layout is illustrative. Night lighting is invented. House numbers and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-G66QY-O75S2-2NVG6, sheet BOS_G_4, raised roof section over parcel 0503361000",
+      "use": "Party wall positions, building depth, bearing, main roof heights, stair penthouse and light well. Adjoining bays in the same record guide the estimated bay depth. The record spans the whole row; only this section is replaced.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, captured spring 2023, zoom 20 around the site. Raised party walls, dark front and rear slopes, timber deck, equipment along the west side, rooflights, penthouse and light well checked by eye. Not traced or measured. Publisher item 6c7009c789354573a42af7251fb768a4 states no restrictions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, captured spring 2021. Second check of the same roof layout and the connection to both neighbours. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/238-marlborough/",
+      "terms": "reference-only",
+      "use": "Address, 1881 construction, position between 236 and 240, fifth storey added about 1912 to 1914. 2013 facade photograph viewed for materials, colours, bay, door and window arrangement. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/240-marlborough/",
+      "terms": "reference-only",
+      "use": "Identity and appearance of the western neighbour, to separate the two houses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Current city address for parcel 0503361000 is 238 Marlborough St. No coordinates used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels_current/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "The supplied coordinate falls in parcel 0503361000. No boundary geometry used."
+    }
+  ]
+}

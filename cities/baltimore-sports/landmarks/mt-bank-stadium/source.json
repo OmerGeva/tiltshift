@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "baltimore-sports/mt-bank-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "An open football bowl at 1101 Russell Street with a lower tier, grey club tier, suite glazing and four upper decks split at the corners. Centre, axis, tier radii, deck heights, light bank heights, terrace and brick tower positions were read from the 2014 USGS survey after rotating it 20 degrees clockwise. The surveyed bowl is folded about both field axes, since mirrored differences are small. Video board sizes come from published facts. Estimates: the seat height of the corner boards, installed after the survey, wall bay spacing, arches, glazing, screens, raker and column sections, club and suite levels hidden from above, two slim rim masts, and the size of the blank green panels. The field is regulation size and unlettered. Not modeled for lack of permitted measurements: the North Plaza buildings and east side beer hall completed by 2026, the field level end suites, and the escalator additions at the southeast and northwest corners. The lidar top surface includes trees and has a 2 m cell, so edges are good to about 2 m. The 2025 state aerial shows construction in progress and was used only for visual comparison. The full mesh exceeds the compressed size guide because four curved decks, two curved lower tiers, eight open light trusses and a wall with 50 separate bearings share few repeated edges.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_PA_SandySupp_2014_LAS_2016 · tiles/baltimore-sports/survey.npz · local bounds x -200..80, y -350..-90 m from -76.622, 39.28 · fitted centre x -61, y -225, axis -20 degrees",
+      "use": "Mirror-symmetry fit for centre and axis. Heights above the field: field 0 (ground 2.9 m in the pack), lower tier 1.5 to 10, club tier 14 to 18, sideline upper decks 30 to 47, end upper decks 25 to 39, sideline light banks 56, end light banks 48, terrace 26, brick towers 40, stair blocks 34. Upper rim radii 112 m on the short axis and 122 m on the long axis. Outer grade is 3 to 5 m above the field.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_PA_SandySupp_2014_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mdgeodata.md.gov/imagery/rest/services/SixInch/SixInchImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Required overhead comparison. State of Maryland MD iMAP six inch imagery, Baltimore City flown in 2025, viewed for the site only. Confirms four split upper decks, eight rim light banks, corner boards, plaza construction to the northeast and field works at the west end. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Checked as a public-domain federal overhead alternative. The state image was clearer and more recent."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.baltimoreravens.com/stadium/information",
+      "terms": "reference-only",
+      "use": "Address, height of 185 feet, two end boards of 200 by 36 feet, four corner boards of 33 by 44 feet above the corner suites, front row six feet above the field and current use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/M%26T_Bank_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 1998 opening, operating status, tier names, grass surface and renovation completed in 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gensler.com/projects/mt-bank-stadium",
+      "terms": "reference-only",
+      "use": "Scope and 2026 completion of the renovation, including the separate gatehouse."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium_Aerial_2022.jpg",
+      "terms": "reference-only",
+      "use": "North entrance: brick arches, two banded towers, glazed bays, steel rakers, pale soffit and truss light banks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium_in_Baltimore.jpg",
+      "terms": "reference-only",
+      "use": "August 2025 view of seat colours, grey club tier, corner board backs, terrace and southeast brick towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "2021 interior view of suite levels, corner boards, light banks, rim cabin and end boards."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium_Exterior_at_Night.jpg",
+      "terms": "reference-only",
+      "use": "Night character of the soffit, concourse levels and light banks."
+    }
+  ]
+}

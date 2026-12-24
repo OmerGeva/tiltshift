@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/st-charles-row",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The attached row at 1, 3, 5, 7, 9 and 11 St. Charles Street, which the city survey stores as one building. The outline, the taller south pair and their deeper rear wall follow the 3D survey. Laser returns set the four lower bows, cornices near 10.8 and 13.1 m, roofs near 13.35 and 15.6 m, party parapets, decks, chimneys and hatches. Heights use the survey's rear yard base so the roofline agrees with the neighboring survey buildings. Laser ground returns put the street about 2.1 m above that base. The regional terrain omits this step, so the stoops, garden storey and lower facade are stretched to meet the map. Real height above the sidewalk is about 11.2 m at Nos. 5 to 11. Window sizes, party line positions within the lower roof, rear openings, trim, floor levels, chimney sections and light patterns are estimates. No clear facade photo of Nos. 1 and 3 was found, so their doors, windows, side openings and colors are estimated from the survey shape and adjoining houses. The stair house and terrace at No. 11 follow city review documents and the 2025 aerial, with estimated size. The proposed pergola, tall new chimney and north wall windows could not be confirmed and are omitted. All geometry is original.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS top-down orthophoto, spring 2025. Published with no restrictions. Inspected the taller south pair, white party copings, tan terrace and dark stair house at No. 11, gray deck and pale hatches at No. 9, paired skylight and reddish deck at the south. No tracing, pixel measurement or texture use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS top-down orthophoto, spring 2023. Compared the six bows and confirmed that the No. 11 terrace appeared after this photo. No image or measurement incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/file/2021/07/11StCharlesSt%20presentation.pdf",
+      "terms": "reference-only",
+      "use": "City landmark review of 11 St. Charles Street. Photos show red brick, a round bow, slate mansard, faceted bay dormer, charcoal trim, bracketed door hood, stoop and stucco north wall. Plans were not reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/file/2022/06/11%20Saint%20Charles%20Street%20presentation.pdf",
+      "terms": "reference-only",
+      "use": "City landmark review of the later rooftop design. Checked the storey count, the door and bow order, and the presence of a rear terrace and sloped stair house. Drawings were not traced or reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://careyandgiampa.com/ma-real-estate/boston/5-saint-charles-st--mls-73186665",
+      "terms": "reference-only",
+      "use": "Exterior photo and listing facts for No. 5: brick and stone, four levels, stoops, brown bands and the rhythm toward Nos. 7 to 11. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Parcels_FIRM_address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City parcel records confirm six addresses, 1 to 11 St. Charles Street, and that the target point is at No. 5. Parcel coordinates were not used in the geometry."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-G8DN8-AYJOD-HUHK0, sheet BOS_H_5, catalog name 5 ST CHARLES ST",
+      "use": "Site, row outline, party step, south end bow and surveyed roof levels. One record covers all six attached houses.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 45 m of longitude -71.0718497, latitude 42.3471836",
+      "use": "Roof and cornice levels, the six bow centers, party parapets, roof decks, chimneys, hatches and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

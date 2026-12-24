@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "austin/moontower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Moontower, an 18-storey student residence completed in 2020 at 2204 San Antonio Street. Measured from the municipal survey: the 35.3 by 45.4 m outline, its heading and the 56.8 m high point. Estimated: 2.93 m typical storeys above an 8 m base, the third-floor courtyard and its depth, the 2 m terrace setback above floor 5, corner bay sizes, window counts and spacing, the pool deck, penthouse and rooftop equipment. West and north openings are simplified because no clear direct photo was found. The rooftop name is a blank coloured band without lettering. The interior light pattern is invented. Overhead check: public-domain NAIP imagery from The National Map was inspected for roof layout only and not traced or measured. The 2021 StratMap image service returned only a placeholder pattern for this site. The available 2017 USGS lidar predates the building.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 732897 (3/-1_4/19)",
+      "use": "Four-corner outline, heading of -4.8 degrees, and MAX_HEIGHT 186.408 US survey feet (56.8 m) as the top of the rooftop frame.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 219111 · 2204 SAN ANTONIO ST",
+      "use": "Address match. The point falls inside the outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7438,30.2851,-97.7425,30.28625&bboxSR=4326&imageSR=32614&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS and USDA NAIP Plus, exact capture date not established, showing the completed building: courtyard slot on the east side, pool at the south-east, pale membrane roof, long central overrun, several condenser groups and narrow gaps to the buildings at the north and west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?original_address1=2204%20SAN%20ANTONIO%20ST",
+      "terms": "reference-only",
+      "use": "City permits: old office demolished in 2018, new 18-floor shell with 166 homes and below-grade garage in 2019, and pool deck on floor 18."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gensler.com/projects/moontower-student-housing",
+      "terms": "reference-only",
+      "use": "Identity, white and grey wall pattern, corner glass and south elevation, seen in the architect's photos."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.datumengineers.com/our-work/moontower.html",
+      "terms": "reference-only",
+      "use": "Terrace above floor 5, dark courtyard wall, rooftop pool, tree, open white frame and condensers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lvcollective.com/work/moontower-austin/",
+      "terms": "reference-only",
+      "use": "East elevation floor count, staggered window strips and four levels of underground parking."
+    },
+    {
+      "kind": "reference",
+      "url": "https://oceanwestcp.com/properties/moontower/",
+      "terms": "reference-only",
+      "use": "Street entrance with number 2204, concrete columns and planters, wood soffit and glazed upper lobby."
+    }
+  ]
+}

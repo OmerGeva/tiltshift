@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "charlotte-sports/spectrum-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2016 USGS lidar (2 m grid, top returns plus the ground grid, so heights are absolute and then referred to 219.15 m at the placement point; the raw above-grade grid is skewed by up to 3 m because the interpolated ground dips under the arena). Local bounds: arena and attached decks east 700..897 m, north -88..116 m. Centre east 792, north 14; vault axis 44 degrees north of east. Measured: side roofs follow one circle of 71.8 m radius (rms 1.0 m) with centre 1.9 m behind and 5.4 m north-west of the placement point; raised vault about 141 by 68 m, crown 43.6 m, ends about 36 m; side roofs 37.4 m at the middle falling to about 34.9 m at the rim; Fifth Street wing 23.4-23.9 m; rear ring 24.2 m; stair tower 38.9 m; Trade Street shops 10.6 m; service deck 7.8 m; rear rooms 14.3 and 18.7 m; rail-side canopy 14.4 m. Expected error is about 2 m in plan and 0.5 m in roof height. Two isolated returns near 50.5 m over the vault have no counterpart in the aerial and were left out as noise. Interpreted from photographs: facade bay counts, panel rhythm, tapered glass, brick recesses, soffit depths and all colours. Estimated without a photograph: the rear (Fifth and Caldwell Street) elevations, service-yard wall heights and rail-side door position. The 2025 Trade Street sign is a blank panel using the published 50 by 13.5 ft size; its exact position is inferred. The enclosed court and seating bowl cannot be seen and are not modelled. Lettering, logos, screens' content and the plaza's public-art columns are omitted. The separate tower at the south corner is not part of the arena. A check of the finished model against the survey gave a median roof difference under 0.1 m, with 92 percent of sampled roof cells within 1 m.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 EPT; survey.npz sha256 ca0fd12259425c85955a716affc723254b2b1f3631dac0f24fa8ee18e138cea7; local window east 690..900 m, north -100..120 m",
+      "use": "Position, extent, roof elevations and ground levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.8410,35.2236,-80.8374,35.2266&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP Plus, capture date not reported by the service. Checked the raised white vault between two lower curved roofs, crescent Fifth Street wing, rail-side canopy, round wing vents, rear decks and open service yard. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CharlotteBobcatsArenanasa.png",
+      "terms": "reference-only",
+      "use": "Second overhead photo dated 8 June 2007 on its file page. Same roof layout; the south corner tower was not yet built."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Spectrum_Center_2018.jpg",
+      "terms": "reference-only",
+      "use": "Elevated Trade Street view: arched vault, dark clerestory, brick front with louvred recesses and teal glass bay, grey panel flanks, brick arcade, paired roof stacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TWCArena2015.JPG",
+      "terms": "reference-only",
+      "use": "Grey panel courses and tapering teal glass strips."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CharlotteBobcatsArenaJan08.jpg",
+      "terms": "reference-only",
+      "use": "West wall: order of the glass strips and panels, shopfront below, blue and amber night lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CharlotteBobcatsArenaexterior08.jpg",
+      "terms": "reference-only",
+      "use": "Tall glass lobby on a brick plinth under a deep white roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Spectrum_Center_(arena)",
+      "terms": "reference-only",
+      "use": "Identity, 333 East Trade Street, opened October 2005, current use as an arena."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nba.com/hornets/news/spectrum-centers-phase-ii-renovations-reach-completion",
+      "terms": "reference-only",
+      "use": "Second renovation phase finished and arena reopened in October 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hochtief.de/aktuelles-medien/pressemitteilungen/pressemitteilung/turner-and-da-everett-complete-major-renovation-of-spectrum-center-in-charlotte",
+      "terms": "reference-only",
+      "use": "Completed renovation, upgraded Trade Street plaza with a 50-foot display."
+    }
+  ]
+}

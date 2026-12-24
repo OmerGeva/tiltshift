@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "iowa",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar IA_Eastern_1_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/IA_Eastern_1_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "b2f375d8ba14da2afc0ec03c86cc192d84d48dde3514b7fb6297e72b6d1517f5",
+    "survey.npz": "8c3b8610a50dbce251c2922882f7b1a6ac31d6099136d3f53cf95130c20c0a30"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 19103",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_19103_roads.zip": "a48c9ebb3a93394f576ae515ade2bb1bad97c23f8c2e2da6617b5d985b16734e"
+   }
+  }
+ }
+}

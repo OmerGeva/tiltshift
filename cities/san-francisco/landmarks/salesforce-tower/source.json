@@ -3,14 +3,14 @@
   "id": "san-francisco/salesforce-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Salesforce Tower. DataSF footprint and mask. Estimated height reference 326 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. The footprint predates completion. The current tower is fitted to later lidar returns.",
+  "checked": "2026-12-24",
+  "description": "Salesforce Tower. Original stylized reconstruction, refined 2026-12-24. Measured from USGS laser returns: half width by height, the 1.6 m offset from the older site outline, crown base at 278 m, roof deck at 324 m, rim at 326 m, 4.5 m floor lines with a second line between, 5.1 m crown tiers in 1.7 m steps, a 2 m wide slot in the middle of each crown face, three roof wells and the band above the 11 m lobby. Heights use the median nearby ground return and are rounded. Estimated: corner curve, blade thickness, mullion spacing, lobby posts and entrances, well depth, window washing booms, colors and lighting. The lit crown is a plain gradient and does not reproduce the artwork. The footprint predates completion and supplies only the mask. The survey map beside the tower lacks the finished transit center, so the park bridge is left out. Overhead photo compared for roof layout only.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 547 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_2/57",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Site identification, orientation and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1681.60, 1530.85 m, radius 86 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, returns within 75 m of -122.39691235, 37.78979236",
+      "use": "Width by height, floor and crown rhythm, crown slots, roof wells and height, measured from local returns.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/Salesforce_Tower",
-      "use": "Identity and architectural context of Salesforce Tower."
+      "use": "Identity, 326 m height, 61 floors, sunshades reaching up to two feet beyond the glass, lit upper six crown storeys above three quieter ones."
     },
     {
       "kind": "reference",
@@ -44,6 +44,18 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "NOAA National Geodetic Survey orthophoto, flown 2025-02-05 to 2025-02-08, CC0 per https://www.fisheries.noaa.gov/inport/item/75476. Visual check only: white rim, grey deck, two long dark wells and a shorter central one running northwest to southeast, parked booms, a groove in the visible crown faces, park against the southeast side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/13511-salesforce-tower-by-pelli-clarke-pelli",
+      "use": "Square plan with rounded corners, white aluminum sunshade grid proud of the glass, transparent lobby glazing on horizontal trusses, 150 ft perforated metal crown."
     }
   ]
 }

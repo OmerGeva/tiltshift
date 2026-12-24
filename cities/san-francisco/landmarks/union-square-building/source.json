@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/union-square-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Union Square Building, 285-295 Geary Street and 246 Powell Street. Two joined seven-story fronts on one parcel. Measured from the DataSF footprint and USGS lidar: site, alignment, outline, roof 26.4 m, cornice tops 27.6 and 27.15 m, billboard top 34.1 m, party wall line, light well and its 6 m floor, stair house, main rooftop units and street slope, all above local ground of about 20.6 m. Estimated by eye from reference photos: floor and sill heights, bay spacing, window sizes, piers, brackets, awnings, fire escapes, shopfront divisions, billboard underside and framing, materials, colors and night lighting. Awnings are blue as in the 2025 overhead photo; an earlier photo shows red. The court windows and blank party walls are assumed. Shop names, banners and billboard artwork are omitted. No photo was traced, measured or used as a texture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 4790, sf16_bldgid 201006.0004791, pack san-francisco/3/1_2/86",
+      "use": "Location, 8.95 degree street alignment, roof outline, ground reference and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, returns within 34 m of 37.787195, -122.407946",
+      "use": "Roof, parapet, cornice, party wall, light well, stair house, rooftop unit and billboard positions and heights, and street slope",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, captured 5-8 February 2025. Checked the pale roof, long light well in the east half, stair house, clusters of small units in the west half, billboard frame along Geary, blue Powell awnings and the seam with the building to the south. Compared by eye only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher record for the NOAA overhead photo. Capture dates and access constraints."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead view from USGS NAIP Plus, capture date not established. Confirmed the same light well, stair house and party wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_square_22.jpg",
+      "use": "Visual check of the corner at night. Pier uplights, five Powell awnings, paired windows with keystones, stone fascia and glass shopfront. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/retail/ca/san-francisco/285295-geary-street-285-geary/s119888625s122239558-l",
+      "use": "Building name, address and public listing photos. Checked three and four Geary bays, six Powell bays, seven stories, cornices, fire escapes and billboard. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "City building permits for block 0314 lot 016. Facts only. Seven existing stories and continuing tenant work through 2024 confirm the building stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address records for parcel 0314016. Facts only. 285, 287 and 291 Geary Street and 246 Powell Street."
+    }
+  ]
+}

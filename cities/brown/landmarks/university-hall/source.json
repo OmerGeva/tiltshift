@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "brown/university-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of University Hall (1770, restored 1905 and 1940), an occupied Brown administration building. Local frame origin 41.826 N, 71.403 W. Measured from the 2011 lidar: centre (-70.45, 16.0) m, axis 0.77 degrees counterclockwise, eave rectangle 15.4 by 47.0 m, cross gables 21.4 m between eaves and 11.4 m wide, eaves 12.6 m, roof deck and ridges 15.0 m, eight chimney tops about 17.0 m, belfry eave returns 19.2 to 19.8 m and a single highest return 23.7 m, all above 37.4 m elevation. Lawn beside the walls ranges from about 1 m below to 1.3 m above that datum, falling south. Estimated by eye: 0.55 m cornice projection, storey divisions, belt courses, window and door sizes and spacing, basement windows, steps, rails, downspouts, chimney shaft and cap widths, balustrade height, belfry profile above and below its eave, vane, roof hatch, colours and night lighting. The vane is a plain arrow. The survey spacing is about 1 m, so edges carry roughly 0.3 m uncertainty, and the slender belfry had about a dozen returns. The lidar predates current imagery by 12 years, but the 2023 overhead photo shows the same roof layout. No existing Brown object was found. The pack has no generated buildings, so replace is empty. A straight-down render was compared with that photo at north-up orientation and agreed on every roof feature listed there. A 2008 statewide aerial image was opened during research, found to carry licence limits, and discarded. Nothing here relies on it. Neighbouring Manning and Slater halls are not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "ARRA-LFTNE_RhodeIsland_2011. survey.npz height and ground, local bounds x -82 to -59, y -8 to 40 m. EPT nodes at depths 0 to 9 clipped to local x -95 to -50, y -20 to 52 m, 5755 returns",
+      "use": "Position, 0.77 degree axis from planar fits to both main roof slopes (0.04 m residual), 15.4 by 47.0 m eaves, 12.6 m eaves, 15.0 m deck and gable ridges, chimney centres and 17.0 m tops, belfry heights and surrounding grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/ARRA-LFTNE_RhodeIsland_2011/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo check. USDA NAIP image m_4107113_ne_19_030_20230901, captured 2023-09-01, public domain. Shows a narrow dark roof deck inside a pale rail, hipped ends with a small central spine, cross gables east and west, eight chimneys in four pairs, a green belfry at the crossing, a pale hatch south of it, and clear gaps to Manning Hall north and Slater Hall south. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://preservation.ri.gov/sites/g/files/xkgbur406/files/pdfs_zips_downloads/national_pdfs/providence/prov_brown-university-campus_university-hall-nhl.pdf",
+      "terms": "reference-only",
+      "use": "Landmark nomination. Identity, four storeys, seventeen bays, three-bay pavilions projecting ten feet, three entrances on both long fronts, balustrade, belt courses, eight chimneys, 1940 restoration, about 150 by 45 feet as a check on the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/University_Hall,_Brown_University",
+      "terms": "reference-only",
+      "use": "Identity, current administrative use, and the 33 foot pavilion width as a check on the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Brown_University_University_Hall_aerial.png",
+      "terms": "reference-only",
+      "use": "2017 oblique view. Bay rhythm, side door positions, chimneys, balustrade and belfry proportions by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_Hall_(Brown)_2.jpg",
+      "terms": "reference-only",
+      "use": "2020 west front. Entrance symmetry, steps, iron rails, basement windows and gilt vane."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_Hall_(Brown).jpg",
+      "terms": "reference-only",
+      "use": "2020 west door detail. Stone base, segmental heads, belt courses, panelled doors and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:East_facade_of_University_Hall,_Brown_University,_Providence,_Rhode_Island.jpg",
+      "terms": "reference-only",
+      "use": "2023 east pavilion. Pediment, round attic window, square-headed top storey and cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Northeast_corner_of_University_Hall.jpg",
+      "terms": "reference-only",
+      "use": "2020 north end. Three bays, downspouts, chimney cap and higher grade at this end."
+    }
+  ]
+}

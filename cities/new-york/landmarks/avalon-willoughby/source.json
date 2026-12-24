@@ -3,14 +3,14 @@
   "id": "new-york/avalon-willoughby",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Original interlocking volumes on the measured L-shaped base. The residential bars, asymmetrical metal frames and planted terraces are estimates.",
+  "checked": "2026-12-24",
+  "description": "Rebuilt from the survey outline and 2017 lidar heights. Measured: podium roofs near 11, 18 and 24 m, west wing roof 88 m, west step 163 m, south bar parapet 177.6 m, slab parapet about 181.4 m, rooftop housings to about 190 m, and the plan edges of each volume. Estimated from photographs by eye: cladding zones, bay counts, window sizes, colors, the crown projection and storefronts. The mosaic order, lit rooms and terrace planting are invented patterns. Cladding on the wing's courtyard faces is assumed to match Bridge Street.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1278837, BIN 3424451, nyc-buildings-009.csv line 26316",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 181.36 m.",
+      "use": "Position, bearing, podium outline and replacement centroid. Survey roof height 181.36 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 3001457502",
-      "use": "Check the building identity against the lot address (100 WILLOUGHBY STREET).",
+      "use": "Check the building identity against the lot address (100 WILLOUGHBY STREET) and the 57 floors.",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,19 +28,46 @@
       "kind": "reference",
       "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/ava-dobro-100-willoughby-street/review/64392",
       "terms": "reference-only",
-      "use": "SLCE attribution and irregular facade arrangement."
-    },
-    {
-      "kind": "reference",
-      "url": "https://newyorkyimby.com/2015/03/construction-update-avalon-willoughby-square-100-willoughby-street-downtown-brooklyn.html",
-      "terms": "reference-only",
-      "use": "Tower position and the intersection of the two wings."
+      "use": "SLCE attribution, six-storey base, 29-storey wing and pale and blue facade areas."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto (exact capture day not stated), opened and compared with a straight-down render. Shows the slab along Willoughby Street, the lower west wing with three large fans and an equipment row, two round tanks, a lattice at the northeast roof corner, the lower south bar, and rounded lawns and a glazed strip on the south podium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AVADobro1.jpg",
+      "terms": "reference-only",
+      "use": "2016 northwest view. Bridge Street mosaic, wing step and dark ledge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AVADobro2.jpg",
+      "terms": "reference-only",
+      "use": "2016 south view. Framed mosaic, navy reveal, blank pale bar with one window line, and rooftop tanks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AVA_DoBro_001.jpg",
+      "terms": "reference-only",
+      "use": "2021 northeast view. Podium windows, navy band, pale vertical line and ventilation storey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AVA_DoBro_004.jpg",
+      "terms": "reference-only",
+      "use": "2025 east view. Navy shoulder, punched pale face and projecting navy crown."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987190.copc.laz, returns within 50 m of the site center",
+      "use": "Roof levels and plan edges of the podium, wing, slab, step, south bar and rooftop housings.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
     }
   ]
 }

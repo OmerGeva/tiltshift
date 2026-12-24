@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "iowa/old-capitol",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Old Capitol, the 1840-42 Greek Revival hall at the centre of the Pentacrest, now the Old Capitol Museum. Placement, roof edges and pitches, portico depth and width, four chimneys, tower stages, dome and stair levels are measured from USGS lidar. Estimates: wall planes set in from the measured roof edge (consistent with the published 60 by 120 ft plan), window and pilaster spacing, sill and lintel heights, column girth, cornice depths, tower wall planes below each surveyed cornice, basement openings, the number of steps, colours, floodlighting and which rooms are lit. Flagstaff height rests on a few returns. The state flag is left out because it carries artwork. Campus lawns, terrace balustrades, walks and trees are outside this object. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IA_Eastern_1_2019, tiles/iowa/survey.npz height rows 519-538, columns 624-637 (local x 224 to 252, y 14 to 54 m), plus 30,032 returns from 14 EPT nodes over local x 205 to 272, y -2 to 72 m",
+      "use": "Ground 212.8 m by the building. Main roof x 228.1 to 248.1, y 14.5 to 52.5, eave about 13.1 m, ridge 18.25 m. Portico roofs x 224.6 to 251.6, y 26.6 to 40.4, ridge 15.65 m. Four chimneys to 18.3 m. Tower levels 19.35, 20.94, 24.62 and 29.65 m, dome crown 32.8 m, staff return 40.4 m. Portico floors 2.38 m east and 2.26 m west, stair slopes and cheek walls.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IA_Eastern_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through The National Map, scene m_4109120_se_15_030_20230901, taken 1 September 2023. Public domain. Checked by eye: grey ribbed main gable running north-south, lower cross gables over both porticoes meeting it in diagonal valleys, square tower deck slightly inside the crossing with a round gold dome, chimneys near the four corners, steps east and west, walk to the south door. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/72000475_text",
+      "terms": "reference-only",
+      "use": "National Historic Landmark form. Identity, limestone walls, wood porticoes and cupola, granite steps, four fluted Doric columns per portico, pilasters on the main fronts only, two square tower stages, balustrade, octagonal lantern with 16 attached columns and a window in each face, ribbed dome. Published 60 by 120 ft plan used as a cross-check."
+    },
+    {
+      "kind": "reference",
+      "url": "https://oldcap.uiowa.edu/about/history",
+      "terms": "reference-only",
+      "use": "Current museum use, west portico added 1921-24, cupola and dome destroyed by fire in 2001, new gilded dome set in 2003, reopened in 2006."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Iowa_Old_Capitol_IMG_3198.jpg",
+      "terms": "reference-only",
+      "use": "West front. Nine upper bays in groups of three, pilaster rhythm, shutters, balustrade, small tower-base lights, chimney form."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Iowa_Old_Capital_at_Night.jpg",
+      "terms": "reference-only",
+      "use": "Corner view at night. Bright cupola and porch against dark rooms, gable end with three bays and no intermediate pilasters, downspouts, basement openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Iowa_Old_Capitol.jpg",
+      "terms": "reference-only",
+      "use": "East front and approach. Basement windows, central door and steps between solid cheek walls."
+    }
+  ]
+}

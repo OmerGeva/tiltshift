@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/austin-city-lofts",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the 14-storey tower at Fifth and West. The footprint, facade axis and height come from the city. Discrete lidar returns set the main roof near 51.7 m, the concrete shaft and screened penthouse near 55 m, plant near 57 m, the creek wing near 17 m, the garage deck at 16.4 m, the stone porches at 13 m and the adjoining shops at 5 to 7 m. Floor levels are inferred from balcony returns and the published storey arrangement. Window sizes and spacing, stone openings, materials on the unseen north and east faces, the entry canopy, small rooftop units and lit rooms are estimates. The low shops are included because the replaced municipal outline contains them. The garden pool follows its municipal outline, with an estimated coping and water level. The aerial photo was used only to check the roof layout.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP orthophoto served by USGS, images m_3009742_se_14_060_20220608 and m_3009743_sw_14_060_20220608, captured 8 June 2022. Checked the long pale roof with a raised western penthouse and a plant enclosure at its east edge, condensers along the roof, continuous south balconies, the bright roof of the creek wing, the stepped west end, and separate grey and white low roofs on the north side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://larryspeck.com/architecture/austin-city-lofts/",
+      "terms": "reference-only",
+      "use": "Architect's description and photographs. 82 units and 14 storeys, three-storey stone volume on Fifth, metal-clad creek units, tower of fair-face concrete, metal panels and copper shingles. Checked balcony rhythm, copper ends, small square openings and double-height upper rows by eye. The drawings on the page were not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.probuilder.com/home/article/55196296/austin-city-lofts",
+      "terms": "reference-only",
+      "use": "Copper at both ends, corrugated Galvalume and limestone between. Levels 5 to 10 are single-storey units with 11 ft 4 in ceilings. Levels 11 to 14 are two-storey units. Finished in 2004."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 60013 (3/-2_0/10)",
+      "use": "Site, outline, facade axis and recorded maximum height of 192.28 US survey feet. The outline joins the tower to low shops on its north side.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 67825",
+      "use": "Extent of the projecting east balcony.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 419967 · 800 W 5TH ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · 120 m square centred on -97.7513384, 30.2696994, read from the USGS public point tiles",
+      "use": "Roof tiers, main edges, step in the south face, north and south balcony depths, creek wing, garage deck, plant and low neighbours.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 34138",
+      "use": "Outline of the in-ground pool west of the stone porches.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    }
+  ]
+}

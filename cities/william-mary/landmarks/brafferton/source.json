@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "william-mary/brafferton",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Standalone Brafferton, southeast of the Wren Building. Existing 1723 building, restored 1931-32 and 2010-13. MEASURED in the 2019 USGS lidar: roof centre local x 240.36, y -59.74 m; long axis 4.41 degrees counterclockwise from east; grade 26.63 m NAVD88 (26.47 south to 26.65 north and west); roof edge 16.84 x 11.6 m at 8.33 m; roof slope 0.90; ridge 13.5 m and about 5.4 m long; two chimneys centred 2.25 m either side of centre, top returns 15.95 m; eight dormer roofs (3 north, 3 south, 1 each end) peaking at 11.3-11.4 m; west porch 1.05 m south of the axis, 2 m deep, ridge 2.65 m; south door hood 5.1-5.5 m; south landing about 1.2 m. The pack's 2 m height grid gives the same block near local x 231-250, y -67 to -53 but merges tree crowns with the south-east roof. ESTIMATED: walls 15.85 x 10.4 m, a nominal 52 x 34 ft that is consistent with the measured eave extent and sparse wall returns but was not confirmed in a published source; window and door sizes, storey heights, cornice depth, chimney shaft size, porch posts, step radii, planters and brick apron. The rear uses a c.1907 photograph for its five bays and three dormers, with the present central hood seen in lidar. Its pediment and round steps follow the front by assumption. The straight-down preview was compared with the overhead image: roof axis, ridge, three south dormers and the road to the southeast agree. Overhead source: October 2023 USDA NAIP image at 0.6 m; canopy covers the south and east parts of the roof. The more recent state VBMP imagery was not used because its clearinghouse page did not present readable reuse terms. Mature trees, fences and paths beyond the entry are not redrawn. No generated building existed to replace. No lettering, plaque or logo is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "VA_SouthamptonHenricoWMBG_2_2019 tile 18SUG480250 (sha256 c7648971...ee60) and survey.npz rows 478-485, columns 627-636; local bounds x 231.5 to 249.0, y -66.5 to -53.0 m",
+      "use": "Position, orientation, roof edge, slope, ridge, chimneys, dormers, west porch, hood and grade from least-squares roof planes and individual returns",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/VA_SouthamptonHenricoWMBG_2019_B19/VA_SouthamptonHenricoWMBG_2_2019/LAZ/USGS_LPC_VA_SouthamptonHenricoWMBG_2019_B19_18SUG465250.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph. USDA NAIP m_3707643_sw_18_060_20231010, captured 2023-10-10, 0.6 m, public domain. Dark hipped roof with an east-west ridge, three pale south dormers, tree canopy over the south and east edges, brick walk toward the northwest, no adjoining building. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Brafferton_(building)",
+      "terms": "reference-only",
+      "use": "Identity, 1723 date, site southeast of the Wren Building facing the President's House, current ownership and 2010-13 roof replacement with tiles resembling wood shingles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Brafferton,_2021.jpg",
+      "terms": "reference-only",
+      "use": "North and east sides in 2021: five bays, sash windows, red brick belt and jambs, cream modillion cornice, dormers, corbelled chimneys, pedimented door, round steps and planters. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Brafferton_Building_c1907.jpg",
+      "terms": "reference-only",
+      "use": "South side about 1907: five bays, central door and three dormers. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wm.edu/sites/historiccampus/_images/the-brafferton-big.png",
+      "terms": "reference-only",
+      "use": "North and west sides: two-bay end wall, west gabled porch, shingle-like roof and entry steps. Observation only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wm.edu/sites/braffertonproject/aboutthebrafferton/index.php",
+      "terms": "reference-only",
+      "use": "Current use as offices of the president, 1723 completion and the added third-floor dormers."
+    }
+  ]
+}

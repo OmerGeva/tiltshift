@@ -3,14 +3,14 @@
   "id": "new-york/66-rockwell",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The setbacks and service roof follow the eastern portion of the civic roof survey. The balcony sizes, glass, plantings and base openings are estimates.",
+  "checked": "2026-12-24",
+  "description": "Tier outlines and levels follow the civic 3-D roof planes, moved 0.9 m along local +Y to agree with the footprint record: garden court 11.7 m, podium 22.3 m, Fulton Street shoulder 46.2 m, setback 106.5 m, main roof 129.2 m and penthouse screen 139.5 m, all above the model's ground surface. Estimates: the front slot is deepened from about 1 m to 1.4 m, and floor spacing, balcony counts, widths and lowest floors, window and louver layout, lobby lighting, colours, rooftop unit sizes, the round tank (assumed from its shape), planting and the unseen south and court elevations are judged or designed. The overhead photo shows a round tan roof at the north prow, small units directly south of it, a longer unit at the south end, a pale terrace west and south of the penthouse, and a shaded garden court. The straight-down preview agrees on these. It was used for observation only, without tracing or pixel measurement. The 2024 photo shows excavation on the adjoining lot to the northwest, where the footprint record now lists a 2025 building.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1259198, BIN 3412935, nyc-buildings-009.csv line 15939",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 138.68 m.",
+      "use": "Position, bearing, site outline and replacement centroid. Survey roof height 138.68 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 1259198, 17 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 1259198, BIN 3412935, 17 roof planes in DA19_3D_Buildings_Merged.gml",
+      "use": "Outlines and heights of the podium, shoulder, setbacks, main roof, penthouse screen and sunken plant decks.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -41,9 +41,21 @@
     },
     {
       "kind": "reference",
+      "url": "https://cityrealty.com/nyc/downtown-brooklyn/66-rockwell-place/53199",
+      "terms": "reference-only",
+      "use": "Exterior photo from the Fulton Street corner. Grey podium with paired windows and louvers, glazed corner lobby, facade slot, separate balcony stacks, shoulder and dark operable panes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/neighborhood/downtown-brooklyn/66-rockwell-almost-glassed-up",
+      "terms": "reference-only",
+      "use": "2013 construction photo. Blue glass, files of dark vents and balconies on the Rockwell Place side."
+    },
+    {
+      "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 NYC OTI overhead photo. Checked the penthouse shape, round tan roof at the prow, rooftop units, terraces, garden court and neighbors. Exact capture day not given."
     }
   ]
 }

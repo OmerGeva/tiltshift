@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/231-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "231 Sansome Street (Shanghai Commercial Bank Building), a six-story brick office building of 1925. Original stylized reconstruction. Measured: DataSF outline and mask; USGS laser heights above the 4.95 m sidewalk of about 23.65 m main roof, 25.75 m front parapet, 27.1 m north penthouse (27.4 m including a small estimated cap) and 26.2 m northwest penthouse. Observed by eye in photographs: cream arcaded base, two arches beside a wide bank opening, gray plinth, five window bays, red brick and light membrane roof. Estimated: story heights, opening sizes, all of the facade above the second floor including the cornice, rear windows, small roof vents, colors and lighting. No clear photograph of the upper front was found. The bank name, emblem and sign lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 13579 (zero-based, sf16_bldgid order), sf16_bldgid 201006.0013580, mblr SF0260003. Pack san-francisco/3/2_3/124",
+      "use": "Outline, orientation, neighboring edges and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 44 m square centered at -122.4012829, 37.7924955",
+      "use": "Sidewalk datum, main roof, front parapet, penthouse positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map, NAIP Plus, exported for -122.40175,37.79215,-122.40085,37.79285. Capture date not confirmed. Checked by eye: light membrane roof with few small vents, pale north penthouse beside the taller 241 Sansome wall, reddish northwest penthouse roof, open court to the north and lower 221 Sansome roof to the south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.shacombank.com.hk/eng/international/overseas/us/Branch/sf.jsp",
+      "use": "Branch photo of the street front: arches, bank opening, lamps, plinth, frieze, five second-floor windows and red brick. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:SF_Sansome_St_7-Eleven_20260712.jpg",
+      "use": "July 2026 view of the adjoining 221 Sansome front. Confirms that the cream arch and red brick of 231 remain standing, with light keystones and sills."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0260003",
+      "use": "2025 assessor roll: 231 Sansome, office, built 1925, six stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0260&lot=003",
+      "use": "Permits: existing six-story office, sprinkler monitoring completed after a November 2024 filing. No demolition listed."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/3mea-di5p.json?parcel_number=0260003",
+      "use": "City address record joining 231 Sansome Street to parcel 0260003."
+    }
+  ]
+}

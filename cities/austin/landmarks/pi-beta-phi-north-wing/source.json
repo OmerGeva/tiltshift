@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "austin/pi-beta-phi-north-wing",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Flat-roofed north wing of the Pi Beta Phi chapter house at 2300 San Antonio Street. The adjoining pitched-roof main house stays in the background survey. Measured: outline and axis from the 2023 footprint; main deck 7.58 m, roof room 9.98 m, south link 4.16 m and north porch roof 3.65 m above 179.5 m NAVD88 from 2017 lidar, with the positions of the larger rooftop units. The south edge is extended by up to 0.4 m to meet the main house. Estimated: two storeys, all window and door positions, sizes and bay counts, pale painted brick (inferred from a 1940s view of the main house), trim, curb height, porch posts, small vents, tree trunks and species, and room lighting. Two tree crowns follow 2017 canopy returns of about 12 m and 10 m. No permitted street-level view of this wing was found. Overhead check: January 2020 Texas StratMap orthophoto and June 2022 USGS NAIP. The 2019 and 2021 StratMap exports returned a placeholder pattern here and the City aerial tile service was stopped. City permits checked on 2026-12-24 list no demolition or new construction at the address.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 717342 (3/-1_4/17)",
+      "use": "Position, outline, axis and 10.02 m maximum height of the modeled wing, and the removed background volume.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 463418",
+      "use": "Edge of the adjoining main house, used only to end the wing and link without overlap.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 454137 · 2300 SAN ANTONIO ST",
+      "use": "Address match for the chapter house property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7430396, 30.2870675",
+      "use": "Main deck, roof room, low south link and north porch roof heights and extents, positions of larger rooftop units, and two nearby tree crowns.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Texas Geographic Information Office StratMap, captured January 2020, CC0. Pale flat roof with a light raised curb, central roof room, clustered units to its west, small vents, narrow gap and low connection to the grey hipped roof on the south, alley on the west, parking on the north and a tree at the northeast corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP served by USGS, captured June 8, 2022. The wing is standing with the same flat roof and central roof room."
+    },
+    {
+      "kind": "reference",
+      "url": "https://studentlife.utexas.edu//sfl/chapter_orgpage.php?id=26",
+      "terms": "reference-only",
+      "use": "Pi Beta Phi, Texas Alpha chapter, at 2300 San Antonio."
+    },
+    {
+      "kind": "reference",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth8589/",
+      "terms": "reference-only",
+      "use": "Early 1940s view of the main house entrance: pale painted brick walls and brick steps. It does not show this wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/d/3syk-w9eu",
+      "terms": "reference-only",
+      "use": "Permit history at 2300 San Antonio Street. Group house with a chapter room, sprinklered in 2004, no demolition permit found."
+    }
+  ]
+}

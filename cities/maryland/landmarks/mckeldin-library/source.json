@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "maryland/mckeldin-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "McKeldin Library at the west end of McKeldin Mall, modeled alone. Plan, rotation, eaves, roofs, portico ridge and rooftop equipment positions are measured from USGS lidar. Estimated by eye from public photographs: stone base height, storey and window levels, window sizes, column diameter and spacing, entablature depth, colors and lighting. The north and south side windows and all rear windows are estimates, since no usable public photograph of those sides was found. Small plan breaks on the west are generalized to 0.8 m. Lidar was flown in 2014, so later rooftop changes may be missing. The name on the frieze and carved ornament are omitted. Against 9,707 roof returns the finished massing has a median height difference of 0.0 m, with 89 percent within 0.5 m and 93 percent within 1 m. The largest differences are around the simplified cooling equipment. Exhaust hood positions are approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015; survey.npz x -58..24, y -154..-76; EPT returns x -60..45, y -165..-65",
+      "use": "Placement, rotation, plan and roof heights. Survey bounds x -58..24 m, y -154..-76 m in the maryland frame; datum 43.1 m from the pack's ground grid at (-9,-115). The survey raster and decoded returns from the same EPT agree. Returns give a rotation near 0.75 degrees (fitted edges range -0.7 to 0.8), front block about 36.7 x 75.1 m, rear wing about 34.5 x 56.6 m, eaves 18.95 m, main and wing flat roofs 22.95 m, raised rear roof 24.88 m, stair block 25.55 m, roof lights 26.3-26.6 m (maximum), sunken plant yard floor 20.3 m, plant tops 25.2 m, portico ridge 18.75 m with gable eaves near 14.8 m, and a facade cornice near 14.8 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto from the USGS NAIP Plus service, exported for lon -76.946154..-76.944307, lat 38.985289..38.986730 and inspected 2026-12-24. Capture date not stated on the export. Confirms the front block and narrower rear wing, slate skirt with flat roofs, notched rear corners, raised rear roof with six roof lights, sunken plant yard with cooling towers at its north end, exhaust hoods and the gabled east portico. No dimensions taken from the image.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Maryland,_McKeldin_Library_(5062732473).jpg",
+      "use": "East front, 2010. Identity, storey count, window rhythm, six front columns, round gable window, three arched doors, broken pediment, brick, pale stone and slate.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Maryland,_McKeldin_Library_(5063343578).jpg",
+      "use": "Whole east front, 2010. End pavilions with paired columns and blank attic panels, five bays between projections.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UMD_McKeldin_Library.JPG",
+      "use": "Portico side, 2010. Side columns, side arch, balcony rail and dentilled cornice.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UMD_McKeldin_lib.JPG",
+      "use": "Portico from the south-east, 2010. Column grouping, capitals and stone coursing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:McKeldin_Library_Jan_2019.jpg",
+      "use": "North-east view at dusk, January 2019. Occupied ground-floor rooms and unchanged facade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/University_of_Maryland_Libraries",
+      "use": "Built 1958, seven floors, west end of McKeldin Mall, in use as the main library.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.umd.edu/node/290",
+      "use": "University facilities listing for building 035, McKeldin Library.",
+      "terms": "reference-only"
+    }
+  ]
+}

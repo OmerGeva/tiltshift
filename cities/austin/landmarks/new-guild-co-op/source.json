@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/new-guild-co-op",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Student co-op house at 510 West 23rd Street. Roof extents, axes, ridge and eave heights come from the 2017 laser returns, shifted about 0.9 m west and 0.5 m north to match the municipal roof outline used for the surrounding map. The flat-roofed east addition appears in the laser returns but only one corner is in the 2023 outline, where trees hide it. No demolition permit was found, so it is retained. The street front follows factual observations from a public photo. Wall insets under the eaves, window sizes, the side and rear openings, chimney position, escape stair flights, courtyard deck, planting, colours and lit rooms are estimates. The house sign is omitted. Overhead check: federal and state NAIP images show the site. The sharper 2019 and 2021 StratMap services returned no usable image here.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 657289 (3/-1_4/9)",
+      "use": "Site selection, roof outline, axes, replacement position and comparison with the recorded 40.28 ft maximum height. Registration target for the laser returns.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 452657 · 510 W 23RD ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · within 32 m of -97.7435034, 30.2868708",
+      "use": "Roof tiers, ridge and eave heights, the east addition, attic dormer, escape stair levels, chimney height and local ground.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS NAIP Plus overhead image, capture date not returned by the service. Grey pitched roofs, a separate rear block with an eastern lean-to, a timber courtyard deck between them, and tree cover on the east and southwest. Observed by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Texas Geographic Information Office copy of the 2022 NAIP image. Confirms the same roof arrangement and standing neighbours in 2022. Observed by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.iccaustin.coop/about/our-communities/",
+      "terms": "reference-only",
+      "use": "New Guild name, address and current use. Its photo shows white stucco, teal trim, tripled windows with shutters, a broad arched porch, timber brackets, red entry steps and a brick chimney."
+    },
+    {
+      "kind": "reference",
+      "url": "https://michaelbluejay.com/coop/history",
+      "terms": "reference-only",
+      "use": "Former private dormitory bought by the Inter-Cooperative Council in 1972 and renamed New Guild."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?original_address1=510%20W%2023RD%20ST",
+      "terms": "reference-only",
+      "use": "Issued permits describe a three-storey group residence with a sundeck and exterior stairs. No demolition or replacement permit listed."
+    }
+  ]
+}

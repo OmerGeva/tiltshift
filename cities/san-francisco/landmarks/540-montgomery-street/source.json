@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/540-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The 1931 commercial building on parcel 0228/024, at the corner of Montgomery and Commercial Streets. City records list it as 538, 540 and 550 Montgomery and 580 Commercial. It is separate from the 1908 Bank of Italy building at 552 Montgomery on parcel 0228/028, which shares the 550 address. Measured from laser returns, rounded: cornice at 34.6 m, upper roof at 38.5 m, southeast terrace at 35.0 m, east bulkhead at 40.4 m, plan about 31.7 by 18.2 m. The survey footprint includes the cornice on Montgomery Street, so the wall sits about 0.6 m behind it. The north edge follows the footprint of the bank to close the party wall. Counted by eye on Montgomery Street: five bays and the arrangement of eleven levels. Estimated: floor heights, all nine Commercial Street bays, north window layout, moldings, colors, entrances, fire escape extent, roof furniture, small equipment and lights. The 2025 overhead photo leans the building and shadows the east half of its roof. Small items there are illustrative. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0005464, parcel SF0228024. Filtered row 5463. Pack san-francisco/3/2_3/176",
+      "use": "Location, orientation, replacement mask, neighboring edges and median height.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT returns through d9 within 25 m of the footprint",
+      "use": "Wall and cornice lines, 34.6 m cornice, 38.5 m upper roof, southeast terrace and roof bulkhead.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 0.25 m, captured February 5 to 8, 2025, CC0. Checked the bright flat west roof, lower southeast terrace, raised deck, windowed north wall, plain east wall and connection to the bank."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Provider, capture dates, resolution and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0228024. Built 1931, commercial office, 10 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "City address records for 540 and 550 Montgomery and 580 Commercial on parcel 0228024, and 552 Montgomery on 0228028."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits. Eleven existing stories, an 11th floor roof deck and work completed in 2025, so the building stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_italy_san_francisco_national_register_78000754.jpg",
+      "use": "Montgomery Street front. Five bays, clad lower floors, recessed upper windows, paired attic windows, bracketed cornice and plain top floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Commercial_Street_SF.jpg",
+      "use": "Commercial Street base. Pale piers, divided windows and a metal fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Montgomery_Street,_San_Francisco_-_panoramio.jpg",
+      "use": "Corner at street level. Panel cladding, deep window reveals and entrances."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Bank_of_Italy_Building_(San_Francisco)",
+      "use": "Identity of the adjoining 1908 building and the later neighbor on its south side."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "detroit-sports",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_MI_WayneCo_2017_LAS_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "574fe7f542476c6e5a272c78b66e5aaa0cc906690bd88202614af554760234d8",
+    "survey.npz": "a7724f8e47d54bee8801d122ba087df4663f8aecb38ce9430d9f5ff4ff521ba2"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 26163",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_26163_roads.zip": "62fd316b6fc1936eaa42598f1b41500e654f7c68e949a2514d1e004a482f87a3"
+   }
+  }
+ }
+}

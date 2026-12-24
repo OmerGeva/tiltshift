@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "michigan-stadium",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "b7f7cd1e78158b6ae6699dc38eafdd6acfa4205455c7288a8df091f2d8bdc5f3",
+    "survey.npz": "95ffc8a3c459d007d68fb7df461d6e1db833331b9b2b77f3a78c97d8f63c4688"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 26161",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_26161_roads.zip": "e5b4c59ae9a70bbb00f0ef612672e690cfe43e0db529503dc9cff37fc5b76ab6"
+   }
+  }
+ }
+}

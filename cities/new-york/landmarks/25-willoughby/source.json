@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/25-willoughby",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the two-storey commercial building at 25-29 Willoughby Street. Plan, position, bearing and the 7.62 m main roof are survey values. The 8.23 m parapet, 8.46 m pier tips, bay dimensions, opening sizes, rooftop fixtures and the one-storey rear range (4.15 m high) are estimates. The footprint survey omits the rear range; a DOB filing and the 2024 orthophoto confirm it, and its extent is an estimate held inside the lot depth and clear of adjoining footprints. The only facade photograph found dates from about 2014-15, so the shopfronts, blank sign box and awning follow that period and later alterations may differ. Rear windows, colours and lit rooms are illustrative. Lettering, logos and banners are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophoto, zoom 20, inspected by eye. White seamed roof, two flush covered roof lights toward the rear, small dark structure on the east edge, small brick stub on the west edge, four vent pipes, front parapet divided into four bays, lower rear roof with mechanical units, taller neighbour on the west and an open yard on the east."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nyc.gov/html/dot/downloads/pdf/2015-07-13-willoughby-ped-priority-street-final-report.pdf",
+      "terms": "reference-only",
+      "use": "Page 29 (and page 15) street photographs. Four bays, narrow ribbed cream piers rising past a tiled parapet, black-framed upper windows, dark shopfronts, projecting sign box and blue awning. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/ic3t-wcy2.json?bin__=3000264",
+      "terms": "reference-only",
+      "use": "DOB filings for 25 and 29 Willoughby. Two stories, stated heights of 25 and 27 ft, a rear one-story portion and partial storefront replacement (job 321582266). No demolition filing found."
+    },
+    {
+      "kind": "reference",
+      "url": "https://downtownbrooklyn.com/listing/cfsc-community-financial-service-centers-2",
+      "terms": "reference-only",
+      "use": "Current 25-29 Willoughby address and ground-floor shop use."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 466866, BIN 3000264",
+      "use": "Position, bearing, 17.62 by 13.60 m plan, 7.62 m (24.99 ft) roof height, construction year and replacement centroid. Adjoining BINs 3000260 and 3000261 checked so the rear range and mask stay clear.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001400147",
+      "use": "Address 25 Willoughby Street, two floors, retail and office use, and 100 ft lot depth limiting the rear range.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

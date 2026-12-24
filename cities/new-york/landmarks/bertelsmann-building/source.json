@@ -3,8 +3,8 @@
   "id": "new-york/bertelsmann-building",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original model of 1540 Broadway. NYC footprint rounded in street axes, with simplified survey roof tiers at 18.5, 131.9, 167.8–172.7 and 176.6 m. The 575 ft footprint height is a cross-check. The reported 223 m tip is approximate. Prow projection, truss proportions, mechanical details, glazed bays, entrance and unlettered displays are interpretations.",
+  "checked": "2026-12-24",
+  "description": "Original model of 1540 Broadway. Measured from NYC records: the podium outline and placement, wing roof 131.9 m, shaft shoulders 167.8 m, main crown 175.9 m. Measured from USGS lidar relative to local ground: open prow tower top near 187.7 m, sunken roof 172.3 m, plant 176-179 m, fan bank 178 m, upper Broadway signs to 35-37 m and the spire frame narrowing above 209 m. Lidar last caught the spire at 219 m, so the 223 m tip remains the reported, approximate height. Estimated by eye: the bow plan, truss members, crown piers and notches, 3.15 m window bays, a 4.07 m storey module chosen to match the map's glazing, green bay widths and offsets, sign divisions, canopy, service bay and banners. Signs are blank colour panels. The low building at the northwest corner and the Lyceum side stay in the city survey. Overhead check: New York State 2024 and 2018 orthophotos were opened and compared with a straight-down preview; no measurements were taken from them. The 2024 series is dated spring; the 2018 flight date was not found.",
   "sources": [
     {
       "kind": "data",
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 753678, new-york/3/1_4/132",
-      "use": "NYC OTI CityGML roof faces via survey tile for tower sections, setbacks and parapet elevations",
+      "use": "NYC OTI CityGML roof faces via survey tile for shaft, corner shoulders, wing, crown parapet and prow junction",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -43,6 +43,69 @@
       "kind": "reference",
       "url": "https://www.gfpre.com/files/wor1084us-1540-broadway-specs-v24-d097e972.pdf",
       "use": "Indigo and white spandrels, green glazing, aluminum curtain wall and framed spire.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT NY_NewYorkCity, 24,546 returns within 47 m of the site",
+      "use": "USGS 3DEP lidar heights above local ground for the prow tower and its open top, roof deck, plant, fans, shoulders, spire frame and upper Broadway signs",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo, NYS ITS Geospatial Services, Spring 2024 photography. Six fans in one row along the 45th Street side, stepped plant room with a dish, open square prow top with a truss at the west, bare wing roof, sign frames along the podium edge, adjoining low roofs.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer",
+      "use": "Overhead photo, NYS ITS Geospatial Services, 2018 series, exact date not found. Confirms the same roof layout, corner shoulders and wing in different light.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_70.jpg",
+      "use": "Notched crown, green corner, three-storey recessed green windows and open spire frame. Viewed for appearance only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Dec_2021_22.jpg",
+      "use": "Bow with grey bands between green storeys, blue flanks taller than the bow, spire outline. Viewed for appearance only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Dec_2021_51.jpg",
+      "use": "45th Street portal, split glass canopy and lobby glazing. Viewed for appearance only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Dec_2021_50.jpg",
+      "use": "Stone service bay, high window and hanging banner beside the entrance. Viewed for appearance only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Dec_2021_56.jpg",
+      "use": "East facade with one column of recessed green bays, and the green wing. Viewed for appearance only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bertelsmann_Building_and_Cond%C3%A9_Nast_Building.JPG",
+      "use": "46th Street side, wing storey bands and matching north corner. Viewed for appearance only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1540_Broadway_(55284019625).jpg",
+      "use": "Dark retail base, continuous sign belt and raised corner screens. Viewed for appearance only, no sign content used.",
       "terms": "reference-only"
     }
   ]

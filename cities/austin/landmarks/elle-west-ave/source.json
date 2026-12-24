@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/elle-west-ave",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Apartments of three and four storeys from about 2000, formerly Gables West Avenue, with two courtyard wings and a parking deck on one municipal footprint. The outline comes from the 2023 city record. Roof heights, slopes and deck levels come from 2017 lidar, rounded into simple planes. Storey heights, window and balcony spacing, awning positions, colours, the Third Street garage openings, the creek and Bowie Street fronts, parked cars and lit rooms are estimates. The painted mural and all lettering are left out. Small steps in the outline are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 392971",
+      "use": "Site, footprint, courtyards, wing axes and comparison with the recorded 70.06 ft maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 171237 · 300 WEST AVE; OBJECTID 138980 · 800 W 3RD ST; OBJECTID 217856 · 830 W 3RD ST",
+      "use": "Address match for the building. Several entrances share the footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.7525451, 30.2683943",
+      "use": "Eaves, ridges, roof wells, courtyard floors, creek pavilion, garage ramps and flat roof heights above Third Street.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office and partners, flown by Surdex in January 2021. Checked the hipped west ring with shed dormers and recessed condenser rows, gabled connector, turned creek pavilion, parking on the split deck, brown U-shaped roof, pale flat West Avenue roof and neighbouring towers. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo from The National Map, capture date not returned by the service. Checked the pool in the west courtyard, the garden in the east courtyard and the brick entry court. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ellewestave.com/",
+      "terms": "reference-only",
+      "use": "Owner's site, open on the check date. Name, 300 West Ave address, pale stucco, rust and teal balconies, striped awnings, terracotta plinth, rust downspouts, corrugated entry front, green pavilion roof and courtyard fronts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.aptamigo.com/TX/Austin/Apartment/elle-west-ave",
+      "terms": "reference-only",
+      "use": "Earlier photo from the Shoal Creek trail. Former name, four storeys at the northeast corner and the pavilion beside the garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.yardimatrix.com/property-types/multifamily/austin/elle-west-ave-300-west-avenue-tx-78701--30918",
+      "terms": "reference-only",
+      "use": "Listing. Current name and address, 239 homes and construction in 2000. Other listings give 2001."
+    }
+  ]
+}

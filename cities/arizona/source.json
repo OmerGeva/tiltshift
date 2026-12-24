@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "arizona",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar AZ_PimaCo_2_2021",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_PimaCo_2_2021/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "43f29d53d784ee4a9768d15b6eb62b31714d0ef11b25a4ee858e52b355a2941c",
+    "survey.npz": "381a3eea66f86360519df5416bc321e53a3449578fc553ee79e6ef545932bede"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 04019",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_04019_roads.zip": "2e0e366fd3c93951eea0a8ae8918597d57d59e290cfce96c600c6c558911d0ad"
+   }
+  }
+ }
+}

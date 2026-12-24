@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/9-east-45th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original nine-storey 1922 loft and office building. Measured: 7.8 by 29.9 m footprint, street axis, 36.45 m roof and 15.5 m rear extension from NYC survey records. Estimated by eye: floor heights, facade opening and cornice sizes, curved parapet, roof equipment sizes and the 43 m tank top. The ground and second floors, rear windows, colours beyond the photographed upper facade and lit rooms are illustrative. The 2024 overhead photo is in deep shadow, so roof layout was checked in the 2020 and 2016 editions. A temporary sidewalk shed permitted in 2026 is left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_-_2020/MapServer",
+      "use": "NYC OTI overhead photo, 2020 edition. Street-end skylight, housings along the east wall, round water tank near the rear and curved front parapet shadow. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2016/MapServer",
+      "use": "NYC OTI overhead photo, 2016 edition. Confirms the skylight and round tank in the same places."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI overhead photo, 2024 edition. Building still standing between the same neighbours, roof mostly in shadow."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fred_F._French_Building_October_2020_11.jpg",
+      "use": "Oblique view of the upper street wall. Grey brick, one wide multi-light window per floor, pale sills and a bracketed cornice partway up. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Fred_F._French_Building",
+      "use": "Nine-storey 9 East 45th Street adjoins the French Building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?bin=1035390",
+      "use": "DOB permits for BIN 1035390. A December 2026 facade brick and sill repair permit confirms the address and that the building stands."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 214570, BIN 1035390",
+      "use": "Footprint, street axis, placement, mask and roof height",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012810009",
+      "use": "Address, nine floors, 1922 year and lot",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 214570, New York tile 3/2_3 building 87",
+      "use": "Main roof and lower rear extension elevations and extents",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

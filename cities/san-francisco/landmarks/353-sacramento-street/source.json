@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/353-sacramento-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original reconstruction of 353 Sacramento Street, also known as the Daon Building. Measured from USGS laser returns against local ground at 4.1 m elevation: main roof 90.0 m with 90.6 m parapet, south-west wing roof 59.6 m, service core roof 96.1 m with 98 m screen parapet, highest rooftop element 99.7 m, terraces 10.1 m, stone corner building 10 m with 11.4 m parapet, wall planes and approximately 3.81 m floor spacing. DataSF supplies the outer outline and orientation. The outline omits the low north-east terrace, which the laser returns show. Estimated: bay counts on the hidden south and east faces, sloped glazing at the wing top (inferred from a gap in returns and a public photo), east and south core cladding, cooling fans, storefront layout, entrance, all colors and lit rooms. Window rows and bays on the north, north-west and west faces were counted by eye. The parapet shield is a plain block and signs are omitted. The May 2022 USGS NAIP aerial was inspected for the roof only. It confirms the five-sided main roof, broad pale border, dividing walkways, service core and equipment strip, and the separate low roofs to the east. It was not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001823, area_id 1823, mblr SF0237014 (filtered row 1822, pack san-francisco/3/2_3/58)",
+      "use": "Building identity, site, orientation, outer outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 48 m half-width square centred on -122.3997619, 37.7939416",
+      "use": "Ground, wall planes, roof and parapet heights, wing and core outlines, rooftop equipment and floor spacing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13625574.076329477,4550262.518193753,-13625384.255729016,4550452.3387942165&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USGS National Map NAIP tile m_3712213_se_10_060_20220518, captured 2022-05-18. Roof shape, pale border and walkways, core, equipment strip and neighboring low roofs checked visually."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:353_Sacramento_Street.jpg",
+      "use": "Photo dated 2022-02-05. Counted window rows and bays, checked panel and glass colors, louvre column, wing and stone corner building. Not traced or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/353-sacramento-street/17639",
+      "use": "Building name, alternate name, architect, 1983 completion and 23 floors. Its 95.4 m height compared with laser returns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2023, block 0237 lots 014 to 016. Address, 23 stories and 1982 to 1983 construction only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel records for block 0237 lots 014 to 016. Identity and shared property extent only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://iidanc.secure-platform.com/a/gallery/rounds/4/details/536",
+      "use": "Confirms existing exterior metal panels and a double-height lobby."
+    }
+  ]
+}

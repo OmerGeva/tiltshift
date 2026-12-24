@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "boston/75-mount-vernon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the brick row house at 75 Mount Vernon Street: bow front, front roof ledge, copper front slope with three gabled dormers, slate rear slope, three party-wall chimneys, rear wing and raised garden. Measured: plan, party walls, bow, eaves, ridge and dormers from Bos3D; rear wing roof (about 6.2 m above the yard datum), chimneys and garden level from 2021 USGS lidar. The Bos3D rear wing extrusion of 25.4 m contradicts lidar and was not used. Vertical adjustment: the map anchors the whole surveyed row at one uphill point, which draws its roofs about 3.4 m above their true elevation there. The front block roof follows that drawn row so No. 77 and No. 73 stay continuous, and the front storeys are stretched about 20 percent to fit. True ridge height is about 18.5 m above the garden, against 22.9 m modelled. Estimated: storey levels, sash sizes and positions, entrance, balcony, railings, planting, rear openings, colours and lighting. No clear public photograph of the whole facade was found, so the front rhythm follows the surveyed bow and dormers, a partial view of No. 75, and the adjoining No. 77. Trees near the lot line are omitted. No lettering is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-96KEY-RY6AK-3MQNC (rear wing), the No. 75 portion of BOS-7J5RS-2DN06-0MWPX (front block), and garden wall BOS-DV23Z-LIX1C-DV1D4, sheet BOS_H_4",
+      "use": "Outline, party walls, bow, eaves, ridge, dormers, rear wing plan, garden wall line and replacement masks.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 16 m of the parcel, to octree depth 12",
+      "use": "Rear wing height, front roof ledge, chimney and rear dormer positions, garden and sidewalk levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Local terrain grid at 42.35845, -71.06696",
+      "use": "Vertical registration of the model to the map ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured between 18 March and 23 April 2025. Checked the terracotta-coloured terrace on the front ledge, pale green front slope with three dormers, dark rear slope, west chimneys, rear dormer, rear flue and raised garden with an east walk. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Cross-checked the same roof layout and the terrace. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Club_of_Odd_Volumes_(54958906828).jpg",
+      "terms": "reference-only",
+      "use": "November 2025 view of No. 77 with part of No. 75 at right. Checked red brick, black sashes, brownstone trim, granite basement, storey count and ironwork by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessor record PID 0501702000: 75 Mt Vernon St, one building, five residential floors, brick exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Current city address: 75 Mount Vernon St, units 1 to 6, parcel 0501702000."
+    }
+  ]
+}

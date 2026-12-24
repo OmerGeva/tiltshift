@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/343-congress",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the former American Express stable, 343 Congress Street, parcel 0602694000. Measured from Boston 3D: orientation, roof outline, ledge, parapet and roof heights and ten rooftop units. The brick envelope of 61.9 by 38.3 m averages the Boston 3D and MassGIS outlines, which differ by about 1 m. Estimated by eye: storey heights, bay widths, window sizes, canopies, pediment, fifth floor setback, materials, small vents, condensers and roof steel. No photo of the east side or rear was found, so their window count and spacing are assumed from the visible west side. Building number sign omitted. Night lighting is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-4A3U8-523EU-JSM0A",
+      "use": "Footprint, 60.40 by 35.66 m roof, 19.58 m rear ledge, 21.39 m parapet, 26.83 m roof, ten rooftop units and orientation.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 237127_900109, LOCAL_ID Bos_0602694000_B0, SOURCE City of Boston",
+      "use": "Cross-check of the brick envelope, averaged with the Boston 3D ground outline.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Provider MassGIS, 15 cm orthoimagery flown between 2025-03-18 and 2025-04-23, zoom 20. Confirmed the building stands, the full-width dark roof, light eave edge, narrow rear ledge, all ten surveyed units with fans at one end, round vents, a ring of small condensers and roof steel near the rear ledge. Separate buildings across the rear and east alleys. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://d8-dev2.boston.gov/sites/default/files/embed/f/fort-point-study-report.pdf",
+      "terms": "reference-only",
+      "use": "Boston Landmarks Commission study report, pages 20, 21, 37 and 38. 1888 stable by Bradlee, Winslow and Wetherell, wide-wide-narrow-wide-wide tiers on each side of the center, window types by storey, closed east openings, central pediment, set back fifth floor and overhanging roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://archive.org/download/bostonwharfcohis00bost/bostonwharfcohis00bost.pdf",
+      "terms": "reference-only",
+      "use": "Boston Landmarks Commission inventory form. Granite base, red brick, brownstone sills, corbelled cornices at the third and fourth storeys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/file/2021/07/332%20Congress_Facade%20Design%20Concepts_Landmark%20Advisory%20Review.pdf",
+      "terms": "reference-only",
+      "use": "Page 6 photo of the current entrance. Pinkish brick, blue-grey metal portal, flat dark canopy and dark window frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0602694000. Address, brick exterior, office use, 2021 remodel and 128,150 square feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/file/2026/10/FPCLDC_8_13_26_Minutes_APPROVED.pdf",
+      "terms": "reference-only",
+      "use": "August 2026 facade repair application, showing that the building still stands."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "caltech/beckman-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the standing 1964 auditorium. The centre, eave radius, roof profile, finial height and terrace grade come from USGS lidar. The hall radius of 18.29 m uses Caltech's published 120 ft diameter, taken to mean the enclosed drum because the surveyed eave is 52 m across. Column count is the published 32. Estimated by eye: column ring radius of 21.2 m, shaft and capital sizes, soffit at 9.62 m, 64 rim openings, wall scoring, lantern and finial globe sizes, glazing divisions, roof seam layout, terrace radius, the grass bank and the width and run of the south steps. The 2 m survey grid leaves about 1 m of uncertainty in the eave edge. The finial tip may be higher than its topmost return. Only the south glazed entrance is confirmed in photographs, so the other bays are plain. Small service doors are omitted. The seating bowl and stage are enclosed and not modelled. The four low discs outside the eave, the pool, paths and trees belong to the grounds and are left out. The model is raised 0.48 m because the map's 32 m terrain grid sits that far below the surveyed grade at the centre. The bank and steps are carried down to that simplified ground, a fall of 1.04 m over six risers on the south axis. A straight-down render was compared with the NAIP orthoimage: round roof, pierced rim, central finial and south approach agree. No banners, lettering or artwork are drawn. There is no generated building here to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, highest-return grid tiles/caltech/survey.npz (sha256 517bb0c89586ae45068367099bfa96d6381336cb0e1f897a6505e09e00de8a83). Local x -75 to -23 m, y 97 to 158 m: height columns 474-500, rows 560-590, with the 8 m ground grid",
+      "use": "Least-squares cone centred at local (-49.0, 132.1) m, residual 0.14 m. Outermost roof returns at 26.1 m radius. Roof 9.97 m at the rim, 12.26 at 17.4 m radius, 14.2 at 11.5 m, 16.1 at 5.6 m and 17.98 at the apex, above 235.5 m ground. Finial returns to 20.4 m. Terrace level and the fall to the south lawn. Sampling is 2 m horizontally and 0.1 m vertically.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check. USGS NAIP Plus orthoimage from USGS and USDA, export viewed 2026-12-24 for longitude -118.12652 to -118.12457 and latitude 34.1380 to 34.1396, capture date not stated by the service. Shows a plain round white roof with a pierced rim, a central finial, no rooftop plant or link to neighbours, a path on the south axis, and four separate low white discs outside the eave. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://auditoriums.caltech.edu/beckman-auditorium",
+      "terms": "reference-only",
+      "use": "Identity, circular plan, conical roof, published 60 ft height and 120 ft diameter, seating of 836 on the main floor and 300 in the balcony."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.laconservancy.org/locations/beckman-auditorium-caltech",
+      "terms": "reference-only",
+      "use": "Edward Durell Stone, dedicated 1964. Continuous ring of columns with diamond-shaped capitals and an eave with half-round openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://calteches.library.caltech.edu/2282/1/beckman.pdf",
+      "terms": "reference-only",
+      "use": "1964 dedication article. Position at the north end of the mall, lit wall and soffit at night, bright entrance and globe lanterns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pasadenanow.com/weekendr/adventure-films-return-to-pasadena-for-a-25th-year-at-caltechs-beckman-auditorium",
+      "terms": "reference-only",
+      "use": "Search listing of a March 2026 public event at the auditorium, for current use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beckman_Auditorium.JPG",
+      "terms": "reference-only",
+      "use": "South front. Bay rhythm, glazed entrance, six-step flight with rails, lanterns in alternate bays, two-cluster finial."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beckman_Auditorium_(17521897582).jpg",
+      "terms": "reference-only",
+      "use": "Two rim openings per bay, column flare, scored lozenge pattern, door and glazing divisions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beckman_auditorium,_Caltech.jpg",
+      "terms": "reference-only",
+      "use": "Arches between capitals, lantern height by eye, white finish and dark bronze fittings."
+    }
+  ]
+}

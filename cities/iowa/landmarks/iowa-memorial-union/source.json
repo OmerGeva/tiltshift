@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "iowa/iowa-memorial-union",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Iowa Memorial Union at Madison and Jefferson Streets, shown as surveyed in 2019. The outline, wing layout, parapets, copper roof slopes, courts, river terrace and rooftop enclosures were measured from USGS lidar returns. Window sizes, bay counts, storey lines, pilasters, arches, canopy columns, railings, colours and lit rooms are estimates made by eye. The four dark panels on the lounge roof come from the overhead photo and their size and position are estimates. The building is open during a phased renovation that began in 2025 and is due to finish in fall 2027. By August 2026 the limestone stair bay and south porch had been stripped or removed for a new glazed south entry. The survey has no measurements of the new entry, so the earlier one is shown. The riverside amphitheatre steps, the footbridge and all lettering and carved ornament are left out. No generated building existed here to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/iowa/survey.npz (height, ground) and IA_Eastern_1_2019 EPT class 1 and 2 returns · local east -30 to 99 m, north 176 to 284 m · centre -91.53842369, 41.66307083",
+      "use": "Site, outline, courts, parapets, roof slopes and terrace. Elevations: hotel wing roof 215.42 m with parapet 215.88, stage enclosure 220.29, other penthouses 220.09 and 220.37, south-east block 212.12 with parapet 212.64, sun porch 205.52, Main Lounge copper eave about 207.5 and ridge 211.9, 1927 range cornice 214.47, parapet 215.70 and ridge 219.88, stone entry blade 215.53, river terrace 200.89. Ground at the anchor is 197.95.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IA_Eastern_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "2025 Johnson County 19103 all roads · Madison Street and Jefferson Street",
+      "use": "Street orientation and frontage identification only.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS and USDA NAIP, inspected 2026-12-24 for -91.54068,41.66154 to -91.53684,41.66442. Capture date not confirmed. Shows two pale copper roofs, four dark panels on the lounge roof, dark flat roofs, the angled river wing, an enclosed court, the glazed south porch and the curved river terrace. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imu.uiowa.edu/renovation",
+      "terms": "reference-only",
+      "use": "Current status, renovation dates and planned south entry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imu.uiowa.edu/sites/imu.uiowa.edu/files/2026-05/SE-May-2026-Web_1.jpeg",
+      "terms": "reference-only",
+      "use": "May 2026 view of the south-east corner: window grouping, limestone band, stair bay, stone blade, bowed glass and the classical front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imu.uiowa.edu/sites/imu.uiowa.edu/files/2026-08/IMU-South-Aug-26_0.jpg",
+      "terms": "reference-only",
+      "use": "August 2026 south front: window columns by storey, and the stair bay stripped with the porch behind construction fencing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://now.uiowa.edu/node/42581",
+      "terms": "reference-only",
+      "use": "Building units and dates: 1925 lounge, 1927 east range, 1955 and 1965 additions, 2006 infill and river terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://now.uiowa.edu/sites/now.uiowa.edu/files/styles/ultrawide__1312_x_562/public/2023-04/primary-media/150913_IMU_at_Night_JT-8.72DPI_original.jpg",
+      "terms": "reference-only",
+      "use": "River side at night: three window rows over a glazed ground floor, arched porch windows and scattered lit rooms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://now.uiowa.edu/sites/now.uiowa.edu/files/styles/no_crop__768w/public/2023-04/wysiwyg_uploads/AR-080616-TJ-168-2000.jpg",
+      "terms": "reference-only",
+      "use": "2008 oblique aerial view: roof hierarchy, rooftop enclosures and copper roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imu.uiowa.edu/sites/imu.uiowa.edu/files/styles/widescreen__1024_x_576/public/2022-06/1940s-West-View.jpg",
+      "terms": "reference-only",
+      "use": "Historic west view: arcaded sun porch, stone corner piers and cross gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.uiowa.edu/campus-spaces/historical-marker-program/iowa-memorial-union-historical-marker",
+      "terms": "reference-only",
+      "use": "Banded brick base and limestone portal with three openings on the east front."
+    }
+  ]
+}

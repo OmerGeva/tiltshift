@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "charlotte-sports/bank-of-america-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2016 USGS returns in a field-aligned frame: placement, axis, bowl contours, both tier heights, rim, terraces, podium outline, canopies, six domes, light racks, rim masts, video board envelopes and flag tops. The two halves and the three gates are regularized for symmetry, so individual edges can differ from the 2 m survey cells by a few metres. Estimated: row and aisle spacing, glazing bays, gate arch and door sizes, dome lantern division, arcade openings, screen face size, truss members, field-end suite height and all colours. The football layout uses regulation dimensions; overhead imagery shows the same turf marked for soccer. Shown as it stood before the fan-facing phase of the renovation announced in 2026, which is due to start in 2027. The 2016 survey is older than the field-end suites (2020), and small later changes on the terraces may be missing. The low curved screen on the east plaza, panther sculptures, statues, trees, sponsor names, team marks and lettering are left out. The turf is drawn .92 m above the surveyed plane because the coarse map terrain rises .72 m inside one field corner. The object exceeds the usual compressed size and far triangle targets: it is about 250 by 275 m, and the stepped rows, 60 section aisles, three domed gates and arcaded rim all need separate faces. The far version keeps the same rim, boards, trusses, masts, flags and domes.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 · survey.npz highest returns and 8 m ground · local bounds x -600..-270, y -80..270 m",
+      "use": "Fitted centre x -440.35, y 91.15 m and axis 39.9 degrees counterclockwise from north. Field plane 215.6 m elevation, entrance plazas 220 to 221 m. Above the field: lower bowl top 11.6 m, upper deck front 23.3 m, side rim 44.8 m at radius 107.5 m, end rim 35 m at 110.8 m, terrace 23.1 m, escalator roofs 29.5 m, domes 37.9 m, light racks 53.2 m, video boards 57.7 m across 80 m, truss 63.6 m and flag mast 74.7 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_37119_roads · South Mint Street and adjoining roads",
+      "use": "Checked the site's relationship to the surrounding street centerlines in the local pack. No outline came from the road file.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, NAIP Plus, public domain, exported over -80.8550,35.2240 to -80.8506,35.2276. Capture date is not stated in the export; soccer markings place it after the 2021 turf installation. Compared the oval stands, two end boards, paired domes at three gates, four corner light racks with three arms, curved escalator roofs, blue seats, grey club belt and suites behind the railway-end goal. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bank_of_America_Stadium_in_Charlotte.jpg",
+      "terms": "reference-only",
+      "use": "July 2025 oblique view. Checked arcaded upper concourse, pale domes on dark towers, arched entry roof, silver board backs with black ends, lattice trusses and flag masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "2006 oblique view from the uptown side. Checked the glazed arched gate, sloping tower bases, dark piers and pale facade belts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Stadium_in_2025.jpg",
+      "terms": "reference-only",
+      "use": "July 2025 interior. Checked seat colours, tier order, suite band and light rack form."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bank_of_America_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 800 South Mint Street address, 1996 opening, three gates with six light domes, 2014 video boards, 2020 field suites and 2021 artificial turf."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wfae.org/sports/2026-07-23/carolina-panthers-extend-bank-of-america-naming-rights-stadium-renovation-to-top-1-3-billion",
+      "terms": "reference-only",
+      "use": "Current name and renovation status: interior work in 2026, fan-facing work from 2027, completion in 2030."
+    }
+  ]
+}

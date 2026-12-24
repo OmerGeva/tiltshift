@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "minneapolis-north/target-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Target Field, 1 Twins Way, Minneapolis, in use as the Minnesota Twins ballpark. Plan positions and visible top heights were read from the 2 m USGS survey grid, so edges carry about 2 m of plan uncertainty and roofs about 0.5 m. Home plate was solved from the two surveyed foul poles and the published foul line distances. Estimated because the canopy or decks hide them from the survey: the rake and top row of the covered upper deck, suites, seats under the outfield overhangs, canopy depth and columns, wall heights below roofs, facade bays, stone pattern, gate details and window lighting. The promenade is a solid base because the pack has no street bridges. The round pavilion beside the north gate is assumed to belong to the ballpark. Field surfaces are draped because the pack's 32 m relief rises toward left centre. A straight-down preview was compared by eye with both overhead photos and matched in canopy outline, blades, corner block, stands and field orientation. The full model is over the 17 KB guide because one object holds a 290 m site with a three-tier bowl, canopy, four outfield structures and every gate. Triangle counts stay under both guides. Team, sponsor and statue artwork is omitted, with plain panels at measured sign positions. The parking ramp behind right field and the wind screen are not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MN_CentralMissRiver_4_B22 (survey.npz sha256 f2807eb2...). Site-frame window east -300..-20 m, north -72..212 m of origin -93.276, 44.981",
+      "use": "Position, outline and heights, read as height + ground minus the 251.6 m playing surface. Poles at (-109,8) and (-107,151); field walls; club tier front 12-14 m, upper deck front 23 m, canopy top 45.3 m at the field edge and 43.2 m behind, outer ring 29-31 m, promenade 9 m; left field stand 13-27 m; scoreboard 48-49 m, light truss 62 m, single highest return 64.8 m; right field stand 13-24 m, corner beacon 39 m; corner building 28.6-36.4 m; south wing 25 m; stair tower 34 m; west blade 26 m, south blade 16 m",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MN_CentralMissRiver_4_B22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imageserver.gisdata.mn.gov/cgi-bin/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=hen18&STYLES=&SRS=EPSG:3857&BBOX=-10383888.464314,5618389.208201,-10383323.912963,5618955.672101&WIDTH=1300&HEIGHT=1300&FORMAT=image/jpeg",
+      "terms": "reference-only",
+      "use": "Required overhead photo. Hennepin County 3-inch orthophoto via MnGeo, May 2018. Checked the white crescent canopy, pointed west and south blades, corner roof deck, scoreboard frame, seating aisles, infield facing east and bullpen side. Compared by eye only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imageserver.gisdata.mn.gov/cgi-bin/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=met25&STYLES=&SRS=EPSG:3857&BBOX=-10383888.464314,5618389.208201,-10383323.912963,5618955.672101&WIDTH=1300&HEIGHT=1300&FORMAT=image/jpeg",
+      "terms": "reference-only",
+      "use": "Second overhead photo, MnGeo 2025 seven-county color layer. Confirmed the same canopy, wings and outfield buildings still stand, and saw the changed right field gathering area"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mnatlas.org/metadata/2018_Hennepin_3_in.html",
+      "terms": "reference-only",
+      "use": "County metadata. Access unrestricted, supplied as is with a no-warranty notice"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Target_Field",
+      "terms": "reference-only",
+      "use": "Identity, address, opening in 2010, current use by the Minnesota Twins, foul line distances of 339 and 328 ft, screen of 101 by 57 ft, five gates"
+    },
+    {
+      "kind": "reference",
+      "url": "https://baseballparks.com/indepth/mintarget/",
+      "terms": "reference-only",
+      "use": "Limestone exterior, lighting inside the canopy, seating levels, five gates and 23 ft right field wall"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Target_Field_Aerial.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view. Scoreboard frame, outfield buildings, canopy edge, green and tan seating"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Targetfield2.jpg",
+      "terms": "reference-only",
+      "use": "North corner. Stone and glass faces, roof deck, splayed canopy columns"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TFIELDT.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view. White canopy, corner building and round north pavilion"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Target_Field,_Minneapolis_(51981334827).jpg",
+      "terms": "reference-only",
+      "use": "Street side of the scoreboard, double lighting deck and metal siding"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Target_Field,_Minneapolis,_Minnesota_(43167053335).jpg",
+      "terms": "reference-only",
+      "use": "Field layout, outfield tiers and stand colors"
+    }
+  ]
+}

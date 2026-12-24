@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/1162-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 13-floor office building at 1162 Broadway, completed in 2024. Measured from NYC Open Data: the four-corner footprint, 7.3 m width, skewed street line, placement and 148 ft (45.11 m) main roof. The survey plan is from municipal footprints. PLUTO supplies the floor count. Its recorded year of 2021 and the footprint year of 2024 differ. Estimated: ground floor height, equal division of the twelve upper floors, facade depth, pier and spandrel sizes, the rate of the diagonal metal return, stepped cornice, colors, lit rooms and the entire rear elevation, which no reference showed. Rooftop layout is a visual interpretation of the 2024 overhead photo. Equipment sizes and heights are estimates. The tank tops reach about 56.3 m, near the 185 ft overall height reported at the 2020 landmarks hearing. Facade layout was read by eye from the design rendering, not a photo of the finished front, because the construction news pages, the architect's page and the landmarks presentation could not be opened. Search summaries of the news coverage were consistent with the rendering. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1090657, DOITT 1303193 (tile 3/0_1, command 159)",
+      "use": "NYC OTI footprint outline, placement, street alignment, replacement mask and 148 ft main roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008290028",
+      "use": "NYC DCP address, lot match, office class and 13-floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophoto, level 20, rows 394120-394123, columns 308779-308782. Exact day not given. Shows a skewed gray cornice, open front deck, two round tan tanks north of center, linked north enclosures with a rear bulkhead, condenser rows along the south parapet, two larger units, and lower neighbors on both sides. Visual check only. No pixels measured, traced or used as texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.citylandnyc.org/landmarks-approves-new-13-story-office-building-in-madison-square-north-hd/",
+      "terms": "reference-only",
+      "use": "Approved 2020 design: 13 floors, about 185 ft overall, equipment on the north side, 24 ft water towers, beige glazed brick sidewalls, dark gray metal spandrels and cornice. The rendering shows four windows per floor, six narrow windows on the top floor and a diagonal metal return."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "DOB job filings 140937379 and 140910487 list 13 stories and 148 ft. Facts checked only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/pkdm-hqz6",
+      "terms": "reference-only",
+      "use": "DOB certificate of occupancy records for BIN 1090657, new building job 122013908, first issued May 17, 2024. Confirms the completed building and address."
+    }
+  ]
+}

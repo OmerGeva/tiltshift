@@ -3,8 +3,8 @@
   "id": "washington-dc/phillips-collection",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Phillips House and the gallery additions. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "Phillips House (1897), its 1907 music-room wing, the glazed bridge, the Goh Annex and the Sant Building, with the attached Q Street chancery as simple massing because the survey joins it to the house. Measured: building outlines from the 2023 footprints, and overall roof scale from the 2024 height statistics. Estimated by eye: individual storey, eave, mansard and chimney heights, roof setbacks, rooftop equipment, window sizes, the rear and courtyard elevations, the bridge deck and all colors. The chancery facade, the detailed Sant window layout and the lit rooms are illustrative. The bird relief, banners and lettering are omitted. Rooftop equipment, skylights and courtyard furniture are evenly spaced within the surveyed outlines, so their positions are approximate. Overhead comparison used the District's May 2023 orthophoto as a visual reference only.",
   "sources": [
     {
       "kind": "data",
@@ -19,8 +19,8 @@
     {
       "kind": "data",
       "dataset": "dc-footprints",
-      "record": "OBJECTID 9943",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/-3_4/40.",
+      "record": "OBJECTID 9943, 23754, 29913 and 25004",
+      "use": "Plan, alignment and replacement of the three generated buildings covering the house with the joined chancery, the Goh Annex and the Sant Building. The garage outline 25004 bounds the courtyard wall.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -29,8 +29,8 @@
     {
       "kind": "data",
       "dataset": "dc-heights",
-      "record": "OID_ORIG 9943",
-      "use": "Roof scale check. Median 16.80 m, maximum 19.64 m. Numeric attributes only.",
+      "record": "OID_ORIG 9943, 23754 and 29913",
+      "use": "Roof scale check. Medians 16.80, 17.20 and 13.69 m. Maxima 19.64, 21.50 and 18.89 m. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -39,7 +39,73 @@
     {
       "kind": "reference",
       "url": "https://www.phillipscollection.org/about/building-history",
-      "use": "Three-storey Georgian Revival brick house, flat roof, sandstone trim and adjoining galleries.",
+      "use": "Dates, materials and order of the house, 1907 wing, 1960 and 1989 annex, and 2006 Sant Building with its retained 1884 front and courtyard.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/556b45c2-2ed6-42a9-b566-197f231c597a",
+      "use": "1973 National Register form. House at the corner of 21st and Q, stated house and wing lengths, bow, bay, chimney and dormer counts, parapet over the eaves, slate mansard, gallery door and bridge.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://phillipscollection.org/sites/default/files/2025-04/building-map.pdf",
+      "use": "Order and connection of the house, bridge, annex, Sant Building and courtyard. No plan geometry used.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead orthophoto by the District of Columbia OCTO, flown May 6 and 10, 2023. Checked white house and chancery roofs, pale upper slopes, red parapet rim, square skylights, green copper annex edges, chiller bank, bridge, curved entrance canopy, Sant roof steps and courtyard. Visual check of features only. No positions or dimensions are taken from it.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillips_Collection_2026a.jpg",
+      "use": "Corner house from the southeast. Chimney, dormers, two-part mansard, entrance bow and facade order.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillips_Collection_2026b.jpg",
+      "use": "21st Street front of the house and wing. Gallery door, tall windows and dark wing dormers.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillips_Collection_2026c.jpg",
+      "use": "Wing from the northeast. Leaded projection, balustrade, blind frieze and north chimney.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillips_Collection_2026d.jpg",
+      "use": "Goh Annex front. Stone street wall, curved canopy, window rhythm, slate slope and glass band.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Phillips_Collection_2026e.jpg",
+      "use": "Courtyard side. Rear brick masses, tall glazing, chimney and copper-roofed tower.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Duncan_Phillips_House_2013-10-01_16-03-16.jpg",
+      "use": "Entrance bow, square porch piers and splayed steps.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Phillips_Collection.JPG",
+      "use": "South bow, dormers and the limestone neighbor on Q Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Phillips_Collection_building.jpg",
+      "use": "Relationship of the annex to the cream-colored Sant front.",
       "terms": "reference-only"
     }
   ]

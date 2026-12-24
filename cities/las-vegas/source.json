@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "las-vegas",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar NV_ClarkCo_2_B22",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/NV_ClarkCo_2_B22/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "a99bd9b40e17415641883d4b89fa3e6849dda2cf1627d8c04b60c48e28564897",
+    "survey.npz": "50f5e82176e1268922c12e56cc1ebf4afd5632a373c6619f01d3668d5b07be73"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 32003",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_32003_roads.zip": "d305f61fb0090fef20bab19b108cefad8a3cc61dc1532429251212c255fd140e"
+   }
+  }
+ }
+}

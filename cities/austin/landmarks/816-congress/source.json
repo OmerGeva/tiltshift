@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/816-congress",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The city's single outline joins 816 Congress to 804 and 800 Congress and the stone building at 124 W 8th St. All are modeled so the replacement leaves no gap. Roof tiers, footprints and the corner frame follow the municipal outline and 2017 laser returns. Window heads, floor spacing, bay counts, facade depth, colors, planting, rooftop equipment and lit rooms are estimates. The angled court front combines measured edges with an interpreted entrance. The stone building's name is unconfirmed. 800 Congress has a partly inferred street front. Overhead imagery served by USGS was opened for roof layout only. Its capture date is not stated by the service. Signs, dates and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 733229 (3/0_0/15)",
+      "use": "Site selection, joined outline, street axis and comparison with the 245.8 ft maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 420483 · 816 CONGRESS AVE; 330298 · 808; 335240 · 804; 51105 · 800; 170550 · 124 W 8TH ST",
+      "use": "Address match for each part of the joined outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7426525, 30.2705981",
+      "use": "Local grade and tier outlines. Roofs near 72.9, 68.2, 64.7, 47.9, 26.2 and 12.2 m above middle grade, corner frame at 8.6 m, 804 Congress at 23.3 and 11.2 m, stone block at 17.2 m, deck at 7.1 m and 800 Congress at 2.4 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7438,30.2696,-97.7415,30.2716&bboxSR=4326&imageSR=26914&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from the USGS National Map (NAIP Plus), capture date not stated. Faceted roof tiers, pale central roof panel, two round units to the west, slatted planted corner terrace, white roof at 804 Congress, rooftop parking at 800 Congress and tan deck east of the stone building. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialcafe.com/commercial-property/us/tx/austin/816-congress-1/",
+      "terms": "reference-only",
+      "use": "Street views on all sides. Ribbon glazing, pale stone bands, stepped faceted massing, louvered northwest corner and open granite corner frame. Address and early 1980s date."
+    },
+    {
+      "kind": "reference",
+      "url": "https://design-milk.com/a-modern-transformation-for-a-landmark-building-in-austin/",
+      "terms": "reference-only",
+      "use": "Twenty storeys, 1983 date, gray granite, dark steel at the base, lamp line and the column removed to open the Congress entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialsearch.com/commercial-property/us/tx/austin/804-congress-avenue/",
+      "terms": "reference-only",
+      "use": "804 Congress: three-storey red brick front, paired dark bay windows, recessed dark upper floors and roof terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tenantbase.com/us/building/124708",
+      "terms": "reference-only",
+      "use": "804 Congress is also known as the Bosche-Hogg Building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.zola.com/wedding-vendors/wedding-venues/800-congress",
+      "terms": "reference-only",
+      "use": "800 Congress: large single room, steel-framed glazing, covered street patio and low stone wall."
+    }
+  ]
+}

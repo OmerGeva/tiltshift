@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "villanova",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "337ac530dafee090ca40eae745df8cf3f0db7fd5628d4d720a8cba715432840e",
+    "survey.npz": "fb9126e6f5438687f9150ea82925864a2d999affb012fab0a5fde300d0e29ff7"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 42045",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_42045_roads.zip": "bfb4956c735be36e597bcacd217470620fd0b9410b7926244de2af0f9e924acf"
+   }
+  }
+ }
+}

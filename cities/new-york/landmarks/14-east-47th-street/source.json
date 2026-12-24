@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/14-east-47th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1913 commercial building at 10-14 East 47th Street. The city footprint gives a 459 ft roof, matching the neighboring tower rather than this building. USGS lidar instead gives a 20.3 m deck, 18.0 m cornice, 21.35 m attic ridge, ledges near 4, 7.5 and 10.9 m and a 4 m rear wing. City permit filings also list six stories and 65 ft. The five-bay front, sash divisions and iron balconettes follow the general arrangement seen in a circa 1940 city photograph; no permitted current photograph of the front was found, so their present condition is unconfirmed. Colors, the present shopfronts, entrance, attic glazing pattern, rear windows, east half of the rear wing, rooftop fittings, flue and lights are estimates. The 14.3 m ledge is interpolated from the regular storey spacing. Signs are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 524444, BIN 1035406",
+      "use": "Frontage, lot depth, block angle, placement and replacement extent. The 459 ft roof field was rejected as inconsistent with a six-storey building.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012820064",
+      "use": "Lot identity (10 EAST 47 STREET), 1913 date, six floors, 80 ft front and 52 ft main building depth.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, all returns within 45 m of -73.9777968, 40.7560873",
+      "use": "Roof deck, cornice, sloping attic front, ridge, ledge heights, rooftop equipment and one-storey rear wing relative to the 47th Street ground returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 overhead orthophoto, opened at zoom 20. Shaded main roof reaches the full lot width, a paler strip runs behind the street edge, three equipment groups sit behind it and a lower roof fills the rear lot. Checked by eye against the lidar."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://photos.1940s.nyc/jpg/nynyma_rec0040_1_01282_0064.jpg",
+      "use": "NYC Municipal Archives tax photograph of block 1282, lot 64, circa 1940. Five bays, four upper storeys below a glazed attic, three-part windows, iron balconettes, pale piers and central canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "use": "DOB NOW filings for BIN 1035406 through 2025. 14 East 47 Street alternate address, six stories, 65 ft and a restaurant still in the building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.optimalspaces.com/rent-office-14-east-47th-street/",
+      "use": "Listing text only. Six stories, 1913, block and lot, marble lobby and ground-floor pub. The page photograph was not used."
+    }
+  ]
+}

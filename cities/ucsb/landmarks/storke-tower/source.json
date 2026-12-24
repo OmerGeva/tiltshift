@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "ucsb/storke-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Storke Tower alone, standing as an active 61-bell campanile. Measured from classified and unclassified first and last returns of the 2018 USGS survey, relative to 13.25 m map terrain at the centre: plan about 7.7 by 7.8 m with sides due north, flat roof at 68.93 m survey elevation (55.7 m above the terrain, 53.2 m above the 15.75 m deck), base arch crown about 19.87 m and half width 2.7 to 2.85 m, belfry sill about 57.2 m and arch crown 67.15 m, belfry floors near 57.2, 60.25 and 62.65 m, arch railing near 16.8 m and equipment tops of 69.2 to 70.6 m. Returns at 11.3 m beside and beneath the legs show that they continue below the deck. The deck, offices, court and plaza are a separate structure and are not modeled, so about 2.5 m of leg that the deck hides on three sides is visible here. Estimated: slot width (0.86 m, sparse gaps in wall returns), concrete lift joints, board marks, trim depth, wall thickness, elevator core, glazing, colour, bell sizes and count, roof equipment outlines, antenna heights and night lighting. The bells are representative and fewer than 61.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019 · tiles/ucsb/survey.npz height rows 434-438, cols 400-404 · EPT returns in local bounds x -223.0..-214.5, y -155.2..-146.9",
+      "use": "Position, square plan, roof, arches, belfry openings, floors, deck level and roof equipment height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13341545.634,4084259.994,-13341375.634,4084429.994&bboxSR=3857&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS National Map NAIP Plus, capture date not returned by the service, viewed 2026-12-24. Plain pale square roof with no parapet or setback, tower isolated on a pale deck, planted sunken court directly east, plaza pool to the south. Coarse pixels do not resolve roof equipment. Checked by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.campuscalendar.ucsb.edu/storke_tower",
+      "terms": "reference-only",
+      "use": "Identity, 175 foot height, 61 bells and current use, with carillon recitals listed through February 2027. Oblique aerial photo shows open arches at deck level."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ucsb-storke-tower01.jpg",
+      "terms": "reference-only",
+      "use": "Three arched slots on each face, one broad arch per side at the base, horizontal lift joints, vertical board marks and radial marks around arches."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UCSB_University_Center_and_Storke_Tower.jpg",
+      "terms": "reference-only",
+      "use": "Tan concrete, dark slots with horizontal divisions and plain roof edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sosbrutalism.org/cms/18574342",
+      "terms": "reference-only",
+      "use": "Clark and Morgan, 1969, board-formed and sandblasted reinforced concrete. Photos of the remaining sides show the same facade."
+    }
+  ]
+}

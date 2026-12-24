@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/314-beacon-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "314 Beacon Street, the western house of the 312-314 pair of 1870-71, with its rear garage. Measured from Boston 3D and 2021 USGS lidar: 5.65 m party-line width, octagonal bays, eaves 17.2 m, roof 20.2-20.8 m, terrace 21.1 m, lantern 24.0 m, garage 3.1 m and walkway 3.0 m. The city's 21 m extrusion wrongly raises the walkway and garage strip to house height, so it is replaced. Survey sheets differ by about 0.7 m across the row. The house follows the joined row mesh so it meets the rendered neighbours. The rendered twin at 312 is about 0.7 m higher than lidar, and a plain party wall to 21.6 m closes that joint. Estimated by eye: storey and window heights, trim, porch, stoop, garden, ironwork, chimney pots, terrace furniture, rear windows, garage doors, walkway posts and planting. The rear elevation was not seen at ground level. Lit rooms are illustrative. Original geometry, no lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-2OV6M-Y1L59-JR0CR, sheet BOS_G_4",
+      "use": "House depth, front and rear octagonal bays, address and parcel 0503284000. Replaces tile -3_-1 command 81.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-3XG7V-YOLPZ-QJPZU, sheet BOS_G_4",
+      "use": "Garage outline and height behind 314 Beacon. Replaces tile -3_-1 command 54.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-2TC8P-C7XOU-BOQTT, sheet BOS_G_4",
+      "use": "Paired 312-314 roof slab, party lines, front bay corners and roof lantern. Only the 314 portion is cut from tile -3_-1 command 50.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, returns within 32 m of -71.0827682, 42.3529913",
+      "use": "Heights above local grade for eaves, roof planes, terrace, lantern, chimney, garage and walkway.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/314-beacon/",
+      "terms": "reference-only",
+      "use": "Address, 1870-71 date, pairing with 312, octagon front and rear, French roof, 1991 four-car garage with roof deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/wp-content/uploads/2013/07/beac-312-314-2015-04-1.jpg",
+      "terms": "reference-only",
+      "use": "2015 street photo. Storeys, brick and stone, quoins, slate dormers, shared porch and stoop, balconies. Proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS 2025 aerial imagery, captured March 18 to April 23, 2025, publisher states no restrictions. Seen: grey roof with front bay, red-brown terrace around a glazed lantern, 312 joined to the east, planted terrace on 316, timber-topped garage at the alley with a narrow walkway on the east side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=6c7009c789354573a42af7251fb768a4",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS 2023 aerial imagery. Same roof terrace, lantern and garage as in 2025. Not traced or measured."
+    }
+  ]
+}

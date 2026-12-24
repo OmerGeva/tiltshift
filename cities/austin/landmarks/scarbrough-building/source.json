@@ -3,14 +3,14 @@
   "id": "austin/scarbrough-building",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The high corner block is distinguished from the lower former department store and shops on the same survey outline. Cornice profiles, window subdivisions, golden spandrels, service plant and the connected low roofs are estimates. The model omits signs.",
+  "checked": "2026-12-24",
+  "description": "Eight-storey brick corner block, its limestone 1931 store wing and the lower shops that share one survey outline. Measured from lidar: roof tiers, main parapets, plant and stair houses, flue, light well, skylight extent and ridge, sidewalk canopy heights. Plan edges are lidar edges registered to the municipal outline by about 1 m, with small alignment error remaining. Estimated: base, belt and cornice heights, storey spacing, bay widths, openings, ornament, colours, the alley and light-well facades, the flagpole height and small roof equipment. The window layout on the west side follows the street fronts by assumption. No usable street reference was found for the shops at 500 to 512 Congress, so their openings and wall colours are plain placeholders at measured heights. Lit rooms are an invented pattern. Lettering, flags and relief artwork are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 569132 (3/-1_0/20)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, combined outline, axes (0.85 degree correction) and registration of the lidar edges. Tile references identify survey volumes at full detail.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -27,8 +27,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74338905, 30.26772132",
-      "use": "North block about 34 m at the parapet, plant enclosures toward the west end around 38 to 41 m. Store wings step to 16, 13 and 10 m to the south.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · returns within 75 m of -97.74338905, 30.26772132",
+      "use": "Heights above local ground at 149.29 m. Corner block 48.3 x 15.8 m, roof 32.6 m, parapet 34.3 m, west plant 37.9 m, flue 41.8 m, stair and lift houses 36.5 m. Store roof 15.6 m, parapet 16.1 m, light well 14.2 m, skylight ridge 19.0 m, brick roof house 19.0 m, cooling plant 20.2 m. Shops 13.3, 9.5, 8.8 and 10.0 m. Canopies about 2.4 to 3.2 m.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -46,13 +46,37 @@
       "kind": "reference",
       "url": "https://guidetoaustinarchitecture.com/places/scarbrough-building/",
       "terms": "reference-only",
-      "use": "Eight-storey Chicago school block with a 110-foot datum, limestone, black granite, gold and glass at the double-height storefront."
+      "use": "Address, dates and materials: limestone, black granite, gold accents. Page photos checked for buff brick, tall blank brick crown, cornice below the top windows, two windows per Congress bay, groups of two and three on Sixth, black shopfront frames, valances and the granite entrance on each street."
     },
     {
       "kind": "reference",
       "url": "https://www.thc.texas.gov/public/upload/preserve/survey/highway/Sixth%20St%20Historic%20District%20Austin.pdf#page=6",
       "terms": "reference-only",
       "use": "Three bays along Congress and seven on Sixth, shorter south section and altered ground floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, Texas Geographic Information Office StratMap, flown January 2021. Viewed only. Pale membrane on the corner block and shops, tan store roof, hipped glass skylight beside a roof house, sunken strip behind the corner block, paired round fans by the alley, terrace with shade and turf. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:ScarboroughBldg-2010-08-f.JPG",
+      "terms": "reference-only",
+      "use": "Congress elevation: six windows per floor in three pairs, stone panels between the top windows, flagpole at the street corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:ScarboroughBldg-2010-08-b.JPG",
+      "terms": "reference-only",
+      "use": "Sixth Street entrance: stepped granite surround, bronze corner panels, leaded screen above two pairs of bronze doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Scarbrough_Building_and_Indeed_Building_-_Sixth_and_Congress_-_Austin_-_Texas_(50591926141).jpg",
+      "terms": "reference-only",
+      "use": "Relation of the store wing, its large upper windows and level limestone parapet to the corner block."
     }
   ]
 }

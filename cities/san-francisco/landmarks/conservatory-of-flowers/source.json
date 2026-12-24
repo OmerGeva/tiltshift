@@ -3,14 +3,14 @@
   "id": "san-francisco/conservatory-of-flowers",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Conservatory of Flowers. DataSF footprint and mask. Estimated height reference 17 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Central dome and glazed wings are approximations.",
+  "checked": "2026-12-24",
+  "description": "Conservatory of Flowers. Original stylized reconstruction. Placement, orientation (6.169 degrees) and mask follow the DataSF footprint. Measured from USGS laser cross sections: wing half width 5.85 m and ridge 5.4 m, end pavilions 31.35 m either side of the centre and turned south, lower dome roof 5.75-9.2 m, drum to 11.85 m, glazed dome to 17 m, finial 20.9 m, corner cupolas about 8.5 m, entrance ridge about 5.4 m, rear greenhouse ridges 4.0 and 5.4 m, service link 5.25 m with a 6 m parapet. The laser data sits about 1.15 m east and 0.45 m south of the footprint; the model keeps the footprint position to meet surrounding paths and buildings. Estimated: wall and eave heights hidden from above, arch and pane spacing, dormer and door details, cresting, finial profile, corner lobby details, colors and night lighting. Compared by eye with a USDA NAIP overhead photo. No pixels were measured or traced. No lettering is included.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 1536 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-8_-1/109",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, outline including the rear greenhouses, and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -3897.20, -374.52 m, radius 100 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centre -122.46023664, 37.77262569, 104 m square, classes 1 and 2",
+      "use": "Roof cross sections, dome tiers, finial, pavilion, entrance and rear greenhouse heights and widths.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USDA NAIP overhead photo, tile m_3712213_sw_10_060_20220518, captured 2022-05-18, 0.6 m. Checked E-shaped plan with both end pavilions and the entrance turned south, cut-corner dome, white glazed roofs, two west rear greenhouses, one east greenhouse and the flat grey service link."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:FRONT_VIEW,_CENTRAL_PAVILION_AND_ENTRANCE_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-3.tif",
+      "use": "HABS photo. Dome tiers, cut corners, clerestory, dormer, dark ventilator band, entrance hood and finial."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:END_WING_AND_SECONDARY_ENTRANCE_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-5.tif",
+      "use": "HABS photo. Curved pavilion roof, faceted south end, cresting, pyramid cupola and low panelled wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:OBLIQUE_VIEW_OF_CENTRAL_PAVILION_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-2.tif",
+      "use": "HABS photo. Side dormer, tall wall panes and hipped entrance aisles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:VIEW_OF_ROOFTOPS_-_Golden_Gate_Park,_Conservatory,_Golden_Gate_Park,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,147-6.tif",
+      "use": "HABS photo. Rear greenhouses and flat service link behind the dome."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_of_Conservatory_of_Flowers,_San_Francisco.jpg",
+      "use": "Recent front view. Symmetry, white finish and present-day end entrances."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Conservatory_of_Flowers_San_Francisco_2014_(14808362546).jpg",
+      "use": "2014 view. White frame, pale glazing, gabled end doors."
     }
   ]
 }

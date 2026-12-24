@@ -3,14 +3,14 @@
   "id": "austin/frost-bank-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The west edge faces Congress. The survey footprint combines the tower with lower buildings. The garage and shops share the replacement. The stepped shaft is measured at intervals. Curtain wall divisions, fins, night lighting and the intersecting blades of the crown are an interpretation.",
+  "checked": "2026-12-24",
+  "description": "Congress faces west in local axes. Measured from the 2017 point cloud: the podium at 19.7 m, garage walls near 33 m, square shoulders at 95.2 m, projecting bays at 104.2 m, eastern steps at 71.7 and 79.6 m, main roof at 126.7 m, sign housings to 134.3 m, the slopes and tips of the three nested crown blades (134.2, 143.6 and about 157.5 m), both street screens, the cooling pen and the low buildings on Fifth. The city footprint joins separate low buildings to the tower, so they share this replacement and the alley between them stays open. Estimated: garage slot and shopfront counts, loggia depth, blade grid and bracing, central mast, roof equipment, patio, materials, colours, the fronts of the low buildings east of the alley and which rooms are lit. Sign housings are blank. No emblem, lettering or mural is reproduced. The lit corner ledges, street screens and crown follow night photographs.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 593735 (3/0_-1/47)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, block outline including the alley and low buildings on Fifth, and the 519.36 ft recorded maximum height. Tile references identify survey volumes at full detail.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74263626, 30.26646017",
-      "use": "Used separate elevation slices through the east garage, low shops, shaft, chamfers and illuminated crown to find the centre of each stage.",
+      "use": "Plan position and height of every shaft setback, blade slopes and tips, sign housings, street screens, podium, garage decks, cooling pen, stair heads and the separate low roofs. Heights are relative to median ground returns at 147.14 m.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -50,6 +50,48 @@
       "url": "https://www.architectmagazine.com/awards/al-design-awards/commendable-achievement-outdoor-frost-bank-tower_o/",
       "terms": "reference-only",
       "use": "Six-storey glass crown and layered lighting at the top of the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Texas Geographic Information Office, CapArea, Brazos & Kerr Imagery, captured January 2021 and listed by the publisher as CC0 1.0. Checked by eye: square shaft with stepped corners, three nested folded blades with an open slot on each side, dark central deck, four round fans on the east step, a cooling pen with two banks of fans, marked parking on the garage roofs, two Brazos stair heads, a freestanding west screen, and an alley and patio beside the low buildings on Fifth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TheOwl.jpg",
+      "terms": "reference-only",
+      "use": "Order and overlap of the crown blades, pale green glass, white bracing in the slots and leaning sign housings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_upper_reaches_of_Frost_Bank_Tower,_a_prominent_Austin,_Texas,_skyscraper_LCCN2014631900.tif",
+      "terms": "reference-only",
+      "use": "Five lit ledges on each recessed corner, brighter upper blades and scattered occupied rooms at dusk."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Frost_Bank_Tower_Austin_TX.jpg",
+      "terms": "reference-only",
+      "use": "Glowing three-bay street screens above limestone piers, slot windows and the west podium at night."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Frost_Bank_Tower_in_Austin.jpg",
+      "terms": "reference-only",
+      "use": "Current state in November 2026: eastern setbacks, two tiers of vertical garage slots and pale limestone."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/frost-bank-tower/",
+      "terms": "reference-only",
+      "use": "Limestone garage base with vertical screens, retail openings, covered Congress loggia and folded glass crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mexic-Arte_Museum_(54986346552).jpg",
+      "terms": "reference-only",
+      "use": "Separate three-storey corner building: pale walls, sparse openings, brick-red trim and a stone shopfront."
     }
   ]
 }

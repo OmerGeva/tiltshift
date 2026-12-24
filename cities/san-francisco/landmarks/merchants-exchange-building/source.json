@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/merchants-exchange-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Merchants Exchange Building, 465 California Street / 75 Leidesdorff Street, block 0260 lot 015. Measured from USGS CA_SanFrancisco_1_B23 laser returns: wall planes within about 0.3 m, light court outline, main ledges at 11.7, 15.6, 46.6 and 57.6 m, cornice reach, attic near 62.2 m, separate roof plates at 58.0-61.6 m, ballroom pavilion to 66.7 m, lantern to 72.7 m, stack, larger roof plant and rear fire escape. Heights are above California Street at about 5.45 m in the survey. DataSF supplies the footprint, address and identity. Bay and storey counts were read from photos. Estimated: window sizes, porch and column dimensions, moulding profiles, storey levels inside the granite base, colours, rear, party-wall and court window layout, Leidesdorff window grouping south of the corner, small roof fittings, mast height and all lighting. Published storey counts differ (15 and 17). The model shows 14 street storeys plus the ballroom level. Lettering, flags, tenant signs and the figurative eagle lanterns are omitted or reduced to plain sconces.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001786, area_id 1786, mblr SF0260015. Filtered row 1785. Pack san-francisco/3/2_3/112",
+      "use": "Site, orientation, light court check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 40 m around -122.4021555, 37.7926172",
+      "use": "Wall planes, ledge heights, roof plates, court, lantern, stack and rooftop plant.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4030,37.7920,-122.4013,37.7933&bboxSR=4326&imageSR=3857&size=1000,960&format=png&f=image",
+      "use": "Required overhead photo. USGS National Map, USDA NAIP frame m_3712213_se_10_060_20220518, captured 2022-05-18 at 0.6 m. Checked the four-sided roof around one open light court, square ballroom pavilion with pale pyramidal skylight north of the court, lower pale rear roof, grey main roof, white plant and the gap to the west neighbour south of its street wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/poi_merchants_exchange_building.asp",
+      "use": "Photo and text dated 2019. Checked identity, granite and brick materials, eight plain brick storeys, two-storey columned order, frieze openings, deep cornice, corner attic and the change to a plainer wall on Leidesdorff Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Merchants%27_Exchange_Building_in_San_Francisco_-_July_2025.jpg",
+      "use": "Photo from July 2025. Confirmed the building stands and checked granite base, paired sashes, banded buff brick and pier lanterns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:465_California_St_-_Merchants_Exchange_Building.jpg",
+      "use": "Street photo from 2017. Counted nine base bays, the recessed three-bay porch and two free-standing Ionic columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Merchants_Exchange_Building_(San_Francisco)",
+      "use": "Checked name, address, 1904 completion, architects and materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/ramy-di5m.json?block=0260&lot=015",
+      "use": "Checked that 465 California Street and 75 Leidesdorff Street share parcel 0260015."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "austin/whole-foods-headquarters",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Whole Foods Market flagship store and headquarters, opened in 2005. Municipal outline and 2017 USGS lidar set the plan, roof tiers and heights. Six office floors of equal height are fitted between the measured plaza and roof. Bay counts, window sizes, band depths, colours and lit rooms are estimates by eye. The Sixth, Bowie and Fifth street faces below the plaza, including the office entrance, are illustrative because no clear permitted view was found. The Bowie Street footbridge postdates the lidar. Its level, width and exact path are estimates between the terrace and the recess in the east block outline. The 2022 overhead photo was compared by eye only. Sign lettering and logos are omitted and the entrance fascia is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 57623 (3/-2_0/20)",
+      "use": "Site, outer outline, axes and 143.44 ft maximum height above the 462.54 ft survey base. OBJECTID 262730 gives the recessed landing wall of the east block across Bowie Street.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 36059 · 525 N LAMAR BLVD and OBJECTID 334279 · 550 BOWIE ST",
+      "use": "Address match for the store and the headquarters, both on this outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.7532849, 30.2706049",
+      "use": "Percentile heights in strips and a half-metre maximum grid give the tower plan and 38.0 m roof, northeast wing, penthouse, plant screens, 12.5 m plaza, oval canopy, parasols, market-hall curve and storefront canopies.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098, through the shipped 32 m terrain grid",
+      "use": "Local ground level under the origin, 144.24 m, used to shift survey elevations to the model datum.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7543349,30.2697049,-97.7522349,30.2715049&bboxSR=4326&imageSR=32614&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP served by USGS, tile m_3009742_se_14_060_20220608, captured 2022-06-08 at 0.6 m. Shows the L-shaped white roof with two plant spines, northeast wing, grey oval canopy, clustered round parasols, garden, curved storefront canopy, south roof and footbridge to the east block. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Whole_Foods_Market_Headquarters_-_Austin,_Texas_(54984998394).jpg",
+      "terms": "reference-only",
+      "use": "West side at dusk. Terracotta lower floors with punched windows, two glazed upper floors, pale floor bands, glazed corners, projecting roof canopies and scattered lit rooms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cavagnero.com/project/whole-foods-market-austin/",
+      "terms": "reference-only",
+      "use": "Completed 2005. Stucco wall on a limestone base, curved market-hall roof, branch-filled shutters and dished cedar shade structures on red steel posts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://stoneworld.com/articles/84602-local-limestone-enhances-corporate-expansion",
+      "terms": "reference-only",
+      "use": "Lueders limestone, most prominent at the office entrance, and a 25,000 square foot roof plaza with shaded seats and planting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Whole_Foods_Market",
+      "terms": "reference-only",
+      "use": "Flagship store opened in 2005 with headquarters offices above it."
+    }
+  ]
+}

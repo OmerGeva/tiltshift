@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "miami-arena/kaseya-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Kaseya Center, 601 Biscayne Boulevard, Miami: the former American Airlines Arena, renamed FTX Arena, Miami-Dade Arena and since April 2023 Kaseya Center. Open and in use. MEASURED from the local 2019 USGS survey: placement, the roof edge every 6 degrees, the roof surface, crest and coping depth of both sails, the step in the south sail, podium level, boulevard slope, and plan and roof heights of the stone hall, bayside canopy, low wing and southeast drum. Zero is the 3.6 m ground elevation at the roof centre. The survey's own heights use the lower ground beside each point, so its 48.2 m maximum beside the southern road equals 45.6 m above this zero. ESTIMATED by eye: glazing setback and depth of the eaves, floor and bay divisions, rake of the sail ends, sail openings and dark ledges, wall base heights, columns, positions of the twelve skylights, doors, steps, flags, planting, colors and night lighting. The survey has a narrow no-data strip near x=59..63 m, bridged from adjacent roof samples, and its top returns include trees and temporary items. The roof is closed, so the court and seating bowl are not visible and are not modelled. The September 2026 promotional roof letters, all sponsor signs, screens, team marks and artwork are omitted. The sign rail and flags are blank. No surrounding building, road or tree is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, survey.npz sha256 db4ea45a31ff45b1f5424177374fdac98efd863697829dc0649b6db9e01f2e63, local bounds x -100..165 m, y -45..110 m",
+      "use": "Placement at local (10, 38) m, grade 3.6 m. Arena extent x -72..90, y -26..106 m. Above that grade: eave about 36 m, roof peak 41.9 m, north sail 45.4 m, south sail 45.6 m (single-cell maximum at 47,-13; survey value 48.2 m above lower local ground), podium 4 m, bayside canopy 18 m, stone hall 15.6 to 21 m, low wing 13 m, southeast drum 17 to 18 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Miami-Dade County 12086, roads within 200 m of -80.18790, 25.78134",
+      "use": "Check orientation to Biscayne Boulevard on the west and the port approach on the south.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.189395775,25.780458408,-80.186504526,25.782083182&bboxSR=4326&imageSR=4326&size=1450,900&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead imagery. Top-down photo opened and inspected. No capture date was returned; the roof sign of a former sponsor suggests 2021 to 2023. Checked the pointed oval roof and east-west ridge, the north and south copings, the step in the south sail, the stone hall, the canopy with round skylights, the lobed southeast pavilion and the fan of boulevard steps. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Arena,_Miami,_FL,_jjron_29.03.2012.jpg",
+      "use": "Wikimedia Commons, west front, 2012. West glazing grid, overhanging eave, raked sail ends, dark ledges, flags and planted bank.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Arena_backside.jpg",
+      "use": "Wikimedia Commons, northeast side, 2008. Bay-side atrium, north sail openings and the splayed mouth of the stone hall.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AmericanAirlines_Arena,_Miami,_Southeast_view_20160709_1.jpg",
+      "use": "Wikimedia Commons, southeast side, 2016. South sail step, canopy columns, glazed drum, low wing and stone hall colour.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AAAMiami.jpg",
+      "use": "Wikimedia Commons, west front, 2004. Count of six main rows of windows and staggered ledges.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HeatStadium.jpg",
+      "use": "Wikimedia Commons, west steps, May 2026. Recent exterior condition, current name and boulevard steps.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Heat_Arena_night.JPG",
+      "use": "Wikimedia Commons, night view, 2012. North openings, glazed storefront and red lamp at the sail tip.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/kaseya-center",
+      "use": "Thornton Tomasetti project page. Structure: large roof cantilevers on two sides and sail structures on the other two.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kaseya_Center",
+      "use": "Wikipedia, Kaseya Center. Identity, naming history and architects.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.local10.com/news/local/2026/09/22/kaseya-center-gets-new-roof-sign-in-gta-tie-in-welcome-to-vice-city/",
+      "use": "Local 10, September 2026. Recent status and the promotional roof letters, which are omitted.",
+      "terms": "reference-only"
+    }
+  ]
+}

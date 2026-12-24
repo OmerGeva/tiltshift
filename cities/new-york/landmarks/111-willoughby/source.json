@@ -3,14 +3,14 @@
   "id": "new-york/111-willoughby",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "A rectangular survey envelope with a shortened glass crown. The white east wall, cladding pattern and recessed upper level are schematic.",
+  "checked": "2026-12-24",
+  "description": "Measured: tower envelope 24.2 by 18.4 m, bearing, position and 127.41 m roof from the survey footprint; 40 floors, 80 ft frontage and 94 ft building depth from PLUTO. The published 437 ft height sets the bulkhead top at 133.2 m. Estimated: storey heights, the 1.7 m terrace above the five-storey podium, bay spacing, corner glass widths, crown setbacks, rooftop equipment and room lights. The low rear wing follows the PLUTO depth, and its 5.4 m height is an estimate. The west wall was not visible in the references and mirrors the pale east wall as an estimate. The only overhead photos found, NYC 2024 and earlier, predate completion, so finished roof equipment is schematic. Signs are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1305438, BIN 3427523, nyc-buildings-009.csv line 28401",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 127.41 m.",
+      "use": "Position, bearing, plan dimensions, replacement centroid and 127.41 m roof height.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 3020587502",
-      "use": "Check the building identity against the lot address (111 WILLOUGHBY STREET).",
+      "use": "Building identity by lot address, 40 floors, 80 ft frontage and 94 ft building depth, which sets the extent of the low rear wing.",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,13 +28,31 @@
       "kind": "reference",
       "url": "https://newyorkyimby.com/2024/12/111-willoughby-streets-exterior-nears-completion-in-downtown-brooklyn.html",
       "terms": "reference-only",
-      "use": "White eastern wall and glass and metal on the two main faces."
+      "use": "White eastern wall and glass and metal on the two main faces. Recorded by the earlier version; the page could not be reopened on 2026-12-24."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, opened and inspected (exact flight date not shown). The tower is under construction and its roof fills the survey rectangle. A low roof lies in shadow between it and the church, and the narrow low building on the east lot line remains. The 2022 orthophoto shows an excavated site. Finished roof equipment is not visible."
+    },
+    {
+      "kind": "reference",
+      "url": "https://triangleequities.com/real-estate-development-portfolio/maxwell-downtown-brooklyn",
+      "terms": "reference-only",
+      "use": "Developer photos of the finished building. White bars every second floor in full, left and right lengths, white uprights and dark louvres, glazed corners beside the pale east wall, brown podium portal with nine bays and four floors, folded canopy, sixth-floor terrace, south roof deck and white bulkhead."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/111-willoughby-street/181771",
+      "terms": "reference-only",
+      "use": "40 floors, 437 ft height, white horizontal bars, black mullions, homes on floors 6 to 40 and a landscaped roof deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/first-look-111-willoughby-street-new-40-story-tower-planned-downtown-brooklyn/51622",
+      "terms": "reference-only",
+      "use": "Five lower community and office floors, sixth-floor terrace and roof deck above the top floor."
     }
   ]
 }

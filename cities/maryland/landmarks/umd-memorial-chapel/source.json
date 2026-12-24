@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "maryland/umd-memorial-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Memorial Chapel, 7744 Regents Drive, a brick Georgian chapel of 1952 by Henry Powell Hopkins, in use in 2026. Position, bearing, plan extents, eaves, ridges and steeple stages were measured from USGS 3DEP lidar flown 2014. Levels are above the 42.1 m survey ground at the origin. Measured: nave 50 x 21.6 m, eaves 11.0 m, ridge 16.5 m; hipped transept 16.8 x 34.6 m, ridge 15.3 m; west chapel 15.5 x 11 m, ridge 8.1 m; portico 16 m wide, ridge 15.1 m; brick steeple base 7.2 m square to 18.5 m; steeple cornices near 21.4, 28.2, 33.3 and 35.3 m. The top two returns are at 46.2 and 46.8 m, taken here as the spire tip. Estimated: the open finial above the last return (2.5 m, total 49.3 m), stage heights between cornices, walls 0.55 m inside the surveyed eaves, column and door sizes, all window sizes, the transept and west chapel openings, night lighting and colors. Tree cover hides those elevations in the photos consulted. The approach stairs are simplified as bands on the terrain. A small low feature at the northeast corner of the transept was unclear in the survey and is left out. Clock faces have plain ticks. No lettering, plaques or logos are drawn. The site has no generated building, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015. Local bounds x 290 to 420, y -385 to -265 m in the maryland frame (survey.npz heights and ground, rows 319-379, cols 657-721) with 123,187 returns from the same EPT over those bounds",
+      "use": "Placement, 1.05 degree bearing, plan extents, eaves, roof slopes, ridges and steeple stages. Survey.npz tops out at 35.8 m above grade here; the full EPT returns reach 88.87 m elevation, 46.8 m above the origin.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map, NAIP Plus public domain orthoimagery, viewed at -76.9418,38.9834 to -76.9402,38.9846. Capture date not shown by the export. Checked the cross plan, gray hipped roofs, lower west chapel with clipped corners, narrower portico roof, white steeple near the east front, lack of large rooftop equipment, striped brick and stone approach, and separation from neighbors. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Chapel_(University_of_Maryland)",
+      "use": "Identity, architect, Georgian style, 1952 completion, address and the three chapels.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://stamp.umd.edu/Memorial_Chapel/About_Memorial_Chapel",
+      "use": "Identity, 1952 dedication, 1980s restoration of steeple and clock, continued use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://today.umd.edu/what-it-takes-memorial-chapel-weddings",
+      "use": "Current status. Article dated March 30, 2026 describes the brick chapel in active use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Chapel_-_University_of_Maryland_(52853210926).jpg",
+      "use": "East front in April 2023. Four columns with a wider center bay, three doors, three arched windows, ox-eye window, order of steeple stages, front steps.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Chapel_at_UMCP,_front_view_off-center,_August_21,_2006.jpg",
+      "use": "Clock on each visible face, belfry louvers and columns, eight-sided lantern, vents, slate spire and finial.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2010_02_12_-_6168_-_College_Park_-_University_of_Maryland_(4360651230).jpg",
+      "use": "South side in winter. Five tall nave windows over small low windows, white eaves, and the proportion of spire to finial by eye.",
+      "terms": "reference-only"
+    }
+  ]
+}

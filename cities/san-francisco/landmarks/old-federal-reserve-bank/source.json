@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/old-federal-reserve-bank",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Old Federal Reserve Bank Building, 400 Sansome Street (also 301 Battery Street, The Reserve, formerly Bently Reserve). Measured from USGS laser returns: rotation, wall planes, lower cornice, terrace and portico heights, main cornice, attic, light court, copper roof slopes, brick penthouse, eagle spacing and flagpole. The DataSF south wall lies about 2 m inside the laser roof and cornice edge, so the laser wall position is used there. Bay counts and materials follow the National Register form and photographs. Window sizes, storey heights within each order, stair count, ornament, colors, small roof equipment and lighting are estimates. No clear photograph of the current Battery Street porch was found: its plan and terrace height are measured, while its open front and eight plain columns are estimates. Eagles are simplified original forms of 1920s architectural ornament. Lettering, the later plaza sculpture and murals are omitted. The NAIP overhead photograph was inspected for the U-shaped roof, court, penthouse and porch connections. It was not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000873, SF0229003. Pack san-francisco/3/2_3/65, filtered row 872",
+      "use": "Site identity, frontage direction, Battery Street extent and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, within 60 m east-west and north-south of -122.4007622, 37.7943138",
+      "use": "Wall planes, cornice, court, roof and terrace elevations, portico width, eagle spacing and flagpole height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo from USGS and USDA NAIP, 0.6 m resolution, captured 2022-05-18 (m_3712213_se_10_060_20220518). Checked green copper slopes around a U-shaped roof, flat gray decks, north light court with a lower infill roof, penthouse breaking the south slope, west portico ledge and connections to neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/d916f2c4-6028-4a86-95dd-260c48968a98",
+      "use": "National Register form 89000009. Eight storeys, granite and gray brick, copper hipped roof, 7 and 13 bay fronts, octastyle Ionic portico, eagles, additions and later Battery Street porch."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/ad74e3c1-2a18-4d2e-bd56-d3f15cd7ce37",
+      "use": "National Register photographs, 1984. Battery, Sacramento and Commercial Street window arrangement and end pavilions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf158.asp",
+      "use": "Sansome Street elevation. Window groups, spandrels, entrance doors, lamp standards and stone color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fed_Reserve_Bank_of_SF_from_343_Sansome_St._roof_garden.JPG",
+      "use": "Copper roof, anthemion parapet, penthouse and flagpole seen from the southwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_(San_Francisco).JPG",
+      "use": "Portico, eagles and upper pilasters seen from the street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfstandard.com/2026/10/06/the-reserve-presidio-bay-bridges-rfr-default/",
+      "use": "Building standing in October 2026, current name, address and eight storeys."
+    }
+  ]
+}

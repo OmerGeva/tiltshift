@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/767-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of 767 Third Avenue as it stands after the 2023 lobby work. Measured from NYC survey records: podium, S-curved tower and service core outlines, 25.7 m podium, 135.2 m roof and 139.8 m mechanical screen. The 38 window rows (5 podium, 33 tower) are an estimate from the survey heights and a count of rows in photos, giving 39 storeys; PLUTO reports 40 floors and the footprint table gives 139.3 m. Estimated: 7.0 m ceiling, 3.28 m storey pitch, corner radii, window bays, both rounded south corners, blank south core wall, column positions, lobby curve, doors, terrace and court furniture, skylight and rooftop equipment sizes, colours and lighting. The overhead photo was compared by eye only. The neighbouring chessboard wall, sculpture, vehicles and lettering are left out. NYC inputs retain their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037996, DOITT 152739",
+      "use": "Site, footprint, 1980 construction year and 456.93 ft roof height cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 152739, new-york/3/3_3/74",
+      "use": "CityGML podium, tower and mechanical roof outlines and their three elevations, read from the survey tile.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013210047, 767 3 Avenue",
+      "use": "Address, single building, lot frontage and depth, 1980 and 40 reported floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthoimagery, exact flight date not stated. Straight-down view inspected: S-curved roof with pale coping, faceted round skylight at the northwest lobe, carriage on the avenue edge, raised mechanical enclosure on the south side with a fan bank to the west and a conical water tank to the east, rounded podium terrace, 757 Third adjoining on the south. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nyc.gov/home/terms-of-use.page",
+      "use": "Terms named by the 2024 orthoimagery publisher."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fxcollaborative.com/projects/252/767-third-avenue/",
+      "use": "2023 lobby: curved clear glass, textured round concrete columns, ceiling lights, revolving doors, curved plaza benches, dark window frames."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.newyorkitecture.com/767-third-avenue/",
+      "use": "Brown brick and ribbon window rhythm, lowered corner sills, taller glazing at the northwest top floor, completion date and floor count. The oak lobby shown there has been replaced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:48th_St_3rd_Av_td_07_-_767_Third_Avenue.jpg",
+      "use": "2018 street view of the S-curve, podium setback and planted terrace edge."
+    }
+  ]
+}

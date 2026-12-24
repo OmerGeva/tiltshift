@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/350-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Tiffany Building, 350-360 Post Street, on the north side of Union Square. Eleven floors, completed 1972. DataSF footprint sets the outline and mask. USGS returns set, above street level, the main roof at 42.75 m, parapet 43.85 m, eleventh-floor loggia 38.7 m, penthouse 48.85 m, cooling tower 46.3 m, low steel plant 44.3 m, the roof well and the 5 to 7.5 m rear yard rooms. Estimated: even division of floors 3 to 10, base height, window size, materials, colors and lighting. Bay and floor counts come from photos. The two shop floors were refaced under a 2015 permit and no usable photo of the finished front was found, so their glazing, canopy and pale stone are a simplified estimate. Windows on the rear and yard faces are also estimated. East and west party walls are drawn blank. Signs and the clock sculpture are omitted. The best available overhead photo is 0.6 m NAIP. The sharper 2022 and 2025 NOAA mosaics hold no pixels at this block.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the narrow rear wing, west penthouse with open north enclosure, separate southern cooling tower, small roof well, low yard to the east and the abutting store to the west. No pixels measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Tiffany_Building_(San_Francisco)",
+      "use": "Name, address, eleven floors, 1972 completion and two-floor shop."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square_-_San_Francisco.jpg",
+      "use": "Seven bays, eight regular office floors, recessed top floor with rails, blank frieze, two-floor base and stone color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square_in_San_Francisco_2023_04.jpg",
+      "use": "Upper facade in 2023, pale window frames and visible penthouse."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Square_SF_20250515.jpg",
+      "use": "Building standing in May 2025, with an open loggia on the top floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_SW_from_Grand_Hyatt,_San_Francisco_2023-07-13.jpg",
+      "use": "Character of the roof plant: metal-clad penthouse, open fan enclosure, louvred cooling tower and steel pipe frame."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0295 lot 006. Eleven floors, 2015 completed refacing of floors 1 and 2 with more glazing, no demolition found."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003646 (area_id 3646, SF0295006), filtered row 3645. Pack san-francisco/3/1_2/30",
+      "use": "Outline, orientation, light well position and replacement mask. Neighbors area_id 7434 and 166565 checked for overlap.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre 733.86, 1406.27 m, half width 45 m",
+      "use": "Ground, roof, parapet, loggia floor, penthouse, plant and rear yard heights and extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

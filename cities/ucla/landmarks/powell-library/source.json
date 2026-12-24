@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ucla/powell-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Powell Library, UCLA, as an original simplified rendering. Position, plan, roof heights and rooftop plant were measured from USGS 3DEP lidar (CA_LosAngeles_1_B23), using the local survey grid and 614,755 EPT points sampled over the site. The recipe keeps survey-frame metres and NAVD88 elevations; model zero is 135.96 m, the coarse 32 m map terrain at the anchor. That terrain is about 1.2 m below the surveyed north platform and up to 0.4 m above the south court, so the entrance steps meet the map ground. Estimated by eye: window sizes, spacing and sill heights, wall banding, arcade counts, the wing bay count, the west annex openings, the lower west front, colors and lighting. The rotunda is regularized and duct runs are simplified. The lantern tip follows the highest lidar return, and a thin finial could be slightly taller. Mosaics, relief ornament and lettering are omitted. Surrounding trees and other buildings are not modeled. The local pack has no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT and tiles/ucla/survey.npz, local bounds x 221 to 296 m east, y 24 to 107 m north (sampled x 170 to 350, y -30 to 150)",
+      "use": "Siting, plan and roof elevations in NAVD88 metres. North range x 228.2-295.6, y 79.0-99.2, eaves 154.6, ridge 158.8. West wing x 229.6-244.6, ridge 153.8. East wing x 280.4-295.4, ridge 156.0. Both wings end at y 24.5. Tower center 261.85, 89.4, lower eave 161.7, upper eave 166.9, highest return 173.52. Turret tips 160.7 and 160.8. Rotunda eave 156.1, peak 159.6. South front y 47.7, parapet 148.0. North platform 137.2, south court 135.05.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Required overhead check. USDA NAIP via The National Map, scene m_3411861_nw_11_060_20220511, captured 2022-05-11, 0.6 m. Shows the tiled H-shaped group, octagonal tower with small green lantern, separate octagonal rotunda, gray flat decks beside the neck, pale service roofs with ducts, and the grassed south court. The image leans west, so it was not used for position or dimensions.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Powell_Library_1.jpg",
+      "use": "North entrance composition: three tall arched windows, rose, gabled porch, turrets, belfry arcades and copper lantern.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_Library,_angle_view,_UCLA_campus.jpg",
+      "use": "North range: three bays of paired tall windows, dwarf gallery, banded base and three-arch end gable.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Powell_Library_rear_1.jpg",
+      "use": "Differing south gables, west wing balcony, and rear rotunda and tower relationship.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Powell_Library_rear_2.jpg",
+      "use": "South court front, stacked openings and flat-roofed infill blocks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_Library_at_night.jpg",
+      "use": "Entrance lighting and lit tall windows after dark.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Powell_Library",
+      "use": "Identity, architect, 1926 to 1929 construction, and continuing library use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.laconservancy.org/learn/historic-places/ucla-powell-library/",
+      "use": "Identity, Kelham design, seismic rehabilitation and 2026 preservation award.",
+      "terms": "reference-only"
+    }
+  ]
+}

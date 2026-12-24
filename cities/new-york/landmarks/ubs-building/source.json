@@ -3,8 +3,8 @@
   "id": "new-york/ubs-building",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "NYC OTI footprint and matched CityGML roof faces, with DCP PLUTO address and floor count. Rotated and squared the survey plan, using 160.9 m for the main roof (footprint lists 160.3 m), 165.4 m for plant and 44.4–63.9 m for the wing. The low inner roof plane is suggested by a dark court. Lobby recess, canopy, floor spacing, mechanical screens, cooling cells, facade bays, colors and occupancy are estimates. Original geometry only.",
+  "checked": "2026-12-24",
+  "description": "NYC OTI footprint and matched CityGML roof faces, with DCP PLUTO address and floor count. Rotated and squared the survey plan, using 160.9 m for the main roof (footprint lists 160.3 m), 165.4 m for plant and 44.4–63.9 m for the wing. One estimated floor grid runs through tower and wing. Bay counts were judged from photos. An overhead state photo was inspected for roof layout only, not traced or measured. Lobby recess, piers, fascia, wing ground floor, wing west face, 4 m cooling trench depth, parapets, positions and sizes of trench, cooling cells and rooftop units, colors and occupancy are estimates. The bearing and extent of the penthouse come from the survey. Signs and the plaza seating artwork are omitted. Original geometry only.",
   "sources": [
     {
       "kind": "data",
@@ -62,6 +62,36 @@
       "url": "https://1285aofa.com/wp-content/uploads/sites/70/2026/04/1285-AofA-Digital-Brochure-R5.pdf",
       "terms": "reference-only",
       "use": "Check mechanical floor locations and four cooling cells."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer/export?bbox=-73.98165,40.7604,-73.9794,40.7620&bboxSR=4326&imageSR=2263&size=1100,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo by NYS ITS Geospatial Services, latest mosaic (2022–2025, exact capture date not stated), compared with the 2024 layer. Observed pale tower roof, sunken trench with four fans beside 51st Street, L-shaped penthouse, west bulkhead and east unit. Wing shows both lower terraces, three long housings, four small units, a pipe frame and a three-fan cooler."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1285_Avenue_of_the_Americas_001.jpg",
+      "terms": "reference-only",
+      "use": "Observe pale slab bands, black spandrels, equal panes and the dark mechanical floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:52nd_St_6th_Av_td_11_-_1285_Avenue_of_the_Americas.jpg",
+      "terms": "reference-only",
+      "use": "Count avenue piers and panes per bay. Observe deep pale fascia, bronze lobby frames and no projecting canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1285_Avenue_of_the_Americas.jpg",
+      "terms": "reference-only",
+      "use": "Check that wing floors and top vents align with the tower mechanical floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Urban_Plaza_North_2026_05.jpg",
+      "terms": "reference-only",
+      "use": "Observe side street arcade, square gray piers and recessed glazing."
     }
   ]
 }

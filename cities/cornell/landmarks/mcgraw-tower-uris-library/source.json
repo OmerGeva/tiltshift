@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "cornell/mcgraw-tower-uris-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of McGraw Tower (1891) and the attached Uris Library, with the terrace over its later underground reading room. MEASURED from USGS 3DEP lidar NY_FingerLakes_1_2020 (EPT returns, local east/north metres from the pack origin, heights above 244.0 m): tower shaft x -89.8..-82.4, y -51.3..-43.9, about 7.4 m square, axis (-86.1,-47.6), highest return 50.6, fitted pyramid apex 51.7, eave near 39.7; main block x -134..-81.8, y -38.5..-24.8, ridge 20.8, eaves 13.0, with a faceted hipped east end; north wing x -120.4..-100.5 to y -4.3, ridge 19.4, hipped; south wing x -117.9..-104.4 to y -51.6, ridge 19.5; flat stack block x -131.6..-117.9, y -51.5..-38.5, deck 12.2; aisles 8.6-8.8; east portal top 13.4; chimneys 20.0-22.2; terrace x -116..-90.3, y -64.6..-44.7, top 0.7. The recipe is raised 0.53 m because the pack terrain reads 243.47 m at the tower. Pack terrain is smoothed and 1 to 1.6 m below the lidar ground returns west and south of the library, so walls and extra portal steps continue down to it. The published 173 ft (52.7 m) height sets the thin finial above the highest lidar return. ESTIMATED by eye: all window, clock, belfry, corbel, stair-light and arch positions and sizes, the north and west elevations of the north wing, terrace planters, colours, night occupancy and bells. Carved monograms, lettering, numerals and mosaic artwork are omitted. Overhead photo: New York State spring 2023 orthoimagery opened and inspected for roof layout only, never traced or measured. It predates the 2023-2025 tower restoration, so the 2025 Cornell article supplies the present dark lead chevron roof and clean masonry. No generated building exists in this pack, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2023 (exact day not stated). Checked: cross plan, west gable, faceted east hip, hipped north wing, flat south-west block with raised roof, south wing roof light, chimneys, two low aisles, pyramid tower and curved terrace with five planted openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.news.cornell.edu/stories/2025/09/crowning-glory-mcgraw-towers-renovations-are-complete",
+      "terms": "reference-only",
+      "use": "Current status: restoration complete in 2025, scaffolding gone, 173 ft height, new sheet-lead roof with chevron pattern, restored clock faces, cleaned masonry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/McGraw_Tower",
+      "terms": "reference-only",
+      "use": "Identity, 1891 completion, architect William Henry Miller and 173 ft (53 m) height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Uris_Library_and_McGraw_Tower.jpg",
+      "terms": "reference-only",
+      "use": "South-west view: three-arch belfry, clock below it, stair lights, south gable composition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Uris_Library_01.jpg",
+      "terms": "reference-only",
+      "use": "South view: aisle and clerestory window groups, east end tiers and terrace edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Uris_Library,_McGraw_Tower_and_Olin_Library.jpg",
+      "terms": "reference-only",
+      "use": "South-west view: stack-block window columns, red base course and curved terrace wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Entrance_to_Uris_Library.jpg",
+      "terms": "reference-only",
+      "use": "East portal: arch, steps, three upper windows, paired columns and the adjoining low wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_Uris_Library_20240526.jpg",
+      "terms": "reference-only",
+      "use": "West elevation: twin projecting gable bays and stack-block side."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_FingerLakes_1_2020 EPT returns and survey.npz, pack-local x -138..-74, y -71..24 m",
+      "use": "Position, footprint, eave, ridge, chimney, tower and terrace heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FingerLakes_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

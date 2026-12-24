@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/125-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 125 Park Avenue, the former Pershing Square Building. NYC Open Data outline and roof planes set the U plan, court and attic insets. USGS lidar sets the 29.1 m court roof, 88.0 m terrace, 91.6 m eave, 95.0 m ridges and 109 m plant top above a 16.46 m base. The 2024 NYS overhead photo was compared by eye only. Floor heights below the terrace, bay spacing, window and arch sizes, course depths, shopfronts, colors, fan sizes, lighting and occupancy are estimates. Fifth-floor figures are reduced to blank panels. No artwork, emblem or lettering reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036151, DOITT 563691, base BBL 1012960001",
+      "use": "Site, orientation, 38.5 by 59.7 m outline and replacement mask. 312.74 ft roof as cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 563691 via new-york/3/2_2/173",
+      "use": "Survey roof planes for the light court, wings, attic insets and rooftop plant extents. Neighbor 3/2_2/179 for the exposed east wall.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012960001, 125 PARK AVENUE",
+      "use": "Address match, lot and floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT tiles at octree depth 5 and deeper, within 60 m of -73.9775046, 40.7515956",
+      "use": "Terrace, attic eave, hip slope, monitor, court, penthouse and plant elevations. Street levels on each frontage.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "NYS ITS Geospatial Services natural color orthophoto, spring 2024, inspected around the site. Hipped grey roofs on both wings with green ridge lines, a raised monitor on each, open court to Park Avenue, six fans in two rows on the east link with open galleries at each end, and the pale bank roof against the east wall. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer",
+      "use": "NYS ITS 2018 orthophoto, inspected because the south wing is shaded in 2024. Confirms the matching south hip and monitor. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2556.pdf",
+      "use": "Landmarks Preservation Commission report LP-2556. Storey arrangement, materials, setback court, arcade at floors 21 and 22, corbel tables, attic, rooftop additions, and window and bay counts seen in its photographs."
+    }
+  ]
+}

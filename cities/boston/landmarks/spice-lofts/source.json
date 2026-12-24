@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/spice-lofts",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the whole Spice Lofts condominium building at 141 West Second Street, South Boston. Measured from the Boston 3D model: the 29.88 by 26.80 m plan, its position and rotation, the main roof 13.67 m above local ground, and three rooftop headhouses with tops at 15.87, 15.87 and 16.07 m. Estimated by eye from reference photographs: bay spacing, window sizes and sills, the string course, base, lobby canopy, colors, and small dimensions. Terraces are laid out in simple modules from the surveyed headhouse edges, and condensers on an even grid; the photographs establish only their presence and general arrangement. No exterior photograph of the northwest wall facing the rail cut was found, so its regular bays are an assumption. The far end of the West Second Street wall is also simplified. Night lighting is illustrative. Sign lettering is omitted. Reviewed MassGIS spring 2023 and spring 2025 overhead photographs. They show the flat roof, three headhouses and timber terraces that postdate older oblique photographs.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-XSN24-85RQK-T17VX",
+      "use": "Plan, position, rotation, main roof height and three rooftop headhouses.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, captured 18 March to 23 April 2025. Checked by eye: full rectangular roof, three gray headhouse roofs, brown terraces around them, condenser rows, no attached neighbor. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, spring 2023. Checked by eye: same headhouses and terrace arrangement with less building lean. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address records confirm 141 W Second St and its units at this building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0601254000: Spice Lofts Condominium, 141 W Second St, three floors, 17 units, brick, flat rubber roof, built 1930 and remodeled 2010."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hellocondo.com/boston-ma/141-w-2nd-boston-ma-02127",
+      "terms": "reference-only",
+      "use": "Exterior listing photographs. Checked window rhythm on B Street, Bolton Street and West Second Street, three tall floors, red brick, pale string course, dark sashes and lobby canopy. No image files or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fortpointboston.com/2009/09/bra-mtg-for-dirigo-spice-141-west-2nd.html",
+      "terms": "reference-only",
+      "use": "2009 public meeting notice identifies the Dirigo Spice conversion at 141 West Second Street and a proposed extra floor and roof deck. Later photographs show three floors."
+    }
+  ]
+}

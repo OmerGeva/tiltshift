@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "austin/calhoun-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Parlin, Calhoun and Homer Rainey Halls are modelled together because the city records them and their two links as one connected structure. Measured: outline, axes, eaves, ridges, dormer positions, link roofs and garden walk heights. The 2017 lidar sits roughly 1.5 m south of the 2023 municipal outline, and the model follows the municipal position. Estimated: storey heights, window sizes, flank bay counts, the south, west and courtyard elevations not visible in photographs, dormer faces, the finish of the lean-to walk roofs, balcony and bracket sizes, colours and occupied rooms. Carved pediment ornament and lettering are reduced to plain shapes or left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 732528 (3/0_3/3)",
+      "use": "Site selection, the connected outline of all three halls and both links, plan axes and comparison with the recorded maximum height of 74.11 US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 20388 · 208 W 21ST ST; OBJECTID 205702 · 204 W 21ST ST; OBJECTID 114929 · 200 W 21ST ST",
+      "use": "Three address points that fall inside the single outline and identify Parlin, Calhoun and Homer Rainey Halls.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7401876, 30.2844904",
+      "use": "Eave and ridge heights, hip slopes, dormer positions, flat link roofs, parapets, garden walks and grades around the site.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098, local ground at the anchor and around the three wings",
+      "use": "Local ground datum of about 175.1 m and the fall from north to south.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USDA NAIP image m_3009743_sw_14_060_20220608 (8 June 2022, 0.6 m). Three red tiled hipped wings of unequal length joined by two pale flat roofs, four tiled dormers per long slope on the northern two wings, grey metal dormers on Rainey, planted courts open to the mall and one small unit on the south link."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Calhoun_hall_2014.jpg",
+      "terms": "reference-only",
+      "use": "Calhoun Hall: five shallow arches on the mall, arcade continuing along the north flank, central tall window, balcony, corner rustication and stone colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Parlin_hall_2014.jpg",
+      "terms": "reference-only",
+      "use": "Parlin Hall: three storeys, paired wooden doors, lanterns, full balcony, broken curved hood and red tile."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Homer_rainey_hall.jpg",
+      "terms": "reference-only",
+      "use": "Homer Rainey Hall: projecting bracketed eaves, curved metal dormer, blank upper band, tall main-floor windows and a second hooded bay on the south flank."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Calhoun_Hall",
+      "terms": "reference-only",
+      "use": "Name and the 204 West 21st Street address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://catalog.utexas.edu/general-information/the-university/buildings-and-grounds/",
+      "terms": "reference-only",
+      "use": "Current names and university use of the halls."
+    }
+  ]
+}

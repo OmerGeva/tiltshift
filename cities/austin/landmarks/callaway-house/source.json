@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/callaway-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The 2023 municipal outline joins this 17-story residence to University House and to a low hip-roofed house on the south lot. Clipping masks remove only the residence and the house. University House keeps its generated volume, whose single height comes from this building's stair roof. Measured from 2017 laser returns above a local street datum of 175.7 m: U-shaped wings, clipped corners, roof at 53.6 m, brick stair towers at 58.1 to 58.7 m, tilted entrance stair roof at 60.4 to 61.5 m, courtyard and pool deck at 21.6 m, garage deck at 17.7 m, pavilion, trellis, street canopies and the pool void. The house uses measured eaves and ridge. Estimates: window spacing, eleven equal residential floors, screen pattern, storefront bays, wall depths, garage screens on Nueces Street, courtyard furniture, planting, pool finish, rooftop equipment sizes, colors, lit rooms and all facade detail on the house. Overhead photos were compared by eye only. The 2019 and 2021 StratMap exports returned a blank test pattern for this block and the 2022 NAIP request timed out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 622603 (3/-1_3/134)",
+      "use": "Site selection, axes, outer envelope and the limits of the clipping masks. The one outline also covers University House and a low hip-roofed house to the south.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 243157 · 505 W 22ND ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7434384, 30.2845942",
+      "use": "Wing outlines, courtyard, stair towers, podium decks, pavilion, pool void and all principal heights. Also the low hip-roofed neighbour.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by Texas Geographic Information Office, StratMap CapArea and McLennan, collection dated 2020-01-29. Checked the U-shaped roof, clipped corners, three stair roofs, pavilion, pool terrace, parking on the northwest deck, condenser rows and the gap to University House. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo from the USGS National Map imagery layer, capture date not shown. Confirmed the courtyard, the separate roof of University House and the low house and trees to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.harveycleary.com/projects/the-callaway-house/",
+      "terms": "reference-only",
+      "use": "Contractor's facts: address, 17 stories, ground-floor lobby and dining, six elevated parking levels, seventh-floor amenities and pool, 11 residential floors, brick, stucco, curtainwall and metal panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.umovefree.com/Apartment/callaway-house-austin-apartments-austin-tx/",
+      "terms": "reference-only",
+      "use": "Exterior photos viewed for facade rhythm, clay corner bay, taupe infill, brick stairs, tilted stair roof, garage screens and street canopy. Also the 2013 completion and 17 stories."
+    }
+  ]
+}

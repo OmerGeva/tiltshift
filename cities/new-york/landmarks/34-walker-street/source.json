@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/34-walker-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the building completed under BIN 1002294 in 2026: the L-shaped 1868 loft with fronts on Walker and Church Streets, joined to a new limestone corner and one set-back upper storey. Plan of the loft, its orientation and grade come from the city footprint. The corner rectangle closes that L to the 75 ft deep tax lot. Loft roof (22.6 m) and cornice (23.8 m) are 2017 lidar heights above local grade. The footprint file gives 80 ft (24.4 m) for the enlarged building. That matches the loft cornice and cannot contain the added storey, so the 25.9 m main roof is an estimate of one 3.3 m storey above the measured loft roof. Parapet, rooftop pavilion, equipment screen (30.5 m maximum), 2.7 m terrace depths, floor spacing, colors, planting and occupied rooms are estimates. Facade design was checked against renderings and construction photos, so finished details may differ. No overhead photo of the finished building was found. The 2024 city orthophoto predates the work, no later city service is published, and the 2025 New York State service (orthos.its.ny.gov, wms/2025) returns a blank image here. No lettering is modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1305899, BIN 1002294, edited 2026-04-28",
+      "use": "L-shaped plan, orientation, 14 ft grade, 2026 construction year and 80 ft roof attribute for the enlarged building.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001940015, 34 Walker Street, and condominium BBL 1001947511, 309 Church Street",
+      "use": "Current addresses, 3,768 sq ft lot that includes the corner, 75 ft depth, frontage, original age and floor counts.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 24 m each side of E 584118.69 N 4508099.98 (EPSG:6347)",
+      "use": "2017 returns relative to local grade. Loft roof near 22.6 m, street cornices at 23.8 m and neighboring roofs. Predates the corner building. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "City of New York, 2024 orthophoto, viewed 2026-12-24. Overhead check of the L-shaped loft roof around the low corner building, abutting roofs to the north and east, and rear gap to the northeast. Predates the corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/?p=198628",
+      "use": "December 2025 site visit. Joined interiors, four full floors and duplex penthouse, restored cream arches and dark green bracketed cornice, rooftop pavilion frame, and renderings of both street fronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.tribecatrib.com/content/stand-out-not-look-out-place-new-building-historic-tribeca-block",
+      "use": "Approved six-storey corner, five apartments above ground floor, demolition of the two-storey corner building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/interview-the-turett-collaborative-merging-history-vision-34-walker/67504",
+      "use": "Limestone piers and spandrels, bay counts, terraces, rooftop pavilion and equipment, and pre-construction views of both cast-iron fronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/the-history-of-tribeca-buildings/the-history-of-309-church-34-walker/",
+      "use": "1867-68 construction, architect, matching Italianate cast-iron fronts, three arched bays and storefront arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "use": "DOB NOW filing M01049846, BIN 1002294. Confirmation of the enlargement from five to six stories only. No dimension taken from it."
+    }
+  ]
+}

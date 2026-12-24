@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/420-e-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1983 metal-sided warehouse at 420 E Street, South Boston. Plan, eave and ridge are survey measurements. The 2011 survey also has a flat wing at the southwest end; 2023 and 2025 orthophotos show an open storage yard there, so it is left out. Dock and ramp counts come from the 2025 permit site plan and are arranged by eye on an approximately 25 ft bay. Dock height, door sizes and colors, siding color and ribs, lamps, roof stack sizes and trailers are estimates or illustrative. No permitted street-level photo was found. Permit figures 2 and 3 were opened during research and carry Google watermarks. Features known only from them, such as window positions, canopies and door colors, are deliberately omitted. No logos or lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-JEXTP-S3BOB-GMV98, sheet BOS_I_5",
+      "use": "Position, orientation, 146.2 by 54.9 m gabled block, 9.25 m eave and 10.12 m ridge. The former flat southwest wing in this 2011 record is omitted.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured between 2025-03-18 and 2025-04-23. White low-gable roof with long lap seams, small stacks, trailers and yellow-edged ramps on E Street, open yard in place of the southwest wing. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Confirms the missing southwest wing, reddish southwest roof edge and separation from neighboring buildings. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/file/2025/04/420%20E%20Street%20Application.pdf",
+      "terms": "reference-only",
+      "use": "March 2025 parking permit. Address, three tenant spaces, 12 loading docks, 4 ramps, two main and several secondary entrances on E Street, rear vent hoods. Facts from text and the figure 4 site plan only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/MapServer/0",
+      "terms": "reference-only",
+      "use": "FY26 parcel 0602836020. Address 420 E ST, warehouse use, built 1983, remodeled 2021, metal siding, 88,256 sq ft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cbre.com/properties/properties-for-lease/industrial/details/US-SMPL-207504/420-e-street-south-boston-ma-02127",
+      "terms": "reference-only",
+      "use": "Listing facts: 24 ft clear height and 24 by 25 ft column spacing."
+    }
+  ]
+}

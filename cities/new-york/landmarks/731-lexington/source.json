@@ -3,14 +3,14 @@
   "id": "new-york/731-lexington",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "City roof planes establish the position of each wing, the office levels and the setback glass top. The crown at about 246 m carries an estimated mast to 286 m. The court is an open passage between two arcaded wings, with an approximate curved glass wall.",
+  "checked": "2026-12-24",
+  "description": "Measured from the city footprint and roof survey: the block outline, the oval court lip, every setback and notched corner, the roof levels at 26.3, 35.3, 49.8, 144.6, 151.9, 208 and 247.7 m above local ground, the open crown well and the Third Avenue roof frame. Close levels are merged and small corners simplified. Estimated from photographs: storey spacing, band depths, louvred plant floors, the 22 m height of the white crown, shop bays, the lean of the court glass, the driveway portal height, the bars, fans and crane on the roofs, and all colors and lit rooms. An earlier 40 m mast was removed because the 2024 overhead photo, the roof survey and street photos show only low aerials.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 996721, BIN 1086160, nyc-buildings-000.csv line 41625",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 245.67 m.",
+      "use": "Position, bearing, block outline, oval court lip, driveway gap and replacement centroid. Survey roof height 245.67 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 996721, 21 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 996721, BIN 1086160, DA12 CityGML, 21 roof planes",
+      "use": "Outlines and heights of the setbacks, linking roof, crown well, plant deck and Third Avenue roof frame.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -43,7 +43,7 @@
       "kind": "reference",
       "url": "https://www.vno.com/office/property/731-lexington-avenue/3311642/landing",
       "terms": "reference-only",
-      "use": "Photographic check of the tiered shaft, horizontal bands and mast."
+      "use": "Photographic check of the tiered shaft and horizontal bands."
     },
     {
       "kind": "reference",
@@ -55,13 +55,49 @@
       "kind": "reference",
       "url": "https://architect-atlas.com/buildings/731-lexington-avenue/",
       "terms": "reference-only",
-      "use": "Roof and antenna height estimates."
+      "use": "Published roof height and antenna claim. The tall antenna was not confirmed in photos and is not modeled."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, level 20 tiles, exact day not stated. Observed the open crown well with central deck and stowed crane, notched setbacks, glazed ring around the oval court, seamed linking roof, and slatted Third Avenue roof frame over fans. No tall mast visible."
+    },
+    {
+      "kind": "reference",
+      "url": "https://enclos.com/project/bloomberg-tower/",
+      "terms": "reference-only",
+      "use": "Facade contractor account of the white glass crown, leaning court wall, backlit screens, linking floors, steel columns and seamed roof. Photo of bands, louvres and notched corners."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.newyorkitecture.com/bloomberg-tower/",
+      "terms": "reference-only",
+      "use": "Day and night photos of the crown, louvred floors, Third Avenue wing, shopfronts and the passage under the court link."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bloomberg_Tower_(55273671683).jpg",
+      "terms": "reference-only",
+      "use": "Lexington Avenue corner, columns, office bands and setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bloomberg_Tower.jpg",
+      "terms": "reference-only",
+      "use": "Louvred floors, notched corner and low roof aerial."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bloomberg_Tower_001.jpg",
+      "terms": "reference-only",
+      "use": "Podium floors and lower setbacks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:731_Lexington_Avenue_(55272623112).jpg",
+      "terms": "reference-only",
+      "use": "Shop bays, round steel columns and entrance."
     }
   ]
 }

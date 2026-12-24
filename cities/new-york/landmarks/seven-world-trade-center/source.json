@@ -3,8 +3,8 @@
   "id": "new-york/seven-world-trade-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Municipal parallelogram and 226.7 m roof record. Parapet, louvres, podium screen, lights and equipment are hand-modeled.",
+  "checked": "2026-12-24",
+  "description": "Measured: municipal parallelogram, 743.75 ft (226.7 m) roof record and the cooling-tower rectangle. Published facts: podium about 80 ft high, Greenwich Street glass wall about 110 by 50 ft, screen panels about 5 ft wide. Estimated by eye: deck recess, parapet width, well outline and depth, bulkhead size and position, window-washing track, crown openings, lobby depth, columns, light box, canopy, panel tones and LED strength. The Washington Street side is simplified to plain screen panels because no detailed evidence was found. No lettering or lobby artwork is modeled. The overhead photo was compared by eye only. The publisher describes the imagery as available at no cost, but no explicit reuse license was found, so nothing was traced, measured or copied from it.",
   "sources": [
     {
       "kind": "data",
@@ -16,22 +16,49 @@
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
     {
-      "kind": "reference",
-      "url": "https://wtc.com/work-place/7wtc/",
-      "terms": "reference-only",
-      "use": "Steel spandrels, glazing and upper lighting."
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1086510, source_id 1212001836",
+      "use": "Rooftop cooling-tower rectangle in the southeast roof well.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     },
     {
       "kind": "reference",
-      "url": "https://www.som.com/projects/7-world-trade-center/",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
       "terms": "reference-only",
-      "use": "Position of the screened base under the glazed tower."
+      "use": "NYS ITS Geospatial Services overhead orthoimagery, spring 2024. Pale deck sunk inside an open perimeter frame with struts, five fans in a southeast well, one bulkhead toward the north, perimeter track, and a canopy on the Greenwich Street side."
     },
     {
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/7_World_Trade_Center",
       "terms": "reference-only",
-      "use": "Earlier visual study of the exterior form, proportions and colors. Reference page and photographs only. No image files or text incorporated."
+      "use": "Podium height, Greenwich Street glass wall dimensions, blue and white LED screen, light box above the lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architectmagazine.com/?p=82620",
+      "terms": "reference-only",
+      "use": "Screen panels about 5 feet wide in two layers of vertical bars, 80-foot base, illuminated box in the upper lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://metropolismag.com/programs/ground-zeros-saving-grace/",
+      "terms": "reference-only",
+      "use": "Blue LED glow on the north and south sides of the base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Silverstein_Family_Park_td_(2019-03-27)_16_-_7_World_Trade_Center.jpg",
+      "terms": "reference-only",
+      "use": "Entrance composition: canopy, light box, two round columns, staggered steel panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:7_World_Trade_Center_from_3WTC.jpg",
+      "terms": "reference-only",
+      "use": "Row of openings under the parapet, thin floor lines and darker podium."
     }
   ]
 }

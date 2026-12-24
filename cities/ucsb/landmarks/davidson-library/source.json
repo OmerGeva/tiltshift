@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "ucsb/davidson-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the whole connected UCSB Library, still commonly called Davidson Library. Plan extents, roof levels, tower height, penthouse and mast positions come from 2018 USGS lidar, read to about 0.5 m. Bay, floor and window divisions, canopy members, colours, solar-row placement and the interior levels of facades are estimates informed by photos. The octagon's lower facades are the least certain part because no clear permitted view of its south side was found. The survey terrain has a false pit below the octagon, so its foundation walls run deeper than grade. The night room pattern is invented and identical at both detail levels. Lettering, planting and neighboring buildings are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019. tiles/ucsb/survey.npz plus the same EPT at full depth (490,875 returns), local bounds x -15..100, y -140..90 m about -119.846, 34.414",
+      "use": "Site position, outlines and roof heights. Local x/y extents in metres and survey elevation of each roof: tower x 16.2..79.8, y -64..-40.7, 44.6; its penthouse x 22.4..73.5, y -57..-47.6, 50.4; antenna group highest return 54.19 at 27.2,-49.9; paseo roof x 6.5..79.5, y -40.2..-27.3, 27.7; entry blade x 12..13.5, 29.1; original wing x 14.7..73.5, y -27.4..37.5, eaves 24.5, tile ridge 26.45, sunken roof 24.6, raised roof 28.7; four west pavilions x 10..15, 23.75 and 25.2; north addition x 12..86, y 46.6..72.5, 30.1, reading-room roof 31.8, penthouse 34.6; south octagon x 16..79.3, y -123.7..-75.8, 31.55, tile lantern 34.5, skylight 35.8. Grade 16.5 beside the paseo and about 15.3 south of the octagon.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Required overhead check. USGS/USDA NAIP orthophoto exported for this site, capture date not returned by the service. Post-2016 state: the north addition, tile roof ring around a sunken flat roof, solar rows, four west pavilions, paseo roof touching the tower, tower penthouse, octagon with tile band and central skylight, tile skirts beside the tower. Buildings to the east and south are separate. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.ucsb.edu/node/7551",
+      "terms": "reference-only",
+      "use": "Building history: original library 1954, addition 1962, eight-story tower 1967, four-story south wing 1978, north addition, renovation and paseo opened January 2016."
+    },
+    {
+      "kind": "reference",
+      "url": "https://archinect.com/pfeiffer/project/university-of-california-santa-barbara-library",
+      "terms": "reference-only",
+      "use": "Exterior photos of the 2016 work: white wall frames, floating roofs, glass halls, trellis canopies, board-marked concrete and alternating window widths."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UC_Santa_Barbara_Library_(35399729253).jpg",
+      "terms": "reference-only",
+      "use": "Tower from the northwest: three-bay west face, block piers, cream precast, dark recessed top floor, fascia, rooftop screen and antennas."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.johnmartin.com/project/ucsb-davidson-library-renovation-and-expansion",
+      "terms": "reference-only",
+      "use": "Tower from the northeast: nine-bay long face, five slots per bay, paseo hall and east pavilion, glimpse of the south wing's brown block and cream bands."
+    }
+  ]
+}

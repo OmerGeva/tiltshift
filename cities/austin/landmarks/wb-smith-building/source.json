@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/wb-smith-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The survey point lies at 316-318 Congress, the W.B. Smith Building. The City draws it and the attached fronts from 308 to 322 as one outline, so the model covers the whole row and the mask leaves no gap. Outline, party walls, roof slopes, parapets, chimneys, rooftop gables and tower height are measured. The orthophoto and lidar agree on the main roof layout. Storey heights, bay widths, facade depths, colours and lit rooms are estimates by eye. Trees hide much of the Smith upper floor in the available photos, so its six windows, cornice and the gable profile are interpretations. Window counts at 310-314, all side and alley openings, the patio sheds and the height of the steel frame are also estimates. Awnings follow the 2025 aerial. Signs and lettering are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 624367 (3/-1_-1/12)",
+      "use": "Shared outline of the six attached buildings, replacement mask, axes and alley notches. Its 52.92 ft maximum was compared with the lidar tower returns.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 377303 · 316 CONGRESS AVE and 390323 · 318 CONGRESS AVE",
+      "use": "Identifies the Smith building at the survey point. OBJECTIDs 146173, 50568, 50169, 377304, 377302 and 50924 place 308, 310, 312, 314, 320 and 322 in the same outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7440009, 30.2660111",
+      "use": "Party walls, ridges, eaves, parapets, Smith gable, Koppel arch, chimneys, tower height, skylights, larger roof units and street grade. Shifted about 1.35 m west and 1.35 m north on the local axes to fit the municipal outline.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.austintexas.gov/image/rest/services/AerialMosaics/Aerials2025/ImageServer",
+      "terms": "reference-only",
+      "use": "City of Austin 6-inch orthophoto, acquired January 2025, inspected top-down at this site. Shows pale membrane roofs, gabled roofs on the southern lots, two pyramid skylights and six package units on the Smith roof, the condenser row and low skylights on the Koppel roof, five chimneys, the cut corner, the striped patio roof and the steel frame by the parking lot. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/78002989/78002989.pdf",
+      "terms": "reference-only",
+      "use": "National Register nomination for the Congress Avenue Historic District. Koppel Building at 320-322: two storeys, about 1888, brick pilasters, arched windows, pressed metal cornice, floral medallions and chamfered corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Koppel_Building_Austin_Texas_2023.jpg",
+      "terms": "reference-only",
+      "use": "Restored corner tower, arched parapet, bracketed cornice, stone window heads, ribbed pilasters, chimney and colours in 2023."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(820585505507857,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H13M07S174.jpg",
+      "terms": "reference-only",
+      "use": "Tan brick, corbelled belt, dark awning and brick ground-floor piers at 316, with the narrower 314 front beside it, in December 2019."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(273903154423109,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H13M09S218.jpg",
+      "terms": "reference-only",
+      "use": "Taupe 308 front with three round windows and corbels, and the cream painted 310-312 front with segmental windows, in December 2019."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/patagonia-to-lead-congress-avenue-comeback/",
+      "terms": "reference-only",
+      "use": "Identifies 316 Congress, between Third and Fourth, as the W.B. Smith Building."
+    }
+  ]
+}

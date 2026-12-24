@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "id": "austin/east-sixth-300-block",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Eight joined buildings at 300, 302-304, 306, 310, 314, 316, 320 and 324 East Sixth Street, modeled together because the 2023 municipal footprint is one polygon. Outline, frontage positions, roof heights, slopes and larger rooftop units come from the municipal outline and 2017 lidar. Facade openings, trim depths, colors, the San Jacinto, Trinity and alley elevations, the pub roof added since the lidar flight the yard tree and the sidewalk infill beneath the awnings are estimates. Facades follow January 2022 survey photographs; later storefront changes, including signs at 320, are not represented. Lettering, logos and flag emblems are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 549629 (3/0_0/3)",
+      "use": "Joined outline of the eight buildings, street and alley lines, step positions, axis and comparison with the recorded 40.95 ft maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 305419, 255630, 85212, 241176, 69912, 375135, 305352, 306139 and 372066 · 300, 302, 304, 306, 310, 314, 316, 320 and 324 E 6TH ST",
+      "use": "Current address points matching each bay of the joined outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7397671, 30.2675215",
+      "use": "Party wall positions, roof heights and slopes, terrace levels, larger rooftop units and relative sidewalk and alley grades.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098 via the published Austin terrain grid",
+      "use": "Base offset between the object origin and the Sixth Street sidewalk.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, January 2021, by Surdex for the Texas Geographic Information Office, Capital Area Council of Governments, City of Austin and partners. Eight joined frontages, taller pale block at the northwest corner, single-slope roof on 314, open yard and tree behind it, red rear roof on 316, white theater roof, ribbed L-shaped terrace canopy on 324 and unit clusters. Viewed only; not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=14",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 300: three arched windows, dark cornice, cream brick, arched ground floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=15",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 302: six arched windows above six arches, white brick with ochre trim."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=16",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 306: pale smooth front with three rectangular windows and a flat canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=17",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 310: red brick, three large stone-trimmed arches with white grouped sashes and a corbelled cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=18",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 314: one brick storey, dark awning and enclosed rooftop addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=19",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 316: three storeys, buff brick, blue shutters, corbelled cornice with raised center and red awning."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=20",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 320: blended brick, narrow red-trimmed windows, streamlined green canopy, vertical blade sign and rooftop exhaust."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=21",
+      "terms": "reference-only",
+      "use": "2022 re-survey, 324: orange storefront frames, gray piers, dentil band and open roof terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thc.texas.gov/public/upload/preserve/survey/highway/Sixth%20St%20Historic%20District%20Austin.pdf",
+      "terms": "reference-only",
+      "use": "National Register nomination: storeys, approximate dates and brick details of 300 to 316, including the brick cornice on the west side of 300."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2022014434",
+      "terms": "reference-only",
+      "use": "2022 renovation, not demolition, of 320 East Sixth Street."
+    }
+  ]
+}

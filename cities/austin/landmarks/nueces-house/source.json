@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/nueces-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Eight-storey student apartments at 2300 Nueces Street, opened in 2008. The city outline sets the site, axis and three east courtyards. USGS lidar from 2017 sets the terrace at 19.1 m, main roof at 25.5 m, parapet near 26.7 m, elevator overrun near 28 m, the setbacks and the general places of roof equipment. The city record gives a 35.3 m maximum. The lidar shows no roof surface at that height, so the measured roof levels are used. Courtyard photos show buff brick on two floors, red brick around windows, a pale belt and dark red stucco above. No permitted photo of the street, alley or top-floor walls was found. The overhead photo suggests pale walls on the top two floors. Window spacing there, exact color, the lobby entrance and service doors are estimates based on the courtyard walls. Storey heights, planting, garden details, individual condensers and night lighting are also estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 526587 (3/-1_4/8)",
+      "use": "Site, outline with three east courtyards, axis and generated building replaced. The recorded 115.88 ft maximum was compared with the lidar roof levels.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 59912 · 2300 NUECES ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7440301, 30.287231",
+      "use": "Lower roof at 19.1 m, main roof at 25.5 m, parapet near 26.7 m, elevator overrun near 28 m, setback positions, courtyard limits and condenser group locations.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from the Texas Geographic Information Office, captured by Surdex in January 2020 and offered under CC0. Checked three east courtyards with a projecting bay in each, a pool in the middle one, a pale flat roof with white coping, terraces to the north, east and south, a reddish lower parapet edge, rows of small condensers a west elevator overrun and a pale upper west wall. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections/db231fff-9b85-4ba9-9428-e780ac72ddd2",
+      "terms": "reference-only",
+      "use": "Publisher's January 2020 capture date and CC0 grant for the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://housing.offcampus.utexas.edu/city/austin-tx/listing/nueces-32602",
+      "terms": "reference-only",
+      "use": "Identity and courtyard photos. Checked brick and stucco colors, belt course above the second floor, white paired windows, red brick surrounds, blank wall ends, covered porch, pool, lawn and shade sail."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thriftyapartments.com/?p=23577",
+      "terms": "reference-only",
+      "use": "Second view of the pool courtyard, street railing and wall materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://yardimatrix.com/property-types/multifamily/austin/the-quarters-at-nueces-house-2300-nueces-street-tx-78705--31053",
+      "terms": "reference-only",
+      "use": "Name, address, 2008 construction and 235 apartments."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2021006175",
+      "terms": "reference-only",
+      "use": "State record of the 2021 to 2022 renovation at 2300 Nueces Street, after the lidar survey."
+    }
+  ]
+}

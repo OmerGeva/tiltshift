@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "syracuse/jma-wireless-dome",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The stadium, opened in 1980 as the Carrier Dome, is in use under its present name. USGS lidar flown before the 2020 roof replacement measures the retained concrete: octagon, ring beam, hillside levels, gate landings and stair tower. It also measures the former air-supported roof. The replacement is documented as following that roof's geometry, so its broad profile is used for the current covering (within about 0.7 m rms). The steel crown truss is absent from the survey. Its top, 218.3 m or 57.3 m above a 161 m west grade, comes from a published rise of 159 to 188 ft, known only from search summaries of two articles whose pages could not be opened. The survey's old roof peak of 209.5 m independently agrees with the 159 ft starting figure. Estimated by eye: the truss plan, its low points at 208.6 m, member sizes, the 36 regular nodes, membrane outline and pillow depth, column spacing, ribs, doors, louvres, cable layout, flag and rods (which stand about 5 m above the steel). The fixed roof hides the field, seating tiers and hanging scoreboard, so no interior is modelled. Names, signs and artwork are left out. Miron Victory Court and the new northeast gate structure postdate both the survey and the overhead photo and are omitted. Overhead photo: compared only by eye with New York State orthoimagery; nothing was traced or measured from it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_FEMAR2_Central_3_2018 · local survey.npz plus the same EPT, local bounds x -320..-75, y -310..-95 m",
+      "use": "Octagonal ring beam 185.5 x 156 m centred at local -192.75, -198; level eave at 189.7 m (18.7-31 m above adjoining ground 159-171 m); radial roof profile (median 209.1 m at the centre); terraces at 170.9 and 168.5 m, walkway at 166.2 m and stair tower at 179.7 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FEMAR2_Central_3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYS ITS Geospatial Services, Latest natural color (2022-2025 mosaic; Onondaga County listed as flown in 2022). Checked the eight-sided base, rounded steel ring set inside it, diagonal cable grid, pale covering, three curved west landings and south stair tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.geigerengineers.com/project/1533130889757/carrier-dome-new-roof",
+      "terms": "reference-only",
+      "use": "Current roof: cable truss on an external steel crown truss over the original ring beam, central tension membrane surrounded by rigid panels following the original roof geometry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.structuremag.org/article/the-carrier-domes-new-cover/",
+      "terms": "reference-only",
+      "use": "Upper steel ring, two-way cable truss, skewed-symmetric layout and truss position within the original ring footprint."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.syracuse.com/orangesports/2018/10/a_detailed_look_at_syracuse_universitys_plans_for_its_renovated_carrier_dome_roo.html",
+      "terms": "reference-only",
+      "use": "Reported height change from about 159 to 188 ft. Seen in a search summary only; the page refused access."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stadia-magazine.com/news/engineering-construction/syracuse-universitys-new-carrier-dome-roof-design-plans.html",
+      "terms": "reference-only",
+      "use": "Reported 29 ft increase in maximum height. Seen in a search summary only; the page refused access."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/JMA_Wireless_Dome",
+      "terms": "reference-only",
+      "use": "Identity, address, 1980 opening, 2020 fixed roof, 36 main columns and continuing use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carrier_Dome_-_New_Roof_2021_(Jimhoward03).jpg",
+      "terms": "reference-only",
+      "use": "South side: saddle shape of the ring, strut rhythm, pillowed centre and smooth outer panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Syracuse_University_Stadium_-_crown_truss_complete.jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner: columns, cross-braced bays, stacked curved landings and stair tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carrier_Dome_as_seen_from_Irving_Ave_(2022).png",
+      "terms": "reference-only",
+      "use": "West wall: five bays, ribbed panels, paired lower shafts, small louvres and rod above the ring."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gate_N,_JMA_Wireless_Dome_01.jpg",
+      "terms": "reference-only",
+      "use": "Northeast gate, large north louvres and orange lights at the strut feet."
+    }
+  ]
+}

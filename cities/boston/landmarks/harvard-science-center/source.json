@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/harvard-science-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Harvard Science Center at 1 Oxford Street, Cambridge. Measured from 2021 USGS lidar: position, bearing, wing outlines, roof steps and heights, conical lecture hall roof, nine roof girders, domes, flues, cooling towers, sloped galleries and court level. Estimated by eye: window bays, panel and fin spacing, colors, mullions, soffits, ground floor recesses, entrances, column spacing, girder sections, fan blades, planting and lit rooms. The adjacent stone fountain is protected artwork and is left out. Photovoltaic panels seen on the south roof in 2019 are absent in 2023 and are not modeled. The near mesh exceeds the 17 KB guide because one connected complex about 130 m long carries distinct facades, roof plant and nine girders on every side.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, octree depth 12, returns within 115 m of -71.11665, 42.37645",
+      "use": "Position, 15.4 degree bearing, wing outlines, five 3.9 m roof steps, roof heights, sloped galleries, conical hall roof, nine roof girders, domes, flues, cooling tower and court levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231563_902946 (ROLTA roofprint, 2011)",
+      "use": "Identify the building, check the overall outline and fit the replacement mask.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS spring 2023 overhead orthophoto, opened and inspected. Shows the stepped spine with gravel terraces, two observatory domes, fan of nine roof girders, white membrane roofs, open plant screen at the west end, two flues, large cooling fans at the northeast, glazed galleries, planted court and roof monitor. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/USGS_Orthos_2019/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS and USGS spring 2019 overhead orthophoto. Second check of roof layout, clear gap to neighboring buildings, and changes on the south roof. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harvard-Science-Center-Josep-Lluis-Sert-Apr-2014.jpg",
+      "terms": "reference-only",
+      "use": "Southwest view. Checked roof girders, front wall skylights, projecting box, dark panels, concrete bands and west glass addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harvard_University_Science_Center_-_panorama.jpg",
+      "terms": "reference-only",
+      "use": "South view. Checked white fins, terrace setbacks, domes and recessed ground floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lwa-architects.com/project/harvard-science-center-expansion/",
+      "terms": "reference-only",
+      "use": "West entrance photo. Checked the translucent addition, glazed stair and covered doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://exhibits.lib.ttu.edu/s/archlib/item/16074",
+      "terms": "reference-only",
+      "use": "Address and an earlier view from the southeast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Harvard_Science_Center",
+      "terms": "reference-only",
+      "use": "Building name, location, observatory and chilled water plant."
+    }
+  ]
+}

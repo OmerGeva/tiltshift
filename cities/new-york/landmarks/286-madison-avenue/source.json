@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/286-madison-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original depiction of 286 Madison Avenue at East 40th Street, listed for tax as 284 Madison Avenue. The 28.26 by 15.30 m outline and angle come from the NYC footprint. USGS lidar above local ground gives a 79.5 m street parapet, 78.3 m gutter, 82.9 m hip eave, 89.4 m ridge, 84.8 m roof bays and an 89.9 m bulkhead, against 89.6 m in the footprint record and 90.1 m in CityGML. PLUTO gives 23 floors: 21 on the street walls and two estimated in the hipped attic. Storey heights, bay widths, cornice sizes, colors, party wall windows, skylight detail, small vents, awnings, canopy size and occupied rooms are estimates. The canopy fascia is blank and tenant signs, address numerals and the ornament's exact design are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1035316, DOITT 324287",
+      "use": "Center, orientation, 28.26 by 15.30 m outline, replacement mask and 294.01 ft roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012750014",
+      "use": "Address match (tax address 284 Madison Avenue), 23 floors, office class and 1918 date",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 324287 via new-york/3/2_2/10",
+      "use": "79.1 m perimeter and 90.1 m inner roof levels and inset",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT nodes within 45 m of the footprint center",
+      "use": "Parapet, gutter, hip slope, ridge, roof bay and bulkhead heights above median class 2 ground",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apfproperties.com/properties/286-madison-avenue/",
+      "use": "Owner's page. Confirms the current building name and address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apfproperties.com/wp-content/uploads/2019/11/286-Madison-Avenue-Specifications-Sheet_v8.pdf",
+      "use": "Brick with limestone base, 23 stories, 1918 and taller lower floors. Its 220 ft height conflicts with the city and lidar surveys and was not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apfproperties.com/wp-content/uploads/2019/09/286-Madison-exterior-entire-building.jpg",
+      "use": "Seven bays on East 40th and four on Madison, paired windows, dark belts every two floors, three-storey arches, top storey and parapet. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apfproperties.com/wp-content/uploads/2019/09/286-Madison-exterior.jpg",
+      "use": "Metal-framed second and third floors, spandrels, arched ground floor and central entrance canopy. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, level 20, exact flight date not stated. Shows the gray hipped roof inside a street parapet, long south roof bay, small east and west bays, flat north machine room with glazed ends, and the lower roof to the north. Viewed only, with no pixel measurement or tracing."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "rutgers/old-queens",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Old Queens (1809-1825), the brownstone Federal hall that still houses Rutgers administration. Measured from USGS lidar: position, 21.75 degree yaw, eave outline 36.35 x 17.4 m, stepped front and rear, main and cross gable planes, chimney tops, belfry cornice, dome and the low vestibules at both ends (about 3.2 m wide, 2 m deep and 3.9 m high). Estimated: wall overhang about 0.47 m, bay spacing, window, door and pilaster sizes, storey levels, belfry detail, colors and lighting. The gilded ball and weathervane had no lidar returns; their 3.5 m rise above the measured 23.3 m dome is judged from photos, so the 26.8 m overall top is uncertain by about 1 m. The 1976 nomination lists four chimneys, but lidar and the 2023 aerial show three, so three are modeled. Current end-wall and rear details rely on historic photos. The pack has no generated building, so replace is empty. Neighbors, trees and grounds are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015: tiles/rutgers/survey.npz height rows 380-394, columns 702-722 (local east 381 to 422 m, north -264 to -234 m), plus EPT points within lon -74.4471 to -74.4454, lat 40.4982 to 40.4993 (19 nodes, depth to 10)",
+      "use": "Position, 21.75 degree yaw and dimensions. Center at local east 401.53, north -248.76 m. Ground 21.3-21.9 m, datum 21.55 m. Eave outline 36.35 x 17.4 m at 33.4 m elevation, main ridge 36.6 m, cross gable peaks about 35.6 m, chimneys 37.8 m, belfry cornice 42.0 m and 4.4 m wide, dome 44.85 m, end vestibules about 3.9 m above grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo inspected. USGS National Map service, USDA NAIP image m_4007437_nw_18_030_20230809, captured 2023-08-09. Checked the long gable roof, front and rear cross gables, central belfry, three chimneys, projecting end blocks, and separation from Geology Hall to the west and Kirkpatrick Chapel to the east. No dimensions taken.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/76001164_text",
+      "use": "National Register nomination, 1976. Identity, 116 ft by 54 ft 2 in published size and 35 ft 6 in facade used only to cross-check the lidar, four front pilasters, bulls-eye windows in four pediments, wooden cupola, brownstone front and rougher rear stone.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/76001164_photos",
+      "use": "National Register photo set. Eleven-bay rear with central door, five-bay end walls, end vestibule, ground-floor shutters, belfry columns, arched openings, octagonal upper stage, ball and vane.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Queens,_New_Brunswick,_NJ_-_looking_north,_2014.jpg",
+      "use": "2014 front view. Eleven bays grouped 2-2-3-2-2, three storeys, pilasters above the ground floor, arched entrance, white cornice and shutters, stone color, chimneys and belfry.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://ipo.rutgers.edu/node/906",
+      "use": "University history page. Architect, dates and current use as administrative offices.",
+      "terms": "reference-only"
+    }
+  ]
+}

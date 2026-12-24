@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/ames-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Surveyed: cornice outline, roof level 57.8 m, setback roof screen and rooftop units. Lidar supports the base cornice near 18 m, the upper course near 50 m and low returns in a narrow north light court. Designed by eye from facts and public photographs: the 1.6 m cornice projection, floor levels between those courses, window sizes, pier widths, ornament, colors, flag poles and lighting. The north and west walls above the neighbors are estimates. Lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, flown between 18 March and 23 April 2025. Viewed only, to check the dark lower roof, setback screen, central plant house, cooling unit, long eastern unit, ducts, southern struts, narrow north gap and west party wall. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Publisher's page for the 2025 imagery, its season and public availability."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/embed/file/2016-11/the_f.l._ames_building_114.pdf",
+      "terms": "reference-only",
+      "use": "Boston Landmarks Commission study report. Address, fourteen stories, 196 foot cornice height, 28 foot capital, six and five bay fronts, materials, window groupings, arcades, cornice and blind windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ames_Building",
+      "terms": "reference-only",
+      "use": "Identity and current use as Suffolk University's One Court Street residence hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ames_Building,_Boston,_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "Court Street front. Counts of arches, bays, brackets and flags, plus stone and mosaic colors, by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ames_Building_(Boston)_-_SA06922.JPG",
+      "terms": "reference-only",
+      "use": "Washington Mall front. Counts of arches and bays by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:28_State_St_and_the_Ames_Building_in_Boston,_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "View from above. Dark roof, louvred screen, plant house and struts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Boston_Mar_2025_95.jpg",
+      "terms": "reference-only",
+      "use": "March 2025 street view. Entrance arch, canopy and shopfronts."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-BMEJH-TS6L5-5QI4O",
+      "use": "Cornice outline, wall directions, roof level, setback screen and rooftop unit outlines and heights.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 26 m of -71.0580083, 42.3590219",
+      "use": "Check roof levels, projecting courses, light court and neighboring roof heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

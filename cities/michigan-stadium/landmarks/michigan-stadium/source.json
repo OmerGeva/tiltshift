@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "michigan-stadium/michigan-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Active University of Michigan football stadium, 1201 South Main Street. The sunken bowl, rim, two sideline buildings, corner towers, street arcades and roof levels follow the 2016 USGS survey. Local zero is 255.5 m, the surveyed pitch. The pitch is drawn 3.95 m higher, fading to nothing at the rim, because the map's 32 m ground grid would otherwise cover it. The rim and all roofs keep surveyed elevations. The bowl repeats one averaged quadrant, within about 2 m of the measured rim. The survey predates the 2023 video boards. These use the published 152 x 55 ft size on the surveyed 2016 board centres and top elevations, so their exact height and position are estimates. Seat rows are grouped 30 to the full rake. Field markings use standard football dimensions. Facade floor bands, arch bays, frame, columns, flagpoles, floodlight racks, plant units, and tunnel size are estimates from photographs. The three narrow peaks at 305.1 m are drawn as slender masts, but their real form is unverified. No lettering, logos or board graphics are drawn. The public overhead photo was inspected for roof layout only. Dimensions come from the survey.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019 · tiles/michigan-stadium/survey.npz (sha256 95ffc8a3c459d007d68fb7df461d6e1db833331b9b2b77f3a78c97d8f63c4688) · local x -96..140 m, y -148..112 m; height rows 438-567, columns 464-581, with the 8 m ground array over the same bounds",
+      "use": "Absolute surface is height plus interpolated ground. Field wall about 68 x 119 m centred at local 22.5, -14, pitch 255.3-255.6 m. Seat rake from 72 radial profiles, rim 276.2 m under the side stands and 278-281 m at the ends, 88.5 m east-west and 120.5 m north-south from centre. West stand x -92..-59, y -111..82 and east stand x 104..137, y -111..85: parapets 299.6-300.3 m, plant roofs 295-297 m, corner towers 300.4-301.7 m. West street screen x -95..-89 at 292 m and east arcade x 129..139 at 291-292 m. Board tops 300.8 m north and 301.2 m south. Isolated roof peaks 305.1 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP export for -83.7512,42.2640 to -83.7462,42.2676, capture date not shown in the export. Checked the north-south field, rounded bowl, radial aisles, crescent side buildings, white roofs with plant wells, corner towers, end boards and the separate arena to the southeast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_Aerial.jpg",
+      "terms": "reference-only",
+      "use": "2021 oblique view. Navy and glass stands, brick corner towers with tall arched lights, steel-framed rim, red field surround and round board columns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Michigan_Stadium_Video_Scoreboard_Facade.jpg",
+      "terms": "reference-only",
+      "use": "September 2023 view. The wider replacement board stands on eight round columns, clear of the rim and the framed concourse."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_as_seen_from_the_west_tower.jpg",
+      "terms": "reference-only",
+      "use": "September 2023 view. Current field, east stand floor bands, parapet floodlights and east tunnel position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Stadium_and_Crisler_Arena,_Ann_Arbor,_Michigan.JPG",
+      "terms": "reference-only",
+      "use": "2013 distant view. Two tiers of brick arches on the east side and height relation to the north board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Michigan_Stadium",
+      "terms": "reference-only",
+      "use": "Address, active status through 2026, artificial turf, and the 2023 board size of 152 by 55 feet."
+    }
+  ]
+}

@@ -3,14 +3,14 @@
   "id": "san-francisco/the-infinity-ii",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The Infinity II. DataSF footprint and mask. Estimated height reference 128 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "The Infinity II, 338 Spear Street. Plan averaged from the DataSF footprint over its four near-identical lobes, on the original replacement mask. USGS laser returns set the 121.7 m main roof, 123 m parapet, 3 m storeys, twelve upper loggia slabs, balcony stacks, 13.4 m radius roof screen to 127.7 m and rectangular core to 128.25 m, all above a 4.09 m median ground return. Laser positions sit about 1.2 m southwest of the footprint, so roof parts are centred on the footprint. Estimated: lower slab levels, balcony and loggia depth, 6.35 m lobby height, colonnade spacing, pane pattern, roof equipment, colours and lighting. The overhead photo and street photos were used for facts only and nothing was traced. Original stylized geometry, no signs or logos.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 2687 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/4_2/28",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "area_id 2688, sf16_bldgid 201006.0002688. Filtered rows 2687 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/4_2/28",
+      "use": "Building location, orientation, quatrefoil plan, bay widths and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 2235.68, 1490.40 m, radius 61 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, WGS84 centre -122.3906231, 37.78942794, radius 36 m",
+      "use": "Roof, parapet, screen and core heights, screen radius, storey pitch, and loggia and balcony positions.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39175,37.78853,-122.38950,37.79033&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service. USDA image m_3712213_se_10_060_20220518, captured 2022-05-18 at 0.6 m. Checked the four-lobed roof with a pale rim, concentric round screen, rectangular core aligned with the street grid, radial steel and small equipment, and the gap to the midrise blocks and the warehouse to the southeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Infinity_Complex,_San_Francisco.jpg",
+      "use": "Green glass, curved loggias in the upper bays, a pale fin at the right of each bay, paired balcony stacks and the round roof screen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Infinity_Complex_2_in_San_Fransisco.JPG",
+      "use": "Twin tower under construction beside its finished neighbor. Checked floor rhythm, balcony projection and columns at the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sfhighrises.com/buildings/infinity/",
+      "use": "338 Spear is the 42-floor tower. Photos checked for the lobby glazing, round metal-clad columns, twelve loggia floors and evening lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Infinity",
+      "use": "Tower II is the taller of the pair. Published heights of 423 and 450 ft disagree, so laser returns set the height."
     }
   ]
 }

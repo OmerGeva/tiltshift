@@ -3,8 +3,8 @@
   "id": "san-francisco/salesforce-west",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Salesforce West. DataSF footprint and mask. Estimated height reference 183 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Salesforce West, 50 Fremont Street. DataSF footprint for placement and mask. USGS returns for the 115 m shoulder, 173 m shaft parapet, 180 m tier, 183 m crown, 4 m floor spacing, stepped corners, sunken roof well, 9.9 and 12.4 m base levels and entrance canopy. Corners averaged across four quadrants and made symmetrical. Lidar outline sits about 0.9 m from the footprint centre, so the model keeps the DataSF position. Bay counts, louvres and stone and glass layout checked against photos. Window widths, colors, panel joints, street-level openings, small roof equipment and lighting estimated. Original stylized reconstruction without signs or logos.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1651.36, 1611.02 m, radius 77 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 60 m east-west and north-south of -122.3972556, 37.79051471. Ground 4.56 m",
+      "use": "Heights, setbacks, corner steps, floor spacing, louvre band, roof well, base and canopy.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39812,37.78983,-122.39639,37.79120&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo from USGS The National Map, NAIP Plus. Capture date not confirmed. Checked stepped corners, set-back crown, flat pale roof without a central penthouse, open equipment well at the south-east end, and separate low buildings to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_West_2021.jpg",
+      "use": "Mission Street face. Six lower and four upper bays, louvre band, glazed corner strips, stone base and window row count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Img338450FremontCenter.JPG",
+      "use": "Long face. Nine lower and seven upper bays, louvres, two lower glass strips per corner and pale stone."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/09/number-13-salesforce-west-at-50-fremont-center-soma-san-francisco.html",
+      "use": "Stone and glass cladding, 43 stories, shoulder and crown proportions from several street views."
     }
   ]
 }

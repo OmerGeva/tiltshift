@@ -3,14 +3,14 @@
   "id": "new-york/paramount-plaza",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The public survey supplies the notched base and maximum height. The length of the main office block, roof opening and low theater volume at the west are estimated from the site context. No signage is included.",
+  "checked": "2026-12-24",
+  "description": "The 2017 NYC lidar supplies the shaft plan, floor pitch, roof ring and well levels, rooftop equipment, theater roofs, entrance canopy, pavilion and lower court. The city footprint supplies the theater outline, position, bearing and 202.80 m maximum height. The bay count, plant floor pattern, blank name boards and materials follow photo observations. Louver floor positions, the north and west board positions, theater marquee on 50th Street, driveway openings, planting, benches, fan details and maintenance booms are estimates. The lower court is cut out of the ground at its surveyed depth. No lettering or logos are included. The 2024 overhead photo was compared by eye only.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 519800, BIN 1024812, nyc-buildings-000.csv line 12955",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 202.80 m.",
+      "use": "Position, bearing, theater outline and replacement centroid. Survey roof height 202.80 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -28,13 +28,58 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/Paramount_Plaza",
       "terms": "reference-only",
-      "use": "Check 1633 Broadway address, 48-story shaft, dark curtain wall and open rectangular roof frame."
+      "use": "Check 48-story slab, tinted gray glass, vertical aluminum mullions, 28 ft base, two theaters with marquees on 50th and 51st Streets, sunken south plaza with subway entrance and the glass retail cube to the north."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 NYC OTI overhead photo. Checked the thick roof ring around a pale well, six fans in one row at the west end, dark machine room with lower east half, two round tan tanks, chiller row, braces and booms, L-shaped theater roof, glazed pavilion to the northeast and open court to the southeast. Compared visually, without tracing or pixel measurement."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987215.copc.laz, 95 m around E 585694.03 N 4512846.40, BIN 1024812",
+      "use": "Shaft edges, 3.71 m floor pitch, roof ring and well, fan deck, machine rooms, tanks, theater and stage roofs, canopy, glass pavilion and lower court levels relative to 19.1 m grade.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Plaza_Nov_2021_16.jpg",
+      "terms": "reference-only",
+      "use": "Broadway front: seven bays, paired bright mullions per bay, dark spandrels, two double louver bands across the middle three bays, open corner bays and name board at the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Plaza_Nov_2021_34.jpg",
+      "terms": "reference-only",
+      "use": "Broadway base: four louvered bays on the second office floor, mullions ending above the storefront band, steel portal over the doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Plaza_Nov_2021_27.jpg",
+      "terms": "reference-only",
+      "use": "Lower court: light fascia, shopfronts below, corner stair and glass rail."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Plaza_Nov_2021_39.jpg",
+      "terms": "reference-only",
+      "use": "Glass pavilion with steel edge frame and glazed roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Allianz_New_York_(54815259737).jpg",
+      "terms": "reference-only",
+      "use": "South front: ten bays, six open crown bays and a board over the eastern four."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_2016-05_16.jpg",
+      "terms": "reference-only",
+      "use": "West front with seven bays and the pale blind theater wall on 50th Street."
     }
   ]
 }

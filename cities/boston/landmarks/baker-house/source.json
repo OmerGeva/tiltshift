@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "boston/baker-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Baker House, 362 Memorial Drive, Cambridge (MIT Building W7). Outlines, roof levels and terrace levels are measured from MassGIS and USGS data, with street level at 2.94 m in the laser survey. Estimated by eye: 44 river-front bays, window sizes, 2.84 m floor spacing, the 1.9 m stair projection and the slope of the stairs, the depth of the entrance recess, furniture, small roof equipment and colors. Room lights are an invented pattern. The one-storey link to the building on the east and the walled court on the west are not modeled. No lettering is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233306_900774",
+      "use": "Dormitory outline and river curve, shifted about 1.1 m west and 0.35 m north to the laser roof.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233301_900759",
+      "use": "Dining pavilion outline.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT nodes to depth 11 within 80 m east-west and 70 m north-south of the site",
+      "use": "Roof, parapet, penthouse, stair head, entrance, pavilion, terrace heights and visible roof outlines.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, March 18 to April 23, 2025, tiles near 20/387846/317206. No restrictions stated on the publisher item page. Checked the white roof, dark roof deck between two penthouses, pergola, stepped ends, square pavilion with rows of round skylights and the low entrance roof. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/USGS_Orthos_2019/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS and USGS overhead photograph, 2019. Compared roof equipment, penthouses and pergola with the 2025 view. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://listart.mit.edu/public-art-map/baker-house",
+      "terms": "reference-only",
+      "use": "Six storeys, red brick, two angular rear stairs and Building W7."
+    },
+    {
+      "kind": "reference",
+      "url": "https://metropolismag.com/programs/aaltos-mit-masterpiece/",
+      "terms": "reference-only",
+      "use": "Cantilevered north stairs in stucco, roof deck and pergola, and dining pavilion with cylindrical skylights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Baker_House,_MIT,_Cambridge,_Massachusetts.JPG",
+      "terms": "reference-only",
+      "use": "River front: six window rows over a concrete garden level. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Baker_House,_MIT,_Cambridge,_MA_-_night.JPG",
+      "terms": "reference-only",
+      "use": "North side: climbing stair windows, level ribbons, canopy, steps, wood doors and the address. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Baker_House.jpg",
+      "terms": "reference-only",
+      "use": "Entrance canopy, brick lounge and central window ribbons. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MIT_Baker_House_Dormitory_(34321178075).jpg",
+      "terms": "reference-only",
+      "use": "River front seen from the west end, with the low pavilion. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/61752/ad-classics-mit-baker-house-dormitory-alvar-aalto",
+      "terms": "reference-only",
+      "use": "Photographs of the stair overhangs and the round skylights. Viewed only."
+    }
+  ]
+}

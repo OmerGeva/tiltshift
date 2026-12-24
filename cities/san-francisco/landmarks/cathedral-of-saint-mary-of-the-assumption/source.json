@@ -3,14 +3,23 @@
   "id": "san-francisco/cathedral-of-saint-mary-of-the-assumption",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Cathedral of Saint Mary of the Assumption. DataSF footprint and mask. Estimated height reference 77 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. The saddle roof is a bilinear approximation.",
+  "checked": "2026-12-24",
+  "description": "Original stylized reconstruction of the whole cathedral, its raised plaza and side entrances. Measured from classified laser returns: the 38 m square springing and 40.5 m cross arms of the cupola, its eight ruled shells (median fit error 0.16 m), the ridge 59.4 m above the plaza, the sloping lower roof and 72 m eave, the wall planes, the plaza and bridge decks and the outdoor stair extents. Estimated: cross thickness and exact top, stone joint spacing, glazing divisions, door width, stained glass colors, paving pattern, lamp positions, small roof units, side stairs, materials and night lighting. The published 190 ft cupola and 55 ft cross agree with the laser heights within about 1.5 m. The map grade is coarser than the site, so heights are set 1.43 m above the survey's local datum and three steps join the plaza to the Geary sidewalk, which is nearly level in reality. The attached rectory and conference block to the south stays in the city survey. The roof layout was checked against a USGS National Map overhead photo. Wall art and lettering are left out.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 146 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-2_1/3",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, wing extents and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 941 (zero-based, sf16_bldgid order). Pack san-francisco/3/-2_1/6",
+      "use": "Extent and replacement mask of the raised entrance plaza, previously drawn as a generic block.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +27,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -825.31, 914.45 m, radius 156 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre -825.31, 914.45 m, 220 m square",
+      "use": "Cupola shells, cross, roof slopes, eaves, wall planes, plaza, terraces and stairs.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +37,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/Cathedral_of_Saint_Mary_of_the_Assumption_(San_Francisco)",
-      "use": "Identity and architectural context of Cathedral of Saint Mary of the Assumption."
+      "use": "Identity, 190 ft height, 55 ft golden cross, eight hyperbolic paraboloid segments, square to cross section."
     },
     {
       "kind": "data",
@@ -38,6 +47,42 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo from USGS The National Map (NAIP Plus), viewed 2026-12-24 at -122.42537, 37.78424. Capture date not established. Shows the cross ridge, hipped lower roof with a flat gutter, small units along the parapet, red patterned paving on the north plaza and both side bridges, and the rectory joined on the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Cathedral_of_St._Mary_of_the_Assumption_01.jpg",
+      "use": "North front: glazed slot between stone lips, ruled joints, flat eave, recessed entrance between piers, three panel columns each side, globe lamps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Mary_of_the_Assumption_(8111318218).jpg",
+      "use": "Glazed corner rooms, solid piers, plaza parapet and side stair."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cathedral_Hill,_San_Francisco,_St_Mary's.JPG",
+      "use": "Slender cross, corner glazing and entrance rhythm from the street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Mary's_Cathedral_San_Francisco.jpg",
+      "use": "Pale travertine color, dark glazing slot and cross proportions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mary's_Cathedral_(6370464095).jpg",
+      "use": "Mullions and transoms of the corner rooms seen from inside."
     }
   ]
 }

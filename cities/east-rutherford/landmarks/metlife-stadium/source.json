@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "east-rutherford/metlife-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Open-air NFL stadium, completed 2010 and operating in 2026. Outline, axis, tier heights, crown and gate pylon positions were measured from the 2014 USGS survey on its 2 m grid, so edges carry roughly 1-2 m of uncertainty. The opposite halves were averaged. The upper deck beneath the crown, suite openings, louver spacing, structural members, portal depth, pylon width, corner boards and lights are estimates informed by references. Field markings use standard American football dimensions. The modular corner seats installed for 2026 are not distinguished. Isolated single returns at 57.7, 60.1 and 66.0 m were left out because no lasting structure could be identified. The service yard to the north, temporary tents, trees and plaza graphics are omitted. Boards and signs are blank, with no names, logos or artwork. The entry paving is an illustrative 172 m radius disk chosen to reach the surveyed gates. Its real edge was not measured. The mesh is larger than the usual guideline (about 34 KB close and 12 KB in the overview, with about 5,500 overview triangles) because the open bowl shows three seating tiers, both sides of the crown, the louvered screen and five gates at once. The overview keeps the same 66-segment outline, crown, lit rooms, boards and pylons so the roofline does not change.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS The National Map NAIP Plus orthoimage, described by the publisher as public domain, inspected top down at -74.0785,40.8107,-74.0705,40.8165. Capture date not reported by the export. Four-cornered curved plan, open bowl, panelled crown, dark roof walk, tilted field and five gates. Visual comparison only, with no pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://img.nj.gov/imagerywms/Natural2020",
+      "terms": "reference-only",
+      "use": "State of New Jersey 2020 natural-color orthophoto, inspected top down over the same area. Confirms the crown, corner breaks, gates and rail station outside the model. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/MetLife_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 2010 opening, two NFL tenants, three seating tiers, no roof, louvered exterior over a stone base, ten entrance pylons, four corner boards, crown of solar panels, temporary 2026 tournament name and surface."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Metlife_stadium_(Aerial_view).jpg",
+      "terms": "reference-only",
+      "use": "Oblique view. Louver courses, entry openings, roof walk, crown frames and grey seats."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_Exterior,_2026_FIFA_World_Cup_(June_20,_2026).jpg",
+      "terms": "reference-only",
+      "use": "Exterior standing in June 2026 with louvers, portals, pale rear parapet and pylons."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Meadowlands_Stadium_Mezz_Corner.jpg",
+      "terms": "reference-only",
+      "use": "Interior tier order, suite levels, corner board and lights under the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_the_MetLife_Stadium_-_ARG_v_CAN_-_2024-07-09_tilt_corrected.jpg",
+      "terms": "reference-only",
+      "use": "Street-level louver rhythm, projecting portal canopy and crown supports."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015 · survey.npz height and ground arrays, local bounds x -65..175, y -193..87 m (stadium); x -119..201, y -225..97 m (with gates)",
+      "use": "Center (54.0, -52.5), long axis 13.1 degrees counterclockwise from north by 180-degree symmetry and second moments. Outline fitted as 310 m radius sides (115 m from center) and 141 m radius ends. Median heights above local grade: screen wall 41.4-41.5 m, roof walk 39.0 m, crown 53-54 m between about 10 and 22 m inset, upper-deck front 32 m, middle deck 16.4-21 m, lower deck 2-9.5 m. Ten gate pylons at 16.1-21.1 m and canopies near 5 m. Heights use the field as zero, with the plaza about 0.7 m higher.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-jose-arena/sap-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "SAP Center, 525 West Santa Clara Street, the San Jose arena opened in 1993 and in use in 2026. Measured from public domain USGS lidar: centre at local (67.53, -25.69) m, axis 3.2 degrees counterclockwise, eave plan 130.7 m square with cut corners, ten 10.34 m bays per side, eave 23.5 m, upper roof 27.6 to 28.5 m and diagonal ridge 36.7 m above the 26.4 m street plaza. The lidar also resolves the space frame levels, four balcony arcs, two street stairs, two west bridges, northwest court, north landing, four skylights, vents, two flagpoles and entry pylon spacing. The apparent 33 m roof area in the northeast of survey.npz comes from its interpolated ground, which dips to 21 m at the truck dock. Raw returns show a level roof at 54 m elevation. The smoothed pack terrain is about 0.9 m low at the anchor, so an offset restores the plaza datum. Estimated by eye: colours, cladding rib spacing, louvre and ridge grille placement, balcony soffit, door and shopfront layout, glazing divisions, member thickness, display thickness and which bays are lit. The roof is opaque, so the ice, seating tiers and scoreboard cannot be seen and are not modelled. Planned 2026 renovation work is not shown. Roof graphics, a raised roof sign visible in the survey, banners, sign lettering and flag designs are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photograph from USGS The National Map, NAIP Plus, exported around -121.9012, 37.3327. Capture date not given by the export, showing SAP-era roof graphics. Compared the pale membrane, grey diagonal ridge, two glass pyramids at the northwest and southeast corners, perimeter truss, four bowed sides, scattered vents and adjoining stairs. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/SAP_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, 1993 opening, architect, current name, tenants and planned renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lera.com/san-jose-arena",
+      "terms": "reference-only",
+      "use": "Structural reviewer gives a 130 m by 130 m arena, consistent with the surveyed eave."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HP_Pavilion_(angle).jpg",
+      "terms": "reference-only",
+      "use": "Grey ribbed cladding, concrete posts, glazed northwest corner and curved balcony bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Entrance_(2301556892).jpg",
+      "terms": "reference-only",
+      "use": "Southeast entrance glazing, white space frame, ground floor openings and seven striped pylons."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HP_Pavilion_side.JPG",
+      "terms": "reference-only",
+      "use": "Truss corner and concrete ground floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Roof_of_HP_Pavilion_aka_The_Shark_Tank_(5720979731).jpg",
+      "terms": "reference-only",
+      "use": "Oblique view of roof vents, perimeter truss rhythm and ridge grilles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_HP_Pavilion.jpg",
+      "terms": "reference-only",
+      "use": "Relationship of the pyramids, ridge, balconies and east stairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SAP_Center_at_Night.jpg",
+      "terms": "reference-only",
+      "use": "Night appearance of the southeast atrium and doors."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SantaClaraCounty_2020 EPT, all 616,177 returns through depth 11 and survey.npz within local x -15..150, y -110..60 m",
+      "use": "Position, 3.2 degree axis, outline, eave, roof, ridge, pyramids, corner frames, balcony arcs, stairs, bridges, vents, poles and all principal heights. Street plaza datum 26.4 m, eave +23.5, roof edge +27.6, roof centre +28.5, ridge +36.7 to +36.8 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SantaClaraCounty_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

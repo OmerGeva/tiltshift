@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "cleveland-sports/progressive-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the ballpark at Ontario Street and Carnegie Avenue. MEASURED from the 2019 USGS survey, with heights relative to the 204.9 m concourse: field 6.1 m below; lower deck -5 to 0 m; first-base club deck 2.6 to 6.7 m; upper deck 15.6 to 26 m; canopy front 36.3 m, back 33.6 m, crescent trusses 37.8 m; club roofs 18 m; vaulted Ontario pavilion 26.1 m; corner tower lanterns 31.4 m; scoreboard 72 m long and 33 m high; all 19 light racks 60.3 m. Plan points, wing directions, the 55.7 m canopy radius and rack positions also come from those returns. PUBLISHED: foul poles 325 ft from the plate, which sets the diamond between surveyed poles, and the 19 ft and 9 ft outfield walls. ESTIMATED: seat rows and aisles, window grid, facade levels, truss members, structural sizes, bullpen floors, entrance sign shape, planting, flags and colours. The lidar predates the 2023-2025 renovation. Navy seats and open left-field terrace boxes reflect reports of that work, but their exact shape is schematic. The roof and rack positions agree with the 2023 overhead photograph. Signs and the video board are blank. No survey building exists to replace. Triangle and byte counts exceed the usual guide because 55 roof trusses and 19 open light racks define the skyline.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/cleveland-sports/survey.npz, local bounds x -94..216 m, y -146..124 m (rows 439..573, columns 465..619), and 3,974,318 EPT returns in local x -130..250 m, y -170..170 m",
+      "use": "Position, plan, seating rakes, roof, towers, field level and every principal height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_Statewide_Phase1_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "Census TIGER/Line 2025 roads 39035, site pack centrelines around local x -94..216 m, y -146..124 m",
+      "use": "Relation of the entrances and pavilions to Ontario, Carnegie and East Ninth",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USDA NAIP via USGS, m_4108135_ne_17_030_20230526, taken 26 May 2023. Shows the open north side, continuous U-shaped canopy with white ribs, terraces on the right side, 19 light racks, twin bullpens, vaulted Ontario pavilion and separate garage and arena. Visual comparison only, no measurement or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Progressive_Field",
+      "terms": "reference-only",
+      "use": "Address, fence distances and heights, three decks, count and grouping of the 19 light towers, exposed steel and current use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Progressive_Field_and_Terminal_Tower_(8568026894).jpg",
+      "terms": "reference-only",
+      "use": "Corner entrance: curved canopy, banded stone piers, white columns and truss. Sign content omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Progressive_Field_nighttime_2020-07-23.jpg",
+      "terms": "reference-only",
+      "use": "Night view from East Ninth: rack grouping, open deck end, punched rear wall of the scoreboard and flags."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Quicken_Loans_Arena_and_Progressive_Field_(26740902405).jpg",
+      "terms": "reference-only",
+      "use": "High view from the north: white canopy frame, scoreboard rear and stone pavilions along Ontario."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Cleveland_Guardians_Home_Opener.jpg",
+      "terms": "reference-only",
+      "use": "Interior from behind the plate: canopy underside, bowl, outfield walls and mowing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cleveland_Guardians_vs._Tampa_Bay_Rays_(55241288497).jpg",
+      "terms": "reference-only",
+      "use": "Light rack: twin rear posts, open frame and lamps in rows of four above empty lower bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/news/featured/progressive-field-guide-capacity-seating-chart-parking-and-more",
+      "terms": "reference-only",
+      "use": "Current status and full change from green to blue seats before the 2026 season."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/guardians/news/guardians-announce-progressive-field-reimagined",
+      "terms": "reference-only",
+      "use": "Announced renovation: open left-field terraces in place of the enclosed club and open right-field upper concourse."
+    }
+  ]
+}

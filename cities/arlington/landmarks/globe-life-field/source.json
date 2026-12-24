@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "arlington/globe-life-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Globe Life Field, 734 Stadium Drive, the Texas Rangers ballpark opened in 2020 and in use. It is not Choctaw Stadium, the former Globe Life Park to the north. The survey is named 2018, but GPS times on the local returns decode to 16 March 2019. It shows the ballpark under construction: field excavation, main and upper decks, both rail trusses, office wing steel and cranes. It contains no finished roof, facade or field. MEASURED from lidar, elevations in metres: field bed 154.8 (model zero); main slab about 170; bridge slab 184.3; west and east terrace slab about 189; upper deck rake 179 to 195; north rail truss top 200.8, y -64 to -80, x 276 to 569; south truss top 197.4, y -257 to -276, east end x 553; 18.2 m truss panels; office wing x 448 to 530, y -284 to -312, roof slab 189.2; surrounding grade about 168 to 177. Crane tips and a temporary 209.6 m level on the north truss were excluded. PUBLISHED facts: roof top 278 ft above the field, used for the 85.2 m model height above the lidar field bed; north arches about 100 ft; fence distances 326 to 410 ft; 8 ft outfield wall; 42 ft backstop; truss clearance 193 ft 10 in above home plate; nominal roof span 420 by 680 ft and 400 ft of operable cover; sloped outer roof planes around a pale central ETFE strip. ESTIMATED: home plate position and the 17 degree foul line rotation, chosen to fit the published field inside the lidar excavation; roof ridge line, pitches, plan edges, underside curve and 128 m parked travel; both fixed roofs; lower seating; south truss west end; pier and window rhythm; canopies, videoboards, lights, rooftop plant and flags. These estimates could be several metres off. The roof is drawn parked open to the west to show the playing surface, whereas the 2022 overhead photo shows it closed. Names, logos, lettering and statues are omitted. No generated building exists here, so replace is empty. A ground cut inside the bowl removes the temporary 2019 excavation slopes that would otherwise cross the finished field and decks.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Pecos_Dallas_B3_2018: tiles/arlington/survey.npz and EPT nodes to depth 10, local x 230..640 m, y -340..0 m",
+      "use": "Measured field bed, partial seating bowl, slabs, rail trusses, office wing, column spacing and surrounding grade. See description for bounds and values.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_48439_roads local site",
+      "use": "Site identity, street orientation and access. No model dimensions come from the road lines.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check, USDA NAIP raster m_3209724_nw_14_060_20220713, captured 13 July 2022. Shows the roof closed, a pale central strip between two grey slopes, a lower west roof, a bright faceted east roof, rail trusses running past the building to the west, rooftop plant on the south office wing and a small rotated canopy at the southeast. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/rangers/ballpark/facts-figures",
+      "terms": "reference-only",
+      "use": "Search summary only, the page itself refused access: roof top 278 ft above the field, truss clearances above home and second base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.walterpmoore.com/projects/globe-life-field",
+      "terms": "reference-only",
+      "use": "Two rail trusses, one moving roof section, two fixed roofs, 18 arches about 100 ft tall, 420 by 680 ft span, 400 ft operable cover, ETFE strip."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Globe_Life_Field",
+      "terms": "reference-only",
+      "use": "Address, 2017 groundbreaking, 2020 opening, current use, northeast field orientation and artificial turf."
+    },
+    {
+      "kind": "reference",
+      "url": "https://baseballparks.com/indepth/arlington/",
+      "terms": "reference-only",
+      "use": "Exterior photos and text: brick piers with dark glass, limestone and ribbed metal on the east, exposed west truss, southeast canopy, entrances by side, roof about 230 ft high."
+    },
+    {
+      "kind": "reference",
+      "url": "https://baseballparks.com/indepth/arlington/page-2/",
+      "terms": "reference-only",
+      "use": "Interior photos and text: fence distances, backstop, seating tiers, bridge concourse with arches, videoboard positions, flat central roof plane and roof movement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pci.org/PCI/Project_Resources/Project_Profile/Project_Profile_Details.aspx?ID=235142",
+      "terms": "reference-only",
+      "use": "North facade brick cladding on precast arches and aged-travertine finish on other panels."
+    }
+  ]
+}

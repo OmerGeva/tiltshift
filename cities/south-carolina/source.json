@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "south-carolina",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar SC_SavannahPeeDee_5_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/SC_SavannahPeeDee_5_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "fa7a634bc1c7d1686babe202d52555a22f24f9737a9796c8e6e9f18f26afe397",
+    "survey.npz": "d0c5252be32e27ceb1d24dfe165915636882686d1dda3ab48e46630b5d52cbe0"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 45079",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_45079_roads.zip": "01b2a124d46bcf91724666bf840b41de6b70ee531a088901be4f85adaeba421d"
+   }
+  }
+ }
+}

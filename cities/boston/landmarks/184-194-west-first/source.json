@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/184-194-west-first",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Free-standing western warehouse on parcel 0602778000, 184-194 West First Street, whose city address record on the New Cypher Street side is 15-19 New Cypher Street. Measured: outline from the Boston 3D model; roof planes, 8.9 m ridge, 5.4 m eaves, annex roof and grade from 2021 USGS lidar (zero is 3.1 m NAVD88). The 2011 model gives a higher ridge above its own recorded ground (11.2 m), so the newer lidar heights were used. The assessor counts one building on the parcel, but lidar ground returns show an open slot about 0.6 to 1 m wide between this shed and the similar shed to the east, which has its own survey record BOS-SQUZY-CKMEF-Q3OV3 and is left untouched. Estimates: siding and trim colors, all door, window, canopy and lamp positions, the open bays of the annex, gutters, siding rhythm, the small flue and night lighting. No permitted street-level photo was found. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-MPG0V-RNWG3-OUSUE",
+      "use": "Building position, outline of the gabled shed and its northwest annex, ridge line and replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, points within 40 m of 71.0506249 W, 42.3425349 N, octree depth 10",
+      "use": "Roof slopes, ridge and eave heights, annex roof slope, surrounding ground and the open slot beside the eastern shed.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, spring 2025. Inspected by eye only: two parallel plain gabled metal roofs with a dark gap between them, single-slope wing on the northwest corner, one small flue near the northeast end, no skylights or large rooftop equipment, canopy on the West First Street end, concrete pads at the New Cypher Street end, open storage yard to the west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, spring 2023. Same roof layout, wing and flue as 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, spring 2021. Same roof layout, wing and flue as 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/approved-building-permits",
+      "terms": "reference-only",
+      "use": "Permits for parcel 0602778000: single-storey warehouse of 12,960 square feet, 20 by 14 foot roll-up door in 2015, wholesale use, and a sign rebrand in March 2026 that shows it was still in use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0602778000: warehouse, metal siding, built 1950, remodelled 2015."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Address check. Separate building IDs for 15-19 New Cypher St and 184-194 W First St on this parcel."
+    }
+  ]
+}

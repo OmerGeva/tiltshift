@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "oklahoma/memorial-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS lidar: bowl rake and octagonal plan, both sideline upper decks, press box, clock tower, east stair towers and bowed bay, south roof, video board, south building, perimeter wall height and four light masts. Heights use the surveyed field (352.8 m) as datum because the pack's ground layer includes the lower bowl. The south bowl corners are simplified and can differ from returns by about 1.5 m. Estimated: window and arch spacing, pier widths, deck thickness, concourse floors, soffits, flagpole count and height (one return at 61.3 m), seat rows, aisles, stripe widths, colours and occupied rooms. The pack's 32 m terrain sits up to about 2 m above surveyed grade beside the walls, so door sills are partly raised or covered; only ground beneath the bowl is cut. The west parking garage is a separate building and is not modeled. The approved west side rebuild is reported to start after the 2027 season, so the standing 1975 deck is shown. All lettering, logos, field art and banners are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OK_Panhandle_B1B_2018 EPT and tiles/oklahoma/survey.npz height/ground · local bounds x 130..362, y -175..119 m (centre -97.44232041, 35.20585578)",
+      "use": "Raw EPT returns (depth 5 and deeper) and the local grid gave, in metres above the field: lower bowl 1.0 to 17.9; west deck 21.3 to 41.3; east club tier 22.7 to 26.3; east upper deck 34.6 to 50.6; press box 52.6, end walls 55.7, shaft 58.0; south roof 24.4 inner to 23.2 outer; video board 42.2/44.9/46.1; clock tower 32.1 to 33.8; east towers 41.6 and 46.1; bowed bay 41.9; south pavilions 23.7 to 25.8; light masts 59.8 to 61.6. Plan limits, field level, centre and north-south axis come from the same returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OK_Panhandle_B1B_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo opened for this site. USGS/USDA NAIP Plus, raster m_3509753_nw_14_060_20210529, captured 29 May 2021. It shows the completed south bowl. Checked the dark faceted south roof, alternating pale and red seating, press box and shaft position, skylit south building, four masts and the gap to the west garage. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:OMU_with_2016_extension.jpg",
+      "terms": "reference-only",
+      "use": "September 2017 aerial view from the southeast. Checked open brick concourses under the south roof, video board, east towers, bowed bay and flags."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gaylord_Family_Oklahoma_Memorial_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "May 2025 south entrance view. Checked pointed arches, stone bands, corner pavilions, oriel and three dark video board panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:OMSFront-2.jpg",
+      "terms": "reference-only",
+      "use": "North entrance. Checked the stepped clock tower, square clock panel, stone piers and arched window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:OMSEastSide.jpg",
+      "terms": "reference-only",
+      "use": "East side. Checked four tall towers, seven-bay bowed front, club glazing and cantilevered raker frame."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gaylord_Family_Oklahoma_Memorial_Stadium,_press_box_and_home_stands,_near.jpg",
+      "terms": "reference-only",
+      "use": "November 2025. Checked the standing west press box, end walls, window bands and concrete raker."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Gaylord_Family_Oklahoma_Memorial_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, natural grass, 1975 west deck, 2003 east deck, corner lights and 2016 south enclosure."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.si.com/college/oklahoma/football/oklahoma-ad-roger-denny-eager-to-get-going-on-memorial-stadium-renovation-01knq0he2hgb",
+      "terms": "reference-only",
+      "use": "Current status. West side construction reported to begin at the end of the 2027 season."
+    }
+  ]
+}

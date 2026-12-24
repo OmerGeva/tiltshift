@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "city": "milwaukee-arena",
+ "scope": "Local 2020 SEWRPC topography distributed by NOAA, with U.S. Census roads. Original illustrative models are separate.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "noaa-lidar": {
+   "name": "2020 SEWRPC lidar, Milwaukee County, Wisconsin (NOAA 9842)",
+   "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/9842/ept.json",
+   "terms": "NOAA-9842",
+   "termsUrl": "https://www.fisheries.noaa.gov/inport/item/70056",
+   "distribution": "https://github.com/awslabs/open-data-registry/blob/main/datasets/noaa-coastal-lidar.yaml",
+   "credit": "Ayres Associates, Southeastern Wisconsin Regional Planning Commission (SEWRPC), distributed by NOAA Office for Coastal Management.",
+   "use": "Structure siting and dimensions. NOAA Digital Coast, April 2020. Ground heights on an 8 m grid, highest local returns at 2 m. Vegetation may be present. Changes after the flight are not captured. Illustrative use only.",
+   "sha256": {
+    "ept.json": "86f2490c4d46930803671d19995b71d6c63c9bd1687305bfbf23e348b11de6f1",
+    "survey.npz": "41e30fa2bd378cbfabeaf967c52eed2dc7b172cce1e0cf18a208eb552a6917af",
+    "nodes.json": "113cd7acd87d6c83319def6503c68f72177ecf71fdb0e528ef13591ddf0401a5"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 55079",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_55079_roads.zip": "1f35d75fb4ae7900f877125de9f0e322401bb8db036a0c6b83d7ef9cb97a6a00"
+   }
+  }
+ }
+}

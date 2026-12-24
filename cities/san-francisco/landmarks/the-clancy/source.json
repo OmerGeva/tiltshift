@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/the-clancy",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Clancy, Autograph Collection hotel, formerly Courtyard San Francisco Downtown, 299 2nd Street at Folsom Street. Measured: DataSF outline, simplified, with smooth curves for the three bows; USGS laser elevations for the main roof (64.1 m NAVD88), parapet, penthouses, step, lobby roof, low wings, canopy and courtyard. Local zero is 14.6 m NAVD88. Estimated: equal 2.5 m guest floor spacing above a two-storey base, window sizes and columns, strip widths, storefronts, courtyard openings, cornice depth and planting. The northwest alley, northeast and courtyard facades are inferred from the photographed 2nd Street and Folsom Street sides. Colors, occupied rooms and lighting are illustrative. Wall art and all lettering are omitted. Overhead check: a USGS NAIP Plus image was opened. Its capture date was not returned by the service.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39745,37.78545,-122.39600,37.78660&bboxSR=4326&imageSR=32610&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo from USGS The National Map, NAIP Plus. Capture date unknown. Checked the U-shaped pale roof open to the northeast, curved street fronts, perimeter roof line, penthouses near the courtyard, lower lobby roof and adjoining low buildings. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/people/project/66765438/marriott-courtyard-hotel/70232904",
+      "use": "Corner photo and project facts: 18 stories, tan walls, rust vertical strips, pale base and top, curved glazed bow and projecting metal cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/3mea-di5p.json?eas_baseid=480196",
+      "use": "Current city address 299 02ND ST on parcel 3736029."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.marriott.com/en-us/hotels/sfoaw-the-clancy-autograph-collection/overview/",
+      "use": "Current hotel name and address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.bctdesigngroup.com/project/marriott-courtyard-san-francisco/",
+      "use": "18 floors and hotel use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Clancy_-_August_2025_-_Sarah_Stierch_03.jpg",
+      "use": "August 2025 view of the paved courtyard, planters, trees and plain boundary walls. Artwork and lettering left out."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1788, pack san-francisco/3/3_2/8, sf16_bldgid 201006.0001789, parcel SF3736029",
+      "use": "Location, orientation, tower outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, 110 m square centred on longitude -122.3967354, latitude 37.7860198",
+      "use": "Roof, parapet, penthouse, low wing, canopy, courtyard and sidewalk elevations, and rooftop fan positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

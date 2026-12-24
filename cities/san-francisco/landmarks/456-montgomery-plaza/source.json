@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/456-montgomery-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "456 Montgomery Plaza, a 26-storey office tower of the mid-1980s above two preserved bank fronts of 1907 and 1908. Measured: outline and mask from DataSF; tower, core and base edges, roof levels (parapet 115.7 m, roof 114.3 m, core 113.6 m, south core 101.6 m, corner bank balustrade 12.4 m) and rooftop unit positions from USGS laser returns. Laser positions were shifted under 1 m to agree with the DataSF footprints. Counted by eye in a street photo: 12 by 14 window bays, 19 visible window rows, 6 by 7 upper openings, two columns on the corner bank front. Estimated: floor pitch, pier and window sizes, soffit profile, the south facade rhythm, the blank east core and its joints, Sacramento Street bay count, both bank fronts' ornament, entry court depth, colors and night lighting. The base extends past the DataSF outline to Montgomery and Sacramento streets where the laser survey shows the bank fronts. The south front stops at the neighboring 450 California Street footprint. No lettering or logos. Original stylized reconstruction.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Row 2985 (sf16_bldgid 201006.0002986). Pack san-francisco/3/2_3/145",
+      "use": "Tower outline, orientation, placement and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Row 726 (sf16_bldgid 201006.0000727). Pack san-francisco/3/2_3/146",
+      "use": "South and east neighbor boundary, used to keep the base clear of 450 California Street.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 55 m around -122.40264, 37.79358",
+      "use": "Tower, core, base and roof edges, parapet and roof elevations, rooftop equipment layout.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2024/ca_060cm_2024/37122/m_3712213_se_10_060_20240520.tif",
+      "use": "Overhead photograph. USDA NAIP, captured 2024-05-20, 0.6 m. Inspected for the pale rectangular tower roof with a wide rim, lower east core strip, separate lower south-east roof, rooftop units and the abutting 450 California Street building. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2022/ca_060cm_2022/37122/m_3712213_se_10_060_20220518.tif",
+      "use": "Second overhead photograph. USDA NAIP, captured 2022-05-18, 0.6 m. Confirms the same roof layout and the pale glazed strip above the Montgomery Street front. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:456_Montgomery_Street.jpg",
+      "use": "Facade rhythm, bay and row counts, upper openings, overhang, balustrade, glazed gallery, columns and material tones. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/456_Montgomery_Plaza",
+      "use": "Identity, 26 floors, 116 m height and preserved bank fronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Borel_%26_Co.",
+      "use": "South bank front: 440 Montgomery Street, Corinthian, two storeys, 27.5 feet wide."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Italian_American_Bank",
+      "use": "Corner bank front: 460 Montgomery Street, 1907, now part of 456 Montgomery Plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check: active parcels 0239012, 0239013 and 0239014 are listed as 456 Montgomery Street. No geometry used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Existence check: a 2025 building permit for 456 Montgomery Street lists 26 existing storeys."
+    }
+  ]
+}

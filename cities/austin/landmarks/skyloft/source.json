@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "austin/skyloft",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Skyloft, an 18-storey student residence completed in 2018 at 507 West 23rd Street. The municipal footprint sets the 35.5 by 64.1 m envelope and bearing. The survey records the roof at 774.73 ft, but its 551.54 ft base is about 10 m below the recorded bases of adjoining buildings, consistent with the garage excavation. The model uses the roof elevation over a street level near 177.8 m, estimated from those neighbors, giving 58.3 m. The unused MAX_HEIGHT is 68.0 m. Storey heights, setback depths on a 3.2 m bay, tier widths, the stair tower plan, light court, pool deck, roof equipment and window spacing, along with street trees, are estimates informed by photographs. The south and alley elevations and the lit rooms are illustrative. The street fin is left blank.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Texas Geographic Information Office StratMap, flown by Surdex in January 2020, CC0 in the publisher's catalog. Checked stepped roofs toward 23rd Street, stair tower at the west edge, north notch, central light court, long raised room by the alley, two groups of condenser racks, southeast pool deck, and gaps to the garage and south neighbor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead view from the USGS National Map NAIP service, capture date not stated in the export. Confirmed that the completed building, stepped terraces, stair tower and pool remain."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.enr.com/articles/47774-award-of-merit-residentialhospitality-skyloft",
+      "terms": "reference-only",
+      "use": "Identity, 18 storeys, below-grade garage. Photograph checked for street corner glazing, stepped tiers and stair tower at night."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/skyloft-austin/30701",
+      "terms": "reference-only",
+      "use": "Published height of about 58 m, 18 floors and 2018 completion, seen in a search summary. Cross-check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://utexas.rent/property/skyloft/",
+      "terms": "reference-only",
+      "use": "Exterior photographs by Leonid Furmansky and Mamadou Seck. Counted storeys in each tier and observed stucco colors, corner glazing, canopy, blank fin position, concrete and folded metal stair tower, visor and roof features."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 550397 (3/-1_4/3). Adjacent bases from OBJECTID 613461, 549828, 554717, 676294, 732897",
+      "use": "Footprint, bearing, roof elevation, and nearby base elevations used to estimate street level.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 115948 · 507 W 23RD ST",
+      "use": "Address match. The point falls inside the footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    }
+  ]
+}

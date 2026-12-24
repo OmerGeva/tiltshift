@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "san-francisco/the-barnes-san-francisco",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Barnes San Francisco, 225 Powell Street, also 201 and 221 Powell. Built 1908, formerly Hotel Manx and Villa Florence. City assessor records list lots 0315003 and 0315006 to 0315009 as one 7-storey, 97,137 sq ft hotel, so the model replaces the four city footprints that make up that hotel and leaves the separate 207-217 Powell building (lot 0315004) in place. Measured: outline from DataSF; from USGS lidar relative to the Powell sidewalk, main roof 25.7 m, street parapet 27.3 m, cornice projection about 1.1 m, upper storey 28.05 m, highest bulkhead 30.2 m, court floor 6.0 m and light-well floor 5.5 m. Lidar and overhead photos suggest the real party wall with 207-217 Powell is roughly 2 m south of the city footprint line. The footprint line is kept so the neighbour stays whole. Counted by eye from photos: storeys, Powell Street window columns, fire escape, belts, quoins, arched second storey. Estimated: window sizes and floor spacing, all O'Farrell Street bays (no clear photo found), shopfront divisions, court windows, small roof equipment, canopy form, colours and lighting. Projecting signs are blank. Overhead check: a 2025 NOAA orthophoto and USGS NAIP imagery were inspected and used for visual comparison only.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA National Geodetic Survey orthophoto, 0.25 m, captured 5 to 8 February 2025, tile 552000e4185000n. Checked the continuous U-shaped pale roof around 207-217 Powell, long east-west court, narrow north-south light well, bulkhead at the west end of the court, raised roof south of the court and clear adjacency to neighbours. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS National Map NAIP orthoimagery, capture date not established. Second overhead view confirming the same court and roof arrangement. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2023, block 0315. Year built 1908, 7 storeys, 215 rooms, common hotel record for lots 003, 006, 007, 008 and 009, separate record for lot 004."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 201 and 225 Powell. Current hotel use, 7 storeys, 2020 reroof with white single-ply membrane, upper penthouse and roof wells, two projecting signs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address records linking 201, 221 and 225 Powell and 200 and 220 O'Farrell to the hotel lots."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.davidperry.com/newsroom/from-builders-to-bon-vivants-a-union-square-hotel-steeped-in-san-francisco-history.html",
+      "use": "Identity, 1908 opening, former names The Manx and Villa Florence, corner of Powell and O'Farrell."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_-_Cable_Car_-_001.jpg",
+      "use": "Powell Street facade: window columns, quoins, keystones, black fire escape, bracketed cornice, blade signs and colours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_and_O%27farrell_intersection_at_night,_San_Francisco_USA_-_panoramio.jpg",
+      "use": "Corner and Powell Street facades: storey count, arched second storey, belts, shopfronts and night character."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_st_facing_west.jpeg",
+      "use": "Separate 207-217 Powell building between the two hotel fronts, tan base and cream upper walls."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3773 (area_id 3774, lot 0315003, pack san-francisco/3/1_2/79), with area_id 16774 (lot 0315008), 56112 (0315007) and 28908 (0315006)",
+      "use": "Combined hotel outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, longitude -122.4091 to -122.4079, latitude 37.7864 to 37.7871",
+      "use": "Roof, parapet, penthouse, bulkhead, light-well and sidewalk elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Elevation point query at -122.4084659, 37.7867699: 19.16 m",
+      "use": "Vertical offset between the model origin and the Powell sidewalk.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "austin/823-congress",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the L-shaped office tower at Congress Avenue and 9th Street, with the five low buildings (801 to 811 Congress) that share its municipal footprint kept as simplified context. Tower edges, roof tiers, podium and party walls come from the 2017 laser survey and the city outline. Storey height (3.9 m above a 7 m ground floor), column size, recess depth, window divisions, ribs, colours and rooftop fittings are estimates informed by references. Listings disagree on 15 or 16 storeys and on 1970 or 1974 as the date. The current pale repainted finish is shown. The date of that work was not confirmed. Signs are blank and lit rooms are invented. In March 2026 the city reviewed an application to demolish 809 Congress behind its front wall. No record of completed work was found, so the surveyed low hall is retained.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 655370 (3/0_0/34)",
+      "use": "Site, block outline, axes and maximum height of 72.1 m. The one record joins the tower and the low buildings to its south. Tile reference identifies the replaced volume.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 418581 · 823 CONGRESS AVE",
+      "use": "Identity of the tower. A point can represent part of a larger property.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTIDs 222584, 39576, 51177, 85023 and 372073 · 801, 803, 807, 809 and 811 CONGRESS AVE",
+      "use": "Order of the separate shopfronts south of the tower.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7415347, 30.2702779",
+      "use": "Tower edges and roof near 62 m, enclosures near 66 and 70 m, court, podium and plant heights. Party-wall positions and roof heights of the five southern buildings.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by the Texas Geographic Information Office and partners, flown January 2021 (collection date 17 January, listed as CC0). Checked the L-shaped roof, two rooftop enclosures, ribbed courtyard walls, nine-pane skylight, two cooling fans, garden terrace, metal roof and neighbouring roofs. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections/3e1530dc-d5be-4683-811b-9d4b162f0aa9",
+      "terms": "reference-only",
+      "use": "Publisher record for the overhead photo, with its acquisition date and CC0 1.0 grant."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ecrtx.com/wp-content/uploads/2020/10/823_Congress_Flyer_Lease.pdf",
+      "terms": "reference-only",
+      "use": "Address, 1974 date, seven by six bays, recessed glazing, column and slab grid, pale repainted finish, ground-floor arcade and the appearance of the shops to the south. Plans were not imported or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialcafe.com/commercial-property/us/tx/austin/823-congress",
+      "terms": "reference-only",
+      "use": "Exterior views of the south, east and north sides, ribbed service bays, blank sign position and tall shop windows. Lists 1970 as the building date."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=468211",
+      "terms": "reference-only",
+      "use": "City report of 4 March 2026 on 809 Congress. Brick front with later block wall, stone neighbours with arched windows, and the proposed demolition behind the front."
+    }
+  ]
+}

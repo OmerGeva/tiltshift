@@ -3,14 +3,14 @@
   "id": "san-francisco/one-rincon-hill",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "One Rincon Hill. DataSF footprint and mask. Estimated height reference 184 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "One Rincon Hill, the 2008 South Tower and its shared podium. DataSF footprint gives the site, podium outline and mask. USGS laser returns, read in local metres above a 31 m ground datum, give the podium deck (10.2 m), northeast shoulder (152.4 m), upper shoulder (172.3 m), crown rim (183.5 m), curved screen (184.8 m), their plans, the 2.9 m floor spacing, the six bays and six-storey stages of the southwest front, the sunken roof and the mechanical well. The previous model had an 18.4 m podium, one straight shaft and roof equipment to 187.9 m. Estimated: facade colors, band and mullion widths, balcony depths, spandrel stagger, podium windows and planting, roof equipment shapes, occupied rooms and the beacon tint (amber, one of its four forecast colors). The second water court is inferred from missing laser returns. North Tower (The Harrison) is a separate model. Original stylized geometry. No photo was traced or measured.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 533 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/4_2/2",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, podium outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 2100.31, 1108.15 m, radius 107 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 62 m radius around -122.39215966, 37.78598407, noise classes 7 and 18 excluded",
+      "use": "Tier heights and plans, crown oval, screen, roof well, podium levels, floor and bay spacing.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo check. USGS and USDA NAIP Plus orthoimagery (public domain), exported for -122.3934,37.7851 to -122.3910,37.7870 and viewed 2026-12-24. The capture date of this frame was not established. Shows the oval crown with a pale rim, the mechanical well by the curved southwest edge, the lower northeast shoulder, a lap pool on the podium and terraced townhouses. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Rincon_Hill,_San_Francisco,_South_View,_2015.jpg",
+      "use": "Teal glass, pale floor edges, balcony stacks, shoulder order, louvered crown and white curved screen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Rincon_Hill_2021.jpg",
+      "use": "Northwest end, balcony slot, separate white fin and rounded glass crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Rincon_Hill_North_Tower,_San_Francisco,_East_View,_2015.jpg",
+      "use": "Matching North Tower front, for the rhythm of six tall bays, white frame and gap beside the fin."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Rincon_Hill",
+      "use": "Shared townhouse podium, oval mechanical crown and its nightly weather beacon."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://scb.com/?p=1089",
+      "use": "Architect's account of the two towers, stepped townhouses and floor-to-ceiling glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/one-rincon-hill-south-tower/2161",
+      "use": "Published architectural height of 184.4 m, compared with the 184.8 m laser result."
     }
   ]
 }

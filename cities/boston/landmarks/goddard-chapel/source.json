@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/goddard-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Goddard Chapel, 3 The Green, Medford. Measured from USGS 2021 returns: building axis, wall lines, 12.5 m nave ridge, relaxed east roof pitch over the cloister, west cross gable, octagonal apse, tower plan of about 5.1 m, and the main tower and spire stages (heights relative to 43.0 m survey elevation, near the north door). The MassGIS roofprint confirms the site. Estimated by eye from photographs: every opening, arch, stair, cloister interior and trim size, the crow-step count, spire lantern, finials, planting, masonry pattern, colors and lit rooms. The spire tip height is approximate because few returns hit it. The 2025 MassGIS orthophoto was inspected for roof layout only. No pixels were measured or traced. Signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231324_906359",
+      "use": "Confirm the site, orientation and roof outline, and size the replacement mask. The row is active and its source is a 2011 DigitalGlobe roofprint by Rolta, not the excluded GOOGLE ORTHO rows.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT nodes to octree depth 12 within 40 m of the chapel",
+      "use": "Fit the building axis, wall lines, nave and apse ridges, eaves, west cross gable, tower plan and stages, spire axis and heights above local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photograph by MassGIS, captured between 2025-03-18 and 2025-04-23. Shows a red nave roof along the north-south axis, a square stone tower at the southwest corner, an octagonal spired apse on the east, a small west cross gable, pale gable parapets, no skylights or rooftop equipment, a paved landing east of the cloister, and clear separation from Ballou Hall and the library. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://chaplaincy.tufts.edu/?p=237",
+      "terms": "reference-only",
+      "use": "Address, blue-gray Somerville slate, Lombardic Romanesque style, tower of about 100 feet, east cloister and its later steps. Page photographs studied for facade rhythm, tower crown and window groups."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Goddard_Chapel_(Tufts_University)",
+      "terms": "reference-only",
+      "use": "1883 completion, architect, slate exterior and cloister position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goddard_Chapel_-_Tufts_University_-_IMG_0933.JPG",
+      "terms": "reference-only",
+      "use": "Northeast view: red roof, copper spire tip, lantern, paired apse windows, crow-stepped gable and red side door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goddard_chapel.jpg",
+      "terms": "reference-only",
+      "use": "Northwest view: broad gable window, west cross gable and tower crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/concern/images/n009w9873",
+      "terms": "reference-only",
+      "use": "West face of the tower with its round-headed door and slit window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/teiviewer/parent/f1881x54h/chapter/G00007",
+      "terms": "reference-only",
+      "use": "Red slate roof and slate walls."
+    }
+  ]
+}

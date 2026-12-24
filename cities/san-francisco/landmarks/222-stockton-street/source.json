@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/222-stockton-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "222 Stockton Street (218-222), brick clubhouse and shop building of 1908 at Maiden Lane. DataSF footprint for location and mask. USGS laser returns measured wall planes, 17.8 m roof, 19.05 m parapet, 0.8 m cornice, 20.6 m upper room, fire escape levels and rooftop boxes. Three Stockton bays and materials checked in public photos. Lane window count and spacing, ground-floor openings, penthouse windows, rear and party wall finish, small roof fittings, colors and lit rooms are estimated. Shop interior permits filed in 2026 do not show an exterior change. Sign panels are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0013371 (SF0309014), filtered row 13370. Pack san-francisco/3/1_2/160",
+      "use": "Location, orientation, outline check, survey height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 45 m Web Mercator half-width around -122.406428, 37.787956",
+      "use": "Wall planes, ground, roof, parapet, cornice, upper room, fire escape and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo, NOAA National Geodetic Survey, captured 5-8 February 2025, 0.25 m, CC0. Pale flat roof, raised room at the east end with a stepped rear edge, central vent, equipment along the south parapet and clear gap at Maiden Lane. Visual check only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "terms": "reference-only",
+      "use": "Overhead photo publisher, capture dates and CC0 terms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Maiden_Lane,_San_Francisco_-_View_from_Union_Square_-_2021-04-11.jpg",
+      "terms": "reference-only",
+      "use": "Maiden Lane front in 2021. Red brick, narrow windows, two fire escapes, pale belt course, bracketed cornice, ground-floor band and green awnings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Muni_route_8_bus_at_Union_Square,_October_2020.JPG",
+      "terms": "reference-only",
+      "use": "Stockton front in 2020. Three window bays, pale lintels, multi-pane casements and small balconies."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0309014",
+      "terms": "reference-only",
+      "use": "Active parcel 0309014 and current 218-222 Stockton Street address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0309014&closed_roll_year=2025",
+      "terms": "reference-only",
+      "use": "1908 construction year, four stories and club use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0309&lot=014",
+      "terms": "reference-only",
+      "use": "Permit history through December 2026. Interior shop work, no demolition of the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://townandcountryclub.clubhouseonline-e3.com/About_us/Club_History",
+      "terms": "reference-only",
+      "use": "Search summary only, page unavailable. Clubhouse at the Maiden Lane corner."
+    }
+  ]
+}

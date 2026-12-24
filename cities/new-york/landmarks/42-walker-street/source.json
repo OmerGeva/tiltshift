@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "new-york/42-walker-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1854-55 store and loft with its 1879-80 cast-iron front. Measured from NYC footprint and 2017 lidar: 7.6 by 29.2 m plan, main roof 20.4 m and cornice about 21.2 m above the sidewalk, rear wall 25 m behind the front and a 6 m high rear extension. The sixth floor was added after that survey, so its 24.0 m roof, bulkheads near 26 m, 27.45 m equipment top, exact plan, window divisions and roof equipment layout are rounded estimates informed by the published 10 ft setback, one-storey scope and overhead photos. DOB structural sign-off is dated 2026-09-30, but no later overhead photo was found to confirm the finished roof. Storey divisions, relief, colours, rear window sizes and lit rooms are also estimates. No lettering is reproduced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 753822, BIN 1002290",
+      "use": "Plan outline, placement, orientation and 69.68 ft roof height, matched to the street cornice.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001940011, 42 Walker Street",
+      "use": "Address and lot identity, five floors, 1855 date, 25 ft frontage and four residential units.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 753822, New York tile 3/-2_-5 building 108",
+      "use": "Survey roof evidence behind the generated building being replaced.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 30 m each side of E 584147.67 N 4508084.57 (EPSG:6347)",
+      "use": "2017 main roof, front cornice, rear wall line, low rear extension and stair bulkhead position, relative to the sidewalk. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 overhead photo. Sixth-floor work in progress, front terrace, rear setback, east bulkhead and adjoining roofs. Visual check only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "NYC OTI 2022 overhead photo. Flat pale roof before the enlargement, skylights on the west half, bulkhead on the east half and low rear extension. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_LPC_Tribeca_East1.pdf#page=200",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report p. 196. Dates, Charles M. Youngs front, five stories, columns and pilasters, curved opening corners, bracketed cornice, vault lights and fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://nyclandmarks.lunaimaging.com/luna/servlet/detail/NYClandmarks~2~2~76687~88501:Tribeca-East-Historic-District",
+      "use": "LPC designation photo. Three bays, two-over-two sash, fire escape on the west two bays and shop entry arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/five-significant-projects-up-for-landmarks-review-tomorrow-include-new-public-plaza-seaport/26581",
+      "use": "Restored cream front and fire escape, stucco sixth-floor addition and glass railings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20181204/42-Walker-Street-MOU.pdf",
+      "use": "2018 LPC hearing presentation. Facts only: 10 ft setback, stucco and glass, skylight, lift and stair bulkheads, condensers, rear brick with shutters. Drawings not traced or scaled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/w9ak-ipjd.json?bin=1002290",
+      "use": "DOB NOW job M00508941, enlargement from 5 to 6 stories with structural sign-off in September 2026, and M00460832 roof condensers."
+    }
+  ]
+}

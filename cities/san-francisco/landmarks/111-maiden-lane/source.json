@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/111-maiden-lane",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The joined seven-storey property at 111 Maiden Lane, 110-130 Geary Street and 125 Grant Avenue (block 0309, lot 028). Outline and mask from DataSF. Roof levels, wall planes and most opening positions measured from USGS laser returns, rounded to about 0.1 m, above a common street datum. Original simplified geometry. Estimated: Geary Street materials, colors, window divisions, pilaster and cornice profiles, since no open, current photo of its upper front was found; storefront layouts on Geary Street and Maiden Lane; window head heights hidden under ledges; a narrow filler against 105 Grant Avenue; rear walls; all lighting. Signs and brand marks are omitted. The NOAA overhead mosaic was viewed for roof layout only and was neither traced nor measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 2113 (zero-based, sf16_bldgid order), building 201006.0002114, parcel SF0309028. Pack san-francisco/3/1_2/155",
+      "use": "Building identity, street orientation, lot outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths through d10, within 60 m of -122.405465, 37.7879885",
+      "use": "Roof levels, parapets, plant rooms, wall planes, and the bays, sills, ledges, balconies and pediment read from wall returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey orthophoto, 0.25 m, captured 2025-02-05 to 2025-02-08. Checked the pale flat south roof, the raised plant rooms on the central spine, the lower whiter Grant Avenue roof, the lower Maiden Lane wing and the separate 105 Grant Avenue corner roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Provider, capture dates and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://luxferity.com/magazine/hermes-unveils-fully-renovated-expanded-flagship-store-san-francisco",
+      "use": "125 Grant Avenue front: pale stone, five bays on two upper floors, iron balcony, pedimented door, five shop windows, plain parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Maiden_Lane,_San_Francisco_-_panoramio.jpg",
+      "use": "Maiden Lane in 2011: plain grey-green west wing, square windows, tall dark shopfront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Geary_Street_(San_Francisco)_July_2022.jpg",
+      "use": "Geary Street context and pale masonry of the block in July 2022."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0309028&closed_roll_year=2025",
+      "use": "Assessor record: 130 Geary Street, commercial retail, seven storeys, 1984 effective year."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0309&lot=028",
+      "use": "Permit records: one seven-storey property under the Maiden Lane, Geary Street and Grant Avenue addresses, active through 2025. Geary Street sandstone, ornamental cornice and cast-iron storefront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_planning/0-0-0-28947",
+      "use": "Planning Code listing of 120 Geary Street as the E. Simon building."
+    }
+  ]
+}

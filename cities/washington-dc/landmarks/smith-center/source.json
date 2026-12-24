@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "washington-dc/smith-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "George Washington University's arena at 600 22nd Street NW, in its form after the 2011 exterior renovation. The wall lines, wings, corner towers and canopy extents are generalized from the 2023 District footprint. The main roof level follows the survey median. Estimated by eye: parapet, tower and plant house heights, window frames, bay counts, recess depths, canopy heights, doors, planting, and the size and position of the solar fields and roof equipment. The alley side is the least certain, since no clear photo of it was found. The roof is closed, so the court and seating are not visible and are not modeled. Lettering, logos and banners are omitted. Colors and night lighting are illustrative.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo. District of Columbia GIS, flown May 6 and 10, 2023, CC BY 4.0. Inspected for the roof layout: central plant house with an open cooling yard to the south, solar fields on all roofs, three roof lights and a chiller by the alley, four corner towers, east canopy, two cut glass canopies on the west, and the open alley to the rowhouses. Not traced, measured or used as a texture.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Charles_E._Smith_Center_-_George_Washington_Revolutionaries_(55266955239).jpg",
+      "use": "F Street corner: limestone wing with a deep window frame, glass slot with doors, and a taller metal tower with a louver and roof vent. Viewed only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://neighborhood.gwu.edu/media/922",
+      "use": "University fact sheet: 22nd Street metal frame, tall glass lobby wall, canopy, and 2011 completion. Viewed only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://neighborhood.gwu.edu/node/281",
+      "use": "Exterior materials: curtain wall, limestone at the corners, metal panels, and glass canopies at the east, northwest and southwest entrances.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Charles_E._Smith_Center",
+      "use": "Address, block, 1975 opening and 5,000 seat capacity.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-places",
+      "record": "PLACE_NAME_ID 9901, OBJECTID 35732992",
+      "use": "Site identification and location using the District record for GEORGE WASHINGTON UNIVERSITY CHARLES E. SMITH CENTER.",
+      "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 3282",
+      "use": "Plan, alignment and replacement of generated building washington-dc/3/-4_1/36. OBJECTID 3293 checked only for clearance to the rowhouses.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 3282",
+      "use": "Roof scale check. Median 11.89 m, maximum 15.96 m. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "3DEP Elevation Point Query Service, 15 points around the building, 18.16 to 20.98 m",
+      "use": "Depth of the base below the sloping lot.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

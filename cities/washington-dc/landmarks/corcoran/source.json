@@ -3,8 +3,8 @@
   "id": "washington-dc/corcoran",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The Corcoran’s Beaux-Arts gallery block on 17th Street. Generalized survey plan. Survey elevations inform the massing. Skylights and roof masses are interpreted. Sculpture and text omitted. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "Flagg's 1897 gallery, Hemicycle and school with Platt's 1928 E Street wing, plus the separate 2013 office at 1700 New York Avenue, because one survey record outlines them all. Measured: the outer plan, including the Hemicycle arc fitted as an 11.45 m radius, from the District footprint; overall height scale from the survey's 19.14 m median and 33.00 m maximum; relative street levels from the federal elevation grid. Published facts: 280 ft E Street front in 20 bays with a 167 ft Platt section, five-bay school arcade, eight office floors and a 32 ft overhang. Estimated by eye: storey, eave and ridge heights, bay spacing on 17th Street, the count of 25 attic grilles, all roof divisions and rooftop equipment, courtyard walls, and the office's party wall and overhang outline. E Street upper-wall panels are interpreted. A small survey projection on New York Avenue, x -5 to 5 m and y 27 to 37 m, is left out because its form could not be confirmed. Lions and roof finials (1890s and earlier) are plain simplified masses. The door crest is a plain outline. Lettering, carved shields and banners are omitted. Colors, occupied rooms and lighting are illustrative.",
   "sources": [
     {
       "kind": "data",
@@ -20,7 +20,7 @@
       "kind": "data",
       "dataset": "dc-footprints",
       "record": "OBJECTID 26960",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/-2_1/15.",
+      "use": "Outer plan, Hemicycle curve, alignment and replacement of generated building washington-dc/3/-2_1/15. The record also includes the adjoining office.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -30,11 +30,20 @@
       "kind": "data",
       "dataset": "dc-heights",
       "record": "OID_ORIG 26960",
-      "use": "Roof scale check. Median 19.14 m, maximum 33.00 m. Numeric attributes only.",
+      "use": "Height scale. Median 19.14 m for the gallery roofs, maximum 33.00 m for the office. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
       "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Grid cells around 38.89590, -77.04019",
+      "use": "Relative street levels for the base and entrance steps.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
     },
     {
       "kind": "reference",
@@ -46,6 +55,42 @@
       "kind": "reference",
       "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/Seventh%20Street%20Nom.%20Comb.%20Reduced.pdf#page=16",
       "use": "Pale marble over pink granite, east projection and long upper wall without windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo, District of Columbia OCTO, reported flight 27 March 2025. Viewed only. Narrow hipped copper roof on 17th Street, two parallel atrium roofs, pyramid rooflight over the stair, half-round Hemicycle skylight inside a dark curved roof, grey glazed Platt roofs, cooling fans, and a separate angular office with a planted roof overhanging the gallery.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Second overhead photo, District of Columbia OCTO, reported flights 6 and 10 May 2023. Confirms the same roof layout, dark Hemicycle roof and office.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/bb6fe059-7604-4b18-9d45-bdaa433ff925",
+      "use": "National Register form. Front lengths and bay counts, pink granite and white marble, rectangular first-floor windows with screens, blank second storey, attic grilles and piers, three blind Hemicycle windows, five-bay arcade, copper and glass roofs, lions facing each other.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Corcoran_Gallery_of_Art_-_July_2012_-_2.JPG",
+      "use": "17th Street door, crest, short steps, lion pedestals and window rhythm.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Corcoran_School_of_the_Arts_and_Design_-_George_Washington_University_(53844897939).jpg",
+      "use": "Hemicycle and New York Avenue elevations, dark roof with cresting, long rooflight and the glass office behind.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.enr.com/articles/10050-new-york-avenue",
+      "use": "Office next door: eight storeys, all glass, 12 ft overhang at the sixth floor and 32 ft at the seventh and eighth.",
       "terms": "reference-only"
     }
   ]

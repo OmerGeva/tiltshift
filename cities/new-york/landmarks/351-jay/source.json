@@ -3,14 +3,14 @@
   "id": "new-york/351-jay",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "Podium edges, roof levels and their offsets are generalized from the city surveys. The masonry strips and glass reveals are illustrative.",
+  "checked": "2026-12-24",
+  "description": "Plan and roof levels follow the city footprint and 3-D model: podium roofs at 18.8, 25.9 and 27.3 m, corner blocks near 36.2 m, shoulders at 76.5 m, corner roofs at 97.7 m, four bays at 104.4 m and a crown rim at 113.2 m, rounded and made slightly more regular. Estimates: the northwest corner block, missing from both surveys but visible in photos and the 2024 overhead, repeats the other three measured corners. The spread of the sloping crown screen, storey heights, window sizes and counts, the Jay Street lobby position, fans, braces, terrace plant and railings are drawn by eye. The south podium wall adjoins older buildings and is blank. Colors and lit rooms are illustrative. Signs are left out.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
-      "record": "DOITT 57723, BIN 3319418, nyc-buildings-007.csv line 40018",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 112.86 m.",
+      "record": "DOITT 57723, BIN 3319418",
+      "use": "Position, bearing, podium outline and replacement centroid. Survey roof height 112.86 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 57723, 37 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 57723, DA19 CityGML, roof surfaces",
+      "use": "Plan and height of the podium steps, corner blocks, shoulders, corner roofs, bays, crown rim, well floor and plant rooms.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -35,15 +35,45 @@
     },
     {
       "kind": "reference",
-      "url": "https://www.brookfieldproperties.com/en/our-properties/brooklyn-commons-351-jay-street-406/",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "Address, office use and Brooklyn Commons identity."
+      "use": "2024 orthophoto by NYC OTI, exact day not stated. Opened at level 20. Checked the open rectangular crown with a sloping metal collar, rows of fans along both long sides, a central plant block and diagonal steel, bay roofs on four sides, the northwest corner block, tan paved terraces and plant on the south podium."
     },
     {
       "kind": "reference",
-      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "url": "https://commons.wikimedia.org/wiki/File:One_MetroTech_Center_(55267413207).jpg",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "View from the northwest. Pale granite, punched windows, stepped corners, arcade and the podium steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Keyspan_BUG_HQ_jeh.jpg",
+      "terms": "reference-only",
+      "use": "View from the northwest. Corner block two storeys above the podium, window columns and shadow joints beside the bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jay_St_Bklyn_td_51_-_1_MetroTech.jpg",
+      "terms": "reference-only",
+      "use": "Shoulder and bay order, light spandrels, tall glazing at the bay tops and the sloping metal crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Grid_HQ_Jay_St_jeh.JPG",
+      "terms": "reference-only",
+      "use": "Jay Street podium. Paired windows, wide second-floor openings and the tall lobby screen."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Jay_St_Bklyn_td_19_-_1_MetroTech.jpg",
+      "terms": "reference-only",
+      "use": "Red granite pier bases and steel lobby frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/brooklyn-commons-351-jay-street/11886",
+      "terms": "reference-only",
+      "use": "Published count of 23 floors, 1992 completion and earlier names, read from a search summary because the page refused access."
     }
   ]
 }

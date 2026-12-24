@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "baltimore-sports/oriole-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the open ballpark from 2014 USGS returns, in the pack's east/north metres and elevations above datum. Measured: field 5.25 m, street concourse about 10.95 m, lower bowl 5.6 to 10.9 m, club deck 17.6 to 20 m, upper deck from 24.8 m, sunscreen roof 42.35 m at its inner edge falling to 41.05 m and about 10.4 m deep, outer terrace 27.75 m, light bridges 54.2 to 56.7 m, tower peaks 34.6 to 38 m, batter's-eye deck 16.5 m and canopy 20.5 m, and the plan of all of these. The pitcher's mound at local (17.2, 405.7) and the infield grass edges in the returns set the diamond, completed with regulation distances and the published foul lines. The survey predates later work. The 2025 left-field fence follows published distances and heights, and its corner position is an estimate. The 2026 centre-field board keeps the surveyed site, axis and top of the 2014 frame, while its 35.4 by 19.7 m shape is an estimate from the published 7,466 square feet. Estimated: rows and aisles, hidden rear rows under the roof, arch and window rhythm, truss members, gates, bullpen details, picnic furniture, colours, occupied rooms and lighting. The upper-deck work announced for 2027 is not shown. The separate B&O Warehouse and its footbridge are left out. No names, logos or advertising are drawn, and the screens are abstract. The compressed size is over the 17,000 byte guide because the irregular stands, facade and roof frame share few repeated dimensions. The site is cut from the ground because the pack's 32 m ground grid cannot follow the sunken bowl. The model draws the field and concourse there instead.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_PA_SandySupp_2014_LAS_2016, survey.npz and EPT returns, local bounds x -100..132, y 285..585",
+      "use": "Plan, elevations and roof heights. ept.json SHA-256 7aeb88c1eef918895aa2313a33dcb0d9b095cb227683777309323281cd6ef839 matches the register. All 42 EPT nodes meeting the bounds were read, 425,899 returns inside them, and compared with the height and ground arrays in survey.npz. Roof edge fitted along local (38.6,536.2), (-56.8,503), (-50.3,396), (6,333.2), (39,340.6), (120,377.8).",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_PA_SandySupp_2014_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. USDA NAIP via USGS The National Map, tile m_3907644_sw_18_030_20230525, captured 25 May 2023, 0.3 m. Checked identity, horseshoe roof open to centre field, end cuts, seven tower caps, stepped bullpens beside the batter's eye, right-field corner seating, Eutaw Street and picnic trees. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial,_Camden_Yards_Stadium,_Baltimore,_Maryland_LCCN2010630244.tif",
+      "terms": "reference-only",
+      "use": "Highsmith oblique aerial, 11 May 2006. Checked brick arcade, green steel and roof, light bridges and tower caps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial,_Camden_Yards_Stadium,_Baltimore,_Maryland_LCCN2010630835.tif",
+      "terms": "reference-only",
+      "use": "Highsmith oblique aerial, 11 May 2006. Checked the home plate gate, pale stone belts, clock above the board and the outfield order."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Oriole_Park_at_Camden_Yards",
+      "terms": "reference-only",
+      "use": "Current status, foul lines of 333 and 318 ft, 21 ft right-field wall, green seats and field below street level."
+    },
+    {
+      "kind": "reference",
+      "url": "https://blogs.fangraphs.com/wall-over-but-the-shoutin-camden-yards-gets-new-dimensions",
+      "terms": "reference-only",
+      "use": "2025 left-field distances of about 374, 363 and 376 ft and wall heights of 8 ft and 6 ft 11 in."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mlb.com/orioles/press-release/press-release-orioles-announce-new-features-at-oriole-park-for-the-2026-season",
+      "terms": "reference-only",
+      "use": "2026 centre-field board, right-field board, ribbon boards and the 14 ft clock on a 31 ft base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.avnetwork.com/installations/check-out-the-baltimore-orioles-new-videoboard-unveiling",
+      "terms": "reference-only",
+      "use": "Published 7,466 sq ft area of the 2026 centre-field board."
+    }
+  ]
+}

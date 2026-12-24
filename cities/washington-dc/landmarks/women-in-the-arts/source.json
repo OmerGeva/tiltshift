@@ -3,14 +3,14 @@
   "id": "washington-dc/women-in-the-arts",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Classical Revival temple on a clipped corner. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "Former Masonic temple with a limestone arcade, brick pilaster bays, white entablature and two rounded corners on 13th Street. Measured: the three street walls and corner curves (District landmark boundary), lot line for the attached east wing, party wall with the neighbor (2023 footprint), and the main deck at the 31.49 m median roof height. The 2023 footprint was captured during renovation. Its bulge on 13th Street and step on H Street coincide with scaffolding in the May 2023 overhead photo, so they are not modeled. Estimated by eye: storey and cornice elevations, bay widths, cornice depth, wing height, rooftop unit sizes and positions, red roof slope and penthouse size, colors and lit rooms. The frieze medallions are plain panels, and lettering and banners are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "dc-historic",
-      "record": "UNIQUEID L_0219, OBJECTID 350740",
-      "use": "Site identification and location using the District record for Masonic Temple (Nat'l Museum of Women in the Arts).",
+      "record": "UNIQUEID L_0219, Masonic Temple (Nat'l Museum of Women in the Arts)",
+      "use": "Site identification, street wall lines and radii of the two rounded 13th Street corners.",
       "url": "https://www.arcgis.com/home/item.html?id=288a8c4db1b641b28748dbad958b5272",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -18,9 +18,19 @@
     },
     {
       "kind": "data",
+      "dataset": "dc-land-use",
+      "record": "SSL 0287 0812",
+      "use": "Lot line used for the New York Avenue frontage of the attached east wing.",
+      "url": "https://www.arcgis.com/home/item.html?id=4dbc33ec9ee44e2092f23ea072501533",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Existing Land Use. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
       "dataset": "dc-footprints",
       "record": "OBJECTID 8474",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/0_2/11.",
+      "use": "East party wall, alignment and replacement of generated building washington-dc/3/0_2/11. Outline west of the lot not used because it includes renovation scaffolding.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -30,11 +40,41 @@
       "kind": "data",
       "dataset": "dc-heights",
       "record": "OID_ORIG 8474",
-      "use": "Roof scale check. Median 31.49 m, maximum 39.10 m. Numeric attributes only.",
+      "use": "Main deck elevation from the 31.49 m median. Maximum 39.10 m noted only. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
       "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo by the DC Office of the Chief Technology Officer, flown May 6 and 10, 2023, CC BY 4.0. Observed a pale flat deck, sloping strips along the three street sides, a small structure near the 13th Street end, plant toward the east, cooling fans over the attached wing, and scaffolding on all three streets. Nothing traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Women_in_the_Arts_-_November_2023.jpg",
+      "use": "13th Street front after renovation: two columns in a recessed porch, arched door, white entablature, red penthouse and roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Women_in_the_Arts_-_2026_(55266955884).jpg",
+      "use": "H Street front: seven window bays and lunettes, brick above limestone, lamp standards at the west door.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:NMWA_DC_Jul_2025_17.jpg",
+      "use": "New York Avenue front: six window bays, stair windows by the corner, entrance canopy and lower attached wing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Masonic_temple_washington_dc.tif",
+      "use": "Early photograph: general proportions of base, shaft, cornice and attic, judged by eye.",
+      "terms": "reference-only"
     },
     {
       "kind": "reference",

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/harvard-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1903 horseshoe. Plan, radii, seating slope, wall and roof heights, pavilions, press box, center flagpole, goal crossbars and the 10.05 m / 12 degree stair-opening rhythm are measured from the public survey records below. Estimated: arch count and sizes (21 bays per straight, 45 around the bend), column spacing and thickness, belt course and window heights, 24 seat rows, light fixture size, pavilion openings and flagpoles, open-end fence and hedge, field markings and colors. The raised platform along the northwest corner of the field wall is simplified to regular seating. The small 2011 survey structure inside the bend is absent from the 2021 lidar and 2025 photograph, so it is removed. No lettering or logos. The near model exceeds the usual 17 KB guide because 174 open arches with real depth are the building's defining feature. The far model replaces them with flat panels.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS-1DRZE-LDLTN-J2PK1 (sheet BOS_E_3)",
+      "use": "Horseshoe plan, straight and semicircle geometry, wall, seating slope, roof, pavilion and press box envelopes.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 150 m of 42.36672, -71.12674, octree depth 10",
+      "use": "Heights of field, seating, parapet, roof, press box, rooftop huts, flagpole and crossbars. Spacing of the stair openings.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Required overhead photograph. MassGIS spring 2025 orthoimagery, collected 2025-03-18 to 2025-04-23. Observed a pale continuous roof ring, a dark press box roof on the northwest side, small rooftop huts, square end pavilions, one stair opening per aisle, a players' gate on the axis of the bend, green turf beyond both end lines, and a separate building across the open end. Viewed only, with no tracing, pixel measurement or texture use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/6f599e5b-3e86-4fb4-8bfb-0108f7acf3c1",
+      "terms": "reference-only",
+      "use": "National Register nomination. Two tiers of round arches, belt course, cornice, square openings over alternate arches, 1910 colonnade and pavilions, 1981 press box, overall dimensions as a cross-check."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.harvard.edu/gazette/story/2007/09/live-from-the-stadium-saturday-night-lights",
+      "terms": "reference-only",
+      "use": "Permanent lighting of 116 fixtures in the railing above the colonnade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Harvard_Stadium",
+      "terms": "reference-only",
+      "use": "Public photographs studied by eye for proportions, materials, round columns, stair cheeks, rail lights and goalposts. No image incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Harvard_Stadium",
+      "terms": "reference-only",
+      "use": "Site and address check, turf and lighting history."
+    }
+  ]
+}

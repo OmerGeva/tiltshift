@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/8-10-white-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original cast-iron loft model. Plan, orientation and mask from the NYC footprint. 2017 lidar sets the 25.05 m cornice lip, the roof fall from 24.5 to 23.3 m, both bulkheads and larger equipment, relative to the 9 ft ground elevation in the footprint record. The whole plan is moved 0.35 m east along White Street, which agrees with the lidar wall edges and lines up with the neighboring survey meshes. Story heights, relief depths, storefront joinery, rear and courtyard windows, railing position, colors, shades and occupied rooms are estimates. The cornice projection is reduced from the lidar extent to keep the facade on the surveyed street line. Signs and graffiti are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_LPC_Tribeca_East1.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report, 8-10 White Street entry, report pp. 184-185. Block 191 lot 10, Henry Fernbach, 1869-70, five stories, cast-iron facade, columns, rusticated arches, keystones, quoins, two-over-two sash and storefront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2016/04/henry-fernbachs-1870-nos-8-10-white.html",
+      "use": "Facade photographs for five bays, diminishing stories, pale paint, dark sash, shutter, doors, steps and bracketed cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/the-history-of-tribeca-buildings/the-history-of-8-10-white/",
+      "use": "2016 frontal photograph for bay rhythm, arch blocks, roundels and neighboring facades."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://6tocelebrate.org/site/white-street-between-west-broadway-and-broadway/",
+      "use": "2013 photograph for the storefront columns, doors and cornice brackets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Overhead photograph, NYC Office of Technology and Innovation, collected 2024, level 20 near column 308730 row 394218. Pale roof, front bulkhead with a chamfered corner, three low skylights, stepped guardrail, condensers, rear terrace enclosure with glass roof, tan rear wing. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "Overhead photograph, NYC Office of Technology and Innovation, collected 2022. Same roof layout as 2024 and separation from neighboring roofs. Viewed only."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 50008, BIN 1002177",
+      "use": "L-shaped plan, placement, orientation, mask and 78.18 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001910010, 8 White Street",
+      "use": "Lot identification, address, five floors and 40 ft frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 40 m each side of E 583982.65 N 4508086.70 (EPSG:6347)",
+      "use": "Cornice, roof slope, bulkhead, terrace and equipment heights in 2017. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    }
+  ]
+}

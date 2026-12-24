@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "austin/austin-centre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Austin Centre, with the Omni Austin Hotel Downtown, fills one block between Brazos and San Jacinto. The plan follows the 2023 city outline. Roof tiers, plant well, cooling tower, lift housing and roof lights are placed from classified 2017 USGS returns, relative to a median ground return of 157.4 m. Floor, bay and band counts were read by eye from photographs. Estimated: individual storey heights, the 5.4 m street storey, bay spacing, recess depths, the stepped band ends, entrance portal, atrium framing, pool size, terrace glass, shade sails, colours and lit rooms. The city record gives a maximum of 74.9 m, which probably includes masts or a different base; the highest broad roof in the survey is 69.5 m. Signs and logos are omitted. One survey tree and any street furniture on the entrance stair are masked.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 677777 (3/0_0/36)",
+      "use": "Site selection, plan outline, axes and comparison with the recorded maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 440628 · 701 BRAZOS ST and OBJECTID 164173 · 700 SAN JACINTO BLVD",
+      "use": "Address match for the office and hotel entrances on one shared block.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.740389, 30.2689637",
+      "use": "Roof tiers above local grade: rim 61 m, main roof 64.4 m, diagonal slab 66.8 m, lift housing 69.5 m, open plant well, cooling tower, pool terrace and roof lights.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Texas Geographic Information Office and Capital Area Council of Governments, StratMap orthoimagery flown by Surdex in January 2021. Checked the eight-sided plan, pale diagonal slab, four ridged roof lights, dark plant well with three large fans, lift housing with dishes, narrow pool, white shade sails and separation from neighbors by streets on all sides. Viewed only; not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Austin_Centre",
+      "terms": "reference-only",
+      "use": "Identity, 701 Brazos address, 1986 completion, 16 stories, two slabs joined by an atrium, red granite with lighter bands, north space frame and glass wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Omni_Austin_Hotel_Downtown",
+      "terms": "reference-only",
+      "use": "Hotel identity and 700 San Jacinto address, in use after a 2022 renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Omni_Austin_Hotel_Downtown_(54987491084).jpg",
+      "terms": "reference-only",
+      "use": "Northeast corner. Granite end wall, corner windows, 17 hotel window rows, balconies on the upper five and the glass wall over a street arcade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:OmniAustin-2010-08-c.JPG",
+      "terms": "reference-only",
+      "use": "Northwest corner. Fourteen glass rows, pale space frame behind the skin and granite bands that step back from the corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:OmniAustin-2010-08-a.JPG",
+      "terms": "reference-only",
+      "use": "Southwest entrance. Granite portal, stair and open bays with round columns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:OmniAustin-Apr2008.JPG",
+      "terms": "reference-only",
+      "use": "South and east faces. Eight column bays, glass southeast corner, dark notch at the end of the office bands and rooftop pool screen."
+    }
+  ]
+}

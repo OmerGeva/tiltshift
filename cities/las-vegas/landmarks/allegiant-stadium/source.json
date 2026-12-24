@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "las-vegas/allegiant-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Allegiant Stadium, open and in use in 2026 as an indoor football venue. MEASURED from USGS lidar NV_ClarkCo_2_B22, pack bounds x and y -1024 to 1024 m: the only structure above 36 m in local x -155 to 98, y -174 to 115 m; centre -28.5, -29.5 m; oval eave 253 by 300 m with its long axis 26.06 degrees clockwise of north; roof 62.3 m at the centre, 54.6 m at the long sides and 47.0 m at the ends, above a 664.7 m local ground elevation. The raised membrane is about 172 by 210 m with ribs every 4.6 m and cross seams near 39 m either side of centre. The outdoor grass tray lies about 6 m below centre grade, the south plaza 4.7 m above it, and the north entry canopy follows an 81 to 91 m radius arc. The pack's height layer subtracts an interpolated grade that varies under the building, so roof heights use absolute returns. ESTIMATED: the lean and foot of the walls (roof returns hide them), all facade curves, window and panel divisions, light bands, tray edges and field markings, canopy posts, interior levels, seat tiers and colors. The indoor field is shown at 5.4 m, above the map terrain, although the real floor is lower. The tray surface is draped on the smoothed map ground, so its edges rise with the banks. The west and southwest facades had no clear reference view and repeat the pattern of the visible sides. The memorial torch is omitted as protected artwork. Roof lettering, sponsor signs and screen pictures are omitted. Nothing is masked because the pack has no buildings here. The close model runs to about 20 kB, over the 17 kB target, to carry the membrane ribs, sweeping light lines and visible interior behind the north glass.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NV_ClarkCo_2_B22 · tiles/las-vegas/survey.npz (sha256 50f5e821…) and EPT nodes through d12 within 175 m of local x -28.5, y -29.5 m",
+      "use": "Siting, axis, oval extent, roof heights, membrane outline and ribs, tray level and canopy positions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NV_ClarkCo_2_B22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-115.1862,36.0883,-115.1808,36.0932&bboxSR=4326&imageSR=3857&size=1200,1350&format=png&f=image",
+      "use": "Overhead photograph from USGS The National Map (NAIP Plus), capture date not given by the service and later than the 2020 opening. Checked the pale ribbed membrane inside a dark ring, lengthwise ribs, two cross seams, curved north gate canopy, two southern canopies and the grass field parked outside to the southwest. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Allegiant_Stadium",
+      "use": "Identity, address at 3333 Al Davis Way, 2026 use, translucent roof, movable north windows, freeway-side screen and roll-out grass field."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(51426794436).jpg",
+      "use": "North window wall by day: tall dark panes, heavy posts, black cladding and continuous white light bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(52259481401).jpg",
+      "use": "North side at night: visible interior, fine glazing grid, lit entry canopy and light bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_view_from_Interstate_15_(2024-02-04).jpg",
+      "use": "East side: tapered screen, sweeping window outline and pale ribbed panel toward the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium.jpg",
+      "use": "Southeast side: solid dark corner between the curving windows and the outward-leaning profile."
+    }
+  ]
+}

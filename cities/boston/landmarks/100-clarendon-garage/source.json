@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/100-clarendon-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 100 Clarendon Street Garage, also known as the Hancock Garage and as 165 Dartmouth Street. The survey ID covers three separate structures under the name 145 Dartmouth St. Only the garage is modeled. Back Bay Station and 131 Dartmouth Street keep their generated geometry. Measured from the 2011 survey: outline, 31.0 m roof deck, 32.9 m rim, central ramp slope, both circular ramps and five of six stair heads. Heights use the survey's site-wide base, as the generated buildings here do. Estimated: the 3.1 m storey height (from the fall of one turn of the surveyed ramps), band and opening depths, column spacing, ground floor setbacks and glazing, the outer walls of the circular ramps below the roof, and one small stair head. Lights, parked cars and roof lamps are illustrative. Signs and lettering are omitted. The garage is shown whole, as in spring 2025 imagery, although a tower is approved for its west third.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-Q6TUK-T7ZG3-2SJKK, garage roof faces only (generated tile commands -2_-2/83, 84, 85, 88, 89, 95, 96)",
+      "use": "Garage outline, parapet, roof deck, ramp slopes, circular ramp rings and stair head heights.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 2025-03-18 and 2025-04-23, viewed at zoom 20. Checked that the whole garage was standing, the two open-centered circular ramps on the north side, the central ramp around a narrow light well, stair heads, rows of parked cars, and the gap between the garage and the station. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.boston.gov/sites/default/files/file/2020/06/100%20Clarendon%20Application%20Combined.pdf",
+      "terms": "reference-only",
+      "use": "2020 parking permit filing. Eight levels, address, uses at street level, entrances at Clarendon Street and Trinity Place, and columns set around the circular ramps. No plan geometry used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MA_28_Clarendon_Street_sb_at_Stanhope_Street,_Boston,_April_2025.jpg",
+      "terms": "reference-only",
+      "use": "Clarendon Street front: long stained concrete bands, dark slots that step at the columns, overhang, office windows and the car entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_Bay_station_from_Dartmouth_Street,_September_2025.jpg",
+      "terms": "reference-only",
+      "use": "Dartmouth Street end: pale concrete bands and narrow openings beside the station."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MBTA_route_39_bus_at_Back_Bay_November_2026.jpg",
+      "terms": "reference-only",
+      "use": "South side at night: mostly dark decks with a few small lights. Shows the garage still standing in November 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonplans.org/projects/development-projects/back-bay-south-end-gateway-project",
+      "terms": "reference-only",
+      "use": "Garage location at 165 Dartmouth Street over the Massachusetts Turnpike and its approved partial redevelopment."
+    }
+  ]
+}

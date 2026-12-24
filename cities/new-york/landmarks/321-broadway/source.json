@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "new-york/321-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 321-323 Broadway based on City of New York and USGS data. The footprint is the city survey outline with collinear points removed. Classified USGS returns give the 23.4 m deck, 24.5 m parapet, 26.7 m penthouse and 31.2 m bulkhead above the Broadway curb. The model adds 0.6 m to share the city survey datum of its generated neighbors, giving 24.0, 25.1, 27.3 and 31.8 m. The 27.6 m survey tier is the penthouse. The city roof field leaves out the bulkhead. Floor levels, window sizes, storefront divisions, colors, the penthouse glazing and room occupancy are estimates. No clear photo of the rear elevation was found, so its brick color and window grid are illustrative. Rooftop units follow the survey. A November 2026 city permit covers direct replacement of five of them. The awning is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1001662, DOITT 374072",
+      "use": "Placement, street alignment, outline, 1915 construction date, constructed status and 91 ft roof field check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001527501",
+      "use": "Match 321 Broadway, six assessed floors and 1915 year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 374072, roof faces via new-york/3/-3_-5/2",
+      "use": "Penthouse outline and the 24.0 and 27.6 m roof tiers, which set the shared height datum.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1001662, three polygons",
+      "use": "Position and plan size of three rooftop cooling units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to depth 9 within 34 m of -74.0051124, 40.7160531",
+      "use": "Relative heights of deck, parapet, penthouse, bulkhead and equipment, plus bulkhead and equipment positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo, New York State ITS Geospatial Services, 2024 service, inspected beside the 2022 and Latest services. Checked a pale setback penthouse over the north half, lower strips along Broadway and the rear, a square bulkhead near the center, long roof ducts, and two equipment courts beside an open southern bay. The taller white box at the north edge belongs to 325 Broadway. Observations only, no measurements."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_Oct_2025_45.jpg",
+      "use": "October 2025 street view. Current pale and charcoal panel front, offset squares in the floor bands, narrow and wide windows, taller second floor and purple awning."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:319_Broadway_(51520731852).jpg",
+      "use": "September 2021 street view. Same panel front, top moulding and plain south wall above 319 Broadway."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/the-history-of-tribeca-buildings/the-history-of-325-333-broadway/",
+      "use": "2016 street view of the full front before recladding. Six bays per floor, narrow at both ends, and roofline relative to both neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "use": "Buildings Department filings for BIN 1001662. Address, six storeys and rooftop unit replacement, with no demolition filing for the building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/xubg-57si",
+      "use": "Facade inspection record 613149. Exterior walls of brick and synthetic stucco."
+    }
+  ]
+}

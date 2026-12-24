@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "new-york/manhattan-family-court",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Manhattan (New York County) Family Court, 60 Lafayette Street, tax address 109 Leonard Street. City footprint and 2017 lidar set the outline, diagonal terrace, 47.2 m roof deck, 52.7 m penthouse, wells and equipment above the 20 ft surveyed grade. Lidar was shifted about 0.7 m to register with the city footprint. Facade levels, window spans, carved corner, entrance depth, canopy and flagpoles are estimates by eye from photos. The Leonard Street, Franklin Street and rear window patterns were not visible in the photos found and are estimated from the Lafayette Street front. Occupied rooms and colors are illustrative. Sign lettering and the wall medallion are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://home4.nyc.gov/site/dcas/business/dcasmanagedbuildings/manhattan-family-courthouse.page",
+      "use": "Current name, address, 1975 completion, original architect, and an elevated view of the terrace, roof and Lafayette Street front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mitchellgiurgola.com/portfolio/projects/new-york-family-court/",
+      "use": "Facade replaced with light granite and glass. Window rows, two-storey opening, carved corner, square windows, screen, flagpoles and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_County_Family_Court_(48129042933).jpg",
+      "use": "Later street view confirming the current facade, gallery openings and three flagpoles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_County_Family_Court_-_Entrance_(48129056138).jpg",
+      "use": "Entrance piers, canopy, recessed lobby glass and frosted ribbon windows with small sashes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_Family_Court_jeh.JPG",
+      "use": "Overall proportions and the pale metal upper volume."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC orthophoto, 2024, zoom 20 around 40.71666, -74.00274. Building standing, diagonal terrace, angled penthouse, two recessed roof wells, rooftop units, twin-fan equipment on the deck and separation from neighbors by streets on all sides. The 2022 edition matches."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 372751, BIN 1001842",
+      "use": "Outline, placement, orientation, 20 ft grade and 174.17 ft roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001710031, 109 Leonard Street",
+      "use": "Lot identity, city ownership and 12 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_982200.copc.laz, returns within 65 m of E 584229.87 N 4507782.33 (EPSG:6347)",
+      "use": "Terrace, deck, penthouse, wells, parapets and rooftop equipment elevations and plan positions.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1001842, globalid 2efb303c-e9ba-4b51-991a-53ab2cd5e403 and ece1a5e2-565b-4767-a6cb-b6f511e66aeb",
+      "use": "Positions of the two cooling towers on the lower roof deck.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 372751, New York tile 3/-2_-5 building 10",
+      "use": "Identity of the generated building replaced by this model.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/512-rio-grande",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One-story 1961 commercial building beside Fifth and West, modeled as surveyed in 2017 and 2023. Measured: the municipal outline (24.8 by 15.0 m), the 2017 lidar parapet 6.55 m above the Rio Grande sidewalk, the low east-west roof crown, the 1.95 m street canopy and the single tall roof vent. In this block the municipal outlines sit about 1.3 m north of the lidar walls, for this building and its northern neighbor alike. The municipal position is kept so the building lines up with the surrounding map, and lidar supplies heights and relative positions. No permitted street-level photograph of the facade was found. The wall finish and color, storefront bays, entry, side and rear openings, service doors, downpipes, meter boxes and all night lighting are therefore estimates in a plain commercial style. The mast position is approximate. Tenant names and signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 718526 (3/-2_0/12)",
+      "use": "Outline, axes, position, replacement mask and maximum height of 22.98 US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 316480 · 512 RIO GRANDE ST",
+      "use": "Address match. The point falls inside the outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 and 3097433c1 · local centre -97.7498984, 30.2696485",
+      "use": "Parapet, roof crown and falls, canopy height, depth and slope, rooftop vent, mast height and grade on each side.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Texas Geographic Information Office and partners, flown by Surdex in January 2021. Viewed for facts only: clear white membrane roof without large equipment, one small vent near the middle, a thin mast by the south parapet, pale parapet rim, gray metal canopy along the full Rio Grande front, open lane on the south and a narrow court on the north. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS National Map overhead view, capture date not reported by the service. Shows the building standing beside the completed Fifth and West tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/d/3syk-w9eu",
+      "terms": "reference-only",
+      "use": "City permits for 512 Rio Grande St: one floor, retail until a 2006 change to offices, interior office remodel in 2009. No demolition or new construction permit was found."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/homedetails/512-Rio-Grande-St-Austin-TX-78701/1FEQ4S_pid/",
+      "terms": "reference-only",
+      "use": "Year built 1961, one story and about 4,000 square feet."
+    }
+  ]
+}

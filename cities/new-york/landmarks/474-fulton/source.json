@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/474-fulton",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the four-storey retail building at 474-482 Fulton Street and Elm Place (BIN 3388462, BBL 3001587501). Measured from city data: plan, three roof tiers, notches, about 17.1 m rear roof edge, 15.5-16.2 m Fulton parapet, 14.4 m front deck, 6.4 m Elm Place screen, and party-wall curbs. Heights are above mid-block sidewalk, taken from May 2017 lidar and checked against the footprint and CityGML records. Rear equipment, up to 20.2 m, also follows the 2017 returns. Estimated by eye: seven groups of four windows, sill and cornice levels, storefront divisions, colors and the two ranks of condensers present in 2024 but absent from the 2017 lidar. No usable photo of the Elm Place elevation was found, so its windows and shopfronts continue the Fulton pattern as an estimate. Night rooms are illustrative. Tenant names and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3388462, DOITT 987229",
+      "use": "Site, plan outline, 1920 construction year and 16.73 m recorded roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 987229",
+      "use": "Outlines and relative heights of the three roof tiers, including the rear notches.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001587501",
+      "use": "Address, four floors, frontage and local origin.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "EPT 9306 returns within 38 m of the site, May 2017",
+      "use": "Roof, parapet, low wing, curb and older rooftop equipment heights above the sidewalk.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 overhead orthophoto, level 20 around the site. Checked the shaded rear tier, narrow Elm Place wing with cross beams, tan and pale roof sections divided by curbs, two ranks of condensers with a pipe rack, rear air handlers and the gap to 25 Elm Place. Not traced or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Brooklyn_December_2021_013.jpg",
+      "terms": "reference-only",
+      "use": "December 2021 view. Checked gray facade, groups of four windows, pale panels, cornice lines, and white and black storefront bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://forgotten-ny.com/2022/04/fulton-mall-2022/",
+      "terms": "reference-only",
+      "use": "2022 street view. Checked the blank east wall, two visible upper window rows, tall white shopfront and relation to the low shop beside it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:11HoytApr6.jpg",
+      "terms": "reference-only",
+      "use": "Checked the continuation of grouped windows and plain parapet toward Elm Place."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB filings for BIN 3388462. Confirmed the standing building, retail use and recent storefront work."
+    }
+  ]
+}

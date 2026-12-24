@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/217-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "217 Second Street, also recorded as the McMillan or Crane Company Building (1912), at Tehama Street. Original simplified model. Measured from DataSF and USGS: outline about 18 by 26.4 m, parapet 17.45 m, roof about 16.15 m, rear stair house 18.95 m, cornice projection and return, belt course, fire escape landings and the positions of rooftop units, relative to about 9.75 m ground elevation. The sloping roof is flattened. Estimated by eye: window sizes and spacing, pier depth, ornament, Tehama openings, the darker roof surface around the front units. The alley facade, current shopfront layout, colors and lighting are illustrative. No sign lettering.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archives.sfplanning.org/CDG/docs/transit_center/Survey_A_and_B_forms.pdf",
+      "use": "Survey form for 217 2nd Street. Identity, 1912 date, four stories, four front bays, brick, triple sash windows, dentils, modillions, fire escape and Tehama openings. Photo dated 2007-09-24."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=3736095&closed_roll_year=2025",
+      "use": "Current assessor listing at 217 2nd Street. Four stories, built 1912, office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3736&lot=095",
+      "use": "Permit history. Demolition application cancelled in 2006, later completed interior work, ten heat pumps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS and USDA NAIP, image m_3712213_se_10_060_20220518, captured 2022-05-18, 0.6 m. Checked the pale flat roof, unit row, darker surface at the front left, rear corner stair house, alley and the adjoining lower roof."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0007223, mblr SF3736095, filtered row 7222. Pack san-francisco/3/3_2/18",
+      "use": "Location, orientation, outline, survey height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 24 m either side of -122.3976173, 37.7865982",
+      "use": "Parapet, roof, stair house, equipment, cornice projection, belt course and fire escape levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

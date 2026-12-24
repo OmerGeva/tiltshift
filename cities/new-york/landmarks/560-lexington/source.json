@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/560-lexington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of 560 Lexington Avenue. Measured from NYC Open Data: outline, 29.22 degree block bearing, rear terrace at 27.6 m, main deck at 89.1 m, crown well at 94.8 m, crown rim and lift core at 100.8 m, and the cooling tower position and plan. The footprint table gives a lower roof of 316.51 ft (96.5 m), so the roof model sets the maximum. The two city outlines differ by under 1 m and the footprint sets the walls. Estimated by eye from photographs: 10 m arcade, 3.6 m storeys and 21 window rows, bay widths, window size, pier depth, parapets, crown batter, roof steelwork, dish position, tower height, terrace planting, flagpoles, storefront line, interior columns and subway enclosure. North party wall is modeled without windows because no clear view of it was found. The arcade brick relief by Aleksandra Kasuba is protected art and is omitted in favor of plain brick panels. All lettering and logos are omitted. Night occupancy is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036451, DOITT 440614",
+      "use": "Outline, orientation, placement, party walls and replacement mask. Records 1980 construction and a 316.51 ft roof.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013050013",
+      "use": "Address 560 LEXINGTON AVENUE, 22 floors, office class, built 1980 and altered 2014.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 440614 via new-york/3/3_3/1",
+      "use": "Roof outlines and elevations of the rear terrace, main deck, stair housing, crown well, crown rim and lift core.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1036451, source_id 1212001057",
+      "use": "Position and plan size of the cooling tower in the crown.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-trees",
+      "record": "Forestry points near BIN 1036451",
+      "use": "Confirm that survey street trees along East 50th Street should stay.",
+      "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI orthophoto, inspected overhead. Open crown with sloped brick faces, steel framing, one row of four fans toward the east, a round dish toward the west, solid lift core roof at the northwest, wide deck on the south and east, and the General Electric Building abutting to the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.newyorkitecture.com/560-lexington-avenue/",
+      "use": "Eggers Partnership, completed 1981, 22 floors, red-brown brick. Photos show two windows per structural bay, broad piers, middle piers ending above the arcade, corner arcade and two flagpoles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.rudin.com/commercial-properties/560-lexington-avenue",
+      "use": "Current identity and owner. 2024 photo from Park Avenue shows eight west bays, blank brick beside them, sloped crown and planted rear terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.contemporist.com/?p=129042",
+      "use": "2015 SOM arcade renovation: pale stone, linear ceiling lights, square interior columns, curved clear subway enclosure and four Lexington Avenue bays with eight windows per floor."
+    }
+  ]
+}

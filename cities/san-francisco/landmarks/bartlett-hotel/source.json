@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/bartlett-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Bartlett Hotel, formerly the Spaulding Hotel, 238-242 O'Farrell Street. Original simplified reconstruction. Measured from the DataSF outline and USGS lidar: plan with two light wells, street wall, roof deck 24.7 m, parapet 25.9 m, two-part bulkhead 27.5 and 28.1 m, round tank 28.7 m, stack 29.5 m (highest modeled point), belt cornice near 21.5 m, marquee 4.0 to 4.5 m high reaching about 3.5 m from the wall, and blade sign top near 7.65 m, all above the street in front. The front wall is set 0.5 m forward of the footprint to match the lidar edge. One thin 30.7 m return at the rear is left out as unidentified. Estimated: 3.3 m floor spacing, window sizes and bay spacing (judged by eye), storefront divisions, tank legs and bands, small roof curbs, rear and light-well windows, colors and lit rooms. The rear fire escape is omitted. Sign lettering is left blank. The overhead photo was compared by eye only and not traced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006242, MBLR SF0315010 (filtered row 6241, pack san-francisco/3/1_2/14)",
+      "use": "Outline, light wells, placement, frontage angle and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, returns within 48 m of -122.4087702, 37.7866145",
+      "use": "Roof deck, parapet, bulkhead, tank, stack, marquee, blade sign, belt cornice, fire escape and street elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40952,37.78602,-122.40802,37.78721&bboxSR=4326&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, provider USGS and USDA NAIP, capture date not exposed by the export service (mosaic credit dated March 12, 2025). Pale gray long roof, bulkhead and tank toward the southeast, narrow dark light wells on both sides, and adjoining roofs and hotel pool to the west. Visual comparison only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0315010 is active at 238-242 O'Farrell Street. Address check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 0315010: commercial hotel, built 1914, seven stories.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 238-242 O'Farrell Street through 2019: continuing hotel use, six or seven stories and a ground-floor restaurant.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_planning/0-0-0-28957",
+      "use": "Planning Code list names the Spaulding Hotel at 238 O'Farrell, block 315 lot 10, Category IV.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://uk.trip.com/hotels/san-francisco-hotel-detail-15967033/the-bartlett-hotel-and-guesthouse/photo.html",
+      "use": "Public exterior photos: current name, seven floors, four window bays, red brick with buff chains, arched sixth floor, central fire escape, marquee and storefront materials. Facts and proportions by eye only.",
+      "terms": "reference-only"
+    }
+  ]
+}

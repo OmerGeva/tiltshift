@@ -3,8 +3,8 @@
   "id": "new-york/riu-plaza-manhattan-times-square",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original hotel model from NYC OTI Building Footprints and DCP PLUTO, used under NYC Open Data terms. Rounded 36.6 by 31.1 m base aligned to the surveyed lot, 158.5 m roof. Tower widths, setbacks, floor spacing, side and rear glazing, crown, plant and street details estimated. Blank billboard and illustrative room occupancy.",
+  "checked": "2026-12-24",
+  "description": "Original hotel model from NYC OTI Building Footprints and DCP PLUTO, used under NYC Open Data terms. Measured inputs are the 36.6 by 31.1 m lot-filling base (rounded), its center and angle, the 158.5 m roof and 48 floors. Estimated by eye are the podium height, the full-width tower slab and its street and rear setbacks, 42 equal guest floors, the lower projecting bay, the southeast terraces, the east metal wall, the crown depth and all rooftop equipment. Rear glazing and concrete layout is the least certain, since no clear photo of that side was found. NYC orthophotos from 2024 and 2022 informed the roof layout. An earlier draft placed roof parts and checked setbacks with approximate pixel readings. Those positions were replaced by an assumed 20 ft setback from the surveyed lot lines and a room-width grid, though the arrangement still follows what the photos show. Billboard and crown sign recess are blank. Street doors, canopy and room occupancy are illustrative.",
   "sources": [
     {
       "kind": "data",
@@ -34,7 +34,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://cloud.ctbuh.org/global-news/2022-07/07.23_RIU-Plaza-Hotel_%28c%29LesterAli.jpg",
-      "use": "Stepped silhouette and metal side wall."
+      "use": "Full-width slab with a stepped notch at the southeast corner, metal wall on the front half of the east side, horizontal slab edges."
     },
     {
       "kind": "reference",
@@ -46,7 +46,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://newyorkyimby.com/wp-content/uploads/2021/12/image00030-4-e1640386498502.jpeg",
-      "use": "Podium frame and glazed restaurant."
+      "use": "Deep podium frame, dark restaurant glazing, mixed louvers and pale glass above, and the recessed west rooms."
     },
     {
       "kind": "reference",
@@ -76,13 +76,25 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://newyorkyimby.com/wp-content/uploads/2020/08/unnamed-1-777x1036.jpg",
-      "use": "Lower facade fins and upper step."
+      "use": "Lower projecting bay ending two rooms short of the east corner, alternating panes and pale spandrels, podium glazing."
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://newyorkyimby.com/wp-content/uploads/2021/04/image00097.jpeg",
-      "use": "Corner glazing and opaque top screen during construction."
+      "use": "West side of pale spandrels with one narrow window column and a concrete edge, framed recess in the crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Capture year 2024 by service title, exact date not stated. NYC OTI overhead check at tile 20/394067/308795. Showed the full-width roof, rear jog in the west third, open west well with three cooling units, two raised rooftop rooms, four small units by the east edge, two southeast terraces and the paved podium roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "Capture year 2022 by service title. NYC OTI overhead check that the same roof layout and terraces appear in a second year."
     }
   ]
 }

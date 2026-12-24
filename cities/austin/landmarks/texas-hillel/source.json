@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/texas-hillel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the 2006 student center at 2105 San Antonio Street. Measured inputs: the municipal outline and maximum height, and classified USGS returns for the roof planes, rooftop units, canopy, courtyard level and the outer edge and height of the timber screen. The laser points were moved about 0.6 m west and 1.2 m north to register with the municipal outline used by neighboring buildings. Heights are relative to the paved level near the entrance. Estimates: batten count and spacing, glazing bays, room lights, the extent of brick beside the entrance, limestone courses, steps, furniture, fence and the profile of the bay windows. North, alley and dining-court openings were not visible in the references and are illustrative. Lettering and inscriptions are omitted. Sidewalk trees stand at crowns in the 2017 survey, with one in front of the porch left out so the entrance stays visible. The porch and court paving are raised slightly to clear the 32 m terrain grid. The overhead check used public domain USDA NAIP imagery from June 2022 at 0.6 m through the USGS National Map. It was inspected by eye, with no tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 715097 (3/0_3/56)",
+      "use": "Site selection, outline, street axes, courtyard notch, east bays, low hall and MAX_HEIGHT of 39.20 US survey feet (11.95 m) above recorded base elevation.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 148750 · 2105 SAN ANTONIO ST",
+      "use": "Address match for the building. OBJECTID 445888 · 408 W 21ST ST is the point of a former house absorbed by the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7427421, 30.2842119",
+      "use": "Roof planes at 8.9–9.3 m and 6.1–6.3 m, equipment to 11.2 m, screen returns from 4.2 to 8.2 m standing 3 m beyond the south roof edge, courtyard level, dining canopy at 3.3 m and elm height.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP top-down image m_3009743_sw_14_060_20220608, captured 8 June 2022. White long roof with two darker equipment groups near its middle, lower white northeast hall with units along its north side, open northwest corner court, stepped east edge, a large tree in the southeast court and a narrow shed on the alley."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/84433/texas-hillel-the-topfer-center-for-jewish-life-alter-studio",
+      "terms": "reference-only",
+      "use": "Photographs by Paul Bardagjy, viewed only. Horizontal timber screen over glass on two streets, recessed corner porch, red brick volume on 21st Street, black steel entrance surround, timber doors and staggered pale stone courses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architectures.jidipi.com/j00032786/en/texas-hillel-the-topfer-center-for-jewish-life",
+      "terms": "reference-only",
+      "use": "Architect’s account of an ipe screen at the second story cantilevering 12 feet toward 21st Street, a private street courtyard, a rear court with cedar elm and dining deck, and three steel-clad bay windows over corner windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://stoneworld.com/articles/84615-lueders-limestone-adds-character-to-university-sanctuary",
+      "terms": "reference-only",
+      "use": "Red brick with Lueders limestone accents and an opening in February 2006."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.texashillel.org/history",
+      "terms": "reference-only",
+      "use": "Current use, 2105 San Antonio Street address and February 2006 dedication."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/d/3syk-w9eu",
+      "terms": "reference-only",
+      "use": "City permit 2004-019945 BP records a new two-floor religious and cultural building, finaled. No later demolition permit was listed for the address on 24 December 2026. The latest entry is a 2024 electrical repair."
+    }
+  ]
+}

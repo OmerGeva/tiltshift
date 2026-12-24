@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "penn/college-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of College Hall alone (1871-72, west wing restored by early 2025, standing and in use). Placed in the local penn frame at x 20, y -58, long axis turned 9 degrees clockwise from east. MEASURED from USGS lidar: wing outline 78.4 m by 32.8 m plus bays, centre block 26.4 m wide, eaves near 14.9 m, wing roof edges near 19.7 m, wing ridges 21.6 m, side-entrance ridges 26.5 m, centre roofs 26.0 and 27.4 m, chimney gable 24.7 m, turret returns to 28.8 m. Heights are above 17.8 m in the survey; true ground is 20.5 m on the north and 17.0 to 17.4 m on the south. The 2015 survey predates the west wing restoration, whose published scope is repair. Lidar edges are good to about 0.5 m; right angles and east-west symmetry are regularised. ESTIMATED by eye: window sizes, spacing and storey lines, dormer sizes, buttresses, trim depths, porch arches and steps, rooftop light sizes, turret tips (29.9 m) and the flagpole (38 m, survey return only to 31.1 m). Colours are interpretations. Tracery, carving, shields, statue, flag and lettering are left out. The pack's 32 m terrain runs up to 1.3 m below surveyed ground beside the north front, so more basement shows there. No generated building existed in the pack, so nothing is replaced. Overhead check: the City of Philadelphia 2025 orthophoto was compared with a straight-down view for roof layout only. Nothing was traced or measured from it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 and USGS_LPC_DE_DelawareValleyHD_5A_2015_LAS_2017; tiles/penn/survey.npz local bounds x -24..64, y -92..-30 m, and all EPT point returns in x -35..80, y -98..-22 m",
+      "use": "Position, 9 degree bearing, wall outline, eaves, ridges, bay, porch, chimney and turret heights, and ground levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, City of Philadelphia via PASDA, captured 2025 (publisher says April and May). Checked the red wing roofs, three-part centre roof with white rooftop lights, slate gabled side entrances, half-octagon north bays, south bays, two low east rooms and the finished west wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, City of Philadelphia via PASDA, 2024. Shows scaffolding on the west wing during restoration."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:North_facade_of_College_Hall,_Penn_Campus.jpg",
+      "terms": "reference-only",
+      "use": "North front: green stone, gabled porch, tall pointed windows, slate mansard, stone gables and paired red turrets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:College_Hall_U_Penn.JPG",
+      "terms": "reference-only",
+      "use": "North-west corner: storeys, bay rhythm, buttresses and dormers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.kmarchitects.com/project/college-hall-west-wing/",
+      "terms": "reference-only",
+      "use": "West pavilion, south courts, chimney gable and entrance types."
+    },
+    {
+      "kind": "reference",
+      "url": "https://aosarchitects.com/case-study/college-hall",
+      "terms": "reference-only",
+      "use": "Whole north elevation and restoration scope."
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.upenn.edu/maps/locations/college-hall",
+      "terms": "reference-only",
+      "use": "Identity, 1871 date, architect, materials, current use and completion of the west wing work in early 2025."
+    }
+  ]
+}

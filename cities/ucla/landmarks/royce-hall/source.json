@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "ucla/royce-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Royce Hall, the 1929 auditorium and classroom building at the head of Dickson Court, UCLA. Measured from USGS lidar: position, plan of every mass, roof planes, ridges, eaves, parapets, tower tops, roof turrets, skylight curbs and ground levels. Estimated by eye from reference photographs: window and arch counts, opening sizes and sill heights, string courses, pilasters, stone banding, chequerwork and colours. The seven-bay side elevations, all rear and northeast wing openings, the west arcade bay count (mirrored from the east) and the small west service volumes are the least certain. The northeast wing is treated as part of the hall because its roof joins the rear range without a gap; its attribution was not separately documented. The east half-round pavilion lies partly under trees; its outer edge was taken from the lower returns. The auditorium interior is not visible and is not modelled. The inscription over the porch, carved ornament and painted loggia decoration are omitted. The pack's smoothed terrain is 0.97 m below the surveyed ground at the anchor, so the model is raised by that amount to keep surveyed elevations; foundations extend below the displayed slope.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph inspected: USDA NAIP m_3411861_nw_11_060_20220511, captured 2022-05-11 (0.6 m), exported for -118.44316,34.07199 to -118.44121,34.07361. Confirms the pale flat auditorium roof between two narrower flat side roofs, tiled front and rear ranges, two square tiled front towers with the gabled porch between, pale mechanical units near the front edge, two rear roof hatches, square tiled pavilions beside the round rear turrets, the half-round west end, low rear centre roofs and the tiled northeast wing. No dimension was taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Royce_Hall_-_Front_View.jpg",
+      "terms": "reference-only",
+      "use": "2020 front view. Three belfry openings on the west tower and two on the east, two tiers of three porch arches, raking arched cornice, paired arches at the tower bases, brick with pale stone bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Royce_Hall_2.jpg",
+      "terms": "reference-only",
+      "use": "2019 view from the southeast. Four upper windows and four groups of three small arches on the east front wing, half-round east pavilion and end piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Royce_Hall_1.jpg",
+      "terms": "reference-only",
+      "use": "2019 view from the southeast. Broad single arch at the end of the arcade, tiled hipped tower roofs and open belfries."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Royce_hall_small_roof.jpg",
+      "terms": "reference-only",
+      "use": "2022 view over a side roof. Round grilles and brick piers with stone bands on the auditorium wall, pale pointed parapet caps, sloping curbs and skylights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Royce_tower.jpg",
+      "terms": "reference-only",
+      "use": "2022 view of a square rear pavilion. Chequered brick and stone, tall round-headed window, paired upper openings and tiled roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UCLA_Royce_side_HDR.JPG",
+      "terms": "reference-only",
+      "use": "2011 west side view. Half-round west pavilion, colonnaded round rear turret and lower ground to the west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Royce_Hall_at_night.jpg",
+      "terms": "reference-only",
+      "use": "Night view. Hanging lanterns in the porch arches and lit upper loggia windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Royce_Hall",
+      "terms": "reference-only",
+      "use": "Identity, completion in 1929, architects Allison & Allison, brick and tile materials, 1998 seismic renovation and continuing use as a performing arts venue."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 · tiles/ucla/survey.npz rows 590-640, cols 620-670 (local x 216-316, y 156-258 m) and EPT returns in local x 212-322, y 156-272 m, NAVD88 less 136 m",
+      "use": "Tower bodies x 244.9-254.0 and 268.9-277.9, y 163.7-172.6, eaves 32.9, peaks 34.6. Porch gable y 163.9, sides 19.7, peak 22.3. Auditorium x 245.0-277.4, y 172-227.3, roof 20.5, parapet 21.2, caps 21.9 at 5.6 m spacing. Side roofs x 233.0-289.8 at 13.35, parapets 14.5. Front wings x 222.8-299.8, y 170.5-182.5, eaves 16.5, ridge 19.0. Arcade roofs 5.65, parapet 6.6. Rear ranges y 227.3-238.2, ridge 15.9. Round turrets near (247.2, 224.9) and (275.2, 224.9), top 30.0. Square pavilions top 18.75. End pavilions radius about 4.3. Northeast wing x 296-307, y 226-255, ridge 12.2. Plaza ground -0.3, northwest yard -8.8.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
