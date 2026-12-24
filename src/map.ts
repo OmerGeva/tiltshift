@@ -4,7 +4,7 @@
 import {Map as HostMap,LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
-import {coverRoot,coverCredit} from './cover';
+import {coverRoot,coverCredit,dataCredit} from './cover';
 import {bindRotation} from './camera/rotate';
 import {bindCamera} from './camera/host';
 import {profile} from './camera/perspective';
@@ -80,10 +80,10 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
   };
   const cover=coverRoot(landCover);
-  if(cover&&settings.attributionControl!==false){
+  if(settings.attributionControl!==false){
     const custom=settings.attributionControl?.customAttribution??'<a href="https://maplibre.org/" target="_blank">MapLibre</a>';
     settings.attributionControl={...settings.attributionControl,
-      customAttribution:[...(typeof custom==='string'?[custom]:custom),coverCredit(cover)]};
+      customAttribution:[...(typeof custom==='string'?[custom]:custom),dataCredit,...(cover?[coverCredit(cover)]:[])]};
   }
   const plain=!style&&!host.canvasContextAttributes;
   const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;

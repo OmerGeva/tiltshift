@@ -32,10 +32,10 @@ The [interactive reference](http://localhost:4827/home/sdk/) has searchable topi
 
 ## Install the package
 
-Install the SDK and the MapLibre version used by the examples.
+Install the SDK. npm 7 and later also installs MapLibre GL JS, or keeps the compatible version your app already has.
 
 ```sh
-npm install @tiltshift-maps/sdk maplibre-gl@6.23.0
+npm install @tiltshift-maps/sdk
 ```
 
 To try a change to the SDK itself, run `npm pack` in a prepared checkout and install the tarball it writes instead.
@@ -82,7 +82,7 @@ If another bundler leaves MapLibre’s worker URL relative to an emitted chunk, 
 
 ### Test the install without a bundler
 
-In a new app directory, install the SDK and MapLibre as shown above. The city data loads online.
+In a new app directory, install the SDK as shown above. The city data loads online.
 
 Save this as `index.html` in that directory.
 
@@ -149,15 +149,19 @@ To host a copy, [build the web assets](../sources.md#us-land-cover) and serve th
 When your map already owns its style, add a `TiltshiftLayer` directly. Use that instance for all calls in this guide.
 
 ```js
+import { AttributionControl } from 'maplibre-gl'
 import { TiltshiftLayer } from '@tiltshift-maps/sdk'
 
 if (!map.isStyleLoaded()) await map.once('idle')
 const city = new TiltshiftLayer({ tiles: '/tiles/' })
 map.addLayer(city)
+map.addControl(new AttributionControl({ customAttribution: city.dataAttribution }))
 await city.ready
 city.show('flatiron', { duration: 0 })
 const stop = city.inspectBuildings()
 ```
+
+The control shows the credit that the city data requires. Create the map with `attributionControl: false` so that it has just this one.
 
 To keep your own labels above the city, pass their first layer ID as the second argument to `addLayer`. For an app that replaces the entire style, add the city again and recreate your handles after the new style loads. To remove only the city, call `map.removeLayer(city.id)`.
 
@@ -351,7 +355,7 @@ For a normal MapLibre pin, `const detach = city.anchor(marker, {altitude: 95})` 
 
 Use a server that exposes the full `tiles/` folder, including `catalog.json`, the city directories and their binary files. The same files are available at the hosted root that the package's `tiles.json` names, `url` + `p/` + `id` + `/`. A release never changes, so that address keeps working after an update.
 
-Pass the URL as `tiles`. For your own host, permit cross-origin reads if the origin differs from the app. Keep [data credits and licenses](../../NOTICE.md) with your distribution. Detailed coverage currently includes New York, Boston and San Francisco. By default the world basemap also requests external data. `world: false` uses the included overview and city packs.
+Pass the URL as `tiles`. For your own host, permit cross-origin reads if the origin differs from the app. Keep [data credits and licenses](../../NOTICE.md) with your distribution. `createMap` adds a link to them. If you pass `attributionControl: false`, show `map.tiltshift.dataAttribution` yourself. Detailed coverage currently includes New York, Boston and San Francisco. By default the world basemap also requests external data. `world: false` uses the included overview and city packs.
 
 The decoder uses a blob worker by default. If required by your content security policy, copy `dist/worker.js` to your origin and pass its path as `workerURL`. MapLibre has a separate worker. Serve `dist/mesh.bin` beside the emitted SDK module for optional WebAssembly acceleration. A strict policy may require `'wasm-unsafe-eval'` for that decoder. The TypeScript fallback runs without it.
 

@@ -17,7 +17,7 @@ const programs=Object.keys(examples)
 try{
   const pack=execFileSync('npm',['pack','--ignore-scripts','--silent','--pack-destination',dir],{encoding:'utf8'}).trim()
   await writeFile(dir+'/package.json','{"private":true,"type":"module"}')
-  execFileSync('npm',['install','--offline','--ignore-scripts','--no-package-lock','--no-fund','--no-audit','./'+pack],{cwd:dir})
+  execFileSync('npm',['install','--offline','--legacy-peer-deps','--ignore-scripts','--no-package-lock','--no-fund','--no-audit','./'+pack],{cwd:dir})
   await symlink(resolve('node_modules/maplibre-gl'),dir+'/node_modules/maplibre-gl','junction')
   await cp('tests/host/consumer.ts',dir+'/types.ts')
   execFileSync(process.execPath,[resolve('node_modules/typescript/bin/tsc'),'--ignoreConfig','--target','es2022',
@@ -30,11 +30,11 @@ try{
   const {release:{tiles}}=await import('../../dist/home/sdk/release.js')
 
   // Add Tiltshift to a map that already owns its style, using the guide.
-  const attached=guide.split('```js\n').find(block=>block.startsWith('import { TiltshiftLayer }')).split('```')[0]
+  const attached=guide.split('```js\n').find(block=>block.includes('new TiltshiftLayer(')).split('```')[0]
   const existing=[
     "import { Map } from 'maplibre-gl'",
     "import 'maplibre-gl/dist/maplibre-gl.css'",
-    "const map = new Map({ container: 'map', style: {version: 8, sources: {}, layers: []} })",
+    "const map = new Map({ container: 'map', attributionControl: false, style: {version: 8, sources: {}, layers: []} })",
     attached,
     'window.city=city'
   ].join('\n')
@@ -67,6 +67,7 @@ try{
     })
     await page.goto(root+'/')
     await page.getByRole('group',{name:'Flatiron Building'}).waitFor()
+    assert.equal(await page.locator('.maplibregl-ctrl-attrib a',{hasText:'Map data credits'}).count(),1)
     assert.deepEqual(errors,[])
     for(const id of ids){
       await page.goto(root+'/app/'+id+'.html')
@@ -77,6 +78,7 @@ try{
         return result
       })
       assert.ok(stats.activeTiles>0&&!stats.errors,id)
+      assert.equal(await page.locator('.maplibregl-ctrl-attrib a',{hasText:'Map data credits'}).count(),1,id)
       if(id==='existing'){
         await page.evaluate(()=>{city.popover('flatiron')})
         await page.getByRole('group',{name:'Flatiron Building'}).waitFor()

@@ -1,7 +1,7 @@
 import {Ripples} from './gl/ripples';
 import {Ambient} from './camera/ambient';
 import {compactView,sceneScale} from './quality';
-import {cityCover,coverCredit,coverRoot} from './cover';
+import {cityCover,coverCredit,coverRoot,dataCredit} from './cover';
 import {Anchors,type AnchorOptions} from './anchors';
 import {Surface,webgpu} from './gl/surface';
 import {GroundOverlays,range,type PolylineOptions,type Polyline,type AreaOptions,type Area,type Path,type Boundary} from './overlays/ground';
@@ -154,6 +154,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   get catalog(){return this.directory;}
   get city(){return this.stream?.city.id;}
+  /** Show this HTML credit if you manage your own attribution control or map. */
+  readonly dataAttribution=dataCredit;
   /** Include this HTML credit if you manage your own attribution control. */
   get landCoverAttribution(){return this.landRoot&&coverCredit(this.landRoot);}
   /** The graphics API of the host map, once the layer is on it. */
