@@ -1,0 +1,50 @@
+import type {Map as Host} from 'maplibre-gl';
+import {local,type Region} from './catalog';
+
+const source='bk-us-terrain';
+const credit='Terrain <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen · USGS and contributors</a>';
+
+// Select by camera, allowing adjacent tiles across national borders.
+export function usTerrain(lng:number,lat:number,zoom:number,regions:Region[]){
+  if(zoom<9)return false;
+  const x=((lng+180)%360+360)%360-180;
+  const mainland=x>=-125&&x<=-66.8&&lat>=24.3&&lat<=49.4;
+  const alaska=(x<=-129.9||x>=172)&&lat>=51&&lat<=71.6;
+  const hawaii=x>=-161&&x<=-154.7&&lat>=18.8&&lat<=22.4;
+  if(!mainland&&!alaska&&!hawaii)return false;
+  // Survey packs have a local vertical frame. Standalone lots use sea level.
+  return !regions.some(r=>{
+    if(r.replace)return false;
+    const [a,b,c,d]=r.bounds,[u,v]=local(r,[x,lat]);
+    return u>=a&&u<=c&&v>=b&&v<=d;
+  });
+}
+
+export function bindTerrain(map:Host,regions:Region[]){
+  const clamp=map.getCenterClampedToGround();
+  function sync(){
+    const terrain=map.getTerrain();
+    if(terrain&&terrain.source!==source)return;
+    const {lng,lat}=map.getCenter();
+    const active=usTerrain(lng,lat,map.getZoom(),regions);
+    if(active===!!terrain)return;
+    if(active){
+      if(!map.getSource(source))map.addSource(source,{
+        type:'raster-dem',encoding:'terrarium',tileSize:256,maxzoom:15,
+        tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+        attribution:credit
+      });
+      map.setCenterClampedToGround(true);
+      map.setTerrain({source,exaggeration:1});
+    }else{
+      map.setTerrain(null);
+      map.setCenterClampedToGround(clamp);
+      map.removeSource(source);
+    }
+    map.triggerRepaint();
+  }
+  sync();
+  map.on('moveend',sync);
+  map.on('style.load',sync);
+  map.once('remove',()=>{map.off('moveend',sync);map.off('style.load',sync);});
+}

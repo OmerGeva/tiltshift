@@ -1,6 +1,6 @@
 # WebGPU
 
-On a desktop browser the map uses WebGPU by itself, if the page loads a MapLibre build that supports it. Everything else uses WebGL 2. The WebGPU renderer draws the city and the host map on one GPU device.
+On desktop browsers the SDK defaults to WebGPU when the page loads a compatible MapLibre build. Everything else uses WebGL 2. The WebGPU renderer draws the city and the host map on one GPU device.
 
 ```js
 const map = await createMap({container: 'map'}) // renderer: 'auto'
@@ -15,9 +15,21 @@ map.tiltshift.backend // 'webgpu' or 'webgl2'
 * Safari is 27.3 or later. In 27.2 the map could go blank and slow after zooming out and in. Safari 27.3 [fixes a GPU hang](https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes) with repeated indirect draws, which the trees use and which is the likely cause. Apps with their own web view also stay on WebGL 2.
 * The map has no `style` or `canvasContextAttributes` of its own, which may rely on WebGL.
 
+## US terrain
+
+The explorer selects WebGL 2 for the entire session so users can pan into mountainous areas. An explicit `?renderer=webgpu` skips world terrain. SDK callers can opt in with `createMap({container: 'map', worldTerrain: 'us'})`. This requires the stock world style and takes priority over the renderer preference. A custom style still manages its own terrain and should specify WebGL 2 when using it.
+
+At zoom 9 and closer, the camera follows [Mapzen elevation](sources.md#us-world-terrain) at natural scale. The map checks regional bounds after movement ends. These include neighboring areas across borders. City pack rectangles retain their local relief. Standalone models remain rigid and use elevation at their anchor, so the entire footprint need not meet a steep slope. The existing `terrain` option controls local city relief independently.
+
+## WebGPU parity work
+
+The fork gates terrain in `WebGPUContext.supportsTerrain()`. Its draw program accepts terrain data but does not bind it. Reuse MapLibre's DEM tile selection and camera logic. Implement offscreen layer rendering into tile textures and a displaced grid with edge skirts first. Then bind elevation for extrusions and symbols, implement depth and coordinate passes for occlusion and picking, and validate the custom layer against the same surface. Compare with WebGL 2 at the tram and house, including late tiles, zoom changes, picking and removal. The current WebGL 2 regression is `tests/host/lot-terrain.mjs`.
+
+## Using WebGPU
+
 Custom layers from other libraries draw with WebGL and get no context on WebGPU. Pass `renderer: 'webgl2'` if you add one.
 
-It needs the MapLibre build in [vendor/maplibre-webgpu](../vendor/maplibre-webgpu/README.md), since upstream has no WebGPU backend yet. Point the import map or bundler at `dist/maplibre-webgpu/maplibre-gl.mjs`. With the npm package, without a suitable GPU, when the shaders fail to load or compile and after a lost device the map uses WebGL 2.
+WebGPU needs the MapLibre build in [vendor/maplibre-webgpu](../vendor/maplibre-webgpu/README.md), since upstream has no WebGPU backend yet. Point the import map or bundler at `dist/maplibre-webgpu/maplibre-gl.mjs`. With the npm package, without a suitable GPU, when the shaders fail to load or compile and after a lost device the map uses WebGL 2.
 
 A bundler needs an alias and the worker of the same build. With Vite:
 
@@ -46,6 +58,6 @@ The pages of this site choose the MapLibre build in `site/ui/host.js` before any
 
 ## Limits
 
-The MapLibre build skips these with a console warning: terrain, hillshade, color relief, heatmaps, patterns, dashed gradients, layer opacity groups and blend modes, and debug views. It also skips a layer that needs more vertex buffers than the device allows, usually 8. Most data-driven paint properties take one each, so a dashed line can have about five. Tiltshift's own styles stay clear of all this. `getStats().triangles` leaves out instanced objects on WebGPU, because only the GPU knows their number.
+The MapLibre build skips these with a console warning: terrain, hillshade, color relief, heatmaps, patterns, dashed gradients, layer opacity groups and blend modes, and debug views. It also skips a layer that needs more vertex buffers than the device allows, usually 8. Most data-driven paint properties take one each, so a dashed line can have about five. The explorer uses WebGL 2 for world terrain. `getStats().triangles` leaves out instanced objects on WebGPU, because only the GPU knows their number.
 
 `npm run test:webgpu` compares both renderers on the same views and on the drive, and then takes the GPU device away. It also covers host labels, a jump between cities, broken shaders and a crash of the GPU process. It needs a real GPU and a network connection. `node tests/host/renderer.mjs` checks what each page picks by itself and how it falls back, also with `BROWSER=webkit`. Other browser tests use WebGL 2 unless told otherwise. They run on this renderer with `RENDERER=webgpu`, for example `RENDERER=webgpu node tests/drive.mjs`.
