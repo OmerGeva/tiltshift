@@ -1,4 +1,4 @@
-import {colors,examples,initial,modelFor,opening,paint,snippet} from './examples.js'
+import {colors,examples,initial,modelFor,opening,paint,snippet,viewFor} from './examples.js'
 
 import {release} from './release.js'
 const $=id=>document.getElementById(id)
@@ -166,7 +166,7 @@ export function playground({theme,setTheme,onReady}){
     const [{createMap,RouteCamera},lib]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl'),ready])
     library={Marker:lib.Marker,RouteCamera}
     const next=await createMap({
-      container:screen,...opening(active==='route'?'route':'start',theme()),scrollZoom:false,cooperativeGestures:true,
+      container:screen,...opening(active,theme()),scrollZoom:false,cooperativeGestures:true,
       attributionControl:{compact:true},onError:()=>{status.hidden=false;status.textContent='Some city details could not load.'}
     })
     onReady(next.tiltshift)
@@ -179,12 +179,13 @@ export function playground({theme,setTheme,onReady}){
       return
     }
     map.stop()
-    const view=examples[active].view
-    if(view){
+    const view=viewFor(active)
+    if(view.place)map.tiltshift.show(view.place,{duration:0})
+    else{
       const fit=Math.min(screen.clientWidth/900,screen.clientHeight/560)
       const zoom=active==='model'?view.zoom:view.zoom+Math.log2(active==='popover'?Math.max(.62,fit):fit)
       map.jumpTo({elevation:0,...view,zoom})
-    }else map.tiltshift.show('flatiron',{duration:0})
+    }
   }
   function clear(){
     if(typeof overlay==='function')overlay()
@@ -234,7 +235,7 @@ export function playground({theme,setTheme,onReady}){
     observer.disconnect()
     if(!pending)run()
   },{rootMargin:'250px'}).observe(screen)
-  new ResizeObserver(()=>{if(examples[active].view)reset()}).observe(screen)
+  new ResizeObserver(()=>{if(!viewFor(active).place)reset()}).observe(screen)
   new MutationObserver(()=>{
     if(active==='start'||active==='night'){
       state.theme=theme();controls();code()
