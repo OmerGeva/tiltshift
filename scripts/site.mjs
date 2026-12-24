@@ -10,6 +10,7 @@ import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
+import {shell} from '../hosting/building.js'
 import {directory,listedLot,sitemap} from '../hosting/search.js'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {homes} from './homes.mjs'
@@ -105,10 +106,16 @@ export async function shareIndex(out,files){
   const sources=new Map()
   for await(const file of glob(['cities/*/landmarks/*/source.json','examples/*/cities/*/landmarks/*/source.json'])){
     const [city,,id]=file.split(/[\\/]/).slice(-4)
-    sources.set(city+'/'+id,{license:JSON.parse(await readFile(file,'utf8')).license,source:file.replaceAll('\\','/').replace('/source.json','')})
+    const {license,description}=JSON.parse(await readFile(file,'utf8'))
+    sources.set(city+'/'+id,{license,source:file.replaceAll('\\','/').replace('/source.json','')})
+    // The page for a building shows the notes that come with its model.
+    const record=out+'/home/license/records/'+city+'/'+id+'.json',text=await readFile(record,'utf8').catch(()=>'')
+    if(text)await writeFile(record,JSON.stringify({...JSON.parse(text),description})+'\n')
   }
   const assets=new Set()
   for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp','home/license/records/*/*.json'],{cwd:out}))assets.add(file)
+  // Pages for buildings state the MIT license, so nothing else gets one.
+  const recorded=base=>sources.get(base)?.license==='MIT'&&assets.has('home/license/records/'+base+'.json')
   return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
     id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
@@ -117,7 +124,7 @@ export async function shareIndex(out,files){
       const still=pair('share/','.jpg')
       const stale=still&&revision&&stillModels[base]!==revision
       return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{},
-        ...sources.get(base),...assets.has('home/license/records/'+base+'.json')?{record:true}:{}}
+        ...sources.get(base),...recorded(base)?{record:true}:{}}
     })
   }))
 }
@@ -163,6 +170,7 @@ export async function stage(out){
       `<script>__SCENE__=${JSON.stringify(scene).replaceAll('<','\\u003c')}</script>\n<title>`))
   }
   const counted=await analytics(out,JSON.parse(await readFile('hosting/analytics.json','utf8')))
+  await writeFile('.cache/building-shell.json',JSON.stringify(shell(await readFile(gallery,'utf8'))))
   // Last, since the copies must hold the final contents.
   const small=await pack(out)
   console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed · ${counted?'visit counts on '+counted+' pages':'no visit counts, hosting/analytics.json has no token'}`)

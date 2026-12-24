@@ -6,7 +6,15 @@ in it with its portrait. Nothing needs an edit for a new building in a city.
 
 * `hosting/search.js` holds the sitemap, descriptions and structured data.
   `hosting/share.js` adds them to `/map` for each place. All cameras, themes and
-  sizes of a place point to `/map?city=CITY&place=ID` as the canonical address.
+  sizes of a place share one canonical address.
+* `/buildings/CITY/ID` is a readable page for each building. `hosting/building.js`
+  is the one template. It fills in the record from `site/home/license/records/`
+  and the description from the model's `source.json`. The header, footer and
+  styles come from the gallery page when the site is built. The map for a
+  building names this page as its canonical address. A place without a record
+  keeps its map page. Only the Worker serves the route, so `npm run site --
+  serve` does not have it. After `npm run site`, use `npx wrangler@4.176.0 dev
+  --config hosting/wrangler.jsonc`.
 * Each place page names its 3D model and its license. The license comes from the
   model's own `source.json`, so a page never says MIT for a model that does not.
 * A lot outside the city packs may be somebody's home. It gets `noindex` and

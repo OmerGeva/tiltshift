@@ -81,3 +81,23 @@ dialog::backdrop{background:#071026a6;backdrop-filter:blur(6px)}
   .facts{position:static;padding:24px 20px 40px;overflow:visible}.facts h2{font-size:30px;padding:0}
   .close{position:fixed;z-index:1;top:calc(6dvh + 14px);right:14px;background:var(--paper);box-shadow:var(--shadow)}
 }
+
+/* A page for one building, from the same record */
+.building{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;padding-inline:max(var(--gutter),calc((100vw - 1240px)/2));padding-top:clamp(20px,4vw,48px)}
+.building>.shot{position:sticky;top:92px}
+.building .facts{padding:0;overflow:visible}
+.building h1{margin:10px 0 0;font-size:clamp(34px,4.6vw,56px);line-height:1.04}
+.building h1+p{margin-top:16px;font-size:20px;line-height:1.4}
+.building .facts h2{margin:46px 0 0;padding:0;font-size:26px}
+.building .facts h2+p{margin-top:10px}
+.building .actions .quiet{display:grid}
+.building .grant{margin-top:16px;background:var(--paper)}
+.building .grant+p{margin-top:14px}
+.building .facts h2+h3{margin-top:16px}
+.building pre{margin-top:16px;padding:20px 22px;border-radius:16px;overflow-x:auto;background:var(--paper);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.building pre code{display:inline;margin:0;font:inherit;color:inherit;overflow-wrap:normal}
+.trail{font-size:15px;color:var(--soft)}.trail a{text-decoration:none}.trail a:hover{text-decoration:underline}
+.near{padding-block:clamp(70px,9vw,120px)}.near .grid{margin-top:28px}
+@media(max-width:760px){
+  .building{grid-template-columns:minmax(0,1fr)}.building>.shot{position:relative;top:0;aspect-ratio:1}
+}

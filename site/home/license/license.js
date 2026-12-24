@@ -1,8 +1,9 @@
 // A gallery built for a long list. Cards arrive in batches while scrolling,
 // pictures load as they come near and each record loads when it is opened.
+import {download,esc,evidence,grant,notes,rights,zip} from './record.js'
+
 const $=id=>document.getElementById(id)
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const places={us:'United States','new-york':'New York',boston:'Boston','san-francisco':'San Francisco','washington-dc':'Washington, DC'}
 const name=city=>places[city]||city.replace(/(^|-)(.)/g,(_,a,b)=>(a&&' ')+b.toUpperCase())
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -35,7 +36,7 @@ const initialView=credit(location.hash)?'software':'buildings'
 let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('city')||'',found=[],drawn=0
 $('search').value=query.get('q')||''
 
-const card=b=>`<a class="card" href="/map?city=${esc(b.city)}&amp;place=${esc(b.id)}" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></a>`
+const card=b=>`<a class="card" href="/buildings/${esc(b.city)}/${esc(b.id)}" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></a>`
 const row=d=>`<tr><th scope="row"><a href="${esc(d.url)}">${esc(d.name)}</a></th><td>${esc(d.by)}</td><td>${esc(d.use)}</td><td><a href="${esc(d.terms)}">${esc(d.license)}</a><small>${esc(d.allows)}</small></td></tr>`
 function more(){
   if(view==='software'||drawn>=found.length)return
@@ -81,28 +82,21 @@ addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|T
 new IntersectionObserver(([e])=>{if(e.isIntersecting)more()},{rootMargin:'900px'}).observe($('more'))
 
 const sheet=$('sheet')
-const size=n=>n<1e6?Math.round(n/1000)+' KB':(n/1e6).toFixed(1)+' MB'
 async function open(key){
   const b=buildings.find(x=>x.city+'/'+x.id===key)
   if(!b)return
   const r=await load(`/home/license/records/${key}.json`)
   const map='/map?'+new URLSearchParams({city:b.city,place:b.id,...theme()==='night'?{theme:'night'}:{light:''}})
   const about=[name(b.city),r.built&&'Built '+r.built,r.height+' m tall'].filter(Boolean).join(' · ')
-  const download=r.bundle||r
-  const include=r.bundle?'MIT notice and survey credits':'MIT notice'
   $('record').innerHTML=`<div class="shot"><img src="${esc(portrait(b))}" alt="${esc(b.name)}" width="800" height="960"></div>
   <div class="facts">
     <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <h2 id="sheet-name">${esc(b.name)}</h2><p>${esc(about)}</p>
-    <dl class="grant"><div><dt>Tiltshift’s work</dt><dd>MIT</dd></div><div><dt>Commercial use</dt><dd>Allowed under MIT</dd></div><div><dt>Include</dt><dd>${include}</dd></div></dl>
-    <p>Data licenses apply separately. Tiltshift cannot grant rights in third-party designs, artwork or trademarks.</p>
-    <div class="actions"><a class="button" href="${esc(map)}">Open in the map</a><a class="button quiet" href="${esc(download.file)}" download>Download${r.bundle?" ZIP":""}, ${size(download.bytes)}</a></div>
-    ${r.bundle?`<p>The ZIP includes both levels of detail, the source record and credits for data adapted from <a class="text" href="https://opendata.dc.gov/">Open Data DC</a> under <a class="text" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Keep the credits and indicate any changes.</p><h3>Model notes</h3><p>${esc(r.description)}</p>`:''}
-    <h3>Public records behind it</h3>
-    <ul>${r.data.map(d=>`<li><a href="${esc(d.url)}">${esc(d.name)}</a>, ${esc(d.by)}<small>${esc(d.use.replace(/\.$/,""))}. <a href="${esc(d.terms)}">${esc(d.license)}</a>.${d.records.map(([t,u])=>` <a href="${esc(u)}">${esc(t)}</a>`).join('')}</small></li>`).join('')}</ul>
-    ${r.reading.length?`<h3>Research</h3><ul class="reading">${r.reading.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>`:''}
-    <h3>Verified build</h3>
-    <ul><li>Rebuilt from its <a href="${esc(r.recipe)}">source code</a> on ${new Date(r.checked+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. The result was identical to the published model.<code>SHA-256 ${esc(r.sha256)}</code>${r.bundle?`<code>ZIP SHA-256 ${esc(r.bundle.sha256)}</code>`:''}</li></ul>
+    ${grant(r)}
+    ${rights}
+    <div class="actions"><a class="button" href="${esc(map)}">Open in the map</a>${download(r)}</div>
+    ${r.bundle?zip(r)+notes(r):''}
+    ${evidence(r)}
   </div>`
   if(!sheet.open)sheet.showModal()
   history.replaceState(null,'','#'+key)

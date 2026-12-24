@@ -2,7 +2,7 @@ import {frame} from './snapshot.js'
 import {isNight} from '../site/ui/theme.js'
 import {regionAt} from '../site/ui/startup.js'
 import {mapHeading,mapTitle} from '../site/ui/title.js'
-import {description,escape,facts,mapLink,script,site} from './search.js'
+import {description,escape,facts,mapLink,pageLink,script,site} from './search.js'
 
 // Use the same city selection for metadata and for expired captures.
 export function describe(url,cities,dynamic=true){
@@ -47,7 +47,7 @@ export function card(url,cities,dynamic=true){
     image:new URL(path,url).href,'image:type':type,
     'image:width':String(width),'image:height':String(height),'image:alt':alt}
   // Every camera, theme and size of a place counts as one page.
-  const search=listed?['<link rel="canonical" href="'+escape(mapLink(city,selected))+'">',
+  const search=listed?['<link rel="canonical" href="'+escape(pageLink(city,selected))+'">',
     '<meta name="description" content="'+escape(description(city,selected))+'">',
     script(facts(city,selected,new URL(describe(new URL(mapLink(city,selected)+'&light'),cities,false).path,site).href))]:
     ['<meta name="robots" content="noindex">']
