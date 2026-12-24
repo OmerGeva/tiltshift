@@ -28,77 +28,25 @@ function route(map, {progress}, {RouteCamera}) {
   const trip = new RouteCamera(deck)
   const screen = map.getContainer()
   let position = progress * trip.length
-  function height(m) {
-    let i = 1
-    while (i < deck.length - 1 && trip.distanceAt(i) < m) i++
-    const start = trip.distanceAt(i - 1)
-    const t = (m - start) / (trip.distanceAt(i) - start)
-    return deck[i - 1][2] * (1 - t) + deck[i][2] * t
-  }
   function follow() {
     cue.hidden = screen.clientWidth < 380
     const metres = Math.ceil(trip.length - position)
     const instruction = metres ? '↑ I-93 S · ' + metres + ' m' : 'Arrived'
     if (cue.textContent !== instruction) cue.textContent = instruction
-    const {altitude, ...view} = trip.viewAt(position, {
-      width: screen.clientWidth, height: screen.clientHeight,
-      pitch: 65, zoomBias: 0.62, bearingOffset: 5, padding: {bottom: 68}
+    // Keep the eye below the pylon braces, even on tall screens.
+    const ahead = Math.min(position + 10, trip.length)
+    const focal = screen.clientHeight / (2 * Math.tan(26 * Math.PI / 180))
+    const zoom = Math.min(21.5, Math.log2(57800 * focal / 34))
+    if (Math.abs(map.getVerticalFieldOfView() - 52) > 0.01) map.setVerticalFieldOfView(52)
+    route.update(position)
+    map.jumpTo({
+      center: trip.pointAt(ahead), elevation: route.elevation(ahead),
+      bearing: trip.bearingAt(position), pitch: 68, zoom
     })
-    map.jumpTo({...view, elevation: height(position)})
   }
 
-  // Project the guidance onto the raised roadway.
-  const layer = document.createElement('canvas')
-  layer.style.cssText = 'position:absolute;inset:0;pointer-events:none'
-  screen.append(layer)
-  const ctx = layer.getContext('2d')
-  function draw() {
-    const w = screen.clientWidth, h = screen.clientHeight
-    if (layer.width !== w * 2 || layer.height !== h * 2) {
-      layer.width = w * 2
-      layer.height = h * 2
-      layer.style.width = w + 'px'
-      layer.style.height = h + 'px'
-    }
-    ctx.setTransform(2, 0, 0, 2, 0, 0)
-    ctx.clearRect(0, 0, w, h)
-    if (map.tiltshift.city !== 'boston') return
-    const point = m => map.tiltshift.project(trip.pointAt(m), height(m) + 0.25)
-    const [x, y] = point(position)
-    if (!Number.isFinite(x + y)) return
-    // Narrow the route into the distance.
-    const end = Math.min(position + 120, trip.length)
-    ctx.lineCap = 'round'
-    for (let i = 0; i < 32; i++) {
-      const at = t => point(position + (end - position) * t / 32)
-      ctx.beginPath()
-      ctx.moveTo(...at(i))
-      ctx.lineTo(...at(i + 1))
-      ctx.strokeStyle = '#146eff'
-      ctx.lineWidth = 10 - i / 4
-      ctx.stroke()
-    }
-    ctx.translate(x, y)
-    ctx.rotate((trip.bearingAt(position) - map.getBearing()) * Math.PI / 180)
-    ctx.beginPath()
-    ctx.moveTo(0, -21)
-    ctx.lineTo(16, 14)
-    ctx.lineTo(0, 8)
-    ctx.lineTo(-16, 14)
-    ctx.closePath()
-    ctx.fillStyle = '#146eff'
-    ctx.fill()
-    ctx.strokeStyle = 'white'
-    ctx.lineWidth = 3
-    ctx.stroke()
-    ctx.beginPath()
-    ctx.moveTo(0, -18)
-    ctx.lineTo(13, 11)
-    ctx.lineTo(0, 6)
-    ctx.fillStyle = '#0644b2'
-    ctx.fill()
-  }
-  map.on('render', draw)
+  const oldFov = map.getVerticalFieldOfView()
+  const route = map.tiltshift.addElevatedRoute('zakim-bridge', deck)
 
   const cue = document.createElement('span')
   cue.style.cssText = [
@@ -160,17 +108,20 @@ function route(map, {progress}, {RouteCamera}) {
     map.off('remove', remove)
     observer.disconnect()
     document.removeEventListener('visibilitychange', sync)
-    map.off('render', draw)
+    route.remove()
+    map.setVerticalFieldOfView(oldFov)
     map.off('resize', follow)
     cue.remove()
-    layer.remove()
     button.remove()
   }
   map.on('remove', remove)
   follow()
   sync()
   map.tiltshift.whenIdle().then(() => {
-    if (screen.contains(button)) observer.observe(screen)
+    if (screen.contains(button)) {
+      follow()
+      observer.observe(screen)
+    }
   })
   return {button, pause, seek, follow, remove}
 }
@@ -253,7 +204,7 @@ export const examples={
   start:{title:'Start with a place',note:'Give your map a height and choose a landmark. Drag to explore the streets around it.'},
   highlight:{title:'Highlight a building',note:'Choose a color. The light and shadow on each facade stay visible.',run:building},
   route:{title:'Cross the Zakim Bridge',note:'Follow I-93 south over the Charles River toward downtown Boston. Drag the slider to explore the crossing.',run:route,
-    view:{center:[-71.06478,42.36993],zoom:18.8,bearing:139,pitch:64,elevation:21}},
+    view:{center:[-71.06478,42.36993],zoom:18.8,bearing:139,pitch:59,elevation:21}},
   model:{title:'Swap the navigation icon',note:'Try the built-in models or open a Y-up OBJ up to 2 MiB. The file stays in your browser.',run:vehicle,
     view:{center:[-73.989061,40.742260],zoom:20.02,bearing:-127,pitch:54,elevation:1},marker:true},
   popover:{view:{center:[-73.98965,40.74102],zoom:17.02,bearing:-138,pitch:53,elevation:60},title:'Inspect a building',note:'Select a roof or facade. Rotate the map to see the card follow its building.',run:inspect},
@@ -283,6 +234,7 @@ export function planeSource(){
 export function snippet(id,state,theme,base=tiles,mode='snippet'){
   const {run,marker}=examples[id]
   const parts=[]
+  if(id==='route'&&mode!=='html')parts.push('// Use the current source build or Download HTML for elevated routes.')
   const imports=[]
   if(id==='start'||mode!=='snippet')imports.push('createMap')
   if(id==='route')imports.push('RouteCamera')
