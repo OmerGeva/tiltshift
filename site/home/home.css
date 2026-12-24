@@ -274,13 +274,13 @@ footer p{grid-column:1/-1;max-width:62em;font-size:13.5px;color:var(--soft)}
 }
 @media(max-width:560px){
   .bar{gap:16px}.bar nav{gap:20px}
+  h1{font-size:min(40px,10.8vw)}
   .hero{padding-top:92px;padding-bottom:150px}
   .stage{height:400px;margin-top:150px;border-radius:22px}
   .picker{--picker-bottom:46px}
   .install-options{width:100%}
   .command code{flex:1;font-size:clamp(11.5px,3.55vw,13px)}
   .closing .command{padding:5px 0 5px 12px}
-  .closing .credit a:last-child{display:block}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after,:root{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .more{margin-top:26px;font-weight:500}
