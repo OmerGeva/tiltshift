@@ -12,6 +12,7 @@ map.tiltshift.backend // 'webgpu' or 'webgl2'
 * The browser has `navigator.gpu` and a hardware adapter answers within three seconds.
 * The main pointer is a mouse or trackpad. Phones and tablets stay on WebGL 2, since WebGPU was no faster there at night.
 * The browser is not Firefox, where this has not been tested.
+* Safari is 27.3 or later. In 27.2 the map could go blank and slow after zooming out and in. Safari 27.3 [fixes a GPU hang](https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes) with repeated indirect draws, which the trees use and which is the likely cause. Apps with their own web view also stay on WebGL 2.
 * The map has no `style` or `canvasContextAttributes` of its own, which may rely on WebGL.
 
 Custom layers from other libraries draw with WebGL and get no context on WebGPU. Pass `renderer: 'webgl2'` if you add one.

@@ -7,6 +7,12 @@ const {session,watch}=await import('../engine.mjs');
 const phone={viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true};
 const desktop={viewport:{width:1000,height:700}};
 const place='city=new-york&place=flatiron&local';
+// The test build of WebKit reports an older Safari, so say which one to be.
+const safari=version=>{
+  Object.defineProperty(navigator,'vendor',{value:'Apple Computer, Inc.',configurable:true});
+  Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)'+
+    (version&&` Version/${version} Safari/605.1.15`),configurable:true});
+};
 const cases=[
   ['the map','/map?'+place,'webgpu'],
   ['the map at night','/map?theme=night&'+place,'webgpu'],
@@ -18,6 +24,11 @@ const cases=[
   ['an automatic choice by name','/map?renderer=auto&'+place,'webgpu'],
   ['a phone that asks','/map?renderer=webgpu&'+place,'webgpu',{screen:phone}],
   ['Firefox','/map?'+place,'webgl2',{build:'npm',setup:()=>Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 Firefox/150.0'})}],
+  ['Safari 27.2','/map?'+place,'webgl2',{build:'npm',safari:'27.2'}],
+  ['Safari 27.2 that asks','/map?renderer=webgpu&'+place,'webgpu',{safari:'27.2'}],
+  ['Safari 27.3','/map?'+place,'webgpu',{safari:'27.3.1'}],
+  ['Safari 28','/map?'+place,'webgpu',{safari:'28.0'}],
+  ['a web view','/map?'+place,'webgl2',{build:'npm',safari:''}],
   ['no WebGPU','/map?'+place,'webgl2',{build:'npm',setup:()=>Object.defineProperty(navigator,'gpu',{value:undefined})}],
   ['no adapter','/map?'+place,'webgl2',{setup:()=>{GPU.prototype.requestAdapter=async()=>null;}}],
   ['a broken adapter','/map?'+place,'webgl2',{setup:()=>{GPU.prototype.requestAdapter=()=>Promise.reject(Error('simulated'));}}],
@@ -25,9 +36,14 @@ const cases=[
   ['a lost device','/map?'+place,'webgpu',{lose:true}]
 ];
 await session(async(browser,origin,family)=>{
-  const run=async([name,path,backend,{screen=desktop,build='fork',setup,lose}={}])=>{
+  if(family==='webkit'){
+    const create=browser.newPage.bind(browser);
+    browser.newPage=async options=>{const page=await create(options);await page.addInitScript(safari,'27.3');return page;};
+  }
+  const run=async([name,path,backend,{screen=desktop,build='fork',setup,lose,safari:version}={}])=>{
     const page=await browser.newPage(screen),errors=watch(page),hosts=[];
     page.on('request',r=>{if(/maplibre-gl\.mjs/.test(r.url()))hosts.push(r.url().includes('maplibre-webgpu')?'fork':'npm');});
+    if(version!==undefined)await page.addInitScript(safari,version);
     if(setup)await page.addInitScript(setup);
     if(lose)await page.addInitScript(()=>{
       const request=GPUAdapter.prototype.requestDevice;
