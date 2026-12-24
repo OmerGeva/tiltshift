@@ -65,7 +65,7 @@ main>section{padding-inline:max(var(--gutter),calc((100vw - 1240px)/2))}
 .lead{max-width:36em;margin:18px auto 0;font-size:clamp(17px,1.4vw,19px);color:var(--soft);letter-spacing:0;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .command{display:flex;align-items:center;min-width:0;max-width:100%;height:50px;padding-left:18px;border-radius:17px;background:var(--paper);box-shadow:var(--shadow)}
-.command code{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.command code{overflow-x:auto;overflow-wrap:anywhere;letter-spacing:-.015em}
 code{font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
 .command button{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:17px}
 .command svg{width:20px;height:20px}
@@ -74,7 +74,11 @@ code{font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
 .button:hover{filter:brightness(1.12)}
 .button:active,.picker button:active{transform:scale(.97)}
 .quiet{background:none;color:var(--ink);box-shadow:none}
-.closing .command{box-shadow:none;width:max-content;margin:28px auto 0}
+.closing .credit{margin:16px auto 0;color:var(--soft);text-wrap:balance}
+.closing .credit a{white-space:nowrap}
+.install-options{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:max-content;max-width:100%;margin:28px auto 0}
+.closing .command{box-shadow:none;justify-content:space-between;text-align:left;height:auto;min-height:50px}
+.closing .more{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px}
 
 .scene{position:relative;overflow:hidden;background:var(--wall)}
 .scene canvas{touch-action:pan-y!important}
@@ -273,7 +277,10 @@ footer p{grid-column:1/-1;max-width:62em;font-size:13.5px;color:var(--soft)}
   .hero{padding-top:92px;padding-bottom:150px}
   .stage{height:400px;margin-top:150px;border-radius:22px}
   .picker{--picker-bottom:46px}
-  .closing .command{width:100%}.command code{flex:1;font-size:13px;text-align:left}
+  .install-options{width:100%}
+  .command code{flex:1;font-size:clamp(11.5px,3.55vw,13px)}
+  .closing .command{padding:5px 0 5px 12px}
+  .closing .credit a:last-child{display:block}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after,:root{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .more{margin-top:26px;font-weight:500}
