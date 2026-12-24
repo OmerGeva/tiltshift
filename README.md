@@ -18,20 +18,25 @@ Open the [live examples](http://localhost:4827/#code), change a color or model a
 
 ## Add it to your app
 
-[Install the package from this checkout](docs/host/web-sdk.md#install-the-package), give the container a height, and serve the tile directory at `/tiles/` or use the [hosted tile root](docs/host/web-sdk.md#serve-the-tiles).
+```sh
+npm install @tiltshift-maps/sdk maplibre-gl@6.23.0
+```
+
+Give the container a height. `tiles.json` in the package names the hosted city data that this version was built with. You can also [serve the tiles yourself](docs/host/web-sdk.md#serve-the-tiles).
 
 ```html
 <div id="map" style="height: 480px"></div>
 ```
 
 ```js
-import { createMap } from 'tiltshift'
+import { createMap } from '@tiltshift-maps/sdk'
+import release from '@tiltshift-maps/sdk/tiles.json'
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 const map = await createMap({
   container: 'map',
   place: 'flatiron',
-  tiles: '/tiles/',
+  tiles: `${release.url}p/${release.id}/`,
   world: false
 })
 
@@ -39,9 +44,18 @@ map.tiltshift.popover('flatiron')
 map.tiltshift.inspectBuildings()
 ```
 
+Vite leaves MapLibre’s worker out of a production build. Add this before `createMap`. For other bundlers see [bundling](docs/host/web-sdk.md#install-the-package).
+
+```js
+import { setWorkerUrl } from 'maplibre-gl'
+import worker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+
+setWorkerUrl(worker)
+```
+
 Click a building to see its roof height. The result of `createMap` is a MapLibre map. Use `map.tiltshift` to [highlight buildings](docs/host/web-sdk.md#pick-and-highlight-buildings), [draw routes and neighborhoods](docs/host/web-sdk.md#draw-routes-and-neighborhoods) or [swap the navigation model](docs/host/web-sdk.md#change-the-navigation-model). Omit `world: false` to include the external world basemap.
 
-For a [draggable first view on slow links](docs/loading/instant.md), import `createMap` from `tiltshift/instant`. The explorer uses this entry.
+For a [draggable first view on slow links](docs/loading/instant.md), import `createMap` from `@tiltshift-maps/sdk/instant`. The explorer uses this entry.
 
 For optional US land color, pass `landCover: true` to `createMap` or set `landCover` to your own tile directory URL. See [the layer setup](docs/host/web-sdk.md#us-land-cover) and [CC BY 4.0 attribution](NOTICE.md#us-land-cover).
 

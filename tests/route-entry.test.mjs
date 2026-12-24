@@ -2,10 +2,10 @@ import {strict as assert} from 'node:assert'
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
-import {RouteCamera,routeProjector} from 'tiltshift/route'
+import {RouteCamera,routeProjector} from '@tiltshift-maps/sdk/route'
 
 test('the optional route import stays small and usable before the host starts',()=>{
-  const code=readFileSync(new URL(import.meta.resolve('tiltshift/route')),'utf8')
+  const code=readFileSync(new URL(import.meta.resolve('@tiltshift-maps/sdk/route')),'utf8')
   assert.doesNotMatch(code,/maplibre-gl|\.bkt|new-york|new Worker\(/)
   assert.ok(gzipSync(code).length<6000)
   const line=[[179.999,0],[-179.999,0],[-179.999,.001]]

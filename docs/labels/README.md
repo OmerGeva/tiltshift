@@ -3,7 +3,7 @@
 At city scale, use districts and large parks to orient the reader. As the camera moves closer, major streets, stations and distinctive landmarks take the lead. Most custom buildings stay unnamed until the viewer is near them. A model remains visible when its caption is hidden.
 
 ```js
-import { createMap } from 'tiltshift'
+import { createMap } from '@tiltshift-maps/sdk'
 
 const labelOptions = {
   priorities: { park: 1.3, landmark: 0.7 },
@@ -16,7 +16,7 @@ map.tiltshift.setLabels(false)
 map.tiltshift.setLabels(true) // Keeps the policy.
 ```
 
-Use the same options with `tiltshift/instant`, `TiltshiftLayer` or `TiltshiftMap` from `tiltshift/scene`. Changes to the preview's `setLabelOptions` carry over to the host map. Calling `setLabelOptions(options)` replaces the policy. Omit the argument to restore defaults. This controls Tiltshift's 3D captions. The stock map draws world names above the blended ground and reserves space for the city captions in MapLibre's collision layout. A custom style retains its own symbol layers and placement rules.
+Use the same options with `@tiltshift-maps/sdk/instant`, `TiltshiftLayer` or `TiltshiftMap` from `@tiltshift-maps/sdk/scene`. Changes to the preview's `setLabelOptions` carry over to the host map. Calling `setLabelOptions(options)` replaces the policy. Omit the argument to restore defaults. This controls Tiltshift's 3D captions. The stock map draws world names above the blended ground and reserves space for the city captions in MapLibre's collision layout. A custom style retains its own symbol layers and placement rules.
 
 ## Leave room for a sheet
 

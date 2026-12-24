@@ -10,7 +10,7 @@
   try{mode=localStorage.getItem('bk-theme')}catch{}
   if(mode?mode==='night':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('night')
 </script>
-<script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","tiltshift":"/map.js"}}</script>
+<script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","@tiltshift-maps/sdk":"/map.js"}}</script>
 <link rel="stylesheet" href="/maplibre-gl.css">
 <link rel="stylesheet" href="/home/home.css">
 <link rel="stylesheet" href="/home/sdk/guide.css">
@@ -70,20 +70,21 @@
     </section>
     <section id="install">
       <h2>Install in an app</h2>
-      <p>Start in the Tiltshift checkout with Node.js 22.16 or later. These commands install the locked dependencies, fetch the pinned city files and build the package from source.</p>
-      <pre data-lang="Terminal"><code>npm ci
-npm run tiles
-npm pack</code></pre>
-      <p>In your app, install the tarball printed by <code>npm pack</code> alongside MapLibre. Adjust the path to your checkout.</p>
-      <pre data-lang="Terminal"><code>npm install ../tiltshift/<span data-package>tiltshift-0.1.0.tgz</span> maplibre-gl@6.23.0</code></pre>
-      <p>Use the first example in an ES module. A bundler must handle the CSS import. For a quick local preview of this guide and all examples, run <code>npm start</code> in the Tiltshift checkout and open <a href="http://localhost:4827/home/sdk/">localhost:4827/home/sdk/</a>.</p>
+      <p>Install the SDK and MapLibre from npm.</p>
+      <pre data-lang="Terminal"><code>npm install @tiltshift-maps/sdk maplibre-gl@6.23.0</code></pre>
+      <p>Use the first example in an ES module. A bundler must handle the CSS import. For a local preview of this guide and all examples, <a href="https://github.com/tiltshift-maps/tiltshift#try-the-web-sdk">prepare a checkout</a>, run <code>npm start</code> and open <a href="http://localhost:4827/home/sdk/">localhost:4827/home/sdk/</a>.</p>
+      <p>Vite leaves MapLibre’s worker out of a production build. Add this before <code>createMap</code>.</p>
+      <pre><code>import { setWorkerUrl } from 'maplibre-gl'
+import worker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&amp;url'
+
+setWorkerUrl(worker)</code></pre>
       <p>The full examples use this build’s hosted tiles. To use your own data server, <a href="#hosting">serve the tile directory</a> and change <code>tiles</code> to its URL.</p>
       <pre data-lang="Tile root"><code data-tiles>/tiles/</code></pre>
     </section>
     <section id="existing">
       <h2>Add 3D to an existing map</h2>
       <p>Already have a MapLibre map? Add the layer after the style loads. Keep the layer as your SDK handle. This path leaves your style and camera under your control.</p>
-      <pre><code>import { TiltshiftLayer } from 'tiltshift'
+      <pre><code>import { TiltshiftLayer } from '@tiltshift-maps/sdk'
 
 if (!map.isStyleLoaded()) await map.once('idle')
 const city = new TiltshiftLayer({ tiles: '/tiles/' })
