@@ -1,7 +1,7 @@
 /// <reference types="geojson" preserve="true" />
 // The host's declarations use the GeoJSON namespace even when an app
 // opts out of automatic ambient types. The standalone scene stays separate.
-import {Map as HostMap,LngLat as Position,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
+import {Map as HostMap,LngLat as Position,type GeoJSONSource,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {coverRoot,coverCredit,dataCredit} from './cover';
@@ -53,6 +53,32 @@ export interface Options extends MapOptions, LayerOptions {
 type DeviceSource={requestWebGPUDevice?:(features?:GPUFeatureName[])=>Promise<GPUDevice|null>};
 export type Map=LibreMap&{readonly tiltshift:TiltshiftLayer};
 
+// The host fetches and indexes GeoJSON even when all its layers are hidden.
+// Natural Earth only draws below z6.5. Leave five zoom levels of lead time
+// on a trip out of a city. Keep world openings and caller styles unchanged.
+function laterEarth(style:ReturnType<typeof worldStyle>){
+  const spec=style.sources['bk-earth'];
+  if(spec?.type!=='geojson'||typeof spec.data!=='string')return;
+  const url=spec.data;
+  spec.data={type:'FeatureCollection',features:[]};
+  let source:GeoJSONSource|undefined;
+  return (map:LibreMap)=>{
+    // Restoring a graphics context replaces the style's sources. Rebind
+    // to the new instance without registering another zoom listener.
+    const first=!source;
+    source=map.getSource<GeoJSONSource>('bk-earth');
+    if(!first||!source)return;
+    const load=()=>{
+      if(map.getZoom()>12)return;
+      map.off('zoom',load);
+      if(source&&source===map.getSource('bk-earth'))void source.setData(url);
+    };
+    map.on('zoom',load);
+    map.once('remove',()=>map.off('zoom',load));
+    load();
+  };
+}
+
 /** Resolve when callers can safely add regular MapLibre sources and layers. */
 export async function createMap(options:Options):Promise<Map>;
 /** @internal A preview in the same container steps aside for the constructor
@@ -71,14 +97,16 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     const latitude=Position.convert(host.center??start.center).lat;
     host.pitch=profile({width:el.clientWidth,height:el.clientHeight},latitude)(host.zoom);
   }
+  const stock=style?undefined:worldStyle(tiles,theme);
   const settings:MapOptions&{webgpuDevice?:GPUDevice|null}={
     maxPitch:70,maxZoom:21.5,centerClampedToGround:false,
     // A diagonal drag should not reverse its yaw as it crosses the horizon.
     dragRotate:host.aroundCenter===undefined?{around:'center',movement:'linear'}:true,
     pixelRatio:Math.min(devicePixelRatio||1,compactView(quality??'auto',el.clientWidth,el.clientHeight)?1.5:2),
     canvasContextAttributes:{powerPreference:'high-performance'},
-    ...start,elevation:altitude,...host,style:style??worldStyle(tiles,theme)
+    ...start,elevation:altitude,...host,style:style??stock
   };
+  const earth=stock&&!settings.bounds&&!settings.hash&&(settings.zoom??0)>12?laterEarth(stock):undefined;
   const cover=coverRoot(landCover);
   if(settings.attributionControl!==false){
     const custom=settings.attributionControl?.customAttribution??'<a href="https://maplibre.org/" target="_blank">MapLibre</a>';
@@ -117,6 +145,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   const install=()=>{
     if(!style&&!map.getLayer('bk-atmosphere'))map.addLayer(orbitLayer(map),'bk-countries');
     if(!map.getLayer(layer.id))map.addLayer(layer,beforeId);
+    earth?.(map);
   };
   await new Promise<void>((resolve,reject)=>{
     const error=(e:{error:unknown})=>{cleanup();map.remove();reject(e.error);};
