@@ -35,17 +35,14 @@
   // The box opens once the planet is in place. Without scripts it is simply there.
   document.documentElement.classList.add('wait','early')
   const earth=document.createElement('link')
-  Object.assign(earth,{rel:'preload',as:'image',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'-small.webp'})
+  Object.assign(earth,{rel:'preload',as:'image',fetchPriority:'high',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'-small.webp'})
   document.head.append(earth)
 </script>
 <link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home/home.css">
 <script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs","tiltshift":"/map.js"}}</script>
 <link rel="modulepreload" href="/home/planet.js">
-<link rel="modulepreload" href="/tiltshift.js">
-<link rel="preload" href="/tiles/new-york/city.json" as="fetch" crossorigin>
-<link rel="preload" href="/tiles/new-york/overview.bka" as="fetch" crossorigin>
-<link rel="preload" href="/tiles/new-york/terrain.bkh" as="fetch" crossorigin>
+<link rel="preconnect" href="/tiles/" crossorigin>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="bar">
@@ -73,7 +70,7 @@
     </div>
   </div>
   <svg class="beam" id="beam" aria-hidden="true"><defs><linearGradient id="ray" gradientUnits="userSpaceOnUse"><stop stop-opacity=".42"/><stop offset="1" stop-opacity=".03"/></linearGradient><linearGradient id="line" gradientUnits="userSpaceOnUse"><stop stop-opacity="1"/><stop offset="1" stop-opacity=".4"/></linearGradient></defs><path id="cone"/><path id="rays" pathLength="1"/><g id="pulse"><path pathLength="1"/><path pathLength="1"/></g></svg>
-  <div class="beacon" id="beacon" aria-hidden="true"><svg viewBox="-44 -44 88 88"><circle class="ping" r="15"/><circle class="dial" r="19" pathLength="1"/><circle r="9" stroke-opacity=".55"/><circle class="core" r="3.6"/></svg><p><b id="city">New York</b><small id="spot"></small></p></div>
+  <div class="beacon off" id="beacon" aria-hidden="true"><svg viewBox="-44 -44 88 88"><circle class="ping" r="15"/><circle class="dial" r="19" pathLength="1"/><circle r="9" stroke-opacity=".55"/><circle class="core" r="3.6"/></svg><p><b id="city">New York</b><small id="spot"></small></p></div>
   <div class="stage" id="stage">
     <div class="scene" id="hero-map"></div>
     <p class="hint" id="hint" aria-hidden="true"></p>

@@ -1,5 +1,3 @@
-import {playground} from '/home/sdk/playground.js'
-import {TiltshiftMap} from '/tiltshift.js'
 import {aim,createPlanet,locate} from '/home/planet.js'
 
 const $=id=>document.getElementById(id)
@@ -32,6 +30,7 @@ function setTheme(next){
   try{localStorage.setItem('bk-theme',next)}catch{}
   paintTheme()
   for(const map of maps)map.setTheme(next)
+  if(poster)showPoster()
   lightPlanet()
   redraw()
 }
@@ -39,8 +38,8 @@ paintTheme()
 $('theme').onpointerenter=()=>planet?.load(theme()==='night'?'day':'night').catch(()=>{})
 $('theme').onclick=()=>setTheme(theme()==='night'?'day':'night')
 
-// The pictures below wait until the map has opened or somebody scrolls, since
-// browsers fetch them early and they would hold up the opening.
+// Lazy images within several screens still compete with the first city.
+// Wake them on the first scroll, or at once on a tall display.
 function showStills(){
   if(!root.classList.contains('early'))return
   root.classList.remove('early')
@@ -49,6 +48,7 @@ function showStills(){
 const scrolled=()=>{if(root.classList.toggle('scrolled',scrollY>12))showStills()}
 addEventListener('scroll',scrolled,{passive:true})
 scrolled()
+nearby('gallery',showStills,'160px')
 
 for(const button of document.querySelectorAll('[data-copy]'))button.onclick=async()=>{
   const code=button.previousElementSibling
@@ -66,7 +66,7 @@ for(const button of document.querySelectorAll('[data-copy]'))button.onclick=asyn
 // modified wheel, and touch leaves vertical swipes to the page in CSS.
 const mac=/Mac|iPhone|iPad/.test(navigator.platform)
 let hintTimer
-function embed(node,options,hint){
+function embed(TiltshiftMap,node,options,hint){
   node.addEventListener('wheel',e=>{
     if(e.ctrlKey||e.metaKey)return
     e.stopPropagation()
@@ -89,7 +89,7 @@ const cities={
   austin:{name:'Austin',at:[-97.74035,30.27467]},
   'washington-dc':{name:'Washington, DC',at:[-77.01,38.89]}
 }
-const tour=[
+let tour=[
   ['new-york','flatiron','Flatiron Building'],
   ['new-york','chrysler','Chrysler Building'],
   ['new-york','oculus','The Oculus'],
@@ -104,20 +104,45 @@ const downtown={center:[-122.4009,37.7937],zoom:16.05,pitch:58,bearing:-32,altit
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const heroNode=$('hero'),stage=$('stage')
 let stop=0,turn=0
-const hero=embed($('hero-map'),{city:'new-york',place:'flatiron',labels:true,
-  ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
+// WebKit can request a preloaded fetch twice. Let the scene fetch the
+// city once, after the globe starts, while the larger picture is on its way.
+let hero,poster,cityReady=false
+async function startHero(){
+  const {TiltshiftMap}=await import('/tiltshift.js')
+  hero=embed(TiltshiftMap,$('hero-map'),{city:'new-york',place:'flatiron',labels:true,
+    ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
 
-// The credit line wraps as the city or viewport changes.
-const credits=$('hero-map').querySelector(':scope > div > div:last-child')
-if(credits)new ResizeObserver(()=>{
-  stage.style.setProperty('--credit-height',credits.offsetHeight+'px')
-}).observe(credits)
+  // The credit line wraps as the city or viewport changes.
+  const credits=$('hero-map').querySelector(':scope > div > div:last-child')
+  if(credits)new ResizeObserver(()=>{
+    stage.style.setProperty('--credit-height',credits.offsetHeight+'px')
+  }).observe(credits)
+  await hero.ready
+  // A loaded manifest can still mean an empty, black canvas. Wait until
+  // the worker has delivered the overview or the first block.
+  await new Promise(resolve=>{
+    const check=()=>{
+      const {overview,groundTiles,errors}=hero.getStats()
+      if(overview||groundTiles||errors)resolve()
+      else requestAnimationFrame(check)
+    }
+    check()
+  })
+  cityReady=true
+  if(landing)land()
+}
 
 const spot=city=>{
   const [lon,lat]=cities[city].at
   $('spot').textContent=`${Math.abs(lat).toFixed(2)}° N\u2002${Math.abs(lon).toFixed(2)}° W`
 }
 spot('new-york')
+
+function showPoster(){
+  const [,place,name]=tour[stop]
+  poster.alt=name
+  poster.src='/home/stills/'+place+'-'+theme()+'.webp'
+}
 
 async function visit(step){
   stop=(stop+step+tour.length)%tour.length
@@ -128,6 +153,7 @@ async function visit(step){
   spot(city)
   face(city)
   document.querySelector('[data-map]').href='/map?'+new URLSearchParams({city,...place?{place}:{},...theme()==='night'?{theme:'night'}:{}})
+  if(poster){showPoster();return}
   try{
     await hero.ready
     if(mine!==turn)return
@@ -145,7 +171,8 @@ const planet=createPlanet($('planet'),{theme:theme()},()=>wake())
 const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2
 const settle=t=>1-(1-t)**4
 const blend=(a,b,t)=>a+(b-a)*t
-let layout,view,route,began=0,landed=still,opened=false
+let layout,view,route,began=0,landed=still,landing=false,opened=false
+let covered=still,placed=false
 let shown=+(theme()==='night'),lighting,visible=true,frame=0,last=0
 
 function measure(){
@@ -161,12 +188,14 @@ function measure(){
     far:{x:w/2,y:text.offsetTop+text.offsetHeight+Math.min(w*.36,290),radius:Math.min(w*.31,230)}}
   stage.style.setProperty('--from-x',beacon[0]-box.x-box.w/2+'px')
   stage.style.setProperty('--from-y',beacon[1]-box.y-box.h/2+'px')
+  placed=false
   planet?.resize()
 }
 const aimed=city=>aim(cities[city].at,layout.beacon,layout.near)
 let current='new-york'
 function face(city){
   if(city===current)return
+  placed=false
   route={from:{lat:view.lat,lon:view.lon},to:aimed(city),start:performance.now(),marker:cities[current].at}
   current=city
   if(still)route.start=-1e9
@@ -187,17 +216,24 @@ function drawBeam([x,y]){
 }
 function land(){
   if(opened)return
+  landing=true
+  if(!cityReady)return
   opened=true
+  placed=false
   root.classList.remove('wait')
-  if(!still&&turn===0)hero.ready.then(()=>{if(turn===0)hero.show('flatiron',{duration:3600})}).catch(()=>{})
-  hero.ready.then(()=>hero.whenIdle()).then(showStills,showStills)
+  wake()
+  if(!still&&turn===0)hero.show('flatiron',{duration:3600})
 }
+// The box is opaque only after the opening transform has finished.
+stage.addEventListener('transitionend',event=>{
+  if(event.target===stage&&event.propertyName==='transform')covered=true
+})
 function render(now){
   frame=0
   if(!visible)return
   const moving=!landed||route||lighting
   // Slow clouds and stars need half the display rate at most.
-  if(!moving&&now-last<32){wake();return}
+  if(!still&&!moving&&now-last<32){wake();return}
   last=now
   const goal=aimed(current)
   if(!landed){
@@ -222,7 +258,12 @@ function render(now){
     shown=blend(lighting.from,lighting.to,ease(t))
     if(t===1)lighting=undefined
   }
-  planet?.set(view);planet?.light(shown);planet?.draw(still?40:now/1000+40)
+  planet?.set(view);planet?.light(shown)
+  planet?.draw(still?40:now/1000+40,opened&&covered?layout.box:undefined)
+  if(!still||moving)wake()
+  // Clouds and lighting keep changing after the beam has stopped moving.
+  if(placed&&landed&&!route)return
+  placed=landed&&!route&&!!began
   // Follow the city itself. During a long turn the marker rides the planet.
   const [x,y,front]=locate(cities[current].at,view),beacon=$('beacon')
   beacon.style.transform=`translate(${x}px,${y}px)`
@@ -230,7 +271,6 @@ function render(now){
   beacon.classList.toggle('off',!began||front<.1||!landed&&!opened)
   $('beam').style.opacity=opened&&route&&away>140?0:''
   drawBeam([x,y])
-  if(!still||moving)wake()
 }
 function wake(){if(!frame&&visible)frame=requestAnimationFrame(render)}
 function lightPlanet(){
@@ -245,22 +285,46 @@ function lightPlanet(){
 measure()
 new ResizeObserver(()=>{measure();wake()}).observe(heroNode)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(heroNode)
-const begin=()=>{if(!began){began=performance.now();wake()}}
+function begin(){
+  if(!began){began=performance.now();wake()}
+}
 if(planet)planet.load(theme()).catch(()=>{}).then(begin)
 else{landed=true;begin();land()}
 // A slow image must never keep the map closed.
 setTimeout(()=>{begin();if(!opened)setTimeout(land,2600)},3500)
 if(still)land()
 wake()
+requestAnimationFrame(()=>startHero().catch(error=>{
+  console.warn('City preview unavailable',error)
+  // Some in-app browsers have no WebGL 2. Keep the tour usable there
+  // with the same day and night views as the gallery.
+  if(hero){maps.splice(maps.indexOf(hero),1);hero.destroy()}
+  tour=tour.filter(([,place])=>document.querySelector('.gallery img[src="/home/stills/'+place+'-day.webp"]'))
+  poster=new Image()
+  $('hero-map').replaceChildren(poster)
+  visit(0)
+  poster.decode().catch(()=>{}).then(()=>{cityReady=true;land()})
+}))
 
-playground({theme,setTheme,onReady:layer=>maps.push(layer)})
+// Neither an example nor one of its imports should block the first frame.
+function nearby(section,load,rootMargin='800px'){
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return
+    observer.disconnect()
+    load()
+  },{rootMargin})
+  observer.observe($(section))
+}
+nearby('code',()=>import('/home/sdk/playground.js').then(({playground})=>{
+  playground({theme,setTheme,onReady:layer=>maps.push(layer)})
+}).catch(()=>{$('map-status').textContent='Map unavailable.'}))
 
 // Each example is a recipe from the repository. The pictures show what the
 // build tool drew with the parts up to that step. See tests/website/make.mjs.
 const words=/(#.*)|("[^"]*")|\b(for|in|if|else|def|return)\b|\b([a-z_]\w*)(?=\()/g
 const paint=text=>text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(words,(all,note,string,word,call)=>
   string?`<s>${string}</s>`:word?`<i>${word}</i>`:call?`<u>${call}</u>`:all)
-fetch('/home/make/examples.json').then(r=>r.ok?r.json():Promise.reject(Error('examples'))).then(examples=>{
+nearby('extend',()=>fetch('/home/make/examples.json').then(r=>r.ok?r.json():Promise.reject(Error('examples'))).then(examples=>{
   const list=$('examples'),steps=$('steps'),build=$('build')
   let shown=examples[0],chosen=0,timer
   const key=()=>`${shown.id}/${chosen+1}-${theme()}`
@@ -331,4 +395,4 @@ fetch('/home/make/examples.json').then(r=>r.ok?r.json():Promise.reject(Error('ex
     watch.disconnect();play()
   },{threshold:.35})
   watch.observe(build)
-}).catch(error=>console.error(error))
+}).catch(error=>console.error(error)))

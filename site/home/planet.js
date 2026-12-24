@@ -7,6 +7,7 @@ void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-
 const fragment=`#version 300 es
 precision highp float;
 uniform vec2 size,centre;
+uniform vec4 box;
 uniform float radius,ratio,night,clock,lat,lon,ready;
 uniform sampler2D dayMap,nightMap;
 out vec4 color;
@@ -31,6 +32,8 @@ float clouds(vec3 p){
 }
 void main(){
   vec2 at=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/ratio;
+  // The live city covers most of the close-up planet on a phone.
+  if(all(greaterThan(at,box.xy))&&all(lessThan(at,box.zw))){color=vec4(0.,0.,0.,1.);return;}
   vec2 page=size/ratio;
   vec2 v=vec2(at.x-centre.x,centre.y-at.y)/radius;
   float d=length(v),edge=1.2/radius;
@@ -40,7 +43,7 @@ void main(){
   vec3 dayTop=vec3(.60,.79,.95),dayLow=vec3(.93,.976,1.);
   vec3 blue=mix(dayTop,dayLow,smoothstep(0.,.62,at.y/page.y));
   vec3 space=mix(vec3(.018,.034,.088),vec3(.035,.066,.152),at.y/page.y);
-  for(int k=0;k<2;k++){
+  if(night>0.)for(int k=0;k<2;k++){
     float cell=k==0?17.:43.;
     vec2 id=floor(at/cell),in_=fract(at/cell);
     float pick=seed(id+float(k)*71.);
@@ -98,10 +101,14 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   for(const [kind,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
     const shader=gl.createShader(kind)
     gl.shaderSource(shader,text);gl.compileShader(shader);gl.attachShader(program,shader)
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(shader))
+    gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+    console.warn(gl.getProgramInfoLog(program))
+    gl.deleteProgram(program)
+    return null
+  }
   gl.useProgram(program)
   const at=new Proxy({},{get:(memo,name)=>memo[name]??=gl.getUniformLocation(program,name)})
   const slots=['day','night'],textures={},loads={}
@@ -130,14 +137,19 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
     width=canvas.clientWidth;height=canvas.clientHeight
     // The surface is soft. A bounded buffer keeps large displays cool.
     ratio=Math.min(devicePixelRatio||1,1.75,Math.sqrt(2600000/Math.max(1,width*height)))
-    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio)
+    const w=Math.round(width*ratio),h=Math.round(height*ratio)
+    if(canvas.width!==w)canvas.width=w
+    if(canvas.height!==h)canvas.height=h
   }
   return {
     load,resize,
     set(next){Object.assign(view,next)},
     light(value){night=value},
     reveal(value){ready=value},
-    draw(seconds){
+    draw(seconds,box){
+      // Leave the rounded corners and a margin for subpixel placement.
+      if(box)gl.uniform4f(at.box,box.x+12,box.y+12,box.x+box.w-12,box.y+box.h-12)
+      else gl.uniform4f(at.box,0,0,0,0)
       gl.viewport(0,0,canvas.width,canvas.height)
       gl.uniform2f(at.size,canvas.width,canvas.height)
       gl.uniform2f(at.centre,view.x,view.y)
