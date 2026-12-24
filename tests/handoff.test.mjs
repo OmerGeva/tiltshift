@@ -6,6 +6,8 @@ import {dirname,join} from 'node:path'
 import {accept,save} from '../scripts/handoff.mjs'
 
 const models=[['boston','citgo']],audit='tests/website/audit.json'
+const jpg=value=>Buffer.from([255,216,255,192,0,17,8,2,128,3,192,value,255,217])
+const images={day:jpg(1),night:jpg(2)}
 const record={description:'Sign',checked:'2026-12-01',license:'MIT',sources:[]}
 async function setup(t){
   const back=process.cwd(),dir=await mkdtemp(join(tmpdir(),'tiltshift-handoff-')),folder=join(dir,'build')
@@ -30,7 +32,7 @@ async function setup(t){
   await put('tiles/boston/landmarks/citgo/source.json',record)
   for(const theme of ['day','night'])await put(`site/home/license/portraits/boston/citgo-${theme}.webp`,theme)
   await put(audit,{models:['citgo','fenway'].map(id=>({id:'boston/'+id,...record})),cities:{boston:{a:1}}})
-  await save(folder,models,'same')
+  await save(folder,models,'same',images)
   await main()
   const edit=async(file,change)=>{const data=JSON.parse(await readFile(join(folder,file)));change(data);await put(join(folder,file),data)}
   return {folder,put,edit}
@@ -39,7 +41,8 @@ async function setup(t){
 test('the publishing job takes the files of the new model',async t=>{
   const {folder}=await setup(t)
   await writeFile('tiles/boston/landmarks/citgo-small.bkm','from an older version')
-  await accept(folder,models,'same')
+  assert.deepEqual(await accept(folder,models,'same'),images)
+  await assert.rejects(readFile('day.jpg'),{code:'ENOENT'})
   assert.equal(await readFile('tiles/boston/landmarks/citgo.bkm','utf8'),'sign')
   assert.equal(await readFile('tiles/boston/landmarks/fenway.bkm','utf8'),'ballpark')
   assert.equal(await readFile('tiles/boston/source.json','utf8'),await readFile('cities/boston/source.json','utf8'))
@@ -51,6 +54,9 @@ for(const [name,problem,change] of [
   ['a page',/Unexpected file/,({folder,put})=>put(join(folder,'site/home/license/index.html'),'')],
   ['another model',/Unexpected file/,({folder,put})=>put(join(folder,'tiles/boston/landmarks/fenway.bkm'),'')],
   ['a link',/Not a plain file/,({folder})=>symlink('/etc/hosts',join(folder,'link'))],
+  ['a missing screenshot',/night.jpg/,({folder})=>rm(join(folder,'night.jpg'))],
+  ['an invalid screenshot',/960 × 640/,({folder,put})=>put(join(folder,'day.jpg'),'wrong image')],
+  ['two identical screenshots',/identical/,({folder})=>writeFile(join(folder,'night.jpg'),images.day)],
   ['a missing portrait',/Missing from the build/,({folder})=>rm(join(folder,'site/home/license/portraits/boston/citgo-day.webp'))],
   ['a change to another model',/changed more of boston/,({edit})=>edit('tiles/boston/city.json',d=>{d.landmarks[1].name='x'})],
   ['a change to another city',/changed more of the catalog/,({edit})=>edit('tiles/catalog.json',d=>{d.cities[1].places=['x']})],

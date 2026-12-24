@@ -9,10 +9,10 @@ Work from the root of a Tiltshift checkout. A contribution lives in **one folder
 
 A request for a new model means the whole job, through to the live site, unless the user asks to stop earlier. It covers the merge and the release, so do not ask again. Stop and ask only if a check fails in a way you cannot fix, the rights are unclear, or the work grew beyond the request.
 
-1. **Model** · the sections below. Ends with one checked object folder.
+1. **Model** · the sections below. Ends with one checked object folder and inspected light and dark views.
 2. **Release** · `npm run release`. One command uploads the tiles, adds the model to [the buildings page](https://tiltshiftmaps.com/home/license/), merges the pull request, deploys the site and checks the live result. It should take under 3 minutes. **It makes the model public.**
 
-You do this yourself, here. No GitHub workflow builds or publishes models.
+For a PR-only request, stop after `npm run model -- pr`. Respect any requested approval before publishing screenshots or pushing. A maintainer can also release an existing PR through the [Release workflow](references/publish.md#from-github).
 
 ## Start in a sandbox or fresh clone
 
@@ -22,12 +22,12 @@ npm run setup
 
 This installs everything and downloads the current tiles (about 214 MB). Run it in the background while you research the site. It needs Node 22.16 or later and Python 3.13 or `uv`.
 
-Modelling needs no key. A release needs two things in the environment:
+Modelling and `npm run model -- pr --dry-run` need no key. To open a PR, sign in to GitHub with `gh` or `GH_TOKEN`. You need permission to push the model and `previews` branches to your origin and open or edit the PR. A full release also needs the following access.
 
 - **GitHub:** `gh` signed in, or `GH_TOKEN`, with permission to push a branch and merge
 - **Cloudflare:** `CLOUDFLARE_API_TOKEN`. See [the keys](references/publish.md#the-keys)
 
-If one is missing, finish and push the model, then tell the user which one to add. Never ask for a key in chat.
+If Cloudflare access is missing, finish the model and open the PR. If GitHub access is missing, leave a local dry run and report the missing access. Never ask for a key in chat.
 
 In a disposable clone, skip the worktree and use a plain branch named `ts/object/CITY/ID/model`. If the sandbox sets its own branch name, keep it and run `npm run work -- check object/CITY/ID` for the ownership check. If it blocks the browser download, set `CHANNEL=chrome` to use an installed Chrome.
 
@@ -109,9 +109,17 @@ When an overhead photo was available, compare a straight-down preview with it at
 
 On a task branch, run `npm run work -- check` before handoff. Deliver the object folder including `source.json`, upstream terms, known estimates, compressed sizes and evidence from the views you checked. Shared manifests, city-wide tiles, `tiles.json`, generated previews and downloaded references stay out of an object-only change. `npm run release` updates them. If the skill was installed globally, use `docs/objects.md` in the active checkout.
 
+## Required model PR format
+
+Every model PR starts with **Light mode** and **Dark mode** side by side, at the same angle and zoom. Keep the images first. Follow them with the model and city, a one-sentence change summary, measured near and far triangle counts and compressed sizes, sources and accuracy, and validation. Never commit screenshots to the model branch.
+
+1. Inspect the final shots. Write the actual measurements and estimates in `source.json`’s `description`. Commit the object folder with a specific one-line summary. Include `Visual-review` and `Overhead` trailers with your actual findings or the reason an overhead comparison was unavailable. See the [commit example](references/publish.md#prepare-the-review).
+2. Use `npm run model -- pr --dry-run` for a local draft in `.cache/model-pr.md`. Check that the correct model, estimates and inspection notes appear. For standalone lots, keep the same project and output variables as for [shots](references/lot.md).
+3. For PR-only work run `npm run model -- pr`. For a full city release run `npm run release` directly. Both create or update the same review. Verify both images on GitHub and report the PR link. Keep extra notes below the generated section.
+
 ## Release
 
-Look at the four screenshots, commit the object folder, then run `npm run release`. Nothing after that waits for a person. See [publishing](references/publish.md) for what it does and what to do when it stops.
+After the review above, a full release merges and deploys automatically. See [publishing](references/publish.md) for how to recover from errors.
 
 ## Verify a shared preview
 

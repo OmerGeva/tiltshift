@@ -73,4 +73,4 @@ npm run model -- sources
 
 The source check reads JSON without executing recipes. It verifies the record and its match to the city register. Human review establishes what the contributor actually used. Inspect Python recipes and their imports in an isolated environment before running them.
 
-Commit your object folder alone and open a pull request. A maintainer or their agent runs `npm run release` or the Release workflow on GitHub, which merges it and publishes it to tiltshiftmaps.com, as described in [the publishing steps](../.agents/skills/tiltshift-model/references/publish.md).
+Commit your object folder alone. Follow the [model PR format](../.agents/skills/tiltshift-model/references/publish.md#prepare-the-review) and run `npm run model -- pr --dry-run` to inspect the local draft. Run `npm run model -- pr` to open or refresh a PR with matching light and dark screenshots at the top. This leaves the PR open for review. A maintainer or their agent runs `npm run release` or the Release workflow on GitHub, which merges it and publishes it to tiltshiftmaps.com, as described in [the publishing steps](../.agents/skills/tiltshift-model/references/publish.md).

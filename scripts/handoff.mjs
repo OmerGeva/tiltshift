@@ -3,6 +3,7 @@
 // files these models can have, and makes the license page and downloads itself.
 import {cp,lstat,mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
+import {validatePair,views} from './model-review.mjs'
 import {isDeepStrictEqual} from 'node:util'
 
 const json=async path=>JSON.parse(await readFile(path,'utf8'))
@@ -30,13 +31,15 @@ async function walk(root,at=''){
 }
 const exists=path=>lstat(path).then(()=>true,()=>false)
 
-export async function save(folder,models,inputs){
+export async function save(folder,models,inputs,images){
+  validatePair(images)
   await rm(folder,{recursive:true,force:true})
   for(const [file,needed] of expected(models)){
     if(!needed&&!await exists(file))continue
     await mkdir(dirname(join(folder,file)),{recursive:true})
     await cp(file,join(folder,file))
   }
+  for(const theme of views)await writeFile(join(folder,theme+'.jpg'),images[theme])
   await writeFile(join(folder,'release.json'),JSON.stringify({inputs,models},null,2)+'\n')
 }
 
@@ -47,9 +50,15 @@ export async function accept(folder,models,inputs){
   if(made.inputs!==inputs||!isDeepStrictEqual(made.models,models))
     throw Error('The pull request or the models on main changed after the build. Start a new run')
   const files=expected(models),found=await walk(folder)
-  const odd=found.filter(f=>f!=='release.json'&&!files.has(f)),gone=[...files].filter(([f,needed])=>needed&&!found.includes(f))
+  const extras=['release.json',...views.map(theme=>theme+'.jpg')]
+  const odd=found.filter(f=>!extras.includes(f)&&!files.has(f)),gone=[...files].filter(([f,needed])=>needed&&!found.includes(f))
   if(odd.length)throw Error('Unexpected file in the build: '+odd[0])
   if(gone.length)throw Error('Missing from the build: '+gone[0][0])
+
+  // These go to the preview branch only. Never overlay them on the checkout.
+  const images={}
+  for(const theme of views)images[theme]=await readFile(join(folder,theme+'.jpg'))
+  validatePair(images)
 
   // Nothing else in the lists may differ from what is live.
   const cities=[...new Set(models.map(m=>m[0]))]
@@ -78,9 +87,10 @@ export async function accept(folder,models,inputs){
 
   for(const [city,id] of models)
     for(const old of ['','.bkm','-small.bkm'])await rm(`tiles/${city}/landmarks/${id}${old}`,{recursive:true,force:true})
-  for(const file of found)if(file!=='release.json'){
+  for(const file of found)if(files.has(file)){
     await mkdir(dirname(file),{recursive:true})
     await cp(join(folder,file),file)
   }
   for(const city of cities)await cp(`cities/${city}/source.json`,`tiles/${city}/source.json`)
+  return images
 }

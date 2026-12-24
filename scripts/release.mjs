@@ -13,6 +13,8 @@ import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
 import {readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual,parseArgs} from 'node:util'
+import {measurements,screenshots} from './model-review.mjs'
+import {pushReview,reviewText} from './model-pr.mjs'
 import {accept,save} from './handoff.mjs'
 import {checkInstalled} from './installed.mjs'
 import {liveRelease,releaseNames} from './release-check.mjs'
@@ -82,7 +84,7 @@ async function prepare(){
     git('fetch','--quiet','origin','main',`+refs/pull/${pull}/head:refs/pull/${pull}`)
     git('checkout','--quiet','-B',branch,'refs/pull/'+pull)
   }else{
-    if(!branch||branch==='main')throw Error('Commit the model on its own branch first')
+    if(!branch||branch==='main'||branch==='previews')throw Error('Commit the model on its own branch first')
     read('gh','auth','status')
     git('fetch','--quiet','origin','main')
   }
@@ -111,10 +113,11 @@ async function page(models){
   await node('tests/website/license.mjs')
   await node('tests/website/proof.mjs')
 }
-async function merge(branch,names){
+async function merge(branch,names,review,images){
   git('add','--',...shared)
   if(git('diff','--cached','--name-only'))git('commit','--quiet','-m','Release '+names)
   const head=git('rev-parse','HEAD')
+  const url=pushReview({branch,pull,review,images})
   if(pull){
     // One push puts the merge on main, or fails if main moved. GitHub then
     // marks the pull request as merged. A fork's own branch stays as it is.
@@ -123,13 +126,9 @@ async function merge(branch,names){
     catch(error){throw Error(error.message+'\nIf main changed in the meantime, run this again')}
     return
   }
-  git('push','--quiet','--set-upstream','origin','HEAD:refs/heads/'+branch)
-  if(!Number(read('gh','pr','list','--head',branch,'--json','number','--jq','length')))
-    read('gh','pr','create','--head',branch,'--base','main','--title','Add '+names,
-      '--body',`Adds ${names}. The model, its sources and all checks were completed before this release.`)
   // GitHub needs a moment to see a new commit.
   for(let tries=1;;tries++){
-    try{read('gh','pr','merge',branch,'--merge','--match-head-commit',head);break}
+    try{read('gh','pr','merge',url,'--merge','--match-head-commit',head);break}
     catch(error){
       if(tries===6)throw Error(error.message+'\nIf someone else published first, run this again')
       await new Promise(done=>setTimeout(done,2000))
@@ -187,28 +186,32 @@ async function main(){
   await leftovers()
   const models=await pending(),names=releaseNames(models),from=pull&&inputs()
   if(!models.length)throw Error('Every model here is already live')
+  let images,review
   if(take){
     say('Checking the build of '+names)
-    await accept(take,models,from)
+    images=await accept(take,models,from)
     if((await pending()).length)throw Error('The build does not match its recipes')
     await run(bare,python,'tests/website/audit.py','--bundles')
     await node('tests/website/license.mjs')
+    review=reviewText(await measurements(models))
     say('Uploading the tiles')
     await run(process.env,process.execPath,'scripts/tiles.mjs','publish')
   }else{
     say('Building '+names)
     for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
+    review=reviewText(await measurements(models))
+    images=await screenshots(review.rows[0],node)
     const local=dry||made
     say(local?'Making the license page':'Uploading the tiles and making the license page')
     // The upload is not visible to anyone until tiles.json is on main.
     const work=await Promise.allSettled([page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[])])
     const failed=work.find(w=>w.status==='rejected')
     if(failed)throw failed.reason
-    if(made)await save(made,models,from)
+    if(made)await save(made,models,from,images)
     if(local)return say('Ready. Nothing was published')
   }
   say('Merging')
-  await merge(branch,names)
+  await merge(branch,names,review,images)
   await deploy(models,branch)
 }
 try{await main()}catch(error){
