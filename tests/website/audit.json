@@ -33160,6 +33160,65 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/william-vale",
+   "audited": "2026-12-24",
+   "name": "The William Vale",
+   "description": "Original model at 111 North 12th Street. NYC Open Data BIN 3399881 gives a roughly 76 by 60 m envelope, street bearings and 250 ft (76.2 m) roof. The two podiums, inset tower, braces, balcony spacing, pool, planting, rooftop equipment and lighting are estimates. NYC 2024 Orthos on ArcGIS blocked access, and photo search yielded oblique views only. No overhead imagery used.",
+   "checked": "2026-12-24",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "DOITT 1284314, BIN 3399881",
+     "use": "Block envelope, street alignment, position and 250 ft roof height.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.thewilliamvale.com/dining/westlight/",
+     "terms": "reference-only",
+     "use": "Address and identity of rooftop bar."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.cvent.com/venues/brooklyn/hotel/the-william-vale-hotel/venue-c432eae6-3031-4cf2-a417-13a04bac63b4",
+     "terms": "reference-only",
+     "use": "Exterior photograph showing white V braces, stacked balconies and rooftop screen."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.loveandwar.com/projects/the-william-vale",
+     "terms": "reference-only",
+     "use": "Oblique construction view showing split podium, lawn paths and rooftop setbacks."
+    },
+    {
+     "kind": "reference",
+     "url": "https://theluxurylist.nyc/pt-br/ir-ou-nao-ao-brooklyn-eis-a-questao/",
+     "terms": "reference-only",
+     "use": "Pool terrace beside dark glazing and timber-colored screen."
+    },
+    {
+     "kind": "reference",
+     "url": "https://newyorkyimby.com/2015/05/the-william-vale-hotel-rises-at-55-wythe-avenue-in-williamsburg.html",
+     "terms": "reference-only",
+     "use": "Public garden frontage on Wythe Avenue."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/william-vale/model.py",
+   "recipeSha256": "2ee25e663fbd201d461d5a4517c058972304471446a3e7cda95e52a2f3bad3d0",
+   "files": {
+    "landmarks/william-vale.bkm": "33bb8f5152ca29c040674d97fdc04c5c1c300b80ad7589fdce9b2d0aac61f79b",
+    "landmarks/william-vale-small.bkm": "d1274a78c296a690fd878aca453d341c52a8da87c9634abfdac892400205991c"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/williamsburg-bridge",
    "name": "Williamsburg Bridge",
@@ -37099,8 +37158,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/palace-of-fine-arts",
    "audited": "2026-12-24",
+   "id": "san-francisco/palace-of-fine-arts",
    "name": "Palace of Fine Arts",
    "description": "Palace of Fine Arts rotunda and flanking colonnades at 3601 Lyon Street. DataSF outlines locate the five replaced structures. USGS returns above local grade give a dome apex near 49 m, lintels near 18 m and square attic blocks near 22 m. The arch profiles, shaft spacing, mouldings, colors and night lighting are estimates. Garden trees represent clusters of high returns outside the footprints. Their positions and heights are approximate, adjusted for path clearance. Original geometry omits sculpture, reliefs and lettering. The exhibition hall and lagoon remain in the city survey.",
    "checked": "2026-12-24",
@@ -47763,7 +47822,7 @@
  },
  "live": {
   "date": "2026-12-24",
-  "cited": 411,
+  "cited": 412,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -49685,6 +49744,11 @@
     "bin": "3398591",
     "construction_year": "2013",
     "height_roof": "348"
+   },
+   "3399881": {
+    "bin": "3399881",
+    "construction_year": "2016",
+    "height_roof": "250"
    },
    "3400004": {
     "bin": "3400004",
