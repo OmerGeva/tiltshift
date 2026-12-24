@@ -1,13 +1,18 @@
 name: Release
 run-name: Release pull request ${{ inputs.pull_request }}
 # Does what npm run release does, for the models of one pull request.
-# Read the recipes first. A recipe is code.
+# Read the recipes first. A recipe is code. The checkbox on a pull request
+# starts this too, see release-comment.yml.
 on:
   workflow_dispatch:
     inputs:
       pull_request:
         description: Number of the pull request with the finished models
         required: true
+        type: string
+      head:
+        description: Commit to release. Leave empty for the newest
+        required: false
         type: string
 permissions:
   contents: read
@@ -17,11 +22,45 @@ concurrency:
   cancel-in-progress: false
 env:
   PULL: ${{ inputs.pull_request }}
+  HEAD: ${{ inputs.head }}
   GIT_AUTHOR_NAME: github-actions[bot]
   GIT_COMMITTER_NAME: github-actions[bot]
   GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
   GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
 jobs:
+  # These three only write the progress into the pull request's comment.
+  building:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: &comment {contents: read, pull-requests: write}
+    steps:
+      - &main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
+      - run: node scripts/release-comment.mjs report building
+        env: &token
+          GH_TOKEN: ${{ github.token }}
+  waiting:
+    needs: [building, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: *comment
+    steps:
+      - *main
+      - run: node scripts/release-comment.mjs report waiting
+        env: *token
+  finished:
+    needs: [waiting, build, publish]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: *comment
+    steps:
+      - *main
+      - run: node scripts/release-comment.mjs report ${{ needs.publish.result == 'success' && 'live' || 'failed' }}
+        env: *token
+
   # Recipes run here, where there is no key to take.
   build:
     if: github.ref == 'refs/heads/main'
@@ -35,7 +74,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: '3.13'}
       - run: npm run setup
-      - run: npm run release -- --build "$RUNNER_TEMP/release" --pull "$PULL"
+      - run: npm run release -- --build "$RUNNER_TEMP/release" --pull "$PULL" ${HEAD:+--head "$HEAD"}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
@@ -68,7 +107,7 @@ jobs:
       - name: Upload, merge and deploy
         run: |
           gh auth setup-git
-          npm run release -- --publish "$RUNNER_TEMP/release" --pull "$PULL"
+          npm run release -- --publish "$RUNNER_TEMP/release" --pull "$PULL" ${HEAD:+--head "$HEAD"}
         env:
           GH_TOKEN: ${{ github.token }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

@@ -1,8 +1,10 @@
 // Carry a build from the job that ran the recipes to the job with the keys.
 // A recipe is code, so the second job trusts nothing here. It takes only the
 // files these models can have, and makes the license page and downloads itself.
+import {createHash} from 'node:crypto'
 import {cp,lstat,mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
+import {lotFiles,lotFolder} from './lots.mjs'
 import {validatePair,views} from './model-review.mjs'
 import {isDeepStrictEqual} from 'node:util'
 
@@ -11,7 +13,7 @@ const audit='tests/website/audit.json'
 
 /** Every file a release of these models may change, and if it must exist. */
 function expected(models){
-  const files=new Map([[audit,true],['tiles/catalog.json',true]])
+  const files=new Map(models.length?[[audit,true],['tiles/catalog.json',true]]:[])
   for(const [city,id] of models){
     const at=`tiles/${city}/landmarks/${id}`
     files.set(`tiles/${city}/city.json`,true).set(at+'.bkm',true).set(at+'/source.json',true).set(at+'-small.bkm',false)
@@ -31,7 +33,10 @@ async function walk(root,at=''){
 }
 const exists=path=>lstat(path).then(()=>true,()=>false)
 
-export async function save(folder,models,inputs,images){
+/** Where the files of a lot are in the build, and on this computer. */
+const parts=lot=>[...lotFiles(lot)].map(([file,needed])=>[`lots/${lot.project}/${file}`,`${lotFolder(lot.project)}/${file}`,needed])
+
+export async function save(folder,models,inputs,images,lots=[]){
   validatePair(images)
   await rm(folder,{recursive:true,force:true})
   for(const [file,needed] of expected(models)){
@@ -39,19 +44,25 @@ export async function save(folder,models,inputs,images){
     await mkdir(dirname(join(folder,file)),{recursive:true})
     await cp(file,join(folder,file))
   }
+  for(const lot of lots)for(const [to,from,needed] of parts(lot)){
+    if(!needed&&!await exists(from))continue
+    await mkdir(dirname(join(folder,to)),{recursive:true})
+    await cp(from,join(folder,to))
+  }
   for(const theme of views)await writeFile(join(folder,theme+'.jpg'),images[theme])
-  await writeFile(join(folder,'release.json'),JSON.stringify({inputs,models},null,2)+'\n')
+  await writeFile(join(folder,'release.json'),JSON.stringify({inputs,models,lots},null,2)+'\n')
 }
 
 /** The same list and inputs must come out of this checkout, or the pull
  * request or main changed since the build. */
-export async function accept(folder,models,inputs){
+export async function accept(folder,models,inputs,lots=[]){
   const made=await json(join(folder,'release.json'))
-  if(made.inputs!==inputs||!isDeepStrictEqual(made.models,models))
+  if(made.inputs!==inputs||!isDeepStrictEqual(made.models,models)||!isDeepStrictEqual(made.lots??[],lots))
     throw Error('The pull request or the models on main changed after the build. Start a new run')
-  const files=expected(models),found=await walk(folder)
+  const files=expected(models),mine=lots.flatMap(parts)
+  const listed=new Map([...files,...mine.map(([file,,needed])=>[file,needed])]),found=await walk(folder)
   const extras=['release.json',...views.map(theme=>theme+'.jpg')]
-  const odd=found.filter(f=>!extras.includes(f)&&!files.has(f)),gone=[...files].filter(([f,needed])=>needed&&!found.includes(f))
+  const odd=found.filter(f=>!extras.includes(f)&&!listed.has(f)),gone=[...listed].filter(([f,needed])=>needed&&!found.includes(f))
   if(odd.length)throw Error('Unexpected file in the build: '+odd[0])
   if(gone.length)throw Error('Missing from the build: '+gone[0][0])
 
@@ -59,6 +70,22 @@ export async function accept(folder,models,inputs){
   const images={}
   for(const theme of views)images[theme]=await readFile(join(folder,theme+'.jpg'))
   validatePair(images)
+
+  // A lot stands alone, so its own files have to agree with its recipe.
+  for(const {project,city,id} of lots){
+    const root=join(folder,'lots',project,city),from=`examples/${project}/cities/${city}`,recipe=`${from}/landmarks/${id}`
+    const made=await json(join(root,'city.json')),{build,...record}=await json(join(root,'landmarks',id,'source.json'))
+    if(made.id!==city||made.landmarks.length!==1||made.landmarks[0].id!==id)throw Error('The build of '+project+' holds something else')
+    if(!isDeepStrictEqual(record,await json(recipe+'/source.json'))||!isDeepStrictEqual(await json(join(root,'source.json')),await json(from+'/source.json'))||
+      build?.recipeSha256!==createHash('sha256').update(await readFile(recipe+'/model.py')).digest('hex'))
+      throw Error('The build does not match the sources of '+project)
+  }
+  for(const {project} of lots)await rm(lotFolder(project),{recursive:true,force:true})
+  const place=async()=>{for(const [from,to] of mine)if(found.includes(from)){
+    await mkdir(dirname(to),{recursive:true})
+    await cp(join(folder,from),to)
+  }}
+  if(!models.length){await place();return images}
 
   // Nothing else in the lists may differ from what is live.
   const cities=[...new Set(models.map(m=>m[0]))]
@@ -91,6 +118,7 @@ export async function accept(folder,models,inputs){
     await mkdir(dirname(file),{recursive:true})
     await cp(join(folder,file),file)
   }
+  await place()
   for(const city of cities)await cp(`cities/${city}/source.json`,`tiles/${city}/source.json`)
   return images
 }

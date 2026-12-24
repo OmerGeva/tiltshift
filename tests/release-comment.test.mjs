@@ -1,0 +1,89 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {bot,comment,main,releasable,ticked} from '../scripts/release-comment.mjs'
+
+const head='a'.repeat(40),newer='b'.repeat(40),repo='example/map',run='https://github.test/run'
+const tick=body=>body.replace('- [ ]','- [x]')
+const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited',issue:{number:7},comment:{id:1,body,user:{login:user}},
+  changes:{body:{from}},sender:{login:'maintainer',type}})
+
+/** A pull request with its comments. Every write is recorded. */
+function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false}={}){
+  const comments=body?[{id:1,body,user:{login:bot}}]:[],log=[]
+  const pull={number:7,head:{sha:at},state,merged,base:{ref:'main'},draft}
+  const api=(path,method='GET',data)=>{
+    if(method!=='GET')log.push([method,path.replace('repos/example/map/',''),data])
+    if(path.includes('/files'))return files.map(filename=>({filename}))
+    if(path.includes('/permission'))return {permission}
+    if(path.includes('/pulls?'))return [pull]
+    if(path.endsWith('/pulls/7'))return pull
+    if(method==='GET'&&path.includes('/comments'))return comments
+  }
+  return {api,log}
+}
+
+test('only pull requests with nothing but models get the checkbox',async()=>{
+  assert.ok(releasable(['cities/boston/landmarks/hall/model.py','cities/boston/landmarks/hall/source.json']))
+  assert.ok(releasable(['examples/tower/README.md','examples/tower/cities/town/city.json','examples/tower/cities/town/landmarks/tower/model.py']))
+  assert.ok(!releasable(['cities/boston/landmarks/hall/model.py','scripts/site.mjs']))
+  assert.ok(!releasable(['examples/tower/README.md']))
+  assert.ok(!releasable(['examples/tower/run.sh','examples/tower/cities/town/landmarks/tower/model.py']))
+  assert.ok(!releasable(['cities/boston/city.json']))
+  const good=site();await main(['offer'],{repo,pull:'7',api:good.api})
+  assert.deepEqual(good.log,[['POST','issues/7/comments',{body:comment(head)}]])
+  for(const other of [{files:['src/map.ts']},{draft:true},{state:'closed'},{body:comment(head,'building',run)}]){
+    const {api,log}=site(other);await main(['offer'],{repo,pull:'7',api});assert.deepEqual(log,[])
+  }
+  const mixed=site({files:['cities/boston/landmarks/hall/model.py','src/map.ts'],body:comment(head)})
+  await main(['offer'],{repo,pull:'all',api:mixed.api})
+  assert.equal(mixed.log[0][0],'DELETE','the box goes away once the pull request holds something else')
+})
+
+test('a push clears the box and names the new commit',async()=>{
+  const {api,log}=site({at:newer,body:tick(comment(head))})
+  await main(['offer'],{repo,pull:'7',api})
+  assert.deepEqual(log,[['PATCH','issues/comments/1',{body:comment(newer)}]])
+})
+
+test('ticking the box starts one release of the commit it names',async()=>{
+  const {api,log}=site()
+  await main(['start'],{repo,event:edit(tick(comment(head)).replaceAll('\n','\r\n')),run,api})
+  assert.match(log[0][2].body,/Building `aaaaaaa`/)
+  assert.deepEqual(log[1],['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head}}])
+  assert.equal(log.length,2)
+})
+
+test('anything other than a person ticking the bot\'s own box does nothing',()=>{
+  const on=tick(comment(head))
+  assert.equal(ticked(edit(on)),head)
+  assert.equal(ticked(edit(on,comment(head,'failed',run))),undefined,'the text changed as well')
+  assert.equal(ticked(edit(tick(comment(head,'failed',run)),comment(head,'failed',run))),head,'try again after a failure')
+  assert.equal(ticked(edit(on,on)),undefined,'the box was on already')
+  assert.equal(ticked(edit(comment(head),on)),undefined,'turned off')
+  assert.equal(ticked(edit(on.replaceAll('a'.repeat(40),newer))),undefined,'another commit')
+  assert.equal(ticked(edit(on,comment(head),{user:'contributor'})),undefined)
+  assert.equal(ticked(edit(on,comment(head),{type:'Bot'})),undefined)
+  assert.equal(ticked({...edit(on),action:'created'}),undefined)
+})
+
+test('no release without write access, after a new push or on a closed pull request',async()=>{
+  for(const [setup,want] of [[{permission:'read'},comment(head)],[{at:newer},comment(newer)],[{state:'closed'}]]){
+    const {api,log}=site(setup)
+    await main(['start'],{repo,event:edit(tick(comment(head))),run,api})
+    assert.deepEqual(log.map(l=>l[2].body),want?[want]:[])
+  }
+})
+
+test('the comment follows the release and offers another try',async()=>{
+  const report=async(state,setup,inputs={head})=>{
+    const {api,log}=site({body:comment(head,'building',run),...setup})
+    await main(['report',state],{repo,pull:'7',event:{inputs},run,api})
+    return log[0]?.[2].body
+  }
+  assert.match(await report('waiting'),/Review deployments/)
+  assert.match(await report('live',{merged:true}),/Live on/)
+  assert.match(await report('failed'),/- \[ \] \*\*Release/)
+  assert.match(await report('failed',{merged:true}),/Re-run failed jobs/)
+  assert.equal(await report('waiting',{},{head:newer}),undefined,'a newer push has its own comment')
+  assert.equal(await report('live',{body:undefined}),undefined,'started by hand, without a comment')
+})

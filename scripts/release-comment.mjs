@@ -1,0 +1,98 @@
+// The comment with the release checkbox on a model's pull request. Only this
+// script from main runs, never anything from the pull request.
+//   offer             add or refresh the comment after a push
+//   start             someone changed the comment. Start a release if the box is on
+//   report STATE      say how far a release is: building, waiting, live or failed
+import {spawnSync} from 'node:child_process'
+import {readFile} from 'node:fs/promises'
+import {pathToFileURL} from 'node:url'
+
+const mark=/^<!-- tiltshift release ([a-f0-9]{40}) -->/
+const empty='- [ ] **Release to tiltshiftmaps.com**'
+const model=/^(cities\/[a-z0-9-]+\/landmarks\/[a-z0-9-]+\/|examples\/[a-z0-9-]+\/(README\.md$|cities\/))/
+export const bot='github-actions[bot]'
+
+/** Only a pull request with nothing but models can go live this way. */
+export const releasable=files=>files.some(f=>f.includes('/landmarks/'))&&files.every(f=>model.test(f))
+
+export function comment(head,state='offer',run=''){
+  const at='`'+head.slice(0,7)+'`',box=`${empty}\n\nRead the recipe first, since it runs as code. Ticking the box builds ${at}. You approve the result before anything goes live.`
+  const text={
+    offer:box,
+    building:`**Building ${at}** · [progress](${run})\n\nThis takes a few minutes. Nothing is live yet.`,
+    waiting:`**Ready to go live** · [review and approve](${run})\n\nChoose **Review deployments** there. That merges this pull request and updates tiltshiftmaps.com.`,
+    live:`**Live on [tiltshiftmaps.com](https://tiltshiftmaps.com/map)** · [details](${run})`,
+    failed:`The last release stopped · [see why](${run})\n\n${box}`,
+    stuck:`**Merged, but the site was not updated** · [see why](${run})\n\nChoose **Re-run failed jobs** there to try again.`
+  }[state]
+  if(!text)throw Error('Unknown state '+state)
+  return `<!-- tiltshift release ${head} -->\n### Release\n\n${text}\n`
+}
+
+/** The commit to release, if this edit is someone ticking the box. */
+export function ticked({action,comment:{body,user}={},changes,sender}){
+  const head=mark.exec(body??'')?.[1],on=empty.replace('[ ]','[x]')
+  if(action!=='edited'||!head||user?.login!==bot||sender?.type!=='User')return
+  const lines=text=>(text??'').replaceAll('\r\n','\n').replace(/^- \[X\]/m,'- [x]').split('\n')
+  // Nothing but the box may differ, so the comment still says what it did.
+  if(!lines(changes?.body?.from).includes(empty)||!lines(body).includes(on))return
+  if(lines(body).join('\n').replace(on,empty).trimEnd()!==lines(changes.body.from).join('\n').trimEnd())return
+  return head
+}
+
+export function github(path,method='GET',data){
+  const args=['api','--method',method,path]
+  if(data)args.push('--input','-')
+  else if(method==='GET')args.push('--paginate','--slurp')
+  const {status,error,stdout,stderr}=spawnSync('gh',args,{encoding:'utf8',maxBuffer:64*1024*1024,input:data&&JSON.stringify(data)})
+  if(error||status)throw error??Error(stderr.trim())
+  if(!stdout.trim())return
+  const out=JSON.parse(stdout)
+  return method!=='GET'||data?out:Array.isArray(out[0])?out.flat():out[0]
+}
+
+export async function main([action,state],{repo,event,run,pull,api=github}){
+  const root='repos/'+repo
+  const mine=number=>api(`${root}/issues/${number}/comments?per_page=100`).find(c=>c.user.login===bot&&mark.test(c.body))
+  const write=(old,number,body)=>old?api(`${root}/issues/comments/${old.id}`,'PATCH',{body}):api(`${root}/issues/${number}/comments`,'POST',{body})
+  if(action==='offer'){
+    const pulls=pull==='all'?api(root+'/pulls?state=open&base=main&per_page=100'):[api(`${root}/pulls/${pull}`)]
+    for(const {number,head,state:open,base,draft} of pulls){
+      if(open!=='open'||base.ref!=='main'||draft)continue
+      const old=mine(number)
+      if(releasable(api(`${root}/pulls/${number}/files?per_page=100`).flatMap(f=>[f.filename,f.previous_filename??[]].flat()))){
+        // An offer for this commit may already be under way.
+        if(mark.exec(old?.body??'')?.[1]!==head.sha)write(old,number,comment(head.sha))
+      }else if(old)api(`${root}/issues/comments/${old.id}`,'DELETE')
+    }
+    return
+  }
+  if(action==='start'){
+    const head=ticked(event)
+    if(!head)return
+    const {number}=event.issue,{login}=event.sender,put=body=>write(event.comment,number,body)
+    const {permission}=api(`${root}/collaborators/${login}/permission`)
+    if(!['admin','write'].includes(permission))return put(comment(head))
+    const now=api(`${root}/pulls/${number}`)
+    if(now.state!=='open')return
+    if(now.head.sha!==head)return put(comment(now.head.sha))
+    put(comment(head,'building',`https://github.com/${repo}/actions/workflows/release.yml`))
+    try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs:{pull_request:String(number),head}})}
+    catch(error){put(comment(head,'failed',run));throw error}
+    return
+  }
+  if(action==='report'){
+    const old=mine(pull)
+    if(!old)return
+    const now=api(`${root}/pulls/${pull}`),head=mark.exec(old.body)[1]
+    // After a new push the comment offers that one instead.
+    if(event.inputs?.head&&event.inputs.head!==head)return
+    return write(old,pull,comment(head,state==='failed'&&now.merged?'stuck':state,run))
+  }
+  throw Error('Use offer, start or report STATE')
+}
+
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
+  const {GITHUB_REPOSITORY:repo,GITHUB_EVENT_PATH:path,GITHUB_SERVER_URL:server,GITHUB_RUN_ID:id,PULL:pull}=process.env
+  await main(process.argv.slice(2),{repo,pull,event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
+}
