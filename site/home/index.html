@@ -25,7 +25,8 @@
 <link rel="icon" href="/mark.svg">
 <script>
   // The map used to open here. Send its shared links on.
-  if(/[?&](city|place|view|local)\b/.test(location.search))location.replace('/map'+location.search+location.hash)
+  const shared=/[?&](city|place|view|local)\b/.test(location.search)
+  if(shared)location.replace('/map'+location.search+location.hash)
   // Settle the theme before the first paint.
   let saved
   try{saved=localStorage.getItem('bk-theme')}catch{}
@@ -34,9 +35,10 @@
   if(wanted?wanted==='night':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('night')
   // The box opens once the planet is in place. Without scripts it is simply there.
   document.documentElement.classList.add('wait','early')
-  const earth=document.createElement('link')
-  Object.assign(earth,{rel:'preload',as:'image',fetchPriority:'high',href:'/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'-small.webp'})
-  document.head.append(earth)
+  // Pass the request itself to the globe. WebKit can fetch a preloaded
+  // image again when the renderer asks for its encoded bytes.
+  const earth='/home/earth-'+(document.documentElement.classList.contains('night')?'night':'day')+'-small.webp'
+  if(!shared)window.__GLOBE__={url:earth,response:fetch(earth,{priority:'high'}).catch(()=>{})}
 </script>
 <link rel="preload" href="/home/font/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home/home.css">

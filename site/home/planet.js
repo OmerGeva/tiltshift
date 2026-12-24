@@ -94,6 +94,24 @@ void main(){
   color=vec4(mix(ground,sky,smoothstep(1.-edge,1.+edge,d)),1.);
 }`
 
+// Uploading an HTML image can synchronously decode the WebP a second
+// time, even after image.decode(). Give the decoder the original bytes.
+async function surface(url,priority){
+  const opening=window.__GLOBE__
+  if(opening?.url===url)delete window.__GLOBE__
+  const response=await (opening?.url===url?opening.response:fetch(url,{priority}))
+  if(!response?.ok)throw Error('Globe image unavailable')
+  const file=await response.blob()
+  if(typeof createImageBitmap==='function'){
+    try{return await createImageBitmap(file)}catch{}
+  }
+  // Some WebKit versions can display more formats than they can turn
+  // into a bitmap. Keep the same bytes for the fallback.
+  const image=new Image(),src=URL.createObjectURL(file)
+  try{image.src=src;await image.decode();return image}
+  finally{URL.revokeObjectURL(src)}
+}
+
 export function createPlanet(canvas,{theme},changed=()=>{}){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!gl)return null
@@ -120,21 +138,26 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   })
   // A quarter of the pixels is enough to start from afar. The full picture
   // follows and replaces it before or soon after the planet is close.
-  const load=(name,scene)=>loads[name]??=put(name,'-small').then(()=>{
-    // On slow links, leave the last half second of the zoom to start
-    // the close-up even if the city is still loading.
-    const next=scene?Promise.race([scene,new Promise(done=>setTimeout(done,2500))]):Promise.resolve()
+  const load=(name,scene)=>loads[name]??=put(name,'-small').then(url=>{
+    // The first texture shares the connection with the font and page.
+    // At 300 kB/s for its share, both the city and full texture fit in
+    // the zoom. With slower or unknown throughput, let the city go first.
+    const sample=performance.getEntriesByName(new URL(url,document.baseURI).href,'resource').at(-1)
+    const fast=sample?.transferSize&&sample.responseStart&&
+      sample.encodedBodySize>=300*(sample.responseEnd-sample.responseStart)
+    const next=scene&&!fast?Promise.race([scene,new Promise(done=>setTimeout(done,2500))]):Promise.resolve()
     next.then(()=>put(name,'')).then(changed,()=>{})
   },()=>put(name,''))
   const put=async(name,size)=>{
-    const image=new Image()
-    image.src='/home/earth-'+name+size+'.webp'
-    await image.decode()
+    const url='/home/earth-'+name+size+'.webp'
+    const image=await surface(url,size?'high':'low')
     gl.activeTexture(gl.TEXTURE0+slots.indexOf(name));gl.bindTexture(gl.TEXTURE_2D,textures[name])
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)}
+    finally{image.close?.()}
     gl.generateMipmap(gl.TEXTURE_2D)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     for(const wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE)
+    return url
   }
 
   let width=1,height=1,ratio=1,view={x:0,y:0,radius:1,lat:0,lon:0},night=+(theme==='night'),ready=0

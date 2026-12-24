@@ -21,7 +21,20 @@ await session(async(browser,_origin,family)=>{
   const errors=watch(page)
   try{
     await page.addInitScript(()=>{
-      const gl=WebGL2RenderingContext.prototype,draw=gl.drawArrays
+      // Refuse one bitmap. Its image fallback must reuse the download.
+      // The later uploads should release their decoded bitmaps.
+      const bitmap=window.createImageBitmap
+      let refuse=true
+      window.createImageBitmap=async(...args)=>{
+        if(refuse){refuse=false;throw Error('Bitmap decoder unavailable')}
+        return bitmap.apply(window,args)
+      }
+      window.textures=[]
+      const gl=WebGL2RenderingContext.prototype,draw=gl.drawArrays,tex=gl.texImage2D
+      gl.texImage2D=function(...args){
+        if(this.canvas.id==='planet'&&args.length===6)textures.push(args.at(-1))
+        return tex.apply(this,args)
+      }
       gl.drawArrays=function(...args){
         if(this.canvas.id==='planet')window.globeFrames=(window.globeFrames||0)+1
         return draw.apply(this,args)
@@ -39,6 +52,13 @@ await session(async(browser,_origin,family)=>{
     await page.waitForFunction(()=>!document.documentElement.classList.contains('wait'))
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#stage')).transform==='none')
     assert.equal(await page.locator('#hero-map a').count()>0,true)
+    await page.waitForFunction(()=>textures.length===4)
+    assert.deepEqual(await page.evaluate(()=>textures.map(x=>x instanceof HTMLImageElement?'image':
+      x.width?'open':'closed').sort()),['closed','closed','closed','image'])
+    for(const theme of ['day','night'])for(const size of ['-small','']){
+      const path='/home/earth-'+theme+size+'.webp'
+      assert.equal(requests.filter(r=>r===path).length,1,path)
+    }
     for(const name of ['city.json','terrain.bkh','overview.bka']){
       assert.equal(requests.filter(r=>r==='/tiles/new-york/'+name).length,1,name)
     }
