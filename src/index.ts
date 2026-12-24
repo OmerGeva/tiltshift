@@ -14,7 +14,7 @@ import type { Animation, CityManifest, Destination, Events, Landmark, LngLat, La
 export type * from './types';
 
 /** @internal City data that is already on its way. */
-export interface Seed {city:Promise<{city:CityManifest;extra:number}>; head:Head; cover?:ReturnType<typeof cityCover>}
+export interface Seed {singleFrame?:boolean;city:Promise<{city:CityManifest;extra:number}>; head:Head; cover?:ReturnType<typeof cityCover>}
 
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const defaults:View={center:[0,0],zoom:17,pitch:52,bearing:0,altitude:0};
@@ -438,6 +438,9 @@ export class TiltshiftMap {
     }
     const batches=this.visible=this.stream.draw();
     this.active=batches.length;
+    // The offscreen renderer has no audience for intermediate frames.
+    // Keep draining tile uploads, but shade only after the requests settle.
+    if(this.seed?.singleFrame&&this.stream.pending)return;
     // The instant preview is hidden until it has ground. Let the worker
     // build those tiles while the driver links the shaders, and avoid
     // allocating render targets or drawing anything behind the veil.
