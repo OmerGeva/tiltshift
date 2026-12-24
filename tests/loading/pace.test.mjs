@@ -170,3 +170,44 @@ test('a first stop fetches ahead once its own tiles have shown a quick link',asy
     assert.equal(asked.length,0);
   }finally{stream?.destroy();Object.assign(globalThis,before);}
 });
+
+test('only a sustained group of quick model responses opens more slots',()=>{
+  const pace=new Pace();
+  for(let i=0;i<40;i++){
+    pace.arrived(81,5000,'',true);
+    pace.arrived(4,5000,'',true);
+    pace.arrived(42,5000);
+  }
+  assert.equal(pace.window,3);
+  for(let i=0;i<7;i++)pace.arrived(45,5000,'',true);
+  assert.equal(pace.window,3);
+  pace.arrived(45,5000,'',true);
+  assert.equal(pace.window,10);
+  for(let i=0;i<32;i++)pace.arrived(45,5000,'',true);
+  assert.equal(pace.window,16);
+  pace.arrived(780,5000,'',true);
+  assert.equal(pace.window,8);
+});
+
+test('cached models and groups separated by a stall or a long gap cannot open slots',t=>{
+  let now=1000,cached=true;
+  t.mock.method(performance,'now',()=>now);
+  t.mock.method(performance,'getEntriesByName',()=>[
+    {startTime:now-50,encodedBodySize:10000,transferSize:cached?0:10300}
+  ]);
+  const pace=new Pace();
+  const model=()=>pace.arrived(50,10000,'/landmark',true);
+  for(let i=0;i<10;i++)model();
+  assert.equal(pace.window,3);
+  cached=false;
+  model();model();model();
+  now+=71; // 121 ms from the first request, including its round trip.
+  model();
+  assert.equal(pace.window,3);
+  pace.stalled();
+  model();model();model();
+  assert.equal(pace.window,2);
+  now+=69;
+  model();
+  assert.equal(pace.window,10);
+});
