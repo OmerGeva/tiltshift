@@ -12,22 +12,28 @@ export function describe(url,cities,dynamic=true){
     cities.find(c=>c.places.some(p=>p.id===id))||cities.find(c=>c.id==='new-york')
   const selected=city?.places.find(p=>p.id===id)
   const shot=dynamic&&frame(q)
-  const portrait=!shot&&selected?.portrait
+  let portrait=!shot&&selected?.portrait
   const theme=isNight(q)?'night':'day'
   const shots=city?.places.filter(p=>p.still)||[]
   let place=portrait?selected:shots[0]
-  const target=shot?undefined:camera?view:selected?.center
+  const target=camera?view:selected?.center
   if(!portrait&&target&&city&&shots.length){
     const distance=({center:[x,y]})=>Math.hypot((x-target[0])*city.scale[0],(y-target[1])*city.scale[1])
     place=shots.reduce((a,b)=>distance(a)<=distance(b)?a:b)
   }
+  // An older still must never stand in for the updated model. The release
+  // already contains both catalog portraits, so production needs no render.
+  if(!shot&&place?.stale&&place.portrait)portrait=true
+  const revision=place?.revision
+  const version=revision?'?v='+revision:''
+  const snapshot=shot&&shot.path+(!shot.id&&revision?'&v='+revision:'')
   const title=[selected?.name,city?.name||'World'].filter(Boolean).join(' · ')
   const alt=shot?title+' map view':place?place.name+', '+city.name+' in 3D':'World map'
-  const path=shot?shot.path:!place?'/home/earth-'+theme+'-small.webp':portrait?
-    '/home/license/portraits/'+city.id+'/'+place.id+'-'+theme+'.webp':
-    '/share/'+city.id+'/'+place.id+'-'+theme+'.jpg'
+  const path=shot?snapshot:!place?'/home/earth-'+theme+'-small.webp':portrait?
+    '/home/license/portraits/'+city.id+'/'+place.id+'-'+theme+'.webp'+version:
+    '/share/'+city.id+'/'+place.id+'-'+theme+'.jpg'+version
   const [width,height]=shot?[shot.width,shot.height]:!place?[1344,1032]:portrait?[720,864]:[1200,630]
-  return {title,alt,path,width,height,type:!shot&&(portrait||!place)?'image/webp':'image/jpeg'}
+  return {title,alt,path,width,height,revision,type:!shot&&(portrait||!place)?'image/webp':'image/jpeg'}
 }
 
 export function card(url,cities,dynamic=true){

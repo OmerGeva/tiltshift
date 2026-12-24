@@ -65,7 +65,7 @@ function fits(bytes,{width,height}){
   return false
 }
 
-export async function snapshot(request,env,fallback){
+export async function snapshot(request,env,fallback,revision){
   const url=new URL(request.url),f=frame(url.searchParams)
   if(!f||!env.SHOTS)return new Response(null,{status:404})
   const limit=()=>env.SHARE_LIMIT.limit({key:request.headers.get('cf-connecting-ip')||'unknown'})
@@ -91,7 +91,8 @@ export async function snapshot(request,env,fallback){
     await shot?.body.cancel()
   }
   if(!env.BROWSER&&fallback)return fallback()
-  const key='render/v2/'+f.camera
+  // Never accept a caller-supplied revision as a new render cache key.
+  const key='render/v2/'+(revision?revision+'/':'')+f.camera
   const hit=await env.SHOTS.get(key)
   if(hit)return image(hit.body,'cache')
   if(!(await limit()).success)return new Response(null,{status:429})

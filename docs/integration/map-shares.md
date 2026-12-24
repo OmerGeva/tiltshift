@@ -35,3 +35,21 @@ Run `node --test tests/integration/share.test.mjs` and, after the build,
 `node tests/web/share.mjs`. For a live check, compare the same custom view
 copied from the address bar and the share icon. The image response header
 `X-Map-Source` distinguishes capture, render and cache.
+
+## Updating a building
+
+A release compares the model hashes in the pinned tile manifest with
+`hosting/still-models.json`. This is a record of which model each map still
+shows. It contains no links or user data. No screenshots are made during a
+release. A stale still uses the current catalog portrait, and an old JPEG
+request redirects to that portrait. Only the featured model is checked,
+so a change to a background building may not affect a preview.
+
+Where the on-demand renderer is enabled, the Worker uses the featured
+model revision in the image URL and the render cache key. Only a GET for
+an uncached image starts a render. Saved Share-button captures remain
+snapshots of the original view until they expire.
+
+For a manual replacement of a specific pair of fallback stills, run
+`node scripts/share-images.mjs city/place` after building with matching
+tiles. The script requires explicit targets and records the model hashes.

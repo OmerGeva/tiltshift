@@ -10,6 +10,7 @@ import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
+import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
@@ -96,7 +97,7 @@ export async function analytics(out,config){
 }
 // Bundle only known asset paths. A missing portrait falls back to a map
 // still without making a second request on every visit.
-export async function shareIndex(out){
+export async function shareIndex(out,files){
   const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
   for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
   const assets=new Set()
@@ -105,7 +106,10 @@ export async function shareIndex(out){
     id,name,origin,scale,bounds,coverage,places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
-      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still:pair('share/','.jpg')}
+      const revision=files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
+      const still=pair('share/','.jpg')
+      const stale=still&&revision&&stillModels[base]!==revision
+      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{}}
     })
   }))
 }
@@ -123,7 +127,18 @@ export async function stage(out){
     changed++
   }
   await cp('hosting/shares',out+'/share',{recursive:true})
-  await writeFile('.cache/share-index.json',JSON.stringify(await shareIndex(out)))
+  const index=await shareIndex(out,files)
+  await writeFile('.cache/share-index.json',JSON.stringify(index))
+  // Cached HTML can still request the old JPEG. Only those image requests
+  // need a redirect. No image jobs run during deployment.
+  const redirects=[]
+  for(const city of index)for(const p of city.places)if(p.stale&&p.portrait){
+    for(const theme of ['day','night']){
+      const base=city.id+'/'+p.id+'-'+theme
+      redirects.push('/share/'+base+'.jpg /home/license/portraits/'+base+'.webp?v='+p.revision+' 302')
+    }
+  }
+  if(redirects.length)await writeFile(out+'/_redirects','\n'+redirects.join('\n')+'\n',{flag:'a'})
   const near=await nearby(out,found),page=out+'/map.html',html=await readFile(page,'utf8')
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
