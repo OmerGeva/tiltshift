@@ -23,7 +23,9 @@ const labelLimit=(c:Camera)=>{
 };
 
 const maxPerspective=1.6;
-const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':'-.12px';
+const study=()=> (globalThis as typeof globalThis & {roofStyle?:string}).roofStyle??'Orbit';
+const roofFont=()=> (study()==='Vector'?'650 13px':study()==='Orbit'?'570 16px':'600 16px')+' system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
+const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':role===3&&study()==='Vector'?'1.15px':'-.15px';
 // A key always refers to one world anchor. Snapping to a coarse grid can
 // move the ink of a fully opaque label when two tiles trade places.
 const keyFor=(a:Caption)=>a.id?a.id:a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
@@ -111,15 +113,15 @@ export class Labels {
   clear(){
     this.halt();this.forget();
     if(this.active.size)this.erase();
-    this.active.clear();
+    this.active.clear();this.metrics.clear();
     this.atlas.clear();
   }
   private measure(a:Caption) {
     const key=a.role+' '+a.text;
     let cached=this.metrics.get(key);
     if(!cached){
-      const text=a.role===0?street(a.text,this.city):a.role===2?a.text.toUpperCase():a.text;
-      this.ctx.font=face(a.role);
+      const text=a.role===0?street(a.text,this.city):a.role===2||a.role===3&&study()==='Vector'?a.text.toUpperCase():a.text;
+      this.ctx.font=a.role===3?roofFont():face(a.role);
       this.ctx.letterSpacing=spacing(a.role);
       this.ctx.textAlign='center';this.ctx.textBaseline='middle';
       const m=this.ctx.measureText(text);
@@ -184,7 +186,7 @@ export class Labels {
     const pinned=destination||a.id!==undefined&&this.preferred.has(a.id);
     if(!destination&&weight<=0)return;
     const dot=a.id||a.destination||a.stop;
-    const y=screenY-(dot?24:0);
+    const y=screenY-(dot?31:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
     if(!pinned&&depth>labelDepthLimit*c.distance)return;
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
@@ -222,10 +224,10 @@ export class Labels {
     const w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
     const padX=Math.abs(w*cos)+Math.abs(h*sin),padY=Math.abs(w*sin)+Math.abs(h*cos);
-    const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?20:padY));
+    const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?36:padY));
     const opacity=ramp(2,22,edge);
     if(opacity<.006)return;
-    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5),h:dot?21:h+(road?11:8),
+    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5),h:dot?35:h+(road?11:8),
       c:cos,s:sin,size,opacity,angle,repeat,alpha:last?.alpha??0,
       tier:destination?2:pinned?1:0,score:0,limited:kind==='landmark'&&!pinned};
     p.opacity*=this.room(p);
@@ -396,7 +398,7 @@ export class Labels {
       const a=p.anchor;
       const [x,y]=c.project(a.x,a.y,a.z??.24);
       if(!Number.isFinite(x)||x<0||x>c.width||y<0||y>c.height)continue;
-      p.x=x;p.y=y-(a.id||a.destination||a.stop?24:0);
+      p.x=x;p.y=y-(a.id||a.destination||a.stop?31:0);
       if(a.guide){
         [p.x,p.y]=offset(c,a,p.w,p.h,this.route?.radius??9);
         if(!Number.isFinite(p.x))continue;
@@ -469,21 +471,24 @@ export class Labels {
       ctx.beginPath();ctx.roundRect(-p.w,-p.h,p.w*2,p.h*2,p.h);ctx.fill();ctx.stroke();
       ctx.fillStyle=current?(dark?'#e3f1ff':'#163568'):(dark?'#0c2348':'#fff');
       ctx.scale(p.size/16,p.size/16);
-      ctx.font=face(role);ctx.letterSpacing=spacing(role);
+      ctx.font=role===3?roofFont():face(role);ctx.letterSpacing=spacing(role);
       ctx.fillText(p.text,0,0);
       ctx.restore();return;
     }
     if(p.anchor.id||p.anchor.destination||p.anchor.stop) {
-      ctx.fillStyle=p.anchor.stop?(dark?'#5aa9f2':'#1f6fc4'):dark?'#ffd488':'#394762';
-      ctx.strokeStyle=dark?'#192741':'#fff';
-      ctx.lineWidth=1.8;
-      const lines=p.anchor.colors?.length?p.anchor.colors:[ctx.fillStyle];
-      // Line colors can be as dark as the city at night.
-      if(p.anchor.colors?.length)ctx.strokeStyle='#fff';
-      lines.forEach((color,i)=>{
-        ctx.fillStyle=color;
-        ctx.beginPath();ctx.arc((i-(lines.length-1)/2)*dotStep,15,3.35,0,Math.PI*2);ctx.fill();ctx.stroke();
-      });
+      const k=study(),ink=dark?'#effaff':'#112737',halo=dark?'#101e37':'#fff',blue=dark?'#6eeaff':'#0064c9';
+      ctx.save();ctx.translate(0,31);ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(0,-19);ctx.lineTo(0,-4);
+      if(k==='Vector'){ctx.moveTo(-4,0);ctx.lineTo(0,-4);ctx.lineTo(4,0);ctx.lineTo(0,4);ctx.closePath()}
+      if(k==='Signal'){ctx.moveTo(-7,-19);ctx.lineTo(7,-19)}
+      ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.stroke();ctx.strokeStyle=k==='Signal'?blue:ink;ctx.lineWidth=1.25;ctx.stroke();
+      ctx.fillStyle=blue;
+      if(k==='Vector')ctx.fill();
+      else{
+        ctx.beginPath();ctx.arc(0,0,k==='Orbit'?4:3.3,0,Math.PI*2);ctx.fillStyle=k==='Orbit'?halo:blue;ctx.fill();ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.stroke();
+        if(k==='Orbit'){ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.stroke();ctx.fillStyle=blue;ctx.beginPath();ctx.arc(0,0,1.8,0,Math.PI*2);ctx.fill()}
+      }
+      ctx.restore();
     }
     ctx.scale(p.size/16,p.size/16);
     // Only the ink is reused. Position, perspective, opacity, collision
@@ -494,10 +499,11 @@ export class Labels {
   }
   private text(ctx:CanvasRenderingContext2D,p:Placement,dark:boolean){
     const role=p.anchor.role,road=role===0,park=role===1;
-    ctx.font=face(role);ctx.letterSpacing=spacing(role);
+    ctx.font=role===3?roofFont():face(role);ctx.letterSpacing=spacing(role);
     ctx.strokeStyle=(road?labelInk.roadHalo:labelInk.halo)[+dark];
     ctx.lineWidth=road?2.4:3.4;
     ctx.fillStyle=(road?labelInk.road:park?labelInk.park:role===2?labelInk.district:p.anchor.stop?labelInk.transit:labelInk.landmark)[+dark];
+    if(role===3){ctx.lineWidth=3;ctx.strokeStyle=dark?"#101e37":"#fff";ctx.fillStyle=dark?"#effaff":"#112737"}
     ctx.strokeText(p.text,0,0);
     ctx.fillText(p.text,0,0);
   }
