@@ -105,23 +105,27 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const heroNode=$('hero'),stage=$('stage')
 let stop=0,turn=0
 // The release pairs the city and menu at the same immutable URL used on
-// /map. Start all three downloads together once the scene asks for one.
+// /map. Start all three downloads alongside the renderer modules.
 // A missing copy falls back to that file's original URL on the tile host.
 function openingFiles(){
-  if(typeof __SCENE__==='undefined')return
-  const {root,files}=__SCENE__,pending=new Map()
-  const load=async(name,url,signal)=>{
-    const response=await fetch(url,{signal})
+  if(!planet||typeof __SCENE__==='undefined')return
+  const {root,files}=__SCENE__,request=new AbortController()
+  const cancel=()=>request.abort()
+  const load=async(name,url)=>{
+    const response=await fetch(url,{signal:request.signal})
     if(!response.ok)return
     if(name!=='city.json')return response
     const {city}=await response.json()
     if(city?.id==='new-york'&&city.version===1)return Response.json(city)
   }
-  return new Map(Object.keys(files).map(name=>[root+name,signal=>{
-    if(!pending.size)for(const [file,url] of Object.entries(files))
-      pending.set(file,load(file,url,signal).catch(()=>undefined))
-    return pending.get(name)
-  }]))
+  return new Map(Object.entries(files).map(([name,url])=>{
+    const response=load(name,url).catch(()=>undefined)
+    return [root+name,signal=>{
+      if(signal.aborted)cancel()
+      else signal.addEventListener('abort',cancel,{once:true})
+      return response
+    }]
+  }))
 }
 let hero,poster,cityReady=false
 // Free the connection before a same-tab trip to the explorer. WebKit can
@@ -150,8 +154,9 @@ async function sceneRenderer(){
   return import('/tiltshift.js')
 }
 async function startHero(){
+  const initialFiles=openingFiles()
   const {TiltshiftMap}=await sceneRenderer()
-  hero=embed(TiltshiftMap,$('hero-map'),{city:'new-york',place:'flatiron',labels:true,initialFiles:openingFiles(),
+  hero=embed(TiltshiftMap,$('hero-map'),{city:'new-york',place:'flatiron',labels:true,initialFiles,
     ...still?{}:{zoom:14.7,pitch:24,bearing:-70}},$('hint'))
 
   // The credit line wraps as the city or viewport changes.
@@ -162,10 +167,11 @@ async function startHero(){
   await hero.ready
   // A loaded manifest can still mean an empty, black canvas. Wait until
   // the worker has delivered the overview or the first block.
-  await new Promise(resolve=>{
+  await new Promise((resolve,reject)=>{
     const check=()=>{
-      const {overview,groundTiles,errors}=hero.getStats()
-      if(overview||groundTiles||errors)resolve()
+      const {overview,groundTiles,errors,pending}=hero.getStats()
+      if(overview||groundTiles)resolve()
+      else if(errors&&!pending)reject(Error('Could not draw the first city'))
       else requestAnimationFrame(check)
     }
     check()
@@ -332,13 +338,19 @@ function lightPlanet(){
 measure()
 new ResizeObserver(()=>{measure();wake()}).observe(heroNode)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(heroNode)
-function begin(){
-  if(!began){began=performance.now();wake()}
-}
-// The small globe is already on its way. Let the city use the connection
-// before the close-up image, up to the last part of the zoom.
+// Give the small globe the first turn on the connection. A stalled image
+// must not hold up the city. Without a staged scene the renderer has to
+// load before the downloads can start, so request it on the first frame.
 wake()
-const scene=new Promise(frame=>requestAnimationFrame(frame)).then(startHero).catch(unavailable)
+let startCity
+const scene=new Promise(resolve=>{
+  startCity=resolve
+  if(typeof __SCENE__==='undefined')requestAnimationFrame(resolve)
+  else setTimeout(resolve,1200)
+}).then(startHero).catch(unavailable)
+function begin(){
+  if(!began){began=performance.now();wake();startCity()}
+}
 if(planet)planet.load(theme(),scene).catch(()=>{}).then(begin)
 else{landed=true;begin();land()}
 // A slow image must never keep the map closed.
@@ -346,8 +358,8 @@ setTimeout(()=>{begin();if(!opened)setTimeout(land,2600)},3500)
 if(still)land()
 function unavailable(error){
   console.warn('City preview unavailable',error)
-  // Some in-app browsers have no WebGL 2. Keep the tour usable there
-  // with the same day and night views as the gallery.
+  // Some in-app browsers lack WebGL 2 or block the decoder worker.
+  // Keep the tour usable with the day and night views from the gallery.
   if(hero){maps.splice(maps.indexOf(hero),1);hero.destroy()}
   tour=tour.filter(([,place])=>document.querySelector('.gallery img[src="/home/stills/'+place+'-day.webp"]'))
   poster=new Image()

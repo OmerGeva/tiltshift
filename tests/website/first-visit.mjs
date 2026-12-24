@@ -89,3 +89,26 @@ await session(async(browser,site,family)=>{
   await page.close()
   console.log(family,'no-WebGL tour passed')
 })
+
+// A browser can create a WebGL context but still refuse the decoder.
+// A failed first tile must not uncover an empty black canvas.
+await session(async(browser,site,family)=>{
+  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  await page.addInitScript(()=>{
+    window.Worker=class {
+      constructor(){setTimeout(()=>this.onerror({message:'test decoder failure'}),0)}
+      postMessage(){}
+      terminate(){window.decoderReleased=true}
+    }
+  })
+  await page.goto(site+'/')
+  await page.waitForFunction(()=>window.decoderReleased&&document.querySelector('#hero-map img')?.naturalWidth)
+  await page.locator('#stage').waitFor()
+  assert.equal(await page.locator('#hero-map canvas').count(),0)
+  assert.match(await page.getAttribute('[data-map]','href'),/place=chrysler/)
+  assert.deepEqual(errors,[])
+  await page.close()
+  console.log(family,'decoder failure left a usable tour')
+})

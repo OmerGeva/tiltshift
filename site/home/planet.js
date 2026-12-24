@@ -121,7 +121,9 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   // A quarter of the pixels is enough to start from afar. The full picture
   // follows and replaces it before or soon after the planet is close.
   const load=(name,scene)=>loads[name]??=put(name,'-small').then(()=>{
-    const next=scene?Promise.race([scene,new Promise(done=>setTimeout(done,1800))]):Promise.resolve()
+    // On slow links, leave the last half second of the zoom to start
+    // the close-up even if the city is still loading.
+    const next=scene?Promise.race([scene,new Promise(done=>setTimeout(done,2500))]):Promise.resolve()
     next.then(()=>put(name,'')).then(changed,()=>{})
   },()=>put(name,''))
   const put=async(name,size)=>{
