@@ -240,12 +240,12 @@ async function start(){
   })
   map.once('remove',()=>creditSize.disconnect())
   let credits,privateView=false
-  function credit(region){
+  function credit(regions){
     creditSize.disconnect()
     if(credits)map.removeControl(credits)
-    const customAttribution=attribution(region?[region]:[])
-    if(region&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
-    if(region)customAttribution.push(stationCredit)
+    const customAttribution=attribution(regions)
+    if(regions.length&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
+    if(regions.length)customAttribution.push(stationCredit)
     credits=new library.AttributionControl({compact:false,customAttribution})
     map.addControl(credits)
     const node=$('map').querySelector('.maplibregl-ctrl-attrib')
@@ -253,7 +253,7 @@ async function start(){
     creditSize.observe(node)
     controls.refresh()
   }
-  credit(region)
+  credit(region?[region]:[])
   $('locate').onclick=null
   const locating=addLocation(map,$('locate'),notify,library)
   if(locateRequested)void (async()=>{
@@ -361,7 +361,7 @@ async function start(){
   })
   map.on('dblclick',()=>clearTimeout(clickTimer))
   layer.addEventListener('region',()=>{
-    credit(catalog.cities.find(r=>r.id===layer.city))
+    credit(layer.regions)
     if(layer.city&&city.value!==layer.city&&cities.some(r=>r.id===layer.city)&&!map.isMoving()){
       city.value=layer.city;populate(undefined,true);refreshLabels();updateURL()
     }

@@ -52,6 +52,14 @@ export function shareCorners(mesh:Geometry) {
   for(let i=0;i<indices.length;i++)mesh.indices[i]=remap[indices[i]];
 }
 
+/** Move the ground of a lot from its own origin to that of the scene. */
+export function shift({vertices,compact,clusters,field}:Geometry,[x,y]:Point) {
+  const f=new Float32Array(vertices),stride=compact?4:8;
+  for(let i=0;i<f.length;i+=stride){f[i]+=x;f[i+1]+=y;}
+  if(clusters)for(let k=0;k<clusters.length;k+=8)for(const i of [2,5]){clusters[k+i]+=x;clusters[k+i+1]+=y;}
+  if(field){field.x+=x;field.y+=y;}
+}
+
 export const pack = (a: number, b=0, c=0, d=0) => a | (b<<8) | (c<<16) | (d<<24);
 export const norm = (a:number,b:number,c:number) => {
   const f=127 / (Math.hypot(a,b,c)||1);

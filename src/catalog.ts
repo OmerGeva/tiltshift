@@ -261,6 +261,25 @@ export function survey(map:Host,cities:Region[],inset=0) {
   }
 }
 
+/** The lots in view and just outside it, nearest first. */
+export function lotsNear(map:Host,cities:Region[]) {
+  if(map.getZoom()<12)return [];
+  const {clientWidth:w,clientHeight:h}=map.getCanvas(),center=map.getCenter().toArray();
+  const corners=[[0,0],[w,0],[w,h],[0,h]].map(p=>map.unproject(p as Point).toArray());
+  const found:{region:Region;seen:boolean;distance:number}[]=[];
+  for(const region of cities){
+    if(!compact(region))continue;
+    const [x0,y0]=local(region,center),outline=corners.map(p=>local(region,p)),[l,b,r,t]=region.bounds;
+    const reach=1.6*Math.max(...outline.map(p=>Math.hypot(p[0]-x0,p[1]-y0)))+Math.hypot(r-l,t-b);
+    if(Math.hypot(x0,y0)>reach)continue;
+    const box=lot(region);
+    const [x,y]=[0,1].map(k=>outline.reduce((sum,p)=>sum+p[k]/4,0));
+    const wide=outline.map(([a,b]):Point=>[a+.3*(a-x),b+.3*(b-y)]);
+    if(meets(box,wide))found.push({region,seen:meets(box,outline),distance:Math.hypot(x0,y0)});
+  }
+  return found.sort((a,b)=>a.distance-b.distance);
+}
+
 /** Aim through the landmark down to the street plane. This preserves the
  * shot's eye position and field of view, while MapLibre markers, zoom
  * anchors and route lines all keep using their native zero-height plane. */

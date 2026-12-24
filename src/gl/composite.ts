@@ -1,5 +1,6 @@
 import type {Camera} from '../camera';
-import {compact,coverageBand,field,type Region} from '../catalog';
+import {coverageBand,field,type Region} from '../catalog';
+import {atlas,crowd,register,type Site} from '../neighbors';
 import type {Compositor,HostDepth} from './scene';
 import {waterMark} from './water';
 import {rippleShader} from './ripples';
@@ -12,9 +13,10 @@ export const combine=`#version 300 es
 precision highp float;
 in vec2 st;
 out vec4 color;
-uniform highp sampler2D image,coverage,ink,zbuf;
-uniform bool drape,hasDepth,lot;
-uniform vec2 clip,band,host;
+uniform highp sampler2D image,coverage,ink,zbuf,sites;
+uniform bool drape,hasDepth;
+uniform int lots;
+uniform vec2 clip,band,host,tile;
 uniform vec3 vertical;
 uniform vec2 span,shift;
 uniform vec4 limits;
@@ -26,29 +28,57 @@ float weight(vec2 xy){
   vec2 edge=min(uv,1.-uv)*vec2(textureSize(coverage,0));
   return smoothstep(band.x,band.y,mask)*smoothstep(0.,1.,min(edge.x,edge.y));
 }
+// The same for one of several lots. Their masks share a texture.
+float lawn(vec4 box,vec2 corner,vec2 xy){
+  vec2 uv=(xy-box.xy)/(box.zw-box.xy);
+  vec2 grid=tile*vec2(textureSize(coverage,0));
+  vec2 edge=min(uv,1.-uv)*grid;
+  if(min(edge.x,edge.y)<=0.)return 0.;
+  float mask=texture(coverage,corner+clamp(uv,.5/grid,1.-.5/grid)*tile).r;
+  return smoothstep(band.x,band.y,mask)*smoothstep(0.,1.,min(edge.x,edge.y));
+}
 void main(){
   vec2 p=(st-.5)*span-shift;
   vec3 ray=forward+p.x*right+p.y*up;
   float range=origin.z/min(ray.z,-.001);
-  float alpha=weight(origin.xy+range*ray.xy);
+  float alpha=lots>0?0.:weight(origin.xy+range*ray.xy);
   vec4 scene=texture(image,st);
   float z=range;
   bool paint=drape&&scene.a<1.&&abs(scene.a-${waterMark})>.00195;
-  if(hasDepth && (lot || paint || alpha<1.)){
+  if(hasDepth && (paint || alpha<1.)){
     float d=texture(zbuf,st).r;
     z=clip.x*clip.y/(clip.y-d*(clip.y-clip.x));
     // A near roof can sit in front of distant, unsurveyed terrain.
     // A mask evaluated only at street elevation cuts the top off the tower.
-    if(alpha<1.&&d<1.)alpha=max(alpha,weight(origin.xy+z*ray.xy));
+    if(lots==0&&alpha<1.&&d<1.)alpha=max(alpha,weight(origin.xy+z*ray.xy));
   }
   // Continue the city's aerial perspective across the last strip at the
   // horizon, where a single screen pixel can span several street blocks.
   // A single lot leaves the horizon to the world. Its ground carries no
   // alpha, so the house and trees stay solid where the lawn fades out.
   // Flat paving fades with the lawn. The world continues the driveway.
-  if(lot){
-    if(hasDepth&&z<clip.y*.999&&abs(scene.a-${waterMark})>.00195)
-      alpha=max(alpha,scene.a*smoothstep(.16,.34,z*ray.z-origin.z));
+  float level=0.,among=0.;
+  if(lots>0){
+    bool solid=hasDepth&&z<clip.y*.999;
+    float best=-1e9,plane=range;
+    for(int i=0;i<lots;i++){
+      float row=(float(i)+.5)/${crowd}.;
+      vec4 box=texture(sites,vec2(.25,row));
+      vec4 info=texture(sites,vec2(.75,row));
+      // Each lawn lies at its own level.
+      float reach=(origin.z+info.z)/min(ray.z,-.001);
+      float cover=lawn(box,info.xy,origin.xy+reach*ray.xy);
+      vec2 spot=origin.xy+(solid?z:reach)*ray.xy;
+      float own=solid?lawn(box,info.xy,spot):cover;
+      alpha=max(alpha,max(cover,own));
+      // A tree can hang over the line. It belongs to the nearest lot.
+      float rank=own*1e4-distance(spot,(box.xy+box.zw)*.5);
+      if(rank>best){best=rank;level=info.z;among=info.w;plane=reach;}
+    }
+    range=plane;
+    if(!solid)z=range;
+    if(solid&&abs(scene.a-${waterMark})>.00195)
+      alpha=max(alpha,scene.a*smoothstep(.16,.34,z*ray.z-origin.z-level));
   }else alpha=max(alpha,1.-smoothstep(.105,.204,-ray.z));
   alpha*=opacity;
   if(paint){
@@ -66,7 +96,8 @@ void main(){
   }
   // Buildings of the world map can stand in front of a lot. Meet them at
   // their own depth. A little closer, since neighbors can share a wall.
-  gl_FragDepth=lot?clamp(host.x-host.y/max(min(z,range)-.25,.01),0.,1.):0.;
+  // Until its own building has left the map, a lot stays on top.
+  gl_FragDepth=among>.5?clamp(host.x-host.y/max(min(z,range)-.25,.01),0.,1.):0.;
   color=vec4(scene.rgb*alpha,alpha);
 }`;
 
@@ -75,6 +106,9 @@ export class Composite implements Compositor {
   private program:Program;
   private waves?:Program;
   private coverage:WebGLTexture;
+  private sites:Site[]=[];
+  private table?:WebGLTexture;
+  private tile:[number,number]=[1,1];
   private frame?:ImageTarget;
   private previous?:ImageTarget;
   constructor(private gl:GL,private region:Region){
@@ -84,6 +118,25 @@ export class Composite implements Compositor {
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,w,h,gl.RED,gl.UNSIGNED_BYTE,field(region));
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+  }
+  place(sites:Site[]) {
+    const {gl}=this,previous=this.sites;
+    this.sites=sites;
+    if(!sites.length)return;
+    gl.activeTexture(gl.TEXTURE1);
+    if(sites.length!==previous.length||sites.some((s,i)=>s.region!==previous[i].region)){
+      const {data,width,height,tile}=atlas(sites,field);
+      gl.deleteTexture(this.coverage);
+      this.coverage=texture(gl,width,height,gl.R8,gl.LINEAR);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,width,height,gl.RED,gl.UNSIGNED_BYTE,data);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+      this.tile=tile;
+    }
+    if(this.table)gl.bindTexture(gl.TEXTURE_2D,this.table);
+    else this.table=texture(gl,2,crowd,gl.RGBA32F,gl.NEAREST);
+    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,2,crowd,gl.RGBA,gl.FLOAT,register(sites,this.tile));
+    gl.activeTexture(gl.TEXTURE0);
   }
   check(){this.program.finish();}
   target(w:number,h:number) {
@@ -104,7 +157,7 @@ export class Composite implements Compositor {
     const u=this.program.use();
     gl.uniform2fv(u.host,host??[0,0]);
     gl.uniform1i(u.drape,+(!!ink&&!!zbuf));
-    gl.uniform1i(u.hasDepth,+!!zbuf);gl.uniform1i(u.lot,+compact(this.region));
+    gl.uniform1i(u.hasDepth,+!!zbuf);gl.uniform1i(u.lots,this.sites.length);
     if(ink){
       gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,ink);
     }
@@ -116,6 +169,8 @@ export class Composite implements Compositor {
     gl.uniform1i(u.ink,ink?2:0);gl.uniform1i(u.zbuf,zbuf?3:0);
     gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.coverage);
     gl.uniform1i(u.coverage,1);
+    gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,this.table??this.coverage);
+    gl.uniform1i(u.sites,4);gl.uniform2fv(u.tile,this.tile);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.frame.color);
     gl.uniform1i(u.image,0);
     const {offset,scale}=c.framing!;
@@ -123,7 +178,7 @@ export class Composite implements Compositor {
     gl.uniform2f(u.span,c.width/c.focal,c.height/c.focal);
     gl.uniform2f(u.shift,offset[0]/c.focal,-offset[1]/c.focal);
     gl.uniform3f(u.origin,c.target[0]+(c.eye[0]-c.target[0])/scale[0],
-      c.target[1]+(c.eye[1]-c.target[1])/scale[1],c.target[2]-c.view.altitude-c.eye[2]);
+      c.target[1]+(c.eye[1]-c.target[1])/scale[1],(this.sites.length?0:c.target[2]-c.view.altitude)-c.eye[2]);
     for(const key of ['right','up','forward'] as const){
       const v=c[key];gl.uniform3f(u[key],v[0]/scale[0],v[1]/scale[1],v[2]);
     }
@@ -169,6 +224,7 @@ export class Composite implements Compositor {
     this.frame?.destroy();this.previous?.destroy();
     this.program.destroy();
     this.gl.deleteTexture(this.coverage);
+    if(this.table)this.gl.deleteTexture(this.table);
   }
 }
 
