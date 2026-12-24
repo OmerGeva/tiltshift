@@ -21,6 +21,37 @@ export interface Geometry {
   compact:boolean;
 }
 export const STRIDE = 32;
+
+/** A model emits three separate corners per face for flat shading, UVs
+ * and smooth normals. Once that work is done, adjacent triangles can use
+ * the same vertex if every attribute agrees. Leave the draw order intact. */
+export function shareCorners(mesh:Geometry) {
+  const {vertices,indices}=mesh;
+  // Survey buildings have independent, contiguous ranges for recoloring.
+  if(mesh.compact||mesh.field?.spans)return;
+  const words=new Uint32Array(vertices),count=words.length/8;
+  const remap=new Uint32Array(count),recent=new Uint32Array(1024);
+  let n=0;
+  for(let i=0;i<count;i++){
+    const at=8*i;
+    // One candidate per slot keeps the work bounded on repetitive facades.
+    // A collision only misses an opportunity to share.
+    const slot=Math.imul(words[at]+31*words[at+1]+73*words[at+2],0x9e3779b1)>>>22;
+    const other=recent[slot]-1;
+    let j=0;
+    if(other>=0)while(j<8&&words[at+j]===words[8*other+j])j++;
+    if(j===8){remap[i]=other;continue;}
+    if(i!==n)for(let j=0;j<8;j++)words[8*n+j]=words[at+j];
+    remap[i]=n++;
+    recent[slot]=n;
+  }
+  if(n===count)return;
+  mesh.vertices=vertices.slice(0,n*STRIDE);
+  // WebGL 2 reserves 65535 for primitive restart.
+  if(n<=65535&&indices.BYTES_PER_ELEMENT===4)mesh.indices=new Uint16Array(indices.length);
+  for(let i=0;i<indices.length;i++)mesh.indices[i]=remap[indices[i]];
+}
+
 export const pack = (a: number, b=0, c=0, d=0) => a | (b<<8) | (c<<16) | (d<<24);
 export const norm = (a:number,b:number,c:number) => {
   const f=127 / (Math.hypot(a,b,c)||1);
