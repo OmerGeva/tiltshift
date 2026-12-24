@@ -42,10 +42,13 @@ export class Program {
   finish() {
     const {gl,shaders}=this;
     if(!shaders.length)return;
-    for(const shader of shaders)
-      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader)||'Shader failed');
-    if(!gl.getProgramParameter(this.id,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(this.id) || 'Link failed');
-    for(let i=0;i<gl.getProgramParameter(this.id,gl.ACTIVE_UNIFORMS);i++) {
+    if(!gl.getProgramParameter(this.id,gl.LINK_STATUS)){
+      for(const shader of shaders)
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader)||'Shader failed');
+      throw Error(gl.getProgramInfoLog(this.id) || 'Link failed');
+    }
+    const uniforms=gl.getProgramParameter(this.id,gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<uniforms;i++) {
       const name=gl.getActiveUniform(this.id,i)!.name;
       this.locations[name]=gl.getUniformLocation(this.id,name)!;
     }
@@ -311,8 +314,8 @@ export class Renderer implements Scene.Engine {
       m.vertex(x,y,0,UP,0);
     m.quad(0);
     this.ground=new Batch(gl,m.finish());
-    this.instances=new Instances(gl,quality);
     this.objects=[7,3,1,1,1].map((length,lod)=>Array.from({length},(_,i)=>new Batch(gl,objectMesh(i,lod))));
+    this.instances=new Instances(gl,quality,this.objects,this.lightsVAO);
     this.resolution=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),quality==='high'?4096:quality==='low'?1024:2048);
     // One shadow texture serves both depth comparisons and blocker searches.
     this.rawDepth=gl.createSampler()!;
@@ -418,7 +421,6 @@ export class Renderer implements Scene.Engine {
       // Broadleaf caps and palm fronds face the eye. Folded conifer
       // boughs need both sides, as do the cutaway trees in a mirror.
       cull(!shadow&&!mirror&&(list.kind===0||list.kind===2));
-      gl.bindVertexArray(obj.vao);
       list.bind(true);
       gl.drawElementsInstanced(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0,list.count);
       this.calls++;this.triangles+=obj.count*list.count/3;
@@ -483,7 +485,6 @@ export class Renderer implements Scene.Engine {
     gl.uniform3fv(l.eye,c.eye);
     const [x,y,z]=[c.right,c.up,c.forward];
     gl.uniformMatrix3fv(l.camera,false,[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]]);
-    gl.bindVertexArray(this.lightsVAO);
     for(const list of this.instances.lights) {
       if(!list.count)continue;
       gl.uniform1i(l.street,+(list.kind===4));
