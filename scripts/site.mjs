@@ -62,6 +62,18 @@ export async function nearby(out,found){
   }
   return {host:base+pin.id+'/catalog.json',files:near,pairs}
 }
+
+// Share the immutable manifest with /map. Knowing the two other names
+// at build time lets the landing page start them in the same round trip.
+export async function firstScene(out,near){
+  const id='new-york',pair=near.pairs[id]
+  if(!pair)return
+  const {city}=JSON.parse(await readFile(out+pair,'utf8'))
+  const root=new URL(id+'/',near.host).href
+  const files={'city.json':pair}
+  for(const file of [city.terrain,city.overview])if(file)files[file]=root+file
+  return {root,files}
+}
 export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
   await rm(out,{recursive:true,force:true})
@@ -78,6 +90,12 @@ export async function stage(out){
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
     `<script>__NEAR__=${JSON.stringify(near)}</script>\n<title>`))
+  const scene=await firstScene(out,near)
+  if(scene){
+    const home=out+'/index.html',text=await readFile(home,'utf8')
+    await writeFile(home,text.replace('<title>',()=>
+      `<script>__SCENE__=${JSON.stringify(scene).replaceAll('<','\\u003c')}</script>\n<title>`))
+  }
   // Last, since the copies must hold the final contents.
   const small=await pack(out)
   console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed`)

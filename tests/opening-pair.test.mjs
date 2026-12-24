@@ -4,7 +4,7 @@ import {hash} from 'node:crypto'
 import {mkdir,mkdtemp,readFile,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {nearby,openingPair} from '../scripts/site.mjs'
+import {firstScene,nearby,openingPair} from '../scripts/site.mjs'
 
 test('the opening pair recovers every place in menu order and the complete served manifest',async t=>{
   const out=await mkdtemp(join(tmpdir(),'tiltshift-pair-'))
@@ -17,6 +17,12 @@ test('the opening pair recovers every place in menu order and the complete serve
   const near=await nearby(out,{pin:{id:'latest'},base:'https://tiles.example/p/',files,folders:['latest','old'],packed:1})
   const original=await read(near.files[near.host])
   assert.ok(near.pairs['new-york'])
+  const scene=await firstScene(out,near)
+  assert.equal(scene.root,'https://tiles.example/p/latest/new-york/')
+  assert.equal(scene.files['city.json'],near.pairs['new-york'])
+  assert.equal(scene.files['terrain.bkh'],scene.root+'terrain.bkh')
+  assert.equal(scene.files['overview.bka'],scene.root+'overview.bka')
+  assert.equal(await firstScene(out,{pairs:{}}),undefined)
   for(const [id,file] of Object.entries(near.pairs)){
     const data=await readFile(out+file)
     assert.equal(file,'/start/'+hash('sha256',data).slice(0,20)+'.json')
