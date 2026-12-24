@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {source} from '../modules.mjs';
+import {binary,Kernel,same} from './compare.mjs';
 
 const {decodeTile,inside}=await source('src/decode.ts');
 
@@ -20,7 +21,7 @@ function sample(points) {
   return new Uint8Array(bytes).buffer;
 }
 
-test('dense masks retain the exact polygon boundaries and layer selection',()=>{
+test('dense masks retain the exact polygon boundaries and layer selection',async()=>{
   const points=[[-270,255],[-260,250],[-260,251],[-256,255],[-252,255],[-250,254],
     [-255,260],[-256,261],[-256,265],[-252,262],[-253,259],[-257,254]];
   const tile=sample(points);
@@ -33,6 +34,9 @@ test('dense masks retain the exact polygon boundaries and layer selection',()=>{
   const others=Array.from({length:300},(_,i)=>({
     layers:['tree','building','furniture'],ring:[[-i,200],[-i,206],[-i-1,203]]
   }));
+  const kernel=await Kernel.load(binary);
+  kernel.city(undefined,[]);
+  same(kernel,tile,[...others,...masks]);
   const mesh=decodeTile(tile,[...others,...masks]);
   const visible=layer=>points.filter(([x,y])=>!masks.some(m=>m.layers.includes(layer)&&inside(x,y,m.ring)));
   const keys=points=>points.map(([x,y])=>x+','+y).sort();

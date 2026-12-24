@@ -233,7 +233,6 @@ export class Mesh {
       const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
       const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
       const count=this.count,old=this.ix;
-      this.ix=new Uint32Array(old.length);this.count=0;
       for(let k=0;k<count;k+=3){
         const a=old[k],b=old[k+1],c=old[k+2], mat=this.i[8*a+4];
         const type=mat&255;
@@ -251,7 +250,15 @@ export class Mesh {
             Math.min(this.f[8*a],this.f[8*b],this.f[8*c])>=x1 ||
             Math.max(this.f[8*a+1],this.f[8*b+1],this.f[8*c+1])<=y0 ||
             Math.min(this.f[8*a+1],this.f[8*b+1],this.f[8*c+1])>=y1) {
-          this.raw(a,b,c);continue;
+          if(this.ix!==old)this.raw(a,b,c);
+          continue;
+        }
+        // A mask near a tile can miss all its triangles. Only allocate
+        // after the first hit, copying the untouched prefix in one go.
+        if(this.ix===old){
+          this.ix=new Uint32Array(old.length);
+          this.ix.set(old.subarray(0,k));
+          this.count=k;
         }
         let poly=[a,b,c];
         for(let j=0;j<ring.length && poly.length>=3;j++){
