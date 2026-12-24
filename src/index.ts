@@ -146,16 +146,22 @@ export class TiltshiftMap {
     return view;
   }
   private async read(id:string,root:string,signal:AbortSignal) {
-    const response=await fetch(root+'city.json',{signal:signal});
+    const files=this.options.initialFiles;
+    const get=async(name:string)=>{
+      const path=root+name,early=files?.get(path);
+      files?.delete(path);
+      return (early&&await early(signal))??fetch(path,{signal});
+    };
+    const response=await get('city.json');
     if(!response.ok) throw Error('City manifest for '+id+' failed with HTTP '+response.status);
     const city:CityManifest=await response.json();
     if(city.version!==1||city.id!==id) throw Error('Unsupported city manifest');
     let extra=0;
-    const overview=city.overview?fetch(root+city.overview,{signal:signal})
+    const overview=city.overview?get(city.overview)
       .then(r=>{if(!r.ok)throw Error('Could not load city overview');return r.arrayBuffer();})
       .catch(e=>{if(!signal.aborted)this.emit('error',e as Error);return undefined;}):undefined;
     if(city.terrain&&this.options.terrain!==false) {
-      const response=await fetch(root+city.terrain,{signal:signal});
+      const response=await get(city.terrain);
       if(!response.ok)throw Error('Could not load elevations');
       let raw=await response.arrayBuffer();
       extra=raw.byteLength;
