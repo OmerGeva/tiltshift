@@ -47,6 +47,6 @@ On 24 December 2026, new z12 tiles took a median of 38 ms of CPU time and z4 til
 1. Run `node scripts/cover-world.mjs warm https://cover.tiltshiftmaps.com/` once to draw the wide views and listed cities.
 2. Set that address as `hosted` in [src/cover.ts](../../src/cover.ts), and drop `usOnly` and `nearUS`.
 
-The limit of 300 new tiles a minute for each visitor is only a rough brake. Cloudflare counts it approximately and separately in each location, and 1,200 new tiles in under a minute all passed in a test. The set of tiles is finite, so a script could at most fill in the rest of the world. Use a Durable Object if a strict limit is needed. Saved tiles never count.
+The limit of 300 new tiles a minute for each visitor is only a rough brake. Cloudflare counts it approximately and separately in each location, and 792 new tiles in 13 seconds all passed in a test. The set of tiles is finite, so a script could at most fill in the rest of the world. Use a Durable Object if a strict limit is needed. Saved tiles never count.
 
 When the palette or sampling changes, raise the number at the end of `PREFIX` in `worker.js` and the matching line in `credits.txt`.
