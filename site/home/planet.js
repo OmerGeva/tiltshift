@@ -140,6 +140,22 @@ async function surface(url,priority){
   finally{URL.revokeObjectURL(src)}
 }
 
+// At 300 kB/s the city and the full texture both fit in the zoom.
+// Count the whole opening burst. The small globe shares the connection
+// with the font, page scripts and visit counter. Cached bodies do not
+// measure bandwidth, including revalidations with only a header transfer.
+export function fastOpening(sample,resources){
+  if(!sample?.transferSize||!sample.responseStart||sample.responseEnd<=sample.responseStart)return false
+  let start=sample.responseStart,end=sample.responseEnd,bytes=0
+  for(const file of resources){
+    if(!file.transferSize||!file.responseStart||file.startTime>sample.responseEnd||file.responseEnd<sample.responseStart)continue
+    start=Math.min(start,file.responseStart)
+    end=Math.max(end,file.responseEnd)
+    bytes+=Math.min(file.encodedBodySize,file.transferSize)
+  }
+  return bytes>=300*(end-start)
+}
+
 export function createPlanet(canvas,{theme},changed=()=>{}){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!gl)return null
@@ -167,12 +183,9 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   // A quarter of the pixels is enough to start from afar. The full picture
   // follows and replaces it before or soon after the planet is close.
   const load=(name,scene)=>loads[name]??=put(name,'-small').then(url=>{
-    // The first texture shares the connection with the font and page.
-    // At 300 kB/s for its share, both the city and full texture fit in
-    // the zoom. With slower or unknown throughput, let the city go first.
+    // On slow or unknown connections, let the city go first.
     const sample=performance.getEntriesByName(new URL(url,document.baseURI).href,'resource').at(-1)
-    const fast=sample?.transferSize&&sample.responseStart&&
-      sample.encodedBodySize>=300*(sample.responseEnd-sample.responseStart)
+    const fast=fastOpening(sample,performance.getEntriesByType('resource'))
     const next=scene&&!fast?Promise.race([scene,new Promise(done=>setTimeout(done,2500))]):Promise.resolve()
     next.then(()=>put(name,'')).then(changed,()=>{})
   },()=>put(name,''))
