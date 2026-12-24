@@ -255,48 +255,80 @@ wake()
 
 playground({theme,setTheme,onReady:layer=>maps.push(layer)})
 
-// The recipe on the page is the file that made the pictures. Each step shows
-// what the build tool drew with the lines up to that point.
-const words=/(#.*)|("[^"]*")|\b(for|in|if|else|def)\b|\b(column|dome|light|range|ceramic|metal|masonry|lit)\b/g
+// Each example is a recipe from the repository. The pictures show what the
+// build tool drew with the parts up to that step. See tests/website/make.mjs.
+const words=/(#.*)|("[^"]*")|\b(for|in|if|else|def|return)\b|\b([a-z_]\w*)(?=\()/g
 const paint=text=>text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(words,(all,note,string,word,call)=>
   string?`<s>${string}</s>`:word?`<i>${word}</i>`:call?`<u>${call}</u>`:all)
-fetch('/home/make/model.py').then(r=>r.ok?r.text():Promise.reject(Error('recipe'))).then(text=>{
-  const [,...parts]=text.trimEnd().split(/\n(?=    # )/)
-  const steps=$('steps'),build=$('build')
-  const pick=n=>{
-    ;[...steps.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
-    const mode=theme(),key=`${n+1}-${mode}`
-    let image=build.querySelector(`[data-key="${key}"]`)
+fetch('/home/make/examples.json').then(r=>r.ok?r.json():Promise.reject(Error('examples'))).then(examples=>{
+  const list=$('examples'),steps=$('steps'),build=$('build')
+  let shown=examples[0],chosen=0,timer
+  const key=()=>`${shown.id}/${chosen+1}-${theme()}`
+  const picture=name=>{
+    let image=build.querySelector(`[data-key="${name}"]`)
     if(!image){
       image=new Image(1140,1140)
-      image.dataset.key=key
-      image.alt='The lighthouse after '+(n+1)+' of '+parts.length+' steps'
-      image.src=`/home/make/${key}.webp`
+      image.dataset.key=name
+      image.alt=''
+      image.src=`/home/make/${name}.webp`
       build.append(image)
     }
+    return image
+  }
+  const pick=n=>{
+    chosen=n
+    ;[...steps.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+    const name=key(),image=picture(name)
     image.decode().catch(()=>{}).then(()=>{
-      if(key===`${chosen+1}-${theme()}`)for(const other of build.children)other.classList.toggle('on',other===image)
+      if(name!==key())return
+      for(const other of build.children){
+        const on=other===image
+        other.classList.toggle('on',on)
+        other.alt=on?`${shown.alt} after step ${n+1} of ${shown.steps.length}, ${shown.steps[n].title}`:''
+      }
+      // Have the next one ready, so the building never blinks.
+      if(n+1<shown.steps.length)picture(`${shown.id}/${n+2}-${theme()}`)
     })
   }
-  let chosen=0,touched=false,timer
-  parts.forEach((part,i)=>{
-    const [title,...lines]=part.split('\n')
+  const play=()=>{
+    clearInterval(timer)
+    if(still)return pick(shown.steps.length-1)
+    pick(0)
+    timer=setInterval(()=>{
+      if(chosen===shown.steps.length-1)return clearInterval(timer)
+      if(document.hidden)return
+      pick(chosen+1)
+    },1300)
+  }
+  const open=example=>{
+    clearInterval(timer)
+    shown=example;chosen=0
+    ;[...list.children].forEach((b,i)=>b.setAttribute('aria-pressed',examples[i]===example))
+    steps.replaceChildren(...example.steps.map(({title,code},i)=>{
+      const button=document.createElement('button')
+      button.type='button'
+      button.setAttribute('aria-pressed',i===0)
+      button.innerHTML=`<b>${title}</b><pre><code>${paint(code)}</code></pre>`
+      button.onclick=()=>{clearInterval(timer);pick(i)}
+      return button
+    }))
+    $('source').innerHTML=example.sample?'That is the whole building.':
+      `Key lines from a ${example.lines}-line recipe. <a href="https://github.com/tiltshift-maps/tiltshift/blob/main/cities/new-york/landmarks/${example.id}/model.py">Read it all</a>`
+  }
+  list.replaceChildren(...examples.map(example=>{
     const button=document.createElement('button')
     button.type='button'
-    button.innerHTML=`<b>${title.replace('#','').trim()}</b><pre><code>${paint(lines.join('\n').replace(/^    /gm,'').trimEnd())}</code></pre>`
-    button.onclick=()=>{touched=true;clearInterval(timer);pick(chosen=i)}
-    steps.append(button)
-  })
+    button.innerHTML='<span>'+['day','night'].map((mode,i)=>
+      `<img${i?' class="dark"':''} src="/home/make/${example.id}/${mode}.webp" width="360" height="360" alt="" loading="lazy">`).join('')+'</span>'+example.name
+    button.onclick=()=>{watch.disconnect();open(example);play()}
+    return button
+  }))
+  open(shown)
   redraw=()=>pick(chosen)
-  // Build it once on arrival, then leave the finished lighthouse standing.
-  if(still)pick(chosen=parts.length-1)
-  else new IntersectionObserver(([entry],watch)=>{
+  // Build the first one on arrival, then leave it standing.
+  const watch=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting)return
-    watch.disconnect();pick(0)
-    timer=setInterval(()=>{
-      if(touched||chosen===parts.length-1)return clearInterval(timer)
-      if(document.hidden)return
-      pick(++chosen)
-    },1300)
-  },{threshold:.35}).observe(build)
+    watch.disconnect();play()
+  },{threshold:.35})
+  watch.observe(build)
 }).catch(error=>console.error(error))

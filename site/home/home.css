@@ -222,13 +222,23 @@ pre i{font-style:normal;color:var(--word)}pre s{text-decoration:none;color:var(-
 .gallery b{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
 
 .extend{padding-top:clamp(84px,11vw,144px)}
-.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);margin-top:38px;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent)}
+.examples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:38px}
+.examples button{display:block;min-width:0;text-align:left;font-size:15px;font-weight:500;letter-spacing:-.01em}
+.examples span{display:block;position:relative;aspect-ratio:1;margin-bottom:9px;border-radius:14px;overflow:hidden;background:var(--wall)}
+.examples img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s,transform .6s}
+.examples .dark{opacity:0}.night .examples .dark{opacity:1}
+.examples button:hover img{transform:scale(1.04)}
+.examples button[aria-pressed=true] span{outline:2.5px solid var(--ink);outline-offset:3px}
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);margin-top:24px;border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent)}
+.recipe{display:flex;flex-direction:column;min-width:0;min-height:700px}
+.recipe p{margin-top:auto;padding:0 30px 24px;font-size:15px;color:var(--soft)}
 .steps{display:flex;flex-direction:column;padding:16px;min-width:0}
 .steps button{display:block;width:100%;padding:13px 14px;border-radius:15px;text-align:left;transition:background .25s}
 .steps button:hover{background:#8881}
 .steps button[aria-pressed=true]{background:var(--land)}
 .steps b{display:block;font-size:17px;font-weight:550}
-.steps pre{padding:6px 0 0;font-size:0;overflow-x:auto}
+.steps pre{padding:6px 0 0;font-size:0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),#0000)}
+.steps pre code{display:inline-block;padding-right:28px}
 .steps pre code{font-size:13.5px;line-height:1.6}
 .steps button:not([aria-pressed=true]) pre{opacity:.62}
 .build{position:relative;min-height:500px;background:var(--wall)}
@@ -250,6 +260,9 @@ footer p{grid-column:1/-1;max-width:62em;font-size:13.5px;color:var(--soft)}
 }
 @media(max-width:860px){
   .maker,.commands{grid-template-columns:minmax(0,1fr)}
+  .recipe{min-height:0}
+  .examples{display:flex;margin-inline:calc(var(--gutter)*-1);padding:6px var(--gutter);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:var(--gutter)}
+  .examples button{flex:0 0 136px;scroll-snap-align:start}
   .build{min-height:0;aspect-ratio:1;order:-1}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:230px;grid-auto-flow:dense}
   .gallery a:not(.tall){grid-column:span 2}
