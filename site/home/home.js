@@ -19,7 +19,6 @@ function paintTheme(){
     else url.searchParams.delete('theme')
     a.href=url.href
   })
-  document.querySelector('[data-drive]').href='/navigation.html'+(night?'?theme=night':'')
   if(night&&!root.classList.contains('early'))for(const day of document.querySelectorAll('.gallery img:only-of-type')){
     const dark=day.cloneNode()
     dark.className='dark'
