@@ -9,6 +9,7 @@ PLACE = dict(
     name="Jackson Hole Aerial Tram",
     at=[-110.82789364, 43.58754555],
     angle=-17,
+    anchor=[15, 6, 24.52],  # Snow cap on the entrance tower
     view=[0, -1, 8, 19.07, 55, 58],
     replace=[
         [
