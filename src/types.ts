@@ -115,6 +115,9 @@ export interface MapOptions extends Destination {
   city?: string;
   /** Base URL, e.g. "/tiles/". No service token is needed. */
   tiles?: string;
+  /** As in loadCatalog, one-use readers for the manifest, terrain and
+   * overview, keyed by absolute URL. Return undefined to use the network. */
+  initialFiles?: Map<string,(signal:AbortSignal)=>Promise<Response|undefined>>;
   theme?: Theme;
   quality?: Quality;
   /** Time for a newly arrived tile to resolve in milliseconds. Default 190.

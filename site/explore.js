@@ -1,3 +1,5 @@
+import {enableShare,viewport} from './ui/share.js'
+import {isNight} from './ui/theme.js'
 import {somerset} from './ui/somerset.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
@@ -24,7 +26,7 @@ let redirect=startFiles(opening,{
   // would make some phones download it twice.
   world:()=>import('./instant/map.js').catch(()=>{})
 })
-let night=query.get('theme')==='night',labels=query.get('labels')!=='0'
+let night=isNight(query),labels=query.get('labels')!=='0'
 let noticeTimer
 function notify(text){
   const output=$('notice')
@@ -88,10 +90,11 @@ function updateURL(){
   if(city.value)search.set('city',city.value)
   if(place.value)search.set('place',place.value)
   if(viewpoint.center){
+    viewport(search)
     const {center,zoom,pitch,bearing,altitude}=viewpoint
     search.set('view',[...center.map(n=>n.toFixed(6)),zoom.toFixed(3),pitch.toFixed(2),bearing.toFixed(2),altitude.toFixed(1)].join(','))
   }
-  if(night)search.set('theme','night')
+  if(!night)search.set('light','')
   if(!labels)search.set('labels','0')
   if(query.has('local'))search.set('local','')
   if(query.has('renderer'))search.set('renderer',query.get('renderer'))
@@ -116,13 +119,7 @@ function attribution(cities){
 }
 
 async function start(){
-  const {createMap,loadCatalog}=await import('./instant/instant.js')
-  // Only the host uses this sheet. The first renderer can start compiling
-  // while it downloads, without delaying the entry module on a slow link.
-  const css=document.createElement('link')
-  css.rel='stylesheet'
-  css.href='./maplibre-gl.css'
-  document.head.append(css)
+  const {createMap,loadCatalog,drawStill}=await import('./instant/instant.js')
   const catalog=await initialCatalog(loadCatalog)
   if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
@@ -169,12 +166,24 @@ async function start(){
   const policy=()=>({places:placesFor(city.value),destination:place.value||undefined,safeAreas:controls.areas})
   const refreshLabels=()=>scene?.setLabelOptions(policy())
   const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
-  const map=await createMap({
+  // Only MapLibre needs this sheet. Give the first streets and their
+  // landmark the connection until the preview draws. A stalled preview
+  // can still fall back to MapLibre, so don't wait indefinitely.
+  const css=document.createElement('link')
+  css.rel='stylesheet'
+  css.href='./maplibre-gl.css'
+  const styleHost=()=>{
+    clearTimeout(timer)
+    if(!css.isConnected)document.head.append(css)
+  }
+  const timer=setTimeout(styleHost,1500)
+  const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
     landCover:!query.has('local'),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
+      styleHost()
       if(!first)return
       status.hidden=true
       scene=first
@@ -199,7 +208,19 @@ async function start(){
       if(pendingPlace)place.onchange()
       replay()
     }
-  })
+  }
+  if(query.has('still')){
+    document.body.classList.add('still')
+    if(await drawStill(options)){
+      clearTimeout(timer)
+      document.body.dataset.ready='yes'
+      return
+    }
+  }
+  const openingMap=createMap(options)
+  // A world view has no preview. Start its stylesheet alongside the host.
+  if(!$('map').querySelector('canvas'))styleHost()
+  const map=await openingMap
   const library=await import('maplibre-gl')
   drag.abort()
   window.map=map
@@ -243,6 +264,12 @@ async function start(){
   })()
   const compass=()=>north(map.getBearing())
   let riding,clickTimer,choosing=false
+  enableShare(map,()=>privateView||locating()||riding,notify)
+  if(query.has('still')){
+    document.body.classList.add('still')
+    layer.whenIdle().then(()=>requestAnimationFrame(()=>document.body.dataset.ready='yes'))
+  }
+  map.on('resize',()=>{if(viewpoint.center&&!privateView&&!locating())updateURL()})
   const stopRide=()=>{
     cancelAnimationFrame(riding)
     riding=undefined

@@ -59,7 +59,9 @@ export function staging(part:HeightWindow,full:string,manifest:Promise<{city:Cit
     if(whole)return;
     try{
       const tail=await load(part.rest);
-      restore(data.city.relief!,tail.grid);
+      // Keep the sample buffers, but give the completed grid a new
+      // identity so cached landmark heights see the new data.
+      data.city.relief={...restore(data.city.relief!,tail.grid)};
       data.bytes+=tail.bytes;
     }catch{
       signal.throwIfAborted();

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "san-francisco/sentinel-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Sentinel Building (Columbus Tower), 916 Kearny Street. Original reconstruction around the DataSF corner arc, rotated 9.6° to follow Kearny. The mask contains only the generated building anchor. The main roof is about 29 m above grade. USGS surface samples suggest a rear enclosure near 32 m and a high return near 35.5 m above nearby ground at the turret. These are approximate, particularly the sparse returns at the tip. Floor heights, bay projections, copper profiles, finial, fire escape, awnings, skylights, equipment, finishes and lighting are interpreted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0046496 (SF0176013), filtered row 46495 in sf16_bldgid, :id order. Pack san-francisco/3/1_4/273.",
+      "use": "City and County of San Francisco. Site, rounded corner centre, street edges, rear party wall, 28.84 m median height and replacement of this survey building alone.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 7761000, Kearny Street from Jackson Street to Columbus Avenue.",
+      "use": "City and County of San Francisco. Identify the 900 block and distinguish the Kearny frontage from the longer Columbus frontage.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 7, local east 950–990 m, north 2260–2300 m in the San Francisco city frame. Non-withheld classes 1 and 2.",
+      "use": "U.S. Geological Survey, National Geospatial Program. Compare ground returns with unclassified surface returns inside the footprint for roof, rear penthouse and cupola height estimates.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/19/83878/202608",
+      "use": "SF Planning aerial viewer, 2024 RGB orthophoto. North-up view of the whole wedge, circular roof at the point, light roof field, rectangular roof glazing and a raised enclosure by the adjoining southern roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/20/167757/405216",
+      "use": "SF Planning, 2024 aerial detail. Checked the circular cap, roof returns and row of dark panels along Columbus."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/tiles/p2025_rgb8cm/20/167757/405216",
+      "use": "SF Planning, 2025 RGB aerial. Confirmed persistence of the dome, rear enclosure and small equipment cluster despite shadow over Columbus."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/sf033.asp",
+      "use": "Landmark 33, address, alternate name, white tile and copper, ribbed dome and finial."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbus_Tower_(Sentinel_Building).jpg",
+      "use": "Kearny elevation. Square oriels flank a rounded bay. Paired sashes, white piers, central arch and deep red awnings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbus_Tower,_SF_side_1.JPG",
+      "use": "Columbus elevation. Two rounded stacks, arched upper openings and iron fire escape beside the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbus_Tower,_SF_side_2.JPG",
+      "use": "Viewed the underside of the projecting sills, dark folds in the copper and contrast with the sash trim."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbus_Tower,_SF_side_3.JPG",
+      "use": "Checked the separate red canopy sections and paired panes in the curved bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sentinel_Building_San_Francisco_at_night.jpg",
+      "use": "Night reference for the warm cafe, scattered lights above and subdued cupola."
+    }
+  ]
+}

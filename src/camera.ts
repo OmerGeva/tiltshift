@@ -58,6 +58,8 @@ export function interpolate(a: View, b: View, t: number, arc = 0): View {
 
 /** World axes are east, north, up. Screen dimensions here are CSS pixels. */
 export class Camera {
+  /** Sun angle for the shadow bounds of this view, in degrees. */
+  sunAltitude?:number;
   readonly target: Vec3;
   readonly right: Vec3;
   readonly up: Vec3;

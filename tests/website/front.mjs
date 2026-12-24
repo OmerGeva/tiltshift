@@ -49,7 +49,9 @@ await session(async(browser,origin,family)=>{
       const page=await browser.newPage(),errors=watch(page);
       await page.goto(origin+'/?theme=night&utm_source=city');
       assert.equal(at(page),'/?theme=night&utm_source=city');
-      assert.match(await page.textContent('h1'),/open source\smaps/);
+      const heading=(await page.textContent('h1')).replace(/\s+/g,' ').trim();
+      assert.match(heading,/^Beautiful\b.*\bmaps$/);
+      assert.equal(await page.title(),'Tiltshift · '+heading);
       await page.waitForFunction(()=>!document.documentElement.classList.contains('wait'));
       const links=await page.evaluate(()=>[...new Set([...document.querySelectorAll('a')].map(a=>a.href))]);
       for(const link of links.filter(l=>l.startsWith(origin)))assert.equal((await page.request.get(link)).status(),200,link);

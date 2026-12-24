@@ -11,7 +11,9 @@ import {staging,type HeightWindow} from './tiles/elevations';
 import type {CityManifest,LabelOptions,LngLat,Point,Theme,View} from './types';
 import type {Map,Options} from './map';
 
-export {loadCatalog};
+// An embedded scene and an explorer can now share the preview modules
+// across a navigation, without starting MapLibre on the first page.
+export {loadCatalog,TiltshiftMap};
 /** Live until createMap resolves. Bind the same controls to the final map then. */
 export interface FirstView {
   getView():View;
@@ -114,7 +116,18 @@ function covered(region:Region,view:View,width:number,height:number,top=0) {
 }
 
 type Preview=NonNullable<ReturnType<typeof open>>;
-function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWindows']) {
+// A snapshot needs neither a second graphics context nor a world handover
+// when the whole viewport is inside one survey.
+export async function drawStill({terrainWindows,catalog,...options}:InstantOptions){
+  if(!catalog)return false;
+  const preview=open(options,catalog,terrainWindows,true);
+  if(!preview)return false;
+  await preview.shown;
+  await preview.finished();
+  return true;
+}
+
+function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWindows'],singleFrame=false) {
   if(options.style||Object.entries(options).some(([key,value])=>value!==undefined&&!known.has(key)))return;
   const box=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!box?.clientWidth||!box.clientHeight)return;
@@ -186,7 +199,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   let map:TiltshiftMap;
   try {
     map=new TiltshiftMap({container:veil,city:region.id,...view,tiles:region.tiles??tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,
-      theme,adaptivePitch},{city:seed,head,cover});
+      theme,adaptivePitch,interactive:!singleFrame},{city:seed,head,cover,singleFrame});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 
   // Fingers and inertia. Nothing heavy may start during either.
@@ -268,6 +281,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   // when somebody already heads elsewhere. The next map starts from it, too.
   const atlas=(async()=>{
     await extend;
+    if(singleFrame)return;
     const data=await source.overview().catch(()=>undefined);
     if(data&&!closed)map.source?.backdrop(data.slice(0));
     return data;
@@ -277,7 +291,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   const data=(async():Promise<Loaded>=>{
     const loaded=await source.city;
     await ready;
-    if(head.elevations){
+    if(head.elevations&&!singleFrame){
       await extend;
       await head.elevations.finish();
       // A user may already have panned outside the first grid. Refresh the
@@ -288,7 +302,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   })();
   data.catch(()=>{});
   return {
-    shown,ready,complete,quiet,controls,display,region,data,
+    shown,ready,complete,quiet,controls,display,region,data,finished:()=>map.whenIdle(),
     /** MapLibre wants an empty container. Within one task nobody sees this. */
     around:<T>(make:()=>T)=>{
       const focus=veil.contains(document.activeElement);

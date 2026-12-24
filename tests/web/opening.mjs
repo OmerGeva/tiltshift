@@ -31,7 +31,7 @@ await session(async(browser,_url,family)=>{
     };
     const page=await browser.newPage(phone);
     const errors=watch(page);
-    await page.goto(site+'/map?local',{waitUntil:'commit'});
+    await page.goto(site+'/map?light&local',{waitUntil:'commit'});
     await page.waitForFunction(()=>!!document.getElementById('light')?.onclick);
     await page.locator('#light').click();
     await page.locator('#labels').click();
