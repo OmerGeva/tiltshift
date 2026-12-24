@@ -16,8 +16,7 @@ function inspect(map) {
   return stop
 }
 
-function route(map, {progress}, {RouteCamera}) {
-  // Southbound I-93. Each point includes the deck height in metres.
+function crossing(map, RouteCamera) {
   const deck = [
     [-71.06478089, 42.36992908, 20.67],
     [-71.06435712, 42.36957011, 20.04],
@@ -26,16 +25,13 @@ function route(map, {progress}, {RouteCamera}) {
     [-71.06178251, 42.36738917, 4.72]
   ]
   const trip = new RouteCamera(deck)
-  const screen = map.getContainer()
-  let position = progress * trip.length
-  function follow() {
-    cue.hidden = screen.clientWidth < 380
-    const metres = Math.ceil(trip.length - position)
-    const instruction = metres ? '↑ I-93 S · ' + metres + ' m' : 'Arrived'
-    if (cue.textContent !== instruction) cue.textContent = instruction
-    // Keep the eye below the pylon braces, even on tall screens.
-    const ahead = Math.min(position + 10, trip.length)
-    const focal = screen.clientHeight / (2 * Math.tan(26 * Math.PI / 180))
+  const route = map.tiltshift.addElevatedRoute('zakim-bridge', deck)
+  const finish = trip.length * 0.8
+
+  function follow(position) {
+    const ahead = position + 10
+    const height = map.getContainer().clientHeight
+    const focal = height / (2 * Math.tan(26 * Math.PI / 180))
     const zoom = Math.min(21.5, Math.log2(57800 * focal / 34))
     if (Math.abs(map.getVerticalFieldOfView() - 52) > 0.01) map.setVerticalFieldOfView(52)
     route.update(position)
@@ -44,10 +40,26 @@ function route(map, {progress}, {RouteCamera}) {
       bearing: trip.bearingAt(position), pitch: 68, zoom
     })
   }
+  return {route, finish, follow}
+}
 
+function loop(follow, finish, progress) {
+  let position = progress * finish
+  let last, frame
+  function tick(now) {
+    const dt = Math.min(now - (last ?? now), 100)
+    last = now
+    position = (position + dt * 0.015) % finish
+    follow(position)
+    frame = requestAnimationFrame(tick)
+  }
+  frame = requestAnimationFrame(tick)
+  return () => cancelAnimationFrame(frame)
+}
+
+function route(map, {progress}, {RouteCamera}) {
+  const screen = map.getContainer()
   const oldFov = map.getVerticalFieldOfView()
-  const route = map.tiltshift.addElevatedRoute('zakim-bridge', deck)
-
   const cue = document.createElement('span')
   cue.style.cssText = [
     'position:absolute;left:50%;top:17px;pointer-events:none',
@@ -65,26 +77,30 @@ function route(map, {progress}, {RouteCamera}) {
     'box-shadow:0 2px 10px #001a4540;font:650 16px system-ui'
   ].join(';')
   screen.append(button)
-  let frame, last, visible = false
-  let playing = position < trip.length && !matchMedia('(prefers-reduced-motion: reduce)').matches
-  function seek(fraction) {
-    position = fraction * trip.length
-    if (!playing) sync()
-    follow()
-    button.dispatchEvent(new CustomEvent('progress', {detail: fraction}))
+  let visible = false, current = progress
+  let playing = progress < 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  const {route, finish, follow: move} = crossing(map, RouteCamera)
+  let stop
+  function display(position) {
+    move(position)
+    current = position / finish
+    cue.hidden = screen.clientWidth < 380
+    const metres = Math.ceil(finish - position)
+    const instruction = metres ? '↑ I-93 S · ' + metres + ' m' : 'Arrived'
+    if (cue.textContent !== instruction) cue.textContent = instruction
+    button.dispatchEvent(new CustomEvent('progress', {detail: current}))
   }
-  function tick(now) {
-    const dt = Math.min(now - (last ?? now), 100)
-    last = now
-    seek(Math.min(1, (position + dt * 0.015) / trip.length))
-    if (position >= trip.length) pause()
-    else frame = requestAnimationFrame(tick)
+  function follow() {
+    display(current * finish)
+  }
+  function seek(fraction) {
+    display(fraction * finish)
+    if (!playing) sync()
   }
   function sync() {
-    cancelAnimationFrame(frame)
-    last = undefined
-    if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick)
-    button.textContent = position >= trip.length ? '↻  Replay'
+    stop?.()
+    if (playing && visible && !document.hidden) stop = loop(display, finish, current)
+    button.textContent = current >= 1 ? '↻  Replay'
       : playing ? 'Ⅱ  Pause' : '▶  Play'
   }
   function pause() {
@@ -92,7 +108,7 @@ function route(map, {progress}, {RouteCamera}) {
     sync()
   }
   button.onclick = () => {
-    if (position >= trip.length) seek(0)
+    if (current >= 1) seek(0)
     playing = !playing
     sync()
   }
@@ -234,7 +250,7 @@ export function planeSource(){
 export function snippet(id,state,theme,base=tiles,mode='snippet'){
   const {run,marker}=examples[id]
   const parts=[]
-  if(id==='route'&&mode!=='html')parts.push('// Use the current source build or Download HTML for elevated routes.')
+  if(id==='route'&&mode!=='html')parts.push('// Requires the source build or HTML download.')
   const imports=[]
   if(id==='start'||mode!=='snippet')imports.push('createMap')
   if(id==='route')imports.push('RouteCamera')
@@ -261,7 +277,10 @@ export function snippet(id,state,theme,base=tiles,mode='snippet'){
       parts.push('const model = {','  obj: '+obj+',','  color: '+literal(state.model.color),'}','')
     }else parts.push('const model = '+(state.model==='plane'?planeSource():literal(state.model)),'')
   }
-  if(run)parts.push(body(run))
+  if(id==='route'){
+    if(mode==='snippet')parts.push(body(crossing),'',body(loop))
+    else parts.push(crossing.toString(),'',loop.toString(),'',body(run))
+  }else if(run)parts.push(body(run))
   return parts.join('\n')
 }
 
