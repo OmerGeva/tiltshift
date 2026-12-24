@@ -37099,27 +37099,36 @@
    "otherInputs": []
   },
   {
-   "audited": "2026-12-23",
    "id": "san-francisco/palace-of-fine-arts",
+   "audited": "2026-12-24",
    "name": "Palace of Fine Arts",
-   "description": "Palace of Fine Arts. DataSF footprint and mask. Estimated height reference 49 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Rotunda only. Surrounding complex stays in the survey.",
-   "checked": "2026-12-23",
+   "description": "Palace of Fine Arts rotunda and flanking colonnades at 3601 Lyon Street. DataSF outlines locate the five replaced structures. USGS returns above local grade give a dome apex near 49 m, lintels near 18 m and square attic blocks near 22 m. The arch profiles, shaft spacing, mouldings, colors and night lighting are estimates. Garden trees represent clusters of high returns outside the footprints. Their positions and heights are approximate, adjusted for path clearance. Original geometry omits sculpture, reliefs and lettering. The exhibition hall and lagoon remain in the city survey.",
+   "checked": "2026-12-24",
    "license": "MIT",
    "sources": [
     {
      "kind": "data",
      "dataset": "sf-footprints",
-     "record": "Filtered rows 985 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-6_5/18",
-     "use": "Building location, orientation, survey shell and replacement mask.",
+     "record": "SF0916002. Filtered rows by sf16_bldgid then :id, zero-based. Level 3 tile -6_5 commands 16–19 are rows 157251, 6455, 985, 6359 (IDs 201006.0157252, 201006.0006456, 201006.0000986, 201006.0006360). Tile -6_6 command 0 is row 156554 (201006.0156555).",
+     "use": "Placement and orientation of the rotunda, curved wings, detached end groups and five replacement masks. Checked the separate exhibition hall outline (row 30).",
      "url": "https://data.sf.gov/d/ynuv-fyni",
      "terms": "PDDL-1.0",
      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
     },
     {
      "kind": "data",
+     "dataset": "sf-centerline",
+     "record": "CNN 19857000, 15217000, 15218000, 15220000",
+     "use": "Check Palace and Lyon Street frontages and identify the site.",
+     "url": "https://data.sf.gov/d/3psu-pn9h",
+     "terms": "PDDL-1.0",
+     "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+     "kind": "data",
      "dataset": "usgs-lidar",
-     "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -2854.34, 2988.49 m, radius 92 m",
-     "use": "Height and silhouette estimates from local returns.",
+     "record": "CA_SanFrancisco_1_B23 EPT through d7, city-local east -2920 to -2770 m, north 2850 to 3130 m. Non-withheld classes 1 and 2.",
+     "use": "Ground reference near the rotunda, dome center and radial profile, drum setbacks, main pier and beam heights, and estimated nearby tree crowns from clusters of returns outside the building footprints.",
      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
      "terms": "US-Public-Domain",
      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -37127,23 +37136,81 @@
     {
      "kind": "reference",
      "terms": "reference-only",
-     "url": "https://en.wikipedia.org/wiki/Palace_of_Fine_Arts",
-     "use": "Identity and architectural context of Palace of Fine Arts."
+     "url": "https://palaceoffinearts.com/info/",
+     "use": "Venue name and 3601 Lyon Street address."
     },
     {
-     "kind": "data",
-     "dataset": "sf-centerline",
-     "record": "CNN 19857000, 15218000, 15220000, 15217000",
-     "use": "Cross-check nearby street names and block frontage against the selected building.",
-     "url": "https://data.sf.gov/d/3psu-pn9h",
-     "terms": "PDDL-1.0",
-     "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://palaceoffinearts.com/wp-content/uploads/sites/4/2024/09/San-Francisco-The-Palace-of-Fine-Arts-Exterior-1.jpg",
+     "use": "Venue exterior from across the lagoon. Rose shafts rise in pairs above buff bases. Open arches, projecting piers and framed panels support the light dome."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://sfpublicworks.org/project/palace-fine-arts-restoration",
+     "use": "SF Public Works restoration gallery. Checked curved lintels, cornice teeth, fluting and groups of columns (134107531 and 134008451), stepped capitals and arch trim (5385474694), bases beside the water (5385479250) and the inner vault (22428)."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://sfplanninggis.org/1938/",
+     "use": "SF Planning aerial archive, 2024 and 2025 color layers. Used for visual checks only."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/18/41907/101298",
+     "use": "SF Planning 2024 RGB aerial. Pale round dome, stepped concentric bands and eight radial projections. Clear paving separates the rotunda from the roof lights of the exhibition hall to the west."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/18/41907/101297",
+     "use": "SF Planning 2024 RGB aerial. North colonnade curves toward the lagoon, widens at the piers and ends beside a detached block. Tree cover behind the columns and near the north entrance."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/17/20953/50649",
+     "use": "SF Planning 2024 RGB aerial. The south sweep ends short of the rotunda. The hall roof follows a distinct outer arc."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/18/41908/101299",
+     "use": "SF Planning 2024 RGB aerial. South return and separate end group facing the hall. Tree groups on the lawn by the lagoon."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/18/41908/101298",
+     "use": "SF Planning 2024 RGB aerial. Open lagoon on the east side with no connection across the water."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/18/41908/101297",
+     "use": "SF Planning 2024 RGB aerial. Shoreline inside the northern return."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/18/41907/101299",
+     "use": "SF Planning 2024 RGB aerial. Southern gap between the colonnade and the hall roof."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tile.sf.gov/api/tiles/p2025_rgb8cm/18/41907/101298",
+     "use": "SF Planning 2025 RGB aerial. Light dome still visible with no prominent skylight or mechanical plant on the crown."
     }
    ],
    "recipe": "cities/san-francisco/landmarks/palace-of-fine-arts/model.py",
-   "recipeSha256": "178fb5b4cd880bfccfe608739e9b1b56f91a56bb3dafba923a696d576dd6d26c",
+   "recipeSha256": "a0d92a0ebc7ef33ed82b8674d1007cc5ba796c0a178baa318660029832e04320",
    "files": {
-    "landmarks/palace-of-fine-arts.bkm": "906cc58cc47505a9035ae342da9adf81759dd502914ff4298a637efdf58fef00"
+    "landmarks/palace-of-fine-arts.bkm": "f668cc79ffe7f70eb725809fb89527b90d90e180f9bac4b08da9142cdc0c8be7",
+    "landmarks/palace-of-fine-arts-small.bkm": "db451e572d68cc16ce3c6be6f80ecd330ae706af275fb0d2d334d57b33677017"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -37831,8 +37898,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/sentinel-building",
    "audited": "2026-12-24",
+   "id": "san-francisco/sentinel-building",
    "name": "Sentinel Building",
    "description": "Sentinel Building (Columbus Tower), 916 Kearny Street. Original reconstruction around the DataSF corner arc, rotated 9.6° to follow Kearny. The mask contains only the generated building anchor. The main roof is about 29 m above grade. USGS surface samples suggest a rear enclosure near 32 m and a high return near 35.5 m above nearby ground at the turret. These are approximate, particularly the sparse returns at the tip. Floor heights, bay projections, copper profiles, finial, fire escape, awnings, skylights, equipment, finishes and lighting are interpreted.",
    "checked": "2026-12-24",
