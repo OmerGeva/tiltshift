@@ -117,12 +117,6 @@ function attribution(cities){
 
 async function start(){
   const {createMap,loadCatalog}=await import('./instant/instant.js')
-  // Only the host uses this sheet. The first renderer can start compiling
-  // while it downloads, without delaying the entry module on a slow link.
-  const css=document.createElement('link')
-  css.rel='stylesheet'
-  css.href='./maplibre-gl.css'
-  document.head.append(css)
   const catalog=await initialCatalog(loadCatalog)
   if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
   redirect=undefined
@@ -169,12 +163,24 @@ async function start(){
   const policy=()=>({places:placesFor(city.value),destination:place.value||undefined,safeAreas:controls.areas})
   const refreshLabels=()=>scene?.setLabelOptions(policy())
   const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
-  const map=await createMap({
+  // Only MapLibre needs this sheet. Give the first streets and their
+  // landmark the connection until the preview draws. A stalled preview
+  // can still fall back to MapLibre, so don't wait indefinitely.
+  const css=document.createElement('link')
+  css.rel='stylesheet'
+  css.href='./maplibre-gl.css'
+  const styleHost=()=>{
+    clearTimeout(timer)
+    if(!css.isConnected)document.head.append(css)
+  }
+  const timer=setTimeout(styleHost,1500)
+  const openingMap=createMap({
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
     landCover:!query.has('local'),
     city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
+      styleHost()
       if(!first)return
       status.hidden=true
       scene=first
@@ -200,6 +206,9 @@ async function start(){
       replay()
     }
   })
+  // A world view has no preview. Start its stylesheet alongside the host.
+  if(!$('map').querySelector('canvas'))styleHost()
+  const map=await openingMap
   const library=await import('maplibre-gl')
   drag.abort()
   window.map=map
