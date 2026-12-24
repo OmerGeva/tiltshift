@@ -1,0 +1,31 @@
+import {readFile} from 'node:fs/promises'
+
+// The same summary goes into a commit message and a pull request title.
+export function releaseNames(models){
+  const names=models.map(m=>m[1]).join(', ')
+  return names.length<=200?names:models.length+' models'
+}
+
+const built=path=>readFile('.cache/site'+path,'utf8')
+
+/** Verify one deployment. A retry checks all the records again, since two
+ * successive attempts may have reached different versions of the site. */
+export async function liveRelease(models,{id,code,text,local=built}){
+  const [map,script]=await Promise.all([text('/map'),text('/instant/chunk.js')])
+  if(!map.includes(id)||script!==code)return false
+
+  // A district can have thousands of records. Limit both open files and
+  // connections, and stop taking new work as soon as one record is stale.
+  const queue=models.values()
+  let matches=true
+  async function check(){
+    for(const model of queue){
+      if(!matches)return
+      const path='/home/license/records/'+model.join('/')+'.json'
+      const [actual,want]=await Promise.all([text(path),local(path)])
+      if(actual!==want)matches=false
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(12,models.length)},check))
+  return matches
+}
