@@ -79,3 +79,42 @@ test('missing or expired captures fall back without starting a browser',async()=
   assert.match(card(link(q),cities,false),/second-night.jpg/)
   assert.equal(frame(link('view=7,7,15,30,0,0&size=oops').searchParams),undefined)
 })
+
+test('only a stale fallback switches to current catalog art, preserving captured URLs',()=>{
+  const catalog=structuredClone(cities)
+  const place=catalog[0].places[1]
+  const url=link('view=7,7,15,30,0,0&size=390x844')
+  const other=link('view=1,1,15,30,0,0')
+  const original=card(other,catalog,false)
+  const capture=link(url.search.slice(1)+'&shot='+'a'.repeat(32))
+  const saved=card(capture,catalog)
+  Object.assign(place,{stale:true,revision:'rev2'})
+  assert.match(card(url,catalog,false),/portraits\/new-york\/second-night.webp\?v=rev2/)
+  assert.match(card(url,catalog,false),/og:image:width" content="720"/)
+  assert.match(card(url,catalog),/snapshot\?.*&amp;v=rev2/)
+  assert.equal(card(capture,catalog),saved)
+  assert.equal(card(other,catalog,false),original)
+  url.searchParams.set('light','')
+  assert.match(card(url,catalog,false),/second-day.webp\?v=rev2/)
+})
+
+test('only an image GET renders a changed revision and subsequent GETs reuse it',async()=>{
+  const req=link('view=7,7,15,30,0,0&v=untrusted')
+  let renders=0
+  const cache=new Map()
+  const env={
+    SHOTS:{get:async k=>cache.has(k)?{body:cache.get(k)}:null,put:async(k,v)=>cache.set(k,v)},
+    SHARE_LIMIT:{limit:()=>({success:true})},RENDER_ORIGIN:req.origin,
+    BROWSER:{script:async()=>new Response('render '+(++renders),{headers:{'content-type':'image/jpeg'}})}
+  }
+  const get=(revision,method='GET')=>snapshot(new Request(req,{method}),env,undefined,revision)
+  await get('old','HEAD')
+  assert.equal(renders,0)
+  assert.equal(await (await get('old')).text(),'render 1')
+  await get('new','HEAD')
+  assert.equal(renders,1)
+  assert.equal(await (await get('new')).text(),'render 2')
+  req.searchParams.set('v','change')
+  assert.equal(await (await get('new')).text(),'render 2')
+  assert.equal(cache.size,2)
+})
