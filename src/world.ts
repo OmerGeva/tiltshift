@@ -217,12 +217,18 @@ function planetLayers():LayerSpecification[] {
       layout:{'text-field':key,'text-font':typeface,'text-letter-spacing':.09,'text-size':12.3,
         'symbol-placement':'line','symbol-spacing':490,'text-padding':14},
       paint:{'text-color':tone('#197699','#64abcf'),'text-halo-color':tone('#58bcdf','#0c347a'),'text-halo-width':1}},
-    // Only park names from the POI feed. The city renderer owns model captions.
+    // Only parks and subway stops from the POI feed. The city renderer owns model captions.
     {id:'bk-park-names',type:'symbol',...base('poi'),minzoom:14,
       filter:nearby(['all',['has','name'],types('park','national_park','nature_reserve')]),
       layout:{'text-field':key,'text-font':bold,'text-size':13,'text-max-width':12,
         'text-padding':22,'symbol-sort-key':rank},
       paint:{...textPaint,'text-color':tone(...labelInk.park),'text-halo-width':1.5}},
+    {id:'bk-station-names',type:'symbol',...base('poi'),minzoom:16,
+      filter:nearby(['all',['has','name'],['==',['get','subclass'],'subway']]),
+      // The dot marks the station, as it does in the city renderer.
+      layout:{'text-field':['format',key,{},'\n●',{'font-scale':.75}],'text-font':bold,'text-size':12.2,'text-max-width':11,
+        'text-anchor':'bottom','text-padding':20,'symbol-sort-key':rank},
+      paint:{...textPaint,'text-color':tone(...labelInk.transit),'text-halo-width':1.5}},
     {id:'bk-street-names',type:'symbol',...base('transportation_name'),minzoom:13,
       filter:nearby(['all',['has','name'],['step',['zoom'],types('motorway','trunk','primary','secondary'),
         15,types('motorway','trunk','primary','secondary','tertiary'),
@@ -305,7 +311,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
   let live=false,scheduled=false,started=false,earlyBlocks=false;
   let streets=false,openingTimer=0;
   let retireTimer=0,edgeTimer=0,deadline=0;
-  const cityNames=['bk-street-names','bk-park-names'];
+  const cityNames=['bk-street-names','bk-park-names','bk-station-names'];
   let localNames=false;
   const show=(id:string,visible:boolean)=>{
     if(localNames&&cityNames.includes(id))visible=false;

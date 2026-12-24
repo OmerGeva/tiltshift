@@ -10,7 +10,7 @@ export const darkLabels=(night:number)=>night>.53;
 export const labelInk={
   road:['#ffffff','#eef3ff'],roadHalo:['#445268cb','#101c37ea'],
   district:['#445371','#fff5e6'],park:['#1b693e','#acf5cf'],
-  landmark:['#23344b','#fff5e6'],halo:['#fffffff3','#101b37eb']
+  landmark:['#23344b','#fff5e6'],transit:['#124885','#b5deff'],halo:['#fffffff3','#101b37eb']
 } as const;
 
 function ordinal(value:string) {
