@@ -188,3 +188,26 @@ test('only a sustained group of quick model responses opens more slots',()=>{
   pace.arrived(780,5000,'',true);
   assert.equal(pace.window,8);
 });
+
+test('cached models and groups separated by a stall or a long gap cannot open slots',t=>{
+  let now=1000,cached=true;
+  t.mock.method(performance,'now',()=>now);
+  t.mock.method(performance,'getEntriesByName',()=>[
+    {startTime:now-50,encodedBodySize:10000,transferSize:cached?0:10300}
+  ]);
+  const pace=new Pace();
+  const model=()=>pace.arrived(50,10000,'/landmark',true);
+  for(let i=0;i<10;i++)model();
+  assert.equal(pace.window,3);
+  cached=false;
+  model();model();model();
+  now+=71; // 121 ms from the first request, including its round trip.
+  model();
+  assert.equal(pace.window,3);
+  pace.stalled();
+  model();model();model();
+  assert.equal(pace.window,2);
+  now+=69;
+  model();
+  assert.equal(pace.window,10);
+});
