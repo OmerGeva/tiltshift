@@ -10,6 +10,7 @@ import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
+import {somerset} from '../site/ui/somerset.js'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
@@ -93,6 +94,22 @@ export async function analytics(out,config){
   }
   return count
 }
+// Bundle only known asset paths. A missing portrait falls back to a map
+// still without making a second request on every visit.
+export async function shareIndex(out){
+  const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
+  if(!cities.some(c=>c.id==='somerset'))cities.push(somerset())
+  const assets=new Set()
+  for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
+  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({
+    id,name,origin,scale,bounds,coverage,places:places.map(({id:key,name,center})=>{
+      const base=id+'/'+key
+      const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
+      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still:pair('share/','.jpg')}
+    })
+  }))
+}
+
 export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
   await rm(out,{recursive:true,force:true})
@@ -105,6 +122,8 @@ export async function stage(out){
     await writeFile(out+'/'+file,next)
     changed++
   }
+  await cp('hosting/shares',out+'/share',{recursive:true})
+  await writeFile('.cache/share-index.json',JSON.stringify(await shareIndex(out)))
   const near=await nearby(out,found),page=out+'/map.html',html=await readFile(page,'utf8')
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
