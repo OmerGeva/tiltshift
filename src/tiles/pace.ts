@@ -4,16 +4,30 @@
 export class Pace {
   /** Transfers that can share the link without holding each other up. */
   window=3;
+  private since=0;
+  private small=0;
   get roomy(){return this.window>=6;}
-  arrived(ms:number,bytes:number,url='') {
+  arrived(ms:number,bytes:number,url='',model=false) {
     const entry=latest(url);
     // The browser stops recording once its log is full. Without a record
     // of this transfer, assume that an instant answer was a cached one.
     if(entry&&entry.startTime>=performance.now()-ms-5?cached(entry):ms<20)return;
     // One round trip and a share of about 1.6 Mbps per transfer.
     const due=120+bytes/200;
-    if(ms>2*due)this.window=Math.max(2,this.window>>1);
-    // A tiny file says something about latency, and nothing about bandwidth.
+    if(ms>2*due)this.stalled();
+    // A tiny file alone only measures latency. In a dense view several
+    // small models can arrive together. Count the whole transfer time
+    // from the earliest request, including its round trip.
+    else if(model&&bytes<12000&&ms>=20&&ms<=80&&this.window<16){
+      const now=performance.now();
+      if(!this.small||now-this.since>120){this.since=now-ms;this.small=0;}
+      this.since=Math.min(this.since,now-ms);
+      this.small+=bytes;
+      if(this.small>=40000){
+        this.window=Math.min(16,Math.max(6,this.window)+4);
+        this.small=0;
+      }
+    }
     else if(bytes>=12000){
       // Most tiles are small, so a round trip costs more than their bytes.
       // Go past eight while they still arrive at twice that rate, and return
@@ -24,7 +38,7 @@ export class Pace {
     }
   }
   /** A transfer was given up on because it took too long. */
-  stalled(){this.window=Math.max(2,this.window>>1);}
+  stalled(){this.small=0;this.window=Math.max(2,this.window>>1);}
   /** Start from the city's own files, if the browser will tell. */
   seed(url:string) {
     if(!globalThis.location)return;

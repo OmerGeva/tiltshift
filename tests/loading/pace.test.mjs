@@ -170,3 +170,21 @@ test('a first stop fetches ahead once its own tiles have shown a quick link',asy
     assert.equal(asked.length,0);
   }finally{stream?.destroy();Object.assign(globalThis,before);}
 });
+
+test('only a sustained group of quick model responses opens more slots',()=>{
+  const pace=new Pace();
+  for(let i=0;i<40;i++){
+    pace.arrived(81,5000,'',true);
+    pace.arrived(4,5000,'',true);
+    pace.arrived(42,5000);
+  }
+  assert.equal(pace.window,3);
+  for(let i=0;i<7;i++)pace.arrived(45,5000,'',true);
+  assert.equal(pace.window,3);
+  pace.arrived(45,5000,'',true);
+  assert.equal(pace.window,10);
+  for(let i=0;i<32;i++)pace.arrived(45,5000,'',true);
+  assert.equal(pace.window,16);
+  pace.arrived(780,5000,'',true);
+  assert.equal(pace.window,8);
+});

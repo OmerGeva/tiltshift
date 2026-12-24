@@ -315,7 +315,7 @@ export class Stream {
         if(given)own.abort();
         if(this.dead&&!this.lent||controller.signal.aborted)return;
         if(!given){
-          this.pace.arrived(performance.now()-start,data.byteLength,url);
+          this.pace.arrived(performance.now()-start,data.byteLength,url,!!job.landmark&&!this.transit);
           if(job.landmark)this.received.models+=data.byteLength;
           else this.received.tiles+=data.byteLength;
           this.cache.remember(job.key,data);
