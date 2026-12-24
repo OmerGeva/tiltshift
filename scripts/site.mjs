@@ -9,6 +9,7 @@ import {hash} from 'node:crypto'
 import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {build} from 'esbuild'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
@@ -36,6 +37,24 @@ export async function nearby(out,found){
   }
   return {host:base+pin.id+'/catalog.json',files:near}
 }
+/** Add visit counts to the public pages. Without a token there are none. */
+export async function analytics(out,config){
+  if(!config.token)return 0
+  const license=(await readFile('node_modules/posthog-js/LICENSE','utf8')).trim().replaceAll('*/','* /')
+  await build({entryPoints:['hosting/analytics.js'],outfile:out+'/hello.js',bundle:true,minify:true,format:'iife',
+    legalComments:'none',target:['safari17','chrome114','firefox117'],banner:{js:'/*! posthog-js\n'+license+'\n*/'},
+    define:{__TOKEN__:JSON.stringify(config.token)}})
+  let count=0
+  for await(const file of glob('**/*.html',{cwd:out})){
+    // This page only draws stills.
+    if(file==='render.html')continue
+    const html=await readFile(out+'/'+file,'utf8')
+    if(!html.includes('<title>'))throw Error('Missing title in '+file)
+    await writeFile(out+'/'+file,html.replace('<title>',()=>'<script async fetchpriority="low" src="/hello.js"></script>\n<title>'))
+    count++
+  }
+  return count
+}
 export async function stage(out){
   const found=await release(),{pin,files,folders,base}=found,list={files,folders}
   await rm(out,{recursive:true,force:true})
@@ -52,9 +71,10 @@ export async function stage(out){
   if(!html.includes('<title>'))throw Error('Missing map page title')
   await writeFile(page,html.replace('<title>',()=>
     `<script>__NEAR__=${JSON.stringify(near)}</script>\n<title>`))
+  const counted=await analytics(out,JSON.parse(await readFile('hosting/analytics.json','utf8')))
   // Last, since the copies must hold the final contents.
   const small=await pack(out)
-  console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed`)
+  console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed · ${counted?'visit counts on '+counted+' pages':'no visit counts, hosting/analytics.json has no token'}`)
 }
 const run=(command,args)=>{
   const {status,error}=spawnSync(command,args,{stdio:'inherit'})

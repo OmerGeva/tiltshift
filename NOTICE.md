@@ -47,6 +47,10 @@ MapLibre GL JS is a separate peer dependency, not part of the SDK files, under [
 
 The website uses a Latin subset of [Geist](https://github.com/vercel/geist-font) under the [SIL Open Font License 1.1](https://github.com/tiltshift-maps/tiltshift/blob/main/site/home/font/OFL.txt). Keep the license with the font. The font cannot be sold on its own.
 
+## Visit counts
+
+tiltshiftmaps.com uses [posthog-js](https://github.com/PostHog/posthog-js) under the Apache License 2.0 and MIT. Its notice is at the top of the script it is compiled into. The SDK and self-hosted maps do not contain it. See [what is counted](https://github.com/tiltshift-maps/tiltshift/blob/main/docs/integration/analytics.md).
+
 ## Triangulation
 
 The web bundle and its worker include [Earcut](https://github.com/mapbox/earcut). `wasm/src/earcut.rs` is a port of it to Rust, compiled into `wasm/mesh.wasm` and `dist/mesh.bin`. Its notice follows.
