@@ -111,6 +111,8 @@ async function page(models){
     node('tests/website/portraits.mjs',...models.map(m=>m[1]))
   ])
   await node('tests/website/license.mjs')
+  // The proof opens the built site, which needs the new license records.
+  await run(bare,'npm','run','--silent','build')
   await node('tests/website/proof.mjs')
 }
 async function merge(branch,names,review,images){
