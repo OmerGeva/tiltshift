@@ -94,6 +94,29 @@ void main(){
   color=vec4(mix(ground,sky,smoothstep(1.-edge,1.+edge,d)),1.);
 }`
 
+// A full globe can finish at the same time as the first city. Even the
+// promise-based bitmap decoder can stall an animation frame in Safari.
+// Start the worker while the response body is still arriving.
+async function decodeGlobe(body){
+  let worker,timer
+  try{
+    worker=new Worker('/home/texture.js')
+    const result=new Promise(resolve=>{
+      worker.onmessage=event=>resolve(event.data)
+      worker.onmessageerror=()=>resolve()
+      worker.onerror=event=>{event.preventDefault();resolve()}
+    })
+    worker.postMessage(await body)
+    // Allow a local retry if the browser silently suspends this worker.
+    return await Promise.race([result,new Promise(done=>{timer=setTimeout(done,1500)})])
+  }catch{
+    // A blocked worker or an unsupported transfer can use the page decoder.
+  }finally{
+    clearTimeout(timer)
+    worker?.terminate()
+  }
+}
+
 // Uploading an HTML image can synchronously decode the WebP a second
 // time, even after image.decode(). Give the decoder the original bytes.
 async function surface(url,priority){
@@ -101,7 +124,12 @@ async function surface(url,priority){
   if(opening?.url===url)delete window.__GLOBE__
   const response=await (opening?.url===url?opening.response:fetch(url,{priority}))
   if(!response?.ok)throw Error('Globe image unavailable')
-  const file=await response.blob()
+  const body=response.blob()
+  if(priority==='low'&&typeof createImageBitmap==='function'){
+    const decoded=await decodeGlobe(body)
+    if(decoded)return decoded
+  }
+  const file=await body
   if(typeof createImageBitmap==='function'){
     try{return await createImageBitmap(file)}catch{}
   }

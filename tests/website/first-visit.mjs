@@ -29,6 +29,16 @@ await session(async(browser,_origin,family)=>{
         if(refuse){refuse=false;throw Error('Bitmap decoder unavailable')}
         return bitmap.apply(window,args)
       }
+      window.pictures={received:0,stopped:0}
+      window.Worker=class extends Worker{
+        constructor(url,...rest){
+          super(url,...rest)
+          if(!String(url).endsWith('/home/texture.js'))return
+          this.picture=true
+          this.addEventListener('message',e=>{if(e.data instanceof ImageBitmap)pictures.received++})
+        }
+        terminate(){if(this.picture)pictures.stopped++;super.terminate()}
+      }
       window.textures=[]
       const gl=WebGL2RenderingContext.prototype,draw=gl.drawArrays,tex=gl.texImage2D
       gl.texImage2D=function(...args){
@@ -53,6 +63,7 @@ await session(async(browser,_origin,family)=>{
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#stage')).transform==='none')
     assert.equal(await page.locator('#hero-map a').count()>0,true)
     await page.waitForFunction(()=>textures.length===4)
+    assert.deepEqual(await page.evaluate(()=>pictures),{received:2,stopped:2})
     assert.deepEqual(await page.evaluate(()=>textures.map(x=>x instanceof HTMLImageElement?'image':
       x.width?'open':'closed').sort()),['closed','closed','closed','image'])
     for(const theme of ['day','night'])for(const size of ['-small','']){
@@ -110,6 +121,41 @@ await session(async(browser,site,family)=>{
   console.log(family,'no-WebGL tour passed')
 })
 
+// A blocked or suspended worker must not leave the globe at half resolution.
+await session(async(browser,site,family)=>{
+  const page=await browser.newPage(),errors=watch(page)
+  const files=[]
+  page.on('request',r=>{if(r.url().endsWith('.webp'))files.push(new URL(r.url()).pathname)})
+  await page.route('**/blank',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><canvas></canvas>'}))
+  await page.goto(site+'/blank')
+  const counts=await page.evaluate(async()=>{
+    const {createPlanet}=await import('/home/planet.js')
+    let started=0,stopped=0,uploaded=0
+    window.Worker=class{
+      constructor(){if(++started===1)throw Error('Worker blocked')}
+      postMessage(){} // No result before the deadline.
+      terminate(){stopped++}
+    }
+    const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2')
+    const tex=gl.texImage2D.bind(gl)
+    gl.texImage2D=(...args)=>{
+      if(args.length===6&&args.at(-1).width>1800)uploaded++
+      return tex(...args)
+    }
+    const planet=createPlanet(canvas,{theme:'day'})
+    await Promise.all([planet.load('day'),planet.load('night')])
+    const end=performance.now()+5000
+    while(uploaded<2&&performance.now()<end)await new Promise(r=>setTimeout(r,20))
+    return {uploaded,started,stopped}
+  })
+  assert.deepEqual(counts,{uploaded:2,started:2,stopped:1})
+  assert.equal(files.length,4)
+  assert.equal(new Set(files).size,4)
+  assert.deepEqual(errors,[])
+  await page.close()
+  console.log(family,'blocked and suspended globe workers used the downloaded WebPs')
+})
+
 // A browser can create a WebGL context but still refuse the decoder.
 // A failed first tile must not uncover an empty black canvas.
 await session(async(browser,site,family)=>{
@@ -118,7 +164,7 @@ await session(async(browser,site,family)=>{
   page.on('pageerror',error=>errors.push(error.message))
   await page.addInitScript(()=>{
     window.Worker=class {
-      constructor(){setTimeout(()=>this.onerror({message:'test decoder failure'}),0)}
+      constructor(){setTimeout(()=>this.onerror(new ErrorEvent('error',{message:'test decoder failure'})),0)}
       postMessage(){}
       terminate(){window.decoderReleased=true}
     }
