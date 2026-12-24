@@ -167,7 +167,12 @@ $('prev').onclick=()=>visit(-1)
 
 // Opening shot. The globe approaches, a beacon lights New York and the box
 // opens on the ground there. Later city changes turn the globe.
-const planet=createPlanet($('planet'),{theme:theme()},()=>wake())
+// Give the heading and links a chance to paint before WebGL starts.
+// The theme switch can already change the page while the driver starts.
+let planet
+if(!performance.getEntriesByName('first-contentful-paint').length)
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+planet=createPlanet($('planet'),{theme:theme()},()=>wake())
 const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2
 const settle=t=>1-(1-t)**4
 const blend=(a,b,t)=>a+(b-a)*t
@@ -288,13 +293,16 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).obser
 function begin(){
   if(!began){began=performance.now();wake()}
 }
-if(planet)planet.load(theme()).catch(()=>{}).then(begin)
+// The small globe is already on its way. Let the city use the connection
+// before the close-up image, up to the last part of the zoom.
+wake()
+const scene=new Promise(frame=>requestAnimationFrame(frame)).then(startHero).catch(unavailable)
+if(planet)planet.load(theme(),scene).catch(()=>{}).then(begin)
 else{landed=true;begin();land()}
 // A slow image must never keep the map closed.
 setTimeout(()=>{begin();if(!opened)setTimeout(land,2600)},3500)
 if(still)land()
-wake()
-requestAnimationFrame(()=>startHero().catch(error=>{
+function unavailable(error){
   console.warn('City preview unavailable',error)
   // Some in-app browsers have no WebGL 2. Keep the tour usable there
   // with the same day and night views as the gallery.
@@ -304,7 +312,7 @@ requestAnimationFrame(()=>startHero().catch(error=>{
   $('hero-map').replaceChildren(poster)
   visit(0)
   poster.decode().catch(()=>{}).then(()=>{cityReady=true;land()})
-}))
+}
 
 // Neither an example nor one of its imports should block the first frame.
 function nearby(section,load,rootMargin='800px'){

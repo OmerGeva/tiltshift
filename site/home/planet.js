@@ -120,7 +120,10 @@ export function createPlanet(canvas,{theme},changed=()=>{}){
   })
   // A quarter of the pixels is enough to start from afar. The full picture
   // follows and replaces it before or soon after the planet is close.
-  const load=name=>loads[name]??=put(name,'-small').then(()=>{put(name,'').then(changed,()=>{})},()=>put(name,''))
+  const load=(name,scene)=>loads[name]??=put(name,'-small').then(()=>{
+    const next=scene?Promise.race([scene,new Promise(done=>setTimeout(done,1800))]):Promise.resolve()
+    next.then(()=>put(name,'')).then(changed,()=>{})
+  },()=>put(name,''))
   const put=async(name,size)=>{
     const image=new Image()
     image.src='/home/earth-'+name+size+'.webp'
