@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {frame,snapshot} from '../../hosting/snapshot.js'
 import {card,sharePage} from '../../hosting/share.js'
 
 const cities=[{id:'new-york',name:'New York',origin:[0,0],scale:[1,1],bounds:[0,0,10,10],
@@ -22,11 +23,11 @@ test('named places prefer catalog portraits, with light overriding legacy night'
   assert.match(tags('place=second&light='),/second-day.webp/)
 })
 
-test('city, absent portrait, camera and world fallbacks use static images',()=>{
+test('city and absent portrait use static images; custom cameras preserve framing',()=>{
   assert.match(tags('city=new-york'),/share\/new-york\/first-night.jpg/)
   assert.match(tags('place=third'),/share\/new-york\/second-night.jpg/)
-  assert.match(tags('view=7,7,15,30,0,0&light'),/share\/new-york\/second-day.jpg/)
-  assert.match(tags('view=90,0,15,30,0,0'),/earth-night-small.webp/)
+  assert.match(tags('view=7,7,15,30,0,0&light'),/snapshot\?view=.*light=/)
+  assert.match(tags('view=90,0,15,30,0,0'),/snapshot\?view=/)
   assert.doesNotMatch(tags('place=%22%3E%3Cscript%3E'),/<script>/)
 })
 
@@ -44,4 +45,28 @@ test('legacy cards replace existing tags early, preserve scripts and avoid cross
       assert.doesNotMatch(html,/Old/)
     }
   }
+})
+
+test('moving away from a preset takes priority even with a selected place',()=>{
+  const q='view=7,7,15,30,0,0&size=390x844&place=second&labels=0&light'
+  const html=tags(q)
+  assert.match(html,/og:image:width" content="390"/)
+  assert.match(html,/og:image:height" content="844"/)
+  assert.doesNotMatch(html,/portraits/)
+  const spec=frame(link(q+'&shot='+'a'.repeat(32)).searchParams)
+  assert.equal(spec.camera,'view=7%2C7%2C15%2C30%2C0%2C0&size=390x844&light=&labels=0&place=second')
+  assert.equal(spec.id,'a'.repeat(32))
+  for(const invalid of ['view=0,0,30,30,0,0','view=0,0,1,30,0,0&size=5000x4000','view=1,2,3,4,5,NaN'])
+    assert.equal(frame(link(invalid).searchParams),undefined)
+})
+
+test('capture IDs cannot overwrite address-bar renders or leak across camera settings',async()=>{
+  const q='view=7,7,15,30,0,0&size=390x844',id='a'.repeat(32)
+  const spec=frame(link(q).searchParams),stored=new Map([['capture/'+id,{body:new Response('saved').body,customMetadata:{camera:spec.camera}}]])
+  const env={SHOTS:{get:key=>stored.get(key)},SHARE_LIMIT:{limit:()=>({success:false})}}
+  const read=s=>snapshot(new Request(link(q+'&shot='+id+s)),env)
+  assert.equal(await (await read('')).text(),'saved')
+  stored.get('capture/'+id).body=new Response('saved').body
+  assert.equal((await read('&light')).status,429)
+  assert.equal((await snapshot(new Request(link(q),{method:'POST'}),env)).status,403)
 })
