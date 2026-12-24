@@ -1513,12 +1513,13 @@ fn fragment_main(){
   color=vec4f(rgb,1.);
 }`};
 
-export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","lot":"bool","clip":"vec2f","band":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
+export const combine:Shading={uniforms:{"drape":"bool","hasDepth":"bool","lot":"bool","clip":"vec2f","band":"vec2f","host":"vec2f","vertical":"vec3f","span":"vec2f","shift":"vec2f","limits":"vec4f","origin":"vec3f","right":"vec3f","up":"vec3f","forward":"vec3f","opacity":"f32"},code:`
 var<private> drape:bool;
 var<private> hasDepth:bool;
 var<private> lot:bool;
 var<private> clip:vec2f;
 var<private> band:vec2f;
+var<private> host:vec2f;
 var<private> vertical:vec3f;
 var<private> span:vec2f;
 var<private> shift:vec2f;
@@ -1544,7 +1545,7 @@ fn fragment_main(){
   var scene:vec4f=sample_image(st);
   var z:f32=range;
   var paint:bool=drape && scene.a < 1. && abs(scene.a - 254. / 255.) > .00195;
-  if(hasDepth && (paint || alpha < 1.)){
+  if(hasDepth && (lot || paint || alpha < 1.)){
     var d:f32=sample_zbuf(st).r;
     z=clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
     if(alpha < 1. && d < 1.){
@@ -1569,6 +1570,7 @@ fn fragment_main(){
       scene.rgb=scene.rgb * (1. - nativeLine.a) + nativeLine.rgb;
     }
   }
+  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),lot);
   color=vec4f(scene.rgb * alpha,alpha);
 }`};
 

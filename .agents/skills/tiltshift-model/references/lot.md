@@ -3,6 +3,7 @@
 A building outside the city packs brings only its own lot. Everything around it comes from the live world map. The SDK joins the two while the map is open:
 
 - It leaves out the map's copy of any building that the model covers by 30% or more. Neighbors stay, including attached ones.
+- It lets the neighbors stand in front of the model where they are closer.
 - It continues the driveway to the street ahead, up to 45 metres away.
 - It fades the lawn and flat paving into the ground around them.
 
@@ -51,4 +52,4 @@ Open `lot-day.png`, `lot-night.png`, `lot-top.png` and `lot-wide.png`. The drive
 
 ## Publish
 
-Add the lot to `site/ui/homes.js` with the address of its tiles. `npm run release` covers models inside a city pack only, so a maintainer uploads a lot's tiles first. Hand off the branch and say that they still need publishing. Other apps can pass the same `lot.json` to `lotRegion(lot, tiles)` from the SDK and add the result to their catalog's `cities`.
+`npm run release` covers models inside a city pack only. For a lot, a maintainer runs `node scripts/lot-upload.mjs .cache/ID-tiles` and adds the lot to `site/ui/homes.js` with the printed address. Without that access, hand off the branch and say that the tiles still need publishing. Other apps can pass the same `lot.json` to `lotRegion(lot, tiles)` from the SDK and add the result to their catalog's `cities`.

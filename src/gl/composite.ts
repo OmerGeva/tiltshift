@@ -1,6 +1,6 @@
 import type {Camera} from '../camera';
 import {compact,coverageBand,field,type Region} from '../catalog';
-import type {Compositor} from './scene';
+import type {Compositor,HostDepth} from './scene';
 import {waterMark} from './water';
 import {rippleShader} from './ripples';
 import {fullScreen} from './shaders';
@@ -14,7 +14,7 @@ in vec2 st;
 out vec4 color;
 uniform highp sampler2D image,coverage,ink,zbuf;
 uniform bool drape,hasDepth,lot;
-uniform vec2 clip,band;
+uniform vec2 clip,band,host;
 uniform vec3 vertical;
 uniform vec2 span,shift;
 uniform vec4 limits;
@@ -34,7 +34,7 @@ void main(){
   vec4 scene=texture(image,st);
   float z=range;
   bool paint=drape&&scene.a<1.&&abs(scene.a-${waterMark})>.00195;
-  if(hasDepth && (paint || alpha<1.)){
+  if(hasDepth && (lot || paint || alpha<1.)){
     float d=texture(zbuf,st).r;
     z=clip.x*clip.y/(clip.y-d*(clip.y-clip.x));
     // A near roof can sit in front of distant, unsurveyed terrain.
@@ -64,6 +64,9 @@ void main(){
       scene.rgb=scene.rgb*(1.-nativeLine.a)+nativeLine.rgb;
     }
   }
+  // Buildings of the world map can stand in front of a lot. Meet them at
+  // their own depth. A little closer, since neighbors can share a wall.
+  gl_FragDepth=lot?clamp(host.x-host.y/max(min(z,range)-.25,.01),0.,1.):0.;
   color=vec4(scene.rgb*alpha,alpha);
 }`;
 
@@ -92,13 +95,14 @@ export class Composite implements Compositor {
     }else this.frame=back;
     return this.frame;
   }
-  draw(c:Camera,opacity:number,ink?:WebGLTexture,zbuf?:WebGLTexture){
+  draw(c:Camera,opacity:number,ink?:WebGLTexture,zbuf?:WebGLTexture,host?:HostDepth){
     if(!this.frame)return;
     const {gl}=this;
-    gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.STENCIL_TEST);
+    if(host&&zbuf){gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);}else gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.STENCIL_TEST);
     gl.depthMask(false);gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     const u=this.program.use();
+    gl.uniform2fv(u.host,host??[0,0]);
     gl.uniform1i(u.drape,+(!!ink&&!!zbuf));
     gl.uniform1i(u.hasDepth,+!!zbuf);gl.uniform1i(u.lot,+compact(this.region));
     if(ink){

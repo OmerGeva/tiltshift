@@ -51,11 +51,14 @@ export interface Engine {
   render(frame:Frame):{drawCalls:number;triangles:number};
   destroy():void;
 }
+/** The host's depth at z metres from the camera is the first value minus the
+ * second over z. */
+export type HostDepth=[number,number];
 /** Blends the city image over the host's map. */
 export interface Compositor {
   target(w:number,h:number):Output;
   ripple(canvas:HTMLCanvasElement,seconds:number,dx:number,dy:number,night:number):void;
-  draw(camera:Camera,opacity:number,ink?:unknown,depth?:unknown):void;
+  draw(camera:Camera,opacity:number,ink?:unknown,depth?:unknown,host?:HostDepth):void;
   destroy():void;
 }
 /** The solid that stands in for a marker, in a small image of its own. */
