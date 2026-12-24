@@ -11,10 +11,10 @@ import type {MarkerStyle} from './gl/pointer/pose';
 import {navigationMesh,type NavigationModel} from './gl/pointer/vehicle';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
-import {loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
+import {compact,loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer} from './gl/renderer';
-import type {Batch,Compositor,Engine,PositionModel} from './gl/scene';
+import type {Batch,Compositor,Engine,HostDepth,PositionModel} from './gl/scene';
 import type {HostFrame,Kit,Composite as WebGPUComposite,Pointer as WebGPUPointer,Renderer as WebGPURenderer} from './gpu';
 import {Labels} from './labels';
 import {Card,type Popover,type PopoverOptions,type PopoverTarget} from './overlays/popover';
@@ -140,6 +140,15 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   setWorldGround(state:'loading'|'ready'|undefined){
     this.worldGround=state;
     this.invalidate();
+  }
+  private among=false;
+  /** @internal Let nearby buildings of the world map stand in front of a
+   * lot. Only once the map has left out the building that the lot replaces,
+   * or that one would hide the model. */
+  setWorldDepth(on:boolean){
+    if(this.among===on)return;
+    this.among=on;
+    this.map?.triggerRepaint();
   }
   private asleep=false;
   private waiters=new Set<{resolve:(s:Stats)=>void;reject:(e:Error)=>void}>();
@@ -708,8 +717,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       // let the street map and elevations use the connection first.
       if(this.landRoot){
         const canvas=map.getCanvas();
-        const compact=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
-        this.stream.cover(cover??cityCover(this.landRoot,this.region!,compact,(this.landRequest=new AbortController()).signal));
+        const small=compactView(this.options.quality??'auto',canvas.clientWidth,canvas.clientHeight);
+        this.stream.cover(cover??cityCover(this.landRoot,this.region!,small,(this.landRequest=new AbortController()).signal));
       }
       this.stream.terrainBytes=bytes;
       if(from)this.stream.inherit(from,late,request);
@@ -772,9 +781,17 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     } else this.labels.clear();
   }
   private inside=(p:LngLat)=>!!this.region&&this.alpha>.55&&sample(this.region,...local(this.region,p))>95;
-  render(_gl:GL) {
+  // MapLibre measures depth in pixels from the camera. It reserves 14 steps
+  // of 1/65536 at the far end for each layer, so flat layers stay behind.
+  private hostDepth(c:Camera,args?:{nearZ:number;farZ:number}):HostDepth|undefined {
+    const {map,region}=this;
+    if(!this.among||!map||!region||!args||!compact(region))return;
+    const {nearZ:n,farZ:f}=args,k=(1-(map.getLayersOrder().length+2)*14/65536)*f/(f-n);
+    return [k,k*n*c.distance/c.focal];
+  }
+  render(_gl:GL,args?:{nearZ:number;farZ:number}) {
     if(this.alpha&&this.pass&&this.camera)this.pass.draw(this.camera,this.alpha,
-      this.surface?.result,this.renderer?.sceneDepth);
+      this.surface?.result,this.renderer?.sceneDepth,this.hostDepth(this.camera,args));
     this.anchors?.draw(this.camera,this.visible,this.inside);
     this.card?.draw(this.alpha>.45?this.camera:undefined,this.visible,this.night>.5);
     const pointer=this.pointer;

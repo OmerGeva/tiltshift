@@ -1,8 +1,8 @@
 import type {Camera} from '../camera';
 import {compact,coverageBand,field,type Region} from '../catalog';
-import type {Compositor} from '../gl/scene';
+import type {Compositor,HostDepth} from '../gl/scene';
 import {combine,orbit,ripple} from './shading';
-import {Block,Uniforms,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
+import {Block,Uniforms,behind,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
 import {ImageTarget} from './engine';
 
 const block=new Block(combine.uniforms);
@@ -19,9 +19,9 @@ fn size_coverage()->vec2u{return textureDimensions(coverage);}
 ${depthRead('zbuf','zbuf')}`);
 
 /** A pipeline for a draw on the host's canvas. */
-export function over({device,format,depthFormat}:HostFrame,label:string,source:string,topology:GPUPrimitiveTopology='triangle-list') {
+export function over({device,format,depthFormat}:HostFrame,label:string,source:string,topology:GPUPrimitiveTopology='triangle-list',depth=untouched) {
   const module=device.createShaderModule({label,code:source});
-  return device.createRenderPipeline({label,layout:'auto',vertex:{module},primitive:{topology},depthStencil:untouched(depthFormat),
+  return device.createRenderPipeline({label,layout:'auto',vertex:{module},primitive:{topology},depthStencil:depth(depthFormat),
     fragment:{module,targets:[{format,blend:premultiplied}]}});
 }
 
@@ -53,13 +53,14 @@ export class Composite implements Compositor {
     }else this.frame=back;
     return this.frame;
   }
-  draw(c:Camera,opacity:number,ink?:GPUTexture,depth?:GPUTexture) {
+  draw(c:Camera,opacity:number,ink?:GPUTexture,depth?:GPUTexture,world?:HostDepth) {
     if(!this.frame||!depth)return;
     const {device,host}=this,{offset,scale}=c.framing!,samples=depth.sampleCount;
-    let pipeline=this.pipelines.get(samples);
-    if(!pipeline)this.pipelines.set(samples,pipeline=over(host,'composite',code(samples)));
+    const key=world?-samples:samples;
+    let pipeline=this.pipelines.get(key);
+    if(!pipeline)this.pipelines.set(key,pipeline=over(host,'composite',code(samples),undefined,world&&behind));
     const axis=(v:number[])=>[v[0]/scale[0],v[1]/scale[1],v[2]];
-    this.uniforms.set({drape:!!ink,hasDepth:true,lot:compact(this.region),clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
+    this.uniforms.set({drape:!!ink,hasDepth:true,lot:compact(this.region),host:world??[0,0],clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
       limits:this.region.bounds,band:coverageBand(c.view.zoom,this.region),span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
       origin:[c.target[0]+(c.eye[0]-c.target[0])/scale[0],c.target[1]+(c.eye[1]-c.target[1])/scale[1],
         c.target[2]-c.view.altitude-c.eye[2]],
