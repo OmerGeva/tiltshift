@@ -48,7 +48,7 @@ export function playground({theme,setTheme,onReady}){
       state[key]=+input.value/100
       if(active==='route'&&overlay){
         overlay.pause()
-        overlay.driver.follow({duration:0}).update(state.progress*overlay.driver.route.length)
+        overlay.seek(state.progress)
       }else overlay?.update({[key]:state[key]})
       code()
     }
@@ -105,6 +105,7 @@ export function playground({theme,setTheme,onReady}){
 
   }
   function choose(id,link=true){
+    if(id==='route'&&state.progress===1)state.progress=0
     active=id
     if(id==='night'){
       state.theme=theme()==='day'?'night':'day'
@@ -162,10 +163,10 @@ export function playground({theme,setTheme,onReady}){
     const ready=new Promise((resolve,reject)=>{
       css.onload=resolve;css.onerror=reject;document.head.append(css)
     })
-    const [{createMap,RouteCamera,RouteFollower},lib]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl'),ready])
-    library={Marker:lib.Marker,RouteCamera,RouteFollower}
+    const [{createMap,RouteCamera},lib]=await Promise.all([import('@tiltshift-maps/sdk'),import('maplibre-gl'),ready])
+    library={Marker:lib.Marker,RouteCamera}
     const next=await createMap({
-      container:screen,...opening('start',theme()),scrollZoom:false,cooperativeGestures:true,
+      container:screen,...opening(active==='route'?'route':'start',theme()),scrollZoom:false,cooperativeGestures:true,
       attributionControl:{compact:true},onError:()=>{status.hidden=false;status.textContent='Some city details could not load.'}
     })
     onReady(next.tiltshift)
@@ -173,8 +174,8 @@ export function playground({theme,setTheme,onReady}){
   }
   function reset(){
     if(!map)return
-    if(active==='route'&&overlay?.driver){
-      overlay.driver.follow({duration:0})
+    if(active==='route'&&overlay?.follow){
+      overlay.follow()
       return
     }
     map.stop()
@@ -188,8 +189,6 @@ export function playground({theme,setTheme,onReady}){
   function clear(){
     if(typeof overlay==='function')overlay()
     else if(overlay){
-      overlay.driver?.destroy()
-      overlay.button?.remove();overlay.line?.remove()
       overlay.remove?.()
       overlay.icon?.remove();overlay.marker?.remove()
       overlay.detach?.();overlay.pin?.remove()
@@ -206,10 +205,9 @@ export function playground({theme,setTheme,onReady}){
       clear();reset()
       overlay=examples[active].run?.(map,{...state,model:modelFor(state.model)},library)
       if(active==='route'){
-        const {driver}=overlay
         const slider=tools.querySelector('input'),value=tools.querySelector('output')
-        driver.addEventListener('progress',()=>{
-          const percent=Math.round(100*driver.position/driver.route.length)
+        overlay.button.addEventListener('progress',event=>{
+          const percent=Math.round(100*event.detail)
           if(percent===slider.valueAsNumber)return
           slider.value=percent
           value.textContent=percent+'%'

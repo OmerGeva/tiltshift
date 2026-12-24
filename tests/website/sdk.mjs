@@ -53,7 +53,7 @@ await session(async(browser,origin,family)=>{
         assert.match(await code.textContent(),/= 0\.43/)
       }
       if(id==='route'){
-        const play=page.locator('#code-map button').filter({hasText:'E 22nd St'})
+        const play=page.locator('#code-map button').filter({hasText:/Play|Pause|Replay/})
         const save=page.waitForEvent('download')
         await page.click('#download-example')
         await (await save).saveAs(navigation)
@@ -63,13 +63,13 @@ await session(async(browser,origin,family)=>{
         const percent=await page.getByRole('slider').inputValue()
         assert.ok((await code.textContent()).includes('const progress = '+percent/100))
         await page.getByRole('slider').fill('80')
-        await page.getByText(/Play.*Finish/).waitFor()
+        await page.getByRole('button',{name:/Play/}).waitFor()
         await page.getByRole('slider').fill('100')
-        await page.getByRole('button',{name:'Arrived · Replay'}).click()
+        await page.getByRole('button',{name:/Replay/}).click()
         await play.waitFor()
       }
       if(id==='model'){
-        assert.equal(await page.locator('#code-map button').filter({hasText:'E 22nd St'}).count(),0)
+        assert.equal(await page.locator('#code-map button').filter({hasText:/Play|Pause|Replay/}).count(),0)
         await page.getByRole('button',{name:'Custom',exact:true}).click()
         assert.match(await code.textContent(),/indices:/)
         const load=async text=>{
@@ -126,7 +126,7 @@ await session(async(browser,origin,family)=>{
     await page.close()
     assert.deepEqual(errors,[])
 
-    const saved=await browser.newPage({viewport:{width:860,height:540}})
+    const saved=await browser.newPage({viewport:{width:860,height:540},reducedMotion:'no-preference'})
     const failures=watch(saved)
     let requests=0
     await saved.route(tiles+'**',async route=>{
@@ -142,8 +142,7 @@ await session(async(browser,origin,family)=>{
     await saved.getByRole('button',{name:'Close popover'}).click()
     await saved.goto(pathToFileURL(navigation).href)
     await saved.waitForSelector('#map[aria-busy=false]')
-    const drive=saved.locator('#map button').filter({hasText:'E 22nd St'})
-    await drive.click()
+    const drive=saved.locator('#map button').filter({hasText:/Play|Pause|Replay/})
     await saved.waitForFunction(()=>document.querySelector('#map').textContent.includes('Pause'))
     await drive.click()
     assert.match(await drive.textContent(),/Play/)
