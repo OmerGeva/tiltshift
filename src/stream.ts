@@ -28,6 +28,7 @@ export interface Job {
   priority:number;
   cell?:Cell;
   position?:Vec3;
+  roofHeight?:number;
   landmark?:string;
   site?:{at?:Point;level:number};
 }
@@ -325,7 +326,7 @@ export class Stream {
         if(this.dead)return;
       }
       this.messages.set(id,req);
-      this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position,site:job.site},[data]);
+      this.worker.postMessage({id,data,masks:job.cell&&this.masks(job.cell),position:job.position,roofHeight:job.roofHeight,site:job.site},[data]);
       this.accelerate();
     } catch(e) {
       if (this.dead||controller.signal.aborted) return;
@@ -486,6 +487,7 @@ export class Stream {
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
     const priority=(distance<1.8&&pp>35?-4:pp>33?.9:4.5)+distance*.24-Math.min(2,pp/220);
     this.add({key,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id,
+      roofHeight:!m.motion&&m.height>=45&&(m.group==='tower'||m.group==='building')?m.height:undefined,
       site:this.city.grounds&&{level:groundAt(this.city.relief,x,y)}});
     return [key,other?'m/'+other:''];
   }

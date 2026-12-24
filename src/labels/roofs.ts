@@ -4,7 +4,7 @@ import type {HeightField} from '../visibility';
 
 // Run once in the decoding worker. A thin antenna may fit between samples
 // in the visibility grid, so locate its tip from the actual mesh vertices.
-export function findRoofs({field:g,vertices,compact}:Geometry) {
+export function findRoofs({field:g,vertices,compact}:Geometry,height:number) {
   if(!g||compact||g.top<45)return;
   const f=new Float32Array(vertices);
   let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
@@ -16,18 +16,21 @@ export function findRoofs({field:g,vertices,compact}:Geometry) {
   }
   if(!Number.isFinite(x0))return;
   g.tip=[(x0+x1)/2,(y0+y1)/2,g.top];
-  g.shelves=shelves(g);
+  g.shelves=shelves(g,height);
 }
 
 // Find level patches, keeping actual surface samples instead of averaging
 // disconnected terraces into an imaginary point inside the tower.
-function shelves(g:HeightField) {
+function shelves(g:HeightField,modelHeight:number) {
+  // Avoid collecting floors the label selector will never consider.
+  // Keep the full rounding bin at the cutoff for stable sample positions.
+  const min=Math.floor(g.top-Math.min(220,modelHeight*.47)-1)*10;
   const {width:w,height:h,step,values:v}=g;
   const levels=new Map<number,number[]>();
   const d=Math.max(1,Math.round(1/step));
   for(let j=d;j<h-d;j++)for(let i=d;i<w-d;i++){
     const k=j*w+i,z=v[k];
-    if(!z||z<(g.top-220)*10||z>(g.top-5)*10)continue;
+    if(!z||z<min||z<(g.top-220)*10||z>(g.top-5)*10)continue;
     if(Math.abs(z-v[k-d])>4||Math.abs(z-v[k+d])>4||
        Math.abs(z-v[k-w*d])>4||Math.abs(z-v[k+w*d])>4)continue;
     const level=Math.round(z/10);

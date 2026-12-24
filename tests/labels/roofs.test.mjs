@@ -10,7 +10,7 @@ for(const [id,x,y,roof] of [['one-vanderbilt',5,6,396.5],['one-bryant-park',39,-
     const model=city.landmarks.find(m=>m.id===id);
     for(const file of [model.file,model.overview]){
       const data=bytes(root+file),mesh=decodeModel(data,model.position);
-      findRoofs(mesh);
+      findRoofs(mesh,model.height);
       const {tip,shelves}=mesh.field;
       const [cs,sn]=[14,18].map(i=>new DataView(data).getFloat32(i,true));
       assert.ok(Math.abs(tip[0]-model.position[0]-x*cs+y*sn)<.1);

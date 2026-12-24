@@ -9,7 +9,7 @@ let terrain:Relief|undefined;
 let replaced=new Set<number>();
 /** One lot of several in a scene. It has its own origin and ground level. */
 interface Site {at?:Point;level:number}
-interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3; site?:Site }
+interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3; roofHeight?:number; site?:Site }
 
 /** BK03 or BP03, which decode.ts can't read. A model can be a BM03. */
 const packed=(data:ArrayBuffer)=>/^B[KP]03/.test(String.fromCharCode(...new Uint8Array(data.slice(0,4))));
@@ -51,7 +51,7 @@ async function decode(job:Work) {
       const ground=level([{x:0,y:0,level:site.level}]);
       const mesh=position?decodeModel(raw,position,ground):decodeTile(raw,undefined,ground);
       narrow(mesh);
-      if(position){shareCorners(mesh);findRoofs(mesh);}else shift(mesh,site.at!);
+      if(position){shareCorners(mesh);if(job.roofHeight)findRoofs(mesh,job.roofHeight);}else shift(mesh,site.at!);
       send(id,mesh);
       return;
     }
@@ -66,7 +66,7 @@ async function decode(job:Work) {
       mesh=overview?decodeOverview(raw):position?decodeModel(raw,position,terrain):decodeTile(raw,masks,terrain,replaced);
       narrow(mesh);
     }
-    if(position&&!overview){shareCorners(mesh);findRoofs(mesh);}
+    if(position&&!overview){shareCorners(mesh);if(job.roofHeight)findRoofs(mesh,job.roofHeight);}
     send(id,mesh);
   } catch (error) {
     if(error===outside){

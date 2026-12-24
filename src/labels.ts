@@ -340,7 +340,9 @@ export class Labels {
       if(overviewRoad&&!roomForRoad(this.city,roads,p,roadCap))continue;
       // A stop belongs on the street, so not even an overhead view may
       // draw it on a roof.
-      const hidden=!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
+      // Spire and setback candidates already passed the same sight-line
+      // test in caption(), including when reprojected during a gesture.
+      const hidden=!a.roofModel&&!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
       if(hidden&&!(overviewRoad&&c.view.pitch>18))continue;
       if(a.role===0&&!a.guide&&c.view.pitch>18) {
         // Sample along the baseline, so a caption can settle on a clear
