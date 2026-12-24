@@ -20,7 +20,7 @@ export function card(url,cities){
     const distance=({center:[x,y]})=>Math.hypot((x-target[0])*city.scale[0],(y-target[1])*city.scale[1])
     place=shots.reduce((a,b)=>distance(a)<=distance(b)?a:b)
   }
-  const title=[selected?.name,city?.name||'World','Tiltshift'].filter(Boolean).join(' · ')
+  const title=[selected?.name,city?.name||'World'].filter(Boolean).join(' · ')
   const alt=place?place.name+', '+city.name+' in 3D':'World map'
   const path=!place?'/home/earth-'+theme+'-small.webp':portrait?
     '/home/license/portraits/'+city.id+'/'+place.id+'-'+theme+'.webp':
