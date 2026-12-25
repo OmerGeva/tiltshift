@@ -2,12 +2,12 @@
 // revision and ledger parent runs under the production queue.
 import {execFileSync} from 'node:child_process'
 import {createHmac} from 'node:crypto'
-import {appendFile,cp,mkdir,readFile,writeFile} from 'node:fs/promises'
+import {cp,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {prepareLedger,previousHead,recordLive} from './authorship.mjs'
-import {checkPull,pushMain} from './release-queue.mjs'
+import {checkPull,pushMain,requeue,waitForProduction} from './release-queue.mjs'
 import {pushReview} from './model-pr.mjs'
 import {liveRelease} from './release-check.mjs'
 import {verifyCards} from './share-previews.mjs'
@@ -69,14 +69,13 @@ export async function activateCatalog(folder){
   const {base,commit,head,version,id,tiles,lots,parent}=plan
   if(head!==process.env.HEAD||plan.pull!==pr.number)throw Error('Prepared a different PR revision')
   git('fetch','--quiet','origin','main','+refs/pull/'+pr.number+'/head:refs/pull/'+pr.number)
-  const tip=git('rev-parse','origin/main'),live=await previousHead()
+  const tip=git('rev-parse','origin/main')
   const alreadyMerged=pr.merged&&tip===commit&&pr.head.sha===head
+  if(!alreadyMerged)checkPull(pr,head)
+  const live=alreadyMerged?await previousHead():await waitForProduction(tip,previousHead)
   if(!alreadyMerged){
-    checkPull(pr,head)
-    if(live.revision!==tip)throw Error('The previous production deployment must finish first')
     if(tip!==base||live.id!==parent){
-      run('gh','workflow','run','release.yml','--repo',repo,'--ref','main','-f','pull_request='+pr.number,'-f','head='+head)
-      await appendFile(process.env.GITHUB_OUTPUT,'restaged=true\n')
+      requeue()
       console.log('Main advanced. Queued preparation of the catalog against its new parent.')
       return
     }
@@ -89,9 +88,7 @@ export async function activateCatalog(folder){
         available=JSON.parse(data).id===version
       }catch{available=false}
       if(!available){
-        run('gh','workflow','run','release.yml','--repo',repo,'--ref','main','-f','pull_request='+pr.number,
-          '-f','head='+head,'-f','restage=true')
-        await appendFile(process.env.GITHUB_OUTPUT,'restaged=true\n')
+        requeue({restage:true})
         console.log('Queued a fresh version of the reviewed catalog before merging.')
         return
       }

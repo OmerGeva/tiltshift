@@ -12,6 +12,10 @@ on:
         type: choice
         options: [release, prepare, stage]
         default: release
+      replan_count:
+        description: Automatic retries already used for this release
+        type: string
+        default: '0'
       restage:
         description: Recover if a previously uploaded model version is unavailable
         required: false
@@ -102,7 +106,8 @@ jobs:
           TREE: ${{ needs.plan.outputs.tree }}
           BASE: ${{ needs.plan.outputs.base }}
         run: |
-          test "$(git rev-parse HEAD)" = "$BASE"
+          git merge-base --is-ancestor "$BASE" HEAD
+          git checkout --quiet --detach "$BASE"
           git fetch --quiet origin "refs/pull/$PULL/head"
           test "$(git rev-parse FETCH_HEAD)" = "$HEAD"
           git merge --no-ff --no-edit "$HEAD"
@@ -224,6 +229,7 @@ jobs:
     timeout-minutes: 45
     permissions: {contents: write, pull-requests: write, checks: write, actions: write}
     env:
+      REPLAN_COUNT: ${{ inputs.replan_count }}
       BASE: ${{ needs.plan.outputs.base }}
       TREE: ${{ needs.plan.outputs.tree }}
     steps:
