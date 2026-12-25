@@ -9,11 +9,13 @@ const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited
   changes:{body:{from}},sender:{login:'maintainer',type}})
 
 /** A pull request with its comments. Every write is recorded. */
-function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false}={}){
+function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[]}={}){
   const comments=body?[{id:1,body,user:{login:bot}}]:[],log=[]
   const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main'},draft}
   const api=(path,method='GET',data)=>{
     if(method!=='GET')log.push([method,path.replace('repos/example/map/',''),data])
+    if(path.includes('/git/ref/'))return {object:{sha:newer}}
+    if(path.includes('/workflows/release.yml/runs?'))return {workflow_runs:runs}
     if(path.includes('/files'))return files.map(filename=>({filename}))
     if(path.includes('/permission'))return {permission}
     if(path.includes('/pulls?'))return [pull]
@@ -42,6 +44,18 @@ test('all ready pull requests get the checkbox and only model changes use the co
   const mixed=site({files:['cities/boston/landmarks/hall/model.py','src/map.ts'],body:comment(head)})
   await main(['offer'],{repo,pull:'all',api:mixed.api})
   assert.deepEqual(mixed.log,[])
+})
+
+test('a new production parent reprepares only idle writer PRs without resetting approval',async()=>{
+  const ready=site({files:['src/map.ts'],body:comment(head)})
+  await main(['refresh'],{repo,api:ready.api})
+  assert.deepEqual(ready.log,[prepare(head,'prepare')])
+  for(const extra of [{body:comment(head,'building',run)},{body:comment(head,'failed',run)},
+    {permission:'read'},{runs:[{display_title:'Prepare pull request 7 at '+head}]}]){
+    const current=site({body:comment(head),...extra})
+    await main(['refresh'],{repo,api:current.api})
+    assert.deepEqual(current.log,[])
+  }
 })
 
 test('a push clears the box and names the new commit',async()=>{

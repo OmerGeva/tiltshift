@@ -1,6 +1,7 @@
 // The comment with the release checkbox on a pull request. Only this
 // script from main runs, never anything from the pull request.
 //   offer             add or refresh the comment after a push
+//   refresh           reprepare ready writer PRs after the live parent moves
 //   start             someone changed the comment. Start a release if the box is on
 //   report STATE      say how far a release is: queued, building, live or failed
 import {spawnSync} from 'node:child_process'
@@ -55,23 +56,36 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
   const root='repos/'+repo
   const mine=number=>api(`${root}/issues/${number}/comments?per_page=100`).find(c=>c.user.login===bot&&mark.test(c.body))
   const write=(old,number,body)=>old?api(`${root}/issues/comments/${old.id}`,'PATCH',{body}):api(`${root}/issues/${number}/comments`,'POST',{body})
-  if(action==='offer'){
-    const pulls=pull==='all'?api(root+'/pulls?state=open&base=main&per_page=100'):[api(`${root}/pulls/${pull}`)]
+  if(action==='offer'||action==='refresh'){
+    const refresh=action==='refresh'
+    const pulls=refresh||pull==='all'?api(root+'/pulls?state=open&base=main&per_page=100'):[api(root+'/pulls/'+pull)]
+    const underway=new Set()
+    if(refresh&&pulls.length){
+      const tip=api(root+'/git/ref/heads/main').object.sha
+      const runs=api(root+'/actions/workflows/release.yml/runs?branch=main&event=workflow_dispatch&head_sha='+tip+'&per_page=100')
+      for(const run of runs.workflow_runs)underway.add(run.display_title)
+    }
     for(const {number,head,state:open,base,draft,user} of pulls){
       if(open!=='open'||base.ref!=='main'||draft)continue
-      const old=mine(number)
-      const previous=mark.exec(old?.body??'')?.[1]
-      if(previous!==head.sha||old.body.includes('You approve the result before')){
-        write(old,number,comment(head.sha))
-        // Other contributors get the same isolated build when a maintainer approves it.
-        const permission=api(root+'/collaborators/'+encodeURIComponent(user.login)+'/permission').permission
-        if(!['admin','maintain','write'].includes(permission))continue
-        const files=api(root+'/pulls/'+number+'/files?per_page=100')
-        // Only pure model releases can stage immutable data with the main
-        // publisher before approval. Code preflights have no release secrets.
-        const operation=releasable(files.map(f=>f.filename))?'stage':'prepare'
-        api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation}})
+      const old=mine(number),offer=comment(head.sha)
+      if(refresh){
+        // Don't reset an approval or schedule another attempt for the same
+        // parent. The previous publication just invalidated ready bundles.
+        const suffix=' pull request '+number+' at '+head.sha
+        if(old?.body!==offer||['Release','Stage','Prepare'].some(name=>underway.has(name+suffix)))continue
+      }else{
+        const previous=mark.exec(old?.body??'')?.[1]
+        if(previous===head.sha&&!old.body.includes('You approve the result before'))continue
+        write(old,number,offer)
       }
+      // Other contributors get the same isolated build when a maintainer approves it.
+      const permission=api(root+'/collaborators/'+encodeURIComponent(user.login)+'/permission').permission
+      if(!['admin','maintain','write'].includes(permission))continue
+      const files=api(root+'/pulls/'+number+'/files?per_page=100')
+      // Only pure model releases can stage immutable data with the main
+      // publisher before approval. Code preflights have no release secrets.
+      const operation=releasable(files.map(f=>f.filename))?'stage':'prepare'
+      api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation}})
     }
     return
   }
@@ -97,7 +111,7 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
     if(event.inputs?.head&&event.inputs.head!==head)return
     return write(old,pull,comment(head,state==='failed'&&now.merged?'stuck':state,run))
   }
-  throw Error('Use offer, start or report STATE')
+  throw Error('Use offer, refresh, start or report STATE')
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){

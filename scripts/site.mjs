@@ -4,6 +4,7 @@
 //   npm run site               build into .cache/site
 //   npm run site -- serve      build, then look at it on this computer
 //   npm run site -- deploy     build, then put it live
+//   npm run site -- rehearse-prepared   bundle a restored release without publishing
 //   npm run site -- search off  stop address search on the live site, or on
 import {spawnSync} from 'node:child_process'
 import {hash} from 'node:crypto'
@@ -214,8 +215,9 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       toggleSearch(rest[0]==='off')
       process.exit()
     }
-    const prepared=action==='deploy-prepared',deploy=action==='deploy'||prepared
-    if(rest.length||!['build','serve','deploy','deploy-prepared'].includes(action))throw Error('Use npm run site -- [serve|deploy|search on|search off]')
+    const rehearsal=action==='rehearse-prepared',prepared=action==='deploy-prepared'||rehearsal
+    const deploy=action==='deploy'||action==='deploy-prepared'
+    if(rest.length||!['build','serve','deploy','deploy-prepared','rehearse-prepared'].includes(action))throw Error('Use npm run site -- [serve|deploy|deploy-prepared|rehearse-prepared|search on|search off]')
     // The live site must match a commit that others can find.
     if(deploy){
       const git=(...args)=>spawnSync('git',args,{encoding:'utf8'}).stdout.trim()
@@ -235,14 +237,14 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       const {server}=await import('./serve.mjs')
       const site=server({site:out}).listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+site.address().port+'/'))
     }
-    if(deploy){
+    if(deploy||rehearsal){
       const {prepareLedger,previousHead,recordLive}=await import('./authorship.mjs')
       const ledger=await prepareLedger(await previousHead())
       await writeFile(out+'/authorship-deployment.txt',ledger.release.id)
       run('npx',['wrangler@4.176.0','deploy','--config','hosting/wrangler.jsonc',
         // Automation has a token instead of a person's login.
-        ...process.env.CLOUDFLARE_API_TOKEN?[]:['--profile','tiltshift']])
-      await recordLive(ledger)
+        ...rehearsal?['--dry-run','--outdir','.cache/worker-rehearsal']:process.env.CLOUDFLARE_API_TOKEN?[]:['--profile','tiltshift']])
+      if(deploy)await recordLive(ledger)
     }
   }catch(error){console.error(error.message);process.exitCode=1}
 }
