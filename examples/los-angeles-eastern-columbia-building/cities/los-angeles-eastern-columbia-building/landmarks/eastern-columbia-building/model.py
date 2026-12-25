@@ -11,7 +11,8 @@ SOUTH_CUT, NORTH_CUT, NW_END = -19.0, 18.0, 24.0
 PLACE = dict(
     name="Eastern Columbia Building", at=[-118.25620425, 34.04274194], angle=51.75,
     group="attraction", view=[0, -3, 37, 18.78, 58, -17], detail=62,
-    replace=[[W, TS, E, N]])
+    replace=[[W, TS, E, N]],
+    lot=dict(ground=[W-1.1, TS-1.1, E+1.1, N+1.1], surface="plaza"))
 
 TEAL = ceramic("7fcbb4")
 PALE = ceramic("a0dcc6")
