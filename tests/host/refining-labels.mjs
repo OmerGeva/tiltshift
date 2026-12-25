@@ -11,7 +11,7 @@ await session(async(browser,origin,family)=>{
       <script src="/ui/host.js"></script>
       <style>body{margin:0}main{position:fixed;inset:0}</style><main id="map"></main>`}));
     await page.goto(origin+'/refining.html');
-    const result=await page.evaluate(async mode=>{
+    const result=await page.evaluate(async({mode,renderer})=>{
       const read=window.fetch,delayed=Promise.withResolvers();
       let first=true;
       window.fetch=async(...args)=>{
@@ -22,7 +22,7 @@ await session(async(browser,origin,family)=>{
         return read(...args);
       };
       const options={container:document.getElementById('map'),city:'new-york',center:[-73.981,40.7546],zoom:15.1,pitch:61,bearing:-10};
-      const host=mode==='host'?await (await import('/map.js')).createMap({...options,world:false}):undefined;
+      const host=mode==='host'?await (await import('/map.js')).createMap({...options,renderer,world:false}):undefined;
       const view=host?.tiltshift??new (await import('/tiltshift.js')).TiltshiftMap(options);
       const labels=view.labels,draw=labels.draw,full=labels.layout,track=labels.track;
       let complete=0,limited=0,early=0,late=0,last='';
@@ -48,8 +48,8 @@ await session(async(browser,origin,family)=>{
         final:labels.placements.length,fading:labels.fading,pending:stats.pending,errors:stats.errors};
       if(host)host.remove();else view.destroy();
       return data;
-    },mode);
-    if(mode==='host'&&webgpu)assert.equal(result.backend,'webgpu');
+    },{mode,renderer:webgpu?'webgpu':undefined});
+    if(mode==='host'&&process.env.RENDERER!=='auto')assert.equal(result.backend,webgpu?'webgpu':'webgl2');
     assert.deepEqual(errors,[]);
     assert.ok(result.complete>0&&result.limited>0,JSON.stringify(result));
     assert.equal(result.early,0);
