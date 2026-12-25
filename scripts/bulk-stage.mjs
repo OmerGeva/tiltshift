@@ -2,14 +2,14 @@
 // both Git revisions and can be checked again before any files are uploaded.
 import {execFile,execFileSync} from 'node:child_process'
 import {createHash,hash} from 'node:crypto'
-import {cp,lstat,mkdir,mkdtemp,readFile,readdir,rename,rm,writeFile} from 'node:fs/promises'
+import {lstat,mkdir,mkdtemp,readFile,readdir,rename,rm,writeFile} from 'node:fs/promises'
 import {dirname,join,resolve} from 'node:path'
 import {isDeepStrictEqual,parseArgs,promisify} from 'node:util'
 import {validatePair} from './model-review.mjs'
 import {lotFiles,uploadLot} from './lots.mjs'
 import {placeLinks,withModels} from './catalog-update.mjs'
 
-const {values}=parseArgs({options:{cache:{type:'string'},base:{type:'string'},'review-pin':{type:'string'},out:{type:'string'},upload:{type:'boolean'},workers:{type:'string',default:'8'}}})
+const {values}=parseArgs({options:{cache:{type:'string'},base:{type:'string'},'review-pin':{type:'string'},out:{type:'string'},upload:{type:'boolean'},verify:{type:'boolean'},workers:{type:'string',default:'8'}}})
 const execute=promisify(execFile)
 const workers=Number(values.workers)
 if(!values.out||!Number.isInteger(workers)||workers<1||workers>32)throw Error('Supply --out and 1 to 32 workers')
@@ -129,11 +129,21 @@ async function build(stage){
     lots:lots.sort((a,b)=>a.project.localeCompare(b.project)),models:models.map(m=>m.city+'/'+m.id).sort()})
   console.log('Verified and staged',lots.length,'lots and',models.length,'city models')
 }
-if(values.upload){
+if(values.upload||values.verify){
   const plan=await json(join(out,'bulk.json'))
   if(plan.head!==git('rev-parse','HEAD')||plan.base!==git('rev-parse','origin/main'))throw Error('Stage revisions have changed')
   const files=(await paths(out)).filter(f=>f!=='bulk.json')
   if(files.length!==plan.files||await digest(out,files)!==plan.assets)throw Error('Stage contents changed')
+  const projects=await readdir(join(out,'lots'))
+  const unique=new Set(plan.lots.map(l=>l.project))
+  if(unique.size!==plan.lots.length||projects.length!==unique.size||projects.some(p=>!unique.has(p)))throw Error('Stage lot list differs from disk')
+  for(const l of plan.lots){
+    if(![l.project,l.city,l.id].every(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s))||
+      l.source!==git('rev-parse',plan.head+':examples/'+l.project+'/cities'))throw Error('Invalid staged source')
+    const record=await json(join(out,'lots',l.project,l.city,'city.json'))
+    if(record.landmarks.length!==1||record.landmarks[0].id!==l.id)throw Error('Staged lot identity differs from plan')
+  }
+  if(values.verify){console.log('Verified',files.length,'staged files');process.exit(0)}
   const result=[]
   await pool(plan.lots,async l=>{result.push({...l,tiles:await uploadLot(join(out,'lots',l.project))})})
   await write(out+'.uploaded.json',{head:plan.head,assets:plan.assets,lots:result.sort((a,b)=>a.project.localeCompare(b.project))})
