@@ -10,7 +10,8 @@ PLACE = dict(name="Amazon Frontier", at=[-122.34085279, 47.61671915],
              group="building", angle=138.8, view=[6, 0, 36, 17.95, 58, -106],
              detail=70, anchor=[-6, 10, 83],
              replace=[[(-42.2, -17.7), (37.7, -17.7), (37.7, -15.4), (63.1, -15.4),
-                       (63.1, 17.0), (-42.2, 17.0)]])
+                       (63.1, 17.0), (-42.2, 17.0)]],
+             lot=dict(ground=[-43.6, -18.9, 64.2, 17.2], surface="plaza"))
 
 NAVY = glass("283b52")          # opaque spandrel glass
 SKY = mirror("6f93b4")          # clear vision band by day
