@@ -14,7 +14,9 @@ TOWER = [(-27.3, -21.35), (26.9, -24.15), (11.2, -8.4), (11.1, -4.5),
 
 PLACE = dict(name="1100 Wilshire", at=[-118.2638735, 34.05218349], angle=155.3,
              group="attraction", view=[0, 0, 74, 17.55, 60, 66], detail=60,
-             replace=[PODIUM])
+             replace=[PODIUM],
+             lot=dict(ground=[(-27.9, -17.3), (-22.6, -22.6), (27.0, -25.1), (27.0, 24.9),
+                              (-22.6, 24.9), (-27.9, 19.8)], surface="plaza"))
 
 DECK, PARAPET = 53.15, 53.95
 ROOF, TOP = 150.4, 151.75
