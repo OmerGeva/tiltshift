@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "models": [
   {
    "audited": "2026-12-24",
@@ -30558,8 +30558,8 @@
    "otherInputs": []
   },
   {
-   "id": "boston/harvard-yard",
    "audited": "2026-12-24",
+   "id": "boston/harvard-yard",
    "name": "Harvard Yard",
    "description": "Harvard Yard, Cambridge. This model supplies 23 of the 27 surveyed structures around Old Yard, the Tercentenary Theatre and the adjoining courts. Widener Library, Memorial Church, Sever Hall and Massachusetts Hall retain their separate models and masks. Roof heights are estimated from 2021 returns. Footprints are simplified to masonry ranges. The architectural rhythm, dormers, gate, walk alignments between entrances, planting and lights are interpretations. The compressed size exceeds the single-building target to retain the skyline, courtyard walks and scattered occupied bays across the site.",
    "checked": "2026-12-24",
@@ -72289,6 +72289,71 @@
    "files": {
     "landmarks/international-gem-tower.bkm": "bb23e8885663c02eda02fd12462853a17837eecfdf8570248d739ccbb7a62f4d",
     "landmarks/international-gem-tower-small.bkm": "81a0e0a49797d66441e63653e24f3ee57ee4306fc6d8f85e9da9647b99b27f54"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
+   "id": "new-york/intrepid-museum",
+   "audited": "2026-12-25",
+   "name": "Intrepid Museum",
+   "description": "NYC shoreline shows about 306 m along the northern edge of Pier 86 at -29 degrees, with roughly 41 m between the principal pier edges. The pier building remains in place. Original stylized geometry estimates a 279 m deck, 97 m submarine and 62 m Concorde. The mapped south quay returns about 82 m east of the local origin, so the carrier is offset 56 m riverward from that origin to keep its hull afloat. Its stern projects farther beyond the pier than in the 2024 aerial. Heights, entrance, gangways, aircraft selection, positions and lights are illustrative. No image measurements or imported assets.",
+   "checked": "2026-12-24",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-shore",
+     "record": "OTI source_id 21390000002.0, Pier 86 at West 46th Street",
+     "use": "Pier edges, axis, origin and berth offsets in local metres.",
+     "url": "https://data.cityofnewyork.us/d/59xk-wagz",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer/tile/17/49255/38592",
+     "use": "City of New York 2024 orthophotography, tile/17/49255/38592 and 38593, row 49256 below. North-up visual check only. Carrier south of pier bow east, white aft pavilion, jets around perimeter, Concorde west facing east, Growler northeast."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://intrepidmuseum.org/exhibitions/permanent-exhibitions/aircraft-carrier-intrepid",
+     "use": "Museum flight deck and island photograph (190523_RTP). Stepped bridges, gray superstructure, dark mast and radar equipment."
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-footprints",
+     "record": "BIN 1089010, BBL 1011070021",
+     "use": "Keep the generated pier building and use its surveyed limits to separate the gangways and entrance.",
+     "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-pier",
+     "record": "OTI source_id 12282000073.0, 12280000113.0 and 12280000099.0",
+     "use": "Check pier rim, end and south landing against the shoreline.",
+     "url": "https://data.cityofnewyork.us/d/6hbv-tek4",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://intrepidmuseum.org/exhibitions/permanent-exhibitions/british-airways-concorde",
+     "use": "Identification of the supersonic airliner on the pier."
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/intrepid-museum/model.py",
+   "recipeSha256": "12d8782dd545215c505979c740aa029a7290bdbac6473c7e617aa2b0ebc66d5a",
+   "files": {
+    "landmarks/intrepid-museum.bkm": "e295de2abc6b3009421798a62f08ee426e65fd628c3a203fee32592f5ef2e355",
+    "landmarks/intrepid-museum-small.bkm": "652f14bb74db6ca08511ab31d0e803acf1bbbe491a188efa162da9a739eac51f"
    },
    "onDisk": true,
    "rebuilt": true,
@@ -140075,8 +140140,8 @@
   }
  },
  "live": {
-  "date": "2026-12-24",
-  "cited": 669,
+  "date": "2026-12-25",
+  "cited": 670,
   "buildings": {
    "1000002": {
     "bin": "1000002",
@@ -142294,6 +142359,11 @@
     "bin": "1088961",
     "construction_year": "2018",
     "height_roof": "1265"
+   },
+   "1089010": {
+    "bin": "1089010",
+    "construction_year": "1930",
+    "height_roof": "34"
    },
    "1089024": {
     "bin": "1089024",
