@@ -37557,8 +37557,8 @@
    "otherInputs": []
   },
   {
-   "id": "denver-baseball/coors-field",
    "audited": "2026-12-24",
+   "id": "denver-baseball/coors-field",
    "name": "Coors Field",
    "description": "Original model of Coors Field, 2001 Blake Street, the active home of the Colorado Rockies. Plan, field outline, deck and canopy lines, towers, building masses and heights were measured from the 2020 USGS lidar grid at 2 m spacing, so edges carry about 1 to 2 m of uncertainty. Absolute heights combine the pack's height and 8 m ground grids. The diamond uses standard baseball dimensions, and its position and bearing are fitted to the lidar wall corners from published foul line distances. Estimates: rake and depth of seating hidden below the upper deck and canopy, suite glazing, lower deck rear, ramp levels, wall height, facade bays, windows, belts and arcade openings within the measured brick masses, board thickness and crown profile, the flagpole height, roof terrace furnishings, planting, lamps, colors and night lighting. The purple band stands for the mile-high row and is placed schematically. Lettering, logos, neon artwork, statues and advertising are left out, and screens are blank. No generated building exists here, so nothing is replaced. Overhead check: a permitted USGS NAIP image was compared by eye for roof layout only. The image service did not return a capture date. The tower block under construction southwest of the ballpark in that image is standing in the lidar, so the image predates the lidar there. The smoothed 32 m terrain mesh rises about 1 m into the sunken field, so a tight ground opening sits under the field and inner stands. The full mesh exceeds the 17,000 byte guide because three separate seating decks, their aisles, the open steel canopy and four brick street fronts are needed to recognize the ballpark up close.",
    "checked": "2026-12-24",
@@ -53693,8 +53693,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/330-jay",
    "audited": "2026-12-24",
+   "id": "new-york/330-jay",
    "name": "330 Jay Street",
    "description": "Measured: plan of every tier, sheer west, north and south fronts, stepped corners, both bowed fronts and the roof bulkhead, from the footprint and 20 roof planes. The planes are shifted 0.2 m west and 0.9 m north to sit on the footprint. Tier heights 25.8, 30.2, 52.2, 127.2, 135.2, 141.7 and 144.8 m. Shoulders surveyed at 126.8-127.6 m and ledges at 134.8-135.7 m are each merged to one level. Estimated by eye from photos: 3.75 m bays, 4.07 m storeys, the brick to metal change at 114.4 m, the 123.1 m notch in the east shoulder, the 0.7 m lip on the crown bow, ledge frames, sunken cooling plant, vents and window-cleaning rig. Room lighting and street doors are illustrative.",
    "checked": "2026-12-24",
@@ -54655,8 +54655,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/383-madison",
    "audited": "2026-12-24",
+   "id": "new-york/383-madison",
    "name": "383 Madison Avenue",
    "description": "Shows the completed 2001 granite and glass design, before the recladding that began in 2026 and is still unfinished. The site outline follows the city footprint. The podium, pavilion, setback and main shaft levels and tier dimensions carry over from the earlier roof survey comparison. The raised granite parapets on the four broad faces are placed 30 ft below the 229.3 m crown top, from the published range of glass panel heights. Estimated by eye: the lower diagonal terraces at 79.1 m, window and pier spacing, louvred floors, glass corner width, crown pleats, shopfront bays, the size and position of the six cooling fans, and the simplified roof lattice. Colours and occupied rooms are interpretive. No sign lettering is included.",
    "checked": "2026-12-24",
@@ -57154,8 +57154,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/485-lexington",
    "audited": "2026-12-24",
+   "id": "new-york/485-lexington",
    "name": "485 Lexington Avenue",
    "description": "Original geometry of 485 Lexington Avenue, simplified from NYC Open Data on its main street axes. Measured: 82 by 61 m footprint; tiers at 18.7, 40.8, 52.1 and 64.6 m; 31.8 by 34.2 m slab with roof deck at 111.7 m, parapet at 116.1 m and equipment to 117.7 m; plan positions of the four main cooling units. The footprint record gives 362.56 ft (110.5 m) as roof height. The CityGML deck and parapet are used instead. Estimated: 1.44 m bays, 3.63 m floor spacing, 6.4 m stone base, storefront and garage divisions, central portal, colors, night occupancy, round tank, small vents, fans, equipment heights not in CityGML, and terrace furniture. No lettering, logos or artwork reproduced. The 2024 city orthophoto was inspected by eye. No pixels were traced or measured. Its capture day is not stated by the service.",
    "checked": "2026-12-24",
@@ -69982,6 +69982,98 @@
    "otherInputs": []
   },
   {
+   "id": "new-york/george-washington-bridge",
+   "audited": "2026-12-24",
+   "name": "George Washington Bridge",
+   "description": "Original open steel towers and double-deck crossing. East lidar puts the deck near 71 m at the tower, the high arch crown near 142 m and the top crosshead near 185 m. Projected the west tower 1066.8 m along the axis, with 185.9 m west and 198.1 m east backspans. The short east transition steepens to meet the existing map ramps instead of following surveyed grade beyond the anchorage. Estimated west foundations, anchorage transitions, camber beyond the east survey, secondary steel, path turns and lighting. Above the compressed size target to retain fine flange lacing and truss panels. The overview drops secondary steel but retains both open portals, four cable runs and the double deck across nearly 1.5 km.",
+   "checked": "2026-12-24",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "nyc-lidar",
+     "record": "20170504_997247.copc.laz, returns within 36 m of the crossing axis around the east tower, class 17 for roadway.",
+     "use": "Fit tower center, batter, portal, cable pairs and upper grade. Approximate 2017 elevations for illustration only.",
+     "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+     "terms": "NOAA-9306",
+     "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-centerline",
+     "record": "GEORGE WASHINGTON BRG PhysicalIDs 88953, 88954, 98994, 204613 and adjoining segments listed in model.py, part 0.",
+     "use": "Cross-check heading and suppress duplicated elevated span while retaining shore roads.",
+     "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "data",
+     "dataset": "nyc-shore",
+     "record": "Shoreline intersection with LINESTRING(-73.953 40.85174,-73.944 40.84995)",
+     "use": "Check position of east pier relative to river bank.",
+     "url": "https://data.cityofnewyork.us/d/59xk-wagz",
+     "terms": "NYC-Open-Data",
+     "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+     "kind": "reference",
+     "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer/tile/16/24607/19306",
+     "terms": "reference-only",
+     "use": "NYC 2024 orthophoto, also adjacent columns and level 18. North-up visual check of median, narrow outboard paths, tower widening and crossing above parkway before ramps."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.ce.jhu.edu/perspectives/studies/George%20Washington%20Files/GW_Geometry.htm",
+     "terms": "reference-only",
+     "use": "Johns Hopkins bridge study. Main and side spans in feet, 327 ft main sag and twin 3 ft cables per side."
+    },
+    {
+     "kind": "reference",
+     "url": "https://www.pdhonline.com/courses/c674/c674slideshow.pdf",
+     "terms": "reference-only",
+     "use": "Manhattan has the longer 650 ft side span."
+    },
+    {
+     "kind": "reference",
+     "url": "https://en.wikipedia.org/wiki/George_Washington_Bridge",
+     "terms": "reference-only",
+     "use": "Eight upper and six lower lanes, open trusses, contrasting cliff and concrete anchorages."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:GWBfromFortLeeHistoricPark.JPG",
+     "terms": "reference-only",
+     "use": "Open X bays, arched head, paired hangers and outward path diversion at the leg."
+    },
+    {
+     "kind": "reference",
+     "url": "https://commons.wikimedia.org/wiki/File:George_Washington_Bridge_from_Riverside_Drive_Eric_Sorenson.jpg",
+     "terms": "reference-only",
+     "use": "Illuminated tower appearance, cool necklace lights above warm decks."
+    },
+    {
+     "kind": "data",
+     "dataset": "tiger",
+     "record": "tl_2025_34003_edges.zip, Bergen County I-95 TLIDs in replaceWays",
+     "use": "Remove the duplicate highway at river level west of the state line. Retain Henry Hudson Drive.",
+     "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    }
+   ],
+   "recipe": "cities/new-york/landmarks/george-washington-bridge/model.py",
+   "recipeSha256": "845b5c5f918889ace18d77e4fe073d42eeb1c539324c002dd23ee5d2bfcfd890",
+   "files": {
+    "landmarks/george-washington-bridge.bkm": "10cd0489a4060950d28b7fbd863d0c853278d7de5e4c5aff143487b9c16631ff",
+    "landmarks/george-washington-bridge-small.bkm": "bdb0aae3cea70ec8ccabcf13468437d85cd1e842c06b27ab7242b0dc584500aa"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-23",
    "id": "new-york/gotham-point-north",
    "name": "Gotham Point North Tower",
@@ -81563,8 +81655,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/the-brook",
    "audited": "2026-12-24",
+   "id": "new-york/the-brook",
    "name": "The Brook",
    "description": "The street-level outline follows the survey block and the top of the screen follows the 175.26 m surveyed roof height. Press reports give 575 to 601 ft and 51 or 52 storeys, so the survey value is kept. No permitted survey records the tower's upper outline. Its long slab beside Flatbush Avenue, length, width, setbacks, terrace heights, 3.26 m storeys and 2.36 m bays are estimates judged by eye from the references, without tracing or scaling an image. The podium tier heights, pool deck layout, planting and low roof plant are also estimates. The 2024 overhead image predates completion and shows an unfinished floor, so it cannot confirm the finished roof. Window lighting is invented and the same at both detail levels.",
    "checked": "2026-12-24",
@@ -100051,8 +100143,8 @@
    "otherInputs": []
   },
   {
-   "id": "san-francisco/foundry-square-ii",
    "audited": "2026-12-24",
+   "id": "san-francisco/foundry-square-ii",
    "name": "Foundry Square II",
    "description": "Foundry Square II, 405 Howard Street, with the brick building and slate annex on First Street that share its survey outline. DataSF footprint and mask. Plan edges, terrace at 30.7 m, upper roof between 39.6 and 48.5 m, annex heights and light well read from USGS laser survey, relative to 6.7 m ground and rounded. Original stylized reconstruction. Floor heights, bay widths, colors, lighting, canopy and roof equipment are estimated. The Fremont and rear facades had no clear photo and repeat the Howard Street rhythm. Plaza trees follow laser canopy returns with an assumed species. Tenant signs, address numerals and public art are left out.",
    "checked": "2026-12-24",
