@@ -30558,6 +30558,98 @@
    "otherInputs": []
   },
   {
+   "id": "boston/harvard-yard",
+   "audited": "2026-12-24",
+   "name": "Harvard Yard",
+   "description": "Harvard Yard, Cambridge. This model supplies 23 of the 27 surveyed structures around Old Yard, the Tercentenary Theatre and the adjoining courts. Widener Library, Memorial Church, Sever Hall and Massachusetts Hall retain their separate models and masks. Roof heights are estimated from 2021 returns. Footprints are simplified to masonry ranges. The architectural rhythm, dormers, gate, walk alignments between entrances, planting and lights are interpretations. The compressed size exceeds the single-building target to retain the skyline, courtyard walks and scattered occupied bays across the site.",
+   "checked": "2026-12-24",
+   "license": "MIT",
+   "sources": [
+    {
+     "kind": "data",
+     "dataset": "mass-buildings",
+     "record": "Cambridge, structures_poly_49, May 2026. The four separate models cover 231620_902781, 231435_902730, 231665_902722 and 231581_902620. All 27 STRUCT_IDs in plan order, with level-3 tile and command in parentheses. 231464_902864 (-9_4/48), 231522_902850 (-9_4/2), 231439_902846 (-9_4/35), 231623_902842 (-8_4/19), 231479_902836 (-9_4/39), 231449_902822 (-9_4/8), 231596_902827 (-8_4/16), 231649_902804 (-8_4/20), 231430_902804 (-9_4/5), 231470_902796 (-9_4/32), 231561_902796 (-9_4/40), 231443_902775 (-9_4/50), 231620_902781 (-8_4/18), 231709_902762 (-8_4/24), 231435_902730 (-9_4/65), 231535_902731 (-9_4/6), 231665_902722 (-8_4/21), 231410_902696 (-9_4/69), 231445_902688 (-9_4/3), 231531_902672 (-9_4/51), 231689_902666 (-8_4/22), 231473_902642 (-9_4/0), 231418_902635 (-9_4/67), 231683_902627 (-8_4/23), 231581_902620 (-8_4/0), 231516_902606 (-9_3/8), 231630_902590 (-8_3/93).",
+     "use": "Building locations, outlines, headings and individual replacement anchors. Active Cambridge features matching the released survey. Excluded GOOGLE ORTHO. Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+     "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+     "terms": "MassGIS-Open",
+     "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+     "kind": "data",
+     "dataset": "usgs-lidar",
+     "record": "MA_CentralEastern_1_2021, EPT levels 0-9. Boston local frame X -4390 to -3660, Y 1830 to 2600 m with a 48 m buffer. Ground and classified roof returns within and around the listed structures.",
+     "use": "Eaves, roof tiers, ridge and steeple positions and height above nearby ground. Withheld returns excluded. Data available from U.S. Geological Survey, National Geospatial Program.",
+     "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+     "terms": "US-Public-Domain",
+     "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery",
+     "use": "MassGIS spring 2023 vertical aerial, orthos2023 tile layer, level 18 rows 96942–96946 and columns 79284–79288. North-up visual check of the open central lawns, dark pitched ranges, pale perimeter and inner roof wells on Widener, transverse church, terracotta roof of Sever Hall and canopies. No tracing or sampling."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://massgis.maps.arcgis.com/home/item.html?id=6c7009c789354573a42af7251fb768a4",
+     "use": "MassGIS 2023 aerial service viewed from the state imagery page. Visual roof and neighbor comparison only."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://news.harvard.edu/gazette/story/2015/05/100-years-of-widener/",
+     "use": "Harvard Gazette, 100 years of Widener. Red brick and limestone, pale granite stair with 27 steps and monumental portico."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://library.harvard.edu/libraries/widener",
+     "use": "Harvard Library. Daylight from the skylights over the Loker Reading Room."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://guides.library.harvard.edu/hua/severhall",
+     "use": "Harvard University Archives. Molded red brick, wide arched entry, bays and steep roof on Sever Hall."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://news.harvard.edu/gazette/story/2000/10/working-their-way-to-top/",
+     "use": "Harvard Gazette, Working their way to top. White steeple with a gilded finial and a total height of 265 feet including the vane."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://news.harvard.edu/gazette/story/2014/09/vertical-harvard/",
+     "use": "Harvard Gazette, Vertical Harvard. Dormers, chimneys and cupolas, the pale church belfry and the taller massing of Matthews Hall."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://news.harvard.edu/gazette/story/2018/01/before-after-photos-accent-harvard-yards-evolving-nature/",
+     "use": "Harvard Gazette. Pitched gables and brick at Matthews Hall, Holworthy Hall trees, four columns and high arched bays on Memorial Church, network of walks to Widener."
+    },
+    {
+     "kind": "reference",
+     "terms": "reference-only",
+     "url": "https://sah-archipedia.org/buildings/MA-01-HY11",
+     "use": "Society of Architectural Historians. Widener’s colonnade over a high basement and the building’s role in framing the Yard."
+    }
+   ],
+   "recipe": "cities/boston/landmarks/harvard-yard/model.py",
+   "recipeSha256": "afb97f2ae4d358b20cd196d4482f1490a7af297a4ee8eed8ac97c819a238264a",
+   "files": {
+    "landmarks/harvard-yard.bkm": "e9bdc32651d99b4d0ed3b41d42051f2f2614ec154580bdbf2ba5218304e1cc5d",
+    "landmarks/harvard-yard-small.bkm": "5fd62a502ecb7c752ae6f17f4fe34e61530b80c6ec278cbaa17ae21a7fdc3656"
+   },
+   "onDisk": true,
+   "rebuilt": true,
+   "recipeMatches": true,
+   "otherInputs": []
+  },
+  {
    "audited": "2026-12-24",
    "id": "boston/hayden-hall",
    "name": "Hayden Hall",
@@ -69982,8 +70074,8 @@
    "otherInputs": []
   },
   {
-   "id": "new-york/george-washington-bridge",
    "audited": "2026-12-24",
+   "id": "new-york/george-washington-bridge",
    "name": "George Washington Bridge",
    "description": "Original open steel towers and double-deck crossing. East lidar puts the deck near 71 m at the tower, the high arch crown near 142 m and the top crosshead near 185 m. Projected the west tower 1066.8 m along the axis, with 185.9 m west and 198.1 m east backspans. The short east transition steepens to meet the existing map ramps instead of following surveyed grade beyond the anchorage. Estimated west foundations, anchorage transitions, camber beyond the east survey, secondary steel, path turns and lighting. Above the compressed size target to retain fine flange lacing and truss panels. The overview drops secondary steel but retains both open portals, four cable runs and the double deck across nearly 1.5 km.",
    "checked": "2026-12-24",
