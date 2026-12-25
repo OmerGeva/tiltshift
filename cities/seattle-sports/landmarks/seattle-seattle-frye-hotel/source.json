@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-sports/seattle-seattle-frye-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the 1911 Frye Hotel, now Frye Apartments, at 223 Yesler Way. MEASURED from USGS lidar flown 13 April 2021: position, 36.55 m Yesler width, 33.9 to 35.4 m depth, both light courts, main roof 40.4 to 41.2 m, west roof bulkhead 43.15 m and central penthouse 43.35 m above an 18.0 m NAVD88 street datum at the Yesler front. The finished cornice top of about 42 m was read on the southern Third Avenue wing. A wider 44 to 45 m band along the northern cornice in the same flight is absent from the 2023 and 2025 aerials and was left out as temporary works of the 2021 cornice replacement. ESTIMATED: floor and belt heights, window sizes and spacing, cornice profile and cresting, shopfronts, colors, and window positions in the courts, alley and party walls. Bay counts on Yesler (2, 8, 2) and each Third Avenue wing (1, 2, 1) come from photos. The site falls about 3 m toward the south and alley, but the lot is flat. Plaza ground stops at the west wall; the live-map check still flags the service alley there because the alley is only about 5 m wide. Ornament is simplified to plain blocks and the name panel is blank. Overhead: King County 2023 and 2025 aerials were viewed for layout only; nothing was traced or measured from them. City of Seattle building outlines were not used because they carry no clear reuse grant.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT returns within 95 m of -122.3306, 47.6013, collected 13 April 2021",
+      "use": "Placement, wall lines, light courts, roof and penthouse heights, street grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/5347/",
+      "use": "Name, address, 1908-1911 dates, architects Bebb and Mendel, 11 stories, terra-cotta ornament, current use",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/image/1044/",
+      "use": "2007 Yesler Way photo: bay and floor count, quoins, portal, shopfronts, brackets, colors. Judged by eye",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/image/4006/",
+      "use": "Corner photo of about 2015: two pale Third Avenue wings, their window rhythm and the cornice returns. Judged by eye",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://historicseattle.org/frye-hotel-award/",
+      "use": "Eleven floors above grade and the cornice and roof replacement completed in 2021",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County aerial, EagleView, 2023: east court with a glazed pyramid, west light well, penthouse, southwest bulkhead, vents, ornamented north and east cornice, separate low building to the south",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer",
+      "use": "King County aerial, EagleView, 2025: confirms the building stands and that the roof layout is unchanged",
+      "terms": "reference-only"
+    }
+  ]
+}
