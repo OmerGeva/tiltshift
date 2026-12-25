@@ -21,6 +21,10 @@ export function fillStrip(root=document.documentElement){
     root.classList.toggle('strip',strip>0)
     root.classList.toggle('column',drawn)
   }
-  addEventListener('resize',fit)
-  fit()
+  // The size of the screen can follow a moment after the page's, on unfolding.
+  let later
+  const settle=()=>{fit();clearTimeout(later);later=setTimeout(()=>{fit();later=setTimeout(fit,900)},300)}
+  addEventListener('resize',settle)
+  turned.addEventListener('change',settle)
+  settle()
 }
