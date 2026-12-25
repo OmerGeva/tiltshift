@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-the-betsy-hotel-ocean-drive/betsy-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Betsy Hotel, formerly the Betsy Ross, 1440 Ocean Drive, Miami Beach, 1942, L. Murray Dixon. Measured from federal lidar (2024 sheet): position, 82.1 degree turn, 38.2 m depth from the alley wall to the wing fronts, 29.4 m alley front and about 35.6 m Ocean Drive front, the skewed side-street wall, the U-shaped plan and pool court, the 12.0 m west roof and 12.4 to 12.9 m decks, 12.9 to 14.9 m parapets, 11.3 m gable eaves and 12.95 m ridges, 8.7 m portico roof, 15.4 m penthouse, 19.5 m tower, 0.85 m terrace, barrel canopy height, and positions of most window hoods. Estimated by eye from photos: window sizes and most bay positions, floor sills, shutters, arch curve, column size, doors, railings, medallions, awning depth, colors, pool edge, small rooftop units, sails, parasols, furniture and planting. The south end wall, court walls and side-street ground floor are the least certain. Lit rooms are illustrative. All lettering is left out, with a blank sign board. The Orb, a bridge over the rear alley, is left out because the hotel presents it as public art. The former Carlton across the alley is a separate building and is not modeled. The lot stops at the rear wall, which stands directly on the alley, and leaves the public sidewalk to the map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz. NAD83(2011) Florida East ftUS, NAVD88. 511,086 returns in a 150 m square around the site. Heights relative to the median ground return near the building, about 1.8 m NAVD88.",
+      "use": "Position, angle, wall outline, pool court, roof levels, gables, portico roof, tower, hoods and relative heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.13065,25.78605,-80.12945,25.78705&bboxSR=4326&imageSR=3857&size=1200,1110&format=jpg&f=image",
+      "use": "Miami-Dade County GIS overhead, service labeled 2026 imagery, exact capture day not given. Visual comparison only. U-shaped plan around a pool court open to the south, pale west roof with small condensers, timber deck and parasols on the ocean side, white penthouse, narrow gap to the south neighbor and a separate building across the rear alley."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-80.13065,25.78605,-80.12945,25.78705&bboxSR=4326&imageSR=3857&size=1200,1110&format=jpg&f=image",
+      "use": "USGS NAIP overhead, public domain, capture date not given by the export. Visual comparison only. Same plan, roof deck and pool court."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Betsy_Ross_Hotel_South_Beach.jpg",
+      "use": "Ocean Drive front in August 2025. Two pedimented wings, five arches, shuttered double windows, balcony with small awnings, medallions, rooftop tower, parasols, grey striped awnings and barrel canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Beach_Buildings_-_Betsy_Hotel.jpg",
+      "use": "Front and side-street corner in 2017. Gridded ground-floor glazing, hoods along the north side, raised terrace and rail."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Beach_Buildings_-_Betsy_Hotel_(Rear).jpg",
+      "use": "Rear alley in 2017. Plain white wall, alternating wide and narrow sash windows, service shutters, and the bridge to the separate former Carlton."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.thebetsyhotel.com/the-betsy",
+      "use": "Current name, address, 1942 opening, architect L. Murray Dixon, and the hotel's own description of the Orb bridge as public art."
+    }
+  ]
+}
