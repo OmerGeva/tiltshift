@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-delfi-orchard",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Delfi Orchard, 402 Orchard Road. Center from Wikidata, bearing from a neighboring Open Buildings plan.",
+  "datasets": {
+    "delfi-position": {
+      "name": "Wikidata contributors, Delfi Orchard (Q137661956)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q137661956.json?revision=2496787637",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center from P625 only. The statement was entered by hand and carries no reference.",
+      "sha256": {
+        "Q137661956.json": "c02a25463cb18f10674119d45b0dcdc3cb1cd585ae88cb173af77ed8b116b85f"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Bearing only, from the long walls of the neighboring building 6PH58R4H+X6W7. No Delfi Orchard outline exists in the pinned extract."
+    }
+  }
+}
