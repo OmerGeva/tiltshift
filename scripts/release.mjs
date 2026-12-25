@@ -9,6 +9,7 @@
 //   npm run release -- --build FOLDER --pull NUMBER      build, without a key
 //   npm run release -- --publish FOLDER --pull NUMBER    take that build live
 // Add --head COMMIT to stop if the pull request has anything newer.
+import {pushMain} from './release-queue.mjs'
 import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
@@ -150,7 +151,7 @@ async function merge(branch,names,review,images){
     // One push puts the merge on main, or fails if main moved. GitHub then
     // marks the pull request as merged. A fork's own branch stays as it is.
     const commit=git('commit-tree',head+'^{tree}','-p','origin/main','-p',head,'-m',`Merge pull request #${pull}`,'-m','Add '+names)
-    try{git('push','--quiet','origin',commit+':refs/heads/main')}
+    try{if(process.env.GITHUB_ACTIONS)pushMain(commit);else git('push','--quiet','origin',commit+':refs/heads/main')}
     catch(error){throw Error(error.message+'\nIf main changed in the meantime, run this again')}
     return
   }

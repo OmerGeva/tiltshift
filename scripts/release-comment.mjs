@@ -1,8 +1,8 @@
-// The comment with the release checkbox on a model's pull request. Only this
+// The comment with the release checkbox on a pull request. Only this
 // script from main runs, never anything from the pull request.
 //   offer             add or refresh the comment after a push
 //   start             someone changed the comment. Start a release if the box is on
-//   report STATE      say how far a release is: building, waiting, live or failed
+//   report STATE      say how far a release is: queued, building, live or failed
 import {spawnSync} from 'node:child_process'
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
@@ -12,15 +12,15 @@ const empty='- [ ] **Release to tiltshiftmaps.com**'
 const model=/^(cities\/[a-z0-9-]+\/landmarks\/[a-z0-9-]+\/|examples\/[a-z0-9-]+\/(README\.md$|cities\/))/
 export const bot='github-actions[bot]'
 
-/** Only a pull request with nothing but models can go live this way. */
+/** Select the model compiler when the whole pull request is a model change. */
 export const releasable=files=>files.some(f=>f.includes('/landmarks/'))&&files.every(f=>model.test(f))
 
 export function comment(head,state='offer',run=''){
-  const at='`'+head.slice(0,7)+'`',box=`${empty}\n\nRead the recipe first, since it runs as code. Ticking the box builds ${at}. You approve the result before anything goes live.`
+  const at='`'+head.slice(0,7)+'`',box=`${empty}\n\nReview the changes first. Checking this box approves ${at} for testing, merge and production deployment. Requires write access.`
   const text={
     offer:box,
+    queued:`**Queued ${at}** · [releases](${run})`,
     building:`**Building ${at}** · [progress](${run})\n\nThis takes a few minutes. Nothing is live yet.`,
-    waiting:`**Ready to go live** · [review and approve](${run})\n\nChoose **Review deployments** there. That merges this pull request and updates tiltshiftmaps.com.`,
     live:`**Live on [tiltshiftmaps.com](https://tiltshiftmaps.com/map)** · [details](${run})`,
     failed:`The last release stopped · [see why](${run})\n\n${box}`,
     stuck:`**Merged, but the site was not updated** · [see why](${run})\n\nChoose **Re-run failed jobs** there to try again.`
@@ -60,10 +60,9 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
     for(const {number,head,state:open,base,draft} of pulls){
       if(open!=='open'||base.ref!=='main'||draft)continue
       const old=mine(number)
-      if(releasable(api(`${root}/pulls/${number}/files?per_page=100`).flatMap(f=>[f.filename,f.previous_filename??[]].flat()))){
-        // An offer for this commit may already be under way.
-        if(mark.exec(old?.body??'')?.[1]!==head.sha)write(old,number,comment(head.sha))
-      }else if(old)api(`${root}/issues/comments/${old.id}`,'DELETE')
+      const previous=mark.exec(old?.body??'')?.[1]
+      if(previous!==head.sha||old.body.includes('You approve the result before'))
+        write(old,number,comment(head.sha))
     }
     return
   }
@@ -72,11 +71,11 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
     if(!head)return
     const {number}=event.issue,{login}=event.sender,put=body=>write(event.comment,number,body)
     const {permission}=api(`${root}/collaborators/${login}/permission`)
-    if(!['admin','write'].includes(permission))return put(comment(head))
+    if(!['admin','maintain','write'].includes(permission))return put(comment(head))
     const now=api(`${root}/pulls/${number}`)
-    if(now.state!=='open')return
+    if(now.state!=='open'||now.draft||now.base.ref!=='main')return
     if(now.head.sha!==head)return put(comment(now.head.sha))
-    put(comment(head,'building',`https://github.com/${repo}/actions/workflows/release.yml`))
+    put(comment(head,'queued',`https://github.com/${repo}/actions/workflows/release.yml`))
     try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs:{pull_request:String(number),head}})}
     catch(error){put(comment(head,'failed',run));throw error}
     return

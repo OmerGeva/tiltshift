@@ -22,7 +22,7 @@ function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='op
   return {api,log}
 }
 
-test('only pull requests with nothing but models get the checkbox',async()=>{
+test('all ready pull requests get the checkbox and only model changes use the compiler',async()=>{
   assert.ok(releasable(['cities/boston/landmarks/hall/model.py','cities/boston/landmarks/hall/source.json']))
   assert.ok(releasable(['examples/tower/README.md','examples/tower/cities/town/city.json','examples/tower/cities/town/landmarks/tower/model.py']))
   assert.ok(!releasable(['cities/boston/landmarks/hall/model.py','scripts/site.mjs']))
@@ -31,12 +31,15 @@ test('only pull requests with nothing but models get the checkbox',async()=>{
   assert.ok(!releasable(['cities/boston/city.json']))
   const good=site();await main(['offer'],{repo,pull:'7',api:good.api})
   assert.deepEqual(good.log,[['POST','issues/7/comments',{body:comment(head)}]])
-  for(const other of [{files:['src/map.ts']},{draft:true},{state:'closed'},{body:comment(head,'building',run)}]){
+  const code=site({files:['src/map.ts']})
+  await main(['offer'],{repo,pull:'7',api:code.api})
+  assert.deepEqual(code.log,good.log)
+  for(const other of [{draft:true},{state:'closed'},{body:comment(head,'building',run)}]){
     const {api,log}=site(other);await main(['offer'],{repo,pull:'7',api});assert.deepEqual(log,[])
   }
   const mixed=site({files:['cities/boston/landmarks/hall/model.py','src/map.ts'],body:comment(head)})
   await main(['offer'],{repo,pull:'all',api:mixed.api})
-  assert.equal(mixed.log[0][0],'DELETE','the box goes away once the pull request holds something else')
+  assert.deepEqual(mixed.log,[])
 })
 
 test('a push clears the box and names the new commit',async()=>{
@@ -48,7 +51,7 @@ test('a push clears the box and names the new commit',async()=>{
 test('ticking the box starts one release of the commit it names',async()=>{
   const {api,log}=site()
   await main(['start'],{repo,event:edit(tick(comment(head)).replaceAll('\n','\r\n')),run,api})
-  assert.match(log[0][2].body,/Building `aaaaaaa`/)
+  assert.match(log[0][2].body,/Queued `aaaaaaa`/)
   assert.deepEqual(log[1],['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head}}])
   assert.equal(log.length,2)
 })
@@ -67,7 +70,7 @@ test('anything other than a person ticking the bot\'s own box does nothing',()=>
 })
 
 test('no release without write access, after a new push or on a closed pull request',async()=>{
-  for(const [setup,want] of [[{permission:'read'},comment(head)],[{at:newer},comment(newer)],[{state:'closed'}]]){
+  for(const [setup,want] of [[{permission:'read'},comment(head)],[{permission:'triage'},comment(head)],[{draft:true}],[{at:newer},comment(newer)],[{state:'closed'}]]){
     const {api,log}=site(setup)
     await main(['start'],{repo,event:edit(tick(comment(head))),run,api})
     assert.deepEqual(log.map(l=>l[2].body),want?[want]:[])
@@ -80,10 +83,29 @@ test('the comment follows the release and offers another try',async()=>{
     await main(['report',state],{repo,pull:'7',event:{inputs},run,api})
     return log[0]?.[2].body
   }
-  assert.match(await report('waiting'),/Review deployments/)
+  assert.match(await report('building'),/Building/)
   assert.match(await report('live',{merged:true}),/Live on/)
   assert.match(await report('failed'),/- \[ \] \*\*Release/)
   assert.match(await report('failed',{merged:true}),/Re-run failed jobs/)
-  assert.equal(await report('waiting',{},{head:newer}),undefined,'a newer push has its own comment')
+  assert.equal(await report('building',{},{head:newer}),undefined,'a newer push has its own comment')
   assert.equal(await report('live',{body:undefined}),undefined,'started by hand, without a comment')
+})
+
+test('write, maintain and admin access can each queue the reviewed commit',async()=>{
+  for(const permission of ['write','maintain','admin']){
+    const {api,log}=site({permission,files:['src/map.ts']})
+    await main(['start'],{repo,event:edit(tick(comment(head))),run,api})
+    assert.equal(log[1][2].inputs.head,head)
+  }
+})
+
+test('the queue pins the PR head, rejects closed or retargeted PRs and routes by file type',async()=>{
+  const {route,checkPull}=await import('../scripts/release-queue.mjs')
+  const pr={state:'open',head:{sha:head},base:{ref:'main'}}
+  checkPull(pr,head)
+  for(const change of [{state:'closed'},{draft:true},{base:{ref:'other'}},{head:{sha:newer}}])
+    assert.throws(()=>checkPull({...pr,...change},head))
+  assert.equal(route(['scripts/site.mjs']),'code')
+  assert.equal(route(['cities/boston/landmarks/hall/model.py']),'model')
+  assert.throws(()=>route(['cities/boston/landmarks/hall/model.py','scripts/site.mjs']))
 })
