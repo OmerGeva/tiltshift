@@ -18,6 +18,7 @@ import {directory,listedLot,sitemap} from '../hosting/search.js'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {lotRevisions} from './share-previews.mjs'
 import {homes} from './homes.mjs'
+import {compactCoverage} from '../site/ui/coverage.js'
 import {pack} from './delivery.mjs'
 import {modelInput,placed,readPinned,release,served} from './tiles.mjs'
 
@@ -128,7 +129,7 @@ export async function shareIndex(out,files){
   // Pages for buildings state the MIT license, so nothing else gets one.
   const recorded=base=>sources.get(base)?.license==='MIT'&&assets.has('home/license/records/'+base+'.json')
   return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
-    id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
+    id,name,origin,scale,bounds,coverage:compactCoverage(coverage),...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
       const lot=revisions.get(base)

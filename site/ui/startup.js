@@ -1,5 +1,7 @@
 // Fetch while the map modules load. Some browsers download a fetch
 // preload again, even for an identical same-origin request.
+import {coveredCell} from './coverage.js'
+
 let files,ready
 // The deployed site has copies of the opening files at its own address. They
 // share the connection of the page instead of waiting for the tile host's.
@@ -100,8 +102,8 @@ export function regionAt(cities,view){
 function covers({origin,scale,bounds:[w,s,e,n],coverage},[lng,lat,zoom]){
   const x=(lng-origin[0])*scale[0],y=(lat-origin[1])*scale[1]
   if(!(zoom>11&&x>=w&&x<e&&y>=s&&y<n))return false
-  const {width,height,values}=coverage
-  return atob(values).charCodeAt(Math.floor((y-s)/(n-s)*height)*width+Math.floor((x-w)/(e-w)*width))>95
+  const {width,height}=coverage
+  return coveredCell(coverage,Math.floor((y-s)/(n-s)*height)*width+Math.floor((x-w)/(e-w)*width))
 }
 
 export async function initialCatalog(loadCatalog){
