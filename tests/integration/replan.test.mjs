@@ -52,6 +52,64 @@ console.log(JSON.stringify(process.argv[3].endsWith('/main')?{object:{sha:TIP}}:
   assert.equal(git('rev-parse','main'),conflict)
 })
 
+test('workflow preparation requires the merged bytes at the same path on an upstream branch',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'workflow-merge-'))
+  t.after(()=>rm(dir,{recursive:true,force:true}))
+  const git=(...args)=>execFileSync('git',args,{cwd:dir,encoding:'utf8'}).trim()
+  git('init','-q','-b','main')
+  git('config','user.name','Test')
+  git('config','user.email','test@example.org')
+  git('config','commit.gpgsign','false')
+  git('remote','add','origin',dir)
+  const path='.github/workflows/release.yml'
+  await mkdir(join(dir,'.github/workflows'),{recursive:true})
+  const write=async(name,timeout)=>{
+    await writeFile(join(dir,path),'name: '+name+'\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    timeout-minutes: '+timeout+'\n')
+    git('add',path)
+    git('commit','-qm',name)
+    return git('rev-parse','HEAD')
+  }
+  await write('Release',5)
+  git('switch','-qc','proposal')
+  const head=await write('Publish',5)
+  git('update-ref','refs/pull/234/head',head)
+  git('update-ref','refs/remotes/origin/proposal',head)
+  git('switch','-q','main')
+  const tip=await write('Release',10)
+  git('update-ref','refs/remotes/origin/main',tip)
+  const tree=git('merge-tree','--write-tree',tip,head)
+  const combined=git('commit-tree',tree,'-p',tip,'-p',head,'-m','sync')
+  git('update-ref','refs/pull/234/merge',combined)
+  await writeFile(join(dir,'gh'),`#!/usr/bin/env node
+const {TIP,HEAD}=process.env
+console.log(JSON.stringify(process.argv[3].endsWith('/main')?{object:{sha:TIP}}:
+  {head:{sha:HEAD},base:{ref:'main'},state:'open'}))`,{mode:0o755})
+  const output=join(dir,'output')
+  const plan=revision=>execFileSync(process.execPath,[resolve('scripts/release-queue.mjs'),'plan'],{
+    cwd:dir,stdio:'pipe',env:{...process.env,PATH:dir+delimiter+process.env.PATH,BASE:'',PULL:'234',
+      HEAD:revision,TIP:tip,GITHUB_OUTPUT:output}})
+  // A successful synthetic merge is insufficient. A copy under a different
+  // name on an upstream branch also cannot authorize this path.
+  git('switch','-qc','renamed',combined)
+  git('mv',path,'.github/workflows/other.yml')
+  git('commit','-qm','rename')
+  git('update-ref','refs/remotes/origin/renamed','HEAD')
+  git('switch','-q','main')
+  assert.throws(()=>plan(head),/Merge main into the PR branch/)
+  await assert.rejects(readFile(output),{code:'ENOENT'})
+  git('update-ref','refs/remotes/origin/reviewed',combined)
+  plan(head)
+  const expected='kind=code\ntree='+tree+'\nbase='+tip+'\nsite=true\n'
+  assert.equal(await readFile(output,'utf8'),expected)
+  git('update-ref','-d','refs/remotes/origin/reviewed')
+  git('update-ref','refs/pull/234/head',combined)
+  assert.throws(()=>plan(combined),/Merge main into the PR branch/)
+  git('update-ref','refs/remotes/origin/proposal',combined)
+  plan(combined)
+  assert.equal(await readFile(output,'utf8'),expected+expected)
+  assert.equal(git('rev-parse','HEAD'),tip)
+})
+
 test('wait only for the exact live revision and fail closed on persistent lag',async()=>{
   const delays=[],wait=async ms=>delays.push(ms)
   const read=async()=>({revision:delays.length===2?'new':'old',id:'parent'})

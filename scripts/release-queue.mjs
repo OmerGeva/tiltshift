@@ -41,6 +41,26 @@ function current(){
   return tip
 }
 
+// The release token cannot introduce a new workflow. GitHub accepts an
+// existing path and blob on an upstream branch, but even a clean merge can
+// produce a workflow that exists on neither parent. Catch it before build.
+function checkWorkflows(tip,tree){
+  const workflows=rev=>git('ls-tree','-rz','--format=%(objectname)%x09%(path)',rev,'--','.github/workflows/')
+    .split('\0').filter(entry=>/\.ya?ml$/i.test(entry))
+  const needed=new Set(workflows(tree))
+  const include=rev=>{for(const entry of workflows(rev))needed.delete(entry)}
+  include(tip)
+  if(!needed.size)return
+  // The planning job fetches all branches. A pull ref alone does not count.
+  const refs=new Set(git('for-each-ref','--format=%(objectname)','refs/remotes/origin/').split('\n').filter(Boolean))
+  if(refs.delete(head))include(head)
+  for(const ref of refs){
+    if(!needed.size)return
+    include(ref)
+  }
+  if(needed.size)throw Error('GitHub requires the merged workflow on a branch in this repository. Merge main into the PR branch, push the combined workflow here and review the new commit.')
+}
+
 function candidate(){
   const tip=current()
   // The sparse planning checkout can predate a concurrent publication.
@@ -58,6 +78,7 @@ function candidate(){
   const kind=route(files)
   const tree=git('merge-tree','--write-tree',tip,head)
   if(!/^[a-f0-9]{40}$/.test(tree))throw Error('Unexpected merge tree')
+  if(files.some(path=>path.startsWith('.github/workflows/')))checkWorkflows(tip,tree)
   return {kind,tree,base:tip,...(kind==='code'&&canStageSite(files)?{site:'true'}:{})}
 }
 
