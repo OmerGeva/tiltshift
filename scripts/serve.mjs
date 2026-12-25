@@ -1,9 +1,11 @@
 import http from 'node:http';
 import {pathToFileURL} from 'node:url';
 import {createReadStream} from 'node:fs';
-import {readFile,stat} from 'node:fs/promises';
-import {extname,resolve,sep} from 'node:path';
+import {mkdir,readFile,rename,stat,writeFile} from 'node:fs/promises';
+import {dirname,extname,resolve,sep} from 'node:path';
 import {createGzip} from 'node:zlib';
+import {readPinned,release} from './tiles.mjs';
+import {tiled} from './pack.mjs';
 import {brotli,encodings} from './delivery.mjs';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.geojson':'application/geo+json','.css':'text/css','.json':'application/json',
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4',
@@ -18,7 +20,19 @@ async function suggest(req,res){
   const answer=await search(new Request(new URL(req.url,'http://localhost'),{method:req.method,headers:{'sec-fetch-site':req.headers['sec-fetch-site']??''}}),process.env,undefined,cities);
   res.writeHead(answer.status,Object.fromEntries(answer.headers)).end(Buffer.from(await answer.arrayBuffer()));
 }
-export function server({tiles=resolve('tiles'),overlay,site='dist'}={}) { return http.createServer(async (req,res)=>{
+export function server({tiles=resolve('tiles'),overlay,site=process.env.TILTSHIFT_REVIEW_SITE||'dist'}={}) {
+  const review=site===process.env.TILTSHIFT_REVIEW_SITE;
+  const pending=new Map();
+  let pinned;
+  async function fetchBlock(name,file){
+    pinned??=release();
+    const bytes=await readPinned(await pinned,name);
+    await mkdir(dirname(file),{recursive:true});
+    const part=file+'.'+process.pid+'.part';
+    await writeFile(part,bytes);
+    await rename(part,file);
+  }
+  return http.createServer(async (req,res)=>{
   try {
     const url=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     if(url==='/search'){await suggest(req,res);return;}
@@ -31,6 +45,20 @@ export function server({tiles=resolve('tiles'),overlay,site='dist'}={}) { return
       const candidate=resolve(overlay,'.'+url.slice(6));
       if(candidate.startsWith(resolve(overlay)+sep) && (await stat(candidate).catch(()=>null))?.isFile())file=candidate;
     }
+    // A render needs only the survey blocks the camera actually selects.
+    const name=url.slice('/tiles/'.length);
+    if(review&&layer&&base===resolve('tiles')&&tiled(name)&&!await stat(file).catch(()=>null)){
+      if(!pending.has(name))pending.set(name,fetchBlock(name,file).finally(()=>pending.delete(name)));
+      await pending.get(name);
+    }
+    // Generated SDK modules come from the review build. Serve the gallery
+    // and its current records directly so each new model needs no site rebuild.
+    if(review&&!loose&&!await stat(file).catch(()=>null)){
+      const source=resolve('site','.'+url);
+      if(!source.startsWith(resolve('site')+sep))throw Error();
+      file=source;
+    }
+    if(review&&url==='/')file=resolve('site/home/index.html');
     // Pages work without their extension, as on the public site.
     if(!layer&&!extname(file)&&!await stat(file).catch(()=>null))file+='.html';
     if((await stat(file)).isDirectory())file+='/index.html';
