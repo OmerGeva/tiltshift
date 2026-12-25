@@ -9,6 +9,12 @@ import runpy
 import struct
 
 import numpy as np
+try:
+    from zopfli.gzip import compress as zopfli
+except ModuleNotFoundError:
+    # Survey and older model environments can still write ordinary gzip.
+    zopfli = None
+
 from art import Model, rectangle, color_of
 from surfaces import single_skin
 from common import City, city_arg
@@ -92,6 +98,19 @@ def encode(model, rotation):
             lights.extend(struct.pack("<HI",round(r*1000),color_of(tint)))
     data = header + steps + np.array(swatches,dtype="<u4").tobytes() + deltas + lights
     return gzip.compress(data, compresslevel=9, mtime=0), radius, height
+
+
+def stored(blob):
+    """Spend extra time only on files that will be distributed."""
+    if zopfli is None:
+        return blob
+    raw = gzip.decompress(blob)
+    small = zopfli(raw, numiterations=5)
+    if len(small) >= len(blob):
+        return blob
+    if gzip.decompress(small) != raw:
+        raise ValueError("Compressed model failed its round trip")
+    return small
 
 
 def horizontal_frame(m, city, meta):
@@ -209,6 +228,9 @@ def one(city, path):
         raise ValueError(f"{id} exceeds the 450 KB model limit")
     out = city.out/"landmarks"
     out.mkdir(exist_ok=True)
+    # Keep detail selection and acceptance independent of the compressor.
+    use_preview = len(preview) < len(blob)*.83
+    blob = stored(blob)
     (out/f"{id}.bkm").write_bytes(blob)
     dx,dy,z,zoom,pitch,bearing = meta["view"]
     entry = dict(id=id, name=meta["name"], group=meta.get("group","building"),
@@ -244,7 +266,8 @@ def one(city, path):
         entry["reflect"]=[[world(*a),world(*b)] for a,b in meta["reflect"]]
         if meta.get("reflectRange"):
             entry["reflectRange"]=meta["reflectRange"]
-    if len(preview)<len(blob)*.83:
+    if use_preview:
+        preview = stored(preview)
         (out/f"{id}-small.bkm").write_bytes(preview)
         entry["overview"]=f"landmarks/{id}-small.bkm"
         entry["detail"]=meta.get("detail",65)
