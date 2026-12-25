@@ -12,7 +12,7 @@ PLACE = dict(name="Space Needle", at=[-122.34928374, 47.62050386], angle=0,
 
 CREAM = "f3e6c8"
 WHITE = "f4ecd9"
-ROOF = metal("e9e7df")
+ROOF = "e9e7df"
 BRONZE = metal("77705a")
 STEEL = metal("3c3a38")
 BRACE = metal("69635b")
