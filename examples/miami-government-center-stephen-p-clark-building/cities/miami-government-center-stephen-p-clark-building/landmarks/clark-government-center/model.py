@@ -23,7 +23,8 @@ def around(k):
 
 PLACE = dict(name="Stephen P. Clark Government Center", at=[-80.19668513, 25.77558899],
              group="attraction", angle=2.05, view=[0, 0, 73, 17.85, 58, -32],
-             detail=95, replace=[HULL])
+             detail=95, replace=[HULL],
+             lot=dict(ground=around(1.1), surface="plaza"))
 
 STONE = "dfd4c0"
 JOINT = "cec3b0"
