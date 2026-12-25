@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/hotel-fusion",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hotel Fusion, 140 Ellis Street, on the northeast corner of Ellis and Cyril Magnin Streets. One survey building on assessor lot 0326023, also numbered 124 Ellis and 138 Cyril Magnin. The hotel dates from 1908. A one-storey wedge fills the angle along Cyril Magnin. Measured: outline and orientation from the DataSF footprint. From the 2023 USGS laser survey, rounded to about 0.1 m: main roof 17.9 m, side parapets 19.0 m, wavy front parapet 19.7 to 19.9 m with its six-bay rhythm, highest rooftop box 20.2 m, wedge roof 5.0 m and parapet 5.8 m, wedge canopy, entrance canopies, blade sign size, two light wells, fire walls and larger rooftop masses. Heights are relative to 15.8 m NAVD88, the map ground at the origin. Laser returns sat about 0.6 m west and 0.4 m south of the footprint and were shifted to it. Estimated: storey heights, all window sizes and positions, front window count per bay, side and court windows, storefront divisions, trim, colors, small vents and occupied rooms. No clear current street photo of the upper Ellis front was found, so its window pattern follows the measured parapet rhythm and the general character of a photo from about 1911. The deep bracketed cornice and fire escapes in that photo do not appear in the 2023 laser returns and are left out. Trim is original and generic. Signs are blank. The overhead photo was compared by eye and was not traced or measured. Compared straight down with the 2025 photo, the roof outline, wells, cross walls, equipment groups, wedge and canopy agree in layout. Close view 4,291 triangles and 6,063 compressed bytes, distant view 1,161 triangles and 3,219 bytes.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA NGS 2025 four-band imagery of San Francisco, 0.25 m. Observed the pale main roof, two dark light wells, central equipment between two cross walls, tan west wall with five spaced window stacks, beige wedge roof, red canopy with a rounded entrance, pale front canopies and corner blade sign. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead check, USDA NAIP served by USGS, 0.6 m. Same roof layout and wedge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfmemory.org/Display/sfm011-00120",
+      "use": "Ellis Street about 1911, with the building as Hotel Tallac. Four upper storeys, light front, belt course below the top storey, plain west wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanning.s3.amazonaws.com/default/files/meetingarchive/planning_dept/sf-planning.org/modules/17610-documentid=4243.pdf",
+      "use": "Planning Commission motion 17610. Northeast corner site, five storeys over basement, ground-floor commercial space, near full lot coverage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.kayak.com.au/San-Francisco-Hotels-Hotel-Fusion-a-C-Two-Hotel.61192.ksp",
+      "use": "Hotel photos. Pale stone entrance piers, dark storefront frames and tall lobby glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0326 lot 023. Lobby canopy and storefront work completed, five storeys, no demolition found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025. 140 Ellis Street, hotel, built 1908, five storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0326023 at 138 Cyril Magnin Street. Address check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002324, mblr SF0326023. Filtered row 2323. Pack san-francisco/3/1_2/78",
+      "use": "Outline, orientation, placement and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 62 Web Mercator metres each side of -122.4085361, 37.7857282",
+      "use": "Roof decks, parapets, light wells, wedge canopy, entrance canopies, blade sign, rooftop masses and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, as packed in the San Francisco terrain grid",
+      "use": "Map ground level at the origin and along both sidewalks.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
