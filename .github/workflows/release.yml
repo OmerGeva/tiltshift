@@ -298,7 +298,17 @@ jobs:
             /scripts/
             /hosting/wrangler.jsonc
             /package.json
-      - *node
+      # The promotion scripts use only built-ins. Reuse the hosted runner's
+      # Node when it satisfies the project's minimum, with the usual fallback.
+      - id: runtime
+        if: needs.plan.outputs.kind != 'code'
+        run: |
+          if node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || major === 22 && minor >= 16 ? 0 : 1)'; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.runtime.outputs.ready != 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
       - if: needs.plan.outputs.kind == 'code'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:

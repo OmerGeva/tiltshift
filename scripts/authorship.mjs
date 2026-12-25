@@ -135,9 +135,13 @@ export async function recordLive({release,bearer,lots},out='.cache/site'){
   const activated=Date.now()
   const code=await readFile(out+'/instant/chunk.js','utf8')
   const text=async path=>download(origin+path).then(r=>r.text()).catch(()=>'')
-  for(let attempt=0;attempt<30;attempt++){
-    if(await liveRelease([],{id:release.tiles,code,text,lots})&&
-       (await text('/authorship-deployment.txt'))===release.id){
+  // While the edge is still serving the previous deployment, poll only the
+  // small marker. Check the entire public map before touching the ledger.
+  const early=[250,500,750,1000,1500]
+  for(let attempt=0;attempt<33;attempt++){
+    if((await text('/authorship-deployment.txt'))===release.id&&
+       await liveRelease([],{id:release.tiles,code,text,lots})){
+      console.log('Public map and release marker matched after '+(Date.now()-activated)+' ms')
       const result=await fetch(origin+'/api/authorship/commit',{method:'POST',
         headers:{Authorization:bearer},redirect:'error',signal:AbortSignal.timeout(30000)}).catch(()=>null)
       if(result?.ok&&(await result.json()).id===release.id){
@@ -151,7 +155,7 @@ export async function recordLive({release,bearer,lots},out='.cache/site'){
       }
       if(result?.status===409)throw Error('Ledger changed during deploy. Rebuild from current main.')
     }
-    await new Promise(done=>setTimeout(done,2000))
+    await new Promise(done=>setTimeout(done,early[attempt]??2000))
   }
   throw Error('Production could not be verified and recorded. Check the live site and retry.')
 }

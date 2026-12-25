@@ -80,6 +80,7 @@ require('fs').writeFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH,JSON.stringify
   const mock=join(dir,'mock.mjs')
   await file(mock,`import {appendFileSync} from 'node:fs'
 const e=process.env
+let markers=0
 globalThis.fetch=async(url,options)=>{
   const path=new URL(url).pathname
   if(path==='/api/authorship/head')return Response.json({id:e.PARENT,revision:e.BASE})
@@ -88,9 +89,15 @@ globalThis.fetch=async(url,options)=>{
     appendFileSync(e.EVENTS,'activate\\n')
     return Response.json({success:true,result:{id:'live'}})
   }
-  if(path==='/map')return new Response('map-v1')
+  if(path==='/map'){
+    appendFileSync(e.EVENTS,'map\\n')
+    return new Response('map-v1')
+  }
   if(path==='/instant/chunk.js')return new Response('bundle')
-  if(path==='/authorship-deployment.txt')return new Response(e.ID)
+  if(path==='/authorship-deployment.txt'){
+    appendFileSync(e.EVENTS,'marker\\n')
+    return new Response(++markers===1?'old':e.ID)
+  }
   if(path==='/api/authorship/commit'){
     appendFileSync(e.EVENTS,'ledger\\n')
     return Response.json({id:e.ID})
@@ -117,6 +124,7 @@ globalThis.fetch=async(url,options)=>{
   assert.equal(git('-C',remote,'rev-parse','main'),base)
   promote()
   assert.equal(git('-C',remote,'rev-parse','main'),plan.commit)
+  assert.equal(git('-C',remote,'for-each-ref','--format=%(refname)','refs/heads/release-candidates/'),'')
   assert.equal(git('-C',publish,'rev-parse','HEAD'),base)
-  assert.equal(await readFile(events,'utf8'),'requeue\nrequeue\ncheck\nactivate\nledger\n')
+  assert.equal(await readFile(events,'utf8'),'requeue\nrequeue\ncheck\nactivate\nmarker\nmarker\nmap\nledger\nmap\n')
 })
