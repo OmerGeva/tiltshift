@@ -10,7 +10,9 @@ PLACE = dict(name="Figueroa at Wilshire", at=[-118.2592789, 34.0507901], angle=7
              group="tower", detail=64, view=[0, 0, 107, 17.3, 58, -30],
              anchor=[0, 0, 219],
              replace=[[[38.4, -3.6], [38.4, 3.6], [18, 24], [-18, 24], [-23.8, 17.7],
-                       [-41.4, .1], [-41.4, -.6], [-3.6, -38.4], [3.6, -38.4]]])
+                       [-41.4, .1], [-41.4, -.6], [-3.6, -38.4], [3.6, -38.4]]],
+             lot=dict(ground=[[39.6, -4.1], [39.6, 4.1], [18.6, 25], [-18.6, 25],
+                              [-41.9, .8], [-41.9, -1.2], [-4.1, -39.6], [4.1, -39.6]], surface="plaza"))
 
 GRANITE = ashlar("dabfab")
 PIER = "c4a18d"
@@ -304,8 +306,7 @@ def court(m):
 
 def build(m):
     # A thin paved apron. The public pavement and the corner artwork stay out.
-    m.prism([tuple(p) for p in [[39.6, -4.1], [39.6, 4.1], [18.6, 25], [-18.6, 25],
-                              [-41.9, .8], [-41.9, -1.2], [-4.1, -39.6], [4.1, -39.6]]], .02, .08, pavers("b9aca1"))
+    m.prism([tuple(p) for p in PLACE["lot"]["ground"]], .02, .08, pavers("b9aca1"))
     body(m)
     offices(m)
     ribs(m)
