@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-art-museum-downtown/seattle-art-museum-downtown",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Seattle Art Museum, 1300 First Avenue, open in the 1991 Venturi building and the 2007 Allied Works addition. Measured from USGS 3DEP WA_KingCo_1_2021, NAVD88 metres: street grid turned 31 degrees; addition walls, 35 m deep and 67.5 m along First Avenue; its parapet at 96.7, a step at 79.9 and the Union Street canopy at 34.5; the 1991 wall line and curved corner, ledge at 47.9, main roof at 51.2 and plant roofs from 52.7 to 57.5. Street grade runs from 22.6 at University Street to 27.6 at Union Street and about 28 to 31 on Second Avenue. The live map is flat, so one datum of 25.0, the middle of the First Avenue frontage, is used. Roofs keep their surveyed relative levels, and doors and arcades are redrawn at a single level. Estimated by eye from photographs: floor and window rhythm, steel blades, the First Avenue reveal and small window, clerestory bays, arches and their heights, arcade bays, stone grooves, canopy thickness, colours, planting layout and lit rooms. The adjoining 42-storey office tower is a separate building and is not modelled. The live map stores the whole block at street level as one shape, so replacing the museum also removes the tower's podium. A plain podium base at the surveyed 60 and 43.4 levels fills that space and keeps the map's tower on the ground. Its window grid is invented. The lot check reports a service road because the garage lane from Union Street meets the building there. All lettering, the incised name, banners, tile artwork and the 1992 Hammering Man sculpture are omitted. The lintel is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 44 nodes to depth 12 within 110 m of the site, 527,470 returns",
+      "use": "Position, orientation, wall lines, roof levels and street grades",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP, captured 2023-10-07. Checked the planted terrace in several beds with pale walks and a white parapet, the step at Union Street, the tower tight against the east side, the rounded southwest corner and the pale roof with clustered plant rooms. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/6701",
+      "terms": "reference-only",
+      "use": "Address, 2007 opening, architects and the separate 42-storey tower"
+    },
+    {
+      "kind": "reference",
+      "url": "https://archiweb.cz/en/n/foreign/rozsireni-sam-v-seattle-od-allied-works",
+      "terms": "reference-only",
+      "use": "Sixteen-storey addition, shading fins, top four office floors, attached to the older hall"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:West_Facade_8719.jpg",
+      "terms": "reference-only",
+      "use": "Union Street corner, window rows, glass slot, steel blades and reveal"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Ave_8596.jpg",
+      "terms": "reference-only",
+      "use": "Canopy, corner bay and proportions along First Avenue"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SeattleArtMuseum07expand.jpg",
+      "terms": "reference-only",
+      "use": "Reveal, small horizontal window and entrance glazing"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(July_2023)_-_201.jpg",
+      "terms": "reference-only",
+      "use": "Rhythm of window rows and staggered upper strips"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SArt_Museum_8609.jpg",
+      "terms": "reference-only",
+      "use": "1991 corner, clerestory, arches, corner glazing and stone grooves"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Art_Museum_04.jpg",
+      "terms": "reference-only",
+      "use": "University Street wall, clerestory frames and roof plant"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Art_Museum_8624.jpg",
+      "terms": "reference-only",
+      "use": "Granite arch, piers and banded capitals"
+    }
+  ]
+}
