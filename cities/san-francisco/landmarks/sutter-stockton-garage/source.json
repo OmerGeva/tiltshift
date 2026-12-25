@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "san-francisco/sutter-stockton-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Sutter-Stockton Garage, 330-390 Sutter Street and 444 Stockton Street, with its Bush Street wing on lot 0286017. City parking garage built in 1960 and later enlarged. Original stylized model of the whole structure, which the city footprint file splits into three rows. Measured from DataSF and USGS laser returns (NAVD88): outline and 9 degree turn, the 46.45 m lower roof, the 58.0 m upper deck with its 59.05 m parapet, the ramped Bush Street roof at 55 to 57 m, the 2.9 m deck spacing, deck-edge and parapet heights, most column lines, the eight stepped Sutter canopies, elevator tower at 66.4 m, stair towers, slatted screens at 60.9 m, the two round ramps, the exit lane width and south end, and the corner sign box. Local zero is 26.55 m, the map ground at the pin. Estimated: Bush Street column lines on the northwest wing, storefront divisions, entries and doors, blank wall bays, brace size, rail spacing, lamp design, stall lines, parked cars, colors and all night lighting. The map smooths the Stockton underpass, so the exit lane is held level at 34.9 m to meet the map's Bush Street, about 2 m lower than surveyed at its north end. No street photo of the Bush Street or east Sutter fronts was available, so those come from laser returns. All sign lettering is omitted and the sign box is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000319 (pack san-francisco/3/1_3/123, filtered row 318), 201006.0001481 and 201006.0084002, mblr SF0286024 and SF0286017",
+      "use": "Site, orientation, combined outline and replacement mask of the three rows that make up the garage.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 75 m half-width window about -122.4064071, 37.7899351",
+      "use": "Roof decks, ramps, parapets, deck edges, wall planes, columns, braces, shop canopies, stair towers, trellises, exit ramp, sign box and street grades.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, captured 5-8 February 2025, CC0. Opened the site window. Observed tan decks on several levels, two dark slatted screens, a tall central elevator tower with sloping roofs, a stair tower on Stockton, two concentric curved ramps with a planted centre at the southeast, planted roof corners, painted arrows and the exit lane beside the Stockton front. Confirms the building stood in 2025. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead photo, USGS NAIP Plus, capture date not stated in the export. Cross-check of stall rows, ramps, slatted screens and neighboring roofs. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Stockton_Street_at_Sutter_Street,_San_Francisco_(February_2022).jpg",
+      "use": "February 2022 view of the Stockton front. Beige concrete grid, recessed gray aggregate panels, black guard rails, granite-clad street piers, curved exit lane and corner box sign. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutter_Stockton_Garage_01.JPG",
+      "use": "2012 view from Sutter and Stockton. Six cantilevered decks, three set-back upper levels, stair tower with sloping metal roofs and white shopfront with canopy. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutter_Stockton_Garage_Exit_Lane.JPG",
+      "use": "2012 view of the exit lane from Bush Street. Bare concrete grid, blank aggregate bay, lane walls with a black rail and round lamps. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sfmta.com/garages-lots/sutter-stockton-garage",
+      "use": "Current name, address 444 Stockton Street, 24-hour operation and 1,865 spaces."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0286024, 340-390 Sutter Street, public zoning."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025. Lot 0286024, 330-390 Sutter, garage, built 1960. Lot 0286017, 585 Bush, garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for 444 Stockton filed on both lots, a 1984 permit for a four-story addition, canopy waterproofing completed after a February 2026 filing and an October 2025 reroof. Confirms one operating garage across the two lots."
+    }
+  ]
+}

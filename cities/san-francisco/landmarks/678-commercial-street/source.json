@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/678-commercial-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "678-692 Commercial Street and 679-681 Clay Street, San Francisco, parcel 0227033. A four-storey brick rooming house of 1909, long registered as the Good World Hotel at 688 Commercial. Measured from DataSF and USGS records: the outline with its Clay Street wing, orientation, roof deck 14.15 m, parapet 15.05 m and highest rooftop return about 17.9 m above the map terrain at the centre, the 0.65 m cornice overhang on Commercial Street, two fire balcony levels at 7.5 and 11.1 m near the west end, and the position and height of the long roof monitor, stair head, light shaft, small boxes, Clay wing bulkheads and a thin frame by the south-west corner. Rooftop positions were moved about 0.4 m north and 0.2 m east to agree with the city footprint. Estimated by eye: the Commercial Street brickwork, segmental arches, deep buff reveals, paired and single window rhythm, dark shop fascia, swan-neck lamps and east downpipe come from the edge of one 1983 street photo that shows only the east part of the front. The building there was identified from the surveyed height step to its lower east neighbour, not from a sign. Its present colour, the west half of the front, the shopfront divisions, awnings, and the lowest balcony are inferred. No usable photo of the Clay Street front was found, so its two windows per floor and shopfront are a plain interpretation. Windows on the party walls are illustrative. The purpose of the frame, bulkheads and regular low roof strips is not known. Night occupancy is illustrative. No signs or lettering. Overhead check: NOAA imagery of February 2025 and the USGS NAIP service both show this site clearly.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0008563, parcel SF0227033. Filtered row 8562 (zero-based, sf16_bldgid order). Pack san-francisco/3/1_3/306",
+      "use": "Outline, orientation, position and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, returns within 45 m of -122.4043895, 37.7942237",
+      "use": "Heights and positions of street, roof, parapets, cornice overhang, fire balconies and rooftop structures",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, compiled terrain at the site and both street fronts",
+      "use": "Local ground datum and street slope",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey, captured 5 to 8 February 2025. Observed a pale flat roof, the long tan-topped monitor with regular strips beside it, a bright square stair head, small units by the west wall, a narrow Clay Street wing with a reddish bulkhead, and direct contact with neighbours on both sides. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS NAIP Plus, viewed 2026-12-25, capture date not returned. Confirms the same monitor, stair head, wing and reddish bulkhead, and street trees on Commercial Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfinfilm.com/2024/06/",
+      "use": "Commercial Street looking east in 1983. Grey-buff brick, segmental arches, deep reveals, dark sills, paired end windows, shop fascia with swan-neck lamps, downpipe and the lower white neighbour. The paired 2024 view shows buildings further east and was not used for this facade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://knowthis.place/san-francisco/financial-district/clay-street/679/",
+      "use": "1909 brick hotel contract, architect T. Paterson Ross, four storeys, address range, parapet and seismic work, contributory status."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0227033 and its Clay Street address range."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record: 678-692 Commercial, built 1909, four storeys, 89 rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits: residential hotel of four storeys, shop and bar uses at street level, seismic retrofit, reroofing and 2015 interior work, with no demolition permit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/g8m3-pdis",
+      "use": "Business registrations: hotel at 688, bar at 682-684 including a 2025 opening, florist at 690 and tailor at 679 Clay."
+    }
+  ]
+}

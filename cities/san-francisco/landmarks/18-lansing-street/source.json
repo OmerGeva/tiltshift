@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/18-lansing-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "18 Lansing Street, the former Sorg printing house at First Street, built 1928 and converted to 28 live/work lofts in 1996. Measured: DataSF outline and bearing, and USGS lidar for the street faces, main roof (44.7 m NAVD88), lower west roof (39.85 m), parapets, street gable (48.4 m), roof rooms, larger roof units and pavement slope, rounded to about 0.1 m. The lidar party wall is about 1.5 m south of the DataSF outline. The north end follows DataSF so that it meets the neighboring building without a gap. By eye from one corner photograph: bay counts on First Street and the east part of Lansing Street, rounded lower openings, cornice, gabled entrance bay, sash pattern, gate and colours. Estimated: window and floor lines, First Street doors behind street trees, the three far west Lansing bays, court windows, roof room doors, railing height and night lighting. Original stylized reconstruction with no signs, lettering or ornament copied. A straight-down preview matched the overhead photograph for the roof step, roof rooms, west notch and the neighboring building on the north.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003077 (area_id 3077, SF3749137), filtered row 3076. Pack san-francisco/3/3_2/12",
+      "use": "Outline, orientation, party wall position and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 88 nodes, 48 m half-width square centred on -122.3938374, 37.7864078",
+      "use": "Street faces, roof and parapet levels, gable, roof rooms, equipment and pavement elevations in NAVD88.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, terrain grid cell around the site in the published city pack",
+      "use": "23.07 m ground datum at the local origin.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph, USGS NAIP Plus. Capture date not shown in the export. Lower grey west roof, raised corner roof with several separate roof rooms, small units, narrow court at the west and 346 First Street joined on the north. Shadow covers part of the Lansing side. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Second overhead photograph, NOAA NGS 2025 orthomosaic. Building still standing with pale parapets on both streets. The roof is in tower shadow, so little equipment is readable. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://compass.com/building/18-lansing-st-san-francisco-ca-94105/776833793400277597",
+      "use": "Listing photograph of the First and Lansing corner viewed for facts only: bay counts, rounded lower openings, cornice, gabled entrance bay, grey stucco, pale sash, gate, garage doors and terrace railing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mlslistings.com/property/sf426102102/18-lansing-st-203-san-francisco-ca-94105",
+      "use": "Built in 1928 for Sorg Printing, converted in 1996 to 28 live/work lofts, four storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active condominium parcels 3749137-3749164 are 18 Lansing Street and contain the given point."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2023 roll: live/work condominiums, built 1928."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits to 2022 describe an occupied four-storey, 28-unit building, with terrace decking and railing work."
+    }
+  ]
+}

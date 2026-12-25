@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "san-francisco/club-quarters-san-francisco",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Club Quarters Hotel, 424 Clay Street (assessor address 425 Battery Street), an early-2000s hotel by Heller Manus between Clay and Merchant. Measured: DataSF outline and mask; USGS laser survey for the 2.59 m storey pitch, terraces at 19.4, 22.0, 24.6, 27.2 and 29.85 m, about 33 m rooftop peak, light well, bay positions and depths, awning and canopy positions, pergola and main rooftop plant. The laser survey was shifted 0.95 m north along Battery to fit the DataSF outline. Counted by eye from architect photos: Clay bays, corner turret, paired sashes, grilles, brick strips, storefront hoods, flags. Estimated: window sizes, colours, lit rooms, Merchant and mid-Battery openings and finishes, terrace and light-court windows, storefront divisions, small rooftop fittings. Hood and flag colours follow undated opening-era photos and may have changed. The modern hull artwork on Clay is omitted, leaving its blank framed recess. No lettering or logos. The two-storey neighbour at 432 Clay is separate and stays. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 2268 (sf16_bldgid 201006.0002269, SF0206025). Pack san-francisco/3/2_4/51",
+      "use": "Placement, orientation, outline, light well and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 48 m around -122.4007, 37.7952",
+      "use": "Terrace outlines and heights, storey lines, bay positions and depths, awnings, pergola and rooftop plant.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13625641,4550486,-13625531,4550586&bboxSR=3857&imageSR=3857&size=700,636&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, frame m_3712213_se_10_060_20220518, captured 2022-05-18. Observed grey terraces stepping down toward Battery, a dark central light well, small pale-rimmed terrace enclosures, plant on the north wing and tower, the low pale neighbour at 432 Clay and 500 Sansome to the west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hellermanus.com/club-quarters-hotel",
+      "use": "Architect, hotel use and the presence of a commissioned artwork on Clay Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/695821b1d567e738e7a4a0dd/1ae289c3-90ed-42e1-ac28-bbd4f160d757/DSCF0010a_0.jpg",
+      "use": "Clay and Battery corner: turret, base, hoods, lamps, brick strips, set-back upper storey."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/695821b1d567e738e7a4a0dd/7890e236-4bea-4c3a-8c21-18d01e18fe1e/DSCF0011.jpg",
+      "use": "Clay facade: three canted bays, five-storey bay height, cornice, pergola."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/695821b1d567e738e7a4a0dd/545dca27-3f20-4772-b6da-f99a1b38bff6/DSCF0013a.jpg",
+      "use": "Clay facade from the west: blank brick tower side, eight window rows, barrel canopy and two flags."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://images.squarespace-cdn.com/content/v1/695821b1d567e738e7a4a0dd/1153a762-4287-4bdb-8909-225abf4fe0c8/DSCF0017a.jpg",
+      "use": "Window, grille and course detail beside the framed recess. The artwork itself is not modeled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.saifulbouquet.com/portfolio/club-quarters-hotel/",
+      "use": "Eleven storeys plus basement, 345 rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://clubquartershotels.com/san-francisco/embarcadero",
+      "use": "Current hotel identity and 424 Clay Street address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0206025&closed_roll_year=2025",
+      "use": "Assessor roll: 425 Battery Street, commercial hotel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0206&lot=025",
+      "use": "Building permits list both 424 Clay and 425 Battery on one lot, tourist hotel, 11 or 12 storeys."
+    }
+  ]
+}

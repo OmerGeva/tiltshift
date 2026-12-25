@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/500-sutter-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "500 Sutter Street, historically the Physicians Building, on the northwest corner of Sutter and Powell Streets (parcel 0284004, also listed as 519 Powell). Nine storeys, 1914 by Frederick Meyer, with a top floor added in 1932. Measured, relative to the map's ground at 35.78 m NAVD88: outline and orientation from DataSF. USGS laser returns, rounded to about 0.1 m, set the wall planes, the Powell Street court and its 38.3 m deck, roof 67.2 m, parapet 67.8 m, main cornice 62.7 m and its 1 m projection, belt course 54.2 m, window rows at a 3.33 m storey pitch, the raised plant deck, stair house, flue, vents, skylights, north duct, two stacks and the entrance canopy. Counted from City case photographs: six Sutter bays and three on each Powell wing. Estimated: bay and pier widths, sash and arch profiles, ornament, colours, shopfront layout, awnings, fire escape, and windows deep in the court and along the hidden part of the north wall. The west party wall is drawn blank. Room lighting is illustrative. The map terrain stands about 1 to 1.5 m above the surveyed sidewalk here, so building levels are true and the shopfronts look shorter than in life. Signs are omitted. The 2025 overhead photo is slightly oblique and was compared by eye only.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthophoto, 0.25 m, taken 5 to 8 February 2025. Checked by eye: U plan open to Powell Street, dark roof with pale rim, plant beside the west edge, dark-roofed stair house, paired skylights on both wings, duct on the north edge, light well to the west neighbour. The tower leans in the image, so nothing was measured from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sfplanning.s3.amazonaws.com/default/files/meetingarchive/planning_dept/commissions.sfplanning.org/hpcpackets/2013.0247H.pdf",
+      "terms": "reference-only",
+      "use": "San Francisco Planning case report 2013.0247H, 7 August 2013. Name, 1914 date, Frederick Meyer, U plan, nine storeys, 1932 top floor by Kent and Haas, brick shaft and terra cotta. Site photographs checked by eye for six Sutter and three plus three Powell bays, paired sashes, arcade, cornices, side walls, fire escape and stacks. Its plans and commercial street-view frame were not used for geometry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Parcel 0284004 is active at the Sutter and Powell corner, listed as 519 Powell Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only",
+      "use": "2025 assessor roll: 500 to 516 Sutter Street, office, built 1914, nine storeys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Permits from 2015 to 2023 describe an existing nine-storey building. No demolition permit among the 40 latest. A 2023 permit allows removal of the north duct, but the 2025 overhead photo still shows it."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004555, filtered row 4554 (zero-based, sf16_bldgid order), pack san-francisco/3/1_2/69",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through octree depth 10, returns within 45 m of -122.4089022, 37.7894322",
+      "use": "Wall planes, court, cornice, roof and parapet levels, window rows, roof equipment, duct, stacks and canopies.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS one third arc second n38w123, as packed in san-francisco/terrain.bkh",
+      "use": "Ground elevation at the origin and pavement slope beside the shopfronts.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

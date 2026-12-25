@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/156-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "156 Second Street, also recorded as the Byron Jackson Building and as 156-160 Second Street, a six-story brick commercial building of 1908 or 1909 at Natoma Street, San Francisco. Records differ on the year. Measured from DataSF: location, orientation and outline, about 31 by 15 m, with a 2 m survey bump over the Second Street sidewalk left out. Measured from USGS lidar above the Second Street sidewalk at 7.35 m: cornice 25.9 m, side copings 26.0-26.2 m, roof sloping from about 25.7 to 24.9 m, guardrail 26.6 m, low penthouse 27.8 m, stair and elevator penthouse 28.9 m, air handlers 28.5 and 29.2 m, highest fan box 29.4 m, and the five fire escape landings. Lidar positions were shifted about 0.7 m along Natoma and 0.5 m across it to fit the footprint. Estimated by eye: bay spacing, window and pier sizes, sills, moldings, storefront divisions, north wall windows, colors, equipment type and all lighting. The largely hidden rear wall is blank for lack of evidence. A roof deck permitted in April 2024 is omitted because its completion was not confirmed. Tenant banners, signs and lettering are omitted. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3722005.pdf",
+      "use": "City survey form for parcel 3722005. Byron Jackson Building, 1908, six stories, three bays on Second Street and seven on the side street, paired double hung windows, corbelled courses above the first and second floors, fire escape, medallion frieze, dentils and plain cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/5c8bcdc8-9079-4729-9007-202dc9791c4b",
+      "use": "National Register district nomination. 156-160 Second Street, 1909, architect unknown, six stories, variegated orange to tan brick, bays recessed between piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/nat1999000894.aspx",
+      "use": "December 2019 street photos of this building and 144 and 168 Second Street, viewed for bay counts, brick and trim colors, storefronts, entrances, north wall windows, and neighbor heights. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3722&lot=005",
+      "use": "Building permits. Six stories, awnings removed and storefront renewed in 2011, roof deck permit issued April 2024, facade repair issued April 2026, no demolition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?block=3722&lot=005",
+      "use": "Assessor roll 2025. Current address, commercial office, 1908 and six stories."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006663, area_id 6663, mblr SF3722005. Filtered row 6662. Pack san-francisco/3/2_2/8",
+      "use": "Location, orientation, outline, replacement mask and cross-check of the 25.33 m median height.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all octree depths, 45 m around -122.3991064, 37.787114",
+      "use": "Ground, cornice, parapets, roof slope, fire escape landings, guardrail and rooftop equipment heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20240520",
+      "use": "Overhead photo viewed. USDA NAIP, tile m_3712213_se_10_060, captured May 20, 2024, 0.6 m, hosted by Microsoft Planetary Computer. Pale roof filling the corner lot, housings along the northwest party wall, equipment toward the rear, open strip along Natoma and lower attached neighbors. No roof deck could be made out. Not traced or measured."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/150-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "150 Post Street, the seven-storey 1908 Jewelers Building, Assessor block 0293 lot 006. Original stylized reconstruction. Measured from public survey data, above the Post Street sidewalk: 30.1 m Post Street width, 43 m depth, street face, belt cornice at 10.3 m, parapet at 31.6 m, sloping roof at 30.3 to 31.2 m, penthouse at 36.05 m with vents to 37.1 m, annexes, rear plant at 34.7 m, enclosure on the west wing at 33.1 m, ducts, low curbs and the east canopy at 3.7 m. The outline follows DataSF. Laser returns put the street wall about 1.05 m closer to Post Street, so the front follows those, and the rear wall 2.5 m farther south, where the DataSF line is kept to meet the mapped neighbor. Seen in photographs: five bays, four sashes per bay, segmental arches, attic window trios, roundel spandrels, brackets, black arched entrance hood with lamps, dark plinth and canopy. The model sits 0.25 m above its map origin to meet the smoothed terrain at the sidewalk. Estimated by eye: storey heights, bay and sash widths, moldings, shopfront divisions, hood size, colors and night lighting. East gap windows, light-court windows and roof equipment faces are illustrative because no clear view was found. The fire escape named in permits is omitted because its position was not confirmed. Carved ornament is reduced to plain blocks. Tenant names, numerals, banners and logos are omitted, and the sign panel over the west shop door is blank. Overhead check: 2022 NAIP orthoimage, by eye only, with no tracing or pixel measurement. In a straight-down preview the roof layout and neighbors agree with it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001969, mblr SF0293006, filtered row 1968. Pack san-francisco/3/1_2/201",
+      "use": "Outline, orientation, party lines and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, nodes through depth 11 within 36 m of -122.4046293, 37.789082",
+      "use": "Facade planes, base and crown cornice heights, parapets, roof slope, penthouse, plant, ducts, roof pads and entrance canopy.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the published city terrain grid at the site",
+      "use": "Offset between the map ground at the model origin and the Post Street sidewalk.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13626076.004415413,4549617.871619361,-13625966.004415413,4549727.871619361&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS The National Map, USDA NAIP image m_3712213_se_10_060_20220518, captured 2022-05-18. Overhead check of the L-shaped plan, pale roof, central penthouse, rear plant, dark-topped enclosure on the west wing, east gap and adjoining roofs. No pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0293006&closed_roll_year=2025",
+      "use": "Assessor facts: 0150 Post, block 0293 lot 006, built 1908, 7 storeys, commercial office."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0293&lot=006",
+      "use": "Permit facts: standing seven-storey building, retail base, 2016 storefront work, 2018 fire escape repair, latest filing 2024. No demolition found in the records returned."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?mapblklot=0293006",
+      "use": "Parcel address check that lot 0293006 is 150 Post Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/17083",
+      "use": "Name Jewelers Building, architect Lewis Parsons Hobart, built 1908, 150 Post Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.tenantbase.com/us/building/145313",
+      "use": "Two street photographs viewed by eye: five bays, floor and sash counts, segmental arches, attic window trios, roundel spandrels, belt cornice, black arched entrance hood, east canopy, stone color. Nothing traced or measured from them."
+    }
+  ]
+}

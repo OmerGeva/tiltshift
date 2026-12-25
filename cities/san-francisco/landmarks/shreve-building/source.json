@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/shreve-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Shreve Building, 201-209 Grant Avenue and 210 Post Street, an 11-story office building of 1905 by William Curlett, restored after the 1906 fire. Assessor block 0294 lot 006. Original stylized reconstruction. Measured from the USGS laser survey against a 17.75 m datum at the Post and Grant corner: street wall planes, belt ledges at 7.75, 17.65, 38.35 and 46.15 m, office floors about 4.05 m apart, one bay at each end with five paired bays on Grant and two on Post, cornice lip at 50.2 m, main roof at 50.0 m, street parapet at 51.65 m, penthouse at 56.45 m, sloped stair housing, three tanks, light court, west wall windows and fire escape balconies. DataSF supplies the outline and light court. The model sits 0.7 m below its map origin to meet the smoothed street terrain. Estimated: moulding profiles, bracket and roundel counts, sash and shopfront divisions, court windows, the plainer part of the Campton Place wall and its service doors, penthouse openings, small vents, colors and lit rooms. The fire escape is simplified. Shop names, sign lettering, plaques and seasonal wreaths are left out. Awnings are plain. Overhead photo reviewed by eye for roof layout only, with no tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003957 (area 3957, parcel SF0294006). Filtered row 3956. Pack san-francisco/3/1_2/184",
+      "use": "Site, outline, light court and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all nodes through depth 10 within 62 Web Mercator metres of -122.4055139, 37.7889283",
+      "use": "Orientation, wall planes, ledge and floor heights, bay spacing, cornice, parapet, light court, fire escape, penthouse, tanks and other roof equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the published city terrain grid around the site",
+      "use": "Offset between the map ground and the surveyed sidewalks.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40595,37.78855,-122.40505,37.78930&bboxSR=4326&imageSR=3857&size=960,1010&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, NAIP frame m_3712213_se_10_060_20220518, captured 2022-05-18 at 0.6 m. Checked the pale main roof, bright street parapet and cornice band, brownish penthouse roof near the southwest corner, open light court on the west side, dark equipment northwest of it and the lower neighbor to the west. Observation only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/poi_shreve_building.asp",
+      "use": "Name, both addresses, 1905 date, 1906 rebuilding, William Curlett, steel frame and Colusa sandstone. Two photos dated 2019-11-28 for bay and window counts, pediments, arched upper bays, round columns, consoles, cornice, storefront arrangement, fire escape and colors. Observation only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/3080",
+      "use": "Architect, 1905-1906 construction and 11 stories. Fact check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0294006. 201 Grant Avenue, built 1905, 11 stories, office use. Fact check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0294006, address range 201-209 Grant Avenue. Fact check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0294 lot 006 at 200 and 210 Post Street. Stucco repair issued in September 2026 confirms that the building stands. Fact check only."
+    }
+  ]
+}

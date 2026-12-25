@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/455-market-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "455 Market Street, also Central Plaza and 21-29 First Street. One 23-storey office building on parcels 3709011 and 3709012, so the model joins the tower and the Market Street wing and replaces both municipal footprints. Measured from USGS laser returns above local ground (4.82 m survey elevation): two offset tower blocks, 26.2 m ledge, 36.7 m wing parapet, 73.8 m ledge, 97.2 m crown, 102.1 m rooftop mast, 3.975 m window rows, bay lines, stepped piers, sloped glass profile and the main roof units. Laser features are moved about 1.5 m southeast along First Street to meet the DataSF parcel. Checked by eye from public photos: pink-grey granite, chamfered window bays, wrapped corner windows, stepped glass and fluted crown panels. Estimated: pane and pier widths, crown panel ribs, storefront and second-storey openings, equipment types, colors, room and shop lighting, and the shaded rear court face. Original stylized geometry. No lettering, logos or tenant signs. The south wall below 9 m is plain because an adjoining deck hides it, and the current map omits that deck. Overhead check used the 2025 NOAA photo below. The wing roof and rear court are partly in shadow there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1939, sf16_bldgid 201006.0001940, parcel SF3709011. Pack san-francisco/3/3_3/9",
+      "use": "Tower placement, orientation and first replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002725, parcel SF3709012",
+      "use": "Market Street wing placement and second replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 120 m by 115 m around -122.3982614, 37.7907195",
+      "use": "Block outlines, floor spacing, bay lines, ledges, sloped glass profile, parapets and roof equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3709011.pdf",
+      "use": "Kelley & VerPlanck survey record, 2007. One building on parcels 3709011 and 3709012, 1988, 23 storeys, lower northern half on Market Street, granite cladding, chamfered smoked glass windows and corner wraps. Its photo was viewed for the Market Street base and bay rhythm. Architect given as Heller-Manus."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll for parcels 3709011 and 3709012. Same 459,696 sq ft, 23-storey, 1988 office record on both lots."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Block 3709 lots 011 and 012 permits. Standing 23-storey building, window-washing track and rails in 2010-2011, cooling towers replaced like for like in 2017-2018."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Central_Plaza_(San_Francisco)",
+      "use": "Name, 23 storeys and 96.93 m roof height, compared with the laser survey. Architect given as Kaplan McLaughlin Diaz, which differs from the survey record."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:455_Market_Street_San_Francisco.jpg",
+      "use": "South and First Street faces viewed for five southern bays, the two glass tiers above the upper ledge, three below, and crown panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:455_Market_Street_San_Francisco_2.jpg",
+      "use": "South face viewed for corner windows, pier ribs, spandrel ribs and granite color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 2025-02-05 to 2025-02-08, CC0-1.0, terms at https://www.fisheries.noaa.gov/inport/item/75476. Observed the two offset tower blocks, toothed track inside the parapet, slatted screen on the First Street side, pale yellow cooling-tower units toward Market Street, central machine room, southern plant box and the lower grey wing roof with clipped corners."
+    }
+  ]
+}

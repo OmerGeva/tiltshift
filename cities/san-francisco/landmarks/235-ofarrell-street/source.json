@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/235-ofarrell-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "235-243 O'Farrell Street at Cyril Magnin Street, built 1910, formerly the Hotel Barclay and now a Holiday Inn Express with a pub at street level. Original simplified reconstruction. Measured from the DataSF outline and USGS lidar, above a street datum of 18.9 m: wall faces, two west light courts, east setback and rear notch; roof deck 18.9 m, street parapet 20.6 m, east and rear parapet 19.7 m, stair bulkhead 22.1 m (highest modeled point), smaller bulkhead 20.2 m, four air handlers near 21.2 m; cornice underside to top 19.4 to 19.7 m with 1.2 m projection and its return to the first court; belt shelf 5.95 m; two bays 0.62 m deep centered 5.6 m apart; floor spacing 3.3 m; O'Farrell and Cyril Magnin window sills and approximate window centers; hotel canopy 3.35 m; tall blade sign 7.75 to 14.05 m; diagonal corner sign. The walls follow lidar where it differs from the outline by up to 0.6 m. The 2.1 m strip east of the hotel wall lies in the same city outline but is lower, 10.9 m, and is shown as a plain connecting mass. Estimated: window widths and heads, street-floor openings and all Cyril Magnin street openings, bracket spacing on the west return, court, east and rear windows, brick on the two southern wings, clock position, colors and lit rooms. Plaster garlands are reduced to plain relief and stained glass to plain amber panes. All sign panels are blank. The overhead photo was compared by eye only and not traced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0005384, MBLR SF0326018 (filtered row 5383, pack san-francisco/3/1_2/77)",
+      "use": "Placement, outline comparison and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, returns within 48 m of -122.4086808, 37.7861026",
+      "use": "Wall faces, light courts, roof deck, parapets, cornice, belt course, bay windows, window sills, canopy, projecting signs, rooftop equipment and street elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40918,37.78572,-122.40818,37.78648&bboxSR=4326&imageSR=3857&size=1100,1060&format=png&f=image",
+      "use": "Overhead photo, provider USGS and USDA NAIP, capture date not exposed by the export service. Pale roof partly shaded on the street and west sides, equipment group south of the middle, bulkhead near the rear, narrow dark gap on the east and lower adjoining roofs. Visual comparison only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0326018 is active at 235-243 O'Farrell Street. Address check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025 for parcel 0326018: commercial hotel, built 1910, five stories.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 235 and 243 O'Farrell Street through 2017: five stories, hotel over restaurant, seismic retrofit, fire escape removal and new storefront.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/sftrajan/27725048416/",
+      "use": "Former name Hotel Barclay, 1910. Facade facts by eye: buff brick, two rounded cream bays of three sashes, single windows between, heavy bracketed cornice, curved shelf, canopy and wood storefront.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.johnnyfoleys.com/about",
+      "use": "Current pub at 243 O'Farrell on the corner. Facade photo checked for the order of storefront openings, transoms, lanterns and the hanging corner clock.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/san-francisco/sfofs/hoteldetail",
+      "use": "Search listing gives the current hotel at 235 O'Farrell Street. Current identity only.",
+      "terms": "reference-only"
+    }
+  ]
+}

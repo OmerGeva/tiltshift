@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "san-francisco/631-folsom-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "631 Folsom Street (BLU), a 21-storey residential tower of 2009. Original geometry. Measured from the DataSF footprint and USGS laser returns: axes, stepped outline, podium edges, deck at 4.1 m, main roof at 63.6 m, parapet at 64.8 m, lift core rim at 67.5 m, garden rooms at 66.9 to 67.7 m, plant wells, lobby frame at about 8.7 m and larger deck planting, all above a 15.2 m street elevation. The laser plan was shifted 0.85 m to match the footprint used by the map. Estimated: storey height of 2.975 m (roof to deck divided by 20 floors), pane and window sizes, the rear and most of the northeast facade (assumed to follow the photographed southwest side), storefront bays, planting, equipment shapes, colours and night occupancy. The sculptures in the forecourt are left out on purpose, as are all signs.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3978,37.7841,-122.3960,37.78553&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP through USGS The National Map, tile m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the four southwest steps, pale walls between glass corners, long plant enclosure on the northeast, scattered penthouse rooms, planted rear deck and separate neighbours on both sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://handelarchitects.com/project/blu",
+      "use": "Architect's page and photos. Checked 21 storeys over a one-storey podium, 2009 completion, blue glass and precast, glass street front with a metal brow, slot windows, paired windows, ribbed northeast wall, terrace planter and the framed lobby set back from the street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.highrises.com/san-francisco/blu-condos/",
+      "use": "Six penthouses with roof decks and glass-walled solariums, from a search summary. The page itself returned an error."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003581, filtered row 3580. Pack san-francisco/3/3_1/138",
+      "use": "Location, orientation, tower outline, ground height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 60 m half-width square around -122.3969135, 37.7848187",
+      "use": "Roof, parapet, equipment, podium, lobby and planting heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

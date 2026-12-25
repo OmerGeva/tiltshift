@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/280-beale-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "280 Beale Street, the eight-storey affordable homes of Transbay Block 6, separate from the neighboring Solaire model. Original stylized reconstruction. Measured from public laser returns: 45.0 degree orientation, wall lines including the bend on Beale Street, the skewed Folsom wall and the garden-side step, eave edge and overhang, 2.80 m floor spacing, eave at 32.5 m, main roof at about 31.4 m, plant house at 34.4 m and tanks at 35.7 m, all NAVD88, projection and top of the Folsom bay, solar panel slope, and position and size of the larger rooftop equipment. Heights in the model are above the city terrain of 6.9 m at the center. The 2010 city footprint agrees in location but its corners differ by about a metre, so the laser survey takes precedence. Estimated by eye from photographs: number and order of window bays on Beale, Folsom and the garden side, window sizes, sill heights, bay mullions, sun shades, street-level glass, entry, parking door and all colors. The north window order, the skewed garden wall windows, lit rooms and davit thickness are estimated with little visible evidence. Overhead check: a USGS NAIP Plus image was opened and inspected. It agrees on the red eave outline, the Beale bend, the garden step, planted roof, pale plant house and the solar panels. Capture date is not stated. No sign lettering or logos. The band above the parking door is blank.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13624808,4549567,-13624688,4549687&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo by USGS / USDA NAIP, capture date not stated. Checked red roof edge, plan bend and step, planted roof, plant house, solar panels and separation from the Solaire podium and lane houses. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://santosprescott.com/project/280-beale-street-affordable-family-housing/",
+      "use": "Architect page. Identity, 70 homes plus retail, vegetated roof and solar hot water. Photos viewed for facade bays, colors, Folsom glass bay, street level and rooftop equipment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://santosprescott.com/website/wp-content/uploads/2016/01/Mercy_280_Beale_4421-1350x900.jpg",
+      "use": "Beale front: seven rows of homes, order of narrow and wide windows, tan top band, red eave, lower skin over the parking door."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://santosprescott.com/website/wp-content/uploads/2016/01/1107-001-aerial-8-1595x900.jpg",
+      "use": "Oblique roof view: planted areas, plant house, three tanks, solar panels, duct, vents and garden window order."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://santosprescott.com/2015/07/block-06-opens-doors/",
+      "use": "Name, architect, Mercy Housing and opening in July 2015."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check only: active lot 3738017 on parcel 3738016 is listed as 280 Beale Street. No parcel geometry is used in the model."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 4636, sf16_bldgid 201006.0004637. Pack san-francisco/3/3_2/92",
+      "use": "Building location, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d12, box centred on -122.3931968, 37.7887582, 50 m half-width",
+      "use": "Wall lines, bend and steps in plan, floor spacing, eave and roof levels, rooftop equipment and ground height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

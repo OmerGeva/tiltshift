@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/120-powell-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "120 Powell Street, the narrow six-story north annex of the Hotel Union Square on block 0327, historic lot 013, assessed as built in 1908-1909. The corner building at 100-118 Powell is a separate survey building and is not modeled here. Measured: outline and orientation from the DataSF footprint. From the 2023 USGS returns, rounded to about 0.1 m: main roof 38.1 m, front parapet 38.7 m, side curbs 38.9 m, raised roof 40.3 m, terrace screen 40.4 m, light well floor 20.4 m, window sills at about 21.1, 24.1, 27.5, 30.95 and 34.3 m, fire-escape landings at about 21.0, 23.5, 27.0, 30.3 and 34.0 m, and the main rooftop boxes, sloped skylight and ladder top at about 39.5 m. The returns sit about 0.4 m west and south of the footprint, so they were shifted to the footprint frame. Elevations are converted using the map's 14.25 m ground at the lot centre. The side walls are held to the footprint to avoid overlapping both neighbors. Estimated: window widths and heads, arch shape, recess depth, joinery, mouldings, brackets, the whole ground floor, blank sign panel, light-well windows, material and purpose of the rooftop pieces, small vents, colors and occupied rooms. Original simplified geometry with no signs, lettering or logos. A permitted overhead photo was inspected and compared with a straight-down preview. Its 0.6 m resolution does not resolve small equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0013658, area_id 13658, mblr SF0327013. Filtered row 13657. Pack san-francisco/3/1_2/100",
+      "use": "Site, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, 48 m half-width square centred on -122.4076131, 37.7859816",
+      "use": "Roof, parapet, light well, window sill, moulding, fire-escape landing and rooftop equipment positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled from the shipped terrain grid at the lot",
+      "use": "Ground reference for converting survey elevations to model heights.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4080131,37.7856666,-122.4072131,37.7862966&bboxSR=4326&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP served by USGS, 0.6 m. Item m_3712213_se_10_060_20220518, captured 2022-05-18. Observed a long narrow pale roof between 150 Powell and the taller Ellis Street building, a dark square terrace west of a smooth raised roof, tan decking near Powell Street, a dark skylight toward the rear and a light well on the south side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0327057",
+      "use": "Assessor facts: 120 Powell Street, commercial hotel, six stories, built 1908 (1909 on the former lot 013 record)."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0327&lot=013",
+      "use": "Permit facts: six existing stories, hotel use, former ground-floor restaurant and awning. A December 2026 filing still lists the standing building. No demolition permit found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0327057",
+      "use": "Current parcel status. Lots 012 and 013 were merged into active lots 057-059 in 2023-2024."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell-Mason_cable_car_17_at_Powell_and_Ellis_20250606.jpg",
+      "use": "June 2025 view: two window bays, arched fifth-floor windows, horizontal bands on the upper wall, white fire escape and gooseneck ladder. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cable_cars_2_and_14_at_Powell_and_Ellis_20251226.jpg",
+      "use": "December 2025 view: white paint, grey recessed bays, black bracketed shop cornice and exposed brick below it. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tad%27s_Steaks_120_Powell_Street_San_Francisco.jpg",
+      "use": "Identity of the 120 Powell frontage beside 150 Powell, cornice brackets and position of the former sign panel. Sign lettering and artwork left out."
+    }
+  ]
+}
