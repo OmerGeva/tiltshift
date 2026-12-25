@@ -7,7 +7,7 @@ import type {cityCover} from './cover';
 import type {CityManifest,Landmark,LngLat,Point,View} from './types';
 
 export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
-export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'> {
+export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'|'surveyContext'> {
   /** Independent tile root for a region published outside the main release. */
   tiles?:string;
   places:Place[];
@@ -245,8 +245,10 @@ export function survey(map:Host,cities:Region[],inset=0) {
   const ll=map.getCenter().toArray();
   const canvas=map.getCanvas();
   const w=canvas.clientWidth,h=canvas.clientHeight;
-  const reach=Math.min(100000,Math.hypot(w,h)*40075016.69*Math.cos(ll[1]*rad)/512/2**zoom*6);
+  const mpp=40075016.69*Math.cos(ll[1]*rad)/512/2**zoom;
+  const reach=Math.min(100000,Math.hypot(w,h)*mpp*6);
   let probes:LngLat[]|undefined;
+  let edge:{region:Region;full:boolean}|undefined;
   for(const r of cities) {
     const [x,y]=local(r,ll),[l,b,u,t]=r.bounds;
     if(x<l-reach||y<b-reach||x>u+reach||y>t+reach)continue;
@@ -263,9 +265,23 @@ export function survey(map:Host,cities:Region[],inset=0) {
     const limit=solidAt(zoom,r);
     const outline=[0,2,8,6].map(i=>local(r,probes![i]));
     // The basemap's own buildings also start at this zoom.
-    const found=compact(r)?zoom>=12&&meets(lot(r),outline):max>0;
-    if(found)return {region:r,full:min>=limit&&zoom>=11.7&&solidFootprint(r,outline,limit)};
+    const small=compact(r);
+    const found=small?zoom>=12&&meets(lot(r),outline):max>0;
+    if(!found)continue;
+    const scene={region:r,full:min>=limit&&zoom>=11.7&&solidFootprint(r,outline,limit)};
+    // A stadium on the horizon can enter the view before downtown. Keep
+    // it as a fallback while looking for coverage at the camera center.
+    if(zoom<12||cities.length===1||scene.full||coverageAt(r,x,y)>0)return scene;
+    if(small){
+      // All visible lots share a scene. Leave room for the streets between
+      // them so dragging across a block does not switch scenes at each wall.
+      if(!edge)return scene;
+      const [sw,,ne]=lot(r),pad=Math.min(w,h)*mpp/3;
+      if(x>=sw[0]-pad&&x<=ne[0]+pad&&y>=sw[1]-pad&&y<=ne[1]+pad)return scene;
+    }
+    edge??=scene;
   }
+  return edge;
 }
 
 /** The lots in view and just outside it, nearest first. */

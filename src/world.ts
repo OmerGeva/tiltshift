@@ -1,6 +1,8 @@
 import type {CalculateTileZoomFunction,ExpressionSpecification as Expr,FilterSpecification,LayerSpecification,
   GeoJSONSource,Map as Host,RasterTileSource,SkySpecification,StyleSpecification,VectorSourceSpecification} from 'maplibre-gl';
-import {ease,mix} from './camera';
+import {surveyReplaces} from './survey-infill';
+import type {Batch} from './gl/scene';
+import {ease,mix,toLocal} from './camera';
 import {darkLabels,labelInk,labelDepthLimit} from './labels/type';
 import {plotID} from './plots';
 import {driveway,replaced,share,type Drive} from './access';
@@ -440,7 +442,9 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     scheduled=false;
     if(edgeTimer){clearTimeout(edgeTimer);edgeTimer=0;}
     if(!map.getLayer(layer.id))return;
-    const need=!!(source||cover)&&!layer.covered&&map.getZoom()>=4.55;
+    const infill=!!source&&layer.surveyInfill;
+    layer.setWorldInfill(infill);
+    const need=!!(source||cover)&&(!layer.covered||infill)&&map.getZoom()>=4.55;
     if(need&&retireTimer){clearTimeout(retireTimer);retireTimer=0;}
     if(!need)deadline=0;
     if(need===live){
@@ -539,6 +543,32 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     const found=(region.access??[]).map(a=>driveway(region,a,streets()));
     return {drives:found,hidden:[...new Set(footprints.length?[plotID(region),...hidden]:[])],done:found.every(d=>d.properties.joined)};
   };
+  let lastBatches:readonly Batch[]=[],infillIds:number[]=[],tilesChanged=true;
+  const changed=(event:{sourceId?:string;sourceDataType?:string;tile?:unknown})=>{
+    if(event.sourceId===planet&&(event.tile||event.sourceDataType==='content'))tilesChanged=true;
+  };
+  map.on('sourcedata',changed);
+  const replacements=()=>{
+    const city=layer.infillCity,batches=layer.infillBatches;
+    if(!city||!batches){lastBatches=[];infillIds=[];return infillIds;}
+    if(!tilesChanged&&lastBatches.length===batches.length&&batches.every((b,i)=>b===lastBatches[i]))return infillIds;
+    tilesChanged=false;
+    lastBatches=batches.slice();
+    // A global feature ID can occur in several clipped vector tiles.
+    // Keep it visible if any loaded fragment lacks a replacement roof.
+    const matched=new Set<number>(),unmatched=new Set<number>();
+    for(const {id,geometry} of map.querySourceFeatures(planet,{sourceLayer:'building'})){
+      if(typeof id!=='number')continue;
+      const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[];
+      if(polygons.length&&polygons.every(poly=>{
+        const rings=poly.map(r=>r.map(p=>toLocal(city,p as LngLat)));
+        return surveyReplaces(rings,batches);
+      }))matched.add(id);
+      else unmatched.add(id);
+    }
+    infillIds=[...matched].filter(id=>!unmatched.has(id));
+    return infillIds;
+  };
   const fit=(lots:readonly Region[])=>{
     const near=map.getZoom()>=14,sites=lots.filter(r=>r.access||r.replace),now=performance.now();
     // Its own id can hide a building before anybody looks at the tiles.
@@ -572,7 +602,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       drawn=paved;
       map.getSource<GeoJSONSource>(drives)?.setData({type:'FeatureCollection',features:found.flatMap(f=>f.drives)});
     }
-    const hidden=[...new Set(found.flatMap(f=>f.hidden))].sort((a,b)=>a-b);
+    const hidden=[...new Set([...found.flatMap(f=>f.hidden),...(near?replacements():[])])].sort((a,b)=>a-b);
     if(hidden.join()===without.join())return;
     without=hidden;fresh=true;
     for(const entry of layers)if('source-layer' in entry&&entry['source-layer']==='building'){
@@ -645,12 +675,15 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
       map.triggerRepaint();
     }else begin();
   };
+  layer.addEventListener('region',queue);
   layer.addEventListener('coverage',queue);
   layer.addEventListener('labels',names);
   layer.addEventListener('theme',recolor);
   map.on('zoom',detail);
   map.on('move',queue);
   map.on('remove',()=>{
+    map.off('sourcedata',changed);
+    layer.removeEventListener('region',queue);
     request?.abort();
     clearTimeout(openingTimer);
     map.off('render',opening);

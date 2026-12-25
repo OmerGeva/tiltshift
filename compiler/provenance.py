@@ -95,6 +95,11 @@ def checked(doc):
             "Use the date you checked the sources in YYYY-MM-DD format")
 
 
+# A lot may cite one of these reviewed building layers. Pin every claim,
+# including the archive name and digest, independently of its recipe.
+LOT_SURVEYS = json.loads(Path(__file__).with_name("lot_surveys.json").read_text())
+
+
 def register(city):
     path = city/'source.json'
     try:
@@ -109,7 +114,13 @@ def register(city):
             text(item,'name')
             text(item,'use',8)
             parsed = url(item)
-            if text(item, "terms") == "CC-BY-4.0":
+            if key in LOT_SURVEYS:
+                prefix, expected = LOT_SURVEYS[key]
+                require(city.name.startswith(prefix + "-"), f"Wrong city for {key}")
+                require(all(item.get(k) == value for k, value in expected.items()),
+                        f"Check publisher, snapshot, licence and attribution for {key}")
+                grant = expected["termsUrl"]
+            elif text(item, "terms") == "CC-BY-4.0":
                 from dc_sources import LICENSE, SURVEYS
                 layer = SURVEYS.get(key)
                 require(city.name == "washington-dc" and layer and item["url"] == layer.url,
@@ -166,7 +177,7 @@ def data_source(datasets, key, record, use):
                 STATEMENT.fullmatch(record[len(prefix):]),
                 f"Use {prefix}<statement UUID> from that revision")
     fields = ("url", "terms", "termsUrl")
-    if datasets[key]["terms"] in ("CC-BY-4.0", "NJOGIS-2025", "NOAA-9842"):
+    if key in LOT_SURVEYS or datasets[key]["terms"] in ("CC-BY-4.0", "NJOGIS-2025", "NOAA-9842"):
         fields += ("credit",)
     return dict(kind="data", dataset=key, record=record, use=use,
                 **{k: datasets[key][k] for k in fields})
