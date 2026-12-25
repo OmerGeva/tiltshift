@@ -11,6 +11,7 @@ interface Exports {
   start(at:number):void;
   reserve(bytes:number):number;
   decode(at:number,maskWords:number,bytes:number):number;
+  unpack(at:number,bytes:number):number;
   overview(at:number,bytes:number):number;
   model(at:number,bytes:number):number;
 }
@@ -120,6 +121,22 @@ export class Kernel {
     const shapes=masks.flatMap(({ring,layers:on})=>[
       on.reduce((bits,layer)=>bits|layers[layer],0),ring.length,...ring.flatMap(([x,y])=>[x,y])]);
     return this.run(shapes,data,(wasm,at)=>wasm.decode(at,shapes.length,data.byteLength));
+  }
+  /** Expand a packed survey tile before removing its synthetic background. */
+  unpack(data:ArrayBuffer):ArrayBuffer|undefined {
+    if(!this.usable)return;
+    try {
+      const wasm=this.exports??this.open();
+      const at=wasm.reserve(data.byteLength)>>>0;
+      new Uint8Array(wasm.memory.buffer,at,data.byteLength).set(new Uint8Array(data));
+      const out=wasm.unpack(at,data.byteLength)>>>0;
+      if(!out)return;
+      const [start,length]=new Uint32Array(wasm.memory.buffer,out,2);
+      return wasm.memory.buffer.slice(start,start+length);
+    } catch {
+      this.exports=undefined;
+      return;
+    }
   }
   overview(data:ArrayBuffer) {
     const mesh=this.run([],data,(wasm,at)=>wasm.overview(at,data.byteLength));

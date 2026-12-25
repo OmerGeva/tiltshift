@@ -442,7 +442,7 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     scheduled=false;
     if(edgeTimer){clearTimeout(edgeTimer);edgeTimer=0;}
     if(!map.getLayer(layer.id))return;
-    const infill=!!source&&layer.city==='miami-arena';
+    const infill=!!source&&layer.surveyInfill;
     layer.setWorldInfill(infill);
     const need=!!(source||cover)&&(!layer.covered||infill)&&map.getZoom()>=4.55;
     if(need&&retireTimer){clearTimeout(retireTimer);retireTimer=0;}

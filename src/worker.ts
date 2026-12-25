@@ -1,3 +1,5 @@
+import {withoutSurveyLawn} from './survey-context';
+import type {CityManifest} from './types';
 import {findRoofs} from "./labels/roofs";
 import {narrow} from './tiles/clusters';
 import {shareCorners,shift,type Geometry} from './mesh';
@@ -5,11 +7,12 @@ import { decodeModel, decodeTile, decodeOverview } from './decode';
 import {Kernel} from './wasm';
 import type { Mask, Point, Vec3 } from './types';
 import {level,outside,type Relief} from './terrain';
+let surveyBounds:CityManifest['bounds']|undefined;
 let terrain:Relief|undefined;
 let replaced=new Set<number>();
 /** One lot of several in a scene. It has its own origin and ground level. */
 interface Site {at?:Point;level:number}
-interface Work { code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3; roofHeight?:number; site?:Site }
+interface Work { surveyBounds?:CityManifest['bounds']; code?:string; overview?:boolean; grid?:Relief; ways?:number[]; id:number; data:ArrayBuffer; masks?:Mask[]; position?:Vec3; roofHeight?:number; site?:Site }
 
 /** BK03 or BP03, which decode.ts can't read. A model can be a BM03. */
 const packed=(data:ArrayBuffer)=>/^B[KP]03/.test(String.fromCharCode(...new Uint8Array(data.slice(0,4))));
@@ -41,7 +44,7 @@ async function decode(job:Work) {
   if(code){void load(code);return;}
   try {
     if(ways){
-      terrain=grid;replaced=new Set(ways);kernel?.city(terrain,replaced);
+      surveyBounds=job.surveyBounds;terrain=grid;replaced=new Set(ways);kernel?.city(terrain,replaced);
       for(const held of parked.splice(0))void decode(held);
       return;
     }
@@ -54,6 +57,14 @@ async function decode(job:Work) {
       if(position){shareCorners(mesh);if(job.roofHeight)findRoofs(mesh,job.roofHeight);}else shift(mesh,site.at!);
       send(id,mesh);
       return;
+    }
+    if(surveyBounds&&!position&&!overview){
+      if(packed(raw)){
+        const expanded=kernel?.unpack(raw);
+        if(!expanded){self.postMessage({id,plain:true});return;}
+        raw=expanded;
+      }
+      raw=withoutSurveyLawn(raw,surveyBounds);
     }
     let mesh=overview?kernel?.overview(raw):position?kernel?.model(raw,position):kernel?.tile(raw,masks);
     if(!mesh&&!overview&&!position&&packed(raw)){

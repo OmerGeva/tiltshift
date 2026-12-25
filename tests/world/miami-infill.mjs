@@ -63,5 +63,8 @@ await session(async(browser,origin)=>{
   await page.waitForFunction(()=>!map.tiltshift.covered&&map.areTilesLoaded());
   await page.evaluate(()=>map.jumpTo({center:[-80.192,25.780],zoom:17.5}));
   await page.waitForFunction(()=>map.tiltshift.covered&&map.areTilesLoaded()&&map.getLayoutProperty('bk-houses','visibility')!=='none');
+  await page.goto(origin+'/world.html?hide&view=-122.353,47.622,18,30,0');
+  await page.waitForFunction(()=>window.map?.tiltshift?.city==='seattle-arena'&&map.tiltshift.covered&&map.areTilesLoaded()&&map.getGlobalState()['bk-streets']);
+  assert.ok((await compare(await page.evaluate(()=>Array.from({length:100},(_,i)=>map.unproject([45+(i%10)*85,35+Math.floor(i/10)*65]).toArray())))).some(d=>d>2),'visible world buildings in the Seattle survey');
   assert.deepEqual(errors,[]);
 });
