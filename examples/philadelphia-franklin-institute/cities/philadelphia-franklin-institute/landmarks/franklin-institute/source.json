@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "philadelphia-franklin-institute/franklin-institute",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Franklin Institute, 222 North 20th Street, standing and open. Heights are metres above 9.14 m NAVD88. Measured from 2015 federal lidar, which already shows the 2014 pavilion: the 80.55 degree axis, both 1930s ranges, cornices at 22.2, parapets at 25.0, entrance attics at 27.4, pediment peaks at 26.4, the memorial hall eaves at 29.4 and gable at 34.7 with its skylight to 35.3, sawtooth monitors to 25.4, the square glass pyramid to 24.2, the five-sided theater roof to 31.2, the Mandell Center parapet at 26.9, the cooling towers, west slab walls at 18.6, pavilion roof and projecting bay, stair landing at 3.3, both flagpoles and tree positions. Estimated by eye from photos: column diameter and spacing, window sizes and the 4.6 m bay rhythm, rusticated base height, portico recess depth, mouldings, stone panel pattern, pavilion ground floor, west entrance glazing and all court-side openings. The hipped skylight south of the entrance is glass that the laser passed through, so its height is an estimate. The lawns lie 0.3 to 0.9 m above the origin level and are modeled flat, so the lower stair flight gains height at its foot. Left out: all inscriptions, banners and logos, the kinetic wall artwork of 2013 on the Race Street bay, shown here as a plain ribbed metal front, the outdoor aircraft and garden exhibits, and garden sculpture. Lit rooms are illustrative. The lot check reports service roads: these are the museum's own loading court and Race Street drive, both inside the lot in the lidar, so the lawn is cut back around them. Seen from straight above, 88 percent of roof cells lie within 1 m of the highest lidar return. The rest are mainly wall edges and glass.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017; 62 EPT nodes to octree depth 12 intersecting a 300 m square centered on -75.1731, 39.9582. Noise classes excluded. Heights relative to 9.14 m, the median class 2 ground return",
+      "use": "Position, 80.55 degree axis, footprint, roof planes and heights, pediments, skylights, pentagonal roof, stair levels, flagpoles and tree positions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2025/MapServer",
+      "use": "Overhead orthophoto, City of Philadelphia through Pennsylvania Spatial Data Access, 2025 series, exact flight date not stated by the service. Viewed over the block only. Checked the L of stone ranges, five sawtooth monitors, square glass pyramid, gabled hall with central skylight, five-sided dark roof on the round theater, eight cooling fans, hipped skylight, roof colors and the paved west yard. Compared by eye with a straight-down model render: roof parts and their order agree. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Franklin_Institute",
+      "use": "Name, address, architect, 1930s construction, current operation and the size of the memorial hall and theater."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Franklin_Institute_from_southeast.jpg",
+      "use": "20th Street front: base courses, five bays under a balustrade, corner pavilion, six-column portico, flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Franklin_Institute_(53574514629).jpg",
+      "use": "Frontal view: bay rhythm, stairs, cheek walls, hall gable behind the attic."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Philadelphia_October_2017_10_(The_Franklin_Institute).jpg",
+      "use": "Corner of 20th and Winter Streets: matching second portico and forecourt."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Franklin_Institute_Felt_Planetarium.jpg",
+      "use": "Winter Street portico: capitals, recess, bronze balconies and doors. Inscriptions omitted."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Philadelphia_museum_district.JPG",
+      "use": "High view from the southeast before the 2014 pavilion: roof forms, arched hall window, panelled Mandell Center and its ribbon window."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/dsandoli/project/franklin-institute-addition-nicholas-athena-karabots-pavilion",
+      "use": "Pavilion on Race Street: stone front, projecting glazed bay, entrance and loading door."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.associationforpublicart.org/artwork/shimmer-wall/",
+      "use": "Confirmed the bay front is a 2013 artwork by Ned Kahn, so it is not reproduced."
+    }
+  ]
+}
