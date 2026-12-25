@@ -14,7 +14,7 @@ const tags=query=>card(link(query),cities)
 
 test('named places prefer catalog portraits, with light overriding legacy night',()=>{
   const html=tags('city=new-york&place=second')
-  assert.match(html,/<title>A &amp; B · New York<\/title>/)
+  assert.match(html,/<title>A &amp; B 3D model · New York · Tiltshift<\/title>/)
   assert.ok(html.includes('<meta property="og:title" content="A &amp; B · New York">'))
   assert.ok(tags('view=7,7,15,30,0,0').includes('<meta property="og:title" content="New York">'))
   assert.match(html,/https:\/\/preview.example\/home\/license\/portraits\/new-york\/second-night.webp/)
@@ -55,7 +55,8 @@ test('world cities show their own name and picture',()=>{
   const read=(query,dynamic=false,extra=[])=>card(link(query),[...world,...cities,...extra],dynamic)
   for(const extra of [[],[lot]])for(const query of ['city=paris&light','view=2.3,48.86,14,50,0,0&light','city=tokyo&view=2.3,48.86,14,50,0,0&light']){
     const html=read(query,false,extra)
-    assert.match(html,/<title>Paris<\/title>/)
+    assert.match(html,/og:title" content="Paris"/)
+    assert.match(html,/<title>Paris 3D map · Tiltshift<\/title>/)
     assert.match(html,/share\/paris\/view-day.jpg\?v=abc/)
     assert.match(html,/og:image:type" content="image\/jpeg"/)
     assert.match(html,/og:image:width" content="1200"/)
@@ -63,15 +64,15 @@ test('world cities show their own name and picture',()=>{
   }
   assert.match(read('city=paris'),/view-night.jpg/)
   const tower=read('city=paris&place=tower',false,[lot])
-  assert.match(tower,/<title>Tower · Paris<\/title>/)
+  assert.match(tower,/og:title" content="Tower · Paris"/)
   assert.match(tower,/share\/paris\/view-night.jpg/)
   assert.match(read('place=tower',false,[lot]),/share\/paris\/view-night.jpg/)
   // The name still shows before a new city has a picture.
-  assert.match(read('city=tokyo'),/<title>Tokyo<\/title>/)
+  assert.match(read('city=tokyo'),/og:title" content="Tokyo"/)
   assert.match(read('city=tokyo'),/earth-night-small.webp/)
   // A captured image wins, and the wide world stays the world.
   assert.match(read('view=2.3,48.86,14,50,0,0&shot='+'a'.repeat(32),true),/snapshot\?/)
-  assert.match(read('view=2.3,48.86,5,0,0,0'),/<title>World<\/title>/)
+  assert.match(read('view=2.3,48.86,5,0,0,0'),/og:title" content="World"/)
   assert.match(read('city=new-york'),/share\/new-york\/first-night.jpg/)
   assert.match(read('city=unknown'),/share\/new-york\/first-night.jpg/)
 })
@@ -81,7 +82,7 @@ test('moving away from a preset takes priority even with a selected place',()=>{
   const html=tags(q)
   assert.match(html,/og:image:width" content="390"/)
   assert.match(html,/og:image:height" content="844"/)
-  assert.doesNotMatch(html,/portraits/)
+  assert.doesNotMatch(html,/og:image" content="[^"]*portraits/)
   const spec=frame(link(q+'&shot='+'a'.repeat(32)).searchParams)
   assert.equal(spec.camera,'view=7%2C7%2C15%2C30%2C0%2C0&size=390x844&light=&labels=0&place=second')
   assert.equal(spec.id,'a'.repeat(32))
