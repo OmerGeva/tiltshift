@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-sports/washington-shoe-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Washington Shoe Building, 400 Occidental Avenue South and 159 South Jackson Street, also the J. M. Frink or Washington Iron Works Building. Measured from 2021 federal lidar: 34.1 by 36.7 m envelope on true north axes, street parapets about 26.75 m above the Jackson Street sidewalk, roof falling about 1.5 m to the east, monitor skylight, two capped curbs, alley penthouse to 30.5 m, equipment and a water tank to about 35.9 m. Estimated by eye from photographs: storey heights, bay spacing, openings, arches, masonry depth, colors, awnings, tank frame and occupied rooms. The east and south openings are simplified, and hidden parts of those walls are inferred. Occidental falls about 1.3 m to the south. The lot is modeled level at the Jackson sidewalk. All painted trade names, shop signs and house numbers are omitted, leaving the dark course and awnings blank. The building fills its lot. The lidar shows an open alley about 4.8 m wide against the east wall, so its centerline is inside the 2.5 m road margin used by the lot check. The site also lies inside the frame of the Seattle Pioneer Square pack, which has no named model of it. This standalone lot was assigned.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 29 nodes intersecting a 150 m square centered on 47.59922, -122.33284 (EPSG 3857). 340,571 returns kept, classes 1 and 2 used.",
+      "use": "Position, axis, 34.1 by 36.7 m envelope, sloping roof, parapets, skylight, penthouse, rooftop equipment and water tank heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County 2023 natural-color orthophoto by EagleView, 3 inch, viewed through the county's public map service. Visual comparison only. Rectangular skylight toward the northwest, two pale capped curbs, ribbed penthouse on the east edge, ducted equipment beside it, round tank at the southeast corner, braces behind the west and north parapets, open alley to the east. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/12726",
+      "use": "Name, 400 Occidental address, southeast corner, six storeys, four floors of 1891-1892, two added in 1912 and the later ground-floor front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://samis.com/washington-shoe-building",
+      "use": "Owner's page. Current name, 159 South Jackson address, retail and office use, central skylight and present street view."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/historicdistricts/pioneersquare/pioneersquare-national-register-nomination.pdf",
+      "use": "Pioneer Square nomination, resource 118. Historic name, address, architects and building phases."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Washington_Shoe_Building_01.jpg",
+      "use": "Northwest view. Five bays on each street, paired windows, triple arches, joints and dark course."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Washington_Shoe_Building_03.jpg",
+      "use": "Jackson front and alley wall. Stone courses, checkered brick, doorways and bricked-up openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Washington_Shoe_Building_04.jpg",
+      "use": "South wall windows and the rooftop water tank on its splayed frame."
+    }
+  ]
+}
