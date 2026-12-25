@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-aquarium-ocean-pavilion/seattle-aquarium-ocean-pavilion",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Seattle Aquarium Ocean Pavilion, 1651 Alaskan Way, opened August 29, 2024. Measured from 2021 lidar: plaza ground near 4.8 m, the Pier 59 and Pier 60 roofs, seawall and hillside faces used to site the building, and the 33 degree turn. The lidar predates the building, and no approved survey shows it. Heights use published levels in feet: plaza 16.5, roof terrace 62.5 and 67, and a 77.9 ft height limit for the elevator tower, giving 14.0, 15.4 and 18.7 m. The entrance overhang follows the published 48 ft. Estimated by eye: position to within several metres, the whole plan outline, cedar wall flare, window shapes and spacing, stair, planting and rooftop equipment. The site slopes up along Elliott Way and is modeled flat. The Overlook Walk bridge, its stairs to the roof and the Salish Steps are separate public works and are left out, so the terrace ends at the building edge. Sign lettering, the embossed plaza artwork and other public art are left out and the sign spandrel is blank. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 49 nodes to octree depth 11 within 150 m of 47.60765, -122.34225. 823,135 returns flown 2021-04-14 UTC. Class 2 ground medians near the site are 4.6 to 5.0 m.",
+      "use": "Ground level, position relative to the Pier 59 and Pier 60 roofs and the seawall edge, and the 33 degree turn from the hillside building faces. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_53033_roads, FULLNAME Alaskan Way, segment through 47.6079, -122.3424",
+      "use": "Site check. The record still carries the former alignment, which crosses the pavilion site.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer",
+      "use": "King County 2025 orthophoto by EagleView, 3 inch. Overhead comparison only, not traced or measured. Rounded west edge, narrow glass front, two-level paved terrace, tapering planted strips, garden beside a long equipment well with paired fan rows, and an elevator roof at the plaza corner. The imagery stays under the county license with EagleView and none is included."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://seattle.gov/documents/departments/opcd/designcommission/waterfront%E2%80%93overlookwalk/seattledesigncommission-2020.08.20oceanpavilion_presentation_draft.pdf",
+      "use": "Seattle Design Commission presentation, August 20, 2020. Printed level heights, the split between pavilion and Overlook Walk scope, facade materials and roof program."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lmnarchitects.com/project/seattle-aquarium-ocean-pavilion",
+      "use": "Architect project page and photographs of the finished building. Cedar boards, long rounded window, glass front, oculus, elevator tower, railings and 50,000 square feet on three levels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/17122-seattle-aquariums-ocean-pavilion-by-lmn-helps-revitalize-an-urban-waterfront",
+      "use": "Completion in August 2024, 48 ft cantilever, Alaskan yellow cedar cladding, public roof and the former road alignment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://world-architects.com/en/projects/view/seattle-aquarium-ocean-pavilion",
+      "use": "Address of 1651 Alaskan Way and a stated building height of 50 ft, read from a search listing because the page itself refused access."
+    }
+  ]
+}
