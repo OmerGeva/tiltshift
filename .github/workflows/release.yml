@@ -63,6 +63,11 @@ jobs:
       delivery_run: ${{ steps.cached.outputs.delivery_run }}
     steps:
       - uses: &checkout actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # Let checkout retry a stalled HTTPS fetch instead of occupying the
+        # runner for the entire build timeout. Never time out a protected push.
+        env: &fetchLimits
+          GIT_HTTP_LOW_SPEED_LIMIT: '1024'
+          GIT_HTTP_LOW_SPEED_TIME: '60'
         with: {ref: main, fetch-depth: 0, persist-credentials: false, sparse-checkout: scripts}
       - &node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -101,6 +106,7 @@ jobs:
     steps:
       - &main
         uses: *checkout
+        env: *fetchLimits
         with: {ref: main, fetch-depth: 0, persist-credentials: false}
       - *node
       - &python
@@ -116,7 +122,6 @@ jobs:
           path: ${{ runner.temp }}/delivery
       - if: needs.plan.outputs.kind == 'code'
         env:
-          DELIVERY_SEED: ${{ runner.temp }}/delivery
           TREE: ${{ needs.plan.outputs.tree }}
           BASE: ${{ needs.plan.outputs.base }}
         run: |
@@ -126,6 +131,23 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$HEAD"
           git merge --no-ff --no-edit "$HEAD"
           test "$(git rev-parse HEAD^{tree})" = "$TREE"
+      # A site build normally downloads 39,000 files. Only the credential-free
+      # build restores this exact pin. Setup rehashes every file, repairs misses,
+      # and the site build checks the full inventory again before packaging.
+      - if: needs.plan.outputs.kind == 'code'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: '1'
+        with:
+          key: site-tiles-v1-${{ runner.os }}-${{ hashFiles('tiles.json') }}
+          path: tiles
+      - if: needs.plan.outputs.kind == 'code'
+        env:
+          DELIVERY_SEED: ${{ runner.temp }}/delivery
+          TREE: ${{ needs.plan.outputs.tree }}
+          BASE: ${{ needs.plan.outputs.base }}
+        run: |
           npm run setup -- --no-browser
           npm test
           node --test tests/integration/*.test.mjs
@@ -301,9 +323,11 @@ jobs:
     steps:
       - if: needs.plan.outputs.kind == 'code'
         uses: *checkout
+        env: *fetchLimits
         with: {ref: main, fetch-depth: 0, persist-credentials: false}
       - if: inputs.prepared_run || needs.plan.outputs.kind == 'model' || needs.plan.outputs.kind == 'catalog'
         uses: *checkout
+        env: *fetchLimits
         with:
           ref: main
           fetch-depth: 0
@@ -398,6 +422,7 @@ jobs:
     permissions: {contents: read, pull-requests: write, actions: write}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env: *fetchLimits
         with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
       - if: inputs.operation != 'release' && !cancelled()
         run: node scripts/release-comment.mjs ready
