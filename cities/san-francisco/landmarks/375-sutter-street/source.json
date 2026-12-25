@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/375-sutter-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original stylized model of the seven-storey 1907 building at 371-375 Sutter Street, home of the Wilkes Bashford store. Measured: DataSF outline, 9.1 degree orientation and street position. USGS laser returns, above a 25.0 m datum, give the main roof (26.1 m), raised front cap (27.6 m), side and rear parapets (26.7 m), plant screen (29.7 m), platform (27.9 m), west roof house (28.9 m), highest plant unit (31.35 m), 21 m depth, sidewalk slope and entrance canopy position. The laser outline sits about 0.8 m south of the DataSF footprints here. The model keeps laser sizes but moves them 0.8 m north so the street wall meets its neighbors, which are drawn from the footprints. Seen in photographs: stone two-storey base with large openings, gray-buff brick with paired sash windows and corbelled bands, stone belt below the top storey, bracketed cornice, west-bay fire escape, blade banner, canopy and tan east wall. Estimated: four equal bays (consistent with the canopy position), storey and sill heights, top-storey surround, bracket count, side window rows, rear windows, banner size, small vents, colors and lit rooms. No photo of the full front was found. Banner and canopy panels are blank and no lettering or logos are included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0012017, area_id 12017, block and lot 0294016. Filtered row 12016. Pack san-francisco/3/1_2/129",
+      "use": "Site, outline, orientation, street wall position and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT to d10, 32 m half-width square centred on -122.4064624, 37.7893269",
+      "use": "Roof levels, parapets, plant screen and rooftop blocks, canopy extent, depth and sidewalk slope.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, capture date not shown by the request. Checked the pale roof, raised plant enclosure west of centre with bright units, clear roof along the east side, low roof to the east and court to the south. South half is in shadow and the image is coarse. Not traced or measured.",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40670,37.78915,-122.40622,37.78950&bboxSR=4326&imageSR=26910&size=900,830&format=png&f=image",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "June 2022 street view. Stone base, dark metal fascia, second-storey windows, belt, brick piers with paired windows, blank side wall windows, canopy and banner position.",
+      "url": "https://commons.wikimedia.org/wiki/File:Charlie_Low's_Forbidden_City.jpg",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "2021 view from the garage opposite. West end of the upper front beside 391 Sutter: brick color, bracketed cornice, belt below the top storey, fire escape.",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_2021.jpg",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "2012 view of the low neighbors on Sutter Street and the relation of the block.",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_San_Francisco_(17403809422).jpg",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Assessor roll for 375 Sutter: built 1907, seven storeys, commercial retail. Confirms the current address and building.",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0294016&closed_roll_year=2025",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Building permits: seven storeys, new facade for the first two floors filed 1983, all-floor interior remodel filed 2011. No demolition of the building listed.",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0294&lot=016",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Current store identity and the renovation of the historic building.",
+      "url": "https://www.hathawaydinwiddie.com/project/wilkes-bashford/",
+      "terms": "reference-only"
+    }
+  ]
+}
