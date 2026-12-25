@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "london-royal-opera-house/opera-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Royal Opera House, Bow Street, Covent Garden, as completed in 1999. One connected building: the 1858 theatre, the Floral Hall (Paul Hamlyn Hall), the 1982 west extension and the 1999 Piazza, Russell Street and Bow Street ranges. From the OS outline, which is generalized and gives approximate placement only: position, 129.4 degree turn, 114 m Bow Street side, 110 m Floral Street side and the Piazza corner. Published by the Survey of London: theatre width 37.6 m (123 ft 6 in), portico projection 5.5 m (18 ft), stage depth 27 m (89 ft), columns 11 m (36 ft) high and 1.12 m thick. Bay counts follow the Survey of London and the National Heritage List text. Estimated: every other height, including the 44 m fly tower. The list entry says the tower is over 50 m without stating a datum. Street views suggest less above the pavement, so 44 m is a compromise and could be wrong by 8 m or more. Also estimated: Floral Hall vault radius and depth, the depth of each range, Piazza arcade bay counts, attic and studio roof layout, roof vents, skylights and window sizes. The site is modeled flat. The lot apron is 0.4 m wide because Floral Street is narrow and the walls meet the pavement. The live check still notes mapped road centerlines within 2.5 m of the lot. None crosses it. Overhead comparison was not possible. The Environment Agency index lists a 40 cm RGB orthophoto of 2007 to 2008 for this square, but it is delivered as ECW, which the installed GDAL cannot decode, and no other permitted overhead photo was found. Roof plan follows written descriptions and street photos. Sculpture, reliefs, royal arms, lettering and logos are left out. Niche figures are plain forms and the Russell Street sign panel is blank. The separate Royal Ballet School and its bridge over Floral Street are not included. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "os-openmap-local-tq",
+      "record": "Building 5EBD54BF-4C85-42A3-94F3-86F26493AA22",
+      "use": "Approximate site position, orientation, block outline, street-front lengths and replacement mask. The record is generalized and merges a neighboring block across Floral Street, which was left out.",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.british-history.ac.uk/survey-london/vol35/pp86-108",
+      "use": "Survey of London, volume 35. Theatre width and length, portico projection, column size, stage depth, ten south bays, nine Floral Street bays, seven-bay front and roof structure."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://britishlistedbuildings.co.uk/101066392-royal-opera-house-st-jamess-ward",
+      "use": "Text of National Heritage List entry 1066392. Phases, materials, James Street and Russell Street bays, arcade and loggia, gabled and sawtooth roofs, and a fly tower described as over 50 m tall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Royal_Opera_House",
+      "use": "Current name, Bow Street address, 1997 to 1999 rebuilding and the Paul Hamlyn Hall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Opera_House-Covent_Garden-London.jpg",
+      "use": "Bow Street portico, conservatory, niches, pediment and cream paint. Proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Royal_Opera_House,_Covent_Garden,_London_WC2_-_geograph.org.uk_-_4481270.jpg",
+      "use": "Attic parapet, urns, plain red banners and the junction with the Floral Hall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_the_glass_frontage_of_the_Royal_Opera_House_from_Bow_Street_-_geograph.org.uk_-_5495336.jpg",
+      "use": "Floral Hall front with six arched bays, fan window, vault, side aisles and the glass slot."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:ROH_terrace_Covent_Garden.jpg",
+      "use": "Open loggia, copper roof, dentilled cornice and upper windows of the Piazza range."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:London_-_Covent_Garden_-_View_North_on_Royal_Opera_House_Covent_Garden,_renovated_%26_enlarged_2000_by_Dixon_Jones_BDP.jpg",
+      "use": "Tuscan arcade, mezzanine openings, James Street arch, steel balconies and canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_the_Royal_Opera_House_from_outside_Covent_Garden_Market_-_geograph.org.uk_-_3294711.jpg",
+      "use": "Inner Piazza corner, ochre attic and hipped gray studio roof with rooflights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:London_-_Covent_Garden_-_View_West_on_Covent_Garden_Market_1830_by_Neo-Classical_Architect_Charles_Fowler_-_View_NW_on_Covent_Garden_Theatre,_renovated_%26_enlarged_2000_by_Dixon_Jones_BDP.jpg",
+      "use": "Fly tower with corner ornaments above the Piazza roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://environment.data.gov.uk/spatialdata/survey-index-files/wfs?request=GetCapabilities&service=WFS",
+      "use": "Environment Agency photography index, checked 2026-12-25. Lists Ortho_RGB_P00012498, flown 2007 to 2008, for this square. The image itself could not be opened."
+    }
+  ]
+}
