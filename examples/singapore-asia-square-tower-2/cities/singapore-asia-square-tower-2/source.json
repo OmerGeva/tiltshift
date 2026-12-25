@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-asia-square-tower-2",
+  "checked": "2026-12-25",
+  "scope": "Single standalone lot for Asia Square Tower 2, 12 Marina View. Tower 1 and the shared podium are outside this lot.",
+  "datasets": {
+    "tower-position": {
+      "name": "Wikidata contributors, Asia Square Tower 2 (Q28873211)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28873211.json?revision=1330629967",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center of Tower 2 from P625 only.",
+      "sha256": {
+        "Q28873211.json": "056170be185c9d1ff53d33b02750d3e473640446c93c2378b28d22fc8e878f8f"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Orientation of the block's street grid and the approximate width of one tower shaft, from a single 0.8931 confidence outline. Not used as a surveyed measurement."
+    }
+  }
+}
