@@ -4,7 +4,8 @@ from art import circle, curtain, floodlit, glass, glow, metal, rectangle, warm, 
 
 PLACE = dict(name="Miami Tower", at=[-80.19139184, 25.77217468], angle=1.89,
              group="attraction", view=[0, 0, 86, 17.5, 60, -36], detail=52,
-             replace=[[(-37.4, -37.4), (37.4, -37.4), (37.4, 37.4), (-19.06, 37.4), (-37.4, 19.06)]])
+             replace=[[(-37.4, -37.4), (37.4, -37.4), (37.4, 37.4), (-19.06, 37.4), (-37.4, 19.06)]],
+             lot=dict(ground=[-37.8, -37.8, 37.8, 37.8], surface="plaza"))
 
 # The plan is symmetric about the northwest to southeast diagonal.
 E = 37.4                      # half width of the block
