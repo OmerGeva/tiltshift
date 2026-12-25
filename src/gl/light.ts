@@ -1,22 +1,44 @@
 import {dot,type Camera} from '../camera';
+import type {Batch} from './scene';
 import type {Vec3} from '../types';
+
+type Caster=Pick<Batch,'id'|'motion'|'offset'|'cover'>;
+
+// With unchanged geometry and light, depth is a minimum. Inserting more
+// casters cannot expose an old surface. Require the old sequence to be a
+// subsequence of the new one so even a single replacement forces a clear.
+function inserted(previous:number[],batches:Caster[]){
+  if(!previous.length||batches.length<=previous.length)return;
+  const indices:number[]=[];
+  let j=0;
+  for(let i=0;i<batches.length;i++){
+    if(batches[i].id===previous[j])j++;
+    else indices.push(i);
+  }
+  return j===previous.length?indices:undefined;
+}
 
 /** Late tiles arrive one at a time. Collect them for a few frames of a
  * gesture instead of drawing the whole shadow map again for each one. The
  * light's own footprint never waits. */
 export class ShadowClock {
   private place='';
-  private content='';
+  private content:number[]=[];
+  private fixed?:Camera;
+  added?:number[];
   private stamp=-Infinity;
   private camera?:Camera;
   late=false;
-  due(place:string,batches:{id:number}[],camera:Camera) {
+  due(place:string,batches:Caster[],camera:Camera) {
     const now=performance.now(),same=place===this.place,moving=camera!==this.camera;
-    const content=batches.map(b=>b.id).join(':');
+    this.added=undefined;
     this.late=false;this.camera=camera;
-    if(same&&content===this.content)return false;
+    if(same&&batches.length===this.content.length&&batches.every((b,i)=>b.id===this.content[i]))return false;
     if(same&&moving&&now-this.stamp<100){this.late=true;return false;}
-    this.place=place;this.content=content;this.stamp=now;
+    const fixed=!batches.some(b=>b.cover||b.offset||b.motion);
+    if(fixed&&same&&camera===this.fixed)this.added=inserted(this.content,batches);
+    this.fixed=fixed?camera:undefined;
+    this.place=place;this.content=batches.map(b=>b.id);this.stamp=now;
     return true;
   }
 }
