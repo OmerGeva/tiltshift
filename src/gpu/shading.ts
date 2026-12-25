@@ -1557,7 +1557,7 @@ fn fragment_main(){
   var scene:vec4f=sample_image(st);
   var z:f32=range;
   var paint:bool=drape && scene.a < 1. && abs(scene.a - 254. / 255.) > .00195;
-  if(hasDepth && (paint || alpha < 1. || ground < 1.)){
+  if(hasDepth && (paint || alpha < 1. || ground < 1. || host.x > 0.)){
     var d:f32=sample_zbuf(st).r;
     z=clip.x * clip.y / (clip.y - d * (clip.y - clip.x));
     if(lots == 0 && alpha < 1. && d < 1.){
@@ -1610,7 +1610,7 @@ fn fragment_main(){
       scene.rgb=scene.rgb * (1. - nativeLine.a) + nativeLine.rgb;
     }
   }
-  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),among > .5);
+  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),among > .5 || (lots == 0 && host.x > 0.));
   color=vec4f(scene.rgb * alpha,alpha);
 }`};
 
