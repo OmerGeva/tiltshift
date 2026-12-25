@@ -45,7 +45,7 @@ await session(async(browser,origin)=>{
     await page.keyboard.press('Escape');await panel.waitFor({state:'hidden'})
     // From the first suggestions to an answer, the list never blinks.
     await input.fill('');await input.focus();await panel.waitFor()
-    await page.evaluate(()=>{window.blinks=0;const n=document.querySelector('.found');new MutationObserver(()=>{if(n.hidden)blinks++}).observe(n,{attributes:true,attributeFilter:['hidden']})})
+    await page.evaluate(()=>{window.blinks=0;const n=document.getElementById('search');new MutationObserver(()=>{if(!n.classList.contains('open'))blinks++}).observe(n,{attributes:true,attributeFilter:['class']})})
     await page.keyboard.type('99 zz',{delay:60});await page.waitForTimeout(900)
     assert.equal(await page.evaluate(()=>blinks),0)
     assert.deepEqual(errors,[]);await page.close()
@@ -87,7 +87,7 @@ await session(async(browser,origin)=>{
     assert.ok(await page.evaluate(()=>map.getZoom())<13);assert.equal(await page.locator('.pin').count(),1)
     assert.equal(await page.locator('#city').inputValue(),'');assert.ok(!new URL(page.url()).searchParams.get('city'))
     await input.focus();await page.keyboard.type('10 rue de rivoli');await page.waitForTimeout(500)
-    assert.deepEqual([near[0],near.at(-1)],['new-york','2.3,48.9'])
+    assert.deepEqual([near[0].replace(/\d,/,','),near.at(-1)],['-73.9,40.74','2.35,48.85'])
     await input.fill('');await page.waitForFunction(()=>document.querySelectorAll('#search li:not([hidden])').length===4)
     assert.deepEqual(errors,[]);await page.close()
   }
@@ -131,7 +131,7 @@ await session(async(browser,origin)=>{
     assert.deepEqual(errors,[]);await page.close()
   }
   async function phone(){
-    for(const [width,height] of [[320,568],[375,667],[390,844],[844,390],[768,1024]]){
+    for(const [width,height] of [[320,568],[375,667],[390,844],[844,390],[768,1024],[382,580],[594,368],[669,867],[951,585],[385,571]]){
       const {page,errors,input,rows}=await open(()=>({json:{results:Array.from({length:5},(_,i)=>row(i+' A Very Long Street Name That Does Not Fit Boulevard'))}}),
         {viewport:{width,height},hasTouch:true,isMobile:true})
       const hit=await page.evaluate(()=>{
@@ -140,18 +140,70 @@ await session(async(browser,origin)=>{
           if((a==='search'||b==='search')&&p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom)out.push(a+'/'+b)}
         return out})
       assert.deepEqual(hit,[],'nothing overlaps at '+width+'x'+height)
-      await page.touchscreen.tap(...await page.locator('#search').evaluate(n=>{const r=n.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}))
+      await page.touchscreen.tap(...await input.evaluate(n=>{const r=n.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}))
       await input.fill('12 long');await page.locator('.credit:visible').waitFor()
-      const box=await page.locator('.found').boundingBox()
+      await page.waitForFunction(()=>{const f=document.querySelector('.found'),i=f.firstElementChild;return f.offsetHeight===Math.min(i.offsetHeight,parseFloat(getComputedStyle(f).maxHeight))})
+      const box=await page.locator('#search').boundingBox()
+      // Nothing peeks out from below the open search.
+      await page.waitForTimeout(220)
+      const under=await page.evaluate(b=>['aside','#share','#zoom','#locate'].filter(s=>{const n=document.querySelector(s),r=n.getBoundingClientRect()
+        return getComputedStyle(n).visibility!=='hidden'&&r.left<b.x+b.width&&r.right>b.x&&r.top<b.y+b.height&&r.bottom>b.y}),box)
+      assert.deepEqual(under,[],'covered at '+width+'x'+height)
       assert.ok(box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height,JSON.stringify([width,height,box]))
       assert.ok(await input.evaluate(n=>parseFloat(getComputedStyle(n).fontSize))>=16,'iOS zooms in on smaller text')
       await rows.first().tap();await page.locator('.pin').waitFor()
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('aside')).opacity==='1')
+      assert.deepEqual(errors,[]);await page.close()
+    }
+  }
+  async function bar(){
+    // It widens and opens in place, while map labels keep to its closed size.
+    const {page,errors,input}=await open(()=>({json:{results:[row('350 5th Avenue')]}}),{reducedMotion:'no-preference'})
+    const box=()=>page.locator('#search').boundingBox(),closed=await box(),rest=await page.locator('header').boundingBox()
+    await input.focus()
+    const steps=await page.evaluate(async()=>{const n=document.getElementById('search'),all=[],from=performance.now()
+      while(performance.now()-from<450){await new Promise(requestAnimationFrame);all.push([n.offsetWidth,n.offsetHeight])}
+      return all})
+    const wide=await box()
+    assert.ok(steps.some(([w,h])=>w>closed.width&&w<wide.width&&h>closed.height&&h<wide.height),'grows step by step')
+    assert.deepEqual([wide.x,wide.y,wide.width],[closed.x,closed.y,440]);assert.ok(wide.height>200)
+    assert.deepEqual(await page.locator('header').boundingBox(),rest)
+    await page.keyboard.press('Escape');await page.waitForTimeout(400);assert.deepEqual(await box(),closed)
+    assert.deepEqual(errors,[]);await page.close()
+  }
+  async function menu(){
+    // Places with a model or two stay out of the menu, except while they are on.
+    const {page,errors,input}=await open(()=>({json:{results:[]}}),{url:'/map?local&city=yale'})
+    const names=()=>page.locator('#city option:not([hidden])').allTextContents(),main=['Boston','New York','San Francisco','Austin','Washington, DC']
+    assert.equal(await page.locator('#city').inputValue(),'yale');assert.equal((await names()).length,6)
+    await input.focus();await page.keyboard.type('flatiron');await page.keyboard.press('Enter')
+    await page.waitForFunction(()=>map.tiltshift.city==='new-york'&&!map.isMoving(),null,{timeout:20000})
+    assert.deepEqual(await names(),main)
+    await input.focus();await page.keyboard.type('harkness');await page.keyboard.press('Enter')
+    await page.waitForFunction(()=>map.tiltshift.city==='yale'&&!map.isMoving(),null,{timeout:20000})
+    assert.equal(await page.locator('#city').inputValue(),'yale');assert.equal((await names()).length,6)
+    await page.locator('#city').selectOption('boston');await page.waitForFunction(()=>map.tiltshift.city==='boston')
+    assert.deepEqual(await names(),main);assert.deepEqual(errors,[]);await page.close()
+  }
+  async function duo(){
+    // As Safari reports the closed iPhone Duo. Its own column can't be drawn here.
+    for(const [width,height] of [[382,580],[594,368]]){
+      const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 Version/27.1 Mobile/15E148 Safari/604.1'}),errors=watch(page)
+      await page.addInitScript(()=>{for(const [k,v] of [['width',466],['height',678]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
+      await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
+      const got=await page.evaluate(()=>({map:map.getCanvas().clientWidth,page:document.documentElement.clientWidth,
+        out:[...document.querySelectorAll('.pane,#credits')].filter(n=>n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth+.5).map(n=>n.id||n.tagName)}))
+      assert.deepEqual(got,{map:width+84,page:width,out:[]})
+      // Unfolding gives an ordinary page, without a reload.
+      await page.evaluate(()=>{for(const [k,v] of [['width',669],['height',951]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
+      await page.setViewportSize({width:669,height:867});await page.waitForFunction(()=>map.getCanvas().clientWidth===669)
       assert.deepEqual(errors,[]);await page.close()
     }
   }
   const failed=[]
   const run=f=>f().then(()=>console.log('ok',f.name),e=>{failed.push(f.name);console.error('not ok',f.name,e.message)})
   await Promise.all([typing,choosing,elsewhere].map(run))
+  await Promise.all([bar,menu,duo].map(run))
   await Promise.all([closed,broken,early,phone,abroad,retry,recovers].map(run))
   if(failed.length)process.exitCode=1
 })

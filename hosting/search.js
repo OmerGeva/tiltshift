@@ -1,9 +1,13 @@
 // Address suggestions for the map. The key stays here, and one secret turns
 // the feature off without a deploy. See docs/integration/search.md.
-import {tidy,worthAsking} from '../site/ui/query.js'
+import {fits,terms,tidy,worthAsking} from '../site/ui/query.js'
 
 const upstream='https://api.geoapify.com/v1/geocode/autocomplete'
 const most=80,shown=5,patience=6000
+// Of two lookups, the second gets this long after the first.
+const grace=1500
+// How far a place can be, in metres, and still count as around here.
+const around=25000
 // Shared by everybody near one Cloudflare location.
 const kept=3600
 // What people type for a city that is not the one on screen, always last.
@@ -38,7 +42,7 @@ export function where(text,near,cities){
   const tail=' '+text.replace(/^(\d[\d-]*\s+)?\S+/,'').trim()
   for(const id in names)if(names[id].test(tail)&&known(id))return known(id).origin
   if(known(near))return known(near).origin
-  if(!/^-?\d{1,3}(\.\d)?,-?\d{1,2}(\.\d)?$/.test(near??''))return
+  if(!/^-?\d{1,3}(\.\d{1,2})?,-?\d{1,2}(\.\d{1,2})?$/.test(near??''))return
   const [lng,lat]=near.split(',').map(Number)
   if(Math.abs(lng)<=180&&Math.abs(lat)<=90)return [lng,lat]
 }
@@ -79,11 +83,26 @@ export function results(found,text,cities){
   return out.sort((a,b)=>a.rank-b.rank).slice(0,shown).map(({rank,...r})=>r)
 }
 
-async function ask(text,origin,env,signal,type){
+const metres=([x,y],r)=>Math.hypot(((r.lon-x+540)%360-180)*Math.cos(y*Math.PI/180),r.lat-y)*111195
+/** Put what is around here together with what is known everywhere. The nearest
+ * Starbucks is the likely one, and the nearest Eiffel Tower is in Virginia. */
+export function blend(text,origin,close,wide){
+  const said=terms(text).join(' '),exact=r=>!!r.name&&terms(r.name).join(' ')===said
+  const here=close.filter(r=>metres(origin,r)<around)
+  const fit=here.filter(r=>fits(text,{title:r.name??r.address_line1??'',detail:[r.address_line1,r.address_line2].join(' ')}))
+  // Only the best known one counts, not any shop that happens to match.
+  const known=wide.slice(0,1).filter(exact)
+  return [...new Set([
+    // Paris is the city, even next to a bar of that name.
+    ...known.filter(r=>zooms[r.result_type]),
+    ...here.filter(exact),...known,...fit,...wide,...close])]
+}
+
+async function ask(text,{bias,type},env,signal){
   const url=new URL(upstream)
   // More than we show, to have enough left without the repeats.
   const q={text,format:'json',lang:'en',limit:'12',apiKey:env.GEOAPIFY_API_KEY,
-    ...origin&&{bias:'proximity:'+origin.join()},...type&&{type}}
+    ...bias&&{bias},...type&&{type}}
   for(const name in q)url.searchParams.set(name,q[name])
   const answer=await fetch(url,{signal,headers:{origin:'https://tiltshiftmaps.com'}})
   if(!answer.ok){
@@ -91,6 +110,22 @@ async function ask(text,origin,env,signal,type){
     throw Object.assign(Error('Search returned HTTP '+answer.status),{status:answer.status})
   }
   return (await answer.json()).results??[]
+}
+
+// Near the map and worldwide at once. A slow or failed half does not hold up
+// the other, but then the answer is not worth keeping.
+async function both(text,origin,env,signal){
+  const lists=[],errors=[]
+  const asks=[{bias:'proximity:'+origin.join()},{bias:'countrycode:none'}].map((how,i)=>
+    ask(text,how,env,signal).then(found=>{lists[i]=found},error=>{errors.push(error)}))
+  let timer
+  await Promise.race(asks)
+  await Promise.race([Promise.all(asks),new Promise(done=>{timer=setTimeout(done,grace)})])
+  clearTimeout(timer)
+  // Nothing usable yet, so wait for the other one after all.
+  if(!lists.some(l=>l?.length))await Promise.all(asks)
+  if(!lists[0]&&!lists[1])throw errors[0]
+  return {found:blend(text,origin,lists[0]??[],lists[1]??[]),whole:!!lists[0]&&!!lists[1]}
 }
 
 export async function search(request,env,ctx,cities){
@@ -105,10 +140,10 @@ export async function search(request,env,ctx,cities){
   if(!worthAsking(text))return say({results:[]})
   for(const pair of short)text=text.replace(...pair).replace('washington washington','washington')
 
-  // The nearest 350 5th Ave is the likely one. The nearest Eiffel Tower is in
-  // Virginia, so a name goes by how well known it is.
-  const only=streetOnly(text),local=only||numbered.test(text)
-  const origin=local?where(tidy(raw),url.searchParams.get('near'),cities):undefined
+  // The nearest 350 5th Ave is the likely one. A name can be a shop around the
+  // corner or a landmark abroad, so it takes a look at both.
+  const only=streetOnly(text),local=only||numbered.test(text)||/^\d{5}$/.test(text)
+  const origin=where(tidy(raw),url.searchParams.get('near'),cities)
   const copy=new Request(url.origin+'/search?'+new URLSearchParams({q:text,near:origin?.join()??''}))
   const store=globalThis.caches?.default
   const hit=await store?.match(copy).catch(()=>undefined)
@@ -120,10 +155,20 @@ export async function search(request,env,ctx,cities){
   if(allowed.some(a=>a&&!a.success))return say({error:'Slow down'},429,'no-store',{'retry-after':'20'})
   try{
     const signal=AbortSignal.timeout(patience)
-    let list=results(await ask(text,origin,env,signal,only&&'street'),text,cities)
+    // Without this, the service prefers the country that the Worker runs in.
+    const bias=origin?'proximity:'+origin.join():'countrycode:none'
+    let list=[],whole=true
+    const names=async()=>{
+      const answer=await both(text,origin,env,signal)
+      whole=answer.whole
+      return results(answer.found,text,cities)
+    }
+    if(local||!origin)list=results(await ask(text,{bias,type:only&&'street'},env,signal),text,cities)
+    else list=await names()
     // Not a street after all.
-    if(!list.length&&only)list=results(await ask(text,undefined,env,signal),text,cities)
+    if(!list.length&&only)list=origin?await names():results(await ask(text,{bias},env,signal),text,cities)
     const data={results:list}
+    if(!whole)return say(data)
     if(store)ctx?.waitUntil(store.put(copy,say(data,200,'public, max-age='+kept)).catch(()=>{}))
     return say(data,200,'private, max-age=300')
   }catch(error){

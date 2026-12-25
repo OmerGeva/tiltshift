@@ -2,15 +2,18 @@
 body{margin:0;overflow:hidden}
 :root:has(body.night){background:#151835;color-scheme:dark}
 body.night{--ink:#f8f8fa;--paper:#172037ed;color:var(--ink);color-scheme:dark;background:#151835}
-#map{position:absolute;inset:0;background:#f4f0e7}
+/* See ui/strip.js. The map runs on below Safari's side column. Buttons and
+   labels stay out of it. */
+#map{position:absolute;inset:0 calc(-1 * var(--strip,0px)) 0 0;background:#f4f0e7}
+#strip{position:absolute;inset:0 auto 0 100%;width:var(--strip,0px);pointer-events:none}
+.strip,.strip body{touch-action:pan-y pinch-zoom}
+/* What Safari shows there if it can't draw the map. */
+.strip body{background:#f4f0e7}
+.strip body.night{background:#324a77}
 .night #map{background:#324a77}
 #ride{left:50%;bottom:calc(var(--bottom) + var(--h) + 10px);transform:translateX(-50%);width:auto;height:38px;white-space:nowrap;font-weight:550;font-size:15px;letter-spacing:-.02em;padding:0 18px}
 #ride:hover{background:var(--paper)}
 .pane{position:absolute;display:flex;align-items:center;gap:1px;background:var(--paper);border-radius:19px;box-shadow:inset 0 0 0 1px #ffffff22,0 1px 5px #0b143513,0 9px 28px #020e281d;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-header{min-height:var(--h);top:var(--top);left:var(--edge);padding:0 5px 0 10px;letter-spacing:-.035em}
-header strong{margin:0 14px 0 7px;font-size:17px;letter-spacing:-.04em}
-header a{color:inherit;text-decoration:none}
-header label{border-left:1px solid #90909055}
 label,select{cursor:pointer;font:inherit;text-align:center;color:inherit;font-weight:550;letter-spacing:-.02em}
 select{appearance:none;background:none;border:none;width:100%;height:100%;padding:0 28px 0 14px;text-align-last:center;text-overflow:ellipsis}
 label{position:relative;height:24px;display:flex;align-items:center}
@@ -19,7 +22,6 @@ label svg{position:absolute;right:8px;pointer-events:none;width:17px}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;display:grid;place-items:center;width:var(--h);height:var(--h);border-radius:17px;touch-action:manipulation}
 button:hover{background:#8882}
 button:active{transform:scale(.92)}
-button[aria-pressed=true]{color:#ec5932}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 aside{top:var(--top);right:var(--edge)}
 [hidden]{display:none}
@@ -31,12 +33,10 @@ aside{top:var(--top);right:var(--edge)}
   #light svg{transition:transform .46s cubic-bezier(.2,.75,.3,1),opacity .25s ease-in-out}
 }
 #zoom{right:var(--edge);flex-direction:column;top:50%;transform:translateY(-50%)}
-#labels{font:550 19px Georgia,serif;letter-spacing:-.05em}
 nav{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
 nav label{border-inline:1px solid #90909055;width:clamp(210px,calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px),265px)}
 #status{left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;padding:.8em 1.35em;font-weight:500}
-@media(max-width:510px){:root{--edge:12px;--h:44px}header strong{margin:0 8px 0 0}}
-@media(max-width:383px){aside{top:calc(var(--top) + var(--h) + 8px)}}
+@media(max-width:510px){:root{--edge:12px;--h:44px}}
 @media(max-height:440px){:root{--edge:10px;--h:44px}#zoom{top:auto;bottom:var(--bottom);transform:none}}
 #map{isolation:isolate}
 #map .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right)}
@@ -56,7 +56,6 @@ nav label{border-inline:1px solid #90909055;width:clamp(210px,calc(100vw - var(-
   left:50%;transform:translateX(-50%);font-size:15px;text-align:center;pointer-events:none}
 :root{--location:#0a6ded}
 body.night{--location:#62baff}
-@media(max-width:410px){header{padding-left:6px;font-size:15px}header select{padding-left:6px}}
 @media(max-width:365px){nav label{min-width:0;width:calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px)}}
 @media(max-height:490px) and (min-width:550px){
   #zoom{top:50%;bottom:auto;transform:translateY(-50%)}
@@ -65,7 +64,6 @@ body.night{--location:#62baff}
 @media(max-height:366px){#locate{right:auto;left:calc(var(--edge) + env(safe-area-inset-left));top:50%;transform:translateY(-50%)}}
 @supports(padding:max(0px)){
   #zoom,aside,#locate{right:calc(var(--edge) + env(safe-area-inset-right))}
-  header{left:calc(var(--edge) + env(safe-area-inset-left))}
 }
 #credits{position:absolute;right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);background:var(--paper);color:var(--ink);border-radius:12px 0 0 0;font-size:11px}
 #credits:not([hidden]){display:flex;align-items:center}
@@ -90,18 +88,29 @@ body.night{--location:#62baff}
 #share:disabled{opacity:.55}
 @media(max-height:610px){#share{right:auto;left:calc(var(--edge) + env(safe-area-inset-left));bottom:auto;top:calc(var(--top) + var(--h) + 10px)}}
 .still .pane{visibility:hidden}
-#search{position:absolute;z-index:3;top:var(--top);left:50%;width:360px;transform:translateX(-50%)}
-#search .pane{position:relative;height:var(--h);gap:0;cursor:text}
-#search .pane>svg{position:absolute;left:15px;width:20px;height:20px;opacity:.62;pointer-events:none}
-#search input{flex:1;min-width:0;height:100%;box-sizing:border-box;padding:0 6px 0 45px;border:0;outline:0;background:none;color:inherit;font:inherit;font-weight:500;letter-spacing:-.02em;text-overflow:ellipsis}
-#search input::placeholder{color:inherit;opacity:.58}
-#search .pane:focus-within{box-shadow:inset 0 0 0 1.5px var(--location),0 1px 5px #0b143513,0 9px 28px #020e281d}
-#search kbd{font:500 13px inherit;font-family:inherit;margin-right:13px;width:22px;height:22px;line-height:21px;text-align:center;border-radius:7px;box-shadow:inset 0 0 0 1px currentColor;opacity:.32;pointer-events:none}
-#search .pane:focus-within kbd,#search .clear:not([hidden]),#search:has(.clear:not([hidden])) kbd{display:none}
-#search .clear:not([hidden]){display:grid;width:34px;height:34px;margin-right:7px;border-radius:12px;opacity:.66}
-#search .clear svg{width:18px;height:18px}
-#search .found:not([hidden]){--row:54px;position:absolute;inset:calc(100% + 8px) 0 auto;box-sizing:border-box;padding:6px;border-radius:19px;background:var(--sheet);
-  box-shadow:0 0 0 1px #0b14350f,0 2px 6px #0b143514,0 14px 38px #020e2830;contain:layout style;overflow:hidden auto;max-height:calc(100dvh - var(--top) - var(--h) - 20px);overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+/* The header keeps the place of the closed bar, so labels on the map settle
+   around that. The bar itself grows over the map and opens downwards. */
+header{position:absolute;z-index:3;top:var(--top);left:calc(var(--edge) + env(safe-area-inset-left));height:var(--h);--sides:calc(var(--edge) * 2 + env(safe-area-inset-left) + env(safe-area-inset-right));width:min(336px,calc(100vw - var(--sides) - 2 * var(--h) - 10px))}
+#search{--row:54px;display:block;width:100%;overflow:hidden;contain:layout style}
+#search.typing{width:min(440px,calc(100vw - var(--sides)))}
+#search.open{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 0 0 1px #0b14350f,0 2px 6px #0b143514,0 14px 38px #020e2830}
+.bar{display:flex;align-items:center;height:var(--h)}
+.bar label{flex:none;max-width:calc(100% - 76px);border-right:1px solid #90909055}
+.bar select{field-sizing:content;padding:0 31px 0 18px;text-align-last:left;outline:0}
+.bar label svg{right:10px;opacity:.7}
+.bar form{flex:1;display:flex;align-items:center;min-width:0;height:100%}
+.bar input{flex:1;width:0;min-width:0;height:100%;box-sizing:border-box;padding:0 8px 0 15px;border:0;outline:0;background:none;color:inherit;font:inherit;font-weight:500;letter-spacing:-.02em;text-overflow:ellipsis}
+.bar input::placeholder{color:inherit;opacity:.55}
+.bar label:has(select:focus-visible){box-shadow:inset 0 0 0 2px var(--location);border-radius:9px}
+.bar kbd{font:500 13px inherit;font-family:inherit;margin-right:13px;width:22px;height:22px;line-height:21px;text-align:center;border-radius:7px;box-shadow:inset 0 0 0 1px currentColor;opacity:.32;pointer-events:none}
+.typing kbd,.bar .clear:not([hidden]),.bar:has(.clear:not([hidden])) kbd{display:none}
+.bar .clear:not([hidden]){display:grid;flex:none;width:34px;height:34px;margin-right:7px;border-radius:12px;opacity:.66}
+.bar .clear svg{width:18px;height:18px}
+@media(hover:none),(max-width:640px){.bar kbd{display:none}}
+@media(max-width:360px){.bar select{padding:0 27px 0 14px}.bar label svg{right:7px}.typing .bar label{max-width:52%}}
+.found{height:0;visibility:hidden;overflow:hidden auto;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;max-height:calc(100dvh - var(--top) - var(--h) - 12px)}
+.open .found{height:var(--found,0px);visibility:visible}
+.found>div{padding:6px;box-shadow:inset 0 1px #90909038;width:min(440px,calc(100vw - var(--sides)));box-sizing:border-box}
 :root{--sheet:#fff}
 body.night{--sheet:#1a2440}
 #search ul{list-style:none;margin:0;padding:0}
@@ -136,19 +145,21 @@ body.night{--sheet:#1a2440}
 .pin circle{fill:#fff}
 @media(prefers-reduced-motion:no-preference){
   .bones::after{animation:gleam 1.35s ease-in-out infinite}
-  .found:not([hidden]){animation:appear .13s ease-out}
+  #search{transition:width .26s cubic-bezier(.2,.8,.25,1),background-color .58s ease-in-out,color .18s ease-in-out .2s}
+  .found{transition:height .24s cubic-bezier(.2,.8,.25,1),visibility 0s .24s}
+  .open .found{transition-delay:0s}
 }
 @keyframes gleam{to{transform:translateX(100%)}}
-@keyframes appear{from{opacity:0;transform:translateY(-4px)}}
-/* Narrow screens start with just the icon. The field covers it, so that the
-   first tap already opens the keyboard. */
-@media(max-width:979px){
-  #search{left:calc(var(--edge) + env(safe-area-inset-left));top:calc(var(--top) + var(--h) + 10px);transform:none}
-  #search:not(:focus-within){width:var(--h)}
-  #search:not(:focus-within) .pane>svg{left:calc(50% - 10.5px);width:21px;height:21px;opacity:1}
-  #search:not(:focus-within) input{opacity:0;padding:0;cursor:pointer}
-  #search:not(:focus-within) :is(kbd,.clear){display:none!important}
-  #search:focus-within{top:var(--top);width:min(420px,calc(100vw - var(--edge) * 2 - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+@media(max-height:440px){#search{--row:46px}}
+/* On narrow screens the open search covers the controls on the right. */
+aside,#share,#zoom,#locate{--fade:opacity .18s ease-out,visibility 0s}
+@media(max-width:590px){
+  header:has(.typing)~aside,header:has(.open)~:is(#share,#zoom,#locate){opacity:0;visibility:hidden;--fade:opacity .18s ease-out,visibility 0s .18s}
 }
-@media(max-width:979px) and (max-height:610px){#share{left:calc(var(--edge) * 2 + var(--h) + env(safe-area-inset-left))}}
-@media(max-height:440px){#search .found:not([hidden]){--row:46px}}
+/* On short ones Share sits below the bar. */
+@media(max-height:610px){
+  header:has(.open)~#share{opacity:0;visibility:hidden;--fade:opacity .18s ease-out,visibility 0s .18s}
+}
+@media(prefers-reduced-motion:no-preference){
+  aside.pane,#share,#zoom,#locate{transition:background-color .58s ease-in-out,color .18s ease-in-out .2s,var(--fade)}
+}

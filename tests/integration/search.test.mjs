@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {results,search,streetOnly,where} from '../../hosting/search.js'
+import {blend,results,search,streetOnly,where} from '../../hosting/search.js'
+import {stripWidth} from '../../site/ui/strip.js'
 import {fits,indexPlaces,matchPlaces,needsStreet,nextPace,pauseFor,settled,terms,tidy,worthAsking} from '../../site/ui/query.js'
 
 const at=(id,name,lng,lat,places=[])=>({id,name,origin:[lng,lat],scale:[84000,111000],bounds:[-20000,-20000,20000,20000],places})
@@ -50,8 +51,8 @@ test('a city at the end of the text wins over the one on the map',()=>{
   assert.equal(id('350 5th ave brooklyn','boston'),'new-york')
   for(const text of ['austin st','71 austin st','15 queens blvd','200 boston','boston'])assert.equal(id(text),'new-york',text)
   assert.equal(id('350 5th','somerset'),undefined);assert.equal(id('350 5th',''),undefined)
-  assert.deepEqual(where('10 downing st','-0.1,51.5',cities),[-.1,51.5])
-  for(const near of ['-0.12345,51.5','200,10','10,95','1,2,3','a,b',null])assert.equal(where('10 downing st',near,cities),undefined,near)
+  assert.deepEqual(where('10 downing st','-0.13,51.5',cities),[-.13,51.5])
+  for(const near of ['-0.12345,51.5','200,10','10,95','-0.123,51.5','1,2,3','a,b',null])assert.equal(where('10 downing st',near,cities),undefined,near)
 })
 test('suggestions are addresses, once each and from anywhere',()=>{
   const list=results([row('352','5th Avenue',-73.985,40.748),row('350','5th Avenue',-73.98569,40.74818,{name:'Starbucks',result_type:'amenity'}),
@@ -100,10 +101,37 @@ test('other sites, long texts and too many requests stop here',async t=>{
   assert.equal(limited.status,429);assert.ok(limited.headers.get('retry-after'))
   assert.equal(calls.length,0)
 })
-test('one request reaches the whole world, and a name ignores what is near',async t=>{
-  const {calls,ask}=setup(t)
-  await ask('500 new brunswick rd somerset nj');await ask('eiffel tower');await ask('10 downing st',{near:'-0.1,51.5'})
-  assert.deepEqual(calls.map(c=>[c.url.searchParams.get('bias'),c.url.searchParams.get('filter')]),[['proximity:'+cities[1].origin.join(),null],[null,null],['proximity:-0.1,51.5',null]])
+test('an address looks near the map, and a name also everywhere',async t=>{
+  const {calls,ask}=setup(t),home='proximity:'+cities[1].origin.join()
+  const biases=async(...q)=>{calls.length=0;await ask(...q);return calls.map(c=>c.url.searchParams.get('bias'))}
+  assert.deepEqual(await biases('500 new brunswick rd somerset nj'),[home])
+  assert.deepEqual(await biases('200 7th ave',{near:'-73.98,40.67'}),['proximity:-73.98,40.67'])
+  assert.deepEqual(await biases('10001'),[home])
+  assert.deepEqual(await biases('eiffel tower'),[home,'countrycode:none'])
+  assert.deepEqual(await biases('starbucks boston'),['proximity:'+cities[0].origin.join(),'countrycode:none'])
+  assert.deepEqual(await biases('eiffel tower',{near:''}),['countrycode:none'])
+})
+test('chains go by distance and famous names by fame',()=>{
+  const here=[-73.98,40.67],at=(name,lon,lat,result_type='amenity')=>({name,lon,lat,result_type})
+  const first=(text,close,wide)=>blend(text,here,close,wide).map(r=>[r.name,r.lon])
+  const near=at('Starbucks',-73.98,40.675),far=at('Starbucks',-74.48,40.46)
+  assert.deepEqual(first('starbucks',[near,at('Starbucks',-75,40)],[far])[0],['Starbucks',-73.98])
+  assert.deepEqual(first('starbu',[near],[far])[0],['Starbucks',-73.98])
+  const tower=at('Eiffel Tower',2.29,48.86)
+  assert.deepEqual(first('eiffel tower',[at('Eiffel Tower Gifts',-73.99,40.7),at('Eiffel Tower',-77.4,37.8)],[tower])[0],['Eiffel Tower',2.29])
+  assert.deepEqual(first('paris',[at('Paris',-73.98,40.68)],[at('Paris',2.35,48.85,'city')]),[['Paris',2.35],['Paris',-73.98]])
+  const katz=at("Katz's Delicatessen",-73.987,40.722)
+  assert.deepEqual(first('katz deli',[katz],[katz,at('Katz Deli',-84.3,35.4)])[0],["Katz's Delicatessen",-73.987])
+  const museum=at('Brooklyn Museum',-73.963,40.671),stop=at('Eastern Parkway-Brooklyn Museum',-73.964,40.672)
+  assert.deepEqual(first('brooklyn museum',[stop],[museum,stop]),[['Brooklyn Museum',-73.963],['Eastern Parkway-Brooklyn Museum',-73.964]])
+})
+test('half an answer is shown but not kept',async t=>{
+  let puts=0
+  const {ask,env}=setup(t,n=>n===1?new Response('no',{status:500}):Response.json({results:[{name:'Eiffel Tower',lon:2.29,lat:48.86,result_type:'amenity',country_code:'fr',country:'France'}]}))
+  globalThis.caches={default:{match:async()=>undefined,put:async()=>{puts++}}}
+  const answer=await ask('eiffel tower',{},env,{waitUntil(){}})
+  assert.equal(answer.status,200);assert.equal((await answer.json()).results.length,1)
+  assert.equal(puts,0);assert.equal(answer.headers.get('cache-control'),'no-store')
 })
 test('places abroad read like places abroad',()=>{
   const at=(more)=>({lon:2.35,lat:48.85,...more}),list=(found,text)=>results(found,text,cities).map(r=>[r.title,r.detail,r.kind,r.zoom>0])
@@ -124,8 +152,8 @@ test('a street without a number asks for streets, not random houses',async t=>{
   const {results:list}=await (await ask('park ave')).json()
   assert.deepEqual(list.map(r=>[r.title,r.kind]),[['Park Avenue','street']]);assert.equal(calls.length,1);assert.equal(calls[0].url.searchParams.get('type'),'street')
   await ask('deli on park ave')
-  assert.equal(calls.length,3);assert.equal(calls[2].url.searchParams.get('type'),null)
-  await ask('350 5th ave');assert.equal(calls[3].url.searchParams.get('type'),null)
+  assert.equal(calls.length,4);assert.equal(calls[2].url.searchParams.get('type'),null)
+  await ask('350 5th ave');assert.equal(calls[4].url.searchParams.get('type'),null)
 })
 test('a repeated search is free, and a failure is not kept or logged with its text',async t=>{
   const saved=new Map(),waits=[]
@@ -140,4 +168,12 @@ test('a repeated search is free, and a failure is not kept or logged with its te
   assert.equal([...saved.values()][0].headers.get('cache-control'),'public, max-age=3600')
   // The switch also covers what was kept.
   assert.equal((await ask('350 5th ave',{},{...env,SEARCH_OFF:'1'},ctx)).status,503)
+})
+test('only the closed iPhone Duo has a side column to fill',()=>{
+  const at=(width,screen,landscape=false,userAgent='Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X)')=>stripWidth({width,screen:{width:screen[0],height:screen[1]},landscape,userAgent})
+  assert.equal(at(382,[466,678]),84);assert.equal(at(594,[466,678],true),84)
+  // Open, two windows side by side, and other iPhones either way up.
+  assert.equal(at(669,[669,951]),0);assert.equal(at(951,[669,951],true),0);assert.equal(at(385,[669,951]),0)
+  assert.equal(at(390,[390,844]),0);assert.equal(at(844,[390,844],true),0)
+  assert.equal(at(1200,[1280,800],true,'Mozilla/5.0 (Macintosh)'),0)
 })

@@ -59,7 +59,7 @@ await session(async(browser,origin,family)=>{
     await page.waitForFunction(w=>map.getCanvas().clientWidth===w,width)
     const issues=await page.evaluate(()=>{
       const hits=[]
-      for(const el of document.querySelectorAll('button:not([hidden]),#drive,select')){
+      for(const el of document.querySelectorAll('button:not([hidden],#sources,#source-panel *),#drive,select')){
         const r=el.getBoundingClientRect(),id=el.id||el.className
         if(r.width<44||r.height<44||r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)hits.push([id,r.toJSON()])
         const target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)

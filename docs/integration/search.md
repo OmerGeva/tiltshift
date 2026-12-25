@@ -1,8 +1,16 @@
 # Address search
 
-The bar on the map finds landmarks in the detailed cities, and addresses, streets and places anywhere in the world.
+The bar at the top left has the city and, after a divider, a search. It finds landmarks in the detailed cities, and addresses, streets and places anywhere in the world.
 
 Landmarks come from the catalog that the page already has, so they answer every key press without a request. Addresses come from `/search`. The [Worker](../../hosting/search.js) asks [Geoapify](https://www.geoapify.com/address-autocomplete/) with a key that never reaches the browser. [query.js](../../site/ui/query.js) has the rules that both sides share, such as when a text is worth a request.
+
+## The city menu
+
+The menu lists cities with at least ten landmarks, set by `enough` in [explore.js](../../site/explore.js). Smaller places open from the search or a link, and join the menu while they are on the map.
+
+## iPhone Duo
+
+When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it, while buttons and labels stay on the page. If Safari doesn't draw the map there, it shows the map's background color. This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
 
 ## Turn it off
 
@@ -27,12 +35,13 @@ The free plan has 3,000 credits a day and up to 5 requests per second. One reque
 
 - The page waits for a number and part of a street, then for a pause of 140 to 320 ms that follows the pace of the typist. It keeps recent answers in memory.
 - The Worker keeps answers for an hour at each Cloudflare location. That uses no credit.
-- A search is one request. House numbers and streets prefer what is near the map, or near one of our cities if the text ends with it. Names go by how well known they are, because the nearest Eiffel Tower to New York is in Virginia. A street without a number asks for streets only, and uses a second credit if there is none.
+- An address, street or ZIP code is one request. It prefers what is near the middle of the map, or one of our cities if the text ends with it. A street without a number asks for streets only, and looks it up as a name if there is none.
+- A name is two requests at once, one near the map and one worldwide. The nearest Starbucks is the likely one, but the nearest Eiffel Tower to New York is in Virginia. `blend` puts the two together. If one is slow or fails, the other shows after 1.5 seconds and the Worker does not keep it.
 - One visitor gets 60 requests a minute, and one Cloudflare location 240. These limits are approximate and there is no daily cap. After an error the page rests for a few seconds, and Enter tries again.
 
 ## Privacy and credit
 
-Geoapify receives the text and, for streets, the city or a map position rounded to about 10 km. The position is left out while the map shows the visitor's own location. It does not get the visitor's IP address, cookies or browser. The Worker logs a failure without the text. Clicks inside the bar are left out of [visit counts](analytics.md). As with any other view, the camera position after a search is part of the page address.
+Geoapify receives the text and the middle of the map, rounded to about 1 km, or 10 km from further out. While the map shows the visitor's own location, it gets the city at most. It does not get the visitor's IP address, cookies or browser. The Worker logs a failure without the text. Clicks inside the bar are left out of [visit counts](analytics.md). As with any other view, the camera position after a search is part of the page address.
 
 The free plan requires the Geoapify credit, and the data requires the one for OpenStreetMap. Both show below the suggestions. Keep them.
 

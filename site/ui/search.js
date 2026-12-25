@@ -16,6 +16,7 @@ icons.place=icons.area=icons.address
 /** `near` is a city, or a rough position when the map is somewhere else. */
 export function addSearch(root,{city,near}){
   const $=name=>root.querySelector(name)
+  const field=$('form'),sheet=$('.found>div')
   const input=$('input'),panel=$('.found'),list=$('[role=listbox]'),bones=$('.bones'),note=$('.note'),credit=$('.credit'),clear=$('.clear')
   let index=[],open,queued
   let text='',local=[],remote=[],items=[],active=-1,failed=false,answered=''
@@ -38,7 +39,7 @@ export function addSearch(root,{city,near}){
   const paint=()=>{frame||=requestAnimationFrame(draw)}
   function draw(){
     frame=0
-    const focused=root.contains(document.activeElement)
+    const focused=field.contains(document.activeElement)||panel.contains(document.activeElement)
     items=text?[...local,...remote.filter(r=>!local.some(l=>same(l,r)))].slice(0,rows):local
     if(active>=items.length)active=-1
     pool.forEach(({li,path,title,detail},i)=>{
@@ -51,7 +52,7 @@ export function addSearch(root,{city,near}){
       if(li.getAttribute('aria-selected')!==on)li.setAttribute('aria-selected',on)
     })
     // An open list goes straight to placeholders, rather than away and back.
-    const loading=waiting&&!remote.length&&(bones.dataset.due==='yes'||!items.length&&!panel.hidden)
+    const loading=waiting&&!remote.length&&(bones.dataset.due==='yes'||!items.length&&root.classList.contains('open'))
     show(bones,loading)
     const message=off&&text&&!items.length?'Address search is resting. Landmarks still work.':
       failed&&!remote.length&&!off?'Addresses are not answering. Try again in a moment.':
@@ -61,14 +62,22 @@ export function addSearch(root,{city,near}){
     show(credit,remote.length>0)
     show(clear,!!input.value)
     const visible=focused&&(items.length>0||loading||!!message)
-    show(panel,visible)
+    root.classList.toggle('typing',focused)
+    root.classList.toggle('open',visible)
     input.setAttribute('aria-expanded',String(visible))
     if(active<0)input.removeAttribute('aria-activedescendant')
     else input.setAttribute('aria-activedescendant','found-'+active)
     list.setAttribute('aria-busy',String(waiting))
   }
+  // The bar opens to the height of its contents. The observer reports that
+  // after layout, so this never forces one.
+  new ResizeObserver(([{borderBoxSize:[box]}])=>{
+    if(root.classList.contains('open'))root.style.setProperty('--found',Math.ceil(box.blockSize)+'px')
+  }).observe(sheet)
   const same=(a,b)=>a.title.toLowerCase()===b.title.toLowerCase()&&a.city===b.city
-  const key=()=>near()+'|'+text
+  // Where the map was at the last key press. It may keep moving after that.
+  let spot=''
+  const key=()=>spot+'|'+text
 
   function keep(name,value){
     cache.delete(name);cache.set(name,value)
@@ -86,7 +95,7 @@ export function addSearch(root,{city,near}){
     if(last)pace=nextPace(pace,now-last)
     last=now
     if(text===before&&!/\s$/.test(input.value)){paint();return}
-    active=-1;enter=false;failed=false
+    active=-1;enter=false;failed=false;spot=near()
     clearTimeout(timer);timer=undefined
     local=text?matchPlaces(index,text,city(),worthAsking(text)&&/^\d/.test(text)?2:4):suggestions()
     const known=cache.get(key())
@@ -118,7 +127,7 @@ export function addSearch(root,{city,near}){
     const late=setTimeout(()=>mine.abort(Error('Too slow')),patience)
     let found
     try{
-      const answer=await fetch('/search?'+new URLSearchParams({q:asked,near:near()}),{signal:mine.signal})
+      const answer=await fetch('/search?'+new URLSearchParams({q:asked,near:spot}),{signal:mine.signal})
       if(!answer.ok){
         const {off:closed}=await answer.json().catch(()=>({}))
         off=!!closed||answer.status===404
@@ -152,10 +161,11 @@ export function addSearch(root,{city,near}){
     }
     paint()
   }
-  // Away from our cities, offer the best known landmark of each.
+  // Start with what is here. Small places have one or two landmarks, so fill up
+  // with the best known one of each city.
   function suggestions(){
-    const here=index.filter(p=>p.city===city())
-    return (here.length?here:index.filter((p,i)=>p.city!==index[i-1]?.city)).slice(0,4)
+    const here=index.filter(p=>p.city===city()).slice(0,4)
+    return [...here,...index.filter((p,i)=>p.city!==city()&&p.city!==index[i-1]?.city)].slice(0,4)
   }
 
   function choose(item){
@@ -185,14 +195,14 @@ export function addSearch(root,{city,near}){
   })
   root.addEventListener('focusout',()=>{
     // Focus lands on its next place after this event.
-    setTimeout(()=>{if(!root.contains(document.activeElement)){enter=false;paint()}},0)
+    setTimeout(()=>{if(document.activeElement!==input)enter=false;paint()},0)
   })
   // A tap on a row must not close the list before the click arrives.
   panel.addEventListener('pointerdown',e=>{if(!e.target.closest('a'))e.preventDefault()})
   panel.addEventListener('mousedown',e=>{if(!e.target.closest('a'))e.preventDefault()})
   clear.addEventListener('pointerdown',e=>e.preventDefault())
   clear.onclick=()=>{reset();input.focus();open?.()}
-  $('form').addEventListener('submit',e=>{
+  field.addEventListener('submit',e=>{
     e.preventDefault()
     if(active>=0)return choose(items[active])
     if(!text)return

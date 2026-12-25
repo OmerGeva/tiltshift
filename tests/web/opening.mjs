@@ -31,17 +31,14 @@ await session(async(browser,_url,family)=>{
     };
     const page=await browser.newPage(phone);
     const errors=watch(page);
-    await page.goto(site+'/map?light&local',{waitUntil:'commit'});
+    await page.goto(site+'/map?light&local&labels=0',{waitUntil:'commit'});
     await page.waitForFunction(()=>!!document.getElementById('light')?.onclick);
     await page.locator('#light').click();
-    await page.locator('#labels').click();
     (await Promise.race([script.promise,delay(8000,null,{ref:false}).then(()=>{throw Error('Entry module not requested');})]))();
     await page.locator('#status').waitFor({state:'hidden'});
     assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('night')),true);
-    assert.equal(await page.locator('#labels').getAttribute('aria-pressed'),'false');
     assert.ok(requests.indexOf('/tiles/new-york/landmarks/flatiron.bkm')>=0);
     await page.locator('#plus').click();
-    await page.locator('#labels').click();
     await page.waitForTimeout(550);
     assert.equal(await page.evaluate(()=>!!window.map?.tiltshift),false);
     wait=false;
@@ -52,7 +49,8 @@ await session(async(browser,_url,family)=>{
     assert.ok(stats.groundTiles>0);
     assert.equal(await page.evaluate(()=>map.tiltshift.getTheme()),'night');
     assert.ok(await page.evaluate(()=>map.getZoom()>18.5));
-    assert.equal(await page.locator('#labels').getAttribute('aria-pressed'),'true');
+    // A shared view without labels still opens without them.
+    assert.equal(await page.evaluate(()=>new URLSearchParams(location.search).get('labels')),'0');
     const only=requests.filter(p=>/^\/(tiles|start)\/|^\/maplibre-gl\.mjs$/.test(p));
     assert.deepEqual(only.filter((p,i)=>only.indexOf(p)!==i),[]);
     assert.equal(only.filter(p=>p.endsWith('/maplibre-gl.mjs')).length,1);
