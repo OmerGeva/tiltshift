@@ -7,7 +7,7 @@ divisions and the scrim pattern are original estimates.
 from hashlib import blake2b
 from math import hypot
 
-from art import clear_glass, glass, leaf, metal, standing_seam, warm, washed
+from art import clear_glass, glass, leaf, metal, standing_seam, warm
 
 EAST, NORTH, SOUTH, WEST = -26.4, -37.8, 37.5, 26.7
 MAIN, UPPER, HIGH, LOW = 14.4, 18.0, 20.4, 5.7
@@ -32,7 +32,7 @@ BLUE = standing_seam("626d7c")
 SCRIM = [metal(c) for c in ("66717f", "5d6877", "717c8b", "57616f")]
 SILVER = metal("b3bbc2")
 FIN = metal("d3d8dc")
-WHITE = washed("ece8e0")
+WHITE = "ece8e0"
 CONCRETE = "bcb8af"
 PAVING = "c9c5bb"
 ROOF = "e9e9e4"

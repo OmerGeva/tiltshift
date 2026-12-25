@@ -4,14 +4,14 @@ Heights and radii follow USGS 2021 lidar. Three pairs of legs stand on axes at
 30, 150 and 270 degrees. The three SkyLine wings and the lifts face between them.
 """
 from math import cos, sin, radians, pi, tau
-from art import circle, clear_glass, edges, glass, lit, metal, washed, window
+from art import circle, clear_glass, edges, glass, lit, metal, window
 
 PLACE = dict(name="Space Needle", at=[-122.34928374, 47.62050386], angle=0,
              group="attraction", view=[0, 0, 90, 17.3, 64, 24], anchor=[0, 0, 186],
              replace=[circle(0, 0, 20.9, 24)])
 
-CREAM = washed("f3e6c8")
-WHITE = washed("f4ecd9")
+CREAM = "f3e6c8"
+WHITE = "f4ecd9"
 ROOF = metal("e9e7df")
 BRONZE = metal("77705a")
 STEEL = metal("3c3a38")
