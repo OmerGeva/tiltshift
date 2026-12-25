@@ -9,7 +9,7 @@
 //   npm run release -- --build FOLDER --pull NUMBER      build, without a key
 //   npm run release -- --publish FOLDER --pull NUMBER    take that build live
 // Add --head COMMIT to stop if the pull request has anything newer.
-import {compatible} from './model-artifact.mjs'
+import {compatible,sameSurvey} from './model-artifact.mjs'
 import {readPinned,release} from './tiles.mjs'
 import {pushMain} from './release-queue.mjs'
 import {spawn,spawnSync} from 'node:child_process'
@@ -212,6 +212,7 @@ async function main(){
     if(made)throw Error(`Pull request ${pull} is already merged`)
     return again()
   }
+  if(take&&process.env.GITHUB_ACTIONS)await node('scripts/release-queue.mjs','verify')
   const branch=dry?undefined:await prepare()
   prepared=!dry
   // Main may have brought a new library. Find out before the long part.
@@ -234,11 +235,7 @@ async function main(){
       const tree=git('merge-tree','--write-tree',built.base,head)
       expected=inputs(tree)
       const old=await release(JSON.parse(git('show',built.base+':tiles.json')))
-      const current=await release()
-      // A changed survey makes the screenshots stale even if the PR is identical.
-      const landscape=files=>Object.fromEntries(Object.entries(files).filter(([n])=>
-        n!=='catalog.json'&&!n.endsWith('/city.json')&&!n.includes('/landmarks/')).map(([n,v])=>[n,v[0]]))
-      if(!isDeepStrictEqual(landscape(old.files),landscape(current.files)))throw Error('The survey changed after rendering')
+      if(!await sameSurvey(built.base,tip))throw Error('The survey changed after rendering')
       baseline=async file=>JSON.parse(await readPinned(old,file.slice('tiles/'.length)))
     }
     images=await accept(take,models,expected,lots,baseline)

@@ -1,5 +1,7 @@
 // Only reuse artifacts produced by the approved release workflow on main.
 import {execFileSync} from 'node:child_process'
+import {isDeepStrictEqual} from 'node:util'
+import {release} from './tiles.mjs'
 import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
@@ -15,6 +17,16 @@ export function compatible(base,tip,head){
   return files.every(path=>!targets.some(folder=>path.startsWith(folder+'/'))&&
     /^(?:cities\/[^/]+\/landmarks\/|examples\/[^/]+\/cities\/|site\/home\/license\/(?:records\/|downloads\/|portraits\/|buildings\.json$|datasets\.json$)|hosting\/lot-previews\.json$|hosting\/shares\/|site\/ui\/lots\.json$|tests\/website\/audit\.json$|tiles\.json$)/.test(path))
 }
+export async function sameSurvey(base,tip){
+  const pin=ref=>JSON.parse(git('show',ref+':tiles.json'))
+  const before=pin(base),after=pin(tip)
+  if(before.index===after.index)return true
+  const landscape=files=>Object.fromEntries(Object.entries(files).filter(([name])=>
+    name!=='catalog.json'&&!name.endsWith('/city.json')&&!name.includes('/landmarks/')).map(([name,record])=>[name,record[0]]))
+  const [old,current]=await Promise.all([release(before),release(after)])
+  return isDeepStrictEqual(landscape(old.files),landscape(current.files))
+}
+
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,HEAD:head,BASE:tip,PULL:pull}=process.env
   const name='model-'+pull+'-'+head
@@ -26,7 +38,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
     if(run.workflow_id!==workflow.id||run.event!=='workflow_dispatch'||run.head_repository?.full_name!==repo)continue
     const suffix=' pull request '+pull+' at '+head
     if(!['Prepare'+suffix,'Release'+suffix].includes(run.display_title))continue
-    if(!compatible(run.head_sha,tip,head))continue
+    if(!compatible(run.head_sha,tip,head)||!await sameSurvey(run.head_sha,tip))continue
     appendFileSync(process.env.GITHUB_OUTPUT,'run='+run.id+'\n')
     break
   }
