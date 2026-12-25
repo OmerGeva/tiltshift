@@ -17,19 +17,23 @@ test('reuse only completed artifacts for the reviewed revision and live parent',
   const root='repos/'+repo+'/actions',run={id:27,workflow_id:4,event:'workflow_dispatch',head_sha:base,head_repository:{full_name:repo},display_title:'Prepare pull request 17 at '+head}
   const artifact={expired:false,workflow_run:{id:27,head_branch:'main'}}
   async function lookup(kind,liveId,conclusion='success',event='workflow_dispatch',restage='false'){
+    const staged=kind==='site'
     const name=kind==='code'?'code-'+pull+'-'+head+'-'+tree:'catalog-'+pull+'-'+head+'-'+base+'-original'
     const paths={[root+'/workflows/release.yml']:{id:4},[root+'/artifacts?per_page=100&name='+name]:{artifacts:[artifact]},
       [root+'/runs/27']:{...run,event},[root+'/runs/27/jobs']:{jobs:[{name:kind==='code'?'build':'stage',conclusion}]}}
     await writeFile(fix,JSON.stringify(paths))
     await writeFile(out,'')
     execFileSync(process.execPath,['--import',pathToFileURL(gate).href,'scripts/model-artifact.mjs'],{env:{...process.env,
-      PATH:dir+delimiter+process.env.PATH,RESTAGE:restage,FIX:fix,LIVE:JSON.stringify({revision:base,id:liveId}),KIND:kind,OPERATION:'release',
+      PATH:dir+delimiter+process.env.PATH,RESTAGE:restage,FIX:fix,LIVE:JSON.stringify({revision:base,id:liveId}),STAGE_SITE:String(staged),KIND:staged?'code':kind,OPERATION:'release',
       GITHUB_OUTPUT:out,GITHUB_RUN_ID:'28',GITHUB_REPOSITORY:repo,BASE:base,HEAD:head,TREE:tree,PULL:pull}})
     return readFile(out,'utf8')
   }
   assert.match(await lookup('code','original'),/^run=27$/m)
   assert.equal(await lookup('code','original','failure'),'')
   assert.equal(await lookup('code','original','success','pull_request'),'')
+  assert.match(await lookup('site','original'),/^catalog_run=27$/m)
+  assert.equal(await lookup('site','original','failure'),'')
+  assert.equal(await lookup('site','redeployment'),'')
   assert.match(await lookup('model','original'),/^catalog_run=27$/m)
   assert.equal(await lookup('model','original','failure'),'')
   assert.equal(await lookup('model','redeployment'),'')
@@ -60,4 +64,16 @@ else if(args[0]!=="fetch")process.exit(3)`
   assert.equal(await readFile(output,'utf8'),'restaged=true\n')
   assert.deepEqual(JSON.parse(await readFile(dispatch)),['workflow','run','release.yml','--repo','tiltshift-maps/tiltshift',
     '--ref','main','-f','pull_request=17','-f','head='+head,'-f','replan_count=1','-f','restage=true'])
+})
+
+test('a build completed between lookup and poll is reused without a duplicate job',async()=>{
+  const {waitForArtifact}=await import('../../scripts/model-artifact.mjs')
+  const events=[]
+  const read=async()=>{events.push('lookup');return events.length===3?'ready':undefined}
+  const pending=async()=>{events.push('completed');return false}
+  assert.equal(await waitForArtifact(read,pending,Date.now()+60000),'ready')
+  assert.deepEqual(events,['lookup','completed','lookup'])
+  events.length=0
+  assert.equal(await waitForArtifact(read,pending,0),undefined)
+  assert.deepEqual(events,['lookup'])
 })

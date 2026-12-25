@@ -96,6 +96,7 @@ export function requeue({restage=false}={}){
   if(!/^[0-4]$/.test(count))throw Error('Automatic release retry limit reached. Check main and production.')
   run('gh','workflow','run','release.yml','--repo',repo,'--ref','main',
     '-f','pull_request='+pull,'-f','head='+head,'-f','replan_count='+(Number(count)+1),
+    ...(process.env.APPROVED_AT?['-f','approved_at='+process.env.APPROVED_AT]:[]),
     ...(restage?['-f','restage=true']:[]))
   appendFileSync(process.env.GITHUB_OUTPUT,'restaged=true\n')
 }

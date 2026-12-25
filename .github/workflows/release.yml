@@ -12,6 +12,10 @@ on:
         type: choice
         options: [release, prepare, stage]
         default: release
+      approved_at:
+        description: Original release checkbox edit time for latency reporting only
+        type: string
+        required: false
       prepared_run:
         description: Optional run with a signed, staged release for this commit
         required: false
@@ -45,7 +49,7 @@ jobs:
     timeout-minutes: 45
     permissions: {contents: read, pull-requests: write, actions: read}
     outputs:
-      kind: ${{ steps.plan.outputs.kind }}
+      kind: ${{ steps.cached.outputs.catalog_run && 'catalog' || steps.plan.outputs.kind }}
       site: ${{ steps.plan.outputs.site }}
       base: ${{ steps.plan.outputs.base }}
       tree: ${{ steps.plan.outputs.tree }}
@@ -68,6 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ steps.plan.outputs.base }}
           KIND: ${{ steps.plan.outputs.kind }}
+          STAGE_SITE: ${{ steps.plan.outputs.site }}
           TREE: ${{ steps.plan.outputs.tree }}
           OPERATION: ${{ inputs.operation }}
           RESTAGE: ${{ inputs.restage }}
@@ -273,6 +278,8 @@ jobs:
     timeout-minutes: 45
     permissions: {contents: write, pull-requests: write, checks: write, actions: write}
     env:
+      APPROVED_AT: ${{ inputs.approved_at }}
+      PREPARED_RUN: ${{ inputs.prepared_run || needs.plan.outputs.catalog_run }}
       REPLAN_COUNT: ${{ inputs.replan_count }}
       BASE: ${{ needs.plan.outputs.base }}
       TREE: ${{ needs.plan.outputs.tree }}
@@ -280,7 +287,7 @@ jobs:
       - if: needs.plan.outputs.kind == 'code'
         uses: *checkout
         with: {ref: main, fetch-depth: 0, persist-credentials: false}
-      - if: inputs.prepared_run || needs.plan.outputs.kind == 'model'
+      - if: inputs.prepared_run || needs.plan.outputs.kind == 'model' || needs.plan.outputs.kind == 'catalog'
         uses: *checkout
         with:
           ref: main
@@ -314,24 +321,23 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ needs.plan.outputs.catalog_run || github.run_id }}
-          name: ${{ needs.plan.outputs.catalog_name || needs.stage.outputs.catalog_name }}
+          run-id: ${{ github.run_id }}
+          name: ${{ needs.stage.outputs.catalog_name }}
           path: ${{ runner.temp }}/catalog
-      - if: inputs.prepared_run
+      - if: inputs.prepared_run || needs.plan.outputs.catalog_run
         id: prepared
         uses: *download
         continue-on-error: true
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.prepared_run }}
-          pattern: catalog-${{ inputs.pull_request }}-${{ inputs.head }}-*
+          run-id: ${{ inputs.prepared_run || needs.plan.outputs.catalog_run }}
+          pattern: ${{ needs.plan.outputs.catalog_name || format('catalog-{0}-{1}-*', inputs.pull_request, inputs.head) }}
           merge-multiple: true
           path: ${{ runner.temp }}/catalog
-      - if: inputs.prepared_run || needs.plan.outputs.kind == 'model'
+      - if: inputs.prepared_run || needs.plan.outputs.kind == 'model' || needs.plan.outputs.kind == 'catalog'
         id: activate
         env:
           BASE: ${{ inputs.prepared_run && github.sha || needs.stage.outputs.base || needs.plan.outputs.base }}
-          PREPARED_RUN: ${{ inputs.prepared_run }}
           DOWNLOAD: ${{ steps.prepared.outcome }}
           CACHED_CATALOG: ${{ needs.plan.outputs.catalog_run }}
           GH_TOKEN: ${{ github.token }}
@@ -379,6 +385,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OPERATION: ${{ inputs.operation }}
+          APPROVED_AT: ${{ inputs.approved_at }}
           REPLAN_COUNT: ${{ inputs.replan_count }}
       - if: always() && inputs.operation == 'release'
         run: node scripts/release-comment.mjs report "$STATE"
