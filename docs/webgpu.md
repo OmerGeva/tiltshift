@@ -17,13 +17,15 @@ map.tiltshift.backend // 'webgpu' or 'webgl2'
 
 ## US terrain
 
-The explorer selects WebGL 2 for the entire session so users can pan into mountainous areas. An explicit `?renderer=webgpu` skips world terrain. SDK callers can opt in with `createMap({container: 'map', worldTerrain: 'us'})`. This requires the stock world style and takes priority over the renderer preference. A custom style still manages its own terrain and should specify WebGL 2 when using it.
+The explorer uses the same terrain on both renderers. SDK callers can opt in with `createMap({container: 'map', worldTerrain: 'us'})` on the stock world style. A custom style manages its own terrain. Use the bundled fork for WebGPU or the npm MapLibre build for WebGL 2.
 
 At zoom 9 and closer, the camera follows [Mapzen elevation](sources.md#us-world-terrain) with 1.25× vertical exaggeration. The map checks regional bounds after movement ends. These include neighboring areas across borders. City pack rectangles retain their local relief. Standalone models remain rigid and use elevation at their anchor, so the entire footprint need not meet a steep slope. The existing `terrain` option controls local city relief independently.
 
-## WebGPU parity work
+## Terrain rendering
 
-The fork gates terrain in `WebGPUContext.supportsTerrain()`. Its draw program accepts terrain data but does not bind it. Reuse MapLibre's DEM tile selection and camera logic. Implement offscreen layer rendering into tile textures and a displaced grid with edge skirts first. Then bind elevation for extrusions and symbols, implement depth and coordinate passes for occlusion and picking, and validate the custom layer against the same surface. Compare with WebGL 2 at the tram and house, including late tiles, zoom changes, picking and removal. The current WebGL 2 regression is `tests/host/lot-terrain.mjs`.
+Both backends share MapLibre's DEM selection, camera, terrain mesh and picking. The WebGPU backend draws each stack of roads, fills and imagery into mipmapped textures. A displaced grid drapes them over the DEM. The depth pass handles label visibility. Buildings use centroid elevation and extend ground-level walls below the surface.
+
+Run `node tests/host/lot-terrain.mjs` with and without `RENDERER=webgpu` to check late DEM loading, named views, projection, picking, exaggeration and removal. Custom WebGL callbacks that supply a height texture or draw directly into a terrain tile still require WebGL 2.
 
 ## Using WebGPU
 
@@ -58,6 +60,6 @@ The pages of this site choose the MapLibre build in `site/ui/host.js` before any
 
 ## Limits
 
-The MapLibre build skips these with a console warning: terrain, hillshade, color relief, heatmaps, patterns, dashed gradients, layer opacity groups and blend modes, and debug views. It also skips a layer that needs more vertex buffers than the device allows, usually 8. Most data-driven paint properties take one each, so a dashed line can have about five. The explorer uses WebGL 2 for world terrain. `getStats().triangles` leaves out instanced objects on WebGPU, because only the GPU knows their number.
+The MapLibre build skips these with a console warning: hillshade, color relief, heatmaps, patterns, dashed gradients, layer opacity groups and blend modes, and debug views. It also skips a layer that needs more vertex buffers than the device allows, usually 8. Most data-driven paint properties take one each, so a dashed line can have about five. `getStats().triangles` leaves out instanced objects on WebGPU, because only the GPU knows their number.
 
 `npm run test:webgpu` compares both renderers on the same views and on the drive, and then takes the GPU device away. It also covers host labels, a jump between cities, broken shaders and a crash of the GPU process. It needs a real GPU and a network connection. `node tests/host/renderer.mjs` checks what each page picks by itself and how it falls back, also with `BROWSER=webkit`. Other browser tests use WebGL 2 unless told otherwise. They run on this renderer with `RENDERER=webgpu`, for example `RENDERER=webgpu node tests/drive.mjs`.

@@ -22,7 +22,12 @@ export function usTerrain(lng:number,lat:number,zoom:number,regions:Region[]){
 
 export function bindTerrain(map:Host,regions:Region[]){
   const clamp=map.getCenterClampedToGround();
+  // Recovery resizes the canvas and emits moveend before the style can accept sources.
+  let restoring=false;
+  const lost=()=>{restoring=true;};
+  const loaded=()=>{restoring=false;sync();};
   function sync(){
+    if(restoring)return;
     const terrain=map.getTerrain();
     if(terrain&&terrain.source!==source)return;
     const {lng,lat}=map.getCenter();
@@ -45,6 +50,7 @@ export function bindTerrain(map:Host,regions:Region[]){
   }
   sync();
   map.on('moveend',sync);
-  map.on('style.load',sync);
-  map.once('remove',()=>{map.off('moveend',sync);map.off('style.load',sync);});
+  map.on('webglcontextlost',lost);
+  map.on('style.load',loaded);
+  map.once('remove',()=>{map.off('moveend',sync);map.off('style.load',loaded);map.off('webglcontextlost',lost);});
 }

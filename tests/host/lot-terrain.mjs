@@ -1,13 +1,13 @@
-// Run with a local tile cache and WebGL 2. No external map or DEM service.
+// Run with a local tile cache and either renderer. No external map or DEM service.
 import assert from 'node:assert/strict';
-import {session,watch} from '../engine.mjs';
+import {session,watch,webgpu} from '../engine.mjs';
 
 await session(async(browser,origin)=>{
   const page=await browser.newPage({viewport:{width:800,height:600}});
   const errors=watch(page);
-  await page.route('**/lot.html',r=>r.fulfill({contentType:'text/html',body:`
+  await page.route('**/lot.html*',r=>r.fulfill({contentType:'text/html',body:`
     <link rel="icon" href="data:,">
-    <script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs"}}</script>
+    <script type="importmap">{"imports":{"maplibre-gl":"/${webgpu?"maplibre-webgpu/":""}maplibre-gl.mjs"}}</script>
     <div id="map" style="width:780px;height:580px"></div>`}));
   // Place a cached building on empty tiles. The model, camera target and
   // lot origin must all have different elevations on the test slope.
@@ -27,10 +27,10 @@ await session(async(browser,origin)=>{
     return r.fulfill({body:data});
   });
   await page.goto(origin+'/lot.html');
-  const png=await page.evaluate(async({lot,at})=>{
+  const png=await page.evaluate(async({lot,at,renderer})=>{
     const {createMap,lotRegion}=await import('/map.js');
     window.map=await createMap({container:'map',center:at,zoom:18,pitch:52,bearing:25,
-      catalog:{version:1,cities:[lotRegion(lot)]},renderer:'webgl2',centerClampedToGround:true,
+      catalog:{version:1,cities:[lotRegion(lot)]},renderer,centerClampedToGround:true,
       style:{version:8,sources:{},layers:[]},labels:false,attributionControl:false});
     await map.tiltshift.whenIdle();
     const canvas=document.createElement('canvas');
@@ -42,7 +42,8 @@ await session(async(browser,origin)=>{
       c.fillRect(x,0,1,256);
     }
     return canvas.toDataURL().split(',')[1];
-  },{lot,at});
+  },{lot,at,renderer:webgpu?'webgpu':'webgl2'});
+  assert.equal(await page.evaluate(()=>map.tiltshift.backend),webgpu?'webgpu':'webgl2');
   const check=async exaggeration=>{
     const result=await page.evaluate(async at=>{
       const layer=map.tiltshift,stats=await layer.whenIdle();
@@ -82,6 +83,29 @@ await session(async(browser,origin)=>{
   await page.evaluate(()=>{map.setTerrain({source:'height',exaggeration:.5});});
   await page.waitForFunction(()=>map.getCenterElevation()>900&&map.getCenterElevation()<1000);
   await check(.5);
+  // Check rendered pixels as well as CPU projection. A draped patch must
+  // cover its projected center, well away from the building on this slope.
+  const patch=await page.evaluate(async point=>{
+    const [x,y]=point,d=.00009;
+    map.addSource('patch',{type:'geojson',data:{type:'Feature',properties:{},geometry:{
+      type:'Polygon',coordinates:[[[x-d,y-d],[x+d,y-d],[x+d,y+d],[x-d,y+d],[x-d,y-d]]]
+    }}});
+    map.addLayer({id:'patch',source:'patch',type:'fill',paint:{'fill-color':'#ff00ff'}},map.tiltshift.id);
+    map.setTerrain({source:'height',exaggeration:1.25});
+    await map.once('idle');
+    const p=map.project(point);
+    const ctx=document.createElement('canvas').getContext('2d');
+    await new Promise(resolve=>{
+      map.once('render',()=>{
+        ctx.drawImage(map.getCanvas(),-Math.floor(p.x),-Math.floor(p.y));
+        resolve();
+      });
+      map.triggerRepaint();
+    });
+    return [...ctx.getImageData(0,0,1,1).data];
+  },east(52));
+  assert.ok(patch[0]>220&&patch[1]<35&&patch[2]>220,JSON.stringify(patch));
+  await check(1.25);
   await page.evaluate(()=>{map.setTerrain(null);});
   await page.waitForFunction(()=>map.getCenterElevation()===0);
   await check(0);

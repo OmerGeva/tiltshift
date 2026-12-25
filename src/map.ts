@@ -38,7 +38,7 @@ export interface Options extends MapOptions, LayerOptions {
   /** A TileJSON URL or OpenMapTiles-compatible vector source. Supply style
    * instead for a different schema, a raster basemap or an existing product. */
   world?:WorldSource;
-  /** Elevation tiles for US views on the default style. Selects WebGL 2. */
+  /** Elevation tiles for US views on the default style. */
   worldTerrain?:'us';
   /** Optional ID of the first host layer above the city. */
   beforeId?:string;
@@ -122,7 +122,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   }
   const plain=!style&&!host.canvasContextAttributes;
   const relief=worldTerrain==='us'&&!style&&world!==false;
-  const device=!relief&&wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
+  const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
   settings.webgpuDevice=device;
   // Somebody may have started to drag while the GPU answered.
   if(device!==undefined)await preview?.quiet();
