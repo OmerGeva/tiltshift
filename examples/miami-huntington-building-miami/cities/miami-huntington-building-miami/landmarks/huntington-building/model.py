@@ -9,7 +9,9 @@ OUTLINE = [(-21.2, -8.95), (21.1, -8.95), (21.1, 7.85), (9.8, 7.85), (9.8, 9.2),
 
 PLACE = dict(name="Huntington Building", at=[-80.1905117, 25.7732385],
              group="attraction", angle=181.8, view=[0, 0, 25, 17.85, 54, 104],
-             detail=46, replace=[OUTLINE])
+             detail=46, replace=[OUTLINE],
+             lot=dict(ground=[(-22.2, -9.95), (22.1, -9.95), (22.1, 9.3), (-22.2, 9.3)],
+                      surface="plaza"))
 
 CREAM = "e8d193"
 EDGE = "f1e0b0"
