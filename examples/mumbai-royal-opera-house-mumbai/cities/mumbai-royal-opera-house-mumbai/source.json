@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "mumbai-royal-opera-house-mumbai",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at the Royal Opera House, Mumbai. The position comes from Wikidata. Neighboring Open Buildings footprints give the street alignment only.",
+  "datasets": {
+    "opera-house-position": {
+      "name": "Wikidata contributors, Royal Opera House (Q3210038)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3210038.json?revision=2548099211",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only, one arcsecond precision.",
+      "sha256": {
+        "Q3210038.json": "3ecdb867a532f0eb698cb02298a595a82f30b64cbef8532cab2ce2e820236cef"
+      }
+    },
+    "open-buildings-3bf": {
+      "name": "Google Research, Open Buildings v3, 3bf",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "3bf_buildings.csv.gz": "1b453ac5e7369247dd30122890264d5a99baebd52e71249307b2d806ab5b37b6"
+      },
+      "use": "Orientation, street frontage line and rear clearance from three neighboring machine-inferred footprints of at least 0.85 confidence. No footprint of the opera house itself was matched."
+    }
+  }
+}
