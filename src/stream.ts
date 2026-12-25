@@ -90,6 +90,8 @@ export class Stream {
   private land?:ImageBitmap|null;
   private cells:Cell[]=[];
   private models:[string,string][]=[];
+  // Both levels of a landmark are revisited on every move and prediction.
+  private paths=new WeakMap<Landmark,{near:[string,string];far:[string,string]}>();
   private lastCells:Cell[]=[];
   private pavement:string;
   private overlays=new Map<string,string>();
@@ -155,9 +157,7 @@ export class Stream {
     if (!workerURL) URL.revokeObjectURL(String(url));
     this.worker.onmessage=({data:{id,mesh,error,expand,ready,plain}}:MessageEvent<Decoded>)=>{
       if(ready){
-        this.packs=true;
-        // A landmark also has a cell, and comes in one format only.
-        for(const job of this.queue)if(job.cell&&!job.landmark)job.url=this.tile(job.key);
+        this.usePacked(true);
         return;
       }
       if(expand&&partial){
@@ -267,8 +267,13 @@ export class Stream {
   private packable({key,cell,landmark}:Job) {
     return !!cell&&!landmark&&!!packedURL(this.city,this.root,key+'.bkt');
   }
-  /** After a few unusable packed tiles, only ask for plain ones. */
-  private doubt(){if(++this.unpackable>3)this.packs=false;}
+  private usePacked(enabled:boolean){
+    this.packs=enabled;
+    // Leave the in-flight requests alone. Landmarks have a single format.
+    for(const job of this.queue)if(job.cell&&!job.landmark)job.url=this.tile(job.key);
+  }
+  /** After a few unusable packed tiles, put the queue back on plain ones. */
+  private doubt(){if(++this.unpackable===4)this.usePacked(false);}
   /** Ask for the plain copy instead. */
   private unpacked(req:Pending) {
     req.plain=true;
@@ -345,11 +350,21 @@ export class Stream {
       this.pump();this.invalidate();
     }
   }
-  /** Fetch the faster decoder once there is a map and nothing on the wire.
-   * Then the view is complete, or decoding is what holds it up. */
+  /** After the first ground mesh, fetch the decoder on a quiet wire.
+   * A full window of waiting survey tiles can pay for it in smaller
+   * transfers, so let it start sooner while the camera is still. */
   private accelerate() {
     // A quiet wire between two touches is reserved for the next swipe.
-    if(!this.module||!this.started||this.transit||this.busy.size>this.messages.size)return;
+    if(!this.module||!this.started||this.transit||this.paused)return;
+    if(this.busy.size>this.messages.size){
+      if(this.parallel!==undefined||!this.city.store?.packed||this.queue.length<6)return;
+      let tiles=0;
+      for(const job of this.queue){
+        if(!job.cell||job.key.startsWith('paint/')||!this.packable(job))continue;
+        if(++tiles===6)break;
+      }
+      if(tiles<6)return;
+    }
     this.worker.postMessage({code:this.module});
     this.module=undefined;
   }
@@ -411,7 +426,11 @@ export class Stream {
     // changes in either direction while the camera stays still.
     const limit=this.parallel??Math.max(6,this.pace.window);
     const parallel=(this.started||this.pace.roomy)&&!this.transit?limit:2;
-    while (this.busy.size<parallel && this.queue.length && this.uploads.length<Math.max(10,parallel)) {
+    const models=this.started&&!this.transit&&this.parallel===undefined?Math.max(parallel,this.pace.models):parallel;
+    while (this.queue.length && this.uploads.length<Math.max(10,parallel)) {
+      // Keep priority order. Only a run of models at the head of the
+      // queue gets the extra slots, with the same upload backpressure.
+      if(this.busy.size>=(this.queue[0].landmark?models:parallel))break;
       if(this.transit){
         // Allow only one district-sized transfer at a time. Leave
         // bandwidth for a landmark or a street under the fingers.
@@ -443,14 +462,17 @@ export class Stream {
     }
     return this.queue.shift()!;
   }
+  private needs(key:string){
+    if(this.wanted.has(key))return false;
+    this.wanted.add(key);
+    return !this.resident.has(key)&&!this.busy.has(key)&&!this.failed.has(key)&&!this.uploads.some(a=>a.job.key===key);
+  }
   private add(job:Omit<Job,'url'>) {
     const {key}=job;
-    if(this.wanted.has(key)) return;
-    this.wanted.add(key);
-    if(this.resident.has(key)||this.busy.has(key)||this.failed.has(key)||this.uploads.some(a=>a.job.key===key)) return;
+    if(!this.needs(key))return;
     // A camera update revisits the resident blocks and their predictions
     // every frame. Only a new request needs to resolve a release URL.
-    this.queue.push({...job,url:job.landmark||job.site?this.at(key.slice(2)):this.tile(key)});
+    this.queue.push({...job,url:job.site?this.at(key.slice(2)):this.tile(key)});
   }
   private request(cell:Cell,c:Camera,forecast=false,edge=false) {
     const {x,y,key,priority}=cell;
@@ -491,14 +513,22 @@ export class Stream {
   private model(m:Landmark,c:Camera,compact:boolean,penalty=0):[string,string] {
     const [x,y]=m.position;
     const {file,pp}=modelAsset(m,c,compact);
-    const key='m/'+file;
-    const other=file===m.overview?m.file:m.overview;
+    let paths=this.paths.get(m);
+    if(!paths){
+      const full='m/'+m.file,small=m.overview?'m/'+m.overview:'';
+      this.paths.set(m,paths={near:[full,small],far:[small,full]});
+    }
+    const pair=file===m.file?paths.near:paths.far;
+    const key=pair[0];
+    // A resident model still participates in selection and eviction,
+    // but has no request to rank against the waiting tiles.
+    if(!this.needs(key))return pair;
     const distance=Math.hypot(x-c.target[0],y-c.target[1])/Math.max(m.radius,150,c.mpp*420);
     const priority=(distance<1.8&&pp>35?-4:pp>33?.9:4.5)+distance*.24-Math.min(2,pp/220);
-    this.add({key,priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id,
+    this.queue.push({key,url:this.at(file),priority:key===this.preview?.focus?-98:priority+penalty,position:m.position,landmark:m.id,
       roofHeight:!m.motion&&m.height>=45&&(m.group==='tower'||m.group==='building')?m.height:undefined,
       site:this.city.grounds&&{level:groundAt(this.city.relief,x,y)}});
-    return [key,other?'m/'+other:''];
+    return pair;
   }
   update(c:Camera & {sunAltitude?:number},moving=false,destination?:Camera) {
     if(this.workerFault)return;
