@@ -16,6 +16,7 @@ PLACE = dict(
     name="3 MiamiCentral", at=[-80.1973, 25.7803], angle=2, group="attraction",
     view=[-8, -2, 17, 18.62, 58, -40], anchor=[-12, -17, 54], detail=95,
     replace=[OUTLINE],
+    lot=dict(ground=[-53.8, -42.8, 33, 39.4], surface="plaza"),
 )
 
 WHITE = "eceeec"
