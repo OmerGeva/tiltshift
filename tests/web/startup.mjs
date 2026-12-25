@@ -32,7 +32,7 @@ await session(async(browser,_origin,family)=>{
       expected.push('/maplibre-gl.mjs');
       if(url.startsWith('/map')){
         const nav=await page.locator('nav').boundingBox();
-        const credits=await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+        const credits=await page.locator('#credits').boundingBox();
         assert.ok(nav.y+nav.height<credits.y,'landmark picker covers credits for '+url);
         assert.equal(new Set(parts).size,2,'one local grid and its complement for '+url);
         expected.push(...new Set(parts));
