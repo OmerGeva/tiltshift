@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/611-folsom-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "611 Folsom Street (city records also list 601 Folsom), the AT&T telephone building at Second Street. Original geometry. Local zero is 17.2 m NAVD88. Measured from the DataSF footprint and USGS laser returns: 40.8 by 56.6 m block, roof at 48.55 m, parapet at 50.4 m, rooftop rooms at 51.6 to 52.9 m, cooling units at 54.2 m, mast at 57.1 m, seventeen rows of openings 2.67 m apart, the opening columns on the Second Street, Folsom Street and rear faces, the open Folsom arcade about 7 m deep and a rear dock recess. Estimated: 4 m bay grid between measured openings, opening height and depth, panel joints and tones, louvre sizes, arcade ceiling, columns and glazing, dock doors, entrance portals, antennas, equipment shapes, colours and night occupancy. No usable photo of the Folsom or southwest faces was found, so their cladding follows the two photographed sides and the southwest face is assumed blank. Temporary covers seen in 2017 and all lettering are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39735,37.7843,-122.39565,37.78565&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP through USGS The National Map. Capture date not returned by the service. Checked the plain rectangular roof with pale rim, large room and two cooling units towards Second Street, long L-shaped duct, pale plant room and antenna room towards the rear, small roof vents and the separate tower to the southwest. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:611_Folsom_St,_San_Francisco.jpg",
+      "use": "2017 photo of the Second Street and rear faces. Checked fourteen and ten bays, weathered grey panels, two bays of deep openings per face, two rows of louvres over six bays, slots under the coping, street-level vents and the corner entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/3mea-di5p.json?parcel_number=3750087",
+      "use": "Current city addresses 601 and 611 Folsom Street on parcel 3750087."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3750&lot=087",
+      "use": "Building permits through 2026: nine storeys, telephone equipment use, aluminium facade panels and rooftop cooling units and antennas. Confirms the building stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://clui.org/ludb/site/611-folsom-street-telco-hub",
+      "use": "Building identity and continuing telephone use."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001026, filtered row 1025, parcel SF3750087. Pack san-francisco/3/3_1/139",
+      "use": "Location, orientation, outer footprint and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, 65 m half-width square around -122.3965049, 37.7849595",
+      "use": "Wall planes, roof, parapet and equipment heights and plan positions, window sill levels and spacing, opening columns, Folsom arcade depth, dock recess and sidewalk levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
