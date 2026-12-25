@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "philadelphia-three-logan-square/three-logan-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Three Logan Square, formerly the Bell Atlantic Tower, 1717 Arch Street. Measured from 2015 USGS laser returns: center, 9.2 degree clockwise turn, 69.4 by 37.8 m stepped plan, ten roof levels from 164 to 213.5 m, 221.2 m crown screen, 227.2 m mast tip, fan housings, tanks and roof beams. Roof steps fall on multiples of 3.81 m, which sets the storey height, and on a 4.6 m bay. The published structural height is 225 m. Laser returns put the solid crown at about 221 m and slender masts above it, so the survey heights are kept. Estimated: window and pier widths, parapet and finial sizes, portal dimensions, the tall entrance storeys, colors, lighting and occupied rooms. The garden portal is assumed to mirror the one on Arch Street. A straight-down render agrees with the 2025 overhead on terraces, fans, tanks, penthouse, beams and the slot in each narrow end. The garden to the north is left to the live map. No lettering or artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT survey USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, 75 nodes meeting a 260 m square around the site, 596,085 returns. Local ground is the median of class 2 returns beside the walls.",
+      "use": "Position, angle, stepped roof envelope, rooftop plant and heights above local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://maps.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.16955,39.95505,-75.16840,39.95600&bboxSR=4326&imageSR=26918&size=1100,1150&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 orthophoto hosted by PASDA, flown April to May 2025 per its catalog. Viewed 2026-12-25 for comparison only. Symmetric terraces on both long sides, reddish roofs, three pairs of fans, two round tanks west of center, a small penthouse, crossbeams and an open pale crown frame. Garden to the north, separate buildings beyond the drive to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Three_Logan_Square",
+      "use": "Current and former names, address, completion in 1991, 55 stories, 739 ft height, red granite. The linked 2003 street photograph shows the central Arch Street portal and paired windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.brandywinerealty.com/property/three-logan-square",
+      "use": "Owner's page. Current name, 1717 Arch Street, in operation."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://phillyyimby.com/2021/06/a-look-at-the-bell-atlantic-tower.html",
+      "use": "Photographs by day and dusk. Red granite piers, darker spandrels, finials along each terrace, dark louvred top, pale crown fins and lit setbacks."
+    }
+  ]
+}
