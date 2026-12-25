@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "toronto-cf-toronto-eaton-centre-mall/toronto-cf-toronto-eaton-centre-mall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "CF Toronto Eaton Centre, 220 Yonge Street: the galleria, its flanking shops and offices, the Yonge parkade, the former department store and the Dundas corner. Measured from City 3D massing: outline, 16.5 degree street angle, vault 260 m long and 18.1 m wide rising from 23 to 28.3 m, parking deck at 25 m, store at 36 to 40 m with plant to 48 m, corner at 14 m and media tower to 57.6 m, all above a flat 89 m grade. The City publishes the massing for illustration only. Estimated or designed: window and shopfront rhythm, materials, rib spacing, lights, entrance glazing, ramp drum, rooftop units, skylight size and position, and the marker by the parkade. 250 Yonge Street, One Dundas Street West, 20 Queen Street West, 2 Queen Street West, the Marriott and the Ted Rogers School are separate buildings and are not modeled. The footbridge over Queen Street is left out because it crosses a public street to another building. Signs and screens are blank. The close view is about 18.6 kB because it covers one connected complex 420 m long with street fronts on several sides. The lot meets one service driveway, which is the parkade's own entrance from Yonge Street running into the building. Overhead comparison with the City's 2025 orthophoto agreed on the vault, deck and ramp, roof plant, skylights, sloped atrium and gaps to neighboring towers.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "toronto-massing-2026",
+      "record": "buildingid 2562 and 2563, source City Planning, base elevations 91.6 and 89.0 m. Footprints match the pinned WGS84 shapefile. That file holds one maximum height per building and zero Z values, so the roof levels were read from the same records in the City's companion multipatch file of the same 2026 release and licence, 3dmassingmultipatch_2026_wgs84.zip, layer Multipatch_50H_SOUTH_3, sha256 0c9a3023e02604f6638e30618bf97738e18f33e0d3527d5b42a468435018dacb.",
+      "use": "Mall footprint, orientation, roof levels, vault profile and media tower envelope, with neighbouring towers excluded.",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2025_color_8cm/MapServer/export?bbox=-79.383556,43.652330,-79.377844,43.656470&bboxSR=4326&imageSR=26917&size=1400,1400&format=png&f=image",
+      "use": "City of Toronto 2025 colour orthophoto (published under web-map-services, OGL-Toronto; exact flight date not given). Visual comparison only. Continuous glazed vault, parking deck with round ramp, two square skylights and plant on the store roof, row of four fans, sloped glass atrium and white frame tower at Dundas."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Toronto_Eaton_Centre",
+      "use": "Current name, 220 Yonge Street address, extent, separate office towers and hotel, and the store's history."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://zeidler.com/projects/cf-toronto-eaton-centre-galleria-revitalization/",
+      "use": "Galleria about 900 feet long, original 1977 glass roof, renewal completed in 2025 with a largely unchanged profile."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_August_2017_04.jpg",
+      "use": "Oblique night view. White frames along Yonge, blank side of the marker, amber deck lamps and round ramp."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Yonge_Street_August_2017_04.jpg",
+      "use": "Masonry shopfronts with arched upper windows near Queen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:TorontoEatonCentreYongeParkade.jpg",
+      "use": "Pale brick, broad gridded windows and the wide parkade entrance opposite Shuter Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Eaton_Centre_entrance_from_Trinity_Square,_October_2026.jpg",
+      "use": "Glazed entrance hall under the vault and the store's glass west side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Toronto_Eaton_Centre,_Downtown_Yonge,_Toronto,_Ontario_(30003306675).jpg",
+      "use": "Glazed barrel roof over the Albert Street doors."
+    }
+  ]
+}

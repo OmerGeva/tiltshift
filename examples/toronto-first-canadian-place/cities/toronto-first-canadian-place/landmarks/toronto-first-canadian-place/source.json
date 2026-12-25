@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "toronto-first-canadian-place/toronto-first-canadian-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "First Canadian Place, 100 King Street West, Toronto. Tower only. The podium shared with the rest of the block, the King Street arcade and the Exchange Tower are left to the live map. From the City massing record: position, 16.95 degree rotation, 58.2 by 55.2 m notched outline, 29.8 by 27.8 m rooftop block outline and a 287.4 m parapet above the 84.4 m base. Published sources give 298.1 m to the architectural top and 355 m to the antenna tip. The City value is used for the parapet because it was measured from local grade, and a federal lidar surface agrees with it. The 344.3 m mast tip keeps the published 56.9 m difference above the parapet. Estimated: 69 repeated window rows at 3.86 m, 1.42 m panes, ten-foot bays, lobby height, roof deck level, height of the rooftop block, the second mast, fans, rig and all small roof equipment. Rooftop positions were judged by eye. Lit rooms are invented. Sign lettering and logos on the top band are omitted and the band is blank. Two dark lines on the south face in some photos were taken as reflections and left out. Overhead comparison with 2024 and 2025 City aerial imagery: notches, central block, two rows of three fans, perimeter rail, southwest rig and masts agree in arrangement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "toronto-massing-2026",
+      "record": "City Planning massing record 2620 (shared block), tower ring with notched corners about 58.2 by 55.2 m centred near -79.381693, 43.648766, base 84.4 m, height 287.4 m",
+      "use": "Tower position, 16.95 degree rotation, notched outline, 29.8 by 27.8 m rooftop block outline and parapet height.",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2025_color_8cm/MapServer/export?bbox=-79.3836,43.6480,-79.3800,43.6500&bboxSR=4326&imageSR=3857&size=1400,1070&format=jpg&f=image",
+      "use": "City of Toronto aerial imagery 2025, visual comparison only. Notched square roof, central raised block, three cooling fans north and three south, perimeter cleaning rail, rig at the southwest corner, two lattice masts and a separate low podium on every side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2024_color_8cm/MapServer/export?bbox=-79.3836,43.6480,-79.3800,43.6500&bboxSR=4326&imageSR=3857&size=1400,1070&format=jpg&f=image",
+      "use": "City of Toronto aerial imagery 2024, visual comparison only. Same roof layout from another flight, with the tower leaning south and the podium roofs north of it in view."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/First_Canadian_Place",
+      "use": "Current name, address, 72 storeys, published 298.1 m height and 355 m antenna tip, 2012 recladding in white fritted glass with bronze corners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bharchitects.com/en/project/first-canadian-place-recladding/",
+      "use": "B+H Architects. Appearance after recladding: horizontal window rows, solid end strips, blank top band, paired panes and dark recessed corners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.glasscanadamag.com/icon-reborn-1632/",
+      "use": "Glass Canada. Spandrel glass units of 8 by 10 feet and bronze tint at the four recessed corners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://buildingscience.com/sites/default/files/0103_First_Canadian_Place.pdf",
+      "use": "Halsall presentation, 2012. About 4,500 windows, each with two panes, used to check the estimated bay and floor counts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://datacube.services.geo.ca/stac/api/collections/hrdem-mosaic-1m",
+      "use": "Natural Resources Canada lidar surface, height cross-check only. It agrees with the City parapet height and shows a higher central block and two masts. No geometry was taken from it."
+    }
+  ]
+}
