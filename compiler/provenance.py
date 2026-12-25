@@ -241,6 +241,8 @@ def write_receipt(path, doc, out, item):
 
 def audit(release=False, root=ROOT, output=OUTPUT, preview=None):
     from pathlib import PurePosixPath
+    import os
+    published = json.loads(Path(os.environ["TILTSHIFT_SURVEY_INDEX"]).read_text()) if release and os.environ.get("TILTSHIFT_SURVEY_INDEX") else None
     found = set()
     surveyed = 0
     cities = sorted(p.parent for p in (root/'cities').glob('*/city.json'))
@@ -272,7 +274,7 @@ def audit(release=False, root=ROOT, output=OUTPUT, preview=None):
                 f"Outdated city source.json for {city.name}")
         if (out/'3').is_dir() or (city/'coverage.json').is_file():
             from records import audit_archives
-            surveyed += audit_archives(city, out, root/'sources'/city.name)
+            surveyed += audit_archives(city, out, root/'sources'/city.name, published=published)
         files.extend([out/'city.json',out/'source.json'])
         manifest = read(out/'city.json')
         require(manifest.get('id')==city.name, f"Wrong release manifest for {city.name}")

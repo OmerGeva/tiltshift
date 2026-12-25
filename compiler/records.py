@@ -241,7 +241,7 @@ def lookup(city, x, y, ordinal):
     raise ValueError("No source record for "+name)
 
 
-def audit_archives(city_path, out, directory, *, deep=False):
+def audit_archives(city_path, out, directory, *, deep=False, published=None):
     index = read_index(city_path, directory)
     datasets = register(city_path)
     total = 0
@@ -254,7 +254,12 @@ def audit_archives(city_path, out, directory, *, deep=False):
             for tile, row in sorted(entry["tiles"].items()):
                 require(block(tile) == key, "Misplaced tile "+tile)
                 filename = out/"3"/(tile+".bkt")
-                verify_tile(filename, row)
+                if published is None:
+                    verify_tile(filename, row)
+                else:
+                    require(published.get(f"{city_path.name}/3/{tile}.bkt", [None])[0] == row["sha256"],
+                            f"Stale source records for {filename}")
+                    require(type(row["count"]) is int and 0 <= row["count"] <= MAX_BYTES//12, "Invalid building count")
                 total += row["count"]
                 tiles.add(filename)
                 if deep:
@@ -264,7 +269,9 @@ def audit_archives(city_path, out, directory, *, deep=False):
                         pass
             if deep:
                 require(tar.next() is None, f"Unexpected member in {path}")
-    require(tiles == set((out/"3").glob("*.bkt")), "Source index and full-detail tile set differ")
+    available = set((out/"3").glob("*.bkt")) if published is None else {
+        out.parent/name for name in published if name.startswith(city_path.name+"/3/") and name.endswith(".bkt")}
+    require(tiles == available, "Source index and full-detail tile set differ")
     require(set(directory.glob("*.tar.gz")) == {directory/(k+".tar.gz") for k in index["archives"]},
             "Source index and archive set differ")
     require(total == index["count"] and total == json.loads((city_path/"coverage.json").read_text())["footprints"],

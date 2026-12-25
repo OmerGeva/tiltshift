@@ -57,12 +57,19 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
   const write=(old,number,body)=>old?api(`${root}/issues/comments/${old.id}`,'PATCH',{body}):api(`${root}/issues/${number}/comments`,'POST',{body})
   if(action==='offer'){
     const pulls=pull==='all'?api(root+'/pulls?state=open&base=main&per_page=100'):[api(`${root}/pulls/${pull}`)]
-    for(const {number,head,state:open,base,draft} of pulls){
+    for(const {number,head,state:open,base,draft,user} of pulls){
       if(open!=='open'||base.ref!=='main'||draft)continue
       const old=mine(number)
       const previous=mark.exec(old?.body??'')?.[1]
-      if(previous!==head.sha||old.body.includes('You approve the result before'))
+      if(previous!==head.sha||old.body.includes('You approve the result before')){
         write(old,number,comment(head.sha))
+        // Other contributors get the same isolated build when a maintainer approves it.
+        const permission=api(root+'/collaborators/'+encodeURIComponent(user.login)+'/permission').permission
+        if(!['admin','maintain','write'].includes(permission))continue
+        const files=api(root+'/pulls/'+number+'/files?per_page=100')
+        if(files.length&&releasable(files.map(f=>f.filename)))
+          api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation:'prepare'}})
+      }
     }
     return
   }
