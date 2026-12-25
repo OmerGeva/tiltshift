@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "city": "elmont",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR NY_LongIsland_1_A24",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NY_LongIsland_A24/NY_LongIsland_1_A24/LAZ/USGS_LPC_NY_LongIsland_A24_u_6060050600.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NY_LongIsland_A24/NY_LongIsland_1_A24/LAZ/USGS_LPC_NY_LongIsland_A24_u_6060050600.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NY_LongIsland_A24/NY_LongIsland_1_A24/LAZ/USGS_LPC_NY_LongIsland_A24_u_6060050750.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NY_LongIsland_A24/NY_LongIsland_1_A24/LAZ/USGS_LPC_NY_LongIsland_A24_u_6075050600.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NY_LongIsland_A24/NY_LongIsland_1_A24/LAZ/USGS_LPC_NY_LongIsland_A24_u_6075050750.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Classified ground.",
+   "sha256": {
+    "USGS_LPC_NY_LongIsland_A24_u_6060050600.laz": "74296b381ea057abe9df072b7c688096ece6f8d4ce560304c27a237f35d834a7",
+    "USGS_LPC_NY_LongIsland_A24_u_6060050750.laz": "c5e23fd6857547ae460df10b062576ff614bc8d5abb5fccffb464e3d41e535ed",
+    "USGS_LPC_NY_LongIsland_A24_u_6075050600.laz": "b363251fcaa4066fb537ce60335b72dd09d30d44bc8c9c321c549001bcbcdd22",
+    "USGS_LPC_NY_LongIsland_A24_u_6075050750.laz": "547be6f54740de8a7e3fe47b76da36f3c16f32f3d25cb25a8c869c87ee77d5c6",
+    "survey.npz": "b41088212d85be469027fe6c45614172b05670ce8a9a863bb6f428f5c389795f"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 36059",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_36059_roads.zip": "59da572eb55d3946c93d1748767e22307295e25ca43aa1b26ce86f9c1aced3c3"
+   }
+  }
+ }
+}

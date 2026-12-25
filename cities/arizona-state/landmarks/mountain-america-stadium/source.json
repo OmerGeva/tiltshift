@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "arizona-state/mountain-america-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The renovated bowl, open corners, west press box, east stand, north scoreboard terrace and connected south office building, in the site's own frame. Positions, outlines, tier rakes, roof levels and mast tops were measured in the 2020 lidar, flown after the 2019 completion of the rebuilt stadium. Estimated by eye or from ordinary practice: the underside of decks and scoreboards, deck thickness, column and brace spacing, facade openings, seat rows (grouped), aisles, colours, goalposts above their survey returns, room lighting and all geometry hidden below the roofs. The southwest entrance flight, rear core openings and north field openings are placed by eye. Vegetation, the other approach stairs and changes made after the survey, including the 2026 field-level seats in the northeast end zone, are not modeled. No lettering, logos or field artwork is drawn. A convex cut removes the smoothed city ground only beneath the modeled bowl, because its 32 m grid cannot follow the sunken field.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "AZ_MaricopaPinal_1_2020 EPT, depths 0-11, local bounds x -210..150, y 325..680 m; 1,494,745 returns, class 7 excluded. Cross-checked with survey.npz height rows 674-852, columns 407-587 and its ground grid.",
+      "use": "Centre local x -52.27, y 491.01 m, axis 14.28 degrees east of north from deck edges and goalposts. Field 359.7 m elevation. Heights above field: concourse 12.1; west rake 19.1-34.6, press box 51.2, rooftop house 55, west light banks 61.6; east rake 20.9-39.8, east light banks 55; north scoreboard 38.2; south corner boards 33.4; south building 28.2 and 16.1; corner masts 42.1-49. Pitch wall 69.4 m wide; upper decks 117 m west and 110 m east.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_MaricopaPinal_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check. USGS/USDA NAIP Plus orthophoto exported for longitude -111.93458 to -111.93007, latitude 33.42480 to 33.42822, inspected 2026-12-24; the service export gave no capture date. It shows four open corners with ramps, benches on the upper decks and darker chairs in the lower bowl, stepped press box roof, north terrace with two roof wings, paired angled south boards and rows of panels around a round court on the lower south roof. No dimensions were taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://multi.studio/project/mountain-america-stadium-reinvention",
+      "terms": "reference-only",
+      "use": "Architect photographs. West press box trays and piers, chamfered end galleries, dark bronze metal and open galleries on the east side, gold screens and loge seats, lamp banks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hntb.com/projects/mountain-america-stadium-renovation-and-expansion/",
+      "terms": "reference-only",
+      "use": "Phases, rebuilt lower bowls, loge and club levels, north sports performance building and sun deck terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Mountain_America_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address, former Sun Devil Stadium name, grass field, 53,599 capacity, 2019 completion and north scoreboard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thesundevils.com/news/2026/08/24/whats-new-at-mountain-america-stadium-for-2026",
+      "terms": "reference-only",
+      "use": "Current status. Open for the 2026 season, with new northeast field seating and a renovated south loge."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "uconn/gampel-pavilion",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the arena alone, in the uconn pack frame. Measured from 2016 USGS lidar: position, dome curvature and height, ring beam top and radius, vent height, hood bearings, canopy heights and sweeps, side roofs and grade. The raster fit centre, used for placement, lies about 1 m from the fit of the reprojected source points. The dome is shown with the white coating applied in the 2026 roof replacement; its shape is reported unchanged, but no finished photo or newer survey was found, so final colour, seam visibility and retained hoods are assumptions. Estimated by eye: lattice row count, wall setback under the eave, ring beam underside, canopy thickness, columns, doors, windows, louvres, panel joints, colours, paving, yard screen and lights. The west link building to the natatorium and field house is outside this object, so the wall there is a plain estimate. The seating bowl and court are enclosed and not visible, so they are not modelled. The near file exceeds the 17,000 byte guide because every seam of the 16-row triangular lattice, the defining feature, is drawn over real facets. Names, mascot and fascia graphics are omitted. The CT ECO 2023 orthophoto was compared visually only; the NAIP 2025 service returned a placeholder.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CT_Statewide_B8_2016 via tiles/uconn/survey.npz: height rows 331-391, cols 340-400 (local x -344..-222, y -362..-240 m) and ground cells for the same bounds. Dense check of the same source: 26 EPT nodes within 115 Mercator m of -72.2544070,41.8052891, 64,345 returns, GPS date 2016-03-30",
+      "use": "Measured position, extent and heights above 194.26 m grade at the centre. Raster cap fit centre x -283.12, y -301.09 m (0.38 m rms). EPT cap radius 63.80 m (0.03 m median residual), crown 36.8 m, vent top 38.65 m, ring beam radius 51.35 m and top 13.3 m. Entry canopies: deck 4.45 m, lip 4.95 m, outer radius 60.85 m, four angular extents. Fourteen roof hoods at 25.7 degree spacing, southwest roof 8.5 m, side canopy 4.85 m and perimeter grade -1.3 to +0.7 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CT_Statewide_B8_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://cteco.uconn.edu/ctraster/rest/services/images/Ortho_2023/ImageServer",
+      "terms": "reference-only",
+      "use": "CT ECO / CT GIS Office overhead orthophoto, captured March-April 2023, before the 2026 roof work. Inspected visually: circular roof, sevenfold triangular lattice, heptagonal crown vent, 14 hoods, four curved entrance canopies with rounded corners, small southeast canopy, southwest metal roof and west link building. No measurements or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://today.uconn.edu/2026/03/renovations-starting-at-gampel-to-enhance-the-fan-experience-add-new-revenue-sources/",
+      "terms": "reference-only",
+      "use": "Identity, 2026 roof replacement with a smooth exterior and unchanged curve. July 2025 exterior photo: concrete wall panels, deep ring beam, high windows, louvres, bronze canopy, piers and doors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://uconnhuskies.com/news/2026/7/24/general-work-continues-on-gampel-renovation-project",
+      "terms": "reference-only",
+      "use": "July 2026 roof progress photo: white coating over the triangular metal panels with seams faintly visible. Completion anticipated late fall 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dailycampus.com/2026/12/12/uconn-students-sleep-overnight-in-gampel-pavilion-ahead-kansas/",
+      "terms": "reference-only",
+      "use": "Current status: arena open and in use in December 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Harry_A._Gampel_Pavilion",
+      "terms": "reference-only",
+      "use": "Name, 2095 Hillside Road address, 1990 opening and connection to the UConn Sports Center."
+    }
+  ]
+}

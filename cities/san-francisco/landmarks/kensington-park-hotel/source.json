@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/kensington-park-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Kensington Park Hotel, built in 1924 as the Elks Club at 450 Post Street. Site and outline come from DataSF. USGS laser returns set the wall planes and heights above the kerb: towers 61.5 m, gable peak about 60.7 m, main roof 55 m, rear wing 40 m, balcony rail 17.6 m and flagpole about 68 m. Returns also show the lot filled at about 25 to 31 m east and west of the rear wing, including an east part the footprint omits. The model is placed at the street front because map ground rises about 1.3 m to the building centre. Floor and bay counts and colours were judged by eye from public photos. Window sizes, intermediate floor heights, ornament, side and courtyard windows, small rooftop units and night lighting are estimates. Awnings are blank. Sculpted figures, shields, banners and lettering are left out. A few isolated returns above the towers near 71 and 75 m were not identified and are not modelled.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, 0.25 m, captured 5 to 8 February 2025. Roof is in shade. Checked the square rear wing with a parapet, low roofs on both sides, two braces behind the gable, tower roofs at the street corners and the raised east roof. Used by eye only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA record for the overhead photo. Capture dates, resolution and access constraints of none."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead photo. USGS National Map NAIP Plus export around the site, capture date not confirmed. Checked grey street-block roof, pale rear roof, gable braces and gaps to neighbours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/architects/meyer/elks_club.asp",
+      "use": "Identity, 1924 date, architects Meyer and Johnson, and street photo. Counted three central bays, paired windows, floors, arches, balcony, towers and flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sanfranciscotheatres.blogspot.com/2022/09/san-francisco-playhouse.html",
+      "use": "Current uses, 15 storeys, buff brick and terra cotta, and a street photo from about 2020 showing awnings, entrances and flag."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.argcs.com/2013/06/12/the-best-balcony-san-francisco-elks-lodge-3-restores-a-historic-treasure/",
+      "use": "Restored terra-cotta balcony, about five feet deep, and brick colour."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address records list 450, 452, 454 and 456 Post Street on parcel 0296009. Address check only, no coordinates used."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003166, mblr SF0296009, filtered row 3165. Pack san-francisco/3/1_2/27",
+      "use": "Site, frontage direction, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 48 m around -122.4093945, 37.7884491",
+      "use": "Kerb level, wall planes, roof and setback heights, balcony, awnings, flagpole, and the side roofs missing from the footprint.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123 through the compiled San Francisco terrain grid",
+      "use": "Check of the kerb level against the map ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

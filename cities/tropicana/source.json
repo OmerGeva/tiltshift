@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "tropicana",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar FL_Peninsular_Pinellas_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_Pinellas_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "d0e628002a42680cc64997d9486bd22a3263bfedc91aac65fd4d6fdd029ffee6",
+    "survey.npz": "b7c0c0c4344adb837e6118cd65bfa1334bd3e3eff3eac508bd3df9a5a11725e9"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12103",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12103_roads.zip": "0101507ff77371600da7ee29bb807fc1ee42872f1c35de477b14b0ddcfc5801b"
+   }
+  }
+ }
+}

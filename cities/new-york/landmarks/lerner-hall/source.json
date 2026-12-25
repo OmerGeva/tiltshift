@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "new-york/lerner-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Alfred Lerner Hall, 2920 Broadway, on the Columbia campus. Measured from city and USGS records: outline, orientation, street and campus grade, and the height and edges of the Broadway wing, copper roof, sloping hall roof, lower glass strip, campus wing, penthouse, rear terrace and the ledge above the Broadway base. Counted or judged by eye from public photos: materials, the campus and uptown facade order, the loggia, round glass bay, brick corner column, glass block strips, green cornice and the ramps behind the glass. No clear photo of the Broadway front was found. Its sixteen bays in four groups, row order and piers follow a published case study, and the rounded glass block ledge follows a project document. Estimated: facade floor lines, window sizes, trim, exact Broadway door positions, ramp slopes and levels, interior depth, small roof equipment and lighting. The lidar predates the recent roof repairs. Lettering is omitted. Carman Hall, Furnald Hall and Butler Library remain survey buildings.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1082166, DOITT 397140",
+      "use": "Outline, placement, orientation, recorded roof height and ground elevation. Adjoining BIN 1082692 fixes the shared wall.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT nodes to depth 9 within 95 m of the site",
+      "use": "Roof, ledge, terrace, penthouse, mansard and glass strip heights, their edges, and street and campus grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=-73.96462,40.80640,-73.96330,40.80735&bboxSR=4326&imageSR=2263&size=1500,1426&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, New York State ITS Geospatial Services, 2024 series, exact day not stated. Compared by eye with a straight-down render: green copper slope along Broadway with an uptown return, white upper decks, three rows of eight small skylights over the hall, a green glass strip on the uptown edge, the setback penthouse, the lower south terrace, and Carman Hall touching the south side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfred_Lerner_Hall,_Columbia_University.jpg",
+      "terms": "reference-only",
+      "use": "Campus massing, stone top floor, brick middle, metal penthouse, copper roof and the glass hall between the wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfred_Lerner_Hall-Columbia.jpg",
+      "terms": "reference-only",
+      "use": "Uptown entrance, corner pier, brick column, glass block strip and glazing grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Columbia_University_Lermer_Hall.jpg",
+      "terms": "reference-only",
+      "use": "Loggia, round glass bay, columns, railings and stone base on the campus side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_University_(6337955755).jpg",
+      "terms": "reference-only",
+      "use": "Night view: brightly lit glass hall and scattered windows in the wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://arquitecturaviva.com/works/lerner-hall-en-el-campus-de-columbia-manhattan",
+      "terms": "reference-only",
+      "use": "Granite base, brick walls, regular openings and copper roofs, with eight floors on Broadway and four above campus level. Ramp hall on the uptown side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Alfred_Lerner_Hall",
+      "terms": "reference-only",
+      "use": "Identity, 1999 completion, architect and brick Broadway frontage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://catceraolo.wordpress.com/wp-content/uploads/2010/02/alfred-lerner-hall1.pdf",
+      "terms": "reference-only",
+      "use": "Student case study, 2010. Broadway bay count, grouping and row order, red brick, bookstore entrance at the uptown end, lobby in the middle, and half-storey offset between street and campus. Diagrams not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dasny.org/sites/default/files/inline-files/Columbia%202023%20Financing%20Neg%20Dec%205-9-2023%20wAttachments.pdf",
+      "terms": "reference-only",
+      "use": "Address, 1999 opening, and a glass block bullnose about 130 feet long on the Broadway facade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://arkitekt-ur.blogspot.com/2013/12/columbia-universitys-lerner-hall-by.html",
+      "terms": "reference-only",
+      "use": "Photos of the uptown side by day and night: green cornice and campus-facing copper wall, stone corner and glass block strip on the Broadway wing, ramp and glazing colours."
+    }
+  ]
+}

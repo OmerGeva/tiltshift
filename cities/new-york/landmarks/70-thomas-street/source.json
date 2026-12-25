@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/70-thomas-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1870 store and loft by John J. O'Neil. Measured: NYC OTI footprint (7.56 by 27.7 m, rotated 30.87 degrees) and USGS lidar for the roof falling from 20.9 m at the street to 20.3 m at the rear, the 22.0 m cornice top, the sloped stair bulkhead reaching 23.6 m, and a one-storey rear extension at 5.3 m whose 2.5 m depth is set by PLUTO building depth. The whole object is set 0.76 m south of the footprint, where lidar and the surveyed neighbors place the walls, with the street wall behind the cornice overhang. Estimated: storey heights, opening sizes, iron profiles, fire escape dimensions, step, skylight and vent sizes, small rear stacks, the whole yard elevation, finishes and lighting. The fire escape continues onto 147 West Broadway in reality and stops here at the party line. Transom lettering and incised ornament are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 127045, BIN 1001615 (3/-3_-5/34)",
+      "use": "Site, rotation, 7.56 by 27.7 m outline, replacement mask, 66.8 ft roof height and 1870 date.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001470018",
+      "use": "70 Thomas Street address, five floors, 25 ft frontage and 99 ft building depth used for the rear extension.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT returns within 26 m of the site, nodes from octree depth 7",
+      "use": "Roof slope, 22.0 m cornice top, bulkhead extent and slope to 23.6 m, and 5.3 m rear extension, relative to class 2 ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1712.pdf",
+      "use": "LPC Tribeca South report, pp. 142-143 and photograph page 27. Identity, 1870 date, architect, three bays, pedimented iron lintels, bracketed sills, two-over-two sash, shared west fire escape, modillioned metal cornice, banded storefront piers and diamond-plate step."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/tribeca/70-thomas-street/44531",
+      "use": "Current use as a five-unit co-op, with a recent facade photo. Red brick, olive-grey iron, freight doors east, glazed doors centre and show window west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI overhead photo, zoom 20 near column 308724, row 394228. White membrane roof, brown framed skylight near the middle, small domed vent, grey sloped bulkhead at the rear east side, and rooftop equipment that belongs to the neighbors."
+    }
+  ]
+}

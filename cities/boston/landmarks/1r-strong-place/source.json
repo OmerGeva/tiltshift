@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/1r-strong-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the two-family brick house in the yard behind 1 Strong Place, Beacon Hill, assessor parcel 0502206000. Measured from the city model: main outline, about 5.8-6.1 by 7.1 m, and ground elevation of 5.03 m. Measured from 2021 USGS laser returns: roof 7.6 m above that ground at the north edge rising to 8.1 m at the south, chimney about 9.5 m, a flue return at 10.2 m and a low raised box near the southwest corner. The city block is a level 1 extrusion of 2011-2012 photogrammetry with a 12.04 m top, about 4 m higher than the laser roof, so its height is not used. Its small southwest stub is left out because the returns there are at grade. The laser roof lies about 0.4 m east of the city outline. The city outline is kept to match the surrounding buildings. The city mesh of the adjoining Grove Street building (Model_ID BOS-9FDTR-PPRNZ-8YHHO) extends up to 2.5 m over the west side of this roof, although the returns show it ends near the shared wall. That building is untouched, so it hides part of this roof, including the raised box, on the map. Estimated: floor levels, all opening sizes, the third floor front window, all east and south windows, coping, vents, ivy, colors and night lighting. The roof hatch is placed by eye. The courtyard paving, fences, furniture and tree are omitted. Overhead comparison: MassGIS spring 2023 and spring 2021 orthophotos.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023, 15 cm. Flat gray roof, dark square hatch toward the northeast, pale equipment along the southwest edge, no upper setback, attached to the taller Grove Street building on the west and open on the north, east and south. Nothing traced or measured from pixels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2021. Second check of the same roof, hatch, west wall and yard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessor record for PID 0502206000. 1 R Strong Pl, two-family row end, brick or stone exterior, flat rubber roof, 1890, 1,240 sq ft gross. Lists 2 residential floors, while the sale listing gives 3 stories."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "SAM address 170052. Current address 1R Strong Pl, Boston 02114, on the same parcel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/listing/0-strong-place-boston-ma-02114/957305801976324921/",
+      "terms": "reference-only",
+      "use": "Three stories, two entrances and a private courtyard. Photos checked for red brick, black doors, sidelights, the paired multipane windows on the lower two floors and climbing ivy. No image, plan or text incorporated."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-EOTW3-D1TKO-HO7KO (1 R STRONG PL), tile BOS_H_4",
+      "use": "Site, identity, wall outline and ground elevation. The 12.04 m extrusion and the southwest stub are not used.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to depth 12 around -71.0684724, 42.3607639",
+      "use": "Roof plane, roof edge, chimney and raised box heights, grade around the walls and extent of the west neighbor.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

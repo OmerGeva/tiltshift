@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "berkeley/doe-memorial-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Doe Memorial Library as standing in the 2021 USGS survey. Measured from local lidar, with elevations in the survey datum and ground at the model origin 88.6 m: reading hall roof 70.5 x 21.5 m, eaves 107.7 m, ridge 112.2 m, gable crests 113.6 m; later block roof 62.9 m wide with eaves 105.7 m, tiled ridge 108.5 m and flat roof 108.1 m; central loan hall roof 32.7 m square, eaves 111.3 m; pyramidal skylight 16.5 m square with its urn tip at 119.7 m (31.1 m above the model ground). Small tile openings repeat at 4.58 m. Terrace on the north 90.05 m. Estimated by eye: all facade heights below the eaves, column diameters, window sizes, arch radius, portal depth, colours and which rooms are lit. The west, south and east walls of the later block had no clear permitted photograph. Their 11 bays follow the measured tile openings and their three window rows are an interpretation. The low east link is reduced to boxes. The door positions in it are estimated. The adjoining Bancroft Library annex, the separate terrace skylights over the underground stacks, the terrace stairs and trees are outside this object. Carved panels, capitals, the Minerva bust and the frieze inscription are reduced to blank or plain shapes. No generated building exists in this pack, so nothing is replaced. The overhead photograph was compared by eye only and no dimension was taken from it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/berkeley/survey.npz, local bounds x -85..5 m, y -35..75 m from the pack origin, with 119 EPT nodes of CA_AlamedaCo_3_2021 over x -90..45, y -45..75",
+      "use": "Position, 17.2 degree bearing, outline, roof levels, skylights, light wells, roof rooms, tile openings, finial height and ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_AlamedaCo_3_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto from USGS The National Map, NAIP scene m_3712214_ne_10_060_20220518, captured 2022-05-18, opened 2026-12-24. Compared by eye with a straight-down preview: tiled hall with three grey roof lights, green square skylight on a tiled hip, pale flat roof, green triangular light wells, small pale openings along the west, south and east tiles, separate annex to the east.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/6fa46a88-024b-4181-bbc5-3880477a229a",
+      "use": "National Register nomination: building dates 1907-1911 and 1914-1917, granite facing, 16 engaged columns paired at corners and centre, ten windows beside a central window with two Ionic columns, arched windows breaking the end pediments, balconies, bronze cresting.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://odac.berkeley.edu/doe-memorial-library",
+      "use": "Current use and the north and south entrances.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lib.berkeley.edu/sites/default/files/doe-floorplan-allfloors.pdf",
+      "use": "Identity of the parts: north entrance on the centre axis, south entrance in the east link, annex as a separate wing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Doe_Library,_main_facade,_July_2018.jpg",
+      "use": "North front: bay rhythm, five basement windows each side, three roof lights and materials.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UCB_Doe_Memorial_Library_oblique_view_dllu.jpg",
+      "use": "East gable: deep arched recess, paired pilasters, broken entablature, bronze crest.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Doe_Library_-_detail_entrance_2.jpg",
+      "use": "Portal, central triple window, window grids and entrance lamps.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Doe_Memorial_Library.jpg",
+      "use": "Dusk view from above: white roof rooms with tiled caps, seamed copper skylight with urn finial, warm reading room windows.",
+      "terms": "reference-only"
+    }
+  ]
+}

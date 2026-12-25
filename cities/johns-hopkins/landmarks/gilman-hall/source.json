@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "johns-hopkins/gilman-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Gilman Hall, completed 1915 and reopened after renovation in 2010; the 2014 lidar postdates that work. MEASURED from the local USGS 3DEP survey grid (2 m cells, so plan edges are good to about 1 m and roof heights to a few decimetres): centre at local x -50, y -2 m; rotation 2.73 degrees from a least-mismatch footprint fit; main block about 51.7 by 53.7 m at the eaves with north and south blocks reaching 64.8 m overall; heights in metres above a 70 m survey elevation: eaves 18.7-19, ridges 24.2-24.4, white roof flats 22.5, courtyard deck 21.9, skylight crown 25.3, chimneys 26, west connector 16-19, apse roof 17-19 with radius near 8 m, tower stages near 28, 35, 41 and 44.5, portico eaves 18.7 and ridge 21, quad landing 6.9 and Bowman Drive about 0.9. ESTIMATED by eye from photographs: window sizes, floor lines, column spacing, trim, dormer sizes, clock size, tower offsets between the surveyed stages, cupola and weathervane above 44.5 m, colours and lit rooms. The north and south window layout is inferred from the other fronts because no clear permitted photo was found. The displayed 32 m terrain grid is about 2 m lower than the surveyed quad beside the portico, so the landing has a lower flight and the front ramps a stone face to meet it. The separate quad arcades, neighbouring halls, trees, lettering and ornament are left out. No building was replaced. The overhead photos were compared by eye with a straight-down preview for roof layout only. Nothing was traced or measured from imagery.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MD_PA_SandySupp_2014_LAS_2016, local tiles/johns-hopkins/survey.npz (sha256 0bee9ccaa928...), height and ground grids, bounds x -84 to -6 m, y -36 to 32 m",
+      "use": "Footprint, orientation, roof levels, tower tiers, apse and portico extents",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MD_PA_SandySupp_2014_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mdgeodata.md.gov/imagery/rest/services/SixInch/SixInchImagery2023_2024_2025/MapServer",
+      "use": "Overhead photo, MD iMAP, DoIT, Baltimore City flown 2025. Checked hipped slate ring, white flats, glazed courtyard roof, round west apse, chimneys, dormer counts, five roof fans, corner links and tower position.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead photo, USGS National Map, capture date not stated. Confirmed the same roof layout and neighbours.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Gilman_Hall,_on_the_Johns_Hopkins_University_campus_in_Baltimore,_Maryland_LCCN2013646483.tif",
+      "use": "Quad front, 27 September 2012. Four-column portico, brick and marble, tower order, dark dome, dormers and steps.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gilman_Hall_and_the_Keyser_Quad.jpg",
+      "use": "Quad front, December 2023. Current condition, dome colour and window bays.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gilman_Hall.jpg",
+      "use": "Quad front, 2006. Two storeys of sash windows, balcony, balustrades and urns.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Section_of_Gilman_Hall_on_Bowman_Drive.jpg",
+      "use": "West side, December 2023. Marble basement, arched windows, round apse, terrace and railing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/7571-gilman-hall-johns-hopkins-university",
+      "use": "Completion June 2010, glazed courtyard roof, slate roofing, copper dormers and dome.",
+      "terms": "reference-only"
+    }
+  ]
+}

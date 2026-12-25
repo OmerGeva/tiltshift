@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "nebraska/love-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Love Library, 13th and R Streets: Love South with its cupola (completed 1943), the Link and Love North (1972). Principal outlines, roof levels and cupola siting are measured from 2016 USGS lidar. Love North is deliberately lower than that survey: the freestanding columns, beams (12.3 m) and sloping metal screens (17.6 m at most) recorded in 2016 were removed in 2021 and are absent from the later USGS NAIP photo. Its edge detail after that work is estimated. Lidar has no returns from the thin spire. Its 38.3 m tip, about 5 m above the bell roof, is an estimate. Window sizes and spacing, storey heights, bay details, cupola stages between measured levels, canopy fittings, the width and height of the path under the Link, small roof plant, colours and lighting are also approximate. The south facade counts 13 window strips, 6 levels and two garden doors. Existing map trees, paths and neighbouring sites are unchanged, and nothing is replaced because this pack has no generated buildings. The overhead photo was used only to check features. No dimensions come from photos. No lettering, logos or artwork are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_NE_Eastern_UA_2016_LAS_2018 · survey.npz rows 379-446, cols 467-507 (local east -90 to -10 m, north -266 to -132 m) and 45,808 EPT returns in east -90 to -4, north -268 to -126",
+      "use": "Placement, outlines and roof levels in city local metres. South building walls about east -80.6 to -16.3, north -260.5 to -215.4, parapet 16.6 m, attic eaves 17.7 m, wing ridges 22.7 m, north ridge 23.4 m, court roofs 19.0 and 18.0 m, south terrace 14.45 m. Cupola centred near -48, -225.2 with a 5 m wide cornice at 30.9 m and highest roof return at 33.3 m. Link east -68 to -28.5, north -210 to -183, roof 9.9 to 10.0 m. North wing east -86.2 to -9.3, north -179.8 to -137.4, roof 9.9 m, hatch 12.1 m, and glass entry roof 10.3 m. Heights use a datum of 358.8 m near the origin, ground is about 358.0 m at the southeast corner.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_NE_Eastern_UA_2016_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map / USDA NAIP, export around -96.7026, 40.8181. Acquisition date is not exposed by the service, but it postdates June 2021 because the north wing screens are gone. Checked the U-shaped slate roofs, flat court, cupola on the north range, narrower Link throats, side bays, low roof curb, roof hatch and glass north entry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.unl.edu/article/summer-project-to-close-sections-of-love-library-impact-campus-traffic",
+      "terms": "reference-only",
+      "use": "North wing dated 1972, 2021 removal of 24 precast panels and metal screens, resulting roofline to match the Link, and the path beneath the Link. Photos show north and east brick bays and the glass entry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://libraries.unl.edu/love-library/",
+      "terms": "reference-only",
+      "use": "Identity, 13th and R address, current Love South and Love North names and use. August 2023 photo shows the stone south front, 13 window strips, six levels, two garden doors and side windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://libraries.unl.edu/love-library-cupola-history",
+      "terms": "reference-only",
+      "use": "2022 cupola restoration. Photo shows white octagonal stages, balustrade, divided windows, dark red bell roof and tall spire."
+    },
+    {
+      "kind": "reference",
+      "url": "https://archives-spec.unl.edu/unl-historic-buildings/love-library",
+      "terms": "reference-only",
+      "use": "Davis & Wilson design, brick and limestone, 1943 completion and 1972 addition on the north side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ucommphotos.unl.edu/index.php/media/11672",
+      "terms": "reference-only",
+      "use": "April 2021 overhead view of the east side. Checked projecting bays, Link position and the roof screens before removal."
+    }
+  ]
+}

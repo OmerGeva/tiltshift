@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "tennessee/ayres-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Axes, plan, eaves, ridges, flat roofs and tower levels are measured from USGS lidar flown in 2016, after the 2008-2011 restoration. Heights are above a main floor grade of 292.5 m; the local 8 m ground grid is about 0.8 m lower at the tower, so the mesh is raised by that amount. Estimated from photographs by eye: storey levels, window sizes and spacing, belfry openings, tower band levels, clock size, bay and entrance profiles, gable caps, ridge skylights, basement windows, steps and balustrades. Occupied windows, clock time and lamp brightness are invented. The university seal, tablets, carved figures and lettering are omitted or reduced to blank shapes. The separate flagpole on the south lawn and the brick plaza are not modeled because the survey does not resolve them as part of the hall. Nothing is replaced: this pack has no generated buildings.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017 · survey.npz and EPT returns · local east -145 to -33, north 235 to 325 m · hall axes turned 27 degrees counterclockwise about east -89.05, north 279.95",
+      "use": "Site, orientation and dimensions. Overall 94 m along the front; wings 12.55 x 32.25 m, ridges 16.45 m; main range 16 m deep with a flat ridge at 15.4 m; pavilion 20.4 x 23.55 m, roof 17.45 m and parapet 18.35 m; south annex roofs 12.9 m; stair tower roofs 12.5 m; tower about 13.3 m square, roof 34.25 m, parapet 35.3 m, highest returns 35.8-36.3 m. Ground falls about 5 m to the east wing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TN_Eastern_2_16_B16_Del2_2016_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tnmap.tn.gov/arcgis/rest/services/BASEMAPS/IMAGERY_WEB_MERCATOR/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by TDOT Aerial Surveys, viewed at 35.9575, -83.9260. The service index lists 2019 for this tile. Checked by eye: red tile slopes on both wings and the main range, pale flat ridge with small rooftop units, flat pavilion roof around the tower, flat annexes in the south angles, small stair roofs in the north angles and a brick plaza to the north. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/9e09541d-41c5-445a-a635-c6e1f6441b9f",
+      "terms": "reference-only",
+      "use": "National Register nomination, 2012. Identity, 1403 Circle Drive, 1921 date, storeys, materials, window groupings on each front, stepped tower buttresses, clocks, checker panels and entrances. Photographs from September 2011 show both fronts, the gables and the exposed limestone basement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ayres_Hall",
+      "terms": "reference-only",
+      "use": "Identity, clocks added in the 2008-2011 restoration, current academic use and a published tower height of about 140 ft above its base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ayres_Hall_abree.jpg",
+      "terms": "reference-only",
+      "use": "South front colours, five paired windows on each side of the pavilion, open belfry lancets and proportions of the tower stages."
+    }
+  ]
+}

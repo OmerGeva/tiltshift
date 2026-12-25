@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/83-leonard",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1860-65 Italianate marble store and loft at 83 Leonard Street. Measured from permitted data: footprint outline and orientation, roof fall from about 22.8 m at the front to 22.2 m at the rear, cornice near 24.1 m, southeast shaft near 26.3 m, raking bulkhead to about 25.4 m and rear extension near 4 to 5.5 m, all above street grade in 2017 lidar. The whole footprint outline is shifted about 0.45 m along the frontage to the east and 0.9 m towards the street, because lidar puts the front, party walls and rear consistently there and the neighboring survey models agree. Estimated by eye: individual floor levels, pier and window sizes, ornament, colors, occupied rooms, rear openings and shutter. The bricked east bay and storefront follow 1992 and 2011 evidence and could not be confirmed for 2026. No current full frontal photo was found. The 2024 overhead photo was used only for a visual comparison.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 788072, BIN 1084419",
+      "use": "Lot-line plan, tapering width, rear extension outline, placement and orientation. 77.64 ft roof height compared with lidar.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001740004, 83 Leonard Street",
+      "use": "Address, lot, five floors, year 1865 and mixed residential use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 45 m each side of E 584056.45 N 4507872.10 (EPSG:6347)",
+      "use": "2017 roof slope, cornice, parapet, southeast shaft, raking bulkhead and rear extension heights above Leonard Street. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_LPC_Tribeca_East1.pdf#page=128",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report p. 124 and plate P13. Date, five stories, three bays, double-height arcades with paneled piers, fluted spandrels, bricked east bays, metal cornice and cast-iron storefront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2011/06/bogardus-1861-no-85-leonard-street.html",
+      "use": "2011 photos by Alice Lum of 85 Leonard Street with part of No. 83 at the left. Weathered marble, dark cornices, red brick infill, painted storefront and arched paired sash."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC Office of Technology and Innovation 2024 orthophoto, exact capture day not stated, level 20 near tile 308733/394226. Pale membrane roof, small square shaft at the southeast corner, narrow pale bulkhead by the northeast edge, darker low rear area, taller structures on both neighbors. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "use": "NYC Department of Buildings filing M00725806-I1, permit status November 2024. Building still standing and in use at 83 Leonard Street."
+    }
+  ]
+}

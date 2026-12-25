@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "wisconsin",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar WI_DaneCo_2017",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/WI_DaneCo_2017/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "6803fdb3e835e18e98420af994198486d1e6baeb46fbee3e98e6c0ca2925316b",
+    "survey.npz": "84e9e9aa28b23c72cb4f497b466b8a66985ceb7f5c2edc208bfb261697787646"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 55025",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_55025_roads.zip": "90bfe7483de78a343a648f026ef8c084983fe2cbfeb198139ceb3f1b695d3e56"
+   }
+  }
+ }
+}

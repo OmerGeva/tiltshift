@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/powell-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Powell (former Pierce) Building, 105-109 Hudson Street, also 174 Franklin Street. City footprint gives the street walls. 2017 lidar gives the 43.3 m terrace, 45.4 m copper cornice, 48.15 m stair enclosure and light court; the city lists the roof at 47.1 m. Floor heights, bay spacing, window sizes, ornament depth, colors, rear windows and occupied rooms are estimates. Rooftop furniture, skylights, equipment and the south bulkhead, visible in 2024 but absent from the 2017 survey, have estimated positions and heights. A tall 2017 rooftop return near the west end, probably a water tank, is omitted because the 2024 overhead photo no longer shows it. The temporary sidewalk shed and the building lettering are omitted. PLUTO's 1920 construction year conflicts with the landmark report, which documents 1890-92 and 1905.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 562414, BIN 1083366",
+      "use": "Street walls, placement, orientation, 154.5 ft roof height and mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001870030, 105 Hudson Street",
+      "use": "Address, lot identity and 11 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_980200.copc.laz, 40 m each side of E 583697.23 N 4508094.91 (EPSG:6347)",
+      "use": "2017 samples relative to 5.55 m grade. Terrace, cornice edge and height, copper slope, light court, parapets and penthouse heights. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 top-down orthophoto, level 20 tiles x 308719-308722, y 394217-394219, exact day not stated. Green copper margin on both streets, L-shaped terrace, court open to the west, red and gray penthouse roofs, skylights, decks, south bulkhead, southwest chimney and no water tank. Viewed only, not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf#page=114",
+      "use": "NYC Landmarks Preservation Commission, Tribeca West report pp. 108-110 and plate P24. Address, architects, dates, seven stories raised to eleven, two-bay addition, marble base, oval windows, Ionic columns, arches, pediments, crown, cornice and brick rear walls."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.walkingoffthebigapple.com/2008/03/tribeca-living-building-for-chocolate.html",
+      "use": "2008 street photo of the Hudson Street front. Tan terra cotta and brick, pale base, bay order, paired windows, doors and green cornice color."
+    }
+  ]
+}

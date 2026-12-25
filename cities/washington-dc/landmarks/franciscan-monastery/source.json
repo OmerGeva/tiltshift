@@ -3,8 +3,8 @@
   "id": "washington-dc/franciscan-monastery",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Franciscan Monastery, Memorial Church and long Rosary Portico. Generalized survey plan. Survey elevations inform the massing. Simplified chapel and garden elevations, with devotional installations excluded. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "Memorial Church, friary, 1940s wings, Rosary Portico with its gate, and the Portiuncula chapel. Plan projections, courtyards, portico, chapel positions and drive follow the District survey, simplified. The survey's 23.74 m maximum sets the top of the gilded lantern cap and its 12.87 m median guides the friary roof. Eaves, ridges, storey heights, dome diameter and rise, wing heights, window counts, arcade bays, transept and corner-chapel divisions, roof vents, colors and lighting are estimates judged from photos. Statues, mosaics and inscriptions are omitted. The model exceeds 17,000 compressed bytes because the open two-sided arcade runs about 230 m with 16 pavilions, all visible from the street.",
   "sources": [
     {
       "kind": "data",
@@ -20,7 +20,7 @@
       "kind": "data",
       "dataset": "dc-footprints",
       "record": "OBJECTID 90394",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/7_10/141.",
+      "use": "Church, friary and wing outline with courtyards. Replacement of generated building washington-dc/3/7_10/141.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -30,7 +30,7 @@
       "kind": "data",
       "dataset": "dc-heights",
       "record": "OID_ORIG 90394",
-      "use": "Roof scale check. Median 12.87 m, maximum 23.74 m. Numeric attributes only.",
+      "use": "Median 12.87 m guides the friary roof and maximum 23.74 m the lantern cap. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -40,7 +40,7 @@
       "kind": "data",
       "dataset": "dc-footprints",
       "record": "OBJECTID 64382",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/7_10/133.",
+      "use": "Rosary Portico plan, pavilion positions and gate. Replacement of generated building washington-dc/3/7_10/133.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -56,6 +56,81 @@
       "kind": "reference",
       "url": "https://myfranciscan.org/wp-content/uploads/2017/02/Hermitage-rack-card-09-13-15.pdf#page=2",
       "use": "Arched walks, domed church and tiled roofs.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 94997",
+      "use": "Portiuncula chapel plan and replacement of generated building washington-dc/3/7_10/144.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 94997",
+      "use": "Portiuncula chapel height check. Maximum 7.55 m. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-roads",
+      "record": "OBJECTID 2228",
+      "use": "Paved drive through the gate and its planted island, simplified.",
+      "url": "https://www.arcgis.com/home/item.html?id=e8299c86b4014f109fedd7e95ae20d52",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Roads. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Site cell of the city terrain grid",
+      "use": "Ground levels under the church, wings and portico.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead orthophoto, DC Office of the Chief Technology Officer, flown May 6 and 10, 2023. Grey slate friary and cross-plan church roofs, one dark dome with a gold lantern, half-round transept apses, pale flat southern wings, three square vents on the east range, red tile only on the portico and Portiuncula chapel. Viewed, not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/f92c800d-0be8-42d3-9006-28632c8d61f1",
+      "use": "National Register nomination, 1991. Five-fold cross plan, slate roofs, low dome and lantern, three-bay facade, 1949 vestibules, 1941 flat-roofed wings, 15 portico chapels, chapel materials.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_St_Sepulchre_DC.JPG",
+      "use": "Southwest view. Two-storey apse with blind arches, ribbon windows, clerestory pairs, ribbed dome and gilded lantern.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Franciscan_Monastery_of_the_Holy_Land.jpg",
+      "use": "West front. Pilasters, blank niches, Palladian window, hooded door and corner chapels.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Monastery_courtyard,_Brookland.jpg",
+      "use": "Portico arcade rhythm, tiled pavilions and the Portiuncula chapel's bell gable.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tclf.org/landscapes/franciscan-monastery-holy-land-garden",
+      "use": "Twin-arched gate, open arcades, column colors and tile copings.",
       "terms": "reference-only"
     }
   ]

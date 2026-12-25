@@ -1,129 +1,245 @@
 """Thinkery · Austin, Texas."""
-from art import brass, metal, pavers, scale, warm, washed
-from bridges import girder
+from art import glass, metal, pavers, warm
 
 PLACE = {'name': 'Thinkery',
  'at': [-97.70491879, 30.2975983],
  'angle': -29.35,
  'group': 'attraction',
  'order': 53,
- 'view': [0, 0, 5.9, 19.074, 46, 83.35],
+ 'view': [-2, -1, 5, 19.05, 50, 62],
  'detail': 67,
  'replace': [[2.61, -2.58, 3, 3], [-12.98, 11.2, 3, 3]],
  'clear': [[0, -16, 51, 24], [-14, 9, 17, 30]],
- 'anchor': [-11.7, -18, 16.34]}
+ 'anchor': [-12.3, -18.5, 16.34]}
+
+RED, SHADE, RIM = "d93020", "bd2418", "ea4632"
+WHITE, ROOF, CONCRETE = "e8e8e1", "e4e4dc", "b9b2a3"
+DARK, ROOM = glass("35505b"), warm("4d6f78")
+STEEL, FRAME = "879193", metal("dfe3df")
+
+# Municipal outline, with the east service recess left open.
+MAIN = [(-1.1,-26.5),(20.2,-26.5),(20.2,11),(11.3,11),(11.3,18),(23.5,18),
+        (23.5,26.5),(-9.1,26.5),(-9.1,1),(-1.9,1),(-1.9,-10.5),(-1.1,-10.5)]
+BOX = [(-23.5,-26.5),(-1.1,-26.5),(-1.1,-10.5),(-23.5,-10.5)]
 
 
-def canopy(m,face,s,z,w,d,trim,soffit, *, posts=True):
-    """A lit overhang with an edge beam and optional streetfront posts."""
-    face.box(s,z,w,d,.31,trim,d/2,top=soffit)
-    if posts:
-        for side in (-1,1):
-            u=s+(w/2-.27)*side
-            x,y=face.xy(u,d-.28)
-            m.column(x,y,-.54,.135,z+.54,trim,6)
-            if m.detail:
-                m.column(x,y,-.54,.21,1.56,trim,8)
+def inset(ring, d):
+    """Move the edges of a square-cornered counterclockwise ring inward."""
+    out = []
+    for i, (x, y) in enumerate(ring):
+        (px, py), (nx, ny) = ring[i-1], ring[(i+1) % len(ring)]
+        sx = sum((a > b)-(a < b) for a, b in ((x, px), (nx, x)))
+        sy = sum((a > b)-(a < b) for a, b in ((y, py), (ny, y)))
+        out.append((x-sy*d, y+sx*d))
+    return out
+
+
+def parapet(m, ring, roof, top, width):
+    inner = inset(ring, width)
+    m.sides(ring, top, inner, top, RIM)
+    m.sides(inner, top, inner, roof, WHITE)
+    m.cap(inner, roof, ROOF)
+
+
+def ribs(m, wall, z, top, gaps=()):
+    """Broad folds in the red sheet. Openings stay clear."""
+    if not m.detail:
+        return
+    n = max(1, round(wall.length/.86))
+    for i in range(n):
+        s = (i+.5)*wall.length/n
+        spans = [(z, top)]
+        for a, b, low, high in gaps:
+            if a-.2 < s < b+.2:
+                spans = [q for u, v in spans for q in ((u, min(v, low)), (max(u, high), v))
+                         if q[1]-q[0] > .1]
+        for u, v in spans:
+            wall.panel(s, u, .3, v-u, "c92b1c", .03)
+
+
+def glazing(m, wall, a, b, z, h, bays, lit=(), rows=1, out=.07, tint=None):
+    """Dark panes in a pale frame. Occupied bays agree at both scales."""
+    w, tint = (b-a)/bays, tint or {}
+    wall.panel((a+b)/2, z, b-a, h, DARK, out)
+    for i, j in lit:
+        wall.panel(a+(i+.5)*w, z+j*h/rows+.08, w-.16, h/rows-.16, ROOM, out+.03)
+    for (i, j), color in tint.items():
+        wall.panel(a+(i+.5)*w, z+j*h/rows+.08, w-.16, h/rows-.16, glass(color), out+.03)
+    for edge in (z, z+h-.1):
+        wall.panel((a+b)/2, edge, b-a, .1, FRAME, out+.06)
+    for i in range(bays+1) if m.detail else (0, bays):
+        s = min(max(a+i*w, a+.05), b-.05)
+        wall.panel(s, z, .1, h, FRAME, out+.06)
     if m.detail:
-        n=max(1,round(w/3))
-        for j in range(n):
-            u=s+w*((j+.5)/n-.5)
-            x,y=face.xy(u,d*.57)
-            m.light(x,y,z-.23,min(6,d*1.9),"ffbd76",True)
+        for j in range(1, rows):
+            wall.panel((a+b)/2, z+j*h/rows-.05, b-a, .1, FRAME, out+.06)
 
 
-def storefront(m, wall, s, z, w, h, count, trim, pane, *, entry=(), out=.075):
-    """Transomed front with recessed double doors in selected bays."""
-    bay=w/count
-    for i in range(count):
-        x=s-w/2+bay*(i+.5)
-        sill=.08 if i in entry else .39
-        wall.panel(x,z+sill,bay-.16,h-sill,pane,out)
-        if i in entry or m.detail:
-            wall.panel(x,z+sill,.099,h-sill,trim,out+.067)
-            wall.panel(x,z+h*.77,bay-.093,.113,trim,out+.074)
-        if i in entry and m.detail:
-            for sign in (-1,1):
-                wall.box(x+sign*.129,z+.95,.05,.09,.52,brass("cfb974"),out+.158)
-    for j in range(count+1):
-        wall.box(s-w/2+j*bay,z,.161,.19,h+.12,trim,out+.089)
-    wall.box(s,z+h,w+.19,.32,.13,trim,out+.057)
+def solar(m, x0, x1, y0, y1, z):
+    """South-tilted rows, or one dark field from farther away."""
+    tint = metal("37434f")
+    if not m.detail:
+        m.quad((x0,y0,z+.3),(x1,y0,z+.3),(x1,y1,z+.3),(x0,y1,z+.3), tint)
+        return
+    n = max(1, round((y1-y0)/1.25))
+    for i in range(n):
+        a = y0+i*(y1-y0)/n
+        b = a+(y1-y0)/n-.27
+        m.quad((x0,a,z+.12),(x1,a,z+.12),(x1,b,z+.42),(x0,b,z+.42), tint)
+        m.quad((x1,b,z),(x0,b,z),(x0,b,z+.42),(x1,b,z+.42), STEEL)
 
 
-def pickets(m,wall,z,h,color,spacing=1.98,*,base=True):
-    """Return rail, top rail and slim metal uprights."""
-    wall.box(wall.length/2,z+h-.09,wall.length,.09,.105,color)
-    if base:
-        wall.box(wall.length/2,z+.18,wall.length,.064,.074,color)
-    n=round(wall.length/spacing) if m.detail else 2
-    for j in range(max(n,1)+1):
-        wall.box(j*wall.length/max(n,1),z,.084,.084,h,color)
+def unit(m, x, y, z, w, d, top):
+    m.box(x, y, z, w, d, top-z, "c3c7c2", top="a9b0ae", bottom=False)
+    if m.detail and min(w, d) > 1.8:
+        m.column(x, y, top, min(w, d)*.3, .16, "707b7c", 10)
+
+
+def cantilever(m):
+    """Learning-lab box over an open entry plaza."""
+    m.sides(BOX, 4.42, BOX, 14.7, RED)
+    m.cap(BOX[::-1], 4.42, "b52a1f")
+    parapet(m, BOX, 10.9, 14.7, .45)
+    south, _, north, west = m.walls(BOX)
+    ribs(m, south, 4.6, 14.55, [(2.8,10.8,5.1,7.4)])
+    ribs(m, west, 4.6, 14.55)
+    ribs(m, north, 7.8, 14.55)
+    # One perforated sheet peels away from the learning-lab window.
+    a, b, low, high = 2.9, 10.7, 5.25, 7.25
+    south.panel((a+b)/2, low, b-a, high-low, DARK, .06)
+    m.tri(south.pt(b,low,.1), south.pt(b,high,.1), south.pt(a,high,.1), "e0705c")
+    flap = [south.pt(a,low+.25,1.25), south.pt(b,low,.12), south.pt(a,high,.12)]
+    m.tri(*flap, RIM)
+    m.tri(*flap[::-1], SHADE)
+    for x, y, w, d, top in [(-9.7,-17.3,2.2,4,12.5),(-6.6,-17.3,2.2,4,12.4),
+                            (-13.7,-16.6,2.5,2.9,12.6)]:
+        unit(m, x, y, 10.9, w, d, top)
+    for y in (-24.6,-20.4,-16.2,-12):
+        m.column(-21.4, y, -.6, .16, 5.02, RED, 8, cap=False)
+    # Glazed lobby and board-marked concrete, set below the red box.
+    lobby = [(-10.8,-26.3),(-1.1,-26.3),(-1.1,-10.5),(-10.8,-10.5)]
+    m.sides(lobby, -1.5, lobby, 4.42, CONCRETE)
+    front, _, _, entry = m.walls(lobby)
+    glazing(m, front, .1, 2.3, .25, 4.1, 1, [(0,0)], 2)
+    glazing(m, entry, 5.2, 15.7, .15, 4.2, 7, [(1,0),(2,0),(4,1),(5,0)], 2)
+    door = 5.2+3.5*1.5
+    entry.panel(door, .15, 1.9, 2.55, FRAME, .16)
+    for s in (door-.45, door+.45):
+        entry.panel(s, .3, .72, 2.2, DARK, .19)
+    if m.detail:
+        for j in range(1, 9):
+            front.panel(6.05, j*.48, 7.2, .035, "a39c8e", .02)
+            entry.panel(2.6, j*.48, 5, .035, "a39c8e", .02)
+    m.box(-16.8, -10.6, -.8, 12, .24, 3.2, CONCRETE)
+    m.box(-18.9, -23.4, -.6, 3.6, .75, 1.08, "c9c4b8")
+    for y in (-22.5,-15):
+        m.light(-15.5, y, 4.1, 5.2, "ffc487")
+
+
+def main_block(m):
+    m.sides(MAIN, -2, MAIN, 10.25, RED)
+    parapet(m, MAIN, 9.85, 10.25, .32)
+    # The northwest roof steps up in the lidar returns.
+    m.box(-3.35, 9.9, 9.86, 11.5, 17.8, .89, RED, top=ROOF, bottom=False)
+    walls = m.walls(MAIN)
+    south, east = walls[0], walls[1]
+    ribs(m, south, .4, 10.1, [(2.1,5.7,.3,3),(3,7.7,4.8,8.4),(9.3,20.5,6.1,7.4),(18.2,20.8,.3,3)])
+    glazing(m, south, 2.1, 5.7, .35, 2.6, 3, [(1,0)])
+    glazing(m, south, 9.3, 20.5, 6.15, 1.15, 8, [(2,0),(3,0),(6,0)])
+    glazing(m, south, 18.2, 20.8, .35, 2.6, 2)
+    south.box(5.35, 4.85, 4.6, .8, 3.5, SHADE, .4)
+    glazing(m, south, 3.35, 7.35, 5.15, 2.9, 3, [(1,0)], out=.83)
+    ribs(m, east, .4, 10.1, [(11,17,.2,3.1),(5,17,6.1,7.4),(23,31,6.1,7.4)])
+    glazing(m, east, 11, 17, .35, 2.7, 4, [(2,0)])
+    glazing(m, east, 5, 17, 6.15, 1.15, 8, [(1,0),(5,0)])
+    glazing(m, east, 23, 31, 6.15, 1.15, 5, [(3,0)])
+    # Service recess and northeast wing.
+    ribs(m, walls[2], .4, 10.1)
+    walls[3].panel(3.5, .1, 4.2, 3.6, STEEL, .06)
+    ribs(m, walls[4], .4, 10.1)
+    ribs(m, walls[5], .4, 10.1, [(2,6.5,6.1,7.4)])
+    glazing(m, walls[5], 2, 6.5, 6.15, 1.15, 3, [(1,0)])
+    # Court facade: ribbon window, upper door and outside stair.
+    court = walls[7]
+    ribs(m, court, .4, 10.1, [(3.2,8,5.5,7.5),(13.6,16.6,4.8,7.5),(18.5,22.5,.3,3)])
+    glazing(m, court, 3.2, 8, 5.55, 1.85, 4, [(1,0),(2,0)])
+    court.panel(15.1, 4.85, 3, 2.6, glass("3a2b2a"), .06)
+    glazing(m, court, 18.5, 22.5, .35, 2.6, 3, [(1,0)])
+    for wall in [walls[i] for i in (0,1,5,7)]:
+        wall.panel(wall.length/2, -.3, wall.length, .62, "c9c4b8", .045)
+    for args in [(14,-2.3,4.5,2.6,11.85),(6.5,-17.5,2.4,4.5,11.8),(6,4.2,2.3,3.7,11.45),
+                 (6,24.3,2.4,2.1,11.4),(5.4,8.1,2.3,2,11.3),(5.4,.3,2,1.3,11.4),
+                 (13.6,4.4,2.9,.9,11.7),(4,-2.4,1.3,2,11.4)]:
+        unit(m, args[0], args[1], 9.85, *args[2:])
+    for args in [(1.2,19,-25.3,-20.6,9.85),(10,19,-19.6,-5.2,9.85),(10,19,6.8,10,9.85),
+                 (12.8,22.3,19.2,25.3,9.85),(-8,-2.6,20,25.2,9.85),
+                 (-8.3,.6,2,11.6,10.75),(-8.3,-2.6,13.4,18,10.75)]:
+        solar(m, *args)
+
+
+def link(m):
+    """Lower roof over a colored glass wall between lobby and north wing."""
+    m.box(-5.5, -4.75, 7.2, 7.2, 11.48, .4, RED, top="b8bebb")
+    wall = m.wall((-6,1), (-6,-10.5))
+    wall.panel(5.75, -1, 11.5, 8.2, DARK, 0)
+    colors = {(1,0):"b5397d",(2,0):"d8652d",(3,0):"d5a52e",(4,0):"4b9860",(5,0):"24766c"}
+    glazing(m, wall, 0, 11.5, .15, 7.05, 8, [(6,0),(7,0),(1,1),(4,1),(6,2)], 3, tint=colors)
+    for y in (-8.8,-.8):
+        m.column(-8.7, y, -.6, .12, 7.8, STEEL, 6, cap=False)
+
+
+def courtyard(m):
+    with m.drape():
+        m.cap([(-23.5,-26.5),(-10.8,-26.5),(-10.8,-10.5),(-23.5,-10.5)], .1, pavers("d6d0c3"))
+        m.cap([(-23.5,-10.5),(-6,-10.5),(-6,1),(-9.1,1),(-9.1,22.3),(-23.5,22.3)], .1, pavers("b9795c"))
+        m.cap([(-22.8,-1.6),(-9.1,-1.6),(-9.1,2.3),(-13.5,3.5),(-15.5,5.3),(-16.6,7.8),
+               (-19.1,9.9),(-22.8,9.9)], .16, "d8bd8d")
+        m.box(21.85, -12.2, .05, 3.3, 10, .3, "ad8a67")
+    # Perforated-metal court screen. Lighter leaves mark the gates.
+    screen = m.wall((-23.7,22.2), (-23.7,-10.6))
+    screen.box(screen.length/2, -.3, screen.length, .09, 2.15, "98a1a1")
+    for s in (6.5,16.8,27.8):
+        screen.panel(s, .1, 2.2, 1.75, "b9c0be", .08)
+    if m.detail:
+        for i in range(15):
+            screen.box(i*screen.length/14, -.3, .1, .16, 2.25, STEEL)
+    # Stair down from the upper gallery.
+    m.box(-10.6, 11.4, 4.6, 3, 3, .22, STEEL)
+    for x in (-11.95,-9.55):
+        m.beam((x,9.9,4.65), (x,1.9,.15), .13, STEEL, 4)
+        m.beam((x,9.9,5.7), (x,1.9,1.2), .05, "b9c0be", 4)
+    steps = 20 if m.detail else 7
+    for i in range(steps):
+        m.box(-10.75, 9.9-(i+.5)*8/steps, 4.6-(i+.5)*4.5/steps, 2.3, 8/steps, .1, STEEL, bottom=False)
+    for y in (10.1,12.7):
+        m.column(-11.9, y, -.4, .1, 5, STEEL, 6, cap=False)
+    m.box(-12.05, 11.4, 5.7, .07, 3, .08, "b9c0be")
+    # Generic climber and shade sails, simplified from the photographed court.
+    for x, y in ((-16.9,-5.2),(-14.7,-5.2),(-14.7,-3),(-16.9,-3)):
+        m.column(x, y, -.4, .11, 5, STEEL, 6, cap=False)
+    m.box(-15.8, -4.1, 3, 2.7, 2.7, .16, "8a6b45")
+    m.ellipsoid(-15.8, -4.1, 4.4, 1.3, 1.3, 1.25, "d99b35", 12 if m.detail else 8, 6 if m.detail else 4)
+    for x, y, z in ((-20.4,5.8,3.5),(-14.6,11.2,3.1)):
+        a, b, c, d = (x-1.9,y-1.5,z+.5),(x+1.9,y-1.5,z-.3),(x+1.9,y+1.5,z+.5),(x-1.9,y+1.5,z-.3)
+        m.quad(a, b, c, d, "dfcfa6")
+        m.quad(d, c, b, a, "bcaa82")
+        for p in (a, c):
+            m.column(p[0], p[1], -.4, .07, p[2]+.4, STEEL, 5, cap=False)
+    with m.drape():
+        for x, y, h in ((-20.9,17.5,5.4),(-13.4,18.6,4.8),(-20.6,-8.2,5)):
+            m.tree(x, y, .1, h, "elm")
+        for y in (-22,-4.5,3.6):
+            m.tree(22.5, y, .1, 5.2, "oak")
+        for x in (-17.2,2.04,14.63):
+            m.tree(x, -29.5, .1, 4.4, "oak")
+    for x in (-17,2.04,14.63):
+        m.light(x, -28.4, 3.8, 5, "ffbd78")
+    for y in (-5,16):
+        m.light(-12.5, y, 3.7, 4.8, "ffc271")
 
 
 def build(m):
-    vermilion=washed("ee3c27")
-    ruby="b9201a"
-    steel=metal("4f5b5c")
-    pale=metal("e4e5d9")
-    gray="948e83"
-    panes=warm("387080")
-    m.box(-14.74,6.99,-1.48,13.22,34.71,1.81,gray,top=pavers("d4ba88"))
-    m.box(-.61,-18.16,-1.64,45.59,16.21,6.03,panes,top=False)
-    m.box(5.78,.33,-2.01,28.74,52.01,12.53,gray,top="cacbc0")
-    m.box(17.51,5.2,-1.94,11.79,42.37,12.49,gray,top="cdccc0")
-    m.box(17.51,14.44,4.32,12.14,7.34,6.73,pale,top=steel)
-    for x,y,w,d in [(5.69,18.33,10.67,7.3),(8.3,1.37,10.81,14.01)]:
-        m.box(x,y,10.58,w,d,1.21,pale,top=steel)
-        if m.detail:
-            for j in range(3):
-                m.column(x,y-d/3+j*d/3,11.81,1.17,.42,"858d8e",12,cap=gray)
-    # Bright steel veil wraps an angled landmark at the entrance.
-    plan=[(-23.42,-25.97),(-21.71,-26.51),(-.67,-26.51),(-1.68,-10.16),
-          (-18.62,-10.16),(-23.42,-11.61)]
-    m.prism(plan,4.42,14.58,vermilion,cap=False,bottom=True)
-    inner=scale(plan,.961,-12,-18)
-    m.sides(plan,14.58,inner,14.65,"fb5540")
-    m.sides(inner,14.65,inner,11.03,ruby)
-    m.cap(inner,11.03,steel)
-    m.box(9.79,-18.24,4.32,21.12,16.62,6.47,ruby,top="acb1a8")
-    for f in m.walls(plan):
-        n=max(1,round(f.length/.42))
-        if m.detail:
-            for j in range(n):
-                f.box((j+.5)*f.length/n,4.52,.05,.095,9.97,"d0291a",.045)
-    lobby=m.wall((-23.46,-26.29),(19.97,-26.29))
-    storefront(m,lobby,21.75,.49,43.2,3.89,18,pale,panes,entry=[4,5,6])
-    canopy(m,lobby,13.11,3.71,15.27,2.96,steel,pale,posts=False)
-    right=m.wall((-.69,-26.57),(20.2,-26.57))
-    for s in (2,6.51,11.03,15.55):
-        right.box(s,5.01,3.95,.17,3.34,steel,.19)
-        right.panel(s,5.31,3.58,2.77,panes,.31)
-    court=m.wall((-8.67,26.29),(-8.67,-10.23))
-    storefront(m,court,18.28,.47,35.77,4.39,12,steel,panes,entry=[2,9])
-    court.box(18.28,4.69,35.86,.41,.48,vermilion,.16)
-    court.row(12,5.33,3.28,2.37,panes,.41)
-    rear=m.wall((23.4,26.49),(-8.7,26.49))
-    for z in (1.18,5.55):
-        rear.row(9,z,3.41,2.84,panes,.78)
-    for f in (m.wall((20.21,-26.42),(20.21,-15.84)),m.wall((23.49,-15.83),(23.49,26.49))):
-        for z in (1,5.68):
-            f.row(max(2,round(f.length/3.8)),z,2.86,1.98,panes)
-        f.box(f.length/2,9.64,f.length,.51,1,vermilion,.18)
-    for j in range(19):
-        m.box(-14.91,8-j*.48,.34+.243*j,2.06,.52,.28,"f85736")
-    for x in (-15.92,-13.91):
-        girder(m,(x,8,1.32),(x,-1.11,5.84),.14,.14,vermilion)
-    m.box(-12.41,-1.83,4.61,7.26,2.1,.36,ruby)
-    for y in (-6.37,13.43,21.1):
-        m.tree(-17.68,y,.34,6.46,"elm")
-    for x in (-21.32,2.04,14.63):
-        m.tree(x,-29.73,.17,5.76,"oak")
-        m.light(x,-27.53,3.8,6.12,"ffbd78",True)
-    if m.detail:
-        for i in range(11):
-            x=-11.67-1.43*(i%5)
-            y=15.11+1.36*(i//5)
-            m.column(x,y,.34,.57,.54+.28*(i%4),["f6b844","7fa659","319399"][i%3],9)
-        for y in (-5,9,22):
-            m.light(-8.93,y,3.73,5.86,"ffc271")
-        pickets(m,m.wall((-21.12,23.42),(-21.12,-9.74)),.33,1.98,steel,.33)
+    main_block(m)
+    cantilever(m)
+    link(m)
+    courtyard(m)

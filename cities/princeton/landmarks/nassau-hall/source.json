@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "princeton/nassau-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Three-storey sandstone hall with hipped slate roof, front pavilion, rear Faculty Room wing and octagonal cupola. MEASURED from the 2 m USGS top-return grid: centre at local east -197.4, north 301.6 m; long axis 18.95 degrees counterclockwise from east; eaves 10.0 m, main ridge deck 13.3 m, front gable ridge 12.9 m, rear wing ridge 12.6 m; roof extent 56.4 x 18.6 m; rear wing roof 14.4 m wide, ending 26.3 m behind the centre; cupola shoulders 24.5 m, dome 26 to 27.7 m, highest return 33.2 m; chimney returns 13.6 m (rear) and 15.0 m (north-east). The fitted cells gave 57.95 x 20.25 m. About 0.8 m was taken off each edge because a cell keeps its highest point and so spreads a roof outward. Plan uncertainty is about 1 m, roof heights about 0.3 m. The fit has 0.21 m RMS over 179 inlier roof cells. Ground near the building varies from 65.0 to 65.4 m. ESTIMATED: 0.7 m eave overhang, wall lines, 1.1 m pavilion projection (tree cover hides the front edge), stair bay size at both ends (partly under trees), north-west chimney by symmetry, cupola stage breaks and radii, finial above 33.2 m, storey levels, bay spacing, window sizes, steps, ivy, colours, lighting and room occupancy. The bronze tigers, flag, plaques and lettering are omitted. The pack holds no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017; survey.npz height rows 635-669, columns 395-433 (local east -234 to -156, north 246 to 316 m) and ground cells at the same bounds",
+      "use": "Site, orientation, plan extent, eave, ridge, chimney and cupola heights, and local grade. Rotated hip-roof fit to top returns, trees rejected by height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.nj.gov/arcgis/rest/services/Basemap/Orthos_Natural_2020_NJ_WM/MapServer",
+      "use": "Overhead photo, NJ Office of Information Technology, Office of GIS, 2020 natural colour. Viewed at 40.3482 to 40.3493 N, 74.6601 to 74.6585 W. T-shaped plan, hipped ends, pale flat strip along the main ridge, small roofed bays at both ends, front gable, two chimneys near the rear gable, cupola at the crossing. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead photo, USGS National Map, capture date not shown in the viewed export. Confirms the same roof layout, the small east bay and clear lawn on both sides of the rear wing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cannon_Green_and_Nassau_Hall,_Princeton_University.jpg",
+      "use": "Rear elevation: nine bays each side of the wing, three-part arched window, broken pediment, paired chimneys, ivy and basement windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Nassau_hall_princeton_university.jpg",
+      "use": "Front pavilion: two window bays each side of an arched door, balcony, arched upper window, steps and plinths.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Nassau_Hall,_25_Nov_2025_01.jpg",
+      "use": "Current status in November 2025. Copper cornice, sash colour, projecting pavilion, roof walkway and flagpole.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Long_ivy-covered_facade_and_rear_wing_of_Nassau_Hall,_Princeton_University,_Princeton,_New_Jersey.jpg",
+      "use": "Two large arched windows on the side of the rear wing, chimney position, ivy and slate.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Nassau_Hall_-_Princeton_University_-_Princeton,_NJ_-_DSC00760.jpg",
+      "use": "Cupola: stepped octagonal base, open arches, corner columns, clock dials, ribbed dome, lantern and ball.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://universityarchives.princeton.edu/2015/06/a-brief-history-of-the-architecture-of-nassau-hall",
+      "use": "Identity and building history. Sandstone walls, slate roof, Notman's cupola, and later removal of his flank towers.",
+      "terms": "reference-only"
+    }
+  ]
+}

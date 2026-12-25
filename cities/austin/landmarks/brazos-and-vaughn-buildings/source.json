@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/brazos-and-vaughn-buildings",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two party-wall office towers share survey record 716578: 815 Brazos (1951, built as the International Life Insurance Building) at 9th Street and the ten-floor Vaughn Building at 807 Brazos to the south. Outline, roof levels, plant and party wall come from municipal and USGS surveys. Lidar positions were moved about 1.2 m along Brazos to agree with the outline. Facade composition is interpreted from archive photographs of 1951 and 1960. No usable recent street photograph was found, so continuation of the 1958 fins and stair glazing through the 1965 upper floors is an estimate, as are colours, the shallow sun slabs, the ground floors, east and alley window counts, later alterations and room lighting. The aerial is one 2017 return at 42.4 m, raised to the 2023 maximum. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 716578 (3/0_0/38)",
+      "use": "Shared municipal outline, axes and highest recorded elevation of 665.88 ft, about 43.5 m above the lidar street datum.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTIDs 130579 · 815 BRAZOS ST, 433955 · 807 BRAZOS ST, 211107 · 805 BRAZOS ST",
+      "use": "Address match for the two adjoining towers on the shared outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · EPT returns within 62 m · local centre -97.7402591, 30.270133",
+      "use": "Main roofs 34.8 and 34.6 m, plant and core 39 to 41.3 m, raised west wall 37.7 m, rear stair 37.1 m, service wing 6.6 m. Party wall, plant positions and local street grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto by Surdex for the Texas Geographic Information Office and partners, January 2021. Checked pale north roof and dark south roof, raised west wall, blue pipe frames, round fan, teal unit, dark-roofed core, rear stair and the plant-filled service wing. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth74493/",
+      "terms": "reference-only",
+      "use": "1951 view of the design for the eleven-storey insurance office. Six window bays, corner slabs, plain white end wall and architects Giesecke, Kuehne & Brooks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth74782/",
+      "terms": "reference-only",
+      "use": "August 1951 construction photograph from the north. Confirms the southeast corner of 9th and Brazos, window ribbons, masonry bands and white surround."
+    },
+    {
+      "kind": "reference",
+      "url": "https://texashistory.unt.edu/ark:/67531/metapth33046/",
+      "terms": "reference-only",
+      "use": "1960 photograph of the original four-storey Vaughn front. Fifteen finned bays, pebbled spandrels, pale street wall and glazed stair beside 815 Brazos."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.newspapers.com/article/the-austin-american-four-story-vaughn-bu/30937121/",
+      "terms": "reference-only",
+      "use": "Search summary only. Vaughn Building of 1958 by Harold A. Berry, expanded to ten storeys in 1965."
+    },
+    {
+      "kind": "reference",
+      "url": "https://datahub.austintexas.gov/d/3syk-w9eu",
+      "terms": "reference-only",
+      "use": "City permits through December 2026 show continued building work at 807 Brazos and work at 815 Brazos in 2024, with ten and eleven floors in past records."
+    }
+  ]
+}

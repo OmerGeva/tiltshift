@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/san-francisco-marriott-union-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "San Francisco Marriott Union Square, 480 Sutter Street, with its garage at 524 Powell Street (block 0285, lots 020 and 021, one footprint). Measured from DataSF and USGS data, elevations NAVD88: outline and orientation, tower walls and the recessed strip east of them, roof deck 127.5 m, parapet 128.55 m, penthouse 130.5 m, sunken equipment well 121.5 m, garage deck 50.4 m, east strip 43.1 m, both canopies, and street levels. Repeating facade returns give a 2.885 m storey, nine bays at 4.16 m, bays about 0.7 m deep with angled ends, 23 room rows above the garage and 25 on Sutter and Powell. Scattered returns outside the walls were treated as reflections and ignored. Estimated: panel and lobby glass heights, window widths, the Powell window columns, crown openings, the east opening, garage openings, small roof equipment, planting, colors, curtains and night lighting. Bay rhythm and the blank crown were checked against photographs by eye. The east wall is mostly hidden and simplified. Signs are omitted. The overhead photograph is public domain USGS imagery at coarse resolution, with building lean and shadow over the eastern garage deck. The service did not return its capture date for this site. It was used to check layout only, and no measurement was taken from it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1487, sf16_bldgid 201006.0001488, block-lot SF0285020. Pack san-francisco/3/1_2/113",
+      "use": "Lot outline, orientation, street elevations and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 42 m around -122.4083183, 37.789555",
+      "use": "Tower walls, bay depth and spacing, storey height, roof levels, garage deck, canopies and street levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel record. Checked the 480 Sutter Street and 524 Powell Street addresses and that both lots share one site.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS NAIP Plus overhead photograph, capture date not returned. Checked the tower on the southern half of the lot, the eastern penthouse, the dark walkway around a paler western roof mat, the sunken equipment recess at the southeast, and the garage terrace with edge planters and a round feature in a square bed. Neighboring roofs sit north and east.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Marriott_Union_Square_01.jpg",
+      "use": "2020 street photograph. Checked the hotel name, angled bays with white slab edges below pebbled panels, west window columns, louvre band, pale podium, corner glazing and canopies.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Marriott_Union_Square_02.jpg",
+      "use": "2020 street photograph. Checked the Powell Street slope, garage openings and hotel drive.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Marriott_Union_Square_cropped.jpg",
+      "use": "Elevated photograph from the north. Checked nine north bays, five top-floor openings, the blank crown and an approximate count of room rows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:450_Sutter_St._San_Francisco_2-15-2010_3-56-48_PM.JPG",
+      "use": "Street photograph. Checked the blank east wall, high east opening and blank south crown.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutter_Street_from_Powell_Street_(San_Francisco)_July_2022.JPG",
+      "use": "2022 street photograph. Checked that the hotel stands and the present Sutter Street frontage.",
+      "terms": "reference-only"
+    }
+  ]
+}

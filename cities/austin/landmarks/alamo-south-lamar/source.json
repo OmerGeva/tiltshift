@@ -3,15 +3,24 @@
   "id": "austin/alamo-south-lamar",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The survey joins the theater, Highball and adjoining commercial spaces. The low wings are retained around the cinema so the block stays intact. Red folded panels, blank marquee, retail bays, roof plant and outdoor seating are estimates. No sign lettering or murals are included.",
+  "checked": "2026-12-24",
+  "description": "The block is modeled as five parts measured from the 2023 footprint and 2017 lidar: a garage with an open top deck and sunken ramp, four apartment bars, the brick Highball wing, the original cinema hall and the 2014 lobby block. Roof heights, setbacks, the ramp slope, two stair volumes, the larger rooftop units and street tree positions come from lidar returns. Estimated by eye from photos or design: window sizes and spacing, balcony positions, red panel shades, the timber portal and doors, pendant lamps, planting, parking stall lines, deck lamps, small condensers and which rooms are lit. The cinema's street and south walls were not clearly visible in the references, so their pilasters, doors and colour are estimates, as is the southern limit of the red cladding. The two sign frames are blank; no lettering or logos are included. An overhead photo was inspected for roof layout only. The 2019 and 2021 StratMap services returned no image at this site, so the 2020 service was used.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 393493 (3/-4_-3/117)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, outline, plaza recess, driveway gap, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 99856 (sidewalk around the plaza)",
+      "use": "Outline of the plaza and its kerbside planting island.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
     },
@@ -27,8 +36,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d4 · local centre -97.76355973, 30.25615553",
-      "use": "Roof terraces around 10 to 12 m with a narrow 15 m projection west of the entrance and a 16 m cinema box to the north.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d4 · returns within 140 m of local centre -97.76355973, 30.25615553",
+      "use": "Roof levels above a 162.6 m datum: garage deck 11.1 m with a ramp down to 8.6 m, bars 7.3 and 10.6 m, original hall 9.8 to 10.6 m, lobby block 10.2 m, stair volumes 14.8 and 15.3 m. Also larger rooftop units, plaza level and tree crowns by the kerbs.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -44,21 +53,27 @@
     },
     {
       "kind": "reference",
-      "url": "https://weissarc.com/alamo-drafthouse-south-lamar/",
-      "terms": "reference-only",
-      "use": "South Lamar location and theatrical design."
-    },
-    {
-      "kind": "reference",
-      "url": "https://soa.utexas.edu/events/field-trip-michael-hsu-office-architecture",
-      "terms": "reference-only",
-      "use": "Red folded stage curtain as a reference for the façade."
-    },
-    {
-      "kind": "reference",
       "url": "https://www.endeavor-re.com/wp-content/uploads/brochures/1301SLamar_BRO_OFF_Endeavor_web.pdf#page=12",
       "terms": "reference-only",
       "use": "Red corrugated entrance, glazed storefront and brown wall next door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Texas Geographic Information Office StratMap, flown by Surdex in January 2020, CC0 1.0. Checked the open parking deck and ramp, white membrane roofs, grey seamed cinema roof, rows of condensers, plaza recess, service driveway and south canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bokapowell.com/projects/lamar-union",
+      "terms": "reference-only",
+      "use": "Red ribbed cladding over grey masonry, recessed timber portal, taupe brick wing with teal balconies, lime balconies on the north side, pale and grey west elevations, pendant lamps and planters."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinchronicle.com/photos/the-new-alamo-drafthouse-south-lamar-12008677/",
+      "terms": "reference-only",
+      "use": "2014 entrance: door groups, glazing, timber soffit and the plain brick wall beside it."
     }
   ]
 }

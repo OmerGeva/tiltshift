@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/5-franklin-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 2015 condominium at 5 Franklin Place, alternate address 371 Broadway. The city footprint sets the plan and orientation. 2017 lidar sets the stepped terraces at both ends, the open slot between two wings on Franklin Place, the entrance screen near 9.6 m, the main roof near 64.4 m, the plant enclosure near 73.3 m and the north overhang about 2.3 m past the lot wall. Terrace edges are simplified to about half a metre. Floor and bay spacing, underside heights of the overhang, ground floors, slot and south wall windows, window division, pool size, rooftop units, planting, colors and lit rooms are estimates. No clear photo of the Franklin Place front was found. The 2024 city orthophoto was viewed for layout only, without measurement or tracing.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI overhead photo, level 20 tiles around column 308736, row 394225. Central plant enclosure with rows of units, pale pool deck beside it on the northeast side, planted narrow terraces stepping toward Broadway, lower roofs of both neighbors. The Franklin Place end is mostly in shadow. Exact capture date not stated."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/tribeca/franklin-place-5-franklin-place/review/40621",
+      "use": "Name, two-step overhang, setbacks, slanted brick frames, rooftop pool, and dusk photo of the Broadway bays and occupied rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.glengery.com/sites/default/files/2020-01/Broadway_SCB_CaseStudy.pdf",
+      "use": "Dark Ebonite basketweave brick, tapered piers, projecting sills, corner glazing, brick soffits and plain brick crown."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 245121, BIN 1001937",
+      "use": "Plan, placement, orientation and 213 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001757506, 371 Broadway",
+      "use": "Site identity, lot and 19 floors.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 45 m each side of E 584151.13 N 4507912.28 (EPSG:6347)",
+      "use": "2017 terrace, parapet, overhang and rooftop enclosure heights and edges relative to 26 ft grade. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    }
+  ]
+}

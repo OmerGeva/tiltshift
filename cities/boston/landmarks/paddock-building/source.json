@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/paddock-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Paddock Building, 101 Tremont Street, at Bromfield and Bosworth Streets. Original geometry in metres. Measured from the city's 3D model, read from the PDDL-derived published tile at 1/16 m precision because the June 2026 OBJ sheet BOS_H_4 returned HTTP 404 on 2026-12-24: the 39.5 by 18.4 m roof outline with its rear light court, the 41.7 m main roof, and tiers at 42.1, 43.2, 44.3 and 46.9 m. The outline is treated as the cornice edge. The 0.75 m wall setback, 8.35 m storefront, 3.42 m storeys, window sizes, cornice profile and cresting height are estimates. Rooftop equipment outside the four tiers is placed by eye with estimated size and height. Rear and light court openings, night lighting and exact shop divisions are illustrative. No signs or lettering. The front details follow an owner's rendering and a historic drawing, so current shopfronts may differ. The replacement mask is the surveyed outline of this record alone; the two-storey neighbour at 53-55 Bromfield Street stays.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-FFCWA-QF9IE-J5AEN",
+      "use": "Site, outline, main roof at 41.7 m and the four surveyed rooftop tiers from 42.1 to 46.9 m, as published in tile 3/0_0, building 15.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS, captured 18 March to 23 April 2025, 15 cm. Checked the green cornice on the street sides and its return at the rear, the light court, tall enclosure with a four-part top, ten-fan chiller near Bosworth Street, skylight, fenced units and bulkhead near Bromfield Street, and open streets on three sides. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo. MassGIS, spring 2023, 15 cm. Confirmed the same roof layout and the rear flue. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/package_show?id=property-assessment",
+      "terms": "reference-only",
+      "use": "City assessing record, parcel 0304717000: 101 Tremont Street, built 1899, remodelled 2016, brick. Confirmed the address, identity and approximate lot area. No geometry used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonofficespaces.com/properties/101-tremont-street/",
+      "terms": "reference-only",
+      "use": "Eleven storeys, year built 1899. Rendering and historic drawing on the page show the bay rhythm: five windows on Tremont Street, thirteen on each long side, two dark lower storeys, red brick, pale belts and a green crested cornice. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bankerandtradesman.com/local-firms-jointly-acquire-bostonaes-paddock-building/",
+      "terms": "reference-only",
+      "use": "Paddock Building name, address and eleven storeys. It gives 1901, against 1899 in the assessing record."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/60-madison-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "60 Madison Avenue, built 1909-10 as the Neptune Building, also 54-60 Madison Avenue, 23-25 East 26th Street and 18-20 East 27th Street. The outline, light court, 46.9 m main roof, 45.6 m wing roof and penthouse plans and heights follow the city roof survey, so shared walls meet the generated neighbors. That survey sits about half a metre from the footprint outline. Individual floor heights, bay widths, ornament sizes, reveals, colors, lot-line and court windows, roof ducts, tank position and size, skylight and night occupancy are estimated. Small survey roof strips beside the penthouse are simplified. No signs or lettering are included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016881, DOITT 710720",
+      "use": "Site identity, L-shaped plan check, constructed status, 1910 year and 176.6-foot top height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008560058, Manhattan",
+      "use": "Primary address 60 Madison Avenue, floor count, office class and construction year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 710720, BIN 1016881, 7 matched roof planes in tile 3/0_0 command 234",
+      "use": "Outline, street-grid angle, light court, main and wing roof levels, penthouse plans and heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1016881, globalids 16418870-8ef4-4f84-a9bc-eb42a7404639 and 6a36a50b-329b-4550-97c1-6d1d31b09427",
+      "use": "Position and plan size of two rooftop cooling units, moved about 0.9 m to match the roof survey alignment.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-tanks",
+      "record": "BIN 1016881, 2022 inspection, tank 1",
+      "use": "Presence of one rooftop drinking water tank. Its position and size are estimated.",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf#page=60",
+      "use": "Landmarks Preservation Commission facts: address aliases, Maynicke & Franke, 1909-10, 12 stories and penthouse, three bays on 26th Street and five on Madison Avenue and 27th Street, materials, base arches, balconies, upper arches, cornice, brick lot-line walls and wood water tank."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.moinian.com/60-madison",
+      "use": "Owner photographs viewed for current condition, window grouping, six floors of paired sash, colors, copper-topped cornice, shopfronts and entrance position. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Overhead photograph, NYC OTI, 2024, exact date not stated. Large grey penthouse roof by 27th Street, separate pale lift bulkhead on the west side, small grey roof beside 50 Madison Avenue, dark light court, round tank and reddish deck on the 26th Street wing, ducts, skylight and green street cornices. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Second overhead view, NYS ITS, spring 2024. Same roof layout and neighboring buildings. Viewed only."
+    }
+  ]
+}

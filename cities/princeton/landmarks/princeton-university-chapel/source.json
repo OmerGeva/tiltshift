@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "princeton/princeton-university-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original recipe measured from the 2015 USGS lidar. Heights are above the south-west lawn at 65.5 m in the survey. Measured: long axis turned 24.7 degrees counterclockwise from east, centred 3.1 m east and 315.8 m north of the pack origin; main ridge 32.0 m; roof pitch about 1:1 easing at the gutter; eaves near 25 m; west face to east gable about 80 m; main vessel about 15.4 m wide; transept 15.4 m wide reaching about 15.5 m either side of the axis, ridge 29.6 m; aisle roofs 13 to 14 m; west and east gable crosses 34.3 m; north-west transept stair turret 35.9 m, the highest point; west turrets at least 32.3 m; south vestry 15.8 m and its low wing 7.2 m; polygonal north chapel eaves near 11 m; east link 8.1 m. The ground falls from 65.5 m to about 62.5 m on the north and east, so walls continue 4.6 m below datum. The model is lifted 0.89 m because the pack's 32 m terrain grid reads 64.6 m at the anchor. Estimated by eye: all window, door, arcade, porch and buttress-stage dimensions, vestry windows, pinnacle and spire profiles, colours, west turret tips at 32.6 m and night lighting. Lidar can miss thin finials by some decimetres. The south side is largely hidden by trees and mirrors the measured north side where it was not visible. Sculpture, shields, inscriptions and the stained-glass designs are omitted. The gateway is modelled only as far as the neighbouring hall, which is not included. No survey buildings exist in this pack, so nothing is replaced. Compared with the survey points afterwards, the model's median roof difference is 0.12 m on the nave and choir and 0.02 m on the transepts. The top is identical at both detail levels.",
+  "sources": [
+    {
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "Overhead: USGS NAIP Plus orthoimagery, The National Map. Overhead comparison only; viewed as an export of longitude -74.65785..-74.65605, latitude 40.3484..40.34935. The service text is dated 2025-03-12 and the capture date of this frame was not returned. Checked the cross plan, the paired roof slopes, a stair turret at the north-west transept corner, a flat-roofed block in the south-east angle and the narrow link east to Dickinson Hall. Not traced and no dimensions taken."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Princeton_University_Chapel,_December_2025_(Aerial).jpg",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "Oblique aerial photograph, December 2025, Wikimedia Commons. Facts seen: tall choir windows, polygonal north chapel with lead roof, domed stair turret, blind transept arcade, stepped buttresses, seamed grey roof and the eastern arch. The building stands complete with no works on it."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:West_facade_of_Princeton_University_Chapel,_Princeton,_New_Jersey.jpg",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "West front photograph, 2023, Wikimedia Commons. Facts seen: seven-light west window, seven-niche arcade, paired spired turrets, balcony over a double door, gable cross and stone colours. Sculpture and the shield were left out."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Princeton_University_Chapel_(55143708212).jpg",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "North-west photograph, March 2026, Wikimedia Commons. Facts seen: clerestory and aisle rhythm, north narthex door, angle buttresses, building in use in 2026."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Princeton_University_Chapel_from_southwest.jpeg",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "South-west photograph, April 2026, Wikimedia Commons. Facts seen: south aisle, west steps, identity and present condition."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Princeton_University_Chapel",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "Princeton University Chapel, Wikipedia. Identity, narthex doors on three sides, Pennsylvania sandstone with Indiana limestone trim, the Rothschild arch link, active use, and published 277 by 76 by 121 ft figures as a plausibility check."
+    },
+    {
+      "url": "https://www.dailyprincetonian.com/article/2017/08/chapel-roof-replaced",
+      "terms": "reference-only",
+      "kind": "reference",
+      "use": "Chapel roof replaced, The Daily Princetonian, 2017. Batten-seam metal roof renewed in 2017 to resemble the original lead."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/princeton/survey.npz (USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017), local east -50..55 m, north 280..355 m; plus 18 EPT nodes of the same survey clipped to east -75..85, north 245..385",
+      "use": "Position, axis, plan extents, roof pitches, eaves, ridge, turret and annex heights, and ground levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "san-francisco/475-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "475 Sansome Street, a 21-story office tower completed in 1969. Measured: DataSF outline and mask, and USGS laser returns for the 83.2 m parapet, 82.15 m deck, penthouse blocks, two cooling wells, 3.95 m floor pitch, window sill heights, 11.6 m base and the Clay Street projection. Counted by eye from photos: 16 window rows, bay order, alternating piers and slim rods, crown fins. Estimated: pier, rod and pane widths, ground floor openings, garage entrance, entrance canopy, small roof equipment, colors and night lighting. Original simplified geometry with no signs. Overhead photo captured in 2022.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4027,37.7940,-122.4012,37.7951&bboxSR=4326&imageSR=3857&size=1200,1110&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP served by USGS, scene m_3712213_se_10_060_20220518 listed for the site, captured 2022-05-18. Inspected for notched north corners, pale roof, central penthouse with a north bump and a taller box, two south cooling wells and a west hatch. The west facade shows because of camera lean and is not an annex. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/475-sansome/",
+      "use": "Address, 1969 completion, and the listing photos for facade materials, bay order, window rows and crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1704375509/MyListing/public/prod/ftin4tswsyyw05jfefqp.pdf",
+      "use": "Story count, parking on levels 2 to 4, street frontages and a check of the pier count. Floor plans not traced or measured."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1171 (zero-based, sf16_bldgid order). sf16_bldgid 201006.0001172, block and lot 0228039. Pack san-francisco/3/2_4/84",
+      "use": "Building location, orientation, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 48 m east-west and 40 m north-south of -122.4019228, 37.7945841",
+      "use": "Envelope, roof and penthouse heights, roof equipment, floor pitch, base height and north projection.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

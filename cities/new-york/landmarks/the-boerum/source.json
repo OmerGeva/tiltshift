@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/the-boerum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Boerum and Hilton Brooklyn share one building at 71 Smith Street, 265 State Street and 140 Schermerhorn Street. The L-shaped outline is from the city footprint. Roof steps at 42.4, 46.1, 49.8, 53.5, 57.2 and 64.6 m, the 19.8 m State Street wing, the 8 m courtyard base, the canopies and the main roof plant are measured from 2017 lidar. Floor levels between them, bay widths, window sizes and the exact phase of the woven window pattern are estimates. Courtyard elevations, roof pergolas, furniture, planting, colors and lit rooms are illustrative. Signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead photo, exact flight date not stated. Shows the L-shaped roof around a pale gravel court, two round cooling fans in the middle of the Smith Street wing, plant along the spine, wood pergolas at the north lobe, a lawn and paved lounge on the lower east roof beside a grey plant roof, and small partitioned terraces on State Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hillwest.com/project/the-boerum/",
+      "terms": "reference-only",
+      "use": "Architect's page and photos. Red brick, cast stone window surrounds, basket-weave window grouping, white upper crown, three-part windows, 19 stories and 210 ft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/development/hilton-brooklyn-new-york-hotel-140-schermerhorn-street-opens/",
+      "terms": "reference-only",
+      "use": "Photos of the Smith and Schermerhorn corner and the hotel entrance. Stepped brick shoulders, dark canopy, grey stone entrance and completion in 2016."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/boerum-hill/the-boerum-265-state-street/review/58729",
+      "terms": "reference-only",
+      "use": "Residential address, interwoven brick and stone facade, corner windows and tenant terrace on the floor marketed as the 15th."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1280937, BIN 3403492",
+      "use": "Plan outline, position, bearing and replacement mask. Roof height 210 ft checked against lidar. Status Constructed.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001707501",
+      "use": "Check building identity, 71 Smith Street address, 19 floors and lot area larger than the footprint.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_987190.copc.laz and 20170504_985190.copc.laz, all returns within 65 m of E 585500.47 N 4504775.93 (EPSG:6347)",
+      "use": "2017 survey. Heights and edges of each brick step, crown, east terrace, low State Street wing, courtyard base, canopies and roof plant relative to ground at 11.7 m NAVD88. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    }
+  ]
+}

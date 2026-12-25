@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "boston/broad-exchange-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the nine-storey 1903 office block at 88 Broad Street. The Boston survey (2011 photogrammetry, current in the June 2026 release) fixes the outline, 24.3 m wide and 29.5 m deep including the front cornice, the 33.1 m main roof, the 37.3 m penthouse top and the main roof plant. The front wall line, 1.35 m behind the cornice edge, is inferred from the measured overhang at the sides. Storey heights, window and arch sizes, ornament, skylights, duct, plant screen and night lighting are estimates drawn by eye. Broad Street and the northwest side on Franklin Street follow photographs. No clear photograph of the southeast and northeast sides was found: the southeast side repeats the northwest side and the rear is a plainer version. Carved drops and brackets are reduced to simple shapes and there is no lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-H2T10-87B8V-AFZ4A",
+      "use": "Placement, outline, front cornice projection, roof height and the size and height of the penthouse, bulkhead and roof plant. Mask for the generated building.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo opened and inspected. MassGIS, Commonwealth of Massachusetts, captured 18 March to 23 April 2025, 15 cm. No restrictions apply, credit appreciated. Shows a flat dark grey roof, the wide front overhang, a central penthouse, a framed plant enclosure in front of it, three skylights on the northwest side, a rear bulkhead and a pale duct along the rear and southeast edges. The building stands clear of its neighbors. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo, MassGIS, spring 2023. Confirms the same roof layout from a different lean."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonofficespaces.com/properties/88-broad-street/",
+      "terms": "reference-only",
+      "use": "Exterior photos viewed for facts: five paired bays on Broad Street and six on the northwest side, nine storeys, arched stone ground floor, brick upper walls, flared pale lintels, central bronze entrance with balcony and globe lamps, deep bracketed cornice on the front only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Street_Centerlines/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Names of the surrounding streets: Broad, Franklin and Wharf."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Custom_House_District",
+      "terms": "reference-only",
+      "use": "Name Broad Exchange Building, 88 Broad Street, dated 1903."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/office/ma/boston/88-broad-street/s81041-263313-l",
+      "terms": "reference-only",
+      "use": "Current address, nine storeys, office use, 1982 renovation. Gives both 1899 and 1903 as the year built."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Parcels_FIRM_address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City parcel 0303983000 is 88 Broad Street, matching the parcel in the survey catalog. The city lists 1899 as the year built."
+    }
+  ]
+}

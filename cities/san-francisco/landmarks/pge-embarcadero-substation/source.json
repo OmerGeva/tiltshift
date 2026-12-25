@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/pge-embarcadero-substation",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "PG&E Embarcadero Substation, 401-405 Folsom Street at Fremont Street, a windowless cast-concrete building of 1973. Measured from USGS laser returns of April 2023: wall planes, the 7 m shaft on Folsom, six vent bays of three panels each on the long sides, cornice projection, roof at 33.6 m, parapet, housings, equipment room, braced corner wells, and the highest vent at 41.6 m above the anchor. Estimated by eye: rib widths and spacing, panel joint heights, garage, entrance, blank name band, lamps, colours, lighting and the plain ribbing on the rear. No permitted photograph of the Fremont Street or rear walls was found, so street-level openings there are not shown. The separate 2020 addition and plaza to the southwest are not part of this model. All lettering and logos are omitted. Overhead check: NOAA orthophoto of February 2025.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey orthophoto, February 5-8, 2025, CC0. Overhead check only: three vent housings on each long side, equipment room behind the Folsom shaft, X-braced wells at the Folsom corners, pale membrane roof, and separation from the lower addition and the buildings to the south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Orthophoto capture dates and CC0 terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:PG%26E_Embarcadero_Substation,_exterior,_San_Francisco_(June_2022).jpg",
+      "use": "Folsom front: irregular vertical ribs, horizontal joints, flared cornice, projecting shaft, garage, entrance hood and lamps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:PG%26E_Embarcadero_Substation_-_September_2025_-_Sarah_Stierch_02.jpg",
+      "use": "Building present in September 2025. Curved hood, dark roll-up door, cube lamps and exposed-aggregate concrete."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.spur.org/publications/urbanist-article/2011-12-01/urban-field-notes-five-pge-substations-celebrate-light-and",
+      "use": "1973 date and cast-concrete construction with exposed aggregate."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socketsite.com/?p=46077",
+      "use": "The addition beside this building is a separate structure and the older corner building stays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits at 405 Folsom through April 2026 show the building still in use."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1079, sf16_bldgid 201006.0001080, parcel SF3748003",
+      "use": "Building identity, outline cross-check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through d10, April 2023, 75 m around -122.3934437, 37.787529",
+      "use": "Wall planes, vent bays, cornice, Folsom shaft, roof levels, housings, wells and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the city relief grid at the site",
+      "use": "Ground level at the anchor and each corner.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "usc",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar CA_LosAngeles_1_B23",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "191c6f88cb080fae59863aeca00f9da6805e8547ba76c5e43eb8833d0ffc7bbb",
+    "survey.npz": "f4bb84dfd477370e57fc553f3fe47680dd1548dfdb042f8ff26af44649b971a8"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 06037",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_06037_roads.zip": "242425987631ce0edb0a41d447e73e6dca31432a9168f322fb55c1d00cf34871"
+   }
+  }
+ }
+}

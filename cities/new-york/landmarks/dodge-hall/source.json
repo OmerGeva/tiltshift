@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "new-york/dodge-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of Dodge Hall, 2960 Broadway, the 1924 McKim, Mead & White building that holds Miller Theatre. Measured: 62.7 by 17.2 m plan, bearing and position from the NYC footprint; terrace, eave (26.1 m), ridge (30.6 m), hip slope, twelve dormers and two chimneys from USGS returns, all above the map ground of 41.4 m. The 84.14 ft NYC roof height is counted from the upper terrace at 152 ft and agrees with that ridge within 0.1 m. Estimated by eye: storey heights, bay spacing, window sizes, column size and projection, cornices, colours, the small roof hatch, the size of the low skylit block at the east end, stone roundels and diamonds, street-level windows, the Broadway door position and room lights. The middle of the south front is partly hidden by trees in the photos and follows the north front. Adapted: the map terrain is nearly level here, while the real campus terrace north of the hall is 4.8 m higher. The model keeps the true height over Broadway and College Walk and adds a narrow terrace with an invented flight of steps to meet the map ground. Neighbors keep their survey geometry. No lettering, logos or sculpture. The NYC footprint record gives 1901 as the construction year. The 1924 date comes from Columbia. The state orthophoto was used only for visual comparison. Its service names the 2024 survey for this site without an exact day, and states no reuse license beyond its credit line.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer/export?bbox=-73.96365,40.80770,-73.96275,40.80822&bboxSR=4326&imageSR=2263&size=1400,1070&format=png&f=image",
+      "use": "NYS ITS Geospatial Services orthophoto, 2022-2025 composite, whose newest layer covering this site is 2024. Exact day not stated. Overhead check of the pale copper hip roof, five dormers on each long slope and one on each end, two chimneys and a small hatch on the north slope, low skylit block at the east end, and the open gap to Lewisohn Hall. Nothing traced or measured from pixels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://operations.cufo.columbia.edu/content/dodge-hall",
+      "use": "Search summary of the facilities page, which refuses direct requests (HTTP 403): 2960 Broadway address, McKim, Mead & White as architect and 1924 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Dodge_Hall_portico,_Columbia_University,_New_York_City.jpg",
+      "use": "North portico: four Ionic columns, three doors, paired and single windows, arches, brick and limestone."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:School_of_the_Arts,_Columbia_University.jpg",
+      "use": "North front: four plain bays beside the portico, hooded third-floor windows, banded corners and copper gutter cresting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_University_Court_Yard_01.jpg",
+      "use": "North front from the lawn: storey proportions, bay rhythm, balustrade, dormers and chimneys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Columbia_University.jpg",
+      "use": "South and east fronts from above: columned centre, four plain bays, three-bay end, hip roof and dormers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miller_Theatre_at_Columbia_University.jpg",
+      "use": "Broadway end: pale stone base, arched theatre door and two lanterns."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 510053, BIN 1084457",
+      "use": "Plan, bearing, position, replacement mask, and 84.14 ft roof height above 152 ft ground.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1019730001",
+      "use": "Lot check of the replaced survey building only. The lot covers the whole campus, so its age and floor count were not used.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, octree depth 11, returns within 130 m of -73.96334, 40.80798",
+      "use": "Eave, ridge, roof slope, terrace and street elevations, dormer and chimney positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Tiltshift terrain grid at the site, from USGS 1/3 arc second tile n41w074",
+      "use": "Map ground elevation used as the model's zero height.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

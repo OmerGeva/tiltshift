@@ -122,6 +122,16 @@ def register(city):
                         set(item["sha256"]) == {entity[1]+".json"},
                         f"Pin a Wikidata item revision and its QID.json fingerprint for {key}")
                 grant = "https://www.wikidata.org/wiki/Wikidata:Licensing"
+            elif item["terms"] == "NOAA-9842":
+                # NOAA's distribution listing covers the specific SEWRPC survey
+                # in this release. Other years and publishers need separate review.
+                require(city.name == "milwaukee-arena" and key == "noaa-lidar" and
+                        item["url"] == "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/entwine/geoid18/9842/ept.json" and
+                        item.get("distribution") == "https://github.com/awslabs/open-data-registry/blob/main/datasets/noaa-coastal-lidar.yaml",
+                        "Unreviewed Milwaukee survey")
+                require(item.get("credit") == "Ayres Associates, Southeastern Wisconsin Regional Planning Commission (SEWRPC), distributed by NOAA Office for Coastal Management.",
+                        "Missing Milwaukee survey credit")
+                grant = "https://www.fisheries.noaa.gov/inport/item/70056"
             elif item["terms"] == "NJOGIS-2025":
                 require(city.name == "somerset" and key == "nj-ortho" and
                         item["url"] == "https://njogis-imagery.s3-us-west-2.amazonaws.com/2025/cog/H8D9_SE.tif",
@@ -156,7 +166,7 @@ def data_source(datasets, key, record, use):
                 STATEMENT.fullmatch(record[len(prefix):]),
                 f"Use {prefix}<statement UUID> from that revision")
     fields = ("url", "terms", "termsUrl")
-    if datasets[key]["terms"] in ("CC-BY-4.0", "NJOGIS-2025"):
+    if datasets[key]["terms"] in ("CC-BY-4.0", "NJOGIS-2025", "NOAA-9842"):
         fields += ("credit",)
     return dict(kind="data", dataset=key, record=record, use=use,
                 **{k: datasets[key][k] for k in fields})

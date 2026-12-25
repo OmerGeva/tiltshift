@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "tulane/gibson-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Gibson Hall, the 1894 Tulane administration building at 6823 St. Charles Avenue, modelled in its present form. Measured from USGS lidar, above a median local grade of 1.42 m: overall length about 76.7 m and depth 20.1 to 21.7 m, main ridge 22.4 m, main eaves 12.5 m, pavilion eaves 15.5 m and ridges 21.6 m, centre gable finial 24.0 m, main dormer ridges near 17.8 m, pavilion gable ridges near 19.5 m, eyebrow vents near 17.6 m, three stair flights on both long sides with landings at 1.9 m reaching about 7.5 m out, and a canopy up to 3.6 m at the northwest pavilion. Estimated from photographs by eye: window sizes and sill levels, bay spacing, portals, turret profiles, course depths, colours and which rooms are lit. No clear rear facade photo was found. The rear openings repeat the front, supported by matching gables, dormers and stairs in lidar and the overhead photo. Turret and finial tips are partly sampled and could differ by about 0.5 m. Rooftop skylight positions and the canopy profile are approximate. Trees, lawn, sign wall and neighbouring buildings are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "LA_2021GNO_1_C22 · survey.npz sha256 1a534e50… window x -215..-125, y -440..-355 m, and 34 EPT nodes clipped to local x -245..-125, y -465..-345 m (336,039 points) · centre x -169.89, y -398.31, axis -28.56 degrees",
+      "use": "Placement, footprint, wall planes, ridges, gables, dormers, eyebrow vents, stairs, canopy and grade. Measurements are listed in the description.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/LA_2021GNO_1_C22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS The National Map NAIP Plus overhead orthoimage viewed around -90.12278, 29.93532. The blended view does not state its capture date. Checked the long ridge, centre cross gable, hipped end pavilions, two dormers per long side, end gables, pale eyebrow vents and separation from neighbours. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tulane_University_-_Gibson_Hall_from_St._Charles_Avenue,_February_2026.jpg",
+      "terms": "reference-only",
+      "use": "Building standing in February 2026. Ground-floor arch rhythm, three front entrances and basement windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tulane_University,_New_Orleans,_La_LCCN2007662207.tif",
+      "terms": "reference-only",
+      "use": "1909 front view. Bay counts, paired upper windows, gable arcade, dormer lunettes, eyebrow vents, turrets and stairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gibson_Hall_angle.jpg",
+      "terms": "reference-only",
+      "use": "Rock-faced stone, slate roof, red ridge tiles, green gutters, portal gablet and skylights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tulane_U_Mch2013_Gibson_Hall.JPG",
+      "terms": "reference-only",
+      "use": "West end with three window groups and a central gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tulane_U_Mch2013_Gibson_Hall_Basement_Entrance.JPG",
+      "terms": "reference-only",
+      "use": "Curved metal canopy over a lower entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/4b1cb7b4-43b6-40b9-aa9d-731d8f5d686a",
+      "terms": "reference-only",
+      "use": "National Register form. Building 2, 1894, Harrod and Andry, stone over brick, Richardsonian Romanesque."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/LA-02-OR175",
+      "terms": "reference-only",
+      "use": "Identity, St. Charles Avenue frontage and front gable, portal and stair appearance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Gibson_Hall_(Tulane_University)",
+      "terms": "reference-only",
+      "use": "Identity and present administrative use. Its coordinates were only used to find the building in the lidar."
+    }
+  ]
+}

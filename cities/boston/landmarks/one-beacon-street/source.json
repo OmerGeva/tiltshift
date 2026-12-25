@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/one-beacon-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the whole tower at 1 Beacon Street. Measured from the Boston 3D model: the 65.25 by 43.9 m outline and its orientation, the 154.76 m roof above survey grade, the sunken roof yard with its floor at 149.0 m and two equipment platforms at 154.2 m. Counted from photographs: seven bays by four, ten office floors below the lower plant floor, 22 above it and one tall plant floor under the solid crown. Estimated: storey heights divided from the measured total, bay widths on the short sides, reveals, piers, lobby layout, entrance, roof track, maintenance rig, fan sizes and mast shape and position. The mast tip follows the published 190 m. Colours, blinds and lit rooms are illustrative. No signs or lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-CEB1L-8XN3H-R71L5 (BOS_H_4)",
+      "use": "Site, outline, orientation, roof height, sunken cooling yard and the two equipment platforms.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead orthophoto, spring 2023, inspected at level 20. Pale flat roof, sunken west yard with four large fans in a row and a smaller unit north of them, perimeter maintenance track, lattice mast south of centre, rig to the north-east, no link to neighbouring roofs. Viewed for facts, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address register. Current address 1 Beacon St, 02108, parcel 0302720000, matching the parcel in the survey catalogue."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/One_Beacon_Street",
+      "terms": "reference-only",
+      "use": "Identity, architect, completion about 1971-72, 505 ft roof and 623 ft mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://buildingsdb.com/MA/boston/one-beacon-street-building/",
+      "terms": "reference-only",
+      "use": "Reddish precast grid, recessed dark-framed windows, taller louvred twelfth and top floors, 2017-18 lobby work."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Beacon_St_Boston.jpg",
+      "terms": "reference-only",
+      "use": "South and west faces. Seven and four bays, solid crown, louvred plant floor and red and white mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Beacon_Street,_Boston,_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "East face. Floor count, wider outer bays, lower plant floor and open piers around a recessed glazed lobby."
+    }
+  ]
+}

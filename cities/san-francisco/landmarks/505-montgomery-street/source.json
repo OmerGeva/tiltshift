@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/505-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "505 Montgomery Street, 24 storeys, completed 1988. Outline from the DataSF footprint, checked against USGS laser returns. Measured from the returns: wall planes, 3.05 m bay spacing, 3.81 m floor spacing, window bands, ledges, eave, sloped crown, raised bays, roof levels, plinths and spire height. Read by eye from photographs: granite and glass colours, stepped pier tops, fins, shop bays and porch. Estimated: pier profile, shopfront divisions, porch depth, Commercial Street base, roof plant, spire fluting and night lighting. The ornamental grilles above the shops are replaced by plain bars, and signs and flags are left out. The NOAA overhead photo leans and is partly shaded, so it confirms the arrangement of the roof and supplies no dimensions. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Top-down photo by NOAA National Geodetic Survey, captured 5 to 8 February 2025, 0.25 m, CC0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked that the tower stands, that a pale flat roof with a perimeter parapet sits inside four sloped glass faces, that raised bays break the parapet, that stepped plinths carry a central spire, that no skylights are visible, and that a low roof adjoins on the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/505_Montgomery_Street",
+      "use": "Identity, architect, storey count, polished pale granite, sloped roof and spire."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:505_Montgomery_Street.jpg",
+      "use": "Facades at Sacramento and Montgomery in 2021. Bay count, pier tops, fins, shop bays, porch, colours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://exhibits.lib.ttu.edu/s/archlib/item/43481",
+      "use": "View of the upper floors. Form of the raised crown bays, white corner ribs and spire."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001902, mblr SF0227007. Filtered row 1901. Pack san-francisco/3/2_3/140",
+      "use": "Site, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, within 60 m of longitude -122.4032247, latitude 37.7939178",
+      "use": "Wall planes, bay and floor spacing, ledges, crown slope, roof levels, spire and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

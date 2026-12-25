@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "tulane",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar LA_2021GNO_1_C22",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/LA_2021GNO_1_C22/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "03070aa8a3b60075a26087d1e8a8b92f6b2777d6630123a2ac9cd7297acc95e6",
+    "survey.npz": "1a534e50200494d5da25cbccf48c58c117eb66184661676bbf83c5bbb9949b71"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 22071",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_22071_roads.zip": "c293b6838c8d6b71e91a127133ea22b31d33104408b136e32b2cec5d33de4ace"
+   }
+  }
+ }
+}

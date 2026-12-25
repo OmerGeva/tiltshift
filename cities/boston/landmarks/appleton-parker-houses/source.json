@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/appleton-parker-houses",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 39 and 40 Beacon Street, the paired Appleton-Parker Houses, with their shared front block and both rear wings. Measured: outline, bows and chimney positions from the 2011 city survey, and elevations of the pavement, balconies, cornice, balustrade, decks, roof houses, chimneys, wings and terraces from 2021 lidar. The city record covers most of the block and uses one 9.17 m ground level. Pavement here is 15.2 to 16.6 m, so heights are measured from 15.95 m at the party wall, giving an 18.4 m balustrade and a 23.3 m kitchen stack. The generated block stood about 6 m too tall. Estimated by eye: window sizes and spacing, portico, steps, fence, planting, furniture, rear windows, skylight on the wing of 40, colors and lit rooms. The 1970s shutters are omitted because a later photo shows none. Seasonal ivy, carved Greek-key detail and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-I6GLJ-CED7Y-8PKNO, tile BOS_H_4 (full-detail tile 3/0_0 commands 65, 66 and 67)",
+      "use": "Outline of the shared front block and both rear wings, bow and chimney positions, 2011 roof layout. Identified the three replaced volumes.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within the 39-40 Beacon Street site",
+      "use": "Elevations of pavement, balconies, cornice, balustrade, decks, roof houses, chimneys, wings and terraces.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2025. Facts checked: current paired front roofs, hedged pale deck with round skylight and green stair house on 39, terrace and sloping skylight on 40, wing roof plant, formal garden beds, and separation from 1 Walnut, 3-5 Walnut and 41 Beacon. MassGIS states that no restrictions apply. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Facts checked: paired front roofs, gray roof house and brown terrace on 40, pale deck, round skylight and green stair house on 39, wing roof plant and the walled garden terrace. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, 2021. Facts checked: the same roof layout with less shadow, sloping skylight on 40, rectangular skylight on its wing and the brick stack at the inner corner of the wing of 39."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/77001541_text",
+      "terms": "reference-only",
+      "use": "National Historic Landmark nomination. Facts checked: identity and address, architect, 1821 completion, later fourth floor, two-window and three-window bows, six-over-six sashes, marble lintels, Ionic porticoes, balconies, balustrade, fence and rear wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/77001541_photos",
+      "terms": "reference-only",
+      "use": "Nomination photographs, 1970s. Facts checked: facade order, balcony tiers, portico positions, flag staffs and the rear court. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Nathan_Appleton_House_Boston_MA.jpg",
+      "terms": "reference-only",
+      "use": "Facts checked: bay order, colors, green balustrade with white balusters, bracketed original cornice, bare staff on 39 and absence of shutters. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Current street addresses of the two parcels only. No coordinates or shapes used."
+    }
+  ]
+}

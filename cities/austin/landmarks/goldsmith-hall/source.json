@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "austin/goldsmith-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Goldsmith Hall, 310 Inner Campus Drive. Measured: the roof outline and courtyard from the city footprint; ridges, eaves, flat decks, the clerestory, tower, chimney, porch, balcony bays, palm heights and ground levels from USGS lidar. The lidar was shifted 0.5 m east and 1.75 m north to match the city outline. Estimated: wall lines set in from the eaves, window sizes and spacing, belt courses, pilasters, tower openings, stonework, the pool, paths, benches, planting positions and colours. The west front toward Guadalupe Street and the inner faces of the porch had no clear ground photo, so their bays repeat the documented fronts. The carved cartouche, sundial and lettering are omitted. Overhead photos were viewed for roof layout only and were not traced, measured or used as textures.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 734456 (3/0_3/4)",
+      "use": "Site, roof outline with the courtyard opening, wall axes, and the 23.9 m recorded maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 408623 · 310 INNER CAMPUS DR",
+      "use": "Address match. The point falls inside this footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7411677, 30.2854308",
+      "use": "Roof tiers, ridges, eaves, flat decks, clerestory, east porch, balcony bays, chimney, palm heights and surrounding ground levels.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Texas Geographic Information Office, flown by Surdex in January 2020 with leaves off. Shows a pyramidal tile roof on the northwest tower, a grey clerestory roof beside the court, a long grey deck between two tiled slopes on the south range, a pyramidal southeast pavilion, four palms around a central pool and a flat porch roof on the east side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP20_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo. USDA NAIP, 2020. Confirms the same roof layout and that Battle Hall and the building to the south stand apart."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldsmith_Hall.JPG",
+      "terms": "reference-only",
+      "use": "West Mall front: projecting tower entrance with lanterns, grouped ground windows, paired sashes and broad top-floor studio windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldsmith_Hall_-_Courtyard.JPG",
+      "terms": "reference-only",
+      "use": "Court: arches, triple window, clerestory above a tile eave, four palms, pool and stone paths."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldsmith_Hall_-_New_Addition.JPG",
+      "terms": "reference-only",
+      "use": "Southeast corner of the addition: pink granite base, balcony bays with lanterns, eight tall ground lights, paired windows and open upper gallery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://soa.utexas.edu/news/hal-box-our-beloved-courtyards-namesake",
+      "terms": "reference-only",
+      "use": "School page on the 1933 court designed by Paul Cret. Photos show magnolias, night lighting and the open porch with a roof balustrade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/TX-01-AU41.4",
+      "terms": "reference-only",
+      "use": "Paul P. Cret, 1933. Rehabilitation and addition in 1988 by Thomas and Booziotis Architects and Chartier Newton and Associates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026014262",
+      "terms": "reference-only",
+      "use": "Current identity and address. The 2026 classroom refresh was interior work."
+    }
+  ]
+}

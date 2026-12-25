@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/11-worth-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of No. 11, the middle of the joined lofts at 9, 11 and 13 Worth Street. NYC footprint supplies the party walls, orientation and 20.04 m roof height. 2017 lidar shows the roof falling from 20.3 m at the street to 19.4 m at the rear, measured from the sidewalk, and sets the party wall and stair bulkhead heights. Three bays, six stories, materials and street details checked by eye. Floor spacing, opening sizes, cornice depth, platform, roof equipment sizes and positions, colors, blinds, air conditioners and lit rooms are estimates. No photo of the rear was found, so its openings are an estimate. Overhead photos were viewed for facts only, with no tracing or pixel measurement. The origin is moved 0.9 m from the footprint centre to meet the party walls and street line of Nos. 9 and 13 in the city 3-D survey. Lidar puts all three roofs level, while the generated neighbors stand about 1 to 2 m taller. The street platform is shown level, without the ramp in front of No. 9.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 646934, BIN 1083362",
+      "use": "Plan outline, placement, orientation, replacement mask and 65.74 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001790006",
+      "use": "Shared 7 Worth Street tax lot, six floors and 1970 alteration year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca West report pp. 224-225 and plate P69. Address, 1873 date, 1878-79 rise from five to six stories, William Field & Son, granite base, stone lintels and sills, corbel table, metal cornice, loading platform and three bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/d/uf93-f8nk",
+      "use": "NYC AddressPoint 1002283. Confirms house number 11 for BIN 1083362. Fact check only, no coordinates used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC 2024 orthophoto, capture day unstated. Confirms the building stands, a flat pale roof continuous with No. 13, front stair bulkhead and planter. Mostly in shadow."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "use": "NYC 2018 orthophoto, capture day unstated. Clearer light on the roof hatches, paved terrace grid, sloped stair bulkhead, planter, raised west wall and vents. The long skylit bulkhead belongs to No. 9."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/tribeca/7-worth-street/7699",
+      "use": "Recent street photo. Red painted brick, tan lintels, dark cornice lower than that of No. 9, sash and blinds, air conditioners, gray fascia, window, door and glazed bays, ramp and railing."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_980200.copc.laz, 32 m each side of E 583774.66 N 4507946.07 (EPSG:6347), all returns above 12 m plus sidewalk class 2",
+      "use": "2017 NYC lidar. Roof slope, cornice top, west party wall, stair bulkhead, skylight and planter heights relative to the 3.75 m sidewalk. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 302569 and 358242, New York tile 3/-3_-5 buildings 300 and 302",
+      "use": "Adjoining party walls and street line of Nos. 9 and 13, used to align the placement.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

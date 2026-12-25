@@ -3,14 +3,14 @@
   "id": "san-francisco/222-second-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "222 Second Street. DataSF footprint and mask. Estimated height reference 113 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "222 Second Street. Measured from USGS laser returns: outer walls 50.6 x 39.9 m, upper block 35.5 x 34.1 m, terrace 67.1 m, roof deck 107.1 m, glass parapet 111.6 m, penthouse 113.5 m and annex 19.2 m, all above the local ground datum, plus the main rooftop volumes. The DataSF outline for this parcel sits about 6 m northwest of those returns while both adjoining outlines agree with them, so the shell follows the laser survey. The mask removes that outline and a second one on the same parcel whose 40 m median height conflicts with 19 m returns. Estimated: storey spacing, pane count, shingle depth, fifth-floor fins, lobby bays and portal positions, planting, small roof equipment, colors and lighting. A few isolated returns near 116 m are omitted. The shingles are simplified to one lapped strip per pane, paired in the overview. Artwork, logos and lettering are omitted. The 2025 NOAA overhead was compared by eye with a north-up preview. No dimensions were taken from it.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 1167 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_2/112",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "Filtered rows 1167 and 125876 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_2/112 and 113",
+      "use": "Orientation, parcel match, neighboring street wall and identification of both replaced buildings.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1561.52, 1149.99 m, radius 76 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centered on -122.39827541, 37.78636098, 48 m half-width",
+      "use": "Placement, wall lines, setbacks, roof levels, annex and mechanical volumes.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey overhead, captured 5-8 February 2025. Checked square corners, terraces on two sides only, perimeter roof ledge, white penthouse roofs, two large fans on the Tehama side and L-shaped terrace planting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates, resolution and CC0 terms of the NOAA overhead."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commissions.sfplanning.org/cpcpackets/222%202nd%20Street.pdf",
+      "use": "26 floors, four-storey podium, finned fifth floor, shingle direction alternating between volumes, metal pane edges, 22-foot lobby portals and teak public room. Text facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.heintges.com/featured-projects/222-second-street",
+      "use": "Three stacked volumes, gray laminated glass, overlapping units with metal caps, and general appearance in photographs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/222_Second_Street",
+      "use": "16-storey rectangle below a 10-storey square and panes about 6 by 13 feet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:222_Second_Street_from_Salesforce_Tower.jpg",
+      "use": "Dark glass, planted terraces, flush Howard Street face and rooftop layout from the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:222_Second_Street.jpg",
+      "use": "Shingle direction on the Second and Howard Street faces."
     }
   ]
 }

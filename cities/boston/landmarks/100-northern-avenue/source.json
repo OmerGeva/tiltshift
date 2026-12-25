@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/100-northern-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "100 Northern Avenue (Fan Pier Parcel E), a 17-storey office building. Measured from Boston's 3D survey: the trapezoidal slab, west bay, 74.2 m parapet, penthouse and the main rooftop units. Measured from 2021 USGS lidar: the east bay, both terraces near 64 m, the main roof near 69 m and a storey height of about 3.87 m. Estimated by eye: a 6 m street storey, mullion spacing, the offset pale panes, the 21.5 m foot of the harbor frame, storefronts, the Northern Avenue door and canopy, terrace rails and planting, fans, ducts and all colors. The Northern Avenue face was not seen square on in a permitted photograph, so its grid repeats the dark slab visible on the harbor and west sides. The pattern of occupied rooms is illustrative. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-ZQL5U-XWXJ4-A4EK2, sheet BOS_I_4",
+      "use": "Site, slab and west bay outline, parapet, penthouse and rooftop equipment positions and heights. Catalog ground level 3.22 m.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 returns within 55 m of -71.0435122, 42.3523229",
+      "use": "East bay outline absent from the city model, terrace, roof and penthouse levels, and the repeated storey height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, flown between March 18 and April 23, 2025. Checked the slab, grey terraces on both long sides, the white penthouse spanning between parapets, four paired cooling cells toward Northern Avenue, one large unit and two banks of fans toward the harbor. No connection to neighboring buildings. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Confirmed the same roof layout from a different lean and the planting beds on the east terrace. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.falloncompany.com/projects/100-northern-avenue",
+      "terms": "reference-only",
+      "use": "Developer page. Address, 17 storeys, HOK as architect, ground-floor retail and a view of the west bay against the darker slab."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goodwin_Procter_(54960893364).jpg",
+      "terms": "reference-only",
+      "use": "November 2025 view from the harbor. Pale bays, darker framed slab, its raised foot, light floor lines, terrace rails, blank crown and street level. No image content incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Goodwin_Procter_Boston_Office_(cropped1).jpg",
+      "terms": "reference-only",
+      "use": "November 2019 view across the cove. Overall proportions, colors and the relation to the ICA. No image content incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Assessors_Parcels_Dissolved_FY25/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Single building parcel at the site. Identity check only."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/73-dartmouth-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the brick, mansard-roofed end house at 73 Dartmouth Street, whose rear wing carries the 124 and 126 Appleton Street addresses. Measured from Bos3D: corner house, both bays and rear wing in plan. Measured from 2021 USGS lidar, above the Appleton Street pavement: eaves 10.4 m, roof 12.8 to 13.2 m, chimneys 14.3 m, Appleton bay 6.5 m, wing roof 7.05 m, deck screen 8.8 m, stoop landing about 2.05 m, yard 1.5 m below the street. The Bos3D record is one flat volume that also takes in part of the next Appleton Street house. That part is left to the neighbour's own survey volume. The survey volume of 69-71 Dartmouth overlaps this corner and is cut back to the shared wall. A blind brick wall closes its cut end, because the survey volume stands about 1 m higher than the lidar roof. Estimated: storey levels, window and door positions and sizes, trim, dormers, skylight sizes, deck furniture, railings, colours and lit rooms. No usable street photograph of these two facades was found, so the facade rhythm follows the surveyed bays and common South End practice.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-2TI16-67VAV-HCZY7",
+      "use": "Corner house, bays and rear wing outline. The part east of the 73 Dartmouth parcel is a neighbour and was left out.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-XEPEJ-F2W1Q-FG481",
+      "use": "Position of the shared wall and the cut where this neighbouring volume overlaps the corner house.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to depth 12 within 40 m of -71.0745063, 42.3450629",
+      "use": "Heights of the street, yard, stoop, eaves, roof, chimneys, bays and rear roof deck.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo inspected. MassGIS 2025 aerial imagery, 15 cm, flown between 18 March and 23 April 2025. Shows a dark, nearly flat main roof, chimney caps on the Appleton edge, skylights by the shared wall, the stoop on Dartmouth, and a lower rear wing with a chamfered corner, a dividing screen and furnished roof decks. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0400183000 facts. Confirms 73 Dartmouth St and 124 and 126 Appleton St as one condominium, row end, 4 residential floors, 4 units, mansard roof, asphalt shingle, brick or stone exterior. Unit records say 1890 and the main record says 1999."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels25/MapServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0400183000 viewed only to confirm which part of the survey volume belongs to this address. No coordinates used."
+    }
+  ]
+}

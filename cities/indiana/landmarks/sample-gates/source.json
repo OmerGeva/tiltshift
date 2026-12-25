@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "indiana/sample-gates",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1987 Sample Gates. Position, pier spacing, wall line, wall and coping tops, pier shoulder, cap, flanking walls and planter positions follow USGS lidar returns. Estimated: octagonal pier plan, arch opening, springing and apex, thin finial top (8.06 m), mouldings, blind lancets, lanterns, coping profile, bevelled planter outlines and planting. The brick forecourt follows local ground and stops at the drawn street edge; its rectangular outline and colour are simplified. The two partly visible beds at the far east end, benches, trees and neighbouring halls are omitted. Tablets are blank. The survey is unclassified above ground and tree cover hides part of the south wall. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IN_Statewide_Opt2_B4_2017, EPT samples and tiles/indiana/survey.npz, local bounds x -424..-376, y -68..-36 m (gate x -399..-396, y -65..-38)",
+      "use": "Axis ground 232.78 m. Pier tops at y -47.7 and -55.1, x -397.5, 7.0 to 7.7 m above axis ground; shoulders 4.8 to 4.9 m; side walls y -46.5..-43.3 and -56.1..-59.5, tops 4.2 to 4.5 m; buttress 3.3 to 3.6 m; south low wall 1.2 m to y -65; planters 0.3 to 0.4 m; forecourt slope 4.5 percent up to the east.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IN_Statewide_Opt2_B4_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIP orthophoto, bounds -86.5276,39.1656 to -86.5256,39.1672, tile m_3908652_se_16_060_20220620, captured 2022-06-20. Overhead check: two pale piers in one north-south line between Franklin Hall and Bryan Hall side lawns, brick mall, paired bevelled beds to the west, long beds to the east, tree over the south arch. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.idsnews.com/article/2025/04/history-iu-famous-sample-gates",
+      "terms": "reference-only",
+      "use": "Identity, 1987 completion, Indiana limestone, still in place in 2025. Photo: stepped caps, lancets, lanterns, corbelled coping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://blogs.libraries.indiana.edu/?p=14692",
+      "terms": "reference-only",
+      "use": "IU Archives: Kirkwood entrance, Eggers and Higgins design, dedicated June 13, 1987, wall and arch beside each pier."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cpf.iu.edu/gallery/outdoor-spaces/hardscape-and-landscape/gateways.html",
+      "terms": "reference-only",
+      "use": "2015 photo: octagonal piers, pointed hood moulds, lantern and tablet positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.visitbloomington.com/listing/sample-gates/309",
+      "terms": "reference-only",
+      "use": "View west to Kirkwood: outer buttresses, both arches, planter walls and stone colour."
+    }
+  ]
+}

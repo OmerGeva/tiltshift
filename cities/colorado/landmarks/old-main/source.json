@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "colorado/old-main",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1876 building alone. Measured from USGS lidar in the pack's local metres: main eaves span x -388.5..-352.3 and y 233.7..256.6 with elevation near 1667.1 m, about 17 m above grade; roof decks 1670.0-1670.8 m; north tower lip 1675.4 m, deck 1679.4 m and flagpole top 1686.2 m; south tower top 1675.0 m. Grade is about 1650 m. Chimney tops, rooftop units and the three outside stairs were located from the same returns. Estimates: wall faces are set 0.5 m inside the measured eaves; window sizes, sills, spacing and any bays hidden by trees; buttress, hood, corbel, cresting and mansard profiles; basement openings; flag size; colours and lit rooms. Lidar was collected in 2020, before the 2024-2025 exterior restoration, so later small changes are not surveyed. The flag is simplified and has no stars. No lettering is drawn. Overhead photo: USGS NAIP Plus was opened and used only to compare the roof layout. It was not traced or measured. The detail threshold is 15 because the viewer's size test omits this site's 1650 m elevation. Straight-down preview compared with the photo at the same orientation: hipped dark west wing, pale decks, angled east bay and both towers agree. Rooftop units are simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CO_DRCOG_1_2020 EPT, 166,364 returns in local bounds x -400..-325 m, y 215..280 m; with tiles/colorado/survey.npz height rows 619-651, columns 312-349",
+      "use": "Measured site, outline, eave and roof heights, tower and flagpole heights, chimney and rooftop unit positions, stairs and surrounding grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-105.273743,40.008937,-105.272748,40.009522&bboxSR=4326&imageSR=26913&size=1020,780&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto by USGS/USDA NAIP, capture date not given by the service. Checked pale flat roof decks, dark hipped west wing, angled east bay, the two towers north and south, and that no other building touches it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.colorado.edu/today/2023/11/08/regents-approve-restoration-project-historic-old-main-building",
+      "terms": "reference-only",
+      "use": "Identity, use, restoration scope and planned May 2025 reopening. Its aerial photo was checked for tower forms, chimneys, roof equipment, north entrance, west stair and window rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.colorado.edu/coloradan/2023/07/10/old-main-renovation",
+      "terms": "reference-only",
+      "use": "Three-story red brick building completed in 1876, with sandstone foundation. Architect Erastus H. Dimick."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main,_CU_Boulder_(55028397442).jpg",
+      "terms": "reference-only",
+      "use": "Southeast view. Checked bay window, buttresses, cornice, belt course, chimneys and south tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main,_CU_Boulder_(55028399032).jpg",
+      "terms": "reference-only",
+      "use": "East view. Checked window pairs, stone hoods, corbels and tower roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main,_CU_Boulder_(55029553119).jpg",
+      "terms": "reference-only",
+      "use": "North view. Checked north tower openings, stone tabs, corner pier, cresting and flag."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Main_at_University_of_Colorado_Boulder_looking_north_from_Norlin_Quadrangle.jpeg",
+      "terms": "reference-only",
+      "use": "South view. Checked door, stair, stone base and tower proportions."
+    }
+  ]
+}

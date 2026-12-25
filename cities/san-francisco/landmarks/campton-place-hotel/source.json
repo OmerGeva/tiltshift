@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/campton-place-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original stylized model of the hotel at 340 Stockton Street (Taj Campton Place). Measured: DataSF outline and orientation, and USGS laser returns for the tower roof (55.0 m), stepped penthouse (59.65 m), lift shaft (53.7 m), wing roof (28.2 m), wing cornice and parapet, balcony belt (about 42 m), tent terrace and roof blocks, all above a 24.5 m street datum. Highest modeled roof unit 62.4 m, against returns to about 62.7 m. Isolated higher returns near the tower's east wall and over the alley were treated as noise and left out. Estimated: 3.1 m floor pitch, window sizes, wing bay counts, attic windows, south and east tower windows, ground floor openings, entrance canopy, tent fabric profile, colors and night lighting. Ornament is simplified and no lettering or logos are included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003827, area_id 3827, block and lot 0294013. Filtered row 3826. Pack san-francisco/3/1_2/123",
+      "use": "Outline, orientation, location and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT to d11, 45 m half-width square centred on -122.4065866, 37.7891422",
+      "use": "Roof levels, setbacks, belt and cornice projection, tent form and ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo, USGS National Map NAIP Plus service, USDA photo m_3712213_se_10_060_20220518, captured 2022-05-18 per the catalog. Checked the L-shaped tower and penthouse, square white tent on the tan wing roof, a round tank and plant beside it, the light court and the separate Sutter Street neighbors. Tower lean and Grand Hyatt shadow hide part of the west roof. Not traced or measured.",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40735,37.78870,-122.40585,37.78960&bboxSR=4326&imageSR=26910&size=1100,836&format=png&f=image",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "2023 view of the Stockton front. Three window bays, paired casements, projecting belt with round corner brackets, diamond pattern on the crown, stucco color, white tent and the wing's cornice.",
+      "url": "https://commons.wikimedia.org/wiki/File:Upper_floors_of_Taj_Campton_Place,_San_Francisco.jpg",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "2022 view from the north. Blank north wall with horizontal joints, belt projection, wing cornice and relation to the brick corner neighbor.",
+      "url": "https://commons.wikimedia.org/wiki/File:Stockton_Street_at_Sutter_Street,_San_Francisco_(February_2022).jpg",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Current hotel name, about 15 floors and a date near 1910. Read as a search summary.",
+      "url": "https://www.travelweekly.com/Hotels/San-Francisco/Taj-Campton-Place-p3695474",
+      "terms": "reference-only"
+    }
+  ]
+}

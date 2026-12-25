@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "utah-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_UT_Wasatch_L4_2013_LAS_2016",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_Wasatch_L4_2013_LAS_2016/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "0ff5edb82fcda02b8ee939950a6ef6b633be7ae151f904425be4b9cb276b9806",
+    "survey.npz": "87c1114b751f80db2ed4ddc5d71ae7917dd0fdc102b4e0985d3c786b6391577c"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 49035",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_49035_roads.zip": "16ed6bd06a2687ac9c638fdabe6c083112c2df92abe71e014ec05ba540f2b775"
+   }
+  }
+ }
+}

@@ -3,14 +3,14 @@
   "id": "austin/city-hall",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Two masses frame a glazed atrium. The building flares toward Second Street, opposite the terraced plaza. The folds in the copper shell, canopy, curved seating, planted slopes and service equipment are an interpretation of the survey levels.",
+  "checked": "2026-12-24",
+  "description": "Roof planes, eaves, terrace levels, the solar canopy and the tail over Second Street are fitted to 2017 USGS returns in heights above 141.5 m NAVD88. The outline was compared with the municipal footprint. Heights hidden from above are estimates, including soffits, window bands, the street floor, the recessed top storey, the depth of the tail, and column positions. Window counts, lit rooms, planting, rooftop units, seat rows and colours are illustrative. The garage stair below grade, the waterfall and all sign lettering are left out. A public-domain overhead photo from June 2022 was used only to compare the roof layout. Nothing was traced or measured from it.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 697347 (3/-1_-1/24)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, building axes and a comparison of the outline and maximum height with the lidar survey.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3 · local centre -97.74722964, 30.26476918",
-      "use": "Returns along the river frontage distinguish stairs, lower terraces and high angular office wings, with the roof falling to the east.",
+      "use": "Least-squares planes for both folded roofs, the atrium valley, the tail and the two solar slopes. Edges and levels of the street wedges, stone terraces, louvered canopies and plaza grade.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -37,7 +37,7 @@
       "kind": "reference",
       "url": "https://predock.com/project/austin-city-hall/",
       "terms": "reference-only",
-      "use": "Four-level city government building, local limestone, angular copper skin and cantilever over Second Street."
+      "use": "Limestone base, stacked copper volumes, glass solar trellis over the amphitheater, planted terraces and the tail across Second Street. Page photos checked for window bands, soffits, the falling glass gable and patina."
     },
     {
       "kind": "reference",
@@ -50,6 +50,18 @@
       "url": "https://magazine.texasarchitects.org/wp-content/uploads/2018/08/TA05_03.04_Web-2.pdf#page=27",
       "terms": "reference-only",
       "use": "Stone seating, sculpted plaza, shade elements and exposed metalwork."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, public domain, 0.6 m, captured 2022-06-08 (tiles m_3009742_se and m_3009743_sw). Two grey metal roofs meet at a shaded diagonal valley, the east roof has a lower triangular corner, a pale equipment well sits in the west roof, and a slim tail crosses the street trees. South of the roofs are planted terraces, slatted canopies and a blue solar canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/austin-city-hall",
+      "terms": "reference-only",
+      "use": "Four storeys, limestone terraces, a 49-foot copper spike to the north and the south-facing amphitheater. Photos checked for the corner at Lavaca Street, the recessed shopfront, the louvered east eave and punched limestone openings on the west block."
     }
   ]
 }

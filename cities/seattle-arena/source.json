@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "seattle-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar WA_KingCo_1_2021",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "bdd9ad1f7fe2e55c7ac55849e05d7ca4b9c3008004f988d0cec7153775457697",
+    "survey.npz": "056921115657844a256843b956593ab9600afc4797d8376d8f8a058a030b3355"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 53033",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_53033_roads.zip": "515ed08d504aeaf6cab0afbd8ff6c81f6d547f6abab30c578b3b39a231b53b36"
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "miami-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar FL_TopobathyFLKeysNOAA_Hydroflattened_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "bffce0ac219afd21396c8784c03d685d71623202651e98e2f484b0cbb35c7f11",
+    "survey.npz": "db4ea45a31ff45b1f5424177374fdac98efd863697829dc0649b6db9e01f2e63"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12086",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12086_roads.zip": "8db7c3937a08af0311f65851f71eedc2204e517f403ff4119ad37e219c565144"
+   }
+  }
+ }
+}

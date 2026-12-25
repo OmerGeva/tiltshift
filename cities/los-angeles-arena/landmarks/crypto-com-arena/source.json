@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/crypto-com-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Downtown arena with a tilted circular roof, blue lens-shaped sail, teardrop podium, two curved glass lobbies, a plaza terrace and an office prow. Position, plan, terrace levels and roof heights are measured from the 2023 USGS lidar survey in the pack frame. Facade divisions, storey bands, glazing extents, wall batter, the underside of the sail, canopy depth, colours and night lighting are estimates informed by photos. Solar rows are thinned to six per bay. The playing surface and seating bowl are enclosed by an opaque roof and are not modelled. Lettering, logos, team banners and the plaza statues are omitted. The south sign backing is blank. Overhead check: public-domain USGS NAIP Plus imagery inspected; capture date not returned by the service. A closer second export timed out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23: tiles/los-angeles-arena/survey.npz rows 465-560, columns 464-580, plus 48 EPT nodes intersecting local x -110..150, y -110..110 m (classes 1 and 2; classes 7 and 18 excluded)",
+      "use": "Local bounds x -91.8..133.9, y -82..87 m. Plaza grade 73.1 m NAVD88 (west yard 71.5). Roof rim: least-squares circle centred (-11.95, 6.49), radius 71.0 m, residuals about 0.1 m; rim elevations 102.1-113.0 m, a tilted roof falling southwest to northeast. Sail about 158 m long and up to 20.6 m wide, axis 30.5 degrees, top 101.1-116.0 m, giving 42.9 m above grade. Podium deck 95.6 and parapet 97.3 m. Northeast terrace 88.7 m, balconies 79.6 m. Prow wing 97.1 m, lower prow 93.0 m, elliptical crown 97.3 m. Entry outriggers reach 103.0 m. Solar row and roof joint directions from 0.3 m residuals to a fitted roof surface.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. Provider USGS The National Map, NAIP Plus, export of longitude -118.2697 to -118.2649, latitude 34.0412 to 34.0450. Capture date unknown. Confirms the white round roof, blue sail overhanging the northeast terrace, solar fields on both outer sides, dark prow wing and louvred oval tip. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Crypto.com_Arena",
+      "use": "Identity, 1111 South Figueroa Street, opened 1999, architect NBBJ, operating venue, current name, enclosed bowl with suites between lower and upper tiers.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Crypto.com_arena_drone_shot_early_2023.jpg",
+      "use": "Current blue sail, white roof, solar arrays, louvred prow crown and south deck equipment.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_Star_Plaza_entrance.jpg",
+      "use": "Plaza balconies, recessed doors, blue fascia, projecting beak with window, blue night floodlighting.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_exterior_2023.jpg",
+      "use": "Curved lobby glass, dark head band, door band and raised sign backing in 2023.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_2022.jpg",
+      "use": "Rooftop outriggers without lettering and lobby floor rhythm.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ship%27s_prow-like_extension_of_the_Staples_Center_sports_arena%2C_home_of_the_Los_Angeles_Lakers_and_Clippers_professional_basketball_teams_and_the_Los_Angeles_Kings_pro_hockey_team._Los_Angeles%2C_LCCN2013631515.tif",
+      "use": "Figueroa Street prow: three green glazed floors, silver curved tip and louvred collar.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Staples_Center_during_the_X-Games._Los_Angeles%2C_California_LCCN2013633225.tif",
+      "use": "Oblique view from the south in 2013: drum, podium panels and service yard.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Staples_Center,_LA,_CA,_jjron_22.03.2012.jpg",
+      "use": "White podium panels, metal drum leaning outward and south lobby.",
+      "terms": "reference-only"
+    }
+  ]
+}

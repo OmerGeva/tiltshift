@@ -3,14 +3,14 @@
   "id": "san-francisco/the-harrison",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The Harrison. DataSF footprint and mask. Estimated height reference 165 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "The Harrison, 401 Harrison Street. Footprint, placement and mask from DataSF. Tower outline, the podium-side step at 125.7 m, main roof at 145.5 m, oval enclosure at 156.7 m, bowed screen at 158 m, canopy level, plant pit, washing rig and balcony projections were measured from USGS 2023 lidar (heights above a local grade of about 22.5 m NAVD88). Published height is 541 ft (165 m); the survey puts the top 7 m lower above adjacent grade, and the survey is used so the tower sits correctly beside One Rincon Hill. Estimated: 2.97 m storey height (main roof divided by 49 floors), room and pier spacing, band weights, belt interval, street-corner undercut depth, entrance, small roof units, colors and lit rooms. No lettering or logos. A NOAA CC0 orthophoto was inspected for the roof and bowed front, without tracing or pixel measurement.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 2532 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/4_2/5",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, base outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 2109.94, 1154.11 m, radius 63 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through d10 within 75 m of the anchor, classes 7 and 18 excluded",
+      "use": "Tower outline, step, roof, enclosure, screen, plant pit, canopy and balcony positions and heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo. NOAA National Geodetic Survey 2025 orthophoto, captured 5-8 February 2025, 0.25 m, CC0. Observed oval parapet, open cooling pit against the bowed screen, washing rig, white roof decks, lower podium-side roof, and seven window bays with white piers on the bowed front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/69582",
+      "use": "Second overhead photo. NOAA orthophoto, captured 4-7 August 2022, 0.25 m, CC0. Confirmed the same roof layout, pit equipment and projecting balconies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/07/number-23-the-harrison-on-rincon-hill-soma-san-francisco.html",
+      "use": "Street and aerial photographs. Checked teal glass, white floor edges with staggered weight, corner balconies, louvered oval crown, undercut street corner with column, and published height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Rincon_Hill,_San_Francisco,_South_View,_2015.jpg",
+      "use": "South view. Checked the straight shaft with no mid-height setback, balcony slot, single upper step and free-standing end of the white screen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Rincon_Hill",
+      "use": "Checked floor count, completion, shared podium and oval mechanical crown."
     }
   ]
 }

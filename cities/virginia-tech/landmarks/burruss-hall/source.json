@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "virginia-tech/burruss-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the connected 1936 hall, its later wings and the rear addition. Outline, orientation (43 degrees), tower and turret tops, slate ridges, auditorium crown, parapets, penthouses, vents and terrace levels were measured from USGS lidar flown for the 2017 project. Model heights are relative to 630.04 m, the pack ground at the origin. Estimates: window sizes, bay spacing on side and rear walls, limestone portal and blind tracery proportions, turret slots, parapet blocks, oriel windows, small roof boxes, penthouse louvres and wall colours were drawn by eye. Flagpole positions and 13 m heights are estimates because the survey has no clear pole returns. Flags are plain cloth and the date panel, seal and inscription are left blank. The side and rear window rhythm is inferred from the front and one rear view. The covered link to the narrow building northwest of the hall, the April 16 memorial, planting and neighbours are left out. Lidar shows the measured envelope but later small roof changes cannot be excluded.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "VA_South_Central_B1_2017 EPT, 26 nodes at all depths, local bounds x -330..-160, y 130..310 m (198,170 returns); tiles/virginia-tech/survey.npz height rows 577-666, cols 347-431",
+      "use": "Building axis 43 degrees. Turret tops 659.2 m, tower deck 654.9 m, shoulders 646.5 m, slate ridge 647.2 m, auditorium 646.4-646.8 m with side aprons falling to 642.0 m, main decks 642.0-642.3 m, stage house 642.8 m, penthouses 645.1 m, front grade 629.5 m, terrace 629.5 m and lower landing 628.4 m. Walls 70 m wide at the front and 93 m deep; tower 12-13 m square. survey.npz ground interpolated to 630.04 m at the origin.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/VA_South_Central_B1_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_51121_roads, as compiled in tiles/virginia-tech; Drillfield Drive southeast of the hall",
+      "use": "Frontage orientation and access check only",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-80.4252,37.2277,-80.4222,37.2305&bboxSR=4326&imageSR=26917&size=1100,1280&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS National Map NAIP service (USDA NAIP, public domain). Capture date not returned by the service; leaf colour indicates autumn. Shows a dark flat roof with a central auditorium and two long side aprons, a lower stage house, penthouses at the rear and both sides, slate pitches along the front with end gables, four square corner turrets, pale green round vents and paired terrace stairs. No coordinates or sizes taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vt.edu/about/locations/buildings/burruss-hall.html",
+      "terms": "reference-only",
+      "use": "Identity, 800 Drillfield Drive address, current administration and auditorium use, 1936 building, 1968 west wing and rear addition, 1970 east wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Virginiatech-burrusshall-fromdrillfield.JPG",
+      "terms": "reference-only",
+      "use": "Front symmetry, three window storeys, four bays each side, end gables with oriels, shoulders, paired flagpoles and stair terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Burruss_Hall_(50253065578).jpg",
+      "terms": "reference-only",
+      "use": "Portal order, arched window, red-brown doors, lanterns, blind lancets, blank centre panels, string courses and turret slots."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Burruss_Hall-1.jpg",
+      "terms": "reference-only",
+      "use": "Stone colours, slate roof, flat-arched ground windows and east front wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Burruss_Hall-2.jpg",
+      "terms": "reference-only",
+      "use": "Buttress steps, tower side faces and parapet blocks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Burruss_Hall_Virginia_Tech.jpg",
+      "terms": "reference-only",
+      "use": "All four corner turrets and the recessed bays on the tower sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BurressHall_Massacre_Memorial.jpg",
+      "terms": "reference-only",
+      "use": "Frontal symmetry and flagpoles relative to the entrance terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Virginiatech-backofburruss.JPG",
+      "terms": "reference-only",
+      "use": "Rear three-storey elevation, central arched entry and small crenellated blocks."
+    }
+  ]
+}

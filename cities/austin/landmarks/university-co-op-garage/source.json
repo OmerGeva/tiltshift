@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/university-co-op-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured: the 37 by 64 m outline and bearing come from the 2023 municipal footprint. The 2017 USGS returns, shifted about 1 m onto that outline, set the two roof decks at 17.45 and 18.95 m, the ramp between them, the sunken ramp, 1.1 m parapets, both stair towers, the 25.3 m top, the one-storey north-east corner, the street canopies and the position, width and curve of ten metal screens. Heights are above the municipal base elevation of 583.41 ft. Estimated: 3 m storeys, bay divisions, opening sizes, colours, storefronts, stair windows, vehicle entry, night lighting and the whole of the south and west elevations. No ground-level photograph of the 23rd Street frontage was found under usable terms, so that side is schematic. Signs are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 549828 (3/-1_4/2)",
+      "use": "Outline, axis, site selection and recorded maximum height of the parking structure.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 378426 · 2214 SAN ANTONIO ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7430929, 30.2861756",
+      "use": "Roof decks, ramps, parapets, stair towers, low north-east roof, canopies and curved street screens, from discrete returns above the municipal base elevation.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, frame m_3009743_sw_14_060_20220608, captured 8 June 2022 at 0.6 m. Checked by eye: tan roof deck, long north-south wall between decks, pale tower roof at the north-east corner, small pale stair roof on the south edge, stepped north edge, and the separate towers close by to the west and south. The west side is partly hidden by the leaning tower next door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://upcaustin.org/directions-and-parking/",
+      "terms": "reference-only",
+      "use": "Elevated photo from the church across the street and its parking notes. Checked: curved screens in groups of two and eight, solid bay with small square openings, cream spandrels, brick infill, brick roof tower with a flat metal canopy, the south street canopy, and the location at San Antonio and 23rd."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.universitycoop.com/parking",
+      "terms": "reference-only",
+      "use": "Current name, address at 2214 San Antonio Street, ownership and continued operation in 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?original_address1=2214%20SAN%20ANTONIO%20ST",
+      "terms": "reference-only",
+      "use": "2006 permits for a new parking and ground-floor retail building, with six floors listed on the ticket booth permit. No demolition permit was found at this address."
+    }
+  ]
+}

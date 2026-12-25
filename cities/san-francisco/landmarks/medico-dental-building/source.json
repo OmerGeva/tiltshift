@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/medico-dental-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Medico-Dental Building, 490 Post Street, at the northeast corner of Post and Mason. Original stylized model. Measured from DataSF and USGS lidar: L-shaped plan, 9.15 degree street angle, wall planes, 87.5 m eaves, 92.3 m tiled ridges, 92.7 m end parapets, flat roof core, elevator housing, flue tip near 97.9 m, 3.6 m floor spacing, 38.35 m garage deck and street grades. Elevations are survey values and the recipe subtracts a 29.95 m datum, chosen because the coarse city terrain is about 1 m above the surveyed Post Street grade. Read by eye from photographs: 18 bays on Post, floor sequence, central portal, balustrade, arcades, brick piers and corbelled gallery. Estimated: 18 bays on Mason, shopfront divisions and blank awnings, courtyard and north windows, minor roof equipment, garage walls and parking stripes, materials, colors and night lighting. The garage has no separate DataSF footprint. Its extent follows lidar deck returns between surveyed neighbors. Carved portal panels, inscriptions and tenant signs are omitted. Overhead photo: USGS NAIP Plus was opened and compared by eye with a straight-down preview: the L-shaped tiled roofs, hip, pale core, end parapets, court walk and garage court agree. Its capture date was not confirmed because the catalog query timed out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002583, mblr SF0296015. Filtered row 2582 (zero-based, sf16_bldgid order). Pack san-francisco/3/1_2/26",
+      "use": "Site, L-shaped outline, orientation, replacement mask and check against the 60.5 m median and 66.3 m peak heights.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0014492 and 201006.0003166",
+      "use": "Outlines of the neighbors in the court and to the east, used only to keep the garage and mask clear of them.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centre -122.4098244, 37.7883618, 45 m half-width, 784,327 returns",
+      "use": "Wall planes, floor spacing from window sill returns, eaves, ridges, gable parapets, roof core, flue, garage deck and street grades.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.41045,37.78795,-122.40920,37.78885&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "USGS National Map, NAIP Plus overhead photo, capture date unconfirmed. Tiled gabled roofs over both wings, pale flat core in the inside corner, pale end parapets, service walk on the court side, low garage court with parked cars and adjoining roofs to the north and east. Observed by eye only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:490_Post_St.,_SF_exterior_1.JPG",
+      "use": "Post Street bay count, floor sequence, arcades, balustrade, corbels, brick and terra cotta colors. 2010 photograph."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:490_Post_St.,_SF_main_entrance_2.JPG",
+      "use": "Portal, grille, lanterns, stone base windows and shopfront arrangement. 2010 photograph."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:490_Post_St.,_SF_main_entrance_1.JPG",
+      "use": "Entrance grille divisions and dark metal with gold-colored bars."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://490post.com/medico-dental-building/",
+      "use": "Current name and address, 1924 construction, George Kelham as architect, 17-story description and four-level garage."
+    }
+  ]
+}

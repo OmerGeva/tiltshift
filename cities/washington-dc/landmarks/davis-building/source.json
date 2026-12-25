@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "washington-dc/davis-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Davis Building, 1629 K Street NW, a 12-storey 1960s office block standing between two neighbors. Plan from the 2023 footprint survey. Main roof 39.66 m and highest fixture 45.75 m from the 2024 height statistics. Estimated by eye: the line between the main roof and the lower rear range, storey heights, frame depths, recessed top storey, penthouse size and its 44.75 m roof, rear wing one storey below the main roof, 5 m service range, rear windows, equipment sizes and colors. No usable photo of the rear was found. District orthophotos from 2025 and 2023 were inspected for roof layout only; nothing was traced or measured. Interior lights are illustrative. Lettering, tenant signs and cafe furniture are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer/exportImage?bbox=-8575857.67,4707736.70,-8575780.57,4707813.80&bboxSR=3857&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, Open Data DC (OCTO), 2025 orthophoto, exact flight date not checked. Pale gravel main roof, centered grey penthouse with a two-fan cooling well at its northeast, small stack beside it, narrower rear wing on the east and a dark low court at the northwest. Both neighbors project farther toward K Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer/exportImage?bbox=-8575857.67,4707736.70,-8575780.57,4707813.80&bboxSR=3857&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Overhead photo, Open Data DC (OCTO), 2023 orthophoto, exact flight date not checked. Confirms the same roof arrangement and shows plant on the low rear range and small condensers west of the penthouse.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialcafe.com/commercial-property/us/dc/washington/the-davis-building/",
+      "use": "Listing photos of the K Street front. Three structural bays of four windows, ten regular window rows, recessed top storey under a white slab, tall ground-floor glazing, stone band and planters. Completion given as 1963.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://transwestern.com/property/davis-bldg",
+      "use": "Address, 12 storeys and a stated completion year of 1964.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 2653",
+      "use": "Outer plan, party-wall alignment, rear wing and replacement of generated building washington-dc/3/-2_2/37.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 2653",
+      "use": "Main roof set at the 39.66 m median and highest rooftop fixture at the 45.75 m maximum. Mean 36.87 m checked the lower rear portions. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-places",
+      "record": "PLACE_NAME_ID 1086, MAR_ID 242031",
+      "use": "Identifies this position as the Davis Building.",
+      "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    }
+  ]
+}

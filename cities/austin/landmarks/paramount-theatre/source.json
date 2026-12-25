@@ -3,14 +3,14 @@
   "id": "austin/paramount-theatre",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The survey merged the theater with adjacent property. Low neighboring roofs and the taller south building preserve that context. The entrance is the focus. The tile, arch trims, marquee and projecting illuminated blade are simplified and omit lettering and logos.",
+  "checked": "2026-12-24",
+  "description": "Theatre with the joined block recorded as one municipal building: State Theatre, 8th Street corner, two shopfronts and the Stephen F. Austin Hotel. Wall lines, sidewalk canopies, roof levels, equipment, the hotel slab and the blade position and top were measured from 2017 lidar in the local frame. The blade is 48 ft tall and its fan 12 ft wide in the city permit file. Facade opening sizes, storey spacing, colours, canopy posts, storefront bays, the second shopfront and lit rooms are estimates judged by eye. Lettering, logos and the carved relief are omitted. The State is shown before its 2025 renovation. The low 8th Street corner is the 2017 condition. A 31-storey hotel opened there in 2023 and is not modelled, because the approved records give no dependable tower height. A 2021 state orthophoto was inspected for roof layout only. Its service states no licence, so nothing was traced or measured from it. The 2019 state image returned a blank test pattern.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 651841 (3/0_0/23)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, merged outline of the block, axes and comparison with the recorded maximum height.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -27,8 +27,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74189317, 30.26934574",
-      "use": "Distinguished the three low entertainment and commercial roofs and the taller block at the southern end. The western street wall is on Congress.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74189317, 30.26934574 · 85 m radius",
+      "use": "Wall lines, roof tiers, parapets, stagehouse, rooftop equipment, sidewalk canopy decks, blade sign extent and hotel height, from classified returns sampled in the local frame through the public USGS point tiles of the same survey.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -43,13 +43,43 @@
       "kind": "reference",
       "url": "https://services.austintexas.gov/edims/document.cfm?id=470251#page=4",
       "terms": "reference-only",
-      "use": "Brick colour, three arched sections, pale cornice and green tile roof above the entrance."
+      "use": "2025 street view. Brick coursing, three white window bays with balconies, solid arches, bracketed cornice, tile slope between stepped end parapets, canopy pedestals, reader board and red crest. Also the neighbouring shop arches and hotel windows."
     },
     {
       "kind": "reference",
       "url": "https://services.austintexas.gov/edims/document.cfm?id=209204#page=14",
       "terms": "reference-only",
-      "use": "Approximate height of the unlettered blade and contrasting borders."
+      "use": "Blade height, body and fan widths, blank green faces, gold lamp borders, alternating rays and steel bracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office, StratMap 2021 (2021 programme, exact flight date not shown). Flat pale theatre roof with a narrow tiled front strip, long dark roof line, stagehouse penthouse, crowded shop roofs with a round fan, hotel penthouse and dark roof platform, and tower construction at the 8th Street corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=422242",
+      "terms": "reference-only",
+      "use": "State Theatre white Art Deco front, black bands, projecting blade, mast and marquee."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.state.tx.us/NR/pdfs/76002072/76002072.pdf",
+      "terms": "reference-only",
+      "use": "National Register form. Russet brick, three tripartite windows, limestone frieze and a projecting cornice below a sloping green tiled parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/stephen-f-austin-hotel",
+      "terms": "reference-only",
+      "use": "Hotel brick, 15 storeys and the iron veranda along the street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newsroom.hyatt.com/news-releases?item=124344",
+      "terms": "reference-only",
+      "use": "A 31-storey hotel now stands at 721 Congress Avenue."
     }
   ]
 }

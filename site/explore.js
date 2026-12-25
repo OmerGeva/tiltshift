@@ -196,7 +196,7 @@ async function start(){
   let scene
   const policy=()=>({places:placesFor(city.value),destination:place.value||undefined,safeAreas:controls.areas})
   const refreshLabels=()=>scene?.setLabelOptions(policy())
-  const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
+  const controls=labelAreas($('map'),'.pane,#credits',refreshLabels)
   // Only MapLibre needs this sheet. Give the first streets and their
   // landmark the connection until the preview draws. A stalled preview
   // can still fall back to MapLibre, so don't wait indefinitely.
@@ -210,6 +210,7 @@ async function start(){
   const timer=setTimeout(styleHost,1500)
   const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
+    worldTerrain:query.get('renderer')==='webgpu'||query.has('local')?undefined:'us',
     landCover:query.has('local')?false:typeof __COVER__==='undefined'?true:__COVER__,
     city:region?.places.length?city.value:undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
@@ -260,29 +261,73 @@ async function start(){
   // Stops join the names once the opening view has everything it needs.
   layer.whenIdle().then(loadStations).then(refreshLabels).catch(e=>console.warn(e.message))
   map.once('remove',controls.remove)
-  // City credits can wrap onto several lines. Keep the selector above them.
-  function fitCredits(node){
-    document.documentElement.style.setProperty('--credit-height',node.offsetHeight+'px')
+  const bar=$('credits'),panel=$('source-panel')
+  let credits,sourceText,privateView=false
+  // MapLibre separates its sanitized credits with a text node. Keep each
+  // provider's own wording and links together, including multi-link credits.
+  function listSources(){
+    const rows=[]
+    let row=document.createElement('li')
+    for(const item of sourceText.childNodes){
+      if(item.nodeType===Node.TEXT_NODE&&item.textContent.trim()==='|'){
+        rows.push(row)
+        row=document.createElement('li')
+      }else row.append(item.cloneNode(true))
+    }
+    if(row.hasChildNodes())rows.push(row)
+    const list=$('source-list')
+    list.replaceChildren(...rows)
+    for(const link of list.querySelectorAll('a')){
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+    }
   }
-  const creditSize=new ResizeObserver(([{target}])=>{
-    fitCredits(target)
-    // Refresh the label observer outside this resize notification.
-    requestAnimationFrame(()=>{if(target.isConnected)controls.refresh()})
+  const updates=new MutationObserver(()=>{if(panel.open)listSources()})
+  $('sources').onclick=()=>{
+    // WebKit leaves focus on the map after a pointer click. Give the
+    // native dialog a return target for Escape and the close button.
+    $('sources').focus({preventScroll:true})
+    listSources()
+    panel.showModal()
+  }
+  panel.onclick=e=>{
+    if(e.target!==panel)return
+    const box=panel.getBoundingClientRect()
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)panel.close()
+  }
+  // Show the map credits once on entry. Region changes update the panel
+  // without restarting the timer or moving focus out of the dialog.
+  bar.hidden=false
+  bar.querySelector('span').hidden=query.has('local')
+  const listeners=new AbortController()
+  const collapse=()=>{
+    bar.classList.add('settled')
+    listeners.abort()
+    clearTimeout(timeout)
+  }
+  const timeout=setTimeout(collapse,5000)
+  for(const type of ['pointerdown','wheel','keydown'])
+    $('map').addEventListener(type,collapse,{capture:true,passive:true,signal:listeners.signal})
+  for(const id of ['plus','minus','north'])$(id).addEventListener('click',collapse,{signal:listeners.signal})
+  controls.refresh()
+  map.once('remove',()=>{
+    collapse()
+    updates.disconnect()
+    credits?.onRemove()
+    panel.close()
+    bar.hidden=true
   })
-  map.once('remove',()=>creditSize.disconnect())
-  let credits,privateView=false
   function credit(regions){
-    creditSize.disconnect()
-    if(credits)map.removeControl(credits)
+    updates.disconnect()
+    credits?.onRemove()
     const customAttribution=attribution(regions)
     if(regions.length&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
     if(regions.length)customAttribution.push(stationCredit)
     credits=new library.AttributionControl({compact:false,customAttribution})
-    map.addControl(credits)
-    const node=$('map').querySelector('.maplibregl-ctrl-attrib')
-    fitCredits(node)
-    creditSize.observe(node)
-    controls.refresh()
+    // Keep MapLibre's sanitization, deduplication and live source updates.
+    sourceText=credits.onAdd(map).querySelector('.maplibregl-ctrl-attrib-inner')
+    updates.observe(sourceText,{childList:true})
+    if(panel.open)listSources()
   }
   credit(region?[region]:[])
   $('locate').onclick=null

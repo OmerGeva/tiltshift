@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "sacramento-arena/golden-1-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from the local 2 m USGS top-return grid. Origin at local east 32.6, north 29.2 m and ground 9.8 m. The street-aligned frame is turned 18.6 degrees clockwise. The main bowl limit is about 152 m by 148 m, with ground from 6.4 m on L Street to 10.9 m on the north plaza. Measured elevations are facade rim 34.4 m, roof deck 29.4 m, raised roof parapet 39.7 m and crown 42.5 m, or 24.6, 19.6, 29.9 and 32.7 m above the origin. One modeled deck at 19.4 m joins the bowl deck and the slightly lower wing. Roof curvature is a quadratic fit. The raised roof is an eight-sided shape about 125 m across with two small notches. The connected east wing reaches 128 m from the origin with a roof near 29 m elevation. Its extent is measured, and its use as practice and service space and its facade are interpreted. The lower block at Seventh and L is left out as a separate building. Estimates: facade bay width, fold depths and heights, glazed bay order, reveals, entry recess and door widths, solar field layout, catwalk framing, blank sign blades, louvers and night occupancy. The leaf perforation pattern, names, logos and sculpture are omitted. The roof is closed, so the court and seating are not visible and are not modeled. The survey is from 2018 or later flights in that project, after the 2016 opening, and later roof changes could be missed. The close model is about 31 kB compressed, above the 17 kB guide, because the facade has 135 individually folded bays with their own joints and glass reveals.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_NoCAL_Wildfires_B5a_2018 · survey.npz height rows 440-599, columns 480-619 · local east -64..216 m, north -144..176 m · ground grid over the same bounds",
+      "use": "Position, orientation, outer facade limit, ground levels, facade rim, raised roof outline, parapet, roof crown and curvature, east wing outline and grouped rooftop equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_NoCAL_Wildfires_B5a_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check of bbox -121.50196,38.57860,-121.49737,38.58200. USDA/USGS NAIP Plus, capture date not returned with the image. Elongated octagonal raised roof, solar fields on a diagonal grid with a bare north part, open rim catwalk, west and northeast equipment, white east wing. By-eye comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_1_Center_aerial_view.jpg",
+      "terms": "reference-only",
+      "use": "2 April 2026 oblique. Current appearance, folded panel rhythm, lifted northwest band, glass reveals, raised metal roof wall and equipment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_1_Center_2017.jpg",
+      "terms": "reference-only",
+      "use": "25 February 2017 view from Fifth and L. South and west facade materials, glazed bays, planted base, street-level storey and vertical blade positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_1_Center_under_construction.jpg",
+      "terms": "reference-only",
+      "use": "6 June 2016 view. Bent white entry supports and recessed hall below the lifted band."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Golden_1_Center",
+      "terms": "reference-only",
+      "use": "Identity, address at 500 David J. Stern Walk, opening on September 30, 2016 and current operation under the same name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://enr.com/articles/39172-airy-sacramento-arena-opens-to-the-environs",
+      "terms": "reference-only",
+      "use": "Five bifold entry doors about 40 feet high, perforated aluminum and glass skin."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/golden-1-center",
+      "terms": "reference-only",
+      "use": "Sloped entry columns, bent facade ladders and five doors that fold under the soffit."
+    }
+  ]
+}

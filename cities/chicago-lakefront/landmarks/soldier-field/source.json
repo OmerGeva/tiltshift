@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "chicago-lakefront/soldier-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Soldier Field after its 2002-03 rebuilding, still in use when checked. The pitch sits 0.8 m above its surveyed level to clear coarse terrain. Placement, 4.25 degree axis, tier edges and heights, rims, roof, screens, colonnades, column pitch, promenade and flagpoles were measured from 2017 lidar in metres above the pitch (178.3 m NAVD88). Estimated from photographs or by design: the west soffit profile, screen depth, suite and glass bands, wall windows, entry piers and doors, lamp positions, field markings, colors and the parts of the west colonnade hidden from above, which mirror the measured east side. The parking deck north of the stadium is cut off at a plain wall. No names, logos, lettering or screen pictures are drawn. The detailed mesh is above the usual size guide because the bowl is asymmetrical, open to view, and ringed by 120 round columns with stepped seating.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IL_4County_Cook_2017_LAS_2019 · survey.npz and 3,557,868 EPT returns · bounds x -130..185, y -170..215 m from pack origin -87.617, 41.862",
+      "use": "Pitch 178.3 m, promenade 194.5, outer grade 180.9. West rim 226.8, east lip 224.5, antenna frame 227.3 (49.0 m above the pitch). Colonnade base 195.4, roof 208.9, temple ridge 211.4, 20 columns per row at 3.72 m. Rim to rim 186 m across. Flagpoles 208.5.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS NAIP Plus. The catalog lists USDA NAIP m_3608907_nw_16_060_20190912, 12 September 2019, at this point; the date of the displayed mosaic was not confirmed. Checked by eye: open ribs on the west rim, pale continuous east roof, two screens at the bowl ends, red temple roofs, grey colonnade roof, grass crescent to the north, cross aisles and light stair aisles. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:20210220_Soldier_from_NEMA.jpg",
+      "terms": "reference-only",
+      "use": "West side from above, 2021. Dark metal soffit over the colonnade, open rim ribs, screen at the south end and the split between the two stands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2010-02-19_3000x2000_chicago_soldier_field.jpg",
+      "terms": "reference-only",
+      "use": "East side at street level. Alternating glass bands, paired temple columns, tall wall windows with green grilles and flagpoles on the wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field,_Lake_Shore_Drive,_Chicago,_IL;_November_2023_(54216760758).jpg",
+      "terms": "reference-only",
+      "use": "Outer wall in November 2023. Entry pier, green door, belt courses and small paired windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Soldier_Field,_Lake_Shore_Drive,_Chicago,_IL;_November_2023_(54216896170).jpg",
+      "terms": "reference-only",
+      "use": "East colonnade and glass wall in November 2023. Column rhythm, pediments and window rows in the base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Soldier_Field",
+      "terms": "reference-only",
+      "use": "Identity, 2003 bowl inside the 1924 walls, natural grass, and use through 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecture.org/online-resources/buildings-of-chicago/soldier-field",
+      "terms": "reference-only",
+      "use": "The original Doric colonnades were kept in the renovation."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "superdome/caesars-superdome",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "A closed white dome on a bronze hourglass drum and bowed square base, with its own raised entry terrace. The 2021 lidar fixes the plan, axes, roof curve, eave, gutter, sloped lower wall, base roof, terrace levels, steps and ramps. The upper wall from 35.5 to 50.9 m is hidden from the airborne survey by its overhang. Its curve is estimated between the measured waist and eave. Panel tones and seams, gate positions, the 11.4 m underside of the base, window slots, louvres, lights, column spacing, terrace wall openings and the shapes of rooftop equipment are also estimates. The 96 bays follow the published count of concave wall panels. The field, seating bowl and tiers are fully enclosed and are not modelled. The adjoining garages, arena and south footbridge are separate structures and are left out. The 2021 survey predates the end of the renovation in 2024. The 2023 overhead photo shows the same exterior outline. Names, logos and roof artwork are omitted. The ramp spans are left open where Census streets pass below, and the size of these openings is estimated. The close model is about 18.4 KB compressed, over the 17 KB target, because 96 curved bays, their seams and the bowed base share few repeated coordinates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "LA_2021GNO_1_C22: local survey.npz height rows 440-655, columns 430-675, plus EPT nodes at depth 7-11 within 150 m of local east 86.87, north 115.84",
+      "use": "Drum centre at local east 86.87 m, north 115.84 m. Eave radius 112.98 m at 51 m. Dome crown 83.8 m. Lower wall radius 117.05 m at 19 m to 106.3 m at 34.6 m. Bowed square base at 19.0 m, 137.6 m to its corners and 118.9 m to its side centres. Gutter floor 45.7 m. Terrace at 7.5-8.0 m with its edges, east steps, north ramps and west trees.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/LA_2021GNO_1_C22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo from USDA NAIP, served by USGS, record m_2909008_nw_15_030_20230504, captured 2023-05-04 at 0.3 m. Checked the round white roof, the pale gutter with regular cross frames, the bowed square base with equipment gathered at four corners, the surrounding terrace, east steps and north approach. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Caesars_Superdome",
+      "use": "Identity, current name, enclosed roof, champagne bronze aluminium cladding, windows added in 2008 and use as an active stadium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://trahanarchitects.com/work/caesars-superdome",
+      "use": "Recent renovation, anodized aluminium exterior, corner entrances and atriums. Photos show the curved bays, sloped lower wall and gold night lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Superdome_from_Garage.jpg",
+      "use": "Hourglass profile, tonal bays, dark window slots, louvres and recessed gate level."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.axios.com/local/new-orleans/2024/09/05/new-orleans-superdome-renovation-super-bowl",
+      "use": "Completion status of the renovation before the 2025 Super Bowl. Read as a search excerpt only, because the page blocked direct access."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vimeo.com/solomongroup/superdome",
+      "use": "Published count of 96 concave wall panels and the exterior colour lighting. Read as a search excerpt only, because the page blocked direct access."
+    }
+  ]
+}

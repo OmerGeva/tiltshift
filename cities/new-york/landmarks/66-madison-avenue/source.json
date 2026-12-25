@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/66-madison-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Madison Parq, 66 Madison Avenue, with a second front at 17 East 27th Street. Measured: outer walls and west yard notch from the city footprint, and from federal lidar the 43 m front deck, 44.5 m rear deck, low gable, 52 m bulkhead, tank positions and approximate light court edges. Designed from photographs: eight-bay Madison front, two-story stone base, eleven brick floors, string course under the top two floors, dark window surrounds and blank awnings. Estimated: floor heights, opening sizes, shopfront divisions, light court depth, colors, night occupancy, and the size, height and position of skylights, the terrace and vents, which were placed by eye. No usable photograph of the East 27th Street front was found, so its five bays and shopfronts are an estimate in the same style. The overhead photos were viewed for facts only and were not traced, measured or used as texture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016888, DOITT 149336",
+      "use": "Outer walls, street bearing, west yard notch, replacement mask, 1910 construction year and 173.4-foot high point.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008570018, version 26v3",
+      "use": "66 Madison Avenue address, 13 floors, D4 cooperative class and 1910/1978 dates.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 60 m of -73.9863453, 40.743747",
+      "use": "Roof deck, parapet, gable, bulkhead and tank elevations above classified ground, and light court position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-tanks",
+      "record": "BIN 1016888, reporting years 2019 and 2022, tank_num 1 and 3",
+      "use": "Confirm multiple rooftop drinking water tanks.",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer/tile/20/394125/308787",
+      "use": "Overhead photo, NYC Office of Technology and Innovation, captured in 2024 (day not stated), under NYC.gov terms. Checked with adjacent tiles: dark front roof with six box skylights in two columns, two round timber tanks at the north edge, ribbed bulkhead, pale middle roof with six small lights, open light court, third tank, four skylights and a checkered terrace on the rear wing, and roofs of 62 and 72 Madison adjoining."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer/tile/20/394125/308787",
+      "use": "Overhead photo, NYC Office of Technology and Innovation, 2022 (day not stated). Same roof features confirmed in different light."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/flatiron-union-square/the-madison-parq-66-madison-avenue/5725",
+      "use": "Madison Avenue photograph and listing: bay rhythm of three wide, two narrow and three wide openings, pale second floor, brown brick, string courses, awnings, 13 floors and roof terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compass.com/building/madison-parq-manhattan-ny/281941227253849861/",
+      "use": "Frontal photograph: eleven brick floors, two above the string course, paired sashes, scattered window air conditioners and the arched residential canopy north of center."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/w9ak-ipjd.json?bin=1016888",
+      "use": "Department of Buildings filings to 2026: existing building in use, 143-foot recorded height, skylight replacement and penthouse roof deck filings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/xubg-57si.json?bin=1016888",
+      "use": "Facade inspection filings: brick masonry and stone exterior, reported safe in 2020."
+    }
+  ]
+}

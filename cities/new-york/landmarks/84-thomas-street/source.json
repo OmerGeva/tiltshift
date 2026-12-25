@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/84-thomas-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1870 cast-iron-fronted loft at 84 Thomas Street. The NYC footprint sets the outline and placement. 2017 lidar sets the roof plane (21.4 m at the street falling to 20.1 m at the rear), the 21.55 m cornice crest, the 23.05 m bulkhead and the positions of the main roof fittings. Storey lines follow sparse balcony returns and are approximate. Window and column sizes, ornament profiles, colors, platform dimensions, stair pitch, planters and occupied rooms are estimates. No permitted view of the rear elevation was found, so its openings and fire escape are illustrative. The bulkhead comes from 2017 lidar and stands in deep shadow in the 2024 overhead photo. Address numerals and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1713.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca West report (1991), pp. 198-200. Identity, 1870 date, Youngs & Outcault, five storeys, four bays, flat-arched heads, engaged columns without capitals, rusticated end piers, metal cornice and loading platform."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2020/05/youngs-outcolts-1870-no-84-thomas-street.html",
+      "use": "Street photograph and history. Red-brown upper front, black storefront and cornice, fire escape arrangement, glass block, platform rail and steps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/tribeca/84-thomas-street/1637",
+      "use": "Street photograph. Bracket rhythm, storefront columns, door bays and window divisions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer/tile/20/394227/308722",
+      "use": "City of New York 2024 orthoimagery, tiles 20/394226-394228/308721-308723, inspected top-down. Exact capture day not stated by the service. Pale membrane roof, broad framed skylight, seven smaller skylights, northwest condensers, vents, enclosure on the east wall and taller neighbors on both sides."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 191822, BIN 1077431",
+      "use": "Party-wall outline, placement, orientation and 65.63 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001440023, 84 Thomas Street",
+      "use": "Address, tax lot and five floors. The lot also holds BIN 1077432 at 86 Thomas Street, which is not modeled.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_980200.copc.laz, 22 m each side of E 583745.13 N 4507832.77 (EPSG:6347)",
+      "use": "2017 NYC lidar. Roof fall, cornice crest, bulkhead, enclosure, skylights, vents and approximate fire balcony heights relative to street grade. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    }
+  ]
+}

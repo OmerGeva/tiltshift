@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "washington-dc/1101-17th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "1101 17th Street NW, a 1960s office building at the northeast corner of 17th and L. The surveyed outline (OBJECTID 2714) also holds the separate building at 1125 17th Street, so only the south lot is modeled and clipped; the generated mass of 1125 stays. Measured: outline edges, median roof height 39.05 m, maximum 48.14 m. The height record covers both buildings together, so assigning the median to this roof and the maximum to its antennas is an interpretation. Estimated: 17 by 12 street bays, 12 equal upper floors over a 4.65 m base, reveal depth, arcade depth, parapet, the 44.3 m penthouse roof and the size and position of roof equipment. Rear openings, colors and lighting are illustrative. Overhead photos were used by eye only, without tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 2714",
+      "use": "Southern part of the shared 2023 roof outline: walls, court notch, alignment and the partial clip of generated building washington-dc/3/-2_3/103.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 2714",
+      "use": "Median 39.05 m sets the main roof and maximum 48.14 m limits the antenna tips. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/FeatureServer/0",
+      "use": "District address points: 1101 17th Street NW is active on lot 0183 0857, the south part of the outline; 1125 17th Street NW is a separate active address on lot 0183 0107.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo, DC Office of the Chief Technology Officer, flown 27 March 2025. Building standing; L-shaped main roof with gravel surface and pale rim, offset penthouse, two-fan cooling well at its southeast, brown louvred intake, antenna clusters, slim pole near the west edge, open court to the northeast and a party wall with 1125.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo, DC Office of the Chief Technology Officer, 2023. Same roof arrangement in softer light; condensers beside the west side of the penthouse.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:March145.StopGazaMassacre.WDC.2August2014_(14860221863).jpg",
+      "use": "Street corner view, 2 August 2014. Warm gray precast grid, deep nearly square windows with splayed frames, dark recessed ground floor with glazed transom and metal fascia.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:March142.StopGazaMassacre.WDC.2August2014_(14653679818).jpg",
+      "use": "View north on 17th Street, 2 August 2014. The grid continues to a flat roofline without a cornice; 1125 is paler and separate.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loopnet.ca/Listing/1101-17th-St-NW-Washington-DC/26890805/",
+      "use": "Search summary of the listing: 13 stories, completed in 1964. The page itself was not opened.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://doee.dc.gov/sites/default/files/dc/sites/ddoe/publication/attachments/2016%20Energy%20and%20Water%20Performance%20Benchmarking%20Results%20as%20of%2009-07-2017.csv",
+      "use": "Address, office use, lot and 1964 construction year; 1125 is listed separately with a 1958 year.",
+      "terms": "reference-only"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/543-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "543 Howard Street, also 38-48 Tehama Street, a 1920s concrete loft with a two-storey timber penthouse added in the early 2000s. Measured from DataSF and USGS data: L-shaped plan about 30.5 m wide on Howard, 23 m on Tehama and 50 m deep, main roof 26.45 m NAVD88 (about 19.5 m above Howard Street and 17.6 m above Tehama), parapets 27.4-27.8 m, stair head 33.0 m, cornice near 19.3 m, hipped skylight, plant enclosures, screens and hedges. Heights are relative to the 8.18 m map ground at the origin. Five Howard bays, window types, canopy and colours follow a 2007 city survey photograph by eye and may since have changed. Estimated: all Tehama glazing and doors, side windows beyond those visible in that photograph, pane divisions, terrace furniture, small equipment, materials and night lighting. No street photograph of the Tehama front was found. Overhead comparison used the USDA NAIP image of 2022-05-18 for layout only. No signs or lettering are modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002078, area_id 2078, SF3736111. Filtered row 2077. Pack san-francisco/3/3_2/63",
+      "use": "Site, plan shape, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to d11, 38 m around -122.3966326, 37.7876039",
+      "use": "Wall lines, roof, parapet, cornice and ledge heights, skylight, enclosures, screens and terrace planting.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, raster m_3712213_se_10_060_20220518, captured 2022-05-18, 0.6 m, public domain. Checked the L-shaped pale roof, brown terrace with hedges on three sides, central dark skylight, plant enclosures, and the open lots beside the Tehama wing. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archives.sfplanning.org/CDG/docs/transit_center/Survey_A_and_B_forms.pdf",
+      "use": "Primary record for 543 Howard Street, PDF page 156. Identity, parcel 3736111, ca. 1925 date, five bays, central entry, tripartite windows, metal cornice, two-storey addition and colours from the 2007 photograph."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.woodworksinnovationnetwork.org/projects/674",
+      "use": "Original three-storey concrete building of 1924, two timber storeys added in 2003, five storeys in total."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ptarc.com/community/543-howard-street",
+      "use": "Current address and five-level office use. Interior photographs show the pyramidal skylight and tripartite windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3736111 at 543 Howard Street. Address check only, no geometry used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll lists a five-storey office at 543 Howard Street, supporting that the building stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://theeastcut.org/open-space/543-howard-sun-terrace",
+      "use": "Public rooftop sun terrace at this address."
+    }
+  ]
+}

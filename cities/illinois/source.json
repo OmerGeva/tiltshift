@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "illinois",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar IL_8County_PlusChampaign_B1_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/IL_8County_PlusChampaign_B1_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "13950132e1a16b92418629caa90dfec3b2a91f5611b5b7ad1f715d80b95f3a8b",
+    "survey.npz": "5fea8c39d25ac9d57104b13fbba611fd3c61d32f0082fabf148130cd3b846c6c"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 17019",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_17019_roads.zip": "a9f787e1f1482856cb9f174f5baf860989a17ec18d4ce369aeeb1d97261e2b14"
+   }
+  }
+ }
+}

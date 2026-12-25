@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/222-east-44th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the through-block residential tower, its two podium wings and 44th Street court. Measured: site, shaft plan, podium extents, podium roofs at about 16.5, 12.1, 7.6 and 7 m, and typical floor spacing. The municipal outline merges shaft and podium, so May 2017 laser returns on the unfinished slabs separate them, to roughly half a metre. Published: 556 ft (169.5 m) overall height. The municipal 485 ft figure was set aside because the unfinished tower already stood about 151 m above grade in the survey. Estimated by eye: glazing divisions, balcony size and spacing, depth and levels of the crown terraces, roof deck level, rooftop equipment, podium fronts, deck furniture, court paving, pool, wall and planting positions, colours and room lighting. The east terrace is assumed to match the photographed west one. Signs are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1089960, DOITT 1288804",
+      "use": "Site, lot-line walls, north and east faces of the shaft, stepped court, and replacement mask. Its 485 ft roof height is not used.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_990212.copc.laz, 50 m each side of WGS84 -73.97280, 40.75128",
+      "use": "Slab edges for the shaft's west and southeast faces, 3.25 m floor spacing, roof levels and extent of the podium wings, street and court grade. Flown during construction. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013177501",
+      "use": "Address, through-block lot and 42 floor count.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Overhead photo, NYC Office of Technology and Innovation, 2024 (day not stated), under NYC.gov terms. Six-sided roof inside a deep parapet; twin-fan cooler at the north, beige lift overrun and service spine, long pale unit on the west, two timber tanks at the south; west deck with pale paving, two lawn ovals, north lawn and planted border; three round skylights on the southeast wing; circular drive in the east court. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_-_2020/MapServer",
+      "use": "Overhead photo, NYC Office of Technology and Innovation, 2020 (day not stated). Confirmed the same roof, deck and skylight arrangement, and the gap to the prewar building on the west. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://handelarchitects.com/project/222-east-44th-street",
+      "use": "Architect, 2019 completion, skewed plan, continuous 43rd Street frontage, open court on 44th Street with a feature wall at one end and reflecting pool at the other."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fieldcondition.com/blog/tag/222+E+44",
+      "use": "2019 photos: window-wall glazing, pale floor lines, corner balconies every few floors, recessed west crown terrace below a two-storey band, aluminium and glass podium fronts, club deck. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/new-images-handel-architects039-soon-to-launch-rental-222-east-44th-street/16604",
+      "use": "556 ft permitted height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/turtle-bay-united-nations/the-summit-222-east-44th-street/review/68997",
+      "use": "30 ft lobby, 32 ft waterfall by the pool, balconies about every three floors, long east and west faces cut back near the top."
+    }
+  ]
+}

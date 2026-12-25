@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/579-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 579 Fifth Avenue on the northeast corner of East 47th Street. The municipal footprint sets the plan and the USGS point cloud sets the stepped tiers at 31.4, 34.7, 41.4, 44.7, 48.0, 51.3 and 54.5 m, the 68.1 m equipment enclosure and the 68.8 m tank top. Lidar elevations are relative to local grade near 19.3 m. The regular 3.3 m tier spacing gives the 16 listed floors above a two-storey base. Estimated: window module, spandrel height, shopfront bays, canopy position, flags, brick colour, court windows, tank and yard equipment details, and which rooms are lit. The far northwest corner of the rear wing was poorly sampled and follows the footprint. Owner facade images may be renderings of the recladding, so they were used only for materials and general rhythm. The 2024 overhead photo was deep in shadow on the west and south, where terraces could be seen but small equipment could not.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, level 20 rows 394075-394076, columns 308810-308812, seen from above. Building standing, stepped west and south terraces in three street sections, narrow west roof, recessed service yard, open enclosure with crossed steel and round tank, pale northeast unit with two fans, clear main roof and adjoining low roofs. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.stawskipartners.com/commercial-buildings/",
+      "use": "Owner page. Northeast corner of Fifth Avenue and 47th Street, KPF renovation of an Emery Roth building, white glass spandrels and two-storey glass shopfront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.stawskipartners.com/wp-content/uploads/2025/12/579-Fifth-Avenue-Exterior.jpg",
+      "use": "Owner exterior image. White bands, dark ribbon windows and frames, shopfront rhythm and two angled flags on Fifth Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.stawskipartners.com/wp-content/uploads/2025/12/579-fifth-ave-1.jpg",
+      "use": "Owner entrance image. Metal canopy, flanking white piers and dark plinth. Lettering omitted."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 627849, BIN 1035408",
+      "use": "Site, L-shaped outline, street alignment, replacement extent, adjoining outlines and 181.13 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012830001",
+      "use": "Address 579 Fifth Avenue, 16 floors, 1954 construction and 1989 alteration.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT nodes to depth 9 within 42 m of -73.97801, 40.75664",
+      "use": "Roof tier heights, terrace depths, equipment enclosure, bulkheads and water tank top. Shifted about 1 m north to match the municipal outline.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1035408, source_id 1212001011.0 and the New record at the northeast roof",
+      "use": "Position and plan size of two rooftop cooling units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-tanks",
+      "record": "BIN 1035408, tank 1",
+      "use": "Presence of one rooftop drinking water tank.",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

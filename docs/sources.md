@@ -242,3 +242,7 @@ To rebuild just the overview, run the following from the project root in the com
 python compiler/globe.py
 PYTHONPATH=compiler python -c 'from world import earth; earth()'
 ```
+
+### US world terrain
+
+The explorer reads [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) directly from AWS Open Data (accessed 24 December 2026). The SDK and tile packages contain no elevation files from that service. The browser requests Terrarium PNGs at up to zoom 15. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. See [provider credits and terms](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) for adjoining tiles, including Canada and Mexico. Keep the source attribution visible when using custom controls.

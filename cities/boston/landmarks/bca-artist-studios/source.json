@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/bca-artist-studios",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the four-storey brick studio building of the Boston Center for the Arts at 549-551 Tremont Street. The U-shaped outline comes from the city's 3D survey. Roof levels, the raised east wing, elevator tower, stair head, chimneys, east parapet and entry canopy height come from 2021 USGS lidar, taken from a sidewalk grade of about 2.75 m. The survey's single 22.4 m extrusion overstates the main roof, which lidar places near 16 m. The upper Tremont Street rhythm of five single, three paired and five single bays was counted by eye in a public photo. Estimates: window sizes and exact spacing, floor heights, the ground-floor shopfronts and doors, all Clarendon Street openings, court and north windows, materials away from the front, rooftop unit details, walkway pads and night lighting. The Cyclorama, the rehearsal building at 17 Clarendon Street, the plaza kiosk and plaza walls stay in the city survey. No lettering or signs are drawn. The sunken court surface remains map terrain.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-6HHH0-4P2CH-6WTC9 in BOS_H_5",
+      "use": "U-shaped building outline, street line, courtyard and placement. Replaces this record. The complex-wide record BOS-1LKBR-4KNLG-FKZL3 repeats the same footprint and is clipped only within it.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 classified returns within the outline of BOS-6HHH0-4P2CH-6WTC9",
+      "use": "Roof levels above local grade, raised east wing, elevator tower, stair penthouse, parapet, chimney and entry canopy heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 18 March and 23 April 2025, published with no restrictions. Observed the U-shaped dark roof around a rear court, raised east wing with a skylight, square tower at the northeast corner, stair head and units at the inner west corner, pale walkway pads, and the light roof of the adjoining Cyclorama. Facts only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Confirmed the same roof layout and saw regular rows of windows on the court side of the east wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.studioenee.com/boston-center-for-the-arts-study",
+      "terms": "reference-only",
+      "use": "Name Artist Studio Building, four storeys with penthouse and basement. Its public street view was used to count upper bays and note the red brick, arched window heads, corbelled cornice, string courses and vertical joint."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/package_show?id=property-assessment",
+      "terms": "reference-only",
+      "use": "City assessing record 0500819000. Address 549 Tremont Street, owner Boston Center for the Arts, brick exterior, built 1899, remodeled 2006."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/GetAsset/ee13a2df-7cec-4338-a1da-bbd530827ac1",
+      "terms": "reference-only",
+      "use": "National Register form for the Cyclorama. Confirms it is a separate building bordered on the west by the Tremont Estates building."
+    }
+  ]
+}

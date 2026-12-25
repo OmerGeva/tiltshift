@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/salesforce-transit-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Salesforce Transit Center, 425 Mission Street, open. The requested point and its generated outline (3/3_2/47) are a construction-era remnant from before this building was finished. The building spans several parcels, so the model replaces that outline and four others inside the same walls. Measured from the 2023 USGS survey: outline 436 m long and about 49 to 54 m wide, 26.1 m wall wave, park level 21.0 m above First Street, pavilion, cafe, skylight and mound positions and levels, garden bridges and most canopy peaks. Tree height is capped at 11 m, and the groves around the two oval skylights are drawn shorter than surveyed so the glass stays visible. Street openings follow DataSF centerlines with an estimated 13.3 m clearance on each side. Estimated: 6.4 m clearance over the streets, wall profile below its rim, panel joints, shopfront bays, columns, planting bed and lawn edges, paving, tree species, colors and night lighting. The wall perforation pattern is left out as protected design and the metal is plain with simple joints. Fountain and light artworks, signs and logos are omitted. The cable-stayed bus ramp is a separate structure and is omitted beyond its opening on Natoma Street. Survey floor levels vary because the streets fall about 3 m from west to east. NOAA orthophoto inspected by eye only. Tall buildings shade the east end and lean over part of it in that photo.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre 1685.55, 1456.05 m, 440 x 60 m selection rotated 45 degrees",
+      "use": "Outline, wall wave spacing, park and pavilion levels, skylights, mounds, bridges, canopy positions and heights, street levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1505 (area_id 1506). Pack san-francisco/3/3_2/47",
+      "use": "Requested site and replacement mask. Construction-era outline.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 8412, 59, 1034, 1103. Packs san-francisco/3/3_2/76, 3_2/50, 3_3/1, 3_3/3",
+      "use": "Four other construction-era outlines inside the finished building, for the replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 105000, 5861002, 2864001, 9507000, 9038000",
+      "use": "First and Fremont Street openings and the Beale, Natoma and Minna Street frontages.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured February 5 to 8, 2025. Viewed for the roof order from west to east: lawn and round stage, cafe with terrace, mound split by a hedged cut with an elevator room, planted oval skylight, second lawn with a red half circle, glass walk roof, striped round plaza with a glass floor, large central skylight in trees, second elevator room, planted oval skylight, mound, two round planters. Also the white rim standing off the garden, the Salesforce Tower bridge, gondola landing and bus ramp."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA record for the overhead photo. Capture dates and statement that the data is free of copyright."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Salesforce_Transit_Center",
+      "use": "Identity, address, extent from Beale Street toward Second Street, four levels above ground, white aluminum skin, opening in 2018 and full reopening in 2019."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tjpa.org/node/45",
+      "use": "Operator page. Roof garden about 70 feet up, two domed skylights and a central oculus, amphitheater at the west end, plaza with a glass floor, perimeter gardens."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcparch.com/work/salesforce-transit-center",
+      "use": "Architect page. Pearlescent white undulating metal wall, transparent street level, park 70 feet above the streets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/13595-salesforce-transit-center-by-pelli-clarke-pelli-architects-opens-in-san-francisco",
+      "use": "White aluminum screen and elliptical central roof opening."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/527-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "527-529 Howard Street, a four-story brick commercial building of 1906. Confirmed standing: 2025 assessor roll, permits through 2023 and the B23 laser survey. Measured: site, bearing and replacement mask from the DataSF footprint. Laser returns give 8.1 m width, 25.4 m depth, 16.4 m roof, 16.95 m parapet and cornice, 15.7 m rear terrace, 19.5 m clerestory roof with a 20.3 m rim, 17.85 m raised curb, roof deck extent and rear balcony levels, all above the Howard Street sidewalk. The rear yard is about 2.6 m higher. The laser width is narrower than the footprint, so a narrow slot remains beside 505 Howard Street. A thin wedge closes the skewed gap to the generated 531 Howard Street. Estimated: window sizes and sills, storefront divisions, cornice profile, ironwork, rear glazing pattern, the use of the raised curb as a skylight, clerestory windows, deck furniture, colors and lit rooms. Shop sign and lettering omitted. Overhead check: USGS NAIP Plus orthoimage, capture date not returned by the service.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0019238, mblr SF3736083. Filtered row 19237 (zero-based). Pack san-francisco/3/3_2/64",
+      "use": "Position, bearing, frontage and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, centre -122.3965311, 37.7878347, 34 m half-width",
+      "use": "Width, depth, roof, parapet, clerestory, terrace, deck and rear balcony heights above the sidewalk.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39675,37.78766,-122.39632,37.78800&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "Overhead photo by USGS The National Map (NAIP Plus), capture date not stated. Checked by eye: gray clerestory roof set back from the street, a separate blue-gray raised square near the front on the 505 Howard side, brown deck strip along the 531 Howard side, pale round umbrella, pale rear terrace, parking yard behind and abutting neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archives.sfplanning.org/CDG/docs/transit_center/Survey_A_and_B_forms.pdf",
+      "use": "PDF page 208, 2007 survey form: 1906, four stories, face brick, three bays, entry left, tripartite storefront, 3-over-2 sash, right-bay fire escape, dentils, end brackets and modillions, twin of 531 Howard."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://platform.reverecre.com/project/88ba9a0e-d138-497c-99b5-bd2127141eb2",
+      "use": "Sale listing photos: tan front brick, maroon trim and cornice, dark bands, window guards, red side brick, timber roof deck. Text: rear balconies, floor-to-ceiling windows, yard parcel at 36 Tehama."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll, parcel 3736596, 2025: address 527-529 Howard, built 1906, 4 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 3736083 was split in 2019 into 3736596 (527 Howard) and 3736597 (36 Tehama yard)."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 527 and 529 Howard: four stories, no demolition, roof clerestory permit of 1995."
+    }
+  ]
+}

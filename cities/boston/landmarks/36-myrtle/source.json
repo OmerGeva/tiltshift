@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "boston/36-myrtle",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the five-storey, ten-unit brick apartment house at 36 Myrtle Street, Beacon Hill. Measured from permitted surveys: placement, 9.0 by 19.8 m footprint, bow outline, light shaft, and lidar elevations above the front step of 16.1 m for the roof, 16.3 m for the front cornice and 18.4 m for the stair head house. The skylight, condenser, vents and small stack are placed from lidar returns with estimated shapes. Estimated by eye: storey heights, sash sizes, oriel divisions, entrance arch and trim depths. No permitted photo of the west, rear or shaft walls was found, so their window spacing, and the head house finish, are illustrative. Listing photos show that rooms have windows on those sides. The party wall is raised to 17.7 m to close the neighboring survey volume, which stands higher than the lidar roof. The street lamp is moved about 0.3 m towards the curb. Lit rooms are illustrative. The house number and stained-glass pattern are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-0W8RP-VCT84-HMBBQ (36 MYRTLE ST)",
+      "use": "Bow-front footprint, light-shaft opening and placement. Replaces this record.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-JCXY0-363VT-8POKL (32 MYRTLE ST), only the portion within 36 Myrtle Street",
+      "use": "Second copy of this building's volume, stair head house outline and the shared side with 34 Myrtle Street. Clip only the duplicate portion and keep the adjoining houses.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 36 Myrtle Street, classes 1-6 to octree depth 13, 12 by 24 m around the roof",
+      "use": "Street, roof, front cornice and head house elevations. Locate the shaft, skylight and small roof units.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-lamps",
+      "record": "Streetlight at 97.25 m east, 477.56 m north in the Boston pack frame, in front of 36 Myrtle Street",
+      "use": "Existing street lamp. Redrawn about 0.3 m closer to the curb to clear the projecting bays.",
+      "url": "https://data.boston.gov/dataset/52b0fdad-4037-460c-9c92-290f5774ab2b",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.boston.gov/api/3/action/package_show?id=52b0fdad-4037-460c-9c92-290f5774ab2b"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Checked by eye: two canted bays on the street, gray membrane roof, one narrow light shaft, a pale skylight north of it, a gray head house at the rear, a small unit near the southeast corner, and separate roofs to the east. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2025. Confirmed that the roof layout is unchanged and that a paved passage and playground adjoin the west side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hellocondo.com/boston-ma/36-myrtle-boston-ma-02114",
+      "terms": "reference-only",
+      "use": "Street photographs. Checked the brick ground floor, central round arch with terracotta capitals, paired windows, two four-storey brown wood oriels, paneled spandrels, pilasters and continuous cornice. Its unit and storey counts were not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bmnboston.com/property/73227792",
+      "terms": "reference-only",
+      "use": "Listing photographs of the entrance and unit interiors. Checked the black paneled door, sidelights, transom, granite step and rear window pairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bmnboston.com/property/36-myrtle-boston-ma-02114-2-bed-1-bath-for-rent-73525895/",
+      "terms": "reference-only",
+      "use": "Listing for another unit. Confirmed that rooms on the west side have windows over the playground."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "City assessing record for parcel 0501879000. Confirmed 36 Myrtle Street, row end, five floors, ten units, brick exterior and flat rubber roof. Unit records give 1900 as the construction year."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Confirmed the current address, 36 Myrtle Street, 02114, and its separate neighbors at 34 and 32 Myrtle Street."
+    }
+  ]
+}

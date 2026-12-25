@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/8-10-fairfield",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "8–10 Fairfield Street, a mirrored pair of 1879–80 houses with one shared entrance arch, treated as one physical building. The city record named 10 Fairfield Street has a representative point in the court behind that house, but its flat outline covers No. 8 and part of another lot. The more detailed Boston 3D row model supplies the shape instead. Measured: plan, eaves, deck, main ridges, dormer positions and ridges, penthouse, alley chimney. Estimated by eye: floor levels, window and door sizes, porch depth, curved gable profile and its 0.3 m rise above the surveyed ridge, balconies, ornament, chimney breast, small rooftop units, rear chimney, all rear openings, colors and lighting. The south ridge is moved about 0.6 m to sit behind its gable. The neighboring houses at 12 Fairfield, 277 Marlborough and the rest of the row stay in the base map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-R5GWS-1UV0M-PQNH4",
+      "use": "Address and parcel link for 10 Fairfield Street, and replacement of generated building boston/3/-3_-1/84. Its flat 16.5 m outline spans No. 8 and another lot, so it does not set the shape.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-V3JBQ-S18NK-SZ4VH, roof faces 22-41, 51-64, 92 and 95",
+      "use": "Plan of the pair, 13.7 m eaves, 17.7 m deck, 18.6 m ridges, dormers, 20.0 m chimney, 20.4 m penthouse, and the limits of the clipping mask. Generated building boston/3/-3_-1/75 remains outside the pair.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/10-fairfield/",
+      "terms": "reference-only",
+      "use": "Address, lot position, architects, 1879–80 date, pairing with No. 8 and apartment use. 2013 photographs checked for storeys, window rhythm, shared arch, curved gables, balconies, dormers and colors. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/8-fairfield/",
+      "terms": "reference-only",
+      "use": "Second half of the pair, on the alley side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessing record PID 0503347000: 10 Fairfield ST, four floors, brick, apartments."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels_current/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Which lots are 0503347000 (No. 10) and 0503348000 (No. 8). Lot coordinates are not used in the model."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, captured between 2025-03-18 and 2025-04-23. Checked one roof shared by the pair, two alley dormers, alley chimney, pale gabled penthouse, dark deck, white units east of it, and the narrow court behind. Visual check only, not traced or measured."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/littlefield-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One municipal outline covers two garages. Only the northern one, Littlefield Garage at 508 Brazos Street, is modelled and cut out. The 112 East Fifth Street garage stays as survey geometry. Measured from the 2017 laser survey: overall width and depth, party wall, sloping top decks, step walls, top floor, stair heads, main rooftop units and the projecting frame. The laser sheet predates 2018, and 2024 aerial imagery shows the same roof layout. Estimated: bay widths, arch sizes, brick band, guards and mesh spacing, interior lighting, alley face, the whole Sixth Street elevation and its shopfronts, and the windows of the set-back top floor. No usable permitted street photograph of Sixth Street was found. The hanging sign is blank. A plain party wall closes the clipped side of the neighbouring survey block at its municipal maximum height of 29 m, although lasers put most of that roof near 26 m. Overhead search: the state StratMap and USGS National Map image services did not respond, so public USDA NAIP frames were viewed through Planetary Computer.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 503010 (3/0_0/0)",
+      "use": "North part of a shared outline: site, frontage lines, width and orientation. The southern part is a separate garage and is kept.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 65491 · 508 BRAZOS ST; 8663 · 119 E 6TH ST; 375133 · 121 E 6TH ST; 389216 · 112 E 5TH ST",
+      "use": "Identity of the northern garage and its frontages, and the separate address of the southern garage.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7419682, 30.2674482",
+      "use": "Party wall position, ramp and step-wall heights, gravel roof, stair heads, plant, projecting brick frame and ledges at 5.6 and 20.9 m, and 3 m deck spacing.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/tx_m_3009743_sw_14_060_20240821",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP, captured 2024-08-21. Tan ramped decks in two offset pairs, dark gravel roof with rows of units along Brazos, stair heads at the northwest and southeast of that roof, pale patch by Sixth, repeated Brazos bays and a visible joint with the southern garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/tx_m_3009743_sw_14_060_20220608",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP, captured 2022-06-08. Same roof layout from another angle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://spothero.com/facility/13489/508-brazos-st-2-parking",
+      "terms": "reference-only",
+      "use": "Street photo: buff brick piers, low arches, pale mesh over the decks, narrow south entrance bay and hanging sign. Address and name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.littlefieldgarage.net/",
+      "terms": "reference-only",
+      "use": "Current name, address and operation as a multi-level garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fox7austin.com/news/fox-7-investigation-reveals-oversights-at-downtown-garage",
+      "terms": "reference-only",
+      "use": "Built in 1979, cable barriers and more than seven parking floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4800216",
+      "terms": "reference-only",
+      "use": "The 112 East Fifth Street garage is a separate eight-storey project of 2013 and 2014."
+    }
+  ]
+}

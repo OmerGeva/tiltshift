@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/insurance-exchange-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Insurance Exchange Building, 433 California Street. Outline from the DataSF footprint. USGS laser returns give the 46.7 m main roof, 49.2 m parapet and cornice top, 52 m raised roof, rear light court and low annex, all above the California Street sidewalk. Eleven storeys and nine California Street bays were counted from references. Storey heights below the roof, column sizes, the eleven Leidesdorff Street bays, rear and court windows, awning, colors, ornament and lighting are estimates. The overhead photo is about 0.6 m resolution, so small roof equipment is simplified. No lettering or logos are modeled.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/architects/polk/insurance_exchange_building.asp",
+      "use": "Identity, address, Willis Polk and 1913. Photo viewed for floor and bay counts, giant order, attic, cornice returns, fire escape, awning and materials. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13625762,4550120,-13625632,4550250&bboxSR=3857&imageSR=3857&size=1200,1200&format=jpg&f=image",
+      "use": "Top-down photo from USDA NAIP served by USGS, public domain. Image m_3712213_se_10_060_20220518, captured 2022-05-18. Checked L-shaped tan roof, rear light court, raised roof with three small boxes, pale L-shaped enclosure on the west, cornices at the front and rear, 425 California against the east wall and the open lane on the west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0260016. Checked 433 California Street, built 1913, 11 storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0260 lot 016. Checked 11 existing storeys, office use and interior work filed in 2022 and 2023, with no demolition among permits filed since 2021."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002075, parcel SF0260016. Filtered row 2074. Pack san-francisco/3/2_3/17",
+      "use": "Location, orientation, wall outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 60 m around -122.4016894, 37.7927174",
+      "use": "Ground, roof, parapet, cornice, raised roof, light court and fire escape positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

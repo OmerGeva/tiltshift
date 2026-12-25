@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "boston/bolton-street-76-78",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of one semi-detached pair of wood-frame houses, 76 and 78 Bolton Street in South Boston. Measured: plan, orientation and 9.38 m top from the Boston 3D model; flat roof, 6.1 m eave, front mansard, four dormers, 3.5 m porch roof, shallow bays and 3.4 m rear deck level from USGS 2021 lidar. Estimated: every window and door, trim, colours, porch posts and rails, ground-floor bay shape, vent pipes, occupied rooms and the small deck in the east rear notch, which has few lidar returns. No usable street-level facade photo was found, so the facade rhythm follows the four measured dormers and the assessor's three floors. The front wall stands 0.6 m outside the surveyed roof outline, at the foot of the mansard. The yard pergola and the surveyed shed behind are separate and left alone.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-7N1TK-XRK1R-5DZN8 in BOS_I_5",
+      "use": "Building plan, site, orientation and 9.38 m top. The replacement mask follows this outline.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, returns within 22 m of -71.0518697, 42.3414327, octree depth 11",
+      "use": "Roof and eave heights, front mansard slope, dormer spacing, porch, bay and rear deck positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, captured between 18 March and 23 April 2025. Viewed at 42.34143, -71.05187. Checked the flat dark roof with pale edges, four front dormers on a grey slope, two small vents, notched rear corners, pale-railed rear decks and the shared front porch. Not traced or used for dimensions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, spring 2023. Confirmed the same roof, dormers, rear decks and separation from neighbouring buildings. Not traced or used for dimensions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 assessing records 0601300010 and 0601298010. Current addresses 76 and 78 Bolton St, semi-detached single-family dwellings, three floors, frame or clapboard exterior, built 2005."
+    }
+  ]
+}

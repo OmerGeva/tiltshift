@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/south-station",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the whole connected station at 700 Atlantic Avenue: 1899 headhouse, 2025 tower, podium with roof garden, and 1995 bus terminal. Measured: outlines, roof tiers and heights of the headhouse and terminal, from a 2011 photogrammetric survey; tower tier outlines and heights, from the city's model of the approved design. The two records use different ground levels. Both are shifted to a street level estimated at 4.5 m, which puts the tower top at 206 m, in line with the published 677 ft. The podium's east edge is squared to the track grid, within half a metre of the record. Estimated: podium roof at 31 m, garden and pavilion layout, vent housing height, stone stair hall, arch sizes, facade divisions, colors, planting, parked cars and night lighting. The 2016 podium record and later tower phases differ from what was built and were checked by eye against 2025 aerial imagery. Lettering is left out. The eagle is a simple silhouette of the 1899 carving. The close model is over 17,000 compressed bytes because it covers four connected structures over a 340 m site, each with its own facade.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-DIPUS-MOOL6-PJ4EY (sheet BOS_I_4, South Station, 2011 survey)",
+      "use": "Site, outline and heights of the headhouse, waiting hall and bus terminal, and the replaced building parts.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-Z98PY-Y7NXK-PIILD (sheet BOS_I_4, South Station Air Rights, project 2218)",
+      "use": "Tower outlines and tier heights, and the podium outline. Unbuilt later phases in the same record are left out.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS 2025 aerial imagery, flown 18 March to 23 April 2025, viewed at zoom 18 to 20. Checked the tapered tower roof and its open crown, stepped terraces, oval roof garden under construction, L-shaped pavilion, pale membrane roof on the Atlantic Avenue side, pale roof on the headhouse's Atlantic Avenue wing, stone stair hall, vent housing with round openings on the Dorchester Avenue side, terminal rotunda and the gaps to 245 Summer Street and the postal annex."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS spring 2023 imagery. Checked the podium deck before the garden covered it and the unchanged headhouse and terminal roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/South_Station_Tower",
+      "terms": "reference-only",
+      "use": "677 ft height, 51 floors, September 2025 completion and the arched base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SouthStation.agr.JPG",
+      "terms": "reference-only",
+      "use": "Headhouse bays: three arched entrances, paired and single columns, piers, three window floors, clock gable and eagle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Station_and_South_Station_Tower.jpg",
+      "terms": "reference-only",
+      "use": "Relation of the finished tower tiers to the headhouse from Dewey Square."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.azuremagazine.com/article/pelli-clarke-partners-build-tall-and-mighty-above-boston-south-station/",
+      "terms": "reference-only",
+      "use": "Vaulted arches with precast panels, a formal garden of about an acre on the podium, and the faceted tower that narrows as it rises."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/17575-pelli-clarke-and-partners-completes-a-monumentally-scaled-concourse-at-bostons-south-station",
+      "terms": "reference-only",
+      "use": "Parabolic precast arches and a concourse nearly 60 ft tall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Station_bus_terminal_entrance_on_Atlantic_Ave_Jan_2025.jpg",
+      "terms": "reference-only",
+      "use": "Bus terminal entrance: metal frame, two round columns, recessed glass wall and glazed stair towers."
+    }
+  ]
+}

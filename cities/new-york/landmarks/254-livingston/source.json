@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/254-livingston",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Four joined low commercial volumes on Brooklyn block 165, lot 29, also numbered 258 and 268 Livingston Street, 34 to 42 Bond Street and 245 to 255 Schermerhorn Street. Measured: the outline and bearing come from the city footprint. Roof planes (13.15, 5.65, 7.25 and 7.85 m), parapets, stair head (15.65 m top), the falling hall roof, the projecting fascia and the larger rooftop units come from USGS returns, rounded to about 0.1 m and gridded at 1 m. Internal party lines are accurate to about 0.5 m. The city record of 12.94 m agrees with the three-storey roof. The survey predates recent rooftop unit replacements. Estimated: no permitted, usable street-level photograph was found (Wikimedia Commons and KartaView returned nothing, listing and news pages refused access), so shop bays, window count, wall materials and colours, sign bands, shutters, awning depth, small vents and lighting are an original design. The 2024 city overhead photo was compared by eye for roof layout only. Business names and sign lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 249586, BIN 3329446",
+      "use": "Lot-line outline, bearing, placement, replacement mask and 12.94 m survey roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001650029",
+      "use": "Address 254 Livingston Street, retail class and lot frontage and depth.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 65 m of -73.98403, 40.68861",
+      "use": "Heights of the four roofs, parapets, stair head, sloped hall roof, projecting fascia and rooftop units above the median ground return.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead view inspected. Four roof levels, dark hall roof, plum-toned fascia along Bond and Schermerhorn Streets, pale coping on the one-storey shop, units on open steel frames, small round vents, a red shelter near the west end of Schermerhorn Street, and the shared wall with 240 Livingston Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filings for BIN 3329446. The building was still standing with rooftop unit work filed in May 2026, and 268 Livingston Street is listed as two storeys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "Older DOB filings for BIN 3329446. Alternate addresses, a third floor at 254 Livingston Street, masonry facade repairs, roll-down gates, storefronts and rooftop units on steel dunnage."
+    }
+  ]
+}

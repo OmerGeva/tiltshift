@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "austin/500-west-2nd",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 29-level office tower at 2nd and San Antonio streets. Measured from municipal and USGS survey data: outline, axes, roof tiers near 104.5, 109.5, 115, 118 and 121.5 m, the 77.6 and 70 m shoulders, the southeast opening from about 44.6 to 53.1 m, and floor lines about 4.28 m apart. Heights use the median nearby survey ground. Estimated: the northwest opening floor (taken level with the southeast one), wall planes hidden from the air, mullion and fin spacing, street columns, awnings, parking doors, planting, small plant, colors and lit rooms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 715486 (3/-2_-1/23)",
+      "use": "Site, outline, street axes and 125.1 m maximum height, converted from US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 410948 · 500 W 2ND ST",
+      "use": "Address point inside the outline, confirming identity.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7492073, 30.2660342",
+      "use": "Roof tiers, terrace and opening elevations, floor spacing on the shaded facade, trellis extents and local ground level.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gensler.com/projects/500-west-2nd-street",
+      "terms": "reference-only",
+      "use": "Identity, 29 stories, seven terraces, and by-eye reading of glass volumes, south shades, north fins, corner openings and roof trellises."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.beckgroup.com/projects/500-west-second-street/",
+      "terms": "reference-only",
+      "use": "29 levels, twelve parking levels above grade, offices on levels 14 to 29, curtain wall and street retail."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7505,30.2652,-97.7479,30.26745&bboxSR=4326&imageSR=3857&size=1200,1200&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USDA NAIP served by USGS The National Map. Exact capture date not established; the completed Sail Tower and Austin Proper are visible. Checked by eye: pale long roof with a panelled south canopy, raised central plant, separate north strip, open northwest and northeast corner frames, the low building to the north and the plaza to the south."
+    }
+  ]
+}

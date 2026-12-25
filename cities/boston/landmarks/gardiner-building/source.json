@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/gardiner-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Gardiner Building, home of the Chart House restaurant at 60 Long Wharf (59 LONG WH in the city survey). Original model of three brick warehouse stores under one slate gable. The city survey gives the outline, rotation and west entry wing. USGS returns from 2021 give the 12.6 m ridge, 8.4 m eaves, roof slopes, three chimneys (tops at 12.86 m) and the entry roof. The 2011 photogrammetric roof in the city survey is about 1.5 m higher at 14.1 m, so the newer direct returns were used. Window and door sizes, bay spacing, floor levels, colors, parasols, porch details, lit rooms, canopy width and depth, south vent width, snow guard and tie plates are estimates informed by the references. Openings on the east gable were not visible in any reference and are illustrative. The name board and all lettering are omitted. The state's 2025 and 2023 overhead photos were inspected. They show the slate gable, a louvered vent on the southwest slope, a second near the ridge on the northwest slope, chimneys south of the ridge, the small west porch and a dark canopy near the southeast corner, with an open passage to the Custom House Block.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-LZAP8-COYAH-T0UB5 (59 LONG WH, parcel 0303015000, tile BOS_I_4)",
+      "use": "Site, 24.9 by 11.2 m outline, rotation, west entry wing and ground elevation. Its older roof height was not used.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 27 m of -71.0495, 42.36016",
+      "use": "Ridge, eave and entry roof heights, roof slopes and edges, chimney positions and tops, canopy height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2025 (March 18 to April 23). Checked roof form, two louvered vents, chimney arrangement, west porch, southeast canopy and gap to the Custom House Block. Visual check only. Final dimensions come from the survey, lidar and landmark form or are estimates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, 2023. Confirmed the same roof features and rows of dark parasols on the south terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000768_text",
+      "terms": "reference-only",
+      "use": "National Historic Landmark form, 1989. Three stores of three bays, common-bond brick, slate gable, granite lintels and sills, six-over-six sash, shutters, loading doors, chimneys, vents and tie rods."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000768_photos",
+      "terms": "reference-only",
+      "use": "Photos from 1985 of the south, west and north sides. Checked opening arrangement, chimney form, porch and snow guard by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://aknextphase.com/tag/gardiner-building/",
+      "terms": "reference-only",
+      "use": "Recent photo of the south front. Checked brick, pale green shutters, dark parasols, east canopy and current name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.opentable.com/r/chart-house-restaurant-boston",
+      "terms": "reference-only",
+      "use": "Current occupant and street address, 60 Long Wharf."
+    }
+  ]
+}

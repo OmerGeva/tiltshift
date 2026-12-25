@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/1-east-42nd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 1 East 42nd Street, built 1927 as the Corn Exchange Bank Building and home of the Taipei Economic and Cultural Office since 2005. Measured: NYC footprint and USGS lidar roof levels above the 66 ft survey ground, regularized to a 62.6 m deck, 64.2 m front parapet, 43.8 m rear step and 73.3 m plant room. The 241 ft (73.5 m) footprint height is the rooftop housing, not the main roof. A 177 ft height in a secondary description disagrees with lidar and was not used. Estimated: storey heights, bay spacing, arch sizes, ornament relief, light court and rear tail at 10.7 m, rear windows, roof equipment shapes, colors and lit rooms. Carving simplified to plain blocks. No lettering, plaques or emblems.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 408411, BIN 1035346",
+      "use": "Outline, siting, orientation, replacement mask and 241 ft roof field checked against the penthouse top",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012770006",
+      "use": "Address, 1927 construction, 15 floors and lot dimensions",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, all nodes within 45 m of -73.9800462, 40.7534944",
+      "use": "Roof deck, parapet, rear step and penthouse outlines and elevations above 66 ft ground",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI orthophoto, level 20, capture day not published. Site standing, in deep shadow. Shows narrower rear roof, twin-fan cooling tower running east-west, a bright strip on the east side and taller 505 Fifth against the west wall. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fifth_Ave_and_42nd_St.jpg",
+      "use": "2013 street photo. Buff stone, four front bays, three-bay west return, sash windows, lower cornice, top order and tan rooftop housing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Taiwan_Tourism_Administration_New_York_Office_1.jpg",
+      "use": "Entrance photo. Tall central arch, two small arches, coursed masonry, round windows, granite pier bases and metal-framed glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://wikimapia.org/25712433/Taipei-Economic-Cultural-Office",
+      "use": "Building facts only: architect Cross & Cross, 1927, floor-by-floor facade order, balcony, cornices and exposed side bays. No geometry or coordinates taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Taipei_Economic_and_Cultural_Office,_New_York",
+      "use": "Current identity and occupancy, 1926-27 construction as a bank and 2004 purchase."
+    }
+  ]
+}

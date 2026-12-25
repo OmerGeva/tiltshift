@@ -3,14 +3,14 @@
   "id": "austin/austin-history-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The central pavilion, end bays and roof levels follow the site survey. The recessed loggia has open arch geometry. Window muntins, cornice profiles, stairs and planting are approximate. Interior art and lettering are omitted.",
+  "checked": "2026-12-24",
+  "description": "Measured from the 2017 laser survey, in the model's axes: the wing decks and parapets, the higher central roof and stepped front parapet, the infilled southwest and southeast courtyards, four small rooftop enclosures, the terrace, the flight positions and the cornice level. The survey was moved about 1 m to agree with the city footprint and address the difference between the two sources. Counted from photographs and the National Register text: three-bay loggia, three arched windows in each recessed wing, single balcony windows on the end pavilions, five west windows, a central east door between pairs of windows, and a six-bay, four-storey bookstack at the rear. Estimated: window sizes and spacing, column and moulding profiles, basement openings, rear courtyard window positions, occupied rooms, planting, and the grass banks. The smoothed map terrain is about .75 m low at the terrace and nearly level toward Ninth Street, so the lowest flight is shortened. Lettering, the civic crest and loggia murals are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 502652 (3/-1_1/22)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site, footprint, axes, and the projecting end pavilions and rear steps in the outline.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.74588352, 30.27172217",
-      "use": "Low wings at about 8 m and a raised central roof around 10 m with obstructions up to 12 m.",
+      "use": "Vendor file checked against the registered hash. Roof decks 8.1 m (wings), 9.1 m (southwest infill) and 9.5 m (centre) above the north terrace; parapets 9.5, 10.0 and 10.6 m; rooftop enclosures; terrace, stair and bank profiles.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -55,7 +55,7 @@
       "kind": "data",
       "dataset": "usgs-dem",
       "record": "n31w098, local grade sampled at the north stair and side walls",
-      "use": "Account for the cross slope behind the stairs.",
+      "use": "Smoothed map grade, compared with the laser ground to set the floor height, lawn edges and stair feet.",
       "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -68,9 +68,27 @@
     },
     {
       "kind": "reference",
-      "url": "https://atlas.thc.texas.gov/NR/pdfs/93000389/93000389.pdf#page=3",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/93000389/93000389.pdf",
       "terms": "reference-only",
-      "use": "The north-facing three-bay loggia, roundels, paired wings with three arched windows each, cream limestone and three flights of steps."
+      "use": "Section 7 text and photographs 1-7: bay rhythm, window types, loggia, ironwork balconies, east entrance and stair, west windows, courtyard infill, rear bookstack bays and stepped parapet. Facts and proportions by eye only. The plans were not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS National Map / USDA NAIP, viewed 2026-12-24 centred on -97.74588, 30.27172. Captured 2022-06-08 (m_3009743_sw_14_060_20220608). Confirmed: continuous wing roofs without end-bay divisions, parapets around the central roof, outlined courtyard infills at the rear, small equipment only, front lawn, grass strip by Ninth Street and trees beside the stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Austin_history_center_2006.jpg",
+      "terms": "reference-only",
+      "use": "Slim loggia columns, roundels, lantern, three doors, pink granite upper steps, sloping stair walls and blank-panel location on the raised parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AustinHistoryCenter.JPG",
+      "terms": "reference-only",
+      "use": "North side from Ninth Street: dark metal casements, cornice below a plain parapet, basement openings, lawn and planted bank."
     }
   ]
 }

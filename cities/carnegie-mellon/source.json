@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "city": "carnegie-mellon",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar PA_WesternPA_1_2019 and PA_WesternPA_2_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_1_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons. Adjacent USGS surveys joined at point level before estimating the surface.",
+   "sha256": {
+    "PA_WesternPA_1_2019/ept.json": "50f4524cbc6ff69263a43209f1bff1698a07dcca64e0475714c026bb1536e28a",
+    "PA_WesternPA_2_2019/ept.json": "07ea5068c79a822cc2e73e8244647fe04bc9e97e672b8f37e44016bc413a954a",
+    "survey.npz": "7eb05698afc8dcc7995d1d56ca9253d6aa5b227e5bfe5a2b5d7d206d9ed0f655"
+   },
+   "tiles": [
+    "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_1_2019/ept.json",
+    "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_2_2019/ept.json"
+   ]
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 42003",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_42003_roads.zip": "2e7e98fbda42afc2380de622f9915418cbbaaa8c0e6a5942f9d39dc9cd1e52e5"
+   }
+  }
+ }
+}

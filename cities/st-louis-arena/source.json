@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "st-louis-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_MO_StLouis_2017_LAS_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "965cf109f374bbfd8b489f3be12677e3b075c2211f5c57074c6bbf1951c5faf0",
+    "survey.npz": "f6bcacbeac0411566ced913c82d8b7240dab8ace7bc1e5d55c51a88bd16f5086"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 29510",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_29510_roads.zip": "b9bb8158b554f2f16026f1c7122be9675f5ca5c389ece05bad036b36d10ca66c"
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "austin/211-seventh",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Twelve-storey office tower of the early 1970s, first called Southwest Tower, with its annex and parking garage. The plan axis comes from the city outline. Edges, roof tiers and split parking decks were measured from 2017 lidar, which places the tower about 1.7 m south of the 2023 outline. Storey spacing, pier and window widths, corbel depth, garage bands, colours, night rooms and all rear elevations are estimates. The blank rear bays mark the service core. The city outline also contains the separate two-storey building at 605 Brazos, kept here as a plain mass with invented windows so the replacement leaves no gap. Tenant signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 697223 (3/0_0/7)",
+      "use": "Site selection, building axis, overall outline and comparison with the recorded maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 452457 · 211 E 7TH ST; OBJECTID 302257 · 605 BRAZOS ST",
+      "use": "Address match for the tower and for the separate low building inside the same city outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7406936, 30.2682093",
+      "use": "Edges and heights of the tower, parapet, plant enclosure, cooling tower, annex, split-level garage decks, stair rooms and 605 Brazos.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098 · terrain at -97.7406936, 30.2682093",
+      "use": "Local zero and the falling grade along the streets, read from the shipped terrain.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Texas Geographic Information Office, StratMap 2021 CapArea orthoimagery flown January 2021, published as CC0. Viewed only: pale tower roof, stepped plant enclosure south of a two-fan cooling tower, five small units near the south-west edge, lower annex, open parking deck with an east stair room and central divider, and brown pitched roof at 605 Brazos."
+    },
+    {
+      "kind": "reference",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1773227392/MyListing/public/prod/211-seventh.pdf",
+      "terms": "reference-only",
+      "use": "Current name, address and 12 storeys. Buff brick, four parking levels with sloping bands on San Jacinto, planted courtyard and rear service core."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SouthwestTower-Jan2009.JPG",
+      "terms": "reference-only",
+      "use": "Six window bays on 7th, narrow-wide-narrow bays on the end, flared piers below a projecting top storey and deep blank parapet band."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Southwest-tower-austin-2.jpg",
+      "terms": "reference-only",
+      "use": "Dark-framed panes, sloped soffits over the ground floor, entrance and brick piers on 7th."
+    },
+    {
+      "kind": "reference",
+      "url": "https://therealdeal.com/texas/austin/2026/01/12/downtown-austin-office-building-hits-market/",
+      "terms": "reference-only",
+      "use": "Building standing and offered for sale in January 2026."
+    }
+  ]
+}

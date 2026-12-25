@@ -3,8 +3,8 @@
   "id": "washington-dc/st-johns-church",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "St. John’s Church and its tiered bell tower. Generalized survey plan. Survey elevations inform the massing. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "St. John’s Church, its bell tower, gilded lantern and the adjoining parish house (Ashburton House). Survey plan: nave, side wings, transept, chancel, canted H Street bay, vestry, link, parish house and rear stair follow the District footprint, slightly simplified. Survey heights: the church ridge is set near the 10.37 m median and the ball on the tower near the 23.87 m maximum. The weather vane above it reaches an estimated 24.55 m at both detail levels. The survey gives one set of statistics for the whole complex, so every other height is an estimate, including the parish-house cornice (13.5 m), curb (17.3 m) and chimneys (19.2 m), eaves, tower stages, lantern and crossing. Those parish-house heights were chosen to be consistent with the 12.22 m mean. Tower position, window sizes, column diameter, dormers, chimneys, vents, steps, shrubs and flags are placed by eye. The portico has six columns. The rear and north faces are partly inferred from the street faces. District orthophotos from 2023 and 2025 were inspected for the roof layout only. Nothing was traced or measured from them. Sign lettering and stained-glass artwork are omitted. Original interpretation with approximate colors and lighting.",
   "sources": [
     {
       "kind": "data",
@@ -20,7 +20,7 @@
       "kind": "data",
       "dataset": "dc-footprints",
       "record": "OBJECTID 3445",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/-2_2/69.",
+      "use": "Plan outline of every wing, alignment and replacement of generated building washington-dc/3/-2_2/69.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -30,7 +30,7 @@
       "kind": "data",
       "dataset": "dc-heights",
       "record": "OID_ORIG 3445",
-      "use": "Roof scale check. Median 10.37 m, maximum 23.87 m. Numeric attributes only.",
+      "use": "Height scale. Median 10.37 m, maximum 23.87 m, mean 12.22 m for the whole complex. Numeric attributes only.",
       "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -38,14 +38,56 @@
     },
     {
       "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo. DC Office of the Chief Technology Officer, flown March 27, 2025. Checked the four gabled arms around a hipped crossing, small gold lantern dome, square tower base, low flat side wings, slate canted bay, flat vestry and link, mansard with five white chimneys, red vents and rooftop units.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Second overhead photo, 2023 series, DC Office of the Chief Technology Officer. Confirmed the same roof layout and the gap to the office building on the north.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/St._John's_Episcopal_Church,_Lafayette_Square",
-      "use": "Greek Revival church, stained glass and the adjoining parish house.",
+      "use": "Stuccoed brick church on a cross plan with a later portico and tower.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ashburton_House",
+      "use": "Parish house. Three and a half storeys, five bays with projecting outer pairs, wider central windows, bracketed eave and dormered mansard. Cream walls in the photo.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/73002071_text",
+      "use": "Parish house nomination. Mansard and iron cornice of the 1850s, 1950s link to the church and iron escape stair on the east side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s_Episcopal_Church_Lafayette_Square.jpg",
+      "use": "West and north faces. Six columns, pediment, two canted louvred tower stages, small pediments, gold dome, ball and vane, lantern windows and cross.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s_Episcopal_Church_(Washington,_D.C.)_-_H_Street_side.jpg",
+      "use": "H Street face. Transept pediment and fanlight, recessed door, canted bay, tall chancel window and link entrance.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s_Episcopal_Church,_Lafayette_Square_side.jpg",
+      "use": "Side wing, upper nave windows, tower proportions and relation to the parish house.",
       "terms": "reference-only"
     },
     {
       "kind": "reference",
       "url": "https://stjohns-dc.org/assets/pdfs/6qyumtq0mg8m/4zeaO4W4JYv9MZhvNRRjir/58b163225d46d6d4d655b00aa39d404e/4-6-25_at_9_and_11_am_FINAL.pdf#page=1",
-      "use": "Portico, bell tower and smaller dome.",
+      "use": "Portico, bell tower and smaller dome. Carried over from the earlier record.",
       "terms": "reference-only"
     }
   ]

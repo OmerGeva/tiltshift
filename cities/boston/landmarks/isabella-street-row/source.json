@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/isabella-street-row",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One continuous row of eleven attached brick rowhouses, 10-34 Isabella Street, Bay Village (even side). The city stores the whole row as one Model_ID named 22 ISABELLA ST, the middle house, so one object replaces that record. Measured: outlines, house divisions, projecting bays and rooftop structures from the city model; roof, party wall and chimney heights from 2021 lidar. Heights are above the Isabella Street sidewalk. The city model uses a base 2.15 m lower, near the rear yards, so its 21.9 m peak becomes about 19.7 m here. The city model's tall party walls at number 22 were reduced to the 0.5 m seen in lidar. Estimated: window sizes and floor spacing, all of the 22, 24, 26, 30 and 34 street elevations beyond bay positions, copper tints away from 10-14, rear windows and balcony levels, doors at 16-34, small roof units and occupied rooms. House numbers, lettering and pressed copper ornament are omitted or replaced by plain original patterns.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2025 (18 March to 23 April). Checked one continuous row with a gap at each end, white roof at 12, pale roof at 34, dark roofs elsewhere, a bulkhead on nearly every house, timber deck at 20, no front bays at 22 and 24. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Compared roof changes. The large deck at 26 is absent in 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Provider, acquisition dates and public availability of the 2025 imagery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcels 0501112000 to 0501122000. Street numbers, brick exterior, flat roofs, four storeys at 10-30 and five at 34."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.luxuryboston.com/Boston-ma/Bay-Village/12-Isabella-St/73525640",
+      "terms": "reference-only",
+      "use": "Listing photos of the street front at 10-14: green and ochre copper oriels above the ground floor, a door beside each oriel, brick corbels and chain ornament, dark lintels, iron balconies. Viewed for facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hellocondo.com/boston-ma/20-isabella-st-boston-ma-02116",
+      "terms": "reference-only",
+      "use": "Arched door and copper oriel at 20."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-59MEF-REPE7-SPVMU, sheet BOS_H_5",
+      "use": "Outline, house divisions, bays and rooftop structures.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT points within 55 m east-west and 18 m north-south of the origin",
+      "use": "Roof, party wall and chimney heights, sidewalk and yard levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

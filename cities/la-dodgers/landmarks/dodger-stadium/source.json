@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "la-dodgers/dodger-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Dodger Stadium alone, at 1000 Vin Scully Avenue, an active ballpark. Original geometry from USGS lidar. Measured: field wall and grass outline, diamond position and bearing, visible seating tier edges and heights, canopy lip and thickness of its slope, upper deck extent, pavilion roofs and their fold spacing, scoreboard width and height, lamp bank centres, lengths and tops, foul pole height, end towers and three terrace pavilions. Estimated: row counts, aisle spacing, club level glazing, hidden seats under the canopies, wall openings, columns, gates, promenade width, dugout depth, sheet thickness, fence heights, colors and night lighting. The hexagonal boards are blank and signs, lettering, statues and murals are omitted. The pack's 32 m terrain smooths over the sunken field, so a ground cut inside the outer walls exposes the surveyed bowl. Surrounding terraces, plaza furniture, parking and trees are not modeled. The survey predates any later alterations. The near mesh is about 33 KB, over the usual 17 KB, because four stepped seating tiers and two pavilions wrap a 230 m bowl; the seat rows are its recognizable interior.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23. tiles/la-dodgers/survey.npz height rows 414-586, cols 438-582 (local east -148 to 140 m, north -196 to 148 m from pack origin), plus EPT nodes at 0.35 m nominal spacing or coarser from the same collection over east -145 to 185, north -195 to 140 m. Classes 7 and 18 excluded.",
+      "use": "All dimensions and coordinates. Playing surface 152.8 m elevation. Heights above it: field seats 1.1-4.0, loge 7.2-9.0, reserve 17.8-28.4, top deck 29.8-35.8, canopy 34.9-36.7 at the sides and 40.5-42.4 behind home, pavilion roofs 11.0-12.7, boards to 33.3, lamp banks to 53, foul poles to about 29-31.6 m. Return intensity located the infield and grass edge.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.24152,34.07229,-118.23805,34.07517&bboxSR=4326&imageSR=3857&size=1280,1284&format=png&f=image",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, USDA NAIP, public domain. Exact capture date not returned by the service; the 2020 center field plaza is visible. Compared roof layout, continuous grandstand canopy and higher section behind home, two pavilion roofs, bullpens, scoreboards, dugouts, terrace buildings and seat colors. A straight-down preview matched it in layout; the plaza and terraces outside the walls differ because they are omitted. No tracing, pixel measurement or texture use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Dodger_Stadium",
+      "use": "Identity, address, active status in 2026, field distances, seat color order, wavy pavilion roofs, hexagonal boards and 2020 center field entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/dodger-stadium",
+      "use": "Mid-century character, folded metal pavilion roof, terraced entrances, pastel palette and restored hexagonal scoreboards."
+    }
+  ]
+}

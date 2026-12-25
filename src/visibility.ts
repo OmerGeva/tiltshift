@@ -4,6 +4,7 @@ import type {PageMask} from './tiles/pages';
 /** A small top-down height field for label visibility and picking. Built
  * once in the decoder. Does not read pixels back from the GPU during pan. */
 export interface HeightField {
+  tip?:Vec3; shelves?:Vec3[][];
   x:number; y:number; width:number; height:number; step:number; top:number;
   values:Uint16Array<ArrayBuffer>;
   /** Detailed survey only. A nonzero cell owns a 1-based record in spans.

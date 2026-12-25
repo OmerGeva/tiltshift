@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "georgia",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar GA_Statewide_B4_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B4_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "a39819dbb6534ef6dabf85c4c27bf95abc65838ab29ab27b1f1feb02fd676eba",
+    "survey.npz": "de786b1a9820e48a3dda5026d2dcd8fb4d00574099c8b1b2dda17e9ddf349dcf"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 13059",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_13059_roads.zip": "18acbaf4bbad3a46ec33ba4aed024229c42f597edaf43ab954b87a8188b6b426"
+   }
+  }
+ }
+}

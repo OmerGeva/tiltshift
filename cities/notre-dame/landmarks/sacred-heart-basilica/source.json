@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "notre-dame/sacred-heart-basilica",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Existing church, in active use. Axis, plan extents, ridges, eaves, chapel outlines, turrets, tower set-backs, spire profile and maximum height come from the 2017 USGS survey. Measured above grade at the tower (223.25 m): main ridge 25.4 m, nave eave about 13.2, transept eave about 16.6, Lady Chapel ridge 20.3, chapel apexes about 15.2, flanking turrets 32.5, clock-stage gables 46.5, spire collar 54 to 56, highest cross return 69.3. Terrain at the placement point is about 0.25 m higher, so the model is lowered by that amount. Estimated by eye or by even division: window, door, louvre and dormer sizes, bay spacing, buttress depths, belt courses, clock size, transept crosses, pinnacle tips, wall and roof colours, and the pattern of lit windows. Wall faces are inferred from roof edges and sparse side returns, with roughly 0.5 m uncertainty. Thin crosses can be missed by the survey, so the true top may be slightly higher. Published tower heights of 218 and 230 ft disagree and were not used. The low link to the building on the west, seasonal flags, inscriptions, clock maker marks, statuary and entrance carving are omitted. No generated building exists here, so there is no replacement mask.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IN_Statewide_Opt1_B1_2017 · survey.npz rows 637-678, columns 430-450 · EPT nodes to depth 11 intersecting local x -215 to -75, y 170 to 350 m",
+      "use": "Church bounds about x -164 to -123, y 250 to 332 m in the pack frame. Ridges give the 2.25 degree axis and crossing near -143.86, 288.9. Roof planes, chapel plans, tower and turret centres and all principal heights. Highest cell 68.3 m in the pack and highest single return 69.3 m above the tower grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IN_Statewide_Opt1_B1_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-86.24085,41.70165,-86.23845,41.70345&bboxSR=4326&imageSR=3857&size=1200,1200&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from USGS The National Map, NAIP imagery. Capture date is not shown in the export. Checked cruciform roof, paired small roof lights, three chapel lobes on each side, faceted Lady Chapel, tower at the south end, low west link and the separate buildings to the west and northeast. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_of_the_Sacred_Heart,_ND_-_front_view.jpg",
+      "terms": "reference-only",
+      "use": "Tower stages, clock gables, spire collar, flanking turret, triangular roof lights and buff brick."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_of_the_Sacred_Heart_(Notre_Dame,_IN)_-_exterior.jpg",
+      "terms": "reference-only",
+      "use": "East transept gable, broad traceried window, cross, entrance and slate roof colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Basilica_-_spring2.jpg",
+      "terms": "reference-only",
+      "use": "Louvred openings, corbel tables, nave lancets, stepped buttresses and turret lantern."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tour.nd.edu/locations/basilica-of-the-sacred-heart/",
+      "terms": "reference-only",
+      "use": "Identity, cruciform Gothic design, present use for services, and the frontal photo of the gabled entrance."
+    }
+  ]
+}

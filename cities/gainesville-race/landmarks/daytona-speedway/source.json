@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "gainesville-race/daytona-speedway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Frontstretch grandstand and pit buildings of Daytona International Speedway, an active venue rebuilt in 2013-2016; the 2018 lidar shows the rebuilt stand. The assigned pack is named gainesville-race but its frame covers Daytona Beach. Measured from USGS lidar: the curved midline in 49 bays (about 1,065 m), three tiers and their breaks, the ridge about 46 m above outside grade, 84 light masts and poles to about 53.4 m, the 140 m central tower with a 51 m top, the plan of five gate wings and their 37 m roofs, concourse roofs at 24.5, 31 and 35 m, the catch fence line, three garages, two pit-side sheds, the infield building and four screens. The bank under the seats rises up to 5 m, so the survey ground grid is added to heights above grade. Lidar cells are 2 m, so plan edges are good to about 2 m. Estimated: deck levels, facade band pattern, bay columns, stair steps, aisle spacing, window layout, colours, tower floor lines, start line position, pit road width, the extent of the tri-oval grass and paddock paving, pit entry and exit beyond the wall, and the interior of the gates. The 40 ft racing surface is a published width; banking follows the pack terrain. Only the frontstretch is modelled, so the track surface stops at the ends of the stand. Temporary trailers and tents in the lidar are omitted. All sign faces are blank and sponsor names, logos and murals are left out. No generated buildings exist in this pack, so nothing is replaced. The full model is above the usual size guide because it covers more than a kilometre of tiered seating, facade and lights; the overview keeps every mast and the same roofline.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_Volusia_2018 survey.npz height, local x -640..70 y -430..480 (stand) and x -460..90 y -260..330 (pit buildings), 2 m cells; ground grid at 8 m",
+      "use": "Stand midline, tier breaks, ridge, tower, gates, light masts, catch fence, garages, pit sheds, infield building and screens. Heights are above local grade plus the ground grid.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Required overhead photo. USGS The National Map orthoimagery (USDA NAIP and USGS), service refreshed June 2024; the exact capture date of this frame was not published by the identify call. Viewed at lon -81.0795 to -81.0585, lat 29.1778 to 29.1962. Confirmed the curved stand, five gate projections, white central tower roof, tri-oval grass, three long pale garage roofs, circular red canopy and low pit-side sheds, and that the many paddock trailers and tents in the 2018 lidar are temporary. Nothing was traced or measured from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hok.com/projects/view/reimagination-of-an-american-icon/",
+      "terms": "reference-only",
+      "use": "Identity, 2016 rebuild, five entry injectors, solid and perforated metal facade panels, and photos viewed for the facade rhythm, gate colours, tower glazing and light masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Daytona-International-Speedway-June-30-2024.jpg",
+      "terms": "reference-only",
+      "use": "June 2024 condition: three seating tiers, mixed seat colours, dark tower glazing below a white fascia, alternating masts and catch fence."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Daytona-Rising-2024.jpg",
+      "terms": "reference-only",
+      "use": "2024 condition of the boulevard facade: stacked bands of silver panels, dark open concourses and white rear walls of the tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.daytonainternationalspeedway.com/maps/",
+      "terms": "reference-only",
+      "use": "Current use of the venue and presence of the infield garages."
+    }
+  ]
+}

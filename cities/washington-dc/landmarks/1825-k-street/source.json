@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "washington-dc/1825-k-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "1825 K Street NW, a twelve-storey office building with twin projecting bays. Plan and alignment follow the 2023 District footprint. The main roof and the highest point follow the 2024 height statistics. Storey heights, the 38.35 m setback, the 46.4 m plant storey, mast heights and all rooftop equipment sizes are estimates. The survey does not identify which feature reaches the maximum, so assigning it to a mast is an assumption. The side and rear wall material and window pattern, shopfronts and garage opening are approximate because no exterior photo of them was found. Overhead photos were viewed for facts only. Nothing was traced or measured from them. Lettering is omitted. Original geometry, colors and lighting.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 24942",
+      "use": "Plan, alignment and replacement of generated building washington-dc/3/-3_2/35.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 24942",
+      "use": "Median 41.69 m sets the main roof, maximum 52.39 m sets the tallest mast. Mean 42.51 m supports the estimated plant storey. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Ortho2025_WebMercator/MapServer",
+      "use": "Overhead photo, DC Office of the Chief Technology Officer, 2025 (exact flight date not stated). T-shaped roof, lower front bays and north terrace, broad plant storey, four-fan cooling tower, two open steel frames, two skylights, masts and small condensers. Neighbors abut both K Street corners.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Ortho2023_WebMercator/MapServer",
+      "use": "Overhead photo, DC Office of the Chief Technology Officer, flown May 6 and 10, 2023. Same roof layout as 2025, closely spaced blades along K Street and a central entrance canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0",
+      "use": "Address check. Active address 1825 K Street NW, MAR 240969, falls within this footprint. 1835 and 1845 K Street points also fall there.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/40",
+      "use": "Identity check. Lot 0107 0062 carries the premises address 1825 K St NW.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://g5-assets-cld-res.cloudinary.com/image/upload/v1689874142/g5/g5-c-5pj6o2zzj-borger-management-inc/g5-cl-1l3buuqboq-borger-management-inc-washington-dc/uploads/1825_K_Street_July_19_2023_utuptx.pdf",
+      "use": "Manager's 2023 brochure. Current identity, a twelfth floor set back from the bays and rear, dark bronze blades, reflective glazing and a dark entrance canopy. Plans were not traced or measured.",
+      "terms": "reference-only"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/345-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "345 Montgomery Street, also called The Cube, the former Bank of America banking hall at California and Montgomery Streets. Original stylized geometry. Measured from DataSF and USGS lidar: position, 8.65 degree rotation, 38.5 m extent over the piers, 34.8 m granite band, 30.2 m roof slab, parapet 23.1 m and roof edge 23.7 m above the map ground at the centre, perimeter gutter, raised X on the roof, diagonal corner piers, canopy slope on the north, east and west, low wall line and west vestibule outline. Estimated: south canopy (no clear laser returns, repeated from the other sides), window and soffit levels, ten hall bays, fins, street windows, vestibule doors, panel joints, small roof mast shape, colors and all night lighting. Overhead check: NOAA February 2025 orthomosaic shows the site in deep shadow, so only outline and absence of large rooftop equipment could be compared. An undated USGS basemap view is coarse. The USGS NAIP Plus service timed out. Neither image was measured or traced. The raised plaza deck west of the vestibule belongs to the neighboring property and is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002321, filtered row 2320, APN 0259026. Pack san-francisco/3/2_3/107",
+      "use": "Location, outline, orientation, height comparison and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d8, 90 m square centred on -122.4030387, 37.7925383",
+      "use": "Roof, parapet, gutter, corner piers, sloping glass, low wall and west vestibule dimensions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, shipped terrain grid at the site",
+      "use": "Ground height at the model origin and four corners.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/projects/345-montgomery/",
+      "use": "Identity, 2020 renovation, original and current photographs: corner piers, ten window bays, sloping glass, dark granite, ceiling lighting. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bcciconst.com/projects/345-montgomery/",
+      "use": "Granite and glass cube at Montgomery and California Streets, completed renovation, Montgomery facade photograph. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.vno.com/office/property/345-montgomery-street/3314228/landing",
+      "use": "Current address, owner listing and new fourth floor around the atrium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "NOAA NGS overhead orthomosaic captured 5-8 February 2025. Standing square building, neighbors and plaza link checked by eye. Roof is in shadow. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "USGS overhead view, capture date not stated. Plain pale square roof without large equipment, checked by eye."
+    }
+  ]
+}

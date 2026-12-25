@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/carlton-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of The Carlton House, 2 Commonwealth Avenue, an 18-story condominium and hotel annex by Skidmore, Owings & Merrill, 1979-1981. The municipal survey splits it into four records. Measured: footprint, setbacks, light court, parapet, penthouse and mechanical roof heights, from the municipal model with USGS returns. Record BOS-7ZRUM is drawn in the survey as a 49 m slab over Public Alley 437. Lidar and photographs show a link about 24 m high at the Arlington Street end and roofs of 9 to 12 m behind it, so those are modeled. Record BOS-7LLJT also contains the row at 16 to 28 Commonwealth Avenue, so a building cut clips only this tower. Heights use local ground of about 3.4 m in the survey datum. The parapet is 49.1 m, the mechanical screen 58.7 m and the tallest rooftop unit 61.2 m. Estimated: facade modules, 2.85 m floor spacing, window sizes and materials, by eye from photographs. The south, west and light-court facades, small rooftop units, planters, alley clearance and occupied rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS-7ZRUM-YJ16V-3UNI5, BOS-7LLJT-L6AMX-Z2MDH (the 2 Commonwealth volume only), BOS-L8VAB-80HT9-V1SMR, BOS-4LCT2-P8ZJY-D2X06",
+      "use": "Site, footprint, setbacks, parapet and roof heights, connector strip and replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT depth 13, returns within 60 m of -71.071695, 42.352958",
+      "use": "Ground level, terrace and roof heights, rooftop equipment height, light court and the true height of the alley connector.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/3581-2/",
+      "terms": "reference-only",
+      "use": "Address, name, architect, 1979-1981 construction, 18 stories, hotel use of the lower floors and connection over Alley 437. The April 2013 photographs were viewed for the facade order, materials, bay count and link. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/15-arlington/",
+      "terms": "reference-only",
+      "use": "Confirms that 15 Arlington, now The Newbury Boston, is a separate neighboring building across Alley 437."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thedavidgreengroup.com/developments/carlton-house",
+      "terms": "reference-only",
+      "use": "Current name and use, and red brick and limestone exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph by MassGIS, captured 18 March to 23 April 2025, tiles near 20/387862/317276. Terms at https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00 state no restrictions. Observed the wraparound terrace, stepped penthouse, pale sloping screen, twin-fan unit at the northwest, south light court and low alley roofs. Not traced, measured or used as texture."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/the-northshore",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "An apartment tower climbs away from the lake in three steps above a screened garage, pool garden and north-west wing. The 2017 lidar supplies the plan breaks, setbacks and roof heights, with the main roof 124.3 m and parapets 126.9 m above the lowest kerb. Published roof height is 129 m. The site rises about 3 m to the north while the map ground is level, so all heights are lowered 1.5 m to sit at mid-slope. Floor and bay spacing, balcony stacks, portal widths, screen waves, pavilion openings and planting are designed estimates informed by photographs. The San Antonio Street and Second Street faces were not seen in a clear photograph and continue the visible west facade system. Night occupancy is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 699103 (3/-2_-1/20)",
+      "use": "Site selection, block outline, street alignment and skewed Nueces frontage. Its recorded maximum height of 195.3 ft is partial and was not used.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 400666 · 110 SAN ANTONIO ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2, 3097424d4, 3097433c1, 3097433c3 · local centre -97.7494886, 30.2653284",
+      "use": "Roof tiers, tower setbacks, parapets, rooftop plant, pool deck, car deck, corner pavilion and garden canopy, read from discrete returns above a local street datum of 138.5 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph. Texas Geographic Information Office StratMap, acquired January 2021 and listed as CC0 in the TxGIO catalog. Checked three stepped roofs with steel shades, plant on the highest roof, long shade on the north-west wing, curved pool terrace edge, open car deck, corner pavilion and mature trees on Cesar Chavez Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://scb.com/?p=2492",
+      "terms": "reference-only",
+      "use": "Architect project page and photographs. Pale portal frames, dark brick and glass bays, recessed balcony stacks, glass lakefront bays, waved metal garage screen, wine-coloured corner pavilion, amenity deck above the garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://quiddity.com/projects/northshore",
+      "terms": "reference-only",
+      "use": "38 stories, 439 apartments, office and retail space, September 2015 completion. Oblique views of the west and south sides, car deck and garden."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/The_Northshore",
+      "terms": "reference-only",
+      "use": "Name, address, 38 floors, 129 m roof height and architect Solomon Cordwell Buenz."
+    }
+  ]
+}

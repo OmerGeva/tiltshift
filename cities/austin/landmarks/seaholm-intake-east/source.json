@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "austin/seaholm-intake-east",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "East pump house of the Seaholm water intake, a detached building beside the longer west intake, which stays as surveyed. Measured: the municipal outline, and 2017 returns for the roof near 145.1 m, parapet 145.8 m, two roof boxes, landward grade 138.5 m and river deck 131.8 m. The recorded 84 ft maximum matches transmission line returns at 153 to 160 m, so it does not set the roof. Estimated from photographs by eye: window, bay, pier, door, joint and rail sizes, materials and night lighting. The north wall is only partly visible in photographs, so its door and window spacing is approximate. The map smooths the steep bank. The deck is therefore raised 1.86 m to clear it, which shortens the lake bays and hides the sluice openings, and a short sloping driveway joins the surveyed landward grade to the lower map lawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 160140",
+      "use": "Outline, axes, placement and replacement of the generated volume. Its 84 ft maximum was rejected as a roof height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 127627 · 801 W CESAR CHAVEZ ST",
+      "use": "Nearest municipal address point, about 18 m north on the shared intake site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d4 · local centre -97.7526913, 30.2652021",
+      "use": "Roof, parapet, grade and water levels from discrete returns within the footprint and beside it.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP orthophoto served by USGS The National Map, item m_3009742_se_14_060_20220608 captured 8 June 2022. Confirmed a detached near-rectangular roof east of the long intake building, a narrow gap between them, a gray roof with a pale rim, two small pale roof boxes north of centre, a river deck and transmission lines crossing overhead."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/seaholm-water-intake-building/",
+      "terms": "reference-only",
+      "use": "Photographs from 1950, 2000 and 2020 and history. Four recessed lake bays, four narrow lake windows, three east windows, blank west wall, board-marked concrete, deck, sluice openings, landward portal and door. Painted graffiti is omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austintexas.gov/page/seaholm-intake-facility",
+      "terms": "reference-only",
+      "use": "Identity as the former power plant pump house on Lady Bird Lake, city ownership, survival, and the 2021 to 2022 roof and window repairs. Phase 2 had not started."
+    }
+  ]
+}

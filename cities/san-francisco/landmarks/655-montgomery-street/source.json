@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "san-francisco/655-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "655 Montgomery Street, also known as Montgomery Washington Tower, a 26-storey office and residential tower. Measured: outline, position, setback steps and roof levels, from the DataSF footprint and USGS laser returns, rounded to about 0.3 m. Highest point about 98 m above local ground. Sloped streets are simplified to one ground level. Storey heights (3.9 m office, 3.25 m residential) are fitted to laser returns. Estimated: window bays (2.5 m), window sizes, sloped glazing, pool size and position, rooftop equipment, street arcade, south and west ground floors, materials, colours and lit rooms. No signs or lettering. Overhead check: a USGS NAIP Plus image was viewed at the site. The service response gave no capture date. It shows the stepped northeast corner, the lower southwest terrace, the framed penthouse with an open east wing and sloped glass at the northwest. The image was not traced or measured.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph from the U.S. Geological Survey, capture date not stated in the response. Roof layout, southwest terrace, stepped northeast corner, penthouse frame and neighbouring roofs compared by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://beaconcapital.com/property/655-montgomery",
+      "use": "Owner page. Address, 26 storeys, and exterior photographs viewed for pale cladding, square windows, zigzag glazed corner, recessed upper bays and street arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cbre.com/properties/properties-for-lease/office/details/US-SMPL-23957/montgomery-washington-tower-655-montgomery-street-94111?view=isLetting",
+      "use": "Building name, address and 26-storey mixed use, from a search summary."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1798 (zero-based, sf16_bldgid order), sf16_bldgid 201006.0001799, block and lot 0208028. Pack san-francisco/3/2_4/90",
+      "use": "Building location, orientation, outline, height check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 34 m of -122.4036119, 37.7952418",
+      "use": "Setback plan, roof levels, storey spacing and local ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 9305000, 9304000, 13409000",
+      "use": "Street names and address range beside the selected building.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/brooke-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Brooke House, 79 Chandler Street, a brick corner building converted to nine condominiums. Outline, penthouse and roof tiers follow the city survey. Lidar places the same tiers at about 17.1, 20.0 and 21.8 m above the Chandler Street sidewalk because the survey is referenced to the lower rear yards. The survey levels are kept so the roofline matches the neighboring generated buildings, and the storey heights are fitted to them. The street walls sit 0.45 m inside the survey outline to allow for the cornice. Window positions, storey heights, trim depths, colors, the penthouse openings, roof planting and lit rooms are estimates by eye. The north and west rear windows are illustrative because no clear photograph was found.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, flown March 18 to April 23, 2025. White penthouse roof with a chamfered southwest corner, three skewed rows of solar panels, skylights, condensers, wooden northeast deck, white balustrade and the lower separate roof of 85 Chandler. Looked at only. No tracing, pixel measurement or bundled imagery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 overhead photo. Confirms the same roof layout, solar rows and terrace in an earlier year."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels25/MapServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0501061000 is 79 Chandler Street. The adjoining house is on its own parcel, 0501062000."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/MapServer/0",
+      "terms": "reference-only",
+      "use": "Current municipal address of 79 Chandler Street and separate address of 85 Chandler Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Assessor's name Brooke House on Chandler, 1899 construction, five floors, nine units, brick or stone exterior and flat roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://jbarrettrealty.com/property/79-chandler-street-boston-ma-02116/2829455/",
+      "terms": "reference-only",
+      "use": "Listing photographs. Arched ground floor, recessed entrance, window grouping, oriel, copper cornice, balustrade and dark metal penthouse cladding. Proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.charlesgate.com/properties/brooke-house-residences/",
+      "terms": "reference-only",
+      "use": "Name, address, nine-unit rehabilitation and shared roof deck."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-FXV4K-ZWZ6Z-IK7T4",
+      "use": "Main outline, terrace level, penthouse outline and rooftop high point at 19.1, 22.7 and 24.1 m. The record also contains the separate 14.4 m house at 85 Chandler Street, which is left in the map.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 60 m square around 42.3466974 N, 71.0726629 W",
+      "use": "Check of roof tiers, parapet, rooftop unit positions and sidewalk grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

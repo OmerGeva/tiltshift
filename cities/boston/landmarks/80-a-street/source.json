@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/80-a-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the L-shaped 12-unit condominium at 80-82 A Street and 50-52 Athens Street, built 2003. USGS 2021 returns measure both wings, the 41 degree rotation, 15.2-16.05 m roof planes, 12.4 m terraces, 13.5 m siding line, 8 m sunshades, entrance canopies, rear ledges, stair volume and equipment height, all above local grade of about 6.75 m NAVD88. The city survey files the A Street wing under 90 A Street, so a partial cut removes that wing and keeps the low neighbor to the northeast. Estimated by eye: window sizes and positions, base height, colors, skylight positions, the soffit wedge, doors and lit rooms. The rear and west walls were not visible in photographs, so their openings and materials are plain estimates. The 0.4 m slot between the wings below terrace level and small vents are simplified. MassGIS 2021, 2023 and 2025 overhead photographs were inspected for roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS-06609-8JEJK-802E8 (80 A ST) and BOS-L1L71-E67YR-HRBHJ (filed as 90 A ST), sheet BOS_I_5, June 2026",
+      "use": "Identity, 2003 date, outline and roof tiers of the Athens Street wing. The second record supplies the A Street wing, stair volume and the boundary with the neighbor used for the partial cut. Tile 3/1_-3 commands 57 and 58.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT returns within 60 m of 42.3424736 N 71.0551954 W, depth 11",
+      "use": "Wing outlines and rotation, ground grade, roof slopes, terraces, parapets, roof projections, sunshades, canopies and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Overhead photograph, MassGIS, captured March-April 2025 (publisher states no restrictions). Two joined wings with a narrow slot, terraces on both streets, paired and single skylights, one equipment row per wing. No later addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2021-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Overhead photograph, MassGIS, captured March-April 2021 (publisher states no restrictions). Same roof layout with less lean, small brick flue at the inner corner and low neighboring structures to the northeast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 assessing record 0601197010: 80 A Street condominium, built 2003, 12 units, 4 floors, flat roof, cement board exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Current addresses 80-82 A Street and 50, 52 Athens Street share one building and parcel 0601197010."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Parcels/Parcels_current/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0601197010 covers both wings and excludes 84-90 A Street. Checked against the survey, no coordinates used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hellocondo.com/south-boston-ma/80-a-st-boston-ma-02127",
+      "terms": "reference-only",
+      "use": "Street photograph: A Street window rhythm, white entrance bay, orange doors, block base, slatted sunshades and timber soffits."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hellocondo.com/south-boston-ma/52-athens-st-boston-ma-02127",
+      "terms": "reference-only",
+      "use": "Corner photograph: Athens Street bays, small square windows, wrapped corner glazing, louvers and white top floor."
+    }
+  ]
+}

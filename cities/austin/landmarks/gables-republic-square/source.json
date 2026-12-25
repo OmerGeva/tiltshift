@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/gables-republic-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 24-storey apartment and hotel building. The outline and axis follow the municipal survey. The survey MAX_HEIGHT of 323.19 ft is measured from a 453.46 ft base left by the construction pit. The model instead takes the surveyed top at 776.65 ft and a street grade near 477.5 ft from USGS, giving about 91.2 m. The model is raised 2.7 m because the smoothed map terrain still dips at that pit. Podium, terrace and roof levels, tower setbacks, light court, bay widths, balconies, rooftop equipment sizes, colours and occupied rooms are estimates by eye. Signs are blank, the west grille is a simple abstract grid and flags are plain. The overhead photo is from January 2021 and the hotel pool terrace may have changed in the 2026 renovation.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 463503 (3/-1_0/1)",
+      "use": "Site outline, long axis and roof ELEVATION of 776.65 US survey feet. BASE_ELEVATION records the construction pit, so it was not used as street grade.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 417990 · 401 GUADALUPE ST; OBJECTID 340657 · 400 LAVACA ST",
+      "use": "Address match for the apartments and the hotel in one building.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098, point queries at the street edges",
+      "use": "Street grade of about 475 to 481 feet for the height above ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Texas Geographic Information Office with the City of Austin, flown by Surdex in January 2021. Checked the west pool deck with two corner shades, upper terrace pool and lattice, north light court, wider east wing, white roof, condenser rows, rooftop enclosures and the alley gap to the Plaza Lofts. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gables_Republic_Square.jpg",
+      "terms": "reference-only",
+      "use": "Sixteen balcony floors above the west deck, bay rhythm, paired garage windows, central grille, brick and stone colours, lattice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.zieglercooper.com/hospitality-architecture/gables-republic-square-amp-hotel-zaza-h6yj9",
+      "terms": "reference-only",
+      "use": "24 storeys, 221 apartments and 159 hotel rooms. Photos show the Fourth and Lavaca corner, seventh floor loggia, cornices, balcony stacks and night lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://blog.atmtxphoto.com/2021/02/01/hotel-zaza-and-gables-republic-square/",
+      "terms": "reference-only",
+      "use": "Completed west elevation and roofline from Republic Square."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/lets-remember-the-hotel-zaza-topped-out-and-mysterious-in-downtown-austin/",
+      "terms": "reference-only",
+      "use": "Identity, half-block site at 401 Guadalupe Street and the narrow alley beside the Plaza Lofts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026011213",
+      "terms": "reference-only",
+      "use": "Hotel address of 400 Lavaca Street, seventh level pool deck and the 2026 renovation filing."
+    }
+  ]
+}

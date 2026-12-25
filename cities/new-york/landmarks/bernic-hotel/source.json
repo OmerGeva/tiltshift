@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/bernic-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the hotel at 145-147 East 47th Street. The plan (about 9.9 by 21 m), bearing and 73.2 m top come from the NYC footprint record, the floor count, lot width and depth from PLUTO. Estimated by eye: the nine storey street wall, 3.05 m storeys, 68.9 m roof deck behind tall screen walls, setback depth, lean of the upper front, balcony sizes, one storey rear wing, equipment, materials and lighting. The rear facade and east party wall have no clear photo and are plain estimates. Hotel lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1089688, DOITT 1280932",
+      "use": "Site, orientation, plan extent, 240 ft top height, replacement mask and neighboring footprints.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013020030, 147 East 47 Street",
+      "use": "Address, hotel class, 22 floors, 33.34 ft frontage and 100 ft building depth used for the rear wing.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI orthophoto, inspected at zoom 20. Shows a walled rear plant bay with a cross wall and green unit, a separate front deck with pale units toward its north side, stepped balconies on the south, a street level setback terrace and a low rear roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://forum.newyorkyimby.com/t/new-york-145-147-east-47th-st-226-ft-22-floors/774",
+      "use": "September 2017 street photos for the dark party wall with pale trim, three bay white balcony cage, twin upper balcony stacks, leaning profile and side openings. Reported 226 ft height and 22 floors. Later photos in the thread show a different hotel and were not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cvent.com/venues/new-york-city/hotel/the-bernic-hotel-new-york-city-tapestry-collection-by-hilton/venue-490c2bd0-845e-4420-b26c-b846c2c41f01",
+      "use": "Current hotel name, address and 2016 opening. Its street photo shows the entrance bays, canopy, door and window rhythm and neighboring frontages."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.compassdevelopmentservices.com/project-profiles/the-bernic-new-york-ny-a-tapestry-collection/",
+      "use": "Architect C3D Architecture, 96 rooms and opening in the third quarter of 2016."
+    }
+  ]
+}

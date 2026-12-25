@@ -14,7 +14,8 @@ for(const [key,grant] of Object.entries(live.grants)){
   if(!valid)throw Error('Unexpected live grant '+key+' '+grant);
 }
 
-const place={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco',austin:'Austin','washington-dc':'Washington, DC'};
+const regions=JSON.parse(await readFile('tiles/catalog.json','utf8')).cities;
+const place={...Object.fromEntries(regions.map(c=>[c.id,c.name])),'new-york':'New York',boston:'Boston','san-francisco':'San Francisco',austin:'Austin','washington-dc':'Washington, DC'};
 // Plain summaries of each publisher's own terms, read on their sites.
 const terms={
   'CC-BY-4.0':['CC BY 4.0','Keep the attribution and indicate changes'],
@@ -23,6 +24,7 @@ const terms={
   'PDDL-1.0':['Public Domain Dedication','Commercial use allowed'],
   'US-Public-Domain':['U.S. public domain','Free to use'],
   'MassGIS-Open':['MassGIS open data','Commercial use allowed'],
+  'NOAA-9842':['NOAA survey record','Credit Ayres Associates and SEWRPC. For illustration only.'],
   'NOAA-9306':['NOAA public survey','No access limits'],
   'NOAA-4921':['NOAA public survey','No access limits']
 };
@@ -46,7 +48,7 @@ const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).
   }
   if(!terms[d.terms]||!kind)throw Error('Describe dataset '+key);
   const by=d.terms==='Austin-Open-Data'?d.name.split(' · ')[0]:publishers[host]||'U.S. Geological Survey';
-  return {key,city,name:title(key,d),by,use:kind[1],license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
+  return {key,city,name:title(key,d),by,use:kind[1],...(d.credit?{credit:d.credit}:{}),license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
 }));
 
 // Names people could mistake for another building, with extra search words.

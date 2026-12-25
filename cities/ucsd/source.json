@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "city": "ucsd",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR CA_SanDiegoCo_1_D24",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoCo_D24/CA_SanDiegoCo_1_D24/LAZ/USGS_LPC_CA_SanDiegoCo_D24_11SMS477637.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoCo_D24/CA_SanDiegoCo_1_D24/LAZ/USGS_LPC_CA_SanDiegoCo_D24_11SMS477637.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoCo_D24/CA_SanDiegoCo_1_D24/LAZ/USGS_LPC_CA_SanDiegoCo_D24_11SMS477638.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoCo_D24/CA_SanDiegoCo_1_D24/LAZ/USGS_LPC_CA_SanDiegoCo_D24_11SMS478637.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoCo_D24/CA_SanDiegoCo_1_D24/LAZ/USGS_LPC_CA_SanDiegoCo_D24_11SMS478638.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Classified ground.",
+   "sha256": {
+    "USGS_LPC_CA_SanDiegoCo_D24_11SMS477637.laz": "aff4e02f6fc053d74dc17ac2cb00972fc21f22d3a71d85a0b325b21f6425a718",
+    "USGS_LPC_CA_SanDiegoCo_D24_11SMS477638.laz": "971a81b791a5562e3eb2dd92a1815b1ef2f607afc6bfadc1ae51eeba7e37b25d",
+    "USGS_LPC_CA_SanDiegoCo_D24_11SMS478637.laz": "bf4b45e3e89305a5ec2711b786849996f1aa6650b4acdb5e30b6df5554fffdc4",
+    "USGS_LPC_CA_SanDiegoCo_D24_11SMS478638.laz": "b2c68f3cf743751972a16cbed1eb536507a0b8632eed5f8865e0775eb6926bb2",
+    "survey.npz": "c266f60dcc1557d4c63509497fe6070a55d391a52874f585ec17a8d9c1ac7f05"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 06073",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_06073_roads.zip": "899610ddef5928c1f4b27a3d4b81c94720a377fdedcf106c05cbcc40739fa9e9"
+   }
+  }
+ }
+}

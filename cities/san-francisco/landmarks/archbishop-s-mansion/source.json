@@ -3,14 +3,14 @@
   "id": "san-francisco/archbishop-s-mansion",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Archbishop’s Mansion. DataSF footprint and mask. Estimated height reference 23 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Archbishop’s Mansion, 1000 Fulton Street, northwest corner of Fulton and Steiner. Corrects an earlier version that stood on 990 Fulton Street, an apartment building across Steiner Street. Measured: location, rotation and mask from the DataSF footprint. From USGS returns, rounded and relative to local ground at about 51.1 m: wall and cornice lines, projecting pavilion, rear light well, cornice crest (11 m), mansard curb (13.6 m), hipped deck (about 14.6 m), position, width and height of all nineteen dormers, chimneys, skylight, deck boxes, round bay plan with slab at 6 m and balustrade at 6.6 m, and fire escape landing. Observed in photographs only: 2-5-2 Fulton Street bays, arched lower and square upper windows, three arched windows and balustrade on the bay, bracketed cornice with ochre band and teal and white cresting, pilastered entrance, steps, globe lamps, panelled chimneys, hedges, materials and colours. Estimated: storey and window heights, window sizes, side and rear window positions, step count, garden wall and hedge dimensions, ladder and occupied rooms. The rear roof planes are simplified by up to about 0.4 m. The NAIP overhead view was compared by eye at 60 cm resolution, so small roof fittings are simplified. City aerial tiles were not used. Original stylized reconstruction.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 6240 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-3_0/107",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "Filtered row 5984 (zero-based, sf16_bldgid order), sf16_bldgid 201006.0005985, parcel SF0778006. Pack san-francisco/3/-4_0/261",
+      "use": "Building location, orientation, plan outline, rounded east bay and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,26 +18,50 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -1495.32, 188.98 m, radius 58 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, centre -122.43359026, 37.77767342, half-width 32 m",
+      "use": "Wall and cornice lines, roof heights and planes, dormers, skylight, chimneys, deck boxes, round bay, fire escape landing and street slope.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
     },
     {
-      "kind": "reference",
-      "terms": "reference-only",
-      "url": "https://en.wikipedia.org/wiki/Archbishop%27s_Mansion",
-      "use": "Identity and architectural context of Archbishop’s Mansion."
-    },
-    {
       "kind": "data",
       "dataset": "sf-centerline",
-      "record": "CNN 5887000, 12127000, 12126000, 5888000",
-      "use": "Cross-check nearby street names and block frontage against the selected building.",
+      "record": "CNN 5887000, 5888000",
+      "use": "Fulton Street segments either side of Steiner Street, checked against the address block.",
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address check only. 1000 Fulton Street is parcel 0778006; 990 Fulton Street is parcel 0779014. No coordinates used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022/ImageServer",
+      "use": "Overhead photo, USDA NAIP 2022 at 60 cm served by California Department of Fish and Wildlife. White low-hipped deck with folds meeting near the centre, projecting Fulton Street pavilion, rear light well, central skylight, three dormers on each side elevation, small boxes on the northwest deck, open street between this house and 990 Fulton."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Archbishop%27s_Mansion",
+      "use": "Identity, address, 1904 date, Second Empire style, and a 1905 photograph showing the pavilion, side dormers, chimneys and entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf151.asp",
+      "use": "City Landmark 151. 2009 photograph: grey stucco, white trim, slate-toned mansard, arched lower windows, round-headed entrance with pilasters, sloping street and garden wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://donacrowder.com/1000-Fulton-Street",
+      "use": "Frontal and Steiner Street corner photographs: 2-5-2 bay and dormer rhythm, three side dormers, round bay with arched windows and balustrade, fire escape, teal and white cresting, chimney order, front steps, clipped hedges and globe lamps."
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "vanderbilt/kirkland-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Existing Kirkland Hall, 1905-06 rebuild, current after the 2021-24 renovation. Measured from USGS returns collected in March 2022, in metres above a 167.0 m local ground: front bearing 58.75 degrees, main bar 17.6 by 54.2 at the walls, rear wing about 17.7 wide reaching 33.2 behind the tower centre, end block 13.7 by 3.7, wing roofs 19.5, front roof 19.6, crenels 20.6, merlons 21.25, centre crests 22.4, rear wing ridge 22.8, rear parapet peak 24.7, end block eave 18.0 and ridge 20.85. Tower centre local x 213.4 y 352.1, shaft about 6.0 square tapering to 5.7, belt ledge 39 to 40.5, cornice 48.5 to 49.5, deck 50.6, crown 52.2. Straight and curved stairs follow returns from landings near 3.7 to 4.1, simplified. Roof and wall positions are good to roughly 0.3 m and tree cover makes stair edges less certain. Estimated by eye: opening sizes and spacing, stringcourse heights, brick and limestone division, clock size and height, belfry openings, porch and buttress profiles, colours and lit rooms. The rear wing flank windows are the least certain because scaffolding or trees hide them. The 2022 survey predates completion. Rooftop fans seen in it but absent in January 2023 photos are left out, and so are a new roof enclosure and the entrance ramp, whose dimensions no permitted survey records. No name, lettering or shields are drawn. Overhead check used state 2021 orthoimagery and undated USGS NAIP. No permitted overhead photo after completion was found.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TN_DavidsonCo_1_2022 EPT returns plus survey.npz, local bounds x 165..245, y 310..395 m",
+      "use": "Plan outline, orientation, roof planes, parapet levels, tower stages, front stairs and ground level",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TN_DavidsonCo_1_2022/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tnmap.tn.gov/arcgis/rest/services/BASEMAPS/IMAGERY_WEB_MERCATOR/MapServer",
+      "terms": "reference-only",
+      "use": "TDOT Aerial Surveys orthophoto, Davidson County 2021. Overhead check of the cross-shaped plan, green pitched rear roof with lower end roof, grey flat wing roofs, tower at the southeast side of the front pavilion, crenellated edges and separation from neighbours. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS NAIP overhead image, capture date not confirmed. Second check of roof layout and colours. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.vanderbilt.edu/2023/01/17/january-2023-photo-highlights",
+      "terms": "reference-only",
+      "use": "Four oblique renovation photos from January 2023. Storeys, window grouping, stone bands, buttresses, porch, clock and belfry order, roof equipment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.vanderbilt.edu/futurevu/kirkland-hall-renovation/",
+      "terms": "reference-only",
+      "use": "Renovation scope, roof and coping restoration, accessible entrance, plus an earlier oblique photo of the front and stairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.som.com/projects/vanderbilt-university-kirkland-hall-renovation/",
+      "terms": "reference-only",
+      "use": "Completed renovation. Front photo confirms the porch, straight stair and two curved stairs remain."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kirkland_Hall",
+      "terms": "reference-only",
+      "use": "Identity, 1905 fire and rebuild, published 170 ft tower height as a check on the survey, completion in early 2024."
+    }
+  ]
+}

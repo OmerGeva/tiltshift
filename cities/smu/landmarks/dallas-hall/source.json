@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "smu/dallas-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Dallas Hall (1915), Southern Methodist University, standing and in use by Dedman College. Placement, wing and block extents, portico, bowed end porches and every roof height were fitted to the 2 m USGS lidar grid. Raised basement height, floor levels, bay widths, column diameters, cornices, balustrades and stair divisions are visual estimates kept inside the measured envelope; photographs supplied counts and materials only. The north facade openings and entrance and the end-wall windows behind the porches are estimates because no permitted clear view of them was found. Trees overlap the lidar beside the wings, and the crown cresting is narrower than the grid. The pediment and entrance carry no lettering or seal. The pack has no generated building here, so nothing is replaced. Overhead reference: USDA NAIP frame of 4 July 2022 from the USGS National Map, inspected for layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Pecos_Dallas_B3_2018; tiles/smu/survey.npz height, local bounds x -126..-40, y 225..273 m, 2 m cells, plus ground cells there",
+      "use": "Dome axis near x -83.4, y 251.0; wing ends x -120 and -48; wing eaves 14.8 m, ridge 17.7 m; attic 20.4 m; dome spring about 22.4 m and top returns 28.7 m; portico eaves 16.5 m, ridge 19.6 m, floor about 2.2 m; north block to y 272, ridge 17.7 m; end porch parapets about 12.3 m; rotation -1.8 degrees by fit.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Pecos_Dallas_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP orthophoto m_3209610_ne_14_060_20220704, captured 2022-07-04. Checked the round green dome on a cut-corner block, slate wings, copper-coloured portico roof, gabled north block and bowed end porches. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dallas_Hall_on_the_campus_of_Southern_Methodist_University,_Dallas,_Texas_LCCN2015630915.jpg",
+      "terms": "reference-only",
+      "use": "South front, 2014. Six Corinthian columns, five recessed bays, blank reading of the pediment, stepped drum, crown cresting, materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dallas_Hall_at_SMU_looking_northeast.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view, 2020. Wing storeys, belt course, corner balustrade, stairs and side walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Title-_Dallas_Hall_(15479552002).jpg",
+      "terms": "reference-only",
+      "use": "1927 view. Six window bays on each wing and arched first-floor windows, less hidden by trees."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Dallas_Hall",
+      "terms": "reference-only",
+      "use": "Identity, 1915 completion, architect, approximate location and register status."
+    }
+  ]
+}

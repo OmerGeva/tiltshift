@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/222-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1912 store and loft building at 222 Fifth Avenue. Measured from city data: 8.7 m frontage, bearing, footprint, 21.94 m roof, 5.1 m rear wing and the position of the step between them. Placement follows the packed CityGML corners, about 1 m from the raw footprint coordinates, so the party walls meet the neighbours. Estimated by eye: storey heights, bay and window sizes, bay projection, cornice and parapet height, roof equipment, skylight, rear windows, colours and lit rooms. The parapet and cornice rise about 0.7 m above the surveyed roof. PLUTO lists 6 floors; the landmarks report and photographs show 5 on Fifth Avenue, which the model follows. The shopfront follows 2014 photographs and may have changed. The 2024 aerial shows sidewalk sheds in front of this group; they are temporary and omitted. The view looks down from the south-east because buildings across the avenue block a level one. The 2024 aerial has much of the roof in shadow, so 2016 to 2022 aerials were compared as well. No photo was traced, measured or used as a texture. No lettering or logos are included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015651, DOITT 557493",
+      "use": "Site, footprint, frontage, bearing, 71.97 ft roof height and survey replacement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 557493, two matched roof faces as packed in tile 3/0_1 building 126",
+      "use": "Main roof at 21.9 m, 5.1 m rear wing, the line between them, and the front corners that register the model with adjoining packed buildings.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008280038",
+      "use": "Address 222 5 AVENUE, 1912 date, office and retail use, 28 by 98 ft building.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf",
+      "terms": "reference-only",
+      "use": "Madison Square North Historic District report, 222 Fifth Avenue: architect John C. Westervelt, five stories, limestone and cast iron, four bays, shouldered architrave, projecting second and third story bays, fluted columns, railings, Ionic fifth story, bracketed cornice and oculus parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://daytoninmanhattan.blogspot.com/2014/02/the-1912-remodeling-of-no-222-fifth.html",
+      "terms": "reference-only",
+      "use": "2014 street photographs viewed for bay rhythm, materials, colours, cornice brackets, parapet openings and shopfront arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo, NYC OTI, 2024. Narrow flat roof, darker rear deck, slim skylight near the south edge, small equipment near the front, lower rear yard structures, taller Croisic Building to the south and equal-height 224 Fifth to the north. Partly shaded."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2016/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo, NYC OTI, 2016. Clearer view of the pale flat roof, long dark skylight strip beside the south wall and absence of a tall bulkhead."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo, NYC OTI, 2018. Confirms the pale roof, south skylight strip and lower rear roof."
+    }
+  ]
+}

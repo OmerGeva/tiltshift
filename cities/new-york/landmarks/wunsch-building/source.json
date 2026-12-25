@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/wunsch-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of 311 Bridge Street, the former First Free Congregational Church, now NYU's Wunsch Building. Measured from public survey data: position, bearing, roof extent, 13.9 m ridge, 11.4 m eaves, porch floor near 2.2 m and the run of the front steps. The city roof height of 12.42 m falls between the lidar eaves and ridge. Lidar places the roof centre about 0.9 m south of the footprint centre, and the model follows the lidar. Estimated by eye: wall thickness inside the eaves, porch depth, column and window sizes, entablature divisions, side window spacing, colours, shrubs and night lighting. The rear wall was not visible in the references and is left plain. The sunken side areas are not cut into the terrain. Banner, plaques and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3058185, DOITT 340109",
+      "use": "Site position, bearing, plan dimensions, 1847 construction year, 12.42 m survey roof height and replacement location.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, points within 22 m of -73.9848691, 40.6943307",
+      "use": "Roof slopes, ridge, eave extents, porch floor height, front step run and planting height relative to local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3020470007",
+      "use": "Check the owner (New York University), individual landmark status, 1847 year and two floors. The lot address is 307 Bridge Street.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2004.pdf",
+      "terms": "reference-only",
+      "use": "Landmark report LP-2004. Identity, address, 1846-47 date, two fluted wooden columns in antis, coupled antae, pedimented front windows, four side bays with two window tiers, side string course."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Free_Congregational_Poly_jeh.jpg",
+      "terms": "reference-only",
+      "use": "Visual check of the open porch, steps, cheek walls, brownstone base, brown trim, white rake and side windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/architecture/brooklyn-architecture-church-history-nyu-awme-greek-revival-downtown-311-bridge-street",
+      "terms": "reference-only",
+      "use": "Visual check of the entablature, column capitals, porch doors, window consoles and brick colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2016/MapServer",
+      "terms": "reference-only",
+      "use": "New York State ITS orthoimagery, 2016 layer, exact capture day not checked. Pale gabled roof with an east-west ridge and no visible rooftop plant. Brownstone steps between two planted beds on the west. Narrow gaps to the taller buildings north, east and south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2022/MapServer",
+      "terms": "reference-only",
+      "use": "New York State ITS orthoimagery, 2022 layer, exact capture day not checked. Same roof, steps and planting as 2016, partly in shadow."
+    }
+  ]
+}

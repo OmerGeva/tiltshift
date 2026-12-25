@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "michigan/michigan-union",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Michigan Union, 530 South State Street, as it stands after the 2018-2020 renovation. Roof heights, massing and plan were measured from USGS lidar. Floor lines, window sizes, trim, step risers, lamps, flag, front walk and rooftop unit sizes were judged by eye. The glass court roof postdates the 2016 lidar: its place and opening are measured, its 13.9 m apex is estimated from a reported 36 ft height above the surveyed court floor, and its 11 m eave is estimated. The north, west and south window patterns are estimates because the photographs show State Street. The attached wing west of x -308.5 and the range south of it are treated as West Quadrangle and left out; that party line is an interpretation of roof breaks, not a surveyed boundary. A small round structure in the west lane is unidentified and omitted. Entrance figures, plaques, lettering and flag emblem are omitted. The pack has no generated buildings, so replace is empty. The permitted overhead photo was compared with a straight-down preview for roof layout.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019. tiles/michigan/survey.npz height rows 389-431, columns 346-387 (local x -332..-248, y -246..-160 m from -83.738, 42.277), plus 64,542 points from 15 intersecting nodes of the same EPT, x -345..-242, y -262..-150",
+      "use": "Position, extent and heights in metres above 267.0 m elevation. Tower x -261.6..-251.5, y -204.6..-194.3, deck 29.4, parapet 30.3-31.2; flagpole return at x -256.7, y -199.8, height 39.8. Front oriel top 17.9 at x about -250. North front roof 20.9, eave 17.6; south front deck 18.5, eave 15.2. North and south cross-wing ridges 18.25 and 16.75. West ridge 19.95, eave 14.8. Penthouses 22.55. Ballroom deck 15.0. South ridge 17.3. Low roofs 2.6-11.4. Courtyard floor 2.9, opening x -301..-281, y -229.6..-215.2. Entrance landing 1.5. Rounded to about 0.1 m; plan edges are good to about 0.5 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_31Co_Washtenaw_2016_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "USDA NAIP orthophoto m_4208343_sw_17_060_20220824, USGS National Map service. Overhead check, captured 2022-08-24. Glass hipped roof over the court, rows of dormers, light wells, rooftop equipment, link to West Quadrangle at the southwest. Visual comparison only; no pixel measurements.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Michigan_Union",
+      "use": "Michigan Union, Wikipedia. Identity, address, Pond and Pond design, 1919 opening, closure from April 2018 to January 2020 and enclosed courtyard.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://record.umich.edu/articles/renovated-improved-historic-michigan-union-offers-intriguing-features",
+      "use": "University Record, renovated Michigan Union (search summary; the page itself refused access). January 2020 reopening and a court capped by a glass roof described as 36 feet high.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Union,_University_of_Michigan,_State_Street,_Ann_Arbor,_MI.jpg",
+      "use": "Front view after renovation, Wikimedia Commons. Tower bay count, window rhythm, brick and limestone, step and lamp arrangement, plain wall colours without ivy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Union,_University_of_Michigan,_State_Street,_Ann_Arbor,_MI_-_54381357384.jpg",
+      "use": "Oblique view of State Street front, Wikimedia Commons. Stone bay at the north end, wall gables, tower side windows, pitched parapet.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Union,_University_of_Michigan,_State_Street,_Ann_Arbor,_MI_-_54381357794.jpg",
+      "use": "Tower detail, Wikimedia Commons. Paired sashes, stone bands, chequered strips and flagpole. The flag emblem is omitted.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Union,_University_of_Michigan,_State_Street,_Ann_Arbor,_MI_-_54381357734.jpg",
+      "use": "North bays, Wikimedia Commons. Triple windows, tall shallow-arched windows, buttresses and stone base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_Union_2009.JPG",
+      "use": "Michigan Union 2009, Wikimedia Commons. Earlier appearance and tower side face.",
+      "terms": "reference-only"
+    }
+  ]
+}

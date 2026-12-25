@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/342-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "342 Howard Street (342-356 Howard, also recorded as 324 Howard), the three-storey 1907 Marine Electric Company building at Fremont Street, San Francisco. Measured from USGS lidar: 31.2 by 10.75 m walls, cornice at 14.7 m, highest rooftop room at 20.1 m, equipment, glazed link, core, fence and east patio cover. The lidar walls lie about 0.7 m southwest of the older city footprint and take precedence. Reported by the state survey form: seven bays on Howard, two on Fremont, brick walls, triple sash windows, sheet metal cornice and a modern penthouse. Estimated by eye: window sizes and sill heights, storey lines, cornice profile, colours, awning widths, rear openings, timber cladding extents, the height of the projecting rear shaft below its roof, play platforms and night lighting. The painted wall sign is a blank panel, and the blade sign is omitted. Overhead check: 2025 NOAA orthophoto at 0.25 m, inspected by eye only. The site is partly in shadow and the building leans in the image, so it confirms the layout but not dimensions.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0011649, parcel SF3719018. Filtered row 11648 (zero-based), pack san-francisco/3/3_2/82",
+      "use": "Building identity, street orientation, approximate outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all levels to d10, 90 m square centred on -122.395064, 37.7895212",
+      "use": "Wall and cornice extents, roof and equipment heights, rooftop layout, awning and patio cover heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 7031000 (Howard St), 5862000 (Fremont St)",
+      "use": "Street names, frontage and orientation.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3719018.pdf",
+      "use": "Identity, 1907 date, architect Emil John, storeys, bay counts, brick, sash windows, cornice and penthouse. The 2007 photo was viewed for proportions, colours, awnings and the glass roof fence."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4182000n.tif",
+      "use": "Overhead photo by NOAA National Geodetic Survey, captured February 5-8, 2025. Confirms the standing building, pale equipment at the Fremont end, light-rimmed pen, grey glazed link, square core, open Howard side deck and red patio cover to the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates, resolution, accuracy and access terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.connectcre.com/stories/anthropic-leases-entirety-of-300-howard-in-san-franciscos-ai-alley/",
+      "use": "2026 report naming 342 Howard as an existing historic 18,000 square foot building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address points listing 342 Howard Street at this building."
+    }
+  ]
+}

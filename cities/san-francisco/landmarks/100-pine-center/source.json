@@ -3,8 +3,8 @@
   "id": "san-francisco/100-pine-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "100 Pine Center. DataSF footprint and mask. Estimated height reference 145 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "100 Pine Center, an original simplified reconstruction. Footprint, orientation and mask come from DataSF. USGS laser returns set the main roof deck (137.75 m), parapet (138.95 m), penthouse screen (146.3 m), penthouse extent, rooftop equipment block, the recess between 29.3 and 33.0 m, spandrel levels (3.93 m apart below, 4.11 m above) and the Pine Street canopy. Heights are above a local ground reference of 4.04 m in the survey. The published 145.09 m height falls near the surveyed penthouse deck. Photos informed the pale spandrels, seven fins per broad face, three-pane bays, blank top band and granite piers. Estimated: window height, projection depths, recess depth and columns, lobby setbacks, pier spacing, small roof units, colors and lit rooms. Signs are omitted. The overview keeps the same outline, recess, parapet, penthouse and equipment, and uses a filtered curtain wall because separate floor bands alias at city scale.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1498.87, 1844.19 m, radius 65 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centred on -122.39898655, 37.79261549, local window 120 x 120 m",
+      "use": "Roof, parapet, penthouse, equipment, recess, spandrel and canopy heights and extents.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -27,8 +27,8 @@
     {
       "kind": "reference",
       "terms": "reference-only",
-      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
-      "use": "Skyline identification and height comparison for 100 Pine Center."
+      "url": "https://en.wikipedia.org/wiki/100_Pine_Center",
+      "use": "Facts only: 33 floors, 1972 completion, 145.09 m published height, corner of Pine and Front. Its photo was viewed for pale spandrels, window rhythm and notched corners."
     },
     {
       "kind": "data",
@@ -38,6 +38,18 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/04/number-37-100-pine-center-financial-district-san-francisco.html",
+      "use": "Photos viewed for the six-floor podium, recessed level with columns, vertical fins, three-pane bays, blank top band, set-back penthouse, granite piers and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518 listed for this point, 18 May 2022. Viewed for the notched roof edge, tan perimeter terrace, large pale penthouse, central equipment, darker southwest roof patch and adjoining buildings. Not traced or measured."
     }
   ]
 }

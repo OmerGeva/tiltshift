@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/elkan-gunst-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Elkan Gunst Building, 301-323 Geary Street at Powell Street, eight storeys, completed 1907 or 1908 (sources differ). Measured: plan, light court and corner from the DataSF footprint, and wall lines, cornice projection, main roof about 33 m above local ground, roof houses and the diagonal billboard frame from 2023 USGS laser returns. Estimated by eye: floor heights, bay and pier widths, window sizes, arches, brackets, colours, court windows, rooftop unit details, billboard bracing and lighting. Ornament, the building's name inscription, shop signs and billboard content are omitted or reduced to plain blocks. NOAA overhead images of August 2022 and February 2025 were inspected and not traced or measured. The roof layout agrees with the 2023 laser survey.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 5-8 February 2025, CC0-1.0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked the pale flat roof, light court near the south side, roof house and plant on the west wall, units by the south wall, diagonal billboard at the rounded corner, and abutting lower roofs west and south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2022_9784/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 4-7 August 2022. Second angle on the same roof. Checked the billboard's open back frame, rows of windows in the court and the curved cornice projecting beyond the billboard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/17240",
+      "terms": "reference-only",
+      "use": "Identity, 323 Geary Street at Powell, eight storeys, Lansburgh and Joseph, built 1906-1907."
+    },
+    {
+      "kind": "reference",
+      "url": "https://fm-arch.com/workitems/323-geary/",
+      "terms": "reference-only",
+      "use": "Eight storeys, completed 1908, rear light court with solid rear walls. Page photo viewed for bay count, rounded corner, arched second and seventh floors, attic brackets, deep cornice and colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/sftrajan/8645552404/",
+      "terms": "reference-only",
+      "use": "Caption only. Reinforced concrete clad with terra cotta, southwest corner of Union Square."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004506, block/lot 0315001. Filtered row 4505, pack san-francisco/3/1_2/80",
+      "use": "Site, orientation, outline, light court and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths to 10, 90 m square centred on -122.4084552, 37.7871432",
+      "use": "Ground, wall lines, cornice edge, roof, court floor, roof houses and billboard plane.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

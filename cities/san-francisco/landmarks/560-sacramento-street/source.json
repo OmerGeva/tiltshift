@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/560-sacramento-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "560 Sacramento Street, also addressed 215 Leidesdorff Street and 555-565 Commercial Street (block 0228, lot 010, built 1909). The survey footprint joins it to 558 Sacramento Street, a separate 1907 corner building. Only this building is modelled and cut from the survey shell. Measured: outer walls from the DataSF footprint; main roof 16.5 m, parapet 17.2 m, roof monitor 18.0 to 18.75 m, tower 22.2 m and the inner party wall from USGS lidar. The lidar puts the west party wall about 1.3 m farther out than the footprint; the footprint line is kept so the neighbor stays intact. Estimated: storey heights, bay counts and widths, trim sizes, equipment shapes, colors and lit rooms. No usable photo of the Sacramento Street front was found, so its three bays, shopfront and door are an estimate that repeats the Commercial and Leidesdorff fronts. Fire escape positions are approximate. Overhead comparison used USDA NAIP frames of 2024-05-20 and 2022-05-18. Lettering, signs and the murals nearby are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004196, filtered row 4195 (zero-based, sf16_bldgid order). Pack san-francisco/3/2_3/149",
+      "use": "Outer walls, street frontages, median height check and extent of the building cut.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 45 m square half-width around -122.402391, 37.7940981",
+      "use": "Roof and parapet heights, party wall to 558 Sacramento, penthouse and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2024/ca_060cm_2024/37122/m_3712213_se_10_060_20240520.tif",
+      "use": "Overhead photo, USDA Farm Service Agency NAIP, captured 2024-05-20, 0.6 m. Pale grey L-shaped roof, equipment on the west side of the north wing, monitor and tower along the south edge, and a visibly separate corner building with two light wells. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2022/ca_060cm_2022/37122/m_3712213_se_10_060_20220518.tif",
+      "use": "Overhead photo, USDA NAIP, captured 2022-05-18, 0.6 m. Same roof layout and neighbors two years earlier. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Identity only: lot 0228010 is active, 555-565 Commercial Street, and 0228009 is 550-558 Sacramento Street. No parcel coordinates used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025: 560 Sacramento Street, commercial office, built 1909. It lists five stories, which fits four floors and a basement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits on lot 0228010 from 2005 to 2021 name 560 Sacramento, 215 Leidesdorff and 565 Commercial, mostly with four stories, and a basement. No demolition permit found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sitelaburbanstudio.com/landing-at-leidesdorff",
+      "use": "Commercial Street front: cream stucco, oxblood window reveals and piers, dark sash, tall glazed shopfronts and black fire escapes. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.twinwallsmuralcompany.com/new-gallery-5",
+      "use": "Corner view: four floors, dentil band below the top floor, dark red coping, arched door on Leidesdorff Street. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://shelbertsf.substack.com/p/a-self-guided-walking-tour-of-one",
+      "use": "Leidesdorff Street front beside the tan brick corner building. Window rhythm and trim. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://opensfhistory.org/Display/wnp71.0195.jpg",
+      "use": "550-558 Sacramento Street, built 1907, is a separate building on the corner. Viewed only."
+    }
+  ]
+}

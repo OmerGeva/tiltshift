@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/hotel-lexington",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original simplified model of the 1929 Hotel Lexington, also 511 Lexington Avenue. Outline from the city footprint. CityGML plan shifted 0.5 m west and 0.75 m north to fit it. Heights use USGS lidar above street returns: setbacks near 48.7, 63.6 and 75.2 m, mansard flat 82.1 m, main pyramid 97.4 m, lantern about 103 m, second pyramid 90.6 m. CityGML levels agree after a 3.3 m datum offset. Bay counts and materials on the street fronts checked in photos. Estimated: 2.93 m floor pitch, window sizes, base and tower ornament sizes, turret finials, night lighting, and all south and east window patterns. The 2024 overhead photo shows building shadow over the north and east roofs, so those rest on survey data. Figurative sculpture, lettering, logos and flags omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1036219, DOITT 793068, BBL 1013020051",
+      "use": "Name, position, -29.04 degree frontage angle, 53.3 by 30.2 m outline, southeast notch, 321.58 ft roof height, 1929 and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013020051, Manhattan block 1302 lot 51",
+      "use": "Address 509 Lexington Avenue, hotel class H1, lot size and floor count check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 793068, new-york level 3 tile 3_3 building 36, 75 faces",
+      "use": "CityGML plan of wings, setbacks, corner piers, mansards, both pyramids, turrets and lantern.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, octree depth 9 or less, returns within 36 by 26 m of the site center",
+      "use": "Setback, roof, turret and lantern heights above street returns, flues and party wall position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophoto, viewed at level 20. Exact flight date not stated. Red tiled main pyramid with pale lantern, white turrets and rail, south mansard around an open gray deck with small dishes, pale setback parapets, long rear mansard, second red pyramid with bulkhead, and separation from the Roger Smith Hotel roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2559.pdf",
+      "terms": "reference-only",
+      "use": "Landmarks Preservation Commission report LP-2559, 2016. Address aliases, 27 stories, architects, materials, arched 21st floor, light courts, mansards, flues, base alterations and visible roof details."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Lexington_Hotel_in_New_York_City.jpg",
+      "terms": "reference-only",
+      "use": "Corner proportions, bay rhythm, setback order and brick and limestone colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lexington_Av_Jan_2023_35.jpg",
+      "terms": "reference-only",
+      "use": "48th Street entrance canopy, three openings, second-floor windows and court railing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lexington_Av_Jan_2023_28.jpg",
+      "terms": "reference-only",
+      "use": "48th Street wing bays, limestone border and spandrels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lexington_Av_Jan_2023_22.jpg",
+      "terms": "reference-only",
+      "use": "Northwest corner base, court windows and terraces."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "kansas/allen-fieldhouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1955 limestone fieldhouse with its 2006 east entry hall and south service range. Plan edges, roof slopes, parapets, monitors and pier spacing are measured from the 2 m survey grid, so edges carry about 1 to 2 m of uncertainty. Window and door sizes, pier width and depth, colours, lit rooms, the north lower window rows, the north doors, the west pier rhythm and the south range openings are estimates. The interior court, seating bowl, roof frames and scoreboard are enclosed and not visible from outside, so they are not modelled. The Wagnon and Parrott offices, Horejsi, the DeBruce Center, the garage and its bridges are separate structures and are left out, which leaves the lower west wall exposed. The slight curve of the entry hall front could not be resolved in the survey and is drawn straight. The survey predates the 2023 to 2024 renovation, which mainly changed interiors and enclosed the north bridges. Wall lettering, logos and statues are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "Local tiles/kansas/survey.npz, height window x -374..-264 m, y -476..-340 m and ground at the same window, pack origin -95.249, 38.958",
+      "use": "Main hall x -370..-290.3, y -464..-356 (79.7 x 108 m, 2 m cells). Roof medians 17.0 m west eave, 17.1 m east eave, 26.1 m ridge at x -331. Side parapets 17.9 m, corner blocks 19.2 m, gable parapets about 1.2 m over the roof. Eight roof monitors topping at 21.5 to 21.6 m near x -357 and -305, y -440, -420, -400, -380. Pier returns about every 9.85 m on the east wall. East hall x -291..-272.5, y -438..-382 at 8.7 m with 11.1 m rear blocks. South range x -370..-310, y -470..-464 at 13 m. Ground 277.7 m at the hall.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_KS_SCentral_L1_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. USDA NAIP through the USGS National Map, frame m_3809506_ne_15_030_20231017, captured 2023-10-17, 0.3 m. Red gabled roof with a north-south ridge, four monitors on each slope, pale gutters, flat pale entry hall to the east, narrow service range to the south, linked offices to the west. No pixels measured or bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://places.ku.edu/buildings/allen-fieldhouse",
+      "terms": "reference-only",
+      "use": "Identity, address 1651 Naismith Drive, 1955 opening, Charles L. Marshall, limestone. Aerial view checked for eight east piers, window strips, corner masses and entry hall layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://prosoco.com/rock-chalk/",
+      "terms": "reference-only",
+      "use": "Stone texture, stepped corner block, stacked window rows and gable stonework seen in cleaning photos."
+    },
+    {
+      "kind": "reference",
+      "url": "https://prosoco.com/allen-fieldhouse-proof-that-newer-isnt-always-better/",
+      "terms": "reference-only",
+      "use": "East elevation: window groups, recessed entry with columns and monitor shape."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Allen_Fieldhouse,_April_23rd_2021.png",
+      "terms": "reference-only",
+      "use": "Upper end-wall window bands seen from inside. Confirms the court and bowl are fully enclosed."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.multi.studio/work/university-of-kansas---allen-fieldhouse",
+      "terms": "reference-only",
+      "use": "Current status and renovation scope."
+    }
+  ]
+}

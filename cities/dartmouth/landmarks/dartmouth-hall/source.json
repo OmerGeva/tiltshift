@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "dartmouth/dartmouth-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1904-06 brick Dartmouth Hall as renovated in 2021-22. MEASURED from the usgs-lidar returns (flight predates the renovation): centre at local east 154.2, north -27.2 m; axis 0.8 degrees clockwise of north; eaves about 19.05 x 47.6 m, front and rear pavilions projecting to local x -11.95 and +11.55 m; and, above a 168.9 m site datum, eaves 13.05 m, main ridge 17.45 m, pavilion ridges 15.5 m, eight chimneys 18.4 m, belfry deck 19.65 m, octagon cornice 22.95 m, dome about 26.4 m and vane top return 29.7 m. ESTIMATED by eye: wall line inside the eaves (0.65 m), storey and window sizes, bay spacing, doors, trim, belfry columns, lantern and vane shape, skylights, granite front terrace, ramp, planting and the full-length rear porches with their depth and height. The terrace and porches are newer than the lidar. No clear view of the north and south end walls was found, so their five-bay window layout is a restrained guess. The date numerals beside the clock are omitted because no lettering is drawn. The pack has no procedural buildings, so nothing is replaced. Neighbouring Wentworth, Thornton, Reed and other halls are not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_VT_Connecticut_River_2016_LAS_2018; survey.npz height rows 486-511, columns 581-595 (0 south/west) and ground cells near local east 154, north -27; supplementary EPT returns in local bounds east 105-205, north -90 to 35 m, 21 octree nodes to depth 9 such as 9-232-157-254 and 9-233-158-254",
+      "use": "Position, axis, eave extents, roof planes and ridges, pavilion gables, rear cross gables, eight chimneys, belfry stage heights and vane top. Local bounds: eaves east 144.7-163.8, north -51.0 to -3.4 m; pavilion fronts at east 142.2 and 165.7. Elevations: grade 168.4-169.2, eaves 182.0, ridge 186.4, pavilion ridge 184.4, chimneys 187.3, vane 198.56 m. Pack raster peak 29.6 m above grade at row 498, column 588.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_VT_Connecticut_River_2016_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-72.2873872,43.7034420,-72.2867420,43.7040720&bboxSR=4326&imageSR=4326&size=760,1023&format=png&f=image&adjustAspectRatio=false",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USDA NAIP served by the USGS National Map, record m_4307222_ne_18_030_20230622, captured 2023-06-22. Checked the hipped roof, west and east pavilion roofs, rear cross gables, central belfry, chimneys, skylights near the hip ends and belfry, the front podium with a south-side ramp, and separate halls to north and south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://designlabarch.com/dartmouth-hall",
+      "terms": "reference-only",
+      "use": "Architect project page. Completed 2022, restored exterior, new front terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://images.squarespace-cdn.com/content/v1/60999218cbcca47bf2fb35bb/3f418693-75c8-4247-8298-f139a9cc4f25/2023AG536-11.jpg",
+      "terms": "reference-only",
+      "use": "Front after renovation: 7+3+7 bays, three storeys, shutters, five doors, clock pediment, eyebrow gables, podium, stairs and ramp. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://images.squarespace-cdn.com/content/v1/60999218cbcca47bf2fb35bb/f699a233-eb5b-4fcc-a2fa-38801fda20e6/2023AG536-16.jpg",
+      "terms": "reference-only",
+      "use": "Rear after renovation: two porches, tripartite windows, louvred cross gables, second clock, fan light and pavilion doors. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://images.squarespace-cdn.com/content/v1/60999218cbcca47bf2fb35bb/2ba00fc7-b079-4ff4-a55f-2271720a03ff/2023AG536-146.jpg",
+      "terms": "reference-only",
+      "use": "Rear porch posts, granite screens, stairs and bronze rails. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dartmouth_Hall_at_Dartmouth_College.jpg",
+      "terms": "reference-only",
+      "use": "Current front, March 2024. Confirms identity, dark metal roof, brick chimneys, clock and belfry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Construction_Dartmouth_Hall_Dartmouth_College_campus_Hanover_NH_July_2022.jpg",
+      "terms": "reference-only",
+      "use": "Belfry stages, balustrades, bell, dome, vane and modillion cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dartmouth_College_campus_2008-08-20_Dartmouth_Hall_01_-_edit_1.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view of front pavilion projection and square belfry base before renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Dartmouth_Hall",
+      "terms": "reference-only",
+      "use": "History: rebuilt in brick 1904-06, renovated 2021-22, rededicated November 2022."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dartmo.com/archives/category/larson",
+      "terms": "reference-only",
+      "use": "Published notes on the planned podium, ramp and sheltered rear entrances."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "boston/tisch-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Tisch Library at 35 Professors Row, on the Medford and Somerville line. Measured from the MassGIS roofprint and 2021 USGS lidar: wing and bow outlines, main roof at 37.25 m, parapet near 38.15 m, planted terrace at 41.15 m, penthouse at 45.4 m, trellis at 44.2 m, lobby vault crest at 40.35 m, pavilion peaks near 40.8 m, and the plan positions of all twelve skylights (elevations are survey values, lowered to a model base 4 m under the 27.39 m map ground at the origin). The 2011 roofprint sits 2 to 3 m west of the lidar, so lidar edges set the final position. Estimated: window counts, floor sill heights, stone panel rhythm, pier batter, fin spacing, trellis slat spacing, roof bed layout, mechanical units and lit rooms. The entrance court facade follows public photos by eye. No clear permitted photo of the present Professors Row facade was found, so its window arrangement extends the limestone, granite and grouped-window language of the entrance court. The membrane is drawn a shade darker than the photo so the roof stays quiet at night. The lower court windows are raised to clear the coarser map terrain. Lettering in the planted roof and over the doors, the entrance bust and donor plaques are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo by MassGIS, captured between 18 March and 23 April 2025. Checked roof layout only: pale membrane roof, copper-green pyramids on two street pavilions, green lobby vault, three curbed skylights, three on the raised deck, a line of small ones, open northeast mechanical yard, planted southwest roof, terrace beds, trellis and separation from Eaton Hall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Publisher page and capture period for the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tischlibrary.tufts.edu/node/2171",
+      "terms": "reference-only",
+      "use": "Building name and current entrance view."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Tufts_University_Libraries",
+      "terms": "reference-only",
+      "use": "Construction history, 1994 to 1996 enlargement, floor uses and the entrance photo: limestone portal, segmental arch, vertical fins, granite between paired windows and white roof trellis. Photo studied by eye, no text or image copied."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/MA-01-MD1",
+      "terms": "reference-only",
+      "use": "Address, architects, dates and the concrete and limestone character of the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stoneworld.com/articles/86407-interview-shepley-bulfinch-richardson-and-abbott",
+      "terms": "reference-only",
+      "use": "Architect's account of reused limestone with granite in the addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thebuildingsoftufts.blogspot.com/2020/02/foundations-of-tisch_7.html",
+      "terms": "reference-only",
+      "use": "Historic views of the 1965 building: battered piers, precast fin parapet, ribbed penthouse and terraced massing."
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231373_906261 (2011 roofprint, not a Google Ortho row)",
+      "use": "Building identity, outline sequence and mask location. Bow and wing shapes were redrawn as regular arcs and rectangles, then aligned to the lidar edges.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT nodes to depth 10, 170 by 130 m window around the library",
+      "use": "Roof edges, deck and parapet elevations, penthouse, trellis, vault, pavilion and skylight positions and heights, and surrounding grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Boston pack terrain grid at 42.4060, -71.1186",
+      "use": "Ground elevation of 27.39 m at the model origin and base of the walls on the slope.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

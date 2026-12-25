@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/447-sutter-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "447 Sutter Street, the western building of the two that share parcel 0295010. Eight storeys and a rear penthouse, completed in 1916. Measured: DataSF outline and mask, and USGS laser returns for street level (30.1 m), front parapet (34.8 m above the street), front roof (33.7 m), rear roof (31.0 m), penthouse (34.1 m) and flagpole top (48.4 m). Estimated by eye: storey heights, bay and window sizes, cornice projection, ornament, colours, roof hatches, planting, the flags and every window on the side and rear walls. Room lighting is illustrative. Flags use plain colour bands without emblems. Overhead check: public domain USDA NAIP imagery of 18 May 2022 (0.6 m) and a 2024 City tile. Neither was traced or measured. NAIP is too coarse and shaded to resolve small roof equipment. No explicit reuse licence was found for the City tile, so it was only looked at. Sources disagree on the architect: Ivan C. Frickstad or Frederick H. Meyer.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0007026, filtered row 7025 (zero-based, sf16_bldgid order), pack san-francisco/3/1_2/115",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through octree depth 10, returns within 50 m of -122.40797, 37.7890465",
+      "use": "Street level, roof and parapet heights, rear penthouse, light wells, roof flagpole and front flagstaffs.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured 18 May 2022. Wide front block, narrower rear wing, light wells on both sides, and a raised southwest roof beside a small planted terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/20/167748/405244",
+      "terms": "reference-only",
+      "use": "Overhead photo. City and County of San Francisco, 2024 series, exact date not stated. Two dark roof hatches, plain grey roofs, terrace planting, flags over Sutter Street and gaps to the neighbours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://noehill.com/architects/meyer/pge_sutter_street.asp",
+      "terms": "reference-only",
+      "use": "Photos dated 28 November 2019. Three bays, eight storeys, paired windows, top arches, bracketed cornice, tan brick with cream trim, flags and a white east wall. Names Frickstad as architect."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/anomalous_a/5069111660",
+      "terms": "reference-only",
+      "use": "Photo and caption. Dark iron arched entrance, 1916 date, eight storeys and penthouse. Names Meyer as architect."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Parcel 0295010 is active at 445 to 447 Sutter Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Permits at 447 Sutter Street through 2023 describe an existing eight or nine storey office building. No demolition permit appeared in the 60 latest Sutter Street permits on this block."
+    }
+  ]
+}

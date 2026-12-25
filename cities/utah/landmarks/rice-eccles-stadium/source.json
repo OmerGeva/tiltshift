@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "utah/rice-eccles-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The west, north and east stands, west tower, brick shafts, north corner panels, north-east lift shaft and six light banks are fitted to 2013 USGS returns. The south end is NOT in that survey: it opened in August 2021 and replaced the smaller stand the lidar shows. Its position is tied to the surveyed cut ends of the side stands and the surveyed ground, but its plan curve, tier and roof levels (deck 9.6 m, seating 15.5 to 27.4 m, roof 20.1 m) are estimates. The board uses its published 89 by 118 ft size and 50 ft setback. Its 17 m base, and so its 44.1 m top, is estimated. The 17 rim speaker poles have a published count, with estimated spacing and an 11.5 m height. The map's 32 m terrain grid rises up to 3.9 m above the sunken field, so the turf is lifted 3.6 m and surfaces below 12 m are eased up to suit. Everything 12 m or more above the field keeps its measured height. The north-east shaft's use and brick finish are inferred, and the north corner panels are assumed to remain since 2013. The file is over 17,000 bytes because the seating rows fan through six corners with no repeated bays. Seat colour zones, aisles, portals, window rhythm, bracing and the tower's underside detail are simplified by eye. The Olympic cauldron and plaza, logos and all lettering are left out. A renovation approved in October 2026 has not started and is not shown. A 2023 USGS tile (UT_2023SaltLakeCo_C24 12TVL2812) covers the south end but is not in the city register, so it was not opened or used. Review it to replace the estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_UT_Wasatch_L4_2013_LAS_2016 · tiles/utah/survey.npz, local bounds x -266 to -50, y -436 to -232 m · matching EPT returns, x -275 to -40, y -470 to -225 m, 688,577 points",
+      "use": "Heights above the field at 1394.54 m. Goal posts at y -391 and -281 set the centre at local (-154.5, -336). Side stands: front rows 35.4 m and rear edges 91.4 m from centre, rising from 2.0 to 27.4 m. North rear edge 97.8 m out at 14.2 m, screen 17.7 m. West tower: x -105.3 to -82.6, y -57.2 to 57.2 from centre, roof 46.3 m, brick shafts 56.8 m. Light banks 12.6 m long, tops 54.3 m west and 36.3 m east. North corner panels 26.7 m. North-east shaft 13.4 by 4.2 m, top 38.3 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_UT_Wasatch_L4_2013_LAS_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS/USDA NAIP, export bbox -111.8512,40.7578,-111.8462,40.7620. Capture date not returned by the service; it postdates the 2021 opening. Shows a closed bowl, pale tower roof on the west, notched north corners, red central seat blocks, a pale curved south roof with the board on its field side, and rim poles. Compared with a straight-down render at the same orientation. Observed only, not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ken-Garff-Red-Zone-at-Rice-Eccles-Stadium-4_081121.jpg",
+      "terms": "reference-only",
+      "use": "2021 view from the north-east: tower window bands, brick shafts, light banks, stepped south decks, ribbon display and board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ken_Garff_South_End_zone_at_Rice-Eccles_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "2022 view: east light banks, rim poles, red end zones and south decks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Riceecclesstadium.jpg",
+      "terms": "reference-only",
+      "use": "2007 exterior: bowed glass wall, white braced frame and two brick shafts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/article/populous-completes-ken-garff-red-zone-at-rice-eccles-stadium-at-the-university-of-utah",
+      "terms": "reference-only",
+      "use": "South end completed in 2021, connected concourse, suites, loges, terrace. Photos checked for materials and exterior tiers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ksl.com/article/50222652/pics-utes-football-unveils-ken-garff-red-zone-expansion-new-locker-room",
+      "terms": "reference-only",
+      "use": "August 2021 opening. Photo shows the order of south tiers, tunnel, ribbon and board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://espn700sports.com/utes/the-new-rice-eccles-stadium-video-board-is-big-very-big",
+      "terms": "reference-only",
+      "use": "Board 89 ft tall and 118 ft wide, 50 ft from the former south stands. 17 speaker poles round the rim and six main light structures."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Rice%E2%80%93Eccles_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 451 South 1400 East, north-south field, 2021 south end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.deseret.com/education/2026/10/13/utah-rice-eccles-stadium-enhancements-football",
+      "terms": "reference-only",
+      "use": "Current status: in use in 2026, with approved changes planned from early 2027."
+    }
+  ]
+}

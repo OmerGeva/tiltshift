@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/stern-brothers",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Former Stern Brothers store, 32-46 West 23rd Street, also 23-35 West 22nd Street and 40 West 23rd Street. Built 1878-92 as one through-block building. Measured: plan and party walls from the municipal footprint; cornice courses at about 7.0, 11.75, 17.25, 22.0 and 27.0 m, wing roofs, the 33.7 m pavilion parapet, studio, skylights and bulkheads from 2017 lidar. Facade bay and opening counts follow the landmarks report and photographs. Estimated: opening sizes, pier widths, relief depth, ornament, colors, glazing grid, pipe sizes and occupied rooms. The entrance monogram, shop sign and flags are left out. Overhead photographs from 2022 and 2024 were viewed for reference only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 623672, BIN 1080673",
+      "use": "Site, 53.2 by 60.2 m plan, party walls, orientation and survey mask. The 86 ft roof height is a cross-check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008240028, 40 West 23 Street",
+      "use": "Address and lot check. The 1911 date and 12 floors on this shared lot fit the annex at 28-30 West 23rd Street and are not used here.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_985207.copc.laz, 60 m each side of E 585153.75 N 4510590.69 (EPSG:6347), relative to 11.42 m street grade",
+      "use": "2017 cornice, wing, pavilion, studio, skylight, pipe and bulkhead heights and roof extents. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1609.pdf",
+      "use": "NYC Landmarks Preservation Commission, Ladies' Mile report pp. 919-921. Identity, dates, story and bay counts, entrance, greenhouse addition, attic, brick rear front, bandcourses and cornices."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "City of New York 2024 orthophoto, exact capture day not stated. Hipped glass skylight behind the center pavilion, low rear roof with a central ridge, pale pipe run, open steel stand, west bulkheads and flush party walls. East wing in shadow."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "City of New York 2022 orthophoto, exact capture day not stated. Shows the two smaller east skylights and rooftop plant more clearly, with the same layout as 2024."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:40_West_23rd_Street_Stern_Brothers_Dry_Goods_Store_Building.jpg",
+      "use": "23rd Street openings, white ironwork, pavilion, cornice and domed west canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Flatiron_District_March_2023_024.jpg",
+      "use": "Attic arches in groups of four, six and four, round sixth-floor lights and studio glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:23-35_West_22nd_Street_Stern_Brothers_Dry_Goods_Store_Building.jpg",
+      "use": "22nd Street red brick, paired top windows, pale bands, black ironwork and green cornice."
+    }
+  ]
+}

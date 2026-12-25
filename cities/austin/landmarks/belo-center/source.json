@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "austin/belo-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Current official name is the G. B. Dealey Center for New Media, renamed in 2021. The municipal outline sets the site, axes and main walls. USGS 2017 returns set the roof at 24.1 m, parapet at 24.9 m, canopy at 23.1 m, terrace at 19.5 m, corner studio at 10.3 m, stair tower at 27.8 m, elevator cap at 29.4 m and bridge deck near 6 m, with the five bridge pylons and their cable ends. Survey and outline positions differ by about 1 m, so roof parts were fitted to the outline. The municipal maximum of 114.87 ft is higher than any roof return and was not used. Intermediate floor levels, window sizes, concrete member sizes, canopy slats, pylon footings, planting and night lighting are estimates. Most of the north and east window layout is estimated because no clear photograph was found. Three small paving strips under the bridge fill a gap in the base map. State StratMap 2019 and 2021 services returned only a placeholder here, so NAIP was used. Lettering, logos and banner artwork are omitted. The overhead photograph was used for a visual comparison only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 462945 (3/0_5/15)",
+      "use": "Site selection, outline, axes and stepped wall positions. Tile reference identifies the replaced survey volume.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 504340",
+      "use": "Neighboring building outline, used only to end the footbridge at its wall and keep it outside the mask.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 686507 · Bridge",
+      "use": "Footbridge outline from the building across Dean Keeton Street.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 205683 · 300 W DEAN KEETON ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097433a3_LAS_2019.laz",
+      "use": "Roof, terrace, canopy, penthouse, service wing and bridge deck heights, pylon positions and cable end points relative to local ground at 183.3 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USDA NAIP 2022 at 60 cm, served by the Texas Geographic Information Office. Captured May to September 2022; exact day not checked. USGS lists NAIP as public domain. Checked the white main roof, darker low studio roof, louvered south strip, round and square roof plant, projecting north stair and cable-stayed bridge to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thelawrencegroup.com/project/g-b-dealey-center-for-new-media/",
+      "terms": "reference-only",
+      "use": "Architect page. South front at dusk: eight concrete bays by three floors, set-back top floor under a canopy, glass stair, brick wing with two shaded window groups and the dark metal studio. Confirms the bridge belongs to the project."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:KUTXbuilding.JPG",
+      "terms": "reference-only",
+      "use": "Corner view: green glass and dark fins on Guadalupe, large bladed west window, buff brick, three banners and the low street wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_12_(Belo_Center_for_New_Media).jpg",
+      "terms": "reference-only",
+      "use": "August 2019 southeast view: canopy overhang, two-bay concrete return, glass terrace rail, punched brick end wall, white bridge pylons and street trees."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.landscapeperformance.org/case-study-briefs/belo-center-for-new-media",
+      "terms": "reference-only",
+      "use": "Address, courtyard lawn, bioswale with Montezuma cypress and preserved live oaks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://moody.utexas.edu/news/belo-center-wins-merit-design-award",
+      "terms": "reference-only",
+      "use": "Five stories, 120,000 square feet and the corner of Dean Keeton and Guadalupe."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.utexas.edu/2021/06/10/uts-belo-center-for-new-media-renamed-the-g-b-dealey-center-for-new-media",
+      "terms": "reference-only",
+      "use": "Current name of the building."
+    }
+  ]
+}

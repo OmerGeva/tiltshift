@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "williams/thompson-memorial-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the chapel alone. Measured from USGS lidar first returns (datum 214.2 m, plan axis 15.75 degrees clockwise from north, city.json frame): tower shaft about 8.7 m square centred at local (133,-63), deck +37.7 m, parapet +38.8 to +39.4 m, highest pinnacle return +46.4 m, buttress set-offs near +12, +21.5, +28 and +33 m; nave ridge +21.7 m and eaves +13.3 m with a shallower lower roof slope; transept ridge +21.7 m; polygonal chancel; narthex roof +7.7 m; corner rooms +6.6 and +9.0 m. Estimated by eye from reference photos, without pixel measurement: wall openings, tracery, sills, door sizes, quoins, string courses, parapet merlons, pinnacle ornament and colours. East side bays, chancel windows and corner-room windows are not clearly shown in the photos and are inferred. The lidar was flown in 2015; the 2023 state overhead photo shows the same roof layout. Walls continue below grade because the ground falls about 4 m to the north. Night occupancy is illustrative. Portal niche sculpture and window artwork are omitted. No generated building exists here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MA_ME_MA_QL2_UTM18_L1_2015_LAS_2018 EPT points and tiles/williams/survey.npz, local bounds x 95..170, y -85..-10 m (tower x 127..139, y -69..-57)",
+      "use": "Position, orientation, footprint extents, roof profiles, ridge, eave, deck, parapet and pinnacle heights, buttress set-offs and surrounding ground levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MA_ME_MA_QL2_UTM18_L1_2015_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Checked cruciform slate roof with copper ridges, polygonal chancel north, pale flat narthex and tower roofs, copper roofs on the porch and northwest corner room, southeast tower and separation from Griffin Hall. Publisher states no restrictions. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Thompson_Memorial_Chapel_at_Williams_College_in_Williamstown,_Massachusetts,_by_Carol_M._Highsmith,_2019,_from_the_Library_of_Congress_-_master-pnp-highsm-57900-57942a.tiff",
+      "terms": "reference-only",
+      "use": "2019 southwest view. Identity, rubble walls with pale quoins, paired tower openings, copper bands, west porch and narthex."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Thompson_Memorial_Chapel,_Williams_College.jpg",
+      "terms": "reference-only",
+      "use": "South front. Order of tower stages, portal, lancets, narthex bays and south window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Williams_College_Thompson_Memorial_Chapel.jpg",
+      "terms": "reference-only",
+      "use": "Northwest view. Four nave bays, transept window with transom, slate roof and battened copper ridge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Williams_College_-_Thompson_Memorial_Chapel_exterior_view.JPG",
+      "terms": "reference-only",
+      "use": "Southwest view. Relation of nave, transept, porch and tower."
+    }
+  ]
+}

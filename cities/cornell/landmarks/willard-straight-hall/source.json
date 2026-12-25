@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "cornell/willard-straight-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the existing 1925 student union. Measured from USGS lidar in a frame anchored at local (-134,-162) m and turned 2 degrees (fitted ridge bearings 2.2 and 2.5 degrees). Elevations are NAVD88 m, u east and v north of the anchor. North range u -27.9..26.7, v 11.3..25.2, ridge 256.3, eaves about 247.5-248. South wing u 4.9..18.8, ridge 252.85. South gable block u 0.7..20.9, v -30.4..-19.3, ridge 252.9. North cross gable ridge 256.1. Lower north range roof 242.1. Dining bay roof 242.2. Stair link 247.3. Terrace deck 238.9 with parapet near 239.9. Chimney tops 259.4, 256.8, 256.2 and 256.3, turret 253.6, entrance finial 257.5. Entrance court 238.0, portal floor 238.6, yards 236.4 and 235.1. The pack ground at the anchor is 231.14, so the highest point is 28.26 m above it. The 2 m survey grid agrees in outline but blurs edges and includes trees, so EPT returns set the dimensions. Estimated by eye: window counts and sizes, portal and tracery, buttress profiles, oriels, dormer sizes and positions, coping depths, chimney caps, flag, lamps, colours, occupied rooms and umbrella spacing. The south wall and lower north walls are partly hidden by trees in every reference, so their window layout is the least certain. The pack terrain is a 32 m grid. It lies about 1.4 m above the surveyed west drive and about 2 m below the east court, so west wall feet are partly buried and the court paving ends in an estimated slope beyond u 34. No logos, lettering, shields, banners or figure sculpture are drawn. Near-court trees are omitted. No generated building is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "Local survey.npz bounds x -172..-92, y -206..-126 m, plus EPT returns from NY_FingerLakes_1_2020 for local x -215..-75, y -215..-115 m (70,467 points, 28 cached EPT files, noise class 7 excluded)",
+      "use": "Position, two degree rotation, wall lines, ridge, eave, parapet, terrace and chimney elevations, court and yard levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FingerLakes_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. NYS ITS Geospatial Services, Latest composite of 2022 to 2025 imagery, exact capture date at this site not stated. Viewed for longitude -76.4872..-76.4842, latitude 42.4457..42.4475. Checked the north range, cross gable, ridge chimney, two north stacks, T-shaped south wing, end gable block, staggered dormers, ribbed dining bay roof, square stair link, terrace with three columns of umbrellas, court and walled yards. The service offers public viewing with an as-is disclaimer and states no reuse licence, so nothing was traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Willard_Straight_Hall",
+      "terms": "reference-only",
+      "use": "Identity, architect, 1925 opening, llenroc stone, entrances and present use as the student union."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Willard_Straight_Hall_Main_Entrance.png",
+      "terms": "reference-only",
+      "use": "East gable composition, limestone portal, traceried window, side slits, finial and flag."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_-_Willard_Straight_Hall_(2025).jpg",
+      "terms": "reference-only",
+      "use": "Recent condition of the entrance, steps, low walls and lamps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_Willard_Straight_Hall_from_McGraw_Tower.jpg",
+      "terms": "reference-only",
+      "use": "North elevation, cross gable, turret, chimneys, lower flat range and relation to Ho Plaza."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_University_Willard_Straight_Hall_20240526.jpg",
+      "terms": "reference-only",
+      "use": "North elevation bay rhythm and window levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_willard_straight_hall_west_face.jpg",
+      "terms": "reference-only",
+      "use": "West gable buttresses, tall window, oriel, slits and crenellated terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Willard_Straight_Hall_(south-east_corner)_(June_14,_2019).jpg",
+      "terms": "reference-only",
+      "use": "South gable oriel, upper windows, dormer and corner chimney."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cornell_-_Terrace,_Willard_Straight_Hall.jpg",
+      "terms": "reference-only",
+      "use": "Historic view of terrace arches, buttresses and parapet."
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_36109_roads, segment beside the east front as drawn in the local pack",
+      "use": "Street edge where the court and south walk paving end",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/simmons-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Simmons Hall (MIT building W79), 229 Vassar Street, Cambridge. Measured: 117.9 by 16.3 m envelope and bearing, 31.5 m parapet, terraces with rims at 22.4 and 19.3 m, main rooftop units and panel frames, east canopy height and rear court wall, from the state roofprint and 2021 laser returns. The 1.017 m facade bay is fitted to those heights. Estimated: large opening positions, counted in bays by eye from public photos, recess depths, free-form window shapes, stair, storefronts, ducts, jamb color fields and lit rooms. The rear facade had little photographic evidence, so its corner notches and openings are estimates. Lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 232827_900809",
+      "use": "Site, footprint length and replacement mask for the generated building",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "All octree nodes to maximum depth within 80 m of -71.1015, 42.3571, clipped to the building",
+      "use": "Facade planes and bearing, parapet, terrace and roof deck heights, rooftop equipment positions, east entrance canopy and rear court wall",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 2025-03-18 and 2025-04-23, no restrictions. Three equal-height roofs separated by two paved terraces, two-tone slanted paving, dark glazed form on the west terrace, gridded panel frames on each roof including two rotated ones in the middle, white ducts and air handlers, pale parapet rim. Neighbors stand clear on all sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Simmons_Hall",
+      "terms": "reference-only",
+      "use": "Public photos viewed for bay counts, corner recesses, free-form windows, awnings, passage and stair, metal wall tones, jamb colors, guard rails and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Simmons_Hall",
+      "terms": "reference-only",
+      "use": "Address, 382 ft length, ten stories, nine windows in a typical single room and about 5,500 two-foot windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://web.mit.edu/facilities/construction/completed/simmons.html",
+      "terms": "reference-only",
+      "use": "Ten stories, anodized aluminum window grid, terraces and atria."
+    }
+  ]
+}

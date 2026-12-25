@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "boston/ventilation-building-1",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the state-owned Interstate 90 tunnel ventilation building on Dorchester Avenue, Boston 02111, beside the head of Fort Point Channel. No street number was found in the 2026 city records checked. Measured: the outside walls and orientation come from the city 3D model. The roof at about 25.2 m, parapet, slanted stacks rising from 35.7 to 41.5 m, stepped shafts at about 10 and 19 m, tall shafts at about 30 m, wall notches and larger roof units come from the 2021 lidar. Estimated: window openings and pane counts, cladding courses, accent panel positions, louvres, roof walks, colors, lamps and which panes are lit. The north and northwest faces were not visible in the ground photographs, so their openings are inferred from the other sides. The overhead photograph was compared by eye only. No photo, texture or traced outline is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-5GVIY-YN2TP-X60JD, sheet BOS_H_5",
+      "use": "Site, outside walls, orientation and ground level. Its single 25.8 m roof plane was compared with the lidar roof.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 140 m square centered on -71.0566262, 42.3465073, octree depth 11",
+      "use": "Heights and plans of the main roof, parapet, six stack volumes, nine shaft steps, two tall shafts, wall notches, roof units and steel court frame.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "MassGIS 2025 Aerial Imagery, captured between 2025-03-18 and 2025-04-23. Overhead check: stepped plan, light roof with grey service walks, eleven dark flue openings in six stacks, small roof units, stepped shafts on the south faces, open grid in the west court and the detached curved building to the north. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/package_show?id=property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0305365025: Dorchester Av, 02111, Commonwealth of Massachusetts, highway department use. Confirms owner and street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://graphics.boston.com/traffic/bigdig/vents.htm",
+      "terms": "reference-only",
+      "use": "Identity of Vent Building 1 on the north side of the channel beside the postal annex, and its exposed grey concrete with colored accents."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rolling_Bridge_Park_and_Ventilation_Building_1,_November_2020.jpg",
+      "terms": "reference-only",
+      "use": "South and west faces: pale panels, yellow and teal accents, two tiers of gridded windows, blue-grey parapet and slanted concrete stacks. Viewed for facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MassDOT_Ventilation_Building_1_at_night,_May_2022.jpg",
+      "terms": "reference-only",
+      "use": "Channel side at night: window arrangement, stepped shafts, cool interior light and red lamps on the stacks. Viewed for facts only."
+    }
+  ]
+}

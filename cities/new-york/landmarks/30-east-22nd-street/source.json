@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/30-east-22nd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the six-storey 1925 apartment house at 30 East 22nd Street. Measured from survey data: site, angle, plan, main roof about 17.4 m above the sidewalk, roof fall to the rear, parapets, and the two bulkheads (about 20.0 m and 21.3 m). Estimated by eye or designed: window sizes and exact bay spacing, floor lines, awning size, brick colours, bulkhead doors and louvres, small vents, roof hatch size and night lighting. The rear elevation was not visible in any permitted photo, so its three window bays are an assumption. The street photo is undated, and the awning and window air conditioners follow it. The roof is toned darker than the pale membrane in the overhead photos to limit how much it stands out from its neighbours at night. All lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016257, DOITT 589077",
+      "use": "Site position, frontage angle, plan outline and 57.24 ft main roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008500057",
+      "use": "Address, six floors, 26 x 68 ft building dimensions, elevator class D4 and 1925 year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT returns within 30 m of the site point",
+      "use": "Roof slope, parapet, bulkhead heights and extents, relative to classified ground returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYC OTI, captured 2024. Pale membrane roof, framed skylight on the west bulkhead, larger pale bulkhead at the east party wall, small hatch near the street, party walls to both neighbours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2014/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYC OTI, captured 2014. Unshadowed check that the same roof features and the open rear roof were present."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/flatiron-union-square/30-east-22nd-street/23765",
+      "terms": "reference-only",
+      "use": "Undated street photo and facts: six floors, 1925, buff brick, four window bays, dark sashes, two pierced-brick parapet panels, green awning at the east end, window air conditioners."
+    }
+  ]
+}

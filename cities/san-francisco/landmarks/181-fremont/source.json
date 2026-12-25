@@ -3,8 +3,8 @@
   "id": "san-francisco/181-fremont",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "181 Fremont. DataSF footprint and mask. Estimated height reference 247 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. The footprint predates completion. The current tower is fitted to later lidar returns.",
+  "checked": "2026-12-24",
+  "description": "181 Fremont. Original stylized reconstruction. Measured from USGS lidar returns: corner positions at the base, level 20, terrace and crown, the fold line on each face, the leaning north-east bay, the slanted parapet (about 214, 224, 214 and 230 m), the plant deck near 213 m and the largest rooftop boxes. DataSF footprints give the site, orientation and mask. They predate completion, so the tower is fitted to the later returns. The 247 m mast top is rounded: published figures run from 244.6 to 247 m and sparse returns near the mast reach about 249 m. Estimated: frame widths, floor and mullion spacing, terrace recess and chevrons, lobby recess and bays, level 3 truss pattern, fan and duct details, colors and lighting. The sawtooth glazing is simplified to flat facets with raised lines. The level 7 park bridge is omitted because the map has no matching rooftop park to meet it.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1825.14, 1527.24 m, radius 64 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, all nodes within 75 m of -122.39528311, 37.78975985 in Web Mercator scaled to ground metres",
+      "use": "Tower corners, facade folds, north-east bay, terrace opening, parapet, plant deck and mast position from local returns. Ground taken as 4.5 m.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,42 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey, captured 5-8 February 2025, 0.25 m, CC0 (metadata: https://www.fisheries.noaa.gov/inport/item/75476). Viewed only. Shows an open roof well inside a pale rim, two large fans at the east corner, a white central plant box, single diagonals on each tier, a dark terrace slot and a stepped north-east side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:181_Fremont_2.jpg",
+      "use": "Street view from the south, March 2021. Diagonal directions on the south-west and south-east faces, belts, terrace opening, pale green glass, light grey cladding and the mast corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:181_Fremont.jpg",
+      "use": "Street view from the south, March 2021. Terrace chevrons, slanted crown, truss openings above the lobby and the low neighbor at the corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.structuremag.org/article/181-fremont/",
+      "use": "Brace nodes near ground level and at levels 20 and 37, transfer trusses at level 3, corner mega-columns and the chevron frame between offices and homes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://level10gc.com/news_press/braced-for-the-future",
+      "use": "Base about 100 by 100 feet, faceted facade folding along the diagonals and 13 ft 4 in residential floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/181_Fremont",
+      "use": "Published heights, open-air terrace near level 39 and bridge to the rooftop park."
     }
   ]
 }

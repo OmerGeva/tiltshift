@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "new-york/hyatt-grand-central",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of 109 East 42nd Street, the former Commodore and Grand Hyatt, as it stood in the 2024 city overhead. NYC OTI footprint and roof survey establish the H plan, the 22.3 and 27.0 m court roofs, 89.8 m parapet, 92.9 m wing deck, 94.4 m plant room and 97.6 to 99.7 m penthouse. Cooling-tower records place six fan units. Estimates: glass color, 1.44 m bays, storey heights, base openings, restaurant depth, height and slope, viaduct door and canopy, rooftop walk depth, stack height and position, dish, flags, equipment heights, lighting and the plain paving that joins the surveyed sidewalk to the building. The 52 m restaurant length follows a published 170 ft figure. Signs are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 39026, BIN 1035383",
+      "use": "Address match, placement, street alignment, plan extents and comparison with the 98.7 m roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 39026, new-york/3/2_2/13",
+      "use": "CityGML roof faces in the district tile for the H plan, court roofs, wing decks, penthouse tiers and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012800030",
+      "use": "Address, 26 floors, 1919 construction and 1979 alteration year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1035383, source IDs 1212002034, 1212002035, 1212002036 and new units with global IDs starting bb0bce2a, 5ceb7576 and ea03224a",
+      "use": "Positions and plan sizes of the rooftop fan cells and smaller cooling units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-sidewalk",
+      "record": "Source ID 12380000258",
+      "use": "Curb positions and sidewalk width along 42nd Street, to limit the restaurant overhang.",
+      "url": "https://data.cityofnewyork.us/d/52n9-sdep",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-roadbed",
+      "record": "Source ID 12350002365",
+      "use": "Straight edge of the viaduct lay-by, for the position of the taxi entrance.",
+      "url": "https://data.cityofnewyork.us/d/i36f-5ih7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead imagery collected in 2024, exact date not given. Observed the H plan, pale penthouse roof with two lower strips, raised Lexington wing deck, three fans, tan plant room, round stack at the northwest corner, white dish south of the penthouse and the south court terrace. Viewed by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Hyatt_Grand_Central_New_York",
+      "terms": "reference-only",
+      "use": "Building history, glass recladding of 1978 to 1980, viaduct taxi entrance and 170 ft second-story restaurant over the sidewalk."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyatt_Grand_Central_New_York_from_One_Vanderbilt_2022.jpg",
+      "terms": "reference-only",
+      "use": "Rooftop equipment, stack, dish and court forms, by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyatt_Grand_Central_New_York_(54824182198).jpg",
+      "terms": "reference-only",
+      "use": "Mirror color, pane and spandrel rhythm, two-tier corner shop windows and flags, by eye. Taken September 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:E_42_St_Dec_2022_05.jpg",
+      "terms": "reference-only",
+      "use": "Curved eave, sloped glazing and steel brackets of the restaurant, by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:E_42_St_Dec_2022_11.jpg",
+      "terms": "reference-only",
+      "use": "Lower western section, louvers, storefronts and corner piers on 42nd Street, by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:GCT_Hyatt.jpg",
+      "terms": "reference-only",
+      "use": "Viaduct entrance canopy, chrome columns and paving, by eye."
+    }
+  ]
+}

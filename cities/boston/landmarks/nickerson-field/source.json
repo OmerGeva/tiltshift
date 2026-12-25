@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/nickerson-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Boston University's stadium at 285 Babcock Street: pitch, track, the surviving Braves Field right-field pavilion with its press box, masts and scoreboard. Measured from the city model and public lidar: stand footprint, cross-aisle, stair wells, rake, wall heights, press box volume, inner track edge, field level, four mast positions and heights, scoreboard extent and bench positions. Estimated: row count and depth, aisle positions, chair and red seat blocks, five lanes, regulation 120 by 75 yard soccer lines, rear wall bays, openings and gates, press box windows and supports, shed position and size, lamp counts, colours and night lighting. The ground is cut because the packed terrain grid is coarser than the sunken field. The object is raised about 0.35 m for clean surfaces, and a retaining wall meets the surrounding terrain. Lettering, logos, midfield artwork and advertising are omitted. The overhead photo was inspected by eye only and was not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS-GTBA1-YG0QW-0OVFF in sheet BOS_E_4, June 2026",
+      "use": "Grandstand footprint, cross-aisle, three stair wells, east landing, back wall and press box volume.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT returns within 125 m of -71.1190, 42.3535, all depths",
+      "use": "Track edge from return intensity, field level, seating rake, wall heights, four light masts, scoreboard and team bench positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n43w072, as packed in the Boston terrain grid",
+      "use": "Ground heights along the retaining wall and around the stand.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2025 Aerial Imagery, captured spring 2025. Top-down check: red track with lane lines and a sprint chute at the south-east corner, two-tone turf, pale bench rows, four chairback blocks in the lower deck, three stair wells, a small red seat block beside the west well, dark press box roof behind the back wall, scoreboard beyond the north-east bend, red-roofed police station and dormitories left as separate buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Capture season and resolution of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Nickerson_Field",
+      "terms": "reference-only",
+      "use": "Address, artificial turf and surviving right-field pavilion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.stadiumjourney.com/stadiums/nickerson-field-boston-university-terriers",
+      "terms": "reference-only",
+      "use": "March 2023 photos. Red press box with a window band, metal benches, grey chairs, red front wall and rails, lamp banks, red shed and scoreboard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BUNickersonFldStands.jpg",
+      "terms": "reference-only",
+      "use": "Overall stand proportions, red seat block, masts and press box placement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://deadballbaseball.com/2010/04/braves-field-and-boston-university/",
+      "terms": "reference-only",
+      "use": "Concrete perimeter wall with evenly spaced capped posts and red concourse rails."
+    }
+  ]
+}

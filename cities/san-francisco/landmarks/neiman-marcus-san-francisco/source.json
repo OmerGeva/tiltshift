@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/neiman-marcus-san-francisco",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Neiman Marcus, 150 Stockton Street. Outline from the city footprint. Parapet 27.5 m, terrace 23.0 m, upper storey 31.6 m, plant deck 32.9 m, lower Geary frontage 18.9 m, skylight and main equipment positions measured from laser returns relative to about 17.6 m NAVD88. Window, door and glazing sizes and positions are estimates judged by eye from photos, as are colors, floor levels in the glazed corner, the diamond size (enlarged for the map), the interior rotunda and night lighting. Shop windows east of the tall Geary bays and equipment details are illustrative. The rotunda and its 1909 dome are simplified, with no artwork copied. No sign lettering. A 2025 NOAA orthophoto was compared by eye for the roof layout. It was not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000451, filtered row 450. Pack san-francisco/3/1_2/147",
+      "use": "Site, orientation, outline, plan notches and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 9, 80 by 70 m half-extents around -122.4059098, 37.7873724",
+      "use": "Roof levels, parapets, penthouse, skylight, equipment positions and street slope",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey, captured 2025-02-05 to 2025-02-08. Confirmed the building stands, the faceted corner skylight, four pale units on the low terrace, bent upper-storey wall, sunken roof well, three units and a box on the plant deck, and the notched Geary edge.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Provider, capture dates and CC0 terms of the overhead photo.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check only. Parcel 0313018 is 150 Stockton Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/982",
+      "use": "Address, Johnson/Burgee design, 1981 to 1982 construction, retained rotunda and later square glazed corner.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://nilesbolton.com/neiman-marcus-union-square",
+      "use": "Facade bays, glazed corner, two-tone diamond granite, window groups and rotunda character.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://jimsteinhart.com/v/USCAF/CAF594.HTM",
+      "use": "Second angle on the glazed corner, granite tones and paired upper windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://therealdeal.com/san-francisco/2026/01/06/san-francisco-neiman-marcus-land-sold-by-saks-global",
+      "use": "January 2026 land sale. Search summary says the store stays under a long lease. The article itself could not be opened.",
+      "terms": "reference-only"
+    }
+  ]
+}

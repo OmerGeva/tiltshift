@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "city": "duke",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR NC_PHASE1A_2001, NC_PHASE1B_2001",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000242.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000242.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000243.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000276.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_002443.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_002446.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_003311.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1B_2001/LAZ/USGS_LPC_NC_PHASE1B_2001_003312.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Terrain estimated from local minima.",
+   "sha256": {
+    "USGS_LPC_NC_PHASE1A_2001_000242.laz": "e8c33cc61aab639b861215180a35ea3f7216ae8a62ad053d8fa5e821b5cfbfdb",
+    "USGS_LPC_NC_PHASE1A_2001_000243.laz": "42677027ddac49206b2aa33ec5cf9f2096664431f89c65f8abbe308dac3d8e0f",
+    "USGS_LPC_NC_PHASE1A_2001_000276.laz": "3ecf9007c1f3ef26e2a7dced2ef9d9ea92481f3c6605d0e3b6ac771e9eec2cab",
+    "USGS_LPC_NC_PHASE1B_2001_002443.laz": "44744f6746f9ed80836b2f0b6e227f5c184f2fefb43fd537901f32cca4ab7153",
+    "USGS_LPC_NC_PHASE1B_2001_002446.laz": "9e3c4253eec0a6e75489a64b5541e019d9cc90bb853c63e8523bc4ddfac12959",
+    "USGS_LPC_NC_PHASE1B_2001_003311.laz": "b6eb97afa979ec33a28eef42cd5fe651fada162f869a7b4c08dbeaffb81fcc03",
+    "USGS_LPC_NC_PHASE1B_2001_003312.laz": "f5d023e7ab7a3fac54ce6401145163d795e380434c09e3a5827f0f7b2607690d",
+    "survey.npz": "ba503ef127ff654aa68d31b8166eb2862c93b78ffc047c113447ce9adfe6b018"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 37063",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_37063_roads.zip": "f5475ade8fba294b5824da315e7d634d970216c9ff37dfa8d7ca0ad07d256acd"
+   }
+  }
+ }
+}

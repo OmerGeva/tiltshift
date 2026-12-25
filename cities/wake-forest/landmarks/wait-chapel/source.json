@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "wake-forest/wait-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Wait Chapel with its attached rear divinity wings, plaza portico, tiered steeple and the two curved arcades that spring from the hall. MEASURED from USGS lidar (points classified building/high vegetation at the steeple tip, 0.25 m local grid; heights above 290.7 m NAVD88 at the front walk): axis turned 37.75 degrees; steeple center local x 13.80, y 120.60 m; steeple tip 66.75 m; brick tower 11.9 m square; cornice 28.2 m; clock-stage cornice 34.2 m; belfry cornice 42.3 m; lantern top 48.5 m; portico 21.4 m wide with eave 12.1 and ridge 15.95 m; hall eave 14.3 and flat roof 18.4 m; stage roof 12.65 to 14.85 m; wings 9.65 m; rear entrance ridge 7.3 m; arcade deck 6.7 m, outer radius about 16.8 and inner 12 m. The supplied survey.npz has its maximum, 66.5 m, at row 572, columns 518 and 519; structure bounds including the arcades about x -46 to 38, y 101 to 187 m. ESTIMATED: column diameters and heights, entablature depth, belts, openings, clock diameter, trident and finial shapes, balustrades, steps, stage and pilaster depths, colors and lit rooms. The windows on the two long hall walls are inferred from the visible front bays because no permitted side view was found. No generated building existed here, so replace is empty. The arcades end openly where they meet neighboring residences, which are not modeled. No lettering, logos or clock numerals are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019, survey.npz and EPT nodes overlapping local x -75..105, y 45..225 m",
+      "use": "Placement, axis, outlines and every roof and steeple height listed in the description.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "use": "Overhead photo, NC OneMap / NC CGIA, State seam-line record dated 2026-03-10. Checked the green copper skirt around a dark flat hall roof, copper steeple and portico, copper strip between pale stage roofs, two pale L-shaped wings, small rear entrance and pale curved arcades. Terms: https://www.nconemap.gov/pages/terms. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UpperQuad_ACB.jpg",
+      "use": "Plaza view. Six front columns, stacked steeple, brick and limestone colors, half-round front windows and stone belt.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wait.chapel.png",
+      "use": "Frontal view. Corner finials, paired tower pilasters, eight-sided stages and balustraded arcades.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wait_Chapel_(2470678221).jpg",
+      "use": "Clock-stage pediment, belfry louvers, copper seams, ball and trident.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:WaitChapelatdusk.jpg",
+      "use": "Night appearance. Uplit white stages, dark windows, warm doorway.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://prod.wp.cdn.aws.wfu.edu/sites/223/2017/09/about-history-block1.jpg",
+      "use": "Rear elevation. Four-column entrance, steps, three window rows on the wings, brick attic and pediment.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://zsr.wfu.edu/special/exhibit/wfu-buildings-and-roads/wait-chapel/",
+      "use": "Identity, current use and the divinity hall at the rear as an original part of the building.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.wfu.edu/upcoming-events/wait-chapel-steeple-refurbishment/",
+      "use": "Steeple refurbishment scheduled from August 2023.",
+      "terms": "reference-only"
+    }
+  ]
+}

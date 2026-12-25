@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "texas-am/kyle-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the open-air football stadium as it stands after the 2013-2015 rebuild. MEASURED from USGS lidar: field centre and 38.8 degree axis, seating tier edges and heights, canopy outlines (top 56.8 m above the field), end stand rims (47.6 m south, 50.9 m north), corner building outlines and roofs (31.3 m, parapets 35 m), three entrance blocks (38.9-39.7 m), video board outline and top (68.6 m) and field goal positions. Heights are above the playing surface, about 104.2 m elevation; the plazas are 1.4-2.8 m higher. ESTIMATED: walls and soffits hidden under the canopies and decks, the back rows of both touchline upper decks, suite band and strut heights, bay counts and window sizes, arch dimensions, row and aisle spacing, flagpole spacing and height above a few scattered returns, colours, and display thickness. Exterior bays follow photographs by eye. The lidar dates from 2018, so the suites reported in the south mid deck from 2022 are only suggested by a glazed band. Signs, banners, stars, statues and lettering are left out or blank. The attached low athletics building to the south is a separate structure and is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_TX_RedRiver_3Area_B2_2018_LAS_2019 · survey.npz local bounds x -205..125, y -400..-60 m (rows 312-481, columns 409-574) · same-source EPT returns from 39 nodes at depths 0-10 clipped to local x -300..170, y -440..-30 m",
+      "use": "Site at local x -35.7, y -234.9 m (survey.npz origin -96.34, 30.612). Axis fitted to both canopy edges at 38.8 degrees. Goal returns 110 m apart set the field centre. Heights above the 104.2 m field: canopies 52.4 rising to 56.8, north rim 51, south rim 47.6, corner roofs 31.3 and 35, west entrance 39.7, main board 68.6. Tier edges fitted to profiles across each side and corner.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TX_RedRiver_3Area_B2_2018_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Straight-down USGS National Map imagery (capture date not shown by the service), viewed around 30.6099, -96.3404. Checked two pale canopies on the touchlines, open end stands, four corner buildings with inner roof houses, maroon seats low on the north and west, grey benches elsewhere, plain green field and the separate building attached to the south. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://populous.com/project/texas-am-kyle-field-redevelopment",
+      "terms": "reference-only",
+      "use": "Architect project page: 2015 completion, 102,500 seats, filled corners, canopies and corner towers. Photographs checked for raked brick piers, V struts, suite band, louvered canopy edge, light banks, tier order, unlettered field colours and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyle_Field_North_Side.jpg",
+      "terms": "reference-only",
+      "use": "2016 view of the north entrance: brick block, deep glazed bay with a pale arch, cream cornices, concrete rakers and rim poles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyle_Field_West_Side.jpg",
+      "terms": "reference-only",
+      "use": "2016 view of a side entrance: stone base, steel door canopy, split glazing, cornice and four louvers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TAMU_Kyle_Field_2022-01-14_1.jpg",
+      "terms": "reference-only",
+      "use": "2022 corner view: three tall arches per face, cream bands, stair block and north stand soffit. Confirms the arrangement after the lidar flight."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kyle_Field",
+      "terms": "reference-only",
+      "use": "Identity, address, 2013-2015 phases, current use, and reported 163 by 47 ft main and 54 by 36 ft corner displays."
+    }
+  ]
+}

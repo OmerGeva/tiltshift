@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/harvard-memorial-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Memorial Hall, 45 Quincy Street, Cambridge, including Annenberg Hall, the memorial transept, Sanders Theatre and the attached north service wing. Measured from 2021 USGS lidar: position, axis, wall lines, buttress spacing, eaves, ridges, tower stages, theatre roof rings and service wing heights. The regional footprint sits about 3 m west of the lidar roof, so the lidar sets the position. Lidar returns over the two north pavilions are irregular, so their spires mirror the clear returns on the south side. Estimated by eye: window sizes and sill heights, portal, tracery, slate band widths, colours, pinnacles, ironwork, lit rooms and lower walls hidden from the air. Inscriptions, busts, stained glass pictures and gargoyle figures are omitted or left as plain shapes. Overhead check used the MassGIS spring 2023 orthophoto for observation only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231699_902901",
+      "use": "Confirms the building, its extent and the single generated building this model replaces.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 returns to octree depth 12 within 85 m of 42.375889, -71.114917",
+      "use": "Placement, axis bearing, wall lines, eaves, ridges, tower stages, theatre roof rings and kitchen wing heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo by MassGIS, spring 2023, 15 cm. Observed striped slate on the hall and theatre, pale flat theatre roof deck, faceted theatre end with a gable on each side, four pyramidal pavilion roofs, square railed tower deck, and the dark flat service wing with rooftop equipment on the north side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Hall_(Harvard_University)",
+      "terms": "reference-only",
+      "use": "Site bounded by Cambridge, Kirkland and Quincy Streets, three-part plan, published tower height of 190 to 195 feet, and the 1990s tower reconstruction."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guides.library.harvard.edu/hua/MemorialHall",
+      "terms": "reference-only",
+      "use": "Harvard University Archives history. Names of the parts, 1956 tower fire and the rebuilt tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sanders_theater_2009y.JPG",
+      "terms": "reference-only",
+      "use": "Southwest view. Order of slate bands, hall windows and buttresses, tower stages."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Hall_(Harvard_University)_-_facade_view.JPG",
+      "terms": "reference-only",
+      "use": "South front. Window groups, portal, spires, lucarnes and the theatre's gabled bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:USA-Harvard_Memorial_Hall0.jpg",
+      "terms": "reference-only",
+      "use": "Layout of the rose window and the pavilion arcades."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tower_with_Clocks,_Memorial_Hall,_Harvard_University.jpg",
+      "terms": "reference-only",
+      "use": "Historic north side and theatre end. The clocks shown are no longer present and are not modelled."
+    }
+  ]
+}

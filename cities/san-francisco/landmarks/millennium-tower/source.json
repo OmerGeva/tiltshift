@@ -3,8 +3,8 @@
   "id": "san-francisco/millennium-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Millennium Tower. DataSF footprint and mask. Estimated height reference 197 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Millennium Tower at 301 Mission Street with its atrium and mid-rise. Original stylized reconstruction. Measured: DataSF footprints for placement and masks; USGS laser returns for the tower outline, both tilted crown planes (about 196 m falling to 187 m), 184 m bays, 181 m corner terraces, trench, plant deck, and the atrium and mid-rise heights. Heights are above local ground and rounded. Estimated: fin spacing and depth, the exact ends of the diagonal fin field, 3.09 m storeys, corner slot depth, shopfronts, canopy, roof equipment shapes, planting, mid-rise facade, colors and lit rooms. Overhead check: the USGS National Map imagery shows the roof at low resolution. The sharper USGS NAIP Plus mosaic smears this tower along an image seam, so it was used only for nearby roofs and streets. Neither states a capture date for this spot. No dimensions were taken from photographs.",
   "sources": [
     {
       "kind": "data",
@@ -17,9 +17,18 @@
     },
     {
       "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 2501 and 11570 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/3_3/11 and 22",
+      "use": "Mid-rise and atrium locations and replacement masks.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1746.62, 1599.92 m, radius 72 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d12, 85 m square half-width around -122.39617431, 37.79041474",
+      "use": "Tower outline, crown planes, terrace, roof plant, atrium and mid-rise heights from local returns.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +47,60 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.3974,37.7895,-122.3949,37.7914&bboxSR=4326&imageSR=26910&size=1000,960&format=png&f=image",
+      "use": "Overhead photograph. Provider USGS The National Map, capture date not stated. Checked the pale roof rim, diagonal central plant trench with a dark well at each end, and the roof's orientation beside the transit center."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3974,37.7895,-122.3949,37.7914&bboxSR=4326&imageSR=26910&size=1000,960&format=png&f=image",
+      "use": "Overhead photograph. Provider USGS NAIP Plus, capture date not stated. Checked neighboring roofs, streets and Salesforce Park. The tower itself is blended at a mosaic seam."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://handelarchitects.com/project/301-mission-san-francisco",
+      "use": "Glass and metal fins, chamfered faceted roofline, two-storey atrium linking tower and mid-rise."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Millennium_Tower_(San_Francisco)",
+      "use": "645 ft height, 58 storeys, blue-gray glass and 43 ft atrium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_Tower_from_Salesforce_Park.jpg",
+      "use": "South corner: fin field with a diagonal upper edge, pale floor bands on the corner volume, recessed glass slots."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_Tower_10042019.jpg",
+      "use": "South-west side: descending fin tops and chamfered slot beside the corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Salesforce_and_Millennium_towers,_San_Francisco_2023-07-18.jpg",
+      "use": "East corner: hanging fins whose lower ends descend round the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_tower_and_construction_in_SF_02.jpg",
+      "use": "Mission and Fremont corner: pale stone course above shopfronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Millennium_tower_and_construction_in_SF_10.jpg",
+      "use": "South-east drive canopy and mid-rise facade."
     }
   ]
 }

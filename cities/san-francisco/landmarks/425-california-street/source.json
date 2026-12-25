@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/425-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "425 California Street, a 1968 office tower at Sansome Street. Measured from USGS laser returns above local ground at 4.93 m: roof 109.0 m, parapet 110.0 m, bay tops 102.4 m, wall planes, bay centres (about 3.94 m apart), bay projection (about 0.65 m) and the main low roof plant. The published height is 109 m. Estimated by eye: 9.75 m two-storey base, 24 equal office floors of 3.86 m, bay width rounded to 2.4 m, mullions, window heights, storefront piers, bronze louvre height, west wall openings, roof surface colours, plant shapes, materials and all lighting. South bays start at 56 m because 241 Sansome Street hides the wall below, and that start is an assumption. Sign lettering and logos are omitted. The USGS NAIPPlus overhead image was inspected; the service did not return a capture date. The 2025 NOAA mosaic was also inspected, but its lean and seams remove this roof.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0005008, mblr SF0260001. Filtered row 5007. Pack san-francisco/3/2_3/154",
+      "use": "Location, outline, street-grid orientation and replacement mask. Adjacent footprints checked for overlap.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, 40 m square radius around -122.4013602, 37.7928182, local ground 4.93 m",
+      "use": "Wall planes, six bays per glazed face with spacing, width and projection, bay top, roof, parapet and plant heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map, capture date not returned. Flat roof with a pale perimeter walkway, tan-gray gravel field, a small pale box near the west edge, thin crossing tracks and low plant. No penthouse. Neighbours adjoin on the west and south. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "2025 NOAA NGS overhead mosaic, 5-8 February 2025. Inspected for roof layout. Building lean and mosaic seams omit this roof, so it settled only the neighbouring roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/425_California_Street",
+      "use": "Identity, corner, 1968 completion, 109 m height and storey count, which the page gives as both 26 and 29."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:425_California_Street.jpg",
+      "use": "Facade rhythm: six projecting bays on each street face, near-black bay sides, spandrel and paired window per floor, bronze louvres above the bays, pale west wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:425_California_St_-_Ground_Level.jpg",
+      "use": "Dark stone two-storey base, three wide glazed openings toward Sansome Street, plain fascia between floors, bays overhanging the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:425_California_St_-_More_Ground_Level.jpg",
+      "use": "Both street fronts and the masonry neighbours that adjoin the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:401_California_Street.jpg",
+      "use": "Crown louvres and dark openings at the northwest corner. The building shown is 425 California Street."
+    }
+  ]
+}

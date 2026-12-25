@@ -3,8 +3,8 @@
   "id": "new-york/the-biltmore",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Original model of 271 West 47th Street. NYC Open Data footprint and PLUTO lot identify the site. Simplified city survey roof planes at 13.9, 153.7 and 160.3 m guide the podium, tower and plant enclosure. PLUTO gives 52 floors. Intermediate setbacks, bay projection, glazing rhythms, colors, canopy, vents, stack and occupancy are estimates.",
+  "checked": "2026-12-24",
+  "description": "Original model of 271 West 47th Street, also 770 Eighth Avenue. Measured from public survey data: podium outline and 14.6 m roof, tower walls and corner notches, south wing roof at 111.8 m, prow from 58.3 m, main roof at 153.7 m, plant room, two tank positions and tops, larger roof units and entrance canopy position. Lidar wall returns repeat at about 2.76 m below the wing roof and suggest about 2.95 m above it. The model rounds these to 35 and 14 tower floors over three podium floors, matching 52 in PLUTO. CityRealty says 53. Window counts and order on the south and west fronts follow photographs, with widths estimated. North and east windows, podium facade, colors, tank construction, stack height, skylights, lawn, planting species and occupied rooms are estimates. Terrace trees interpret unclassified lidar returns 3 to 6 m above the podium roof. No clear permitted street-level photo of the podium was found.",
   "sources": [
     {
       "kind": "data",
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 990431, tile 3/0_4 building 423",
-      "use": "Survey roof outlines and elevations, placement and replacement mask",
+      "use": "Survey roof outlines and elevations, prow plan, placement and replacement mask",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,13 +37,28 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.cityrealty.com/nyc/midtown-west/the-biltmore-271-west-47th-street/26466",
-      "use": "Address alias, red brick, angled upper bays and skyline photo of roof equipment."
+      "use": "Address alias, architect, 53 floors, brick, angled upper bay. Skyline photo checked for the south wing, plant room, stack and water tank."
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/f05cbee3743bcf408139fd6e7e9ca4ee-f_b.jpg",
-      "use": "Street view photograph for the projecting glazed corner, window groups and setback sequence."
+      "use": "Photograph from the 47th Street corner checked for the glass prow and soffit, stepped corner windows, south window order, brick floor bands and grilles below the west windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "NYS ITS Geospatial Services orthoimagery, 2024 service, inspected at the site with the 2018 service. Exact capture day not stated. Checked the pointed southwest roof corner, lower south wing, notched east edge, plant room with two units, two round tanks to its east, north roof unit, podium lawn and row of skylights. No pixels measured or traced."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 40 m of -73.98698534, 40.76052618",
+      "use": "Wall planes, setback and roof elevations, floor spacing, prow soffit, tanks, roof units and canopy",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
     }
   ]
 }

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "austin/jamail-swimming-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The pool hall, lower west wing, two sloped stair towers, entrance pavilion and outdoor pool. Outlines, the building axis and pool shape follow the 2023 municipal survey, slightly simplified. Roof tiers, tower slopes, the ribbed west roof, plaza and terrace heights follow 2017 laser returns, generally to a few tenths of a metre. Estimated by eye: panel and window bay spacing, all openings on the north and west walls, doors, mullions, colours, roof seams, paving, lane colours, starting blocks, shade roof size, railings, benches, trees and lighting. The pool opened in 2020, after the laser survey, so its deck level is an estimate chosen to clear the map terrain. The sunken court along the east wall is filled by the coarse terrain and is not shown. The plaza falls to the sidewalk on an estimated slope. The indoor pools and seating are not modeled because the roof is opaque. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 715730 (3/1_2/26), 503474 (3/1_2/33)",
+      "use": "Site selection, hall and west wing outlines, building axis, stair tower and entrance projections, and replacement masks. Tile references identify survey volumes at full detail.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 In Ground Pool OBJECTID 684479, Patio 553724, Pavement 670483, Sidewalk 662571",
+      "use": "Outline of the outdoor pool, its deck, the southwest terrace and the MLK frontage path.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 371666 · 1920 ROBERT DEDMAN DR",
+      "use": "Address match for the site. The point lies inside footprint 715730.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c2 · local centre -97.7333408, 30.2798473",
+      "use": "Heights of the hall roof and parapet, sloped stair tower roofs, west wing profile, entrance pavilion, plaza, planted banks and terraces. Bare ground returns were compared with the map terrain. The survey predates the outdoor pool.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n31w098 around the hall, pool and entrance plaza",
+      "use": "Local grade below the model and the depth of retaining walls, read from the city's 32 m terrain grid.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo of the whole site by the USDA National Agriculture Imagery Program, served by the Texas Geographic Information Office, May to September 2022 (exact flight date not shown). Checked by eye: plain tan hall roof without skylights or large equipment, grey ribbed strip on the west wing between two flat gravel strips, projections at the north and south ends of the hall, narrow grey roof at the east entrance, L-shaped outdoor pool, small shade roof in its notch, and the separate blue-roofed shed to the north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down StratMap photo by Surdex for the Texas Geographic Information Office, acquired January 2021, listed as CC0. The service only returned the northwest part of the site. Checked by eye: roof ribs running down the slope, parapet coping, lanes and starting blocks at the north end of the pool, and the separate shed."
+    },
+    {
+      "kind": "reference",
+      "url": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/utm/tsc/",
+      "terms": "reference-only",
+      "use": "University building name, address, 1977 date and two 2011 photos. Checked by eye: pale tan masonry, blank shallow panels, five panels west of the south stair tower, tall dark bays on the east face, tower roof rising toward the hall, brick entrance plaza with dark railings and live oaks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tsc.utexas.edu/facilities",
+      "terms": "reference-only",
+      "use": "Indoor 50 metre pool, diving well and public grandstands, confirming the use of the enclosed hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thedailytexan.com/2020/08/31/texas-honors-swim-coach-eddie-reese-with-new-outdoor-pool",
+      "terms": "reference-only",
+      "use": "Search summary only. The article page could not be opened. Ten short course lanes convert to five long course lanes in the 2020 outdoor pool, consistent with the surveyed outline."
+    }
+  ]
+}

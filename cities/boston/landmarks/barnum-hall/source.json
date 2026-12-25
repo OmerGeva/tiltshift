@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/barnum-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Barnum Hall at 163 Packard Avenue, Medford. The state outline joins Barnum, its west and east wings and the attached Dana Laboratory in one record, so all four volumes are drawn to avoid leaving a hole. Roof edges and heights are measured from classified USGS returns, with zero at the front entry grade. Overhead photographs from 2025 and 2023 were compared by eye only. The quad front, porch, glazed stair and Dana's entry side follow public photographs, and their opening sizes are estimates. No usable photograph was found of the lawn side, the outer faces of the wings or Dana's north and street sides. Window groups there are illustrative, as are small vents, stone patches, shrubs, lit rooms and lamps. The bronze elephant, the entrance lions and all lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231223_906414",
+      "use": "Joined site outline of Barnum Hall, its wings and Dana Laboratory, and the generated building replaced by the mask.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, classified returns within 50 m of local east -4425, north 5855, read in December 2026",
+      "use": "Roof plan edges, roof levels, parapets, penthouse, skylight, rooftop units, porch depth and grade at each side.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 2025-03-18 and 2025-04-23. Checked the four joined flat roofs, tan gravel and gray front strip, white ribbed skylight, white air handler, penthouse units, brick forecourt and doubled ramp. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023. Confirmed the same roof layout and equipment as in 2025. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://access.tufts.edu/barnum-hall",
+      "terms": "reference-only",
+      "use": "Confirmed the address, 163 Packard Avenue, and the front entry, arched windows, red stair wall and stone colors by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://now.tufts.edu/2019/10/31/new-beginning-barnum-hall",
+      "terms": "reference-only",
+      "use": "Window count on the quad front, balcony, precast band, louvered penthouse and the 2019 window renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dana_Laboratory_-_Tufts_University_-_IMG_0925.JPG",
+      "terms": "reference-only",
+      "use": "Dana Laboratory entry side. Three storeys of five precast window bays, paler fieldstone, entry hood and glazed stair link."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Barnum_Museum_of_Natural_History",
+      "terms": "reference-only",
+      "use": "Dates of the wings and Dana Laboratory, and the flat roof built after the 1975 fire."
+    }
+  ]
+}

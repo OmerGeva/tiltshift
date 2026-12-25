@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "washington-dc/bender-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Bender Arena, the main hall of American University's Sports Center, with its attached west annex. Measured: the 51.2 by 80.4 m hall, the wing outline and alignment from the 2023 District footprint, the 14.33 m hall roof from the height survey, and the surrounding grade. Reported: the annex is about 51 ft tall with a third level and terrace. Estimated: the annex's two-storey roof at 8.6 m, its block divisions, bay widths, windows, canopies and roof plant, the hall's south service doors, joints and north areaway, and the size and position of rooftop units. The south side was not seen in a clear photo. The current annex is drawn on the older wing's surveyed outline, which the 2025 overhead photo shows it closely follows. The roof is opaque, so the court and seating are not visible and are not modeled. Left out: the roof solar array, whose layout is absent from the 2025 photo, the footbridge to the Meltzer Center, which is absent from this map, and all signs, logos and roof graphics. The aquatic center, parking garage and Butler Pavilion stay as surveyed neighbors. Original simplified geometry, colors and lighting.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-places",
+      "record": "PLACE_NAME_ID 11419, OBJECTID 35734678",
+      "use": "Site identification and location using the District record for AMERICAN UNIVERSITY SPORTS CENTER BENDER ARENA.",
+      "url": "https://www.arcgis.com/home/item.html?id=f323f677b3f34fe08956b8fcce3ace44",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Points of Interest. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 140695",
+      "use": "Hall and west wing outline, alignment and replacement of generated building washington-dc/3/-11_10/101. Neighboring OBJECTID 133236 and 152711 were checked and left in place.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 140695",
+      "use": "Hall roof at the 14.33 m median. The 18.18 m maximum bounds the rooftop units. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 3DEP elevation at 36 points within 75 m of 38.9377 N, 77.0899 W",
+      "use": "Sloping grade around the hall, about 104 m at the west edge to 111 m at the east, for wall depth and door levels.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo by the DC Office of the Chief Technology Officer, flown March 27, 2025, CC BY 4.0. Checked by eye: flat white hall roof, five long rooftop units, a new raised gray deck east of center, the annex under construction in stepped blocks with a recessed plant area beside the hall, and the lower aquatic center roof along the east side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Ortho2023/MapServer",
+      "use": "Overhead photo by the DC Office of the Chief Technology Officer, flown May 2023, CC BY 4.0. Checked by eye: the same five units on a clear roof, the older west wing on the surveyed outline, and the service road at the south end.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://perkinseastman.com/projects/alan-and-amy-meltzer-center-for-athletic-performance-and-sports-center-annex-scan-american-university/",
+      "use": "Tan windowless brick on the hall with a dark coping. Annex bays of red-brown brick, gray metal panels and stacked windows, triple doors below a flat canopy, and the set-back upper level.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.american.edu/communityrelations/campus-plan/upload/zco-20-31b-american-university.pdf",
+      "use": "Zoning order 20-31B. Annex height of about 51 ft, three levels, masonry with gray metal panels, terrace and connection to the hall.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bender_Arena",
+      "use": "Address at 4400 Massachusetts Avenue NW, 1988 opening, and the uses that share the Sports Center.",
+      "terms": "reference-only"
+    }
+  ]
+}

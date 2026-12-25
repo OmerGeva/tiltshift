@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/75-hawthorne-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "75 Hawthorne Street, the 20-storey tower of Hawthorne Plaza. Original geometry. Measured from the DataSF footprint and USGS laser returns: axes, 52.5 by 38.5 m tower, northwest ledge at 6.8 m, terraces at 25.8, 37.1, 60.0 and 71.5 m, roof at 82.9 m, equipment to about 90 m, all above a 12.5 m ground elevation. Estimated: storey height, window sizes and bay positions, spandrels, grilles, crown mullions, rear and side facades (assumed to follow the photographed front), planting, colours, equipment shapes and night occupancy. The parked window-washing rig appears in the laser survey and may move. The adjoining 95 Hawthorne building is outside this model.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39925,37.7845,-122.39685,37.7864&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP through USGS The National Map, tile m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the stepped long sides, dark sloped glass around a pale rectangular roof, central plant with a framed unit towards the northeast, forecourt planting and the joined lower building to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/hawthorne-plaza-75-hawthorne-street/",
+      "use": "Address, 1987 completion and exterior photos. Checked cream facade, single square windows, two-storey openings near the base, glazed upper corners, recessed entrance, steps and planters."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://structurae.net/en/structures/hawthorne-plaza",
+      "use": "Building name, 1987 completion and office use, from a search summary."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/hawthorne-plaza/32371",
+      "use": "Published 91.1 m height and 20 floors, from a search summary. The page itself refused automated access."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001117, filtered row 1116. Pack san-francisco/3/3_2/109",
+      "use": "Location, orientation, outer footprint, ground height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 75 m half-width square around -122.3980372, 37.7854703",
+      "use": "Terrace and roof heights, setback positions, sloped crown, rooftop equipment and forecourt level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

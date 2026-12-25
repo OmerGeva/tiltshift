@@ -3,14 +3,14 @@
   "id": "san-francisco/sutro-tower",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Sutro Tower. DataSF footprint and mask. Estimated height reference 298 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated. Tripod, bracing and antenna lengths are simplified.",
+  "checked": "2026-12-24",
+  "description": "Sutro Tower, rebuilt from full-density USGS lidar and the DataSF tower footprint. Measured and rounded: tower axis, leg bearings (60, 180 and 300 degrees counterclockwise from east), leg lean, triangular leg section about 2.8 m a side, waist at about 168 m, deck tops at about 57, 117, 170, 200 and 232 m above local ground near 254.8 m, thin strut near 142 m. The footprint gives the crossarm tips, about 32.5 m from the middle of each side. Published facts: 297.8 m height and 45.7, 18.3 and 30.5 m leg spacing at base, waist and top. Estimated: paint band heights, girder haunches, truss panels, cable sizes, footings, mast lattice and antenna diameters, the other two mast heights, deck equipment, dishes, panel antennas and red lights. All three masts use the arrangement seen during the 2020 antenna replacement. The transmitter building and neighbours stay in the generated survey. Overhead check: USGS NAIP Plus image of 18 May 2022, used by eye only.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 9086,62169,168288 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-7_-5/52, san-francisco/3/-7_-5/54, san-francisco/3/-7_-5/80",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Tower location, crossarm plan and tip positions, and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -3243.36, -2308.15 m, radius 87 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, all levels through d10, 160 m square centred on -122.452815, 37.755204",
+      "use": "Leg positions, lean and section, waist, deck and truss elevations, bracing layout.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/Sutro_Tower",
-      "use": "Identity and architectural context of Sutro Tower."
+      "use": "Checked 297.8 m height, leg spacing at base, waist and top, and the 2019-2020 antenna replacement."
     },
     {
       "kind": "data",
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP via USGS, frame m_3712213_sw_10_060_20220518, captured 2022-05-18. Observed one leg west and two east, open triangular decks, red crossarms overhanging both ends, pale lower legs, the transmitter building against the south-east leg and a separate shed to the north-west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutro_Tower_from_Grandview.jpg",
+      "use": "Viewed for plated girders with curved haunches, white and red open trusses, crossed cables, mast guys, order of paint bands and panel antennas on one leg."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sutro_Tower_during_antenna_modifications,_January_2020.JPG",
+      "use": "Viewed for the replacement masts: pale lattice below a smooth red cylinder."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sutrotower.com/faq",
+      "use": "Checked 977 ft height, 834 ft base elevation, three legs and white and aviation orange paint."
     }
   ]
 }

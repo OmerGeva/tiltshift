@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "pepperdine/stauffer-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model measured from the USGS lidar survey. In the local pepperdine frame the chapel spans about x 152 to 177, y -132 to -107 m. Measured: axis 44.9 degrees south of east; vault 24.3 m long; crown 11.25 m above the 107.03 m terrace; vault cross section; side ledges at 6.0 m and 5.8 m from the axis; three raised window bays per side at 8.3 m, about 5.5 m apart; end glazing recessed about 0.85 m with bars near 1.2 m apart; mast on the axis 6.6 m behind the front; cross arms at 19.97 m. Estimated: cross tip 20.5 m (no return above the arms), mast and pedestal diameters, inner arch curve and crown, arched side opening width and glazing, five columns of glass, door leaves, planter size, materials and occupied rooms. The 32 m map ground smooths the hilltop and sits 2.0 m below the measured terrace at the model centre, so the floor is raised 2.1 m to its true level and an illustrative grass bank fills the difference on the ocean side. The stained glass composition is protected artwork and is not drawn. Panes carry arbitrary plain tints. The forecourt fountain and its bird sculpture, side doors, surrounding trees and other campus buildings are omitted. The pack has no generated building here, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT nodes to depth 12, local x 130-195, y -150 to -88, and survey.npz height rows 446-458, cols 588-600",
+      "use": "Position, axis, terrace level 107.03 m, vault length and section, crown 11.25 m, ledges 6.0 m, window bays 8.3 m, glazing planes and mast to 19.99 m",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS NAIP Plus, public domain, capture date not returned by the service. Viewed for EPSG:3857 window around local x 105-205, y -170 to -70. Confirms a plain white vault running northwest to southeast, three small raised bays on the southwest side, a paved entrance court, a paved area beyond the ocean end, parking to the southwest and separate tree crowns. No pixels were measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pepperdine.edu/about/our-story/history/chapel.htm",
+      "use": "Identity, continuing use, two glazed end walls and six side windows. The entrance photo was viewed for the white shell, exposed arch rim, dark gridded glass, central brown doors, low side ledge, mast pedestal and planters.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pepperdine.edu/spiritual-life/images/spiritual-life-chapel.jpg",
+      "use": "Mast proportions, flared foot and plain cross seen from the entrance side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pepperdine-graphic.com/wp-content/uploads/2019/10/IMG_2814-Online.jpg",
+      "use": "Interior photo. Five columns of glazing in the ocean window and tall two-pane arched side windows. The glass composition was not copied.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pepperdine.edu/spiritual-life/hub/content/a-brief-history-of-stauffer-chapel.pdf",
+      "use": "Dedicated 4 November 1973, remodelled later, six arched side windows and glazed walls at either end.",
+      "terms": "reference-only"
+    }
+  ]
+}

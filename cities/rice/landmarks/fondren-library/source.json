@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "rice/fondren-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Fondren Library (1949, west wing 1969, west entrance 2005-06), identified as the building closing the west end of the Academic Quadrangle. MEASURED from USGS lidar in a frame centred 4 m west, 127 m north of the pack origin and turned 24.3 degrees: wall lines, all roof and parapet levels, the arcade plan and height, eight west projections, west canopy height and rooftop plant. Heights are above the 14.4 m median ground return. ESTIMATED by eye: window counts, sizes and sills, arch count, radius and spring line, colours, door details and night occupancy. The garden sides, north end and north reading room are only partly documented and use the rhythm of the photographed sides. Slots are shown only on the south returns of the west bays, where a photo supports them. The mast to 25.3 m rests on two returns; its type is unknown. The survey is from 2018. Later rooftop changes were not verified; news and permit searches on 2026-12-24 found no demolition or replacement. Two cloister links from the arcade ends to neighbouring halls, the entrance sculpture, medallions, banners and lettering are omitted. The coarse pack terrain sits about 0.2-0.4 m below surveyed grade here, so the model is raised 0.25 m to meet the drawn ground. No generated building exists here, so replace is empty. Overhead check: a USGS NAIP Plus orthophoto was inspected and compared with the straight-down render; its service returned no capture date for this location.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Coastal_B1_2018 (survey.npz sha256 1fa10d87fbf8, plus 393,634 EPT points): local east -75 to 75 m, north 55 to 205 m; ground returns median 14.4 m",
+      "use": "Position, 24.3 degree bearing, wall lines and heights. Tower 39.4 x 15.5 m, roof 18.65, parapet 20.45; south block roof 15.7, parapet 16.05; north block roof 12.85, parapet 13.8; west wing 82.2 m long, roof 12.7, parapet 13.95; low rooms 6.8-7.0, parapets 7.1-7.35; arcade roof 5.77, parapet 6.5; plant 21.15, mast 25.3 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Coastal_B1_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS and USDA, public domain, capture date not returned. Confirmed the stepped blocks, pale roofs with a grey roof on the north block, notched west edge, projecting centre arcade and links to neighbours. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Fondren_Library,_Rice_University.JPG",
+      "terms": "reference-only",
+      "use": "East front on 2012-11-10. Brick and limestone, three tall tower windows, two and five tall windows on the flanks, four small upper windows, three arches in the projecting centre. Not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Fondren_Library",
+      "terms": "reference-only",
+      "use": "Identity, 1949 dedication, 1969 wing and 2005-06 renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ricehistorycorner.com/2013/01/16/fondren-library-part-iv-just-awful/",
+      "terms": "reference-only",
+      "use": "West wing photos. Projecting brick bays, sideways window slots with four openings, pale plinth, slate panels between east side windows. Not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.linbeck.com/project/rice-fondren-library-renovation/",
+      "terms": "reference-only",
+      "use": "East front photo, tall dark-framed reading room windows behind the arcade, and the added west entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.rice.edu/tag/fondren-library",
+      "terms": "reference-only",
+      "use": "Library still in use in 2026."
+    }
+  ]
+}

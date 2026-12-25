@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "wisconsin/memorial-union",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1928 central block and Commons wing and the 1939 theater wing at 800 Langdon Street. Measured from 2017 lidar, in pack metres and elevation above 260 m: central hip x 402-440, y 126-151, eave 22.5, ridge 27.4, chimney tops 29.7; Langdon pavilions 18.4 and loggia balcony 13.9-14.3; stair 5.4 to 8.2; Commons hip x 444-468, y 125-171, eave 18.6, ridge 22.3; dining deck 7.1; theater hall x 368-392, y 162-197, convex roof 17.7-21.9; stage tower x 366-392, y 148-162, ledge 29.4, highest return 33.6; canopies 8.8, 9.1 and 12.1. The rendered terrain at the origin is 263.6 m, so model heights are these values less 3.6 m. Estimated from photos: window sizes and spacing, floor lines, arch and balustrade proportions, wall setback under eaves and canopies, glazing under the decks, lake-side and Park Street window layout, colours and lit rooms. A single lidar return at (419.7, 115.7) reaches 19.7; it is read as the flag or pole top, and the pole is placed on the lawn at y 109.8 by estimate. The survey predates any later roof plant changes. Inscriptions, carved figures, medallions, banners and lettering are omitted, as are the Terrace furniture, stage and trees, which are outside this building. Check against 40,932 class 6 returns: median difference 0.03 m, 80% within 0.5 m and 90% within 1 m; larger differences are mostly along edges and small roof plant. Straight-down view compared with the overhead photo: roof layout, pale and grey roofs and decks agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WI_DaneCo_2017 EPT, local bounds x 355-485 m, y 110-220 m (pack origin -89.405, 43.075); nodes to depth 9 plus tiles/wisconsin/survey.npz",
+      "use": "Position, plan breaks, terraces, stair, eaves, ridges, chimneys, canopies and maximum heights of every main volume. Class 7 noise removed; profiles taken every 2 m from individual returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WI_DaneCo_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map orthoimagery, capture date not stated, viewed for local x 340-500, y 100-260. Checked the pale hall roof, grey stage tower, pale flat roof west of the central hip, green hips, wraparound deck and terrace trees. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Union,_University_of_Wisconsin,_Langdon_Street_and_Park_Street,_Madison,_WI_-_54303356848.jpg",
+      "terms": "reference-only",
+      "use": "Langdon Street front: five-arch loggia, balcony, five attic bays, paired arches and triple windows in the pavilions, twin chimney pots, flagpole, stone colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_of_UW_Memorial_Union.jpg",
+      "terms": "reference-only",
+      "use": "Commons wing south end: five bays, three entrance arches, two balconies, four window rows, eave cresting and the recessed link."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Union_Terrace_2024.jpg",
+      "terms": "reference-only",
+      "use": "Lake side in September 2024: Commons window rows, glazed dining level under a thin deck, chimneys, stage tower and the current form of the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Union_and_quadrangle.jpg",
+      "terms": "reference-only",
+      "use": "Relationship of green hipped roofs, stage tower and front pavilions seen from Library Mall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://asset.library.wisc.edu/1711.dl/YET2GJHGISNMU82/E/file-2a272.pdf",
+      "terms": "reference-only",
+      "use": "Historic structure report: identity, 1928 and 1939 phases, sandstone and limestone, green tile, plain stage tower, convex hall roof, glass block on Park Street, wraparound metal canopies and narrow vertical light panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://union.wisc.edu/visit/memorial-union",
+      "terms": "reference-only",
+      "use": "Current name and address, 800 Langdon Street."
+    }
+  ]
+}

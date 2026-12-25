@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "purdue/purdue-bell-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Purdue Bell Tower alone. Measured from USGS lidar: position, plan rotation of about 40 degrees (+/-2), shaft half width 2.35-2.4 m, string courses near 14.4, 20.5, 26.6 and 32.7 m, pier and arch-stage ledges near 5.4 and 8.5 m, clock-stage half width about 2.25 m, belfry sill near 37.0 m, tie beams near 40.1 m, eave near 42.6 m and roof planes meeting at 47.8 m. The highest return is 47.6 m, on the roof cap. Lidar did not resolve the thin finial, so its tip uses the published 160 ft (48.77 m); photographs suggest the real mast may stand slightly taller. Estimated by eye: passage and arch widths, plinth batter, joints, brick recess, clock size, hoods, belfry posts, arches, bells, rib count, colours and lighting. The base is partly hidden by trees in the photographs consulted, so the four matching openings are an interpretation. Clock dials carry ticks and hands only. No names, seals, plaque or lettering. No generated building exists here, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "IN_Statewide_Opt2_B2_2017. Pack survey.npz height cells x 161 to 169 m, y 25 to 33 m from the pack origin. EPT nodes 6-30-22-31, 7-61-45-63, 8-123-90-127, 9-246-180-255 and 10-492-361-510 clipped to x 145 to 185, y 10 to 50",
+      "use": "Site, plan and heights. Tower centre at x 164.76, y 30.45 m; local ground 189.90 m; pack maximum 47.7 m and EPT maximum 47.58 m above it. Roof fit of 64 returns gives apex 47.8 m, slope 2.2 and rotation 40 degrees; wall fit of 64 returns gives half width 2.35 m and rotation 39 degrees. Ledges read from return clusters.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/IN_Statewide_Opt2_B2_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "use": "Overhead photo. State of Indiana orthoimagery, Tippecanoe 2023, 6 inch, stated CC0. Observed a diagonal square plan, pale hips and parallel ribs on a dark pyramid, a white finial, one white hood per visible face, three visible string courses and splayed pale corner piers. No connected buildings. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead photo, capture date not established. Confirmed the tower stands free among trees west of the mall. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Purdue_Bell_Tower",
+      "use": "Identity, 160 ft height, 1995 completion, four clock faces and four bells.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arboretum.purdue.edu/explorer/features/bell-tower",
+      "use": "Current listing by the university, four Heavilon Hall bells and the 1995 dedication.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Bell_Tower_Purdue_University_2016_02.jpg",
+      "use": "Belfry posts, open corners, tie beams, ribbed roof, hoods and brick bays.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_belltower.jpg",
+      "use": "Face-on proportions of the clock stage, belfry arch and finial.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_16.jpg",
+      "use": "Banded limestone corner piers, battered plinth, pier cornice and arched openings at the base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Bell_Tower_night.JPG",
+      "use": "Backlit clock dials, white belfry interior light and dark outer faces at night.",
+      "terms": "reference-only"
+    }
+  ]
+}

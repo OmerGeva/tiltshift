@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "washington-dc/1667-k-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "1667 K Street NW, a 12-storey precast office building of 1983 at 17th and K Streets on Farragut Square. Measured inputs are the District's 2023 roof outline, including the two 17th Street recesses and the northeast step, and the 2024 lidar roof statistics. Estimates by eye: 3.10 m storey spacing (the published typical slab spacing is 9 ft 8 in), 7.7 m arcade, 40.9 m coping, 45.2 m plant room, reveal depths, pier widths, the K Street recess, roof paths, terrace and equipment. The alley facade and northeast windows had no clear photograph and are inferred from the street facades. Night occupancy and shop lighting are illustrative. No signs or logos. Overhead check: District orthophotos of 2025 and 2023 were inspected at the same orientation for the roof layout and neighbors. Nothing was traced or measured from them.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 2663",
+      "use": "Plan, alignment, 17th Street recesses and replacement of generated building washington-dc/3/-2_2/35.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 2663",
+      "use": "Main roof at the 40.19 m median. Plant room bounded by the 45.86 m maximum. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer/exportImage?bbox=-77.03863,38.90263,-77.03772,38.90342&bboxSR=4326&imageSR=26985&size=1100,1220&format=png&f=image",
+      "use": "Overhead photo. Open Data DC, Office of the Chief Technology Officer, 2025 orthophoto, exact day not stated. Long gray plant room with an open twin-fan cooling well at its north end, condensers along the east side, southwest terrace, pale paths, notched parapet, alley to the north and the lot-line neighbor at 1629 K Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer/exportImage?bbox=-77.03863,38.90263,-77.03772,38.90342&bboxSR=4326&imageSR=26985&size=1100,1220&format=png&f=image",
+      "use": "Overhead photo. Open Data DC 2023 orthophoto, exact day not stated. Green planted roof in leaf season and the same roof equipment and terrace.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0",
+      "use": "Master Address Repository identity check. Active address 1667 K Street NW, MAR_ID 279291, lies inside footprint 2663. The Davis Building at 1629 K Street is the separate neighbor.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://akridge.com/property/18/1667KStreetNW",
+      "use": "Completion in 1983, 12 floors and corner photograph. Storey and bay counts, precast frame, dark recessed glass, open top-floor loggia, slots, granite base and entrance position.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://res.cloudinary.com/jll-global-cmg/image/upload/v1770302979/Prod/DealX/Doc/68034a30-6c57-4c33-b240-75e614b7f38a/JLL___1667_K___Executive_Summary.pdf",
+      "use": "2026 owner summary. Current existence, year, 12 stories and 9 ft 8 in typical slab spacing.",
+      "terms": "reference-only"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/vosburgh-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Site, 8.46 x 23.90 m plan, bearing and 24.18 m roof come from the footprint record. The 25.0 m parapet follows the 82 ft height in DOB filings. Original simplified geometry. Storey levels, gable profile and peak (26.57 m), bay widths, window sizes, relief depth, colours and rooftop unit heights are estimates by eye. Ornament is reduced to abstract curls, tiles and leaf bands and the carved head is an abstract keystone. The rear wall was not visible in the references, so its material and windows are assumed. The storefront is a neutral design without signs because the former restaurant was stripped out under a 2025 permit. The footprint record gives 1950 as the year, while the reference article gives 1888. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://www.brownstoner.com/architecture/building-of-the-day-418-420-fulton-street-the-w-c-vosburgh-building/",
+      "terms": "reference-only",
+      "use": "Building name, 1888 date, Parfitt Brothers, Queen Anne style. Photos viewed for the white painted front, storey and bay count, paired maroon sash, arched pairs, ogee gable, plain side wall and covered second floor. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead imagery, exact flight date not listed. Flat dark roof in shadow, pale parapets on both long sides, thin rear edge, three small units in the street half. Lower roofs abut both sides. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2022 overhead imagery. Clearer view of the same dark roof, side parapets and three units."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2018 overhead imagery. Earlier roof before the replacement, used to confirm that the current roof is newer."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/ic3t-wcy2.json?bin__=3000442",
+      "terms": "reference-only",
+      "use": "DOB job filings for 418 and 420 Fulton Street. Six storeys, 82 ft height and the roof replacement signed off in 2020."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/rbx6-tga4.json?bin=3000442",
+      "terms": "reference-only",
+      "use": "DOB NOW permit for the 2025 interior demolition of the ground floor restaurant. Confirms the building still stands."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 771768, BIN 3000442",
+      "use": "Position, bearing, plan dimensions, roof height 79.34 ft and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001560013",
+      "use": "Check address (418 FULTON STREET), six floors and 28 ft lot frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 3000442, three records",
+      "use": "Positions of the three rooftop units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

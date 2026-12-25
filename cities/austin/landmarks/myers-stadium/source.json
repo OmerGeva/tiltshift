@@ -3,14 +3,14 @@
   "id": "austin/myers-stadium",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "An open soccer ground and athletics track between two very different stands. A level playing surface sits above the sloping approaches. The bend radius, pitch dimensions, equipment, lane staggers, stand divisions, seating colours and press box details are approximations.",
+  "checked": "2026-12-24",
+  "description": "An open soccer pitch and nine-lane track between a low west stand built against a parking deck and a taller two-part east stand. Measured from the 2017 point cloud: stand fronts, backs and slopes, the lower tier turning the northeast bend, the two higher blocks, end wings, deck, sunken ramp, three shade roofs, press box, stair pavilion, curved pier screen height, scoreboard sizes, eight light masts and grass extent. Municipal records give the west portals, apron, jump pits and end buildings. Estimated: row counts, lane line widths, lane staggers, pitch markings, throwing circles, runway lengths, facade bay rhythm, window positions, lamp counts, night occupancy and all colors. Orange center seating follows undated federal overhead imagery; older photos show plain aluminum there. Overhead photo search: the USGS National Map view below was usable. StratMap 2021 returned only a placeholder pattern, StratMap terms were not stated, and the USGS and USDA NAIP export services timed out.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
-      "record": "2023 OBJECTID 463679 (3/2_3/3)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "record": "2023 OBJECTIDs 463679, 716988, 507225",
+      "use": "West block outline, seven portal notches, south locker rooms and the two buildings at the ends of the east stand. These three survey volumes are replaced.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433a4, 3097433c2 · local centre -97.73005656, 30.28257225",
-      "use": "Cross-sections distinguish the high mast returns from the two 10 to 15 m grandstands, low west concourse and two raised boards behind the ends.",
+      "use": "Elevations, return intensity and cross-sections of the stands, deck, ramp, roofs, pier screen, boards, masts, grass edge and track apron.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -37,7 +37,7 @@
       "kind": "data",
       "dataset": "atx-surfaces",
       "record": "2023 OBJECTID 512169",
-      "use": "Athletics ground axis and usable extents of the running track.",
+      "use": "Track apron outline and the two sand pit openings beside the west stand.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -74,6 +74,42 @@
       "url": "https://a.espncdn.com/sec/media/2020/NCAA%20Soccer%20Rule%20Book.pdf#page=11",
       "terms": "reference-only",
       "use": "Check the pitch against the regulation dimensions for intercollegiate soccer."
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Top-down photo from the USGS National Map, mostly NAIP 2017 to 2021 by its service notes, exact date not given. Moody Center site is still under construction. Shows red surfacing across both bends, a square-ended grass field, gray and orange west seating blocks, pale east seating turning the northeast corner, shade roofs and a long ramp on the west deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Mike_A._Myers_Stadium",
+      "terms": "reference-only",
+      "use": "Straight and curve lengths of 82 m and 118 m, nine lanes, natural grass and a board at each end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mike_A._Myers_Stadium_-_panoramio.jpg",
+      "terms": "reference-only",
+      "use": "Two east seating tiers, two higher blocks, paired piers joined by beams, paired light masts, flat parking deck and its rectangular openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Myers_stadium.jpg",
+      "terms": "reference-only",
+      "use": "West bleachers with portals at track level, brick press box with a dark glass band and pale coping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MyersStadiumMAIN.JPG",
+      "terms": "reference-only",
+      "use": "East stand in 2016. Concrete lower rows, aluminum upper benches, red-brown steel edge, piers and white spotting booth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mike_myers_stadium_2007.jpg",
+      "terms": "reference-only",
+      "use": "Red surface behind the goals, curved lower rows and north scoreboard."
     }
   ]
 }

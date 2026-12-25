@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "boston/harvard-art-museums",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the single museum building at 32 Quincy Street, Cambridge. It has the 1927 Fogg Museum on Quincy Street, the 2014 cedar wing on Prescott Street, the glass roof lanterns and the start of the ramp shared with the Carpenter Center. Measured from USGS 2021 lidar and the MassGIS outline: wall lines, rotation, roof and parapet heights, slate profile, lantern slopes, winter garden extents, podium, south lawn and ramp levels. Estimated from photographs by eye: window sizes and rows, the unseen side bays of the Fogg, cornice depth, the underside of the cedar overhang, the recessed ground floor, the Prescott Street ramp, mullion spacing, solar panel sizes, materials, colors and night lighting. The sunken court on Broadway follows the map's smoother ground. The carved cartouche, inscription, banners and all lettering are omitted. The generated Carpenter Center included the low ramp as a 15 m wall, so only that arm is trimmed and closed with a plain wall. A small generated block southwest of the Fogg (STRUCT_ID 231738_902661) is absent from the 2021 lidar and 2025 photo but is left unchanged.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231781_902697, SOURCE MAGIS, SOURCEDATA USGS 2013 30CM ORTHO",
+      "use": "Site, orientation and outer outline of the Fogg and Prescott Street wing. Replaces generated building 3/-8_4 number 27.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231773_902638",
+      "use": "Extent of the low shared ramp trimmed from the Carpenter Center outline, generated building 3/-8_4 number 14.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT to depth 12, 120 m window centered on -71.1145, 42.37415",
+      "use": "Wall lines, 10.7 degree rotation, parapets, slate profile, both glass lantern planes, cedar roof, winter gardens, podium, lawn and ramp elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Boston pack terrain grid at the object origin, 9.05 m",
+      "use": "Ground datum subtracted from the lidar elevations.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, flown March 18 to April 23, 2025, level 20 tiles around -71.1145, 42.37415. Inspected for a white flat Fogg roof with gray slate edges and small round skylights, two hipped glass lanterns with a narrow equipment slot between them, solar panels along the east and south of the cedar roof, a fin and winter garden to the north, a winter garden to the south, round lawn skylights, and a curving ramp to the Carpenter Center. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Publisher page for the overhead photo. It states that all imagery is available for public use and distribution, with no restrictions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://harvardartmuseums.org/about/renovation-and-expansion",
+      "terms": "reference-only",
+      "use": "Address at 32 Quincy Street, the November 2014 opening, three gallery floors and the new glass roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.harvardmagazine.com/2013/09/fogg-museum-reinvents-itself?page=all",
+      "terms": "reference-only",
+      "use": "Aligned Quincy and Prescott entrances, light gray cedar boards, winter gardens at the north and south ends, the glass slot and the ramp."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Fogg_Museum_building_of_the_Harvard_Art_Museums_from_Quincy_Street,_Harvard_University,_Cambridge,_Massachusetts.jpg",
+      "terms": "reference-only",
+      "use": "Quincy Street front: brick and limestone, pedimented windows, blind panels, balustrade, doorcase and granite steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harvard_Art_Museums_(54941166385).jpg",
+      "terms": "reference-only",
+      "use": "Prescott Street and Broadway corner: cedar overhang, recessed glazing, concrete podium, ramp, railings and north winter garden."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HarvardArtsMuseums.jpg",
+      "terms": "reference-only",
+      "use": "Lantern and cedar wing seen from Broadway."
+    },
+    {
+      "kind": "reference",
+      "url": "https://divisare.com/projects/275458-rpbw-harvard-art-museums-renovation-and-expansion",
+      "terms": "reference-only",
+      "use": "One south side photograph: seven window columns, four rows, stone band, south winter garden and lawn. No drawings used."
+    }
+  ]
+}

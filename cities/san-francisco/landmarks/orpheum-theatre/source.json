@@ -3,8 +3,8 @@
   "id": "san-francisco/orpheum-theatre",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Orpheum Theatre. DataSF footprint and mask. Estimated height reference 25 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Orpheum Theatre (1926), 1192 Market Street. Original stylized reconstruction. Measured: site outline from the DataSF footprint; heights above local ground and roof layout from classified USGS laser returns, rounded: office roof 16.4 m, cornice 16.7 m, tiled street parapet 17.9 to 18.9 m, central gable 20 m, blade sign top 20.9 m, auditorium vault 21 to 22.4 m, stagehouse roof 25.3 m, light court, light well, stair penthouse and larger rooftop units. Checked by eye in photos: bay counts, arcades, window grouping, tiled parapet, oval attic openings, entrance composition and colors. Estimated: storey levels, opening sizes, ornament, marquee and poster cabinet dimensions, small rooftop units, rear wall pilasters and doors, stagehouse parapet height, night lighting. All signs, marquee faces and poster cabinets are blank. Figurative ornament is omitted. Overhead check: USGS NAIP Plus image captured 2022-05-18, compared with a straight-down preview at the same orientation.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 125.23, 369.18 m, radius 94 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, within 60 m of -122.41457858, 37.77932619. Median ground return 16.25 m",
+      "use": "Roof heights, parapet profile, gable, blade sign and marquee projection, light court, penthouse and rooftop equipment positions.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -32,6 +32,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS National Map / USDA NAIP, raster m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the tiled Hyde and Market parapets, central gable, light court and well, auditorium and stagehouse roofs, four pale stage hatches, rooftop units and the join with the white building to the northeast. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Orpheum_Theatre.jpg",
+      "use": "2017 street view. Bay counts on the corner and Market Street, arcades, dark window frames, blind ground arches, blade sign and marquee positions.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Orpheum_Theatre_04.jpg",
+      "use": "Entrance gable composition, window columns, small tiled side roofs and sign mounting.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sanfranciscotheatres.blogspot.com/2017/06/orpheum-theatre.html",
+      "use": "Opening year, architect, rebuilt 1998 stagehouse, and the Hyde Street bay count and blank auditorium wall seen in a 2011 photo.",
+      "terms": "reference-only"
     }
   ]
 }

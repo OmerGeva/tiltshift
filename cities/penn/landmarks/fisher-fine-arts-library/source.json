@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "penn/fisher-fine-arts-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the library and its attached wings, built 1888-90 with 1905, 1915 and 1931 additions. MEASURED from the local USGS lidar survey and points of the same two registered 2015 surveys, within local x 84..134 m, y -80..-6 m: axis turned 8.7 degrees clockwise; origin at x 110, y -42 with 15.26 m ground elevation. Elevations in metres: west grade 16.9, 34th Street grade 13.9, main eaves about 33.2-34.0, main ridge 41.5, crossing deck 41.8-42.4, tower roof 43.8-44.8, battlements 45.9, chimney 50.5, flagpole tip 59.2 from a single return, apse ring eave 22.2, porch ridge 28.0, east wing 24.0-24.8, gallery 26.2, glass stack 32.7 stepping to 22.1, south wing roof 32.4 and skylight 34.0. Tower measures about 11.5 x 11.5 m, apse radius 7.1 m, outer ring radius 12.2 m, south wing 32.6 x 10.3 m. Horizontal edges are good to roughly 0.5 m. ESTIMATED by eye from reference photos: window sizes, sill levels, floor bands, arch openings, stair tread count, colours, attic gable spacing, finial shapes and skylight framing. South and rear window rhythm is the least certain. The survey dates from 2015; the 2025 city overhead photo shows the same massing and roof layout. The owner lists an exterior restoration through fall 2026 and no massing change. Lettering, shields, the carved emblem and sculptural gargoyles are omitted or reduced to plain forms. No generated buildings exist in this local pack, so replace is empty. Surrounding buildings and trees are absent from the pack.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "terms": "reference-only",
+      "use": "City of Philadelphia 2025 overhead orthophoto, exact capture day not stated. Observations: tile hipped roof with ridge and east cross gable, flat dark crossing deck with copper edges, ring of attic gables and seven dark roof lights on the low apse ring, tower battlements with north chimney, cross-gabled porch with west and north stairs, stepped glass stack roof, long skylight and small vents on the south wing, mechanical units on the east wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA NAIP overhead image, capture date not returned. Cross-check of building identity, neighbours and roof layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://facilities.upenn.edu/maps/locations/fisher-fine-arts-library-anne-and-jerome",
+      "terms": "reference-only",
+      "use": "Identity, 220 South 34th Street address, 1890 date, and exterior envelope restoration begun 2025 with completion expected fall 2026. West elevation photo for materials and window arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Fisher_Fine_Arts_Library",
+      "terms": "reference-only",
+      "use": "Current use, building history, glass-roofed stack, 1905 Lea, 1915 Duhring and 1931 gallery additions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/72001154_text",
+      "terms": "reference-only",
+      "use": "National Historic Landmark form: materials, hipped tile roof with cross gable, conical apse roof, 95 ft tower and rusticated basement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/pennsylvania/philadelphia/univpafurness/furness.html",
+      "terms": "reference-only",
+      "use": "West, east and apse photos: bay rhythm, battlement pattern, gables, porch arches, chimney and spouts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FisherLibrary.JPG",
+      "terms": "reference-only",
+      "use": "West elevation including gallery and south wing: materials and relative arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Details_of_Apse,_Furness_Library,_Univ._of_Pennsylvania.jpg",
+      "terms": "reference-only",
+      "use": "Apse attic gable, copper gutter, tile and finial character."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Furness_Lib_east_side_1_UPenn.JPG",
+      "terms": "reference-only",
+      "use": "East bay window form and materials. Inscriptions and shields omitted."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz sha256 a0f52dbcc202b7122e1b457e150d6a3351ab1a54daf89fadfef45cb660198051, height pixels rows 472-508 and cols 554-578; EPT points from both registered 2015 surveys, local bounds x 60..150, y -110..20 m",
+      "use": "Siting, 8.7 degree clockwise rotation, footprint extents and roof elevations",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

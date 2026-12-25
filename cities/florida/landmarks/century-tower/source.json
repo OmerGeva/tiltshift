@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "florida/century-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured from USGS 3DEP lidar (FL_Peninsular_FDEM_Alachua_2018): centre, near-zero rotation, shaft faces, ledge, belfry sill, shoulder, roof deck, parapet and turret heights. Local centre is x 550.48 m, y 89.53 m in the Florida pack frame. Estimated by eye from reference photos and simplified: pier and bay divisions, corner notches, louvres, arch spring and crown, tracery, pendants, finials, belfry wall thickness, portal and step sizes, paint colours, and the bells and frame (a sparse suggestion of the 61-bell carillon). The portals on the south and west follow photos. The bases of the north and east faces were not clearly visible, so they carry only the stone band. The survey dates from 2018. University recital listings through 2026 indicate the tower remains in use. Published completion dates differ (1953 and 1956). The local pack has no generated buildings, so nothing is replaced. The inscription, plaques, signs and neighbouring buildings are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_FDEM_Alachua_2018 · tiles/florida/survey.npz height rows 554-558, columns 785-789 · EPT returns within local x 536-570 m, y 72-106 m",
+      "use": "Bounds x 545.98-554.98, y 84.98-94.05 m. Median class 2 ground 50.51 m elevation. Heights above it: ledge 34.6 m at 9.4 by 9.6 m across, shaft 9.0 by 9.1 m, belfry sill 37.6 m, upper stage 8.5 by 8.8 m, shoulder 42.9 m, roof deck 45.3 m, parapet 46.0-46.4 m, turrets 46.9-47.7 m. The 2 m survey grid peaks at 47.0 m here.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Alachua_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-82.34391350,29.64826613,-82.34267415,29.64934871&bboxSR=4326&imageSR=3857&size=900,900&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS The National Map (USGS and USDA). Matching service record m_2908222_sw_17_030_20230126, captured 2023-01-26 at 0.3 m. Shows a square pale flat roof with heavier corners, brick south and west sides visible through image lean, red paving to the south, the road to the west and the separate red-roofed auditorium to the east. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Century_Tower_(University_of_Florida)",
+      "terms": "reference-only",
+      "use": "Identity, location, published height of 157 feet, 61 bells and differing completion dates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://arts.ufl.edu/programs-schools/school-of-music/carillon-studio",
+      "terms": "reference-only",
+      "use": "Current use as the university carillon tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gville_UF_Century_Tower01.jpg",
+      "terms": "reference-only",
+      "use": "South and west faces: recessed brick bays, notched corners, four louvres and paired openings per face, stone crown and both portals."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Gville_UF_Century_Tower_door01.jpg",
+      "terms": "reference-only",
+      "use": "Stone portal with stepped top, segmental hood, paneled double door and steps. Inscription omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UF_CenturyTower1.jpg",
+      "terms": "reference-only",
+      "use": "Belfry tracery, corner turrets, pendants and central finials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Century_Tower_at_night.jpg",
+      "terms": "reference-only",
+      "use": "Belfry openings and ledge floodlit at night above a mostly dark brick shaft."
+    }
+  ]
+}

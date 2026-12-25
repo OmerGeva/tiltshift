@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/mit-media-lab",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of MIT Building E14, 75 Amherst Street, Cambridge. Measured from USGS 3DEP returns: bearing 24.6 degrees, plan of each tier, roof heights of about 20.5, 22.4, 26.5, 28.3, 29.6 and 31.7 m above local ground, the canopy slope, the drum radius of 8.75 m and the atrium roof slope. The regional outline joins E14 to the Wiesner Building (E15) and lies about 4 m east of the laser returns, as do its neighbors on the map. The model is shifted by 4.2 m east and 0.5 m south in its own frame to meet E15 as drawn. A building cut removes only the E14 part, and a plain wall closes the exposed end of E15. Estimated: the split between facade bays, floor lines, mullion and window rhythm, stair and planter layout, columns, roof equipment, colors, lit rooms, and the whole east and courtyard facades, for which no clear photo was found. Pipe screens are drawn as metal panels with a few thin lines in place of individual pipes. No artwork, logos or lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233986_901209",
+      "use": "Combined E14 and E15 roof outline. Map position, bearing, party wall and the limits of the building cut.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, octree depth 12, returns within the STRUCT_ID 233986_901209 block",
+      "use": "Bearing, plan dimensions and roof elevations of every tier, canopy slope, drum radius, atrium roof and local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured between 2025-03-18 and 2025-04-23. Viewed at 42.3604, -71.0873. Checked the white roofs, L-shaped blue-green atrium glazing, round drum, curved southwest canopy, open plant well beside a closed roof with three small skylights, and the narrow joint with E15. The item states no restrictions. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/8235-mit-media-lab",
+      "terms": "reference-only",
+      "use": "Six levels, double-height laboratories, pipe screen panels 4 ft wide and 26 ft 6 in tall, maintenance catwalks, aluminum-clad lecture drum, sloped canopy over a top terrace, corner entrances and links to the Wiesner Building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://capitalprojects.mit.edu/projects/media-lab-complex-e14",
+      "terms": "reference-only",
+      "use": "Project identity and a dusk photo of the south and west sides: order of screened, glazed and solid bays, set-back lobby, round columns and lit canopy underside."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/MIT_Media_Lab",
+      "terms": "reference-only",
+      "use": "Daytime corner photo: two screen tiers above an open ground floor, corner steps and grey metal tones."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.media.mit.edu/about/about-the-building/",
+      "terms": "reference-only",
+      "use": "Architect, six floors, floor area and relation to the Wiesner Building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.media.mit.edu/contact/",
+      "terms": "reference-only",
+      "use": "Address check. Building E14 is 75 Amherst Street. The adjoining Wiesner Building, E15, is 20 Ames Street."
+    }
+  ]
+}

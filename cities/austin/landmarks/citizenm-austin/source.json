@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "austin/citizenm-austin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Measured: municipal 2023 outline, axes, 62.3 m maximum height above its recorded base, and 2017 ground levels. The map datum is the ground near the middle of the site, about 1.5 m above that base, so the charcoal parapet is set at 60.8 m. Estimated by eye from reference photographs: the split between the silver slab and charcoal wing, the east face of the south leg, storey heights, pool deck level, annex steps, facade depths, colours, rooftop equipment sizes and lit rooms. The east wall was not visible in a reference and is left plain. No 2017 laser return shows the hotel because the site was then open. The Calhan Hale street mural, the Hilda Palafox roof mural, logos and lettering are omitted; plain colour fields and blank red panels stand in. A separate utility enclosure south of the outline appears in the 2025 photo but not in the surveyed outline, and is not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 594752 (3/-1_0/24)",
+      "use": "Site, L-shaped outline, axes, base elevation and MAX_HEIGHT of 204.34 US survey feet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 313980 · 617 COLORADO ST",
+      "use": "Address match. The point falls inside the selected outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7435917, 30.2690697",
+      "use": "Ground returns only: pavement falls about 1.8 m from the northwest to southeast corner. The survey predates the hotel, so it gives no building height.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.austintexas.gov/image/rest/services/AerialMosaics/Aerials2025/ImageServer",
+      "terms": "reference-only",
+      "use": "City of Austin 6-inch orthophoto, January 2025, inspected through the city's AerialImagery_WebMercator service. Top-down check of the completed hotel: long pool and pale deck along Colorado, taller L-shaped service roof to the east, two grey air handlers, a two-row ten-fan bank, lift head and a low pale annex roof in the southeast notch. City terms offer it for geographic reference without warranty. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.marriott.com/en-us/hotels/auscm-citizenm-austin-downtown/photos/",
+      "terms": "reference-only",
+      "use": "Current identity and address. Exterior and roof photographs viewed for bay and floor counts, silver and charcoal cladding, red seam, raised corner, lounge band, pool terrace and annex."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hospitalitynet.org/announcement/41010630.html",
+      "terms": "reference-only",
+      "use": "Seventeen storeys, 344 rooms, January 2024 opening, concrete and Baskervill as architects, commissioned murals to leave out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.turnbridgeeq.com/portfolio/617-colorado-street/",
+      "terms": "reference-only",
+      "use": "Developer listing for the hotel at Seventh and Colorado."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/city-tech-academic-complex",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "New York City College of Technology Academic Complex, 285 Jay Street, Brooklyn, completed 2018. Measured from the May 2017 city lidar: main block about 34.4 by 94.3 m, bearing 2.7 degrees clockwise of north, roof 45.9 m, parapet 47.0 m, tallest plant about 55 m above local ground, vault curve from about 16 m at the block to 16.8 m and down to 12.9 m at the east eave, south portal 18.1 m, and the main rooftop boxes. Lidar edges replaced the municipal outline because that polygon was entered manually and is a few metres wider with a different bearing. Its 1908 construction year belongs to the earlier school on the lot. Estimated by eye from photographs: soffit at 19 m, 7 m overhang, floor divisions, atrium depth, vault profile below the overhang, bay counts, louvers, canopy, flagpole and colors. The courtyard elevations and most interior details are illustrative. Lit rooms are invented. All signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_987190.copc.laz and 20170504_987192.copc.laz, flown May 2017",
+      "use": "Outline, bearing, roof and parapet levels, east wing roof curve, rooftop plant boxes and ground levels.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1264063, BIN 3414138",
+      "use": "Building identity, L-shaped plan check, 150 ft roof height and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001310001",
+      "use": "Check the address (285 Jay Street), eight floors and the public ownership of the lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2024. Checked the pale rectangular roof with plant grouped at the south, twin exhausts, clear north deck, salmon theatre roof with three small hatches, open courtyard and the separate dormitory to the southeast. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.perkinseastman.com/projects/the-city-university-of-new-york-city-tech/",
+      "terms": "reference-only",
+      "use": "Building identity, architect, corner overhang, clear atrium, orange vault passing under the block and evening lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Academic_Complex_(New_York_City_College_of_Technology)",
+      "terms": "reference-only",
+      "use": "Public photographs from several angles. Checked floor count, tile frame, etched and clear panes, yellow piers, channel glass, south louvers, portal, awning and flagpole."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bdcnetwork.com/building-team-awards/article/55145661/new-yorks-stem-epicenter-and-career-gateway",
+      "terms": "reference-only",
+      "use": "Eight storeys, translucent channel glass, theatre above the gymnasium and corner atrium."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "Department of Buildings filings for BIN 3414138. Existing height 149 ft and eight storeys, confirming the building stands."
+    }
+  ]
+}

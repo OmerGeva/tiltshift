@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/emma-west-flats",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Emma West Flats, a 1905 brick apartment building at 511 West 7th Street on the corner of Nueces. The municipal outline, 9.95 m wide and about 18.6 m deep including the front gallery, sets the plan and the -17.4 degree axis. Classified 2017 lidar sets the final position about 1.4 m south of the traced roof, with the brick front, gallery edge, 9.25 m parapet, sloping roof, lower rear bay, three rooftop units and a ground fall of about 3 m across the lot. Heights are relative to NAVD88 147.19 m, the median ground near the building. Gallery floor and soffit levels, column and window sizes, the parapet thickness and bay spacing are estimates by eye. The west side, rear openings, basement lights, room lighting and planting are illustrative. Municipal permits show no demolition at this address and its address point was maintained in April 2025. No sign lettering or marker text is reproduced.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.74820,30.27016,-97.74778,30.27054&bboxSR=4326&imageSR=3857&size=900,942&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, public domain. The service did not return a capture date. Checked a pale rectangular roof, grey equipment near the centre and a second group to its south, the narrower rear bay, street trees north and west, and the open yard behind. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Emma_West_Flats_(1_of_1).jpg",
+      "terms": "reference-only",
+      "use": "October 2019 street view of the north front. Buff brick, white two-level gallery with four columns on brick piers, three windows and two doors below, three windows and one door above, stone lintels and corbelled parapet. Viewed only for facts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/100010021/100010021.pdf",
+      "terms": "reference-only",
+      "use": "West Downtown Austin Historic District nomination. Inventory lists 511 W 7 ST, 1905, Classical Revival, contributing. Photo 16, captioned 517 W. 7th Street and cited in the text as the Emma West Flats, shows the east side with single and paired windows, gallery returns and parapet vents."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/Details/5453006451",
+      "terms": "reference-only",
+      "use": "Recorded Texas Historic Landmark 6451. Name and address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.waymarking.com/waymarks/WMTDXC_Emma_West_Flats",
+      "terms": "reference-only",
+      "use": "One apartment on each floor with a basement, built in 1905."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/resource/3syk-w9eu.json?original_address1=511%20W%207TH%20ST",
+      "terms": "reference-only",
+      "use": "City construction permits. Office remodelling in 1983 and reroofing in 2014, with no demolition record."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 654552 (3/-1_0/44)",
+      "use": "Outline width, depth, rear bay and axis. MAX_HEIGHT 37.81 US survey feet above the recorded low grade agrees with the lidar equipment tops.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 372072 · 511 W 7TH ST",
+      "use": "Address match for the site, about 3 m from the building centre.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7479882, 30.2703596",
+      "use": "Building position, parapet, roof slope, gallery roof and floor, rear bay, rooftop units and surrounding grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

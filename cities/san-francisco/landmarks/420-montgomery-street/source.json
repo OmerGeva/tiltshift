@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/420-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "420 Montgomery Street, renamed 450 California, at 37.79341, -122.40232 (parcel 0239/026). The 1959 former Wells Fargo head office, 12 storeys, still standing. Measured: outline and mask from the DataSF footprint. Angle, wall lines and roof tiers from USGS laser returns, relative to local street level: roof slab 59.4 m, north wing 54.4 m, service spine 65 m, plant penthouse 64 m, west strip 58.4 and 61.1 m, planted court, Montgomery annex 14.2 m stepping to 20.3 m. Estimated by eye: base height, storey height from the tiers divided by the counted floors, bay widths, window sizes, Leidesdorff bay count (that front was seen only obliquely), portal curve and depth, terrace setback, small roof equipment, colours and lit rooms. Overhead check: NOAA's public domain mosaic of 5-8 February 2025, 0.25 m. The tall building leans in that image, so it was used only to understand the layout. No pixels were measured, traced or used as texture. Lettering, logos and the red bank signs and canopy are left out. The roof deck planned by the new owner is not shown. Original geometry.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA National Geodetic Survey, 2025 ortho-rectified 4-band mosaic of San Francisco, Oakland and Richmond, captured 5-8 February 2025, CC0. Overhead check: planted square court with four small roof lights on its east side, louvre bank along the west spine, plant penthouse between the halves, brown gravel tray and steel equipment frame on the north wing, five joined window bays and one separate column on Sacramento Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS NAIP Plus overhead view of the block, capture date not established. Confirmed the court, floating roof edge, spine and annex position against 400 and 456 Montgomery Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.redcodevelopment.com/new-gallery-1",
+      "use": "Owner photographs, 2025. Counted 11 bays and 10 regular floors on California Street over a two-storey base. Noted pale stone, ribbed aluminium spandrels, thin roof over a recessed terrace, corner screen, concave entrance, white west wall and the tan granite portal on Montgomery Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfstandard.com/2025/10/01/redco-wells-fargo-san-francisco/",
+      "use": "Ownership and identity in October 2025. Photograph used to understand the Montgomery Street portal, glass wall and planters."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://finance.yahoo.com/news/wells-fargos-longtime-f-hq-182618639.html",
+      "use": "Built 1959, 12 storeys, renamed 450 California. Renovation expected from the second half of 2026, with a roof deck planned."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Muni_route_1_California_trolleybus_at_Leidesdorff_Street,_November_2025.jpg",
+      "use": "Sacramento Street front in November 2025: stone wall beside a wide aluminium-framed window group and ground-floor glazing. Confirms the building was standing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address and lot check only: active parcel 0239026, 450 California Street. No parcel geometry used."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000727, area_id 727, mblr SF0239026. Filtered row 726, pack san-francisco/3/2_3/146",
+      "use": "Location, outline and replacement mask. Neighbours 2986 (456 Montgomery) and 3076 (400 Montgomery) checked for the mask edge.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 75 m around local centre 1205.25, 1932.06 m",
+      "use": "Orientation, wall lines, roof tiers, court, penthouse and annex heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

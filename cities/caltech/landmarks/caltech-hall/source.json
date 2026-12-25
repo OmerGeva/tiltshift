@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "caltech/caltech-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Caltech Hall, formerly Millikan Library (completed 1967, renamed 2021, still standing and in use). Origin ground is 233.64 m from the local USGS ground grid. Measured from USGS 3DEP lidar: 23.2 x 22.0 m tower, 44.3 m parapet, 44.7 m core crowns, 39.7 m lower roof deck and raised roof slabs, 48.15 m highest mast return, projecting east and west cores with bowed faces, octagonal pavilion plan and 5.4 m roof, terrace, pool edges, footbridge crown and planter positions. Edges are good to about 0.3 m. Mast returns are sparse. Estimated by eye from photographs: window size and spacing, rib and pier widths, arch profile, granite joints, vent grids, band heights, pavilion glazing and rib taper, stairs, downlights, mast arms, water level and all colours. The storey height of 4.27 m divides the measured deck height into the published nine floors. The unseen return walls of the west core repeat the east side. Small roof units are simplified. Occupied rooms at night are invented. Overhead check: the USGS Imagery Only photo shows a pale roof with a darker northwest well, light equipment near the middle and east, the wide west core, the separate white pavilion and the pool, all consistent with the survey. Its exact capture date is not published in the service. The sharper USGS NAIP Plus photo leans and has a mosaic seam across the tower, so it confirms the west facade and pavilion but not the roof. LA County LARIAC imagery was not used because its licence is restricted. The Water Forms sculptures, lettering, a temporary event tent, trees and neighbouring buildings are left out. No generated building exists in this pack, so replace is empty. The pool surface and footbridge sit about 0.15 m above their surveyed level so the coarse 8 m ground mesh does not cover them.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 222,639 returns in local bounds x -150..-20, y -170..-80 m, plus the pack's survey.npz grid. Measured crop x -132..-52, y -146..-106 m from origin -118.125, 34.138",
+      "use": "Tower x -115.2..-92.0, y -136.5..-114.5 m; parapet 277.95 m, core crowns 278.3 m, roof slabs 276.5-277.3 m, lower deck 273.3 m, mast tops 281.5-281.8 m elevation; west core to x -119.9, east core to x -89.3; pavilion centre -79.65, -125.63, apothem 7.45 m, roof 239.0 m; terrace 234.1 m; pool edges, footbridge and planter positions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-13149800.8,4047134.0,-13149680.0,4047254.8&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "USGS overhead photo, capture date not stated by the service. Checked the pale roof, northwest well, central equipment, west core, white octagonal pavilion, pool and neighbours. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13149800.8,4047134.0,-13149680.0,4047254.8&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "USGS NAIP Plus overhead photo, capture date not identified. Checked west facade composition, pavilion shape, pool and footbridge. The tower leans and a seam hides its roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://caltech.edu/map/milestone/43",
+      "terms": "reference-only",
+      "use": "Identity, Flewelling and Moody design, black granite and white cement panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thomasguignard.photo/2024/07/20/caltech-hall-millikan-library/",
+      "terms": "reference-only",
+      "use": "2019 photographs and history. Renaming, concave cores, pavilion over the pool, vents, window shape and roof masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Caltech_Hall_2022a.jpg",
+      "terms": "reference-only",
+      "use": "2022 west front, current name, planters, downlights, frame and masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MillikanBuilding2010.jpg",
+      "terms": "reference-only",
+      "use": "Southeast view, arcade, window wall and pavilion proportions by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Millikan_Library_1968.png",
+      "terms": "reference-only",
+      "use": "Three bays, five windows to a bay, eight window storeys and the arched roof screen."
+    }
+  ]
+}

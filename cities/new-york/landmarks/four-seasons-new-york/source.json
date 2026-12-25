@@ -3,14 +3,14 @@
   "id": "new-york/four-seasons-new-york",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The 204 m hotel roof and the service cap just above it correspond to separate measured levels. The narrow central shaft, clipped corners and stepped north and south wings use the city roof planes. Window and parapet proportions are estimates.",
+  "checked": "2026-12-24",
+  "description": "Footprint, cruciform plan, setback positions and heights, clipped plant roof and octagonal cap come from the city footprint and roof planes. Steps under about 1 m are squared up, and paired wings use one averaged height. The 209.1 m top is the footprint roof height, against 208.4 m in the older roof model. The city shows the plant roof as a flat 202.7 m block. Its slope from 190.4 m, louvres and skylights are estimates based on photographs. Storey spacing, window sizes, lanterns, blind circle, portal, canopy and flagpoles are estimated by eye. The 58th Street openings are generic estimates. Flags are plain cloths. The 2024 overhead was compared with a straight-down preview. It confirms the stepped arms, open cap, louvred slopes and terrace skylights, while the lowest terraces are in shadow.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 122987, BIN 1077862, nyc-buildings-000.csv line 36466",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 209.09 m.",
+      "use": "Position, bearing, site outline, street walls and replacement centroid. Survey roof height 209.09 m (686 ft).",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 122987, 40 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 122987, DA12_3D_Buildings_Merged.gml, all RoofSurface planes",
+      "use": "Plan and height of every podium, terrace, wing and shaft step, plus the plant roof and cap outlines.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -49,7 +49,37 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 overhead, viewed at level 20. Checked the open elongated cap, louvred bands on four slopes, plain clipped corners, north and south skylights, stepped arms and separate neighbors. Exact capture day not stated. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcfarchitects.com/projects/four-seasons-hotel",
+      "terms": "reference-only",
+      "use": "Architect's page. Confirms the through-block site, limestone cladding, cruciform crown and lanterns at each setback."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcfarchitects.com/wp-content/uploads/2026/10/0RO7-2.ext_.VictorZOrlewicz.8827_E00_01.max-1600x1200-1.jpg",
+      "terms": "reference-only",
+      "use": "Skyline view. Checked the sloping plant roof, small cap and single window columns on the side wings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcfarchitects.com/wp-content/uploads/2026/10/5y3x-1.ext_.VictorZOrlewicz.8827_E01_03.max-1600x1600-1.jpg",
+      "terms": "reference-only",
+      "use": "57th Street view. Counted two window columns in the center bay and one per wing, and checked lantern positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcfarchitects.com/wp-content/uploads/2026/10/9rOP-2.ext_.SergeHambourg.8827_E04_00.max-1600x1600-1.jpg",
+      "terms": "reference-only",
+      "use": "Setback view. Checked three-part windows, stone ledges, corner piers and dark lantern frames with glass hoods."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcfarchitects.com/wp-content/uploads/2026/10/o27z-3.ext_.VictorZOrlewicz.8827_E02_01_per.max-1600x1600-1.jpg",
+      "terms": "reference-only",
+      "use": "Street wall. Checked the blind circle, tall portal, fan canopy, sparse openings and four flagpoles."
     }
   ]
 }
