@@ -224,7 +224,7 @@ async function start(){
   const timer=setTimeout(styleHost,1500)
   const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
-    worldTerrain:query.has('local')?undefined:'us',
+    worldTerrain:query.has('local')?undefined:'global',
     landCover:query.has('local')?false:typeof __COVER__==='undefined'?true:__COVER__,
     city:region?.places.length?city.value:undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),

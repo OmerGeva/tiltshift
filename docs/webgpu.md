@@ -15,11 +15,11 @@ map.tiltshift.backend // 'webgpu' or 'webgl2'
 * Safari is 27.3 or later. In 27.2 the map could go blank and slow after zooming out and in. Safari 27.3 [fixes a GPU hang](https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes) with repeated indirect draws, which the trees use and which is the likely cause. Apps with their own web view also stay on WebGL 2.
 * The map has no `style` or `canvasContextAttributes` of its own, which may rely on WebGL.
 
-## US terrain
+## World terrain
 
-The explorer uses the same terrain on both renderers. SDK callers can opt in with `createMap({container: 'map', worldTerrain: 'us'})` on the stock world style. A custom style manages its own terrain. Use the bundled fork for WebGPU or the npm MapLibre build for WebGL 2.
+The explorer uses the same terrain on both renderers. SDK callers can opt in with `createMap({container: 'map', worldTerrain: 'global'})` on the stock world style. Use `'us'` to limit it to US views. A custom style manages its own terrain. Use the bundled fork for WebGPU or the npm MapLibre build for WebGL 2.
 
-At zoom 9 and closer, the camera follows [Mapzen elevation](sources.md#us-world-terrain) with 1.25× vertical exaggeration. The map checks regional bounds after movement ends. These include neighboring areas across borders. City pack rectangles retain their local relief. Standalone models remain rigid and use elevation at their anchor, so the entire footprint need not meet a steep slope. The existing `terrain` option controls local city relief independently.
+At zoom 9 and closer, the camera follows [Mapzen elevation](sources.md#world-terrain) with 1.25× vertical exaggeration. The map checks the view after movement ends. The `'us'` bounds include neighboring areas across borders. City pack rectangles retain their local relief. Standalone models remain rigid and use elevation at their anchor, so the entire footprint need not meet a steep slope. The existing `terrain` option controls local city relief independently.
 
 ## Terrain rendering
 
