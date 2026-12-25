@@ -13,10 +13,10 @@ export const labelInk={
   landmark:['#23344b','#fff5e6'],transit:['#124885','#b5deff'],halo:['#fffffff3','#101b37eb']
 } as const;
 
-function ordinal(value:string) {
+function ordinal(_match:string,value:string) {
   const n=+value;
   const suffix=n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'} as Record<number,string>)[n%10]||'th';
-  return value+suffix;
+  return n+suffix;
 }
 
 const abbrev:Record<string,string>={
@@ -28,7 +28,7 @@ export function street(text:string,city:string) {
   if(!['new-york','boston','san-francisco'].includes(city))return text;
   const short=text.replace(/\b(Street|Avenue|Road|Boulevard|Parkway|Drive|Highway|Place|Terrace|Court|Lane)\b/g,s=>abbrev[s])
     .replace(/^(West|East|North|South) (?=\d)/,(_,d)=>abbrev[d]+' ');
-  return short.replace(/\b(\d{1,3})\b(?= (?:St|Ave)\b)/g,ordinal);
+  return short.replace(/\b(\d{1,3})(?:st|nd|rd|th)?\b(?= (?:St|Ave)\b)/g,ordinal);
 }
 
 export function roadStart(rank:number) {
