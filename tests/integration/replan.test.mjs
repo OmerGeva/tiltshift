@@ -174,7 +174,7 @@ test('a site release during model compilation requests a fresh build without pub
   const tip=git('rev-parse','HEAD'),output=join(dir,'output'),dispatch=join(dir,'dispatch')
   await writeFile(join(dir,'release.json'),JSON.stringify({base}))
   const env={...process.env,AWS_ACCESS_KEY_ID:'local',AWS_SECRET_ACCESS_KEY:'local',MODEL_STAGE:join(dir,'catalog'),
-    OPERATION:'release',GITHUB_OUTPUT:output,PULL:'223',HEAD:head,BASE:'',REPLAN_COUNT:'1',APPROVED_AT:'2026-12-25T12:12:14Z'}
+    OPERATION:'release',GITHUB_OUTPUT:output,GITHUB_EVENT_NAME:'',PULL:'223',HEAD:head,BASE:'',REPLAN_COUNT:'1',APPROVED_AT:'2026-12-25T12:12:14Z'}
   const stage=(extra={})=>execFileSync(process.execPath,[resolve('scripts/release.mjs'),'--publish',dir,'--pull','223','--head',head],
     {cwd,stdio:'pipe',env:{...env,...extra}})
   assert.throws(()=>stage({OPERATION:'stage'}),/inputs to the model build changed/)
@@ -196,6 +196,22 @@ else process.exit(2)`,{mode:0o755})
   assert.equal(await readFile(output,'utf8'),'rebuild=true\nrestaged=true\n')
   assert.deepEqual(JSON.parse(await readFile(dispatch)).slice(-8),
     ['-f','pull_request=223','-f','head='+head,'-f','replan_count=2','-f','approved_at='+env.APPROVED_AT])
+  const source=join(dir,'event.json'),digest='a'.repeat(64)
+  const event={GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_EVENT_PATH:source}
+  const prepare=extra=>writeFile(source,JSON.stringify({inputs:{pull_request:'223',head,bulk_review:digest,...extra}}))
+  await writeFile(dispatch,'')
+  for(const extra of [{head:tip},{pull_request:'123'},{bulk_review:'arbitrary-path'}]){
+    await prepare(extra)
+    assert.throws(()=>report(event),/Bulk review does not match/)
+  }
+  assert.equal(await readFile(dispatch,'utf8'),'')
+  await prepare()
+  report(event)
+  assert.deepEqual(JSON.parse(await readFile(dispatch)).slice(-6),
+    ['-f','replan_count=2','-f','approved_at='+env.APPROVED_AT,'-f','bulk_review='+digest])
+  await writeFile(dispatch,'')
+  report({...event,GITHUB_EVENT_NAME:'issue_comment'})
+  assert.equal(JSON.parse(await readFile(dispatch)).includes('bulk_review='+digest),false)
 })
 
 test('measure from approval through activation and ledger confirmation separately',async()=>{

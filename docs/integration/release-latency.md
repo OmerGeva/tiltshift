@@ -26,3 +26,5 @@ For a prepared checkbox, open the **Release checkbox** run and its **publish** j
 The publish job summary measures from the GitHub checkbox edit. It includes runner startup, queueing and any automatic retries. The first time ends when Cloudflare acknowledges activation. The second includes confirmation from the public site and the authorship ledger. Allow for further edge propagation and final checks of records and share images. Direct manual workflow runs without a checkbox timestamp omit the timing summary.
 
 If the staged parent or deployment changed, expect a new plan. A changed PR requires fresh approval. If a release failed after merging, inspect the publish log and the live revision at `/api/authorship/head` before rerunning failed jobs. Never force a replacement of main.
+
+For a bulk release dispatched with a reviewed archive, an automatic retry carries the original `bulk_review` digest for that PR and commit. A new build checks the archive again. A checkbox edit cannot supply or change the digest.

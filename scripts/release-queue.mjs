@@ -1,7 +1,7 @@
 // Only run from a clean main checkout. Never check out a candidate in the job
 // with write access. Build the same merge tree again from the two approved IDs.
 import {execFile,execFileSync} from 'node:child_process'
-import {appendFileSync} from 'node:fs'
+import {appendFileSync,readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {releasable} from './release-comment.mjs'
@@ -119,9 +119,17 @@ export async function waitForProduction(tip,read,wait=sleep){
 export function requeue({restage=false}={}){
   const count=process.env.REPLAN_COUNT||'0'
   if(!/^[0-4]$/.test(count))throw Error('Automatic release retry limit reached. Check main and production.')
+  // Preserve the pinned review archive through both rebuild and restage.
+  // Every new build downloads and verifies it again for the same PR head.
+  const dispatch=process.env.GITHUB_EVENT_NAME==='workflow_dispatch'&&process.env.GITHUB_EVENT_PATH
+  const inputs=dispatch&&JSON.parse(readFileSync(dispatch,'utf8')).inputs
+  const digest=inputs?.bulk_review
+  if(digest&&(inputs.pull_request!==pull||inputs.head!==head||typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest)))
+    throw Error('Bulk review does not match the approved release inputs')
   run('gh','workflow','run','release.yml','--repo',repo,'--ref','main',
     '-f','pull_request='+pull,'-f','head='+head,'-f','replan_count='+(Number(count)+1),
     ...(process.env.APPROVED_AT?['-f','approved_at='+process.env.APPROVED_AT]:[]),
+    ...(digest?['-f','bulk_review='+digest]:[]),
     ...(restage?['-f','restage=true']:[]))
   appendFileSync(process.env.GITHUB_OUTPUT,'restaged=true\n')
 }
