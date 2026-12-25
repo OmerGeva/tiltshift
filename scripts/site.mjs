@@ -18,7 +18,7 @@ import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {lotRevisions} from './share-previews.mjs'
 import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
-import {placed,release,served} from './tiles.mjs'
+import {modelInput,placed,readPinned,release,served} from './tiles.mjs'
 
 /** Point every page at the release. A whole file goes straight to the folder
  * that has it. A code sample, marked up as <s>'/tiles/'</s>, stays as it is. */
@@ -60,7 +60,9 @@ export async function nearby(out,found){
   const names=['catalog.json',...cities.map(c=>c.id+'/city.json'),
     ...Object.values(first).flatMap(home=>home.files.slice(0,2).map(f=>f.replace(/^\/tiles\//,'')))]
   for(const name of names){
-    const data=served(found,name,await readFile('tiles/'+name))
+    const bytes=process.env.TILTSHIFT_MODEL_PUBLISH==='1'&&!modelInput(name)?
+      await readPinned(found,name):await readFile('tiles/'+name)
+    const data=served(found,name,bytes)
     const url=base+(/\.json$/.test(name)?pin.id+'/'+name:placed(found,name))
     near[url]=await copy(data,extname(name))
     if(name.endsWith('/city.json')){
@@ -221,7 +223,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       if(git('rev-parse','HEAD')!==git('rev-parse','origin/main'))throw Error('Deploy from the current main branch')
     }
     // The opening views read tiles from disk, so they must be this release.
-    run(process.execPath,['scripts/tiles.mjs','check'])
+    run(process.execPath,['scripts/tiles.mjs','check',...process.env.TILTSHIFT_MODEL_PUBLISH==='1'?['--models']:[]])
     // Start clean. A page that is gone from the source must not stay live.
     await rm('dist',{recursive:true,force:true})
     run('npm',['run','--silent','build'])

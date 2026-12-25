@@ -9,6 +9,8 @@
 //   npm run release -- --build FOLDER --pull NUMBER      build, without a key
 //   npm run release -- --publish FOLDER --pull NUMBER    take that build live
 // Add --head COMMIT to stop if the pull request has anything newer.
+import {compatible} from './model-artifact.mjs'
+import {readPinned,release} from './tiles.mjs'
 import {pushMain} from './release-queue.mjs'
 import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
@@ -107,7 +109,7 @@ async function prepare(){
   return branch
 }
 /** What a build depends on. Other work can reach main in the meantime. */
-const inputs=()=>git('rev-parse',...['tiles.json','cities','examples',registry,'compiler','tests/website','site/home/license'].map(f=>'HEAD:'+f)).replaceAll('\n',' ')
+const inputs=(tree='HEAD')=>git('rev-parse',...['tiles.json','cities','examples',registry,'compiler','tests/website','site/home/license'].map(f=>tree+':'+f)).replaceAll('\n',' ')
 const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
 const python=process.env.PYTHON||(existsSync(venv)?venv:'python3')
 async function page(models){
@@ -125,7 +127,8 @@ async function page(models){
   }
   await node('tests/website/license.mjs')
   // The proof opens the built site, which needs the new license records.
-  await run(bare,'npm','run','--silent','build')
+  const files=git('ls-files','-z','--modified','--others','--exclude-standard','--','site/home/license')
+  for(const file of files.split('\0').filter(Boolean))await cp(file,'dist/'+file.slice(5))
   await node('tests/website/proof.mjs')
 }
 /** Compile a building on its own lot and look at it on the live map. */
@@ -185,7 +188,7 @@ async function deploy(models,lots,back){
   git('fetch','--quiet','origin','main')
   git('checkout','--quiet','--detach','origin/main')
   try{
-    await run(process.env,process.execPath,'scripts/site.mjs','deploy')
+    await run({...process.env,...take?{TILTSHIFT_MODEL_PUBLISH:'1'}:{}},process.execPath,'scripts/site.mjs','deploy')
     const listed=JSON.parse(await readFile(registry,'utf8'))
     await live(models,listed.filter(l=>lots.some(({project})=>project===l.project)))
   }finally{git('checkout','--quiet',back)}
@@ -200,7 +203,7 @@ async function again(){
   const {models,lots=[]}=JSON.parse(await readFile(take+'/release.json','utf8'))
   if(!models.every(m=>m.length===2&&m.every(s=>/^[a-z0-9-]+$/.test(s))))throw Error('Unexpected model name in the build')
   git('checkout','--quiet','--detach','origin/main')
-  await node('scripts/tiles.mjs')
+  await node('scripts/tiles.mjs',...take?['--models']:[])
   await deploy(models,lots,'HEAD')
 }
 let prepared=false
@@ -214,7 +217,7 @@ async function main(){
   // Main may have brought a new library. Find out before the long part.
   await checkInstalled()
   // Start from the pinned release. Everything else counts as a change.
-  await node('scripts/tiles.mjs')
+  await node('scripts/tiles.mjs',...take?['--models']:[])
   await node('scripts/model.mjs','sources')
   await leftovers()
   const models=await pending(),lots=await pendingLots(path=>git('rev-parse','HEAD:'+path)),from=pull&&inputs()
@@ -223,7 +226,22 @@ async function main(){
   let images,review
   if(take){
     say('Checking the build of '+names)
-    images=await accept(take,models,from,lots)
+    const built=JSON.parse(await readFile(take+'/release.json','utf8'))
+    const tip=git('rev-parse','origin/main')
+    let baseline,expected=from
+    if(built.base&&built.base!==tip){
+      if(!compatible(built.base,tip,head))throw Error('The inputs to the model build changed. Start a new release.')
+      const tree=git('merge-tree','--write-tree',built.base,head)
+      expected=inputs(tree)
+      const old=await release(JSON.parse(git('show',built.base+':tiles.json')))
+      const current=await release()
+      // A changed survey makes the screenshots stale even if the PR is identical.
+      const landscape=files=>Object.fromEntries(Object.entries(files).filter(([n])=>
+        n!=='catalog.json'&&!n.endsWith('/city.json')&&!n.includes('/landmarks/')).map(([n,v])=>[n,v[0]]))
+      if(!isDeepStrictEqual(landscape(old.files),landscape(current.files)))throw Error('The survey changed after rendering')
+      baseline=async file=>JSON.parse(await readPinned(old,file.slice('tiles/'.length)))
+    }
+    images=await accept(take,models,expected,lots,baseline)
     if(models.length){
       if((await pending()).length)throw Error('The build does not match its recipes')
       await run(bare,python,'tests/website/audit.py','--bundles')
@@ -231,7 +249,7 @@ async function main(){
     }
     review=reviewText(await rows(models,lots))
     say('Uploading the tiles')
-    if(models.length)await run(process.env,process.execPath,'scripts/tiles.mjs','publish')
+    if(models.length)await run(process.env,process.execPath,'scripts/tiles.mjs','publish','--models')
   }else{
     say('Building '+names)
     for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
@@ -247,7 +265,7 @@ async function main(){
       const failed=work.find(w=>w.status==='rejected')
       if(failed)throw failed.reason
     }
-    if(made)await save(made,models,from,images,lots)
+    if(made)await save(made,models,from,images,lots,git('rev-parse','origin/main'))
     if(local)return say('Ready. Nothing was published')
   }
   for(const lot of lots)lot.tiles=await uploadLot(lotFolder(lot.project))

@@ -55,10 +55,19 @@ const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).
 const clearer={'met-life-tower':['Met Life Clock Tower','Metropolitan Life Insurance Company Tower Madison Square']};
 
 const from={'nyc-footprints':'Position, outline and height','nyc-model':'Roof shape','bos-3d':'Position, outline and height','usgs-lidar':'Ground measurements'};
+const manifests=new Map();
 const buildings=[];
+async function writeRecord(path,data){
+  const previous=await readFile(path,'utf8').catch(e=>{if(e.code!=='ENOENT')throw e});
+  if(data!==previous)await writeFile(path,data);
+}
 for(const m of models){
   const [city,id]=m.id.split('/');
-  const manifest=JSON.parse(await readFile(`tiles/${city}/city.json`,'utf8')).landmarks.find(x=>x.id===id);
+  if(!manifests.has(city)){
+    const {landmarks}=JSON.parse(await readFile(`tiles/${city}/city.json`,'utf8'));
+    manifests.set(city,new Map(landmarks.map(m=>[m.id,m])));
+  }
+  const manifest=manifests.get(city).get(id);
   for(const theme of ['day','night'])await access(`${out}portraits/${city}/${id}-${theme}.webp`);
   const data=m.sources.filter(s=>s.kind==='data'),first=buildingNumbers(data[0].record)[0];
   const file=manifest.file,built=!/memorial/.test(id)&&data[0].dataset==='nyc-footprints'?live.buildings[first]?.construction_year:undefined;
@@ -66,7 +75,7 @@ for(const m of models){
   const [name,also]=clearer[id]||[m.name];
   buildings.push({id,city,name,order:manifest.order,find:[place[city],also,manifest.group,first,...data.map(s=>title(s.dataset,cities[city][s.dataset]))].filter(Boolean).join(' ')});
   await mkdir(out+'records/'+city,{recursive:true});
-  await writeFile(`${out}records/${city}/${id}.json`,JSON.stringify({
+  await writeRecord(`${out}records/${city}/${id}.json`,JSON.stringify({
     name,city,...(m.bundle?{bundle:m.bundle,description:m.description}:{}),height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
     file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/tiltshift-maps/tiltshift/blob/main/'+m.recipe,checked:m.audited||audit.date,
     data:data.map(s=>{

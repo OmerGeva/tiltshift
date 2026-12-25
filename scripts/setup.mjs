@@ -23,7 +23,7 @@ try{
       run('uv','pip','install','--python',python,'--exclude-newer','3 days','-r',needs)
     }else throw Error('Install uv, or Python 3.13 with its venv module (python3-venv on Debian and Ubuntu). Then run this again')
   }
-  run(process.execPath,'scripts/tiles.mjs')
+  if(!process.argv.includes('--no-tiles'))run(process.execPath,'scripts/tiles.mjs')
   // A sandbox may bring its own Chrome. Set CHANNEL=chrome to use that one.
   if(!process.env.CHANNEL&&!process.argv.includes('--no-browser'))run('npx','--no-install','playwright','install',
     // A bare Linux sandbox also lacks the libraries a browser needs.
