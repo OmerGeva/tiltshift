@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/50-beale-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "50 Beale Street, the 1967 former Bechtel headquarters. Existing building confirmed in the DataSF footprint and parcel records (50-80 Beale Street, lot 3710018) and in 2022 to 2025 overhead photos. Measured from USGS laser returns above local ground: outer faces about 71.7 by 39.8 m, main roof 90.3 m, parapet 91.5 m, plant deck 97.6 m with a 98.5 m parapet, equipment to 101.5 m and two masts to 108.1 m. The published 328 ft (100 m) height falls within the plant storey. Counted or judged by eye from photos: 23 storeys, 24 bays on the Mission Street end with a blank louvred core, eleven street piers on Beale Street. Estimated: 42 bays on the long faces (41 to 43 read from an oblique photo), equal storey heights, 5 m street storey, window and mullion sizes, recess depth, colours, small roof units and night lighting. The Fremont and Market sides were not seen clearly and repeat the opposite faces. Overhead comparison: plant storey, pale central roof, twin fans at the Market end and the coil unit match in position. Address and tenant lettering are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo, NOAA Digital Coast, San Francisco, 0.25 m, captured 5-8 February 2025, CC0-1.0 (https://www.fisheries.noaa.gov/inport/item/75476). Near vertical and in shade. Shows the rectangular roof, set-back plant storey, twin cooling fans in a steel frame at the Market and Beale corner, a plain raised roof in the middle, a six-part coil unit toward Mission Street and separation from 45 Fremont and 350 Mission."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2022/ca_060cm_2022/37122/m_3712213_se_10_060_20220518.tif",
+      "use": "Overhead photo, USDA NAIP, 18 May 2022, public domain. Sunlit roof colours: pale grey walk and raised roof, darker fans, tan coil unit, white tanks on the Fremont side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3710018.pdf",
+      "use": "San Francisco Planning survey form, 2007. Address, 1967 date, Skidmore Owings & Merrill, bronzed anodized aluminium curtain wall, bronze tinted windows and flat roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/50_Beale_Street",
+      "use": "Identity, 23 floors, 1967 completion and published height of 328 ft."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Blue_Shield_of_California_Building.jpg",
+      "use": "Street photo, January 2022. Facade rhythm, reflective glass, dark bronze frame and street level. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://app.vts.com/properties/50-beale-street",
+      "use": "Building listing photo from Mission and Beale streets. Bay counts, projecting mullions, blank core with louvres, corner posts, piers, planters and entrance canopy. Facts only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000806, MBLR SF3710018. Filtered row 805, zero-based in sf16_bldgid order. Pack san-francisco/3/3_3/17",
+      "use": "Building identity, location, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all nodes to depth 10 within 52 m of the building",
+      "use": "Wall faces, main roof, parapet, plant storey, equipment and mast heights above classified ground returns (median 3.88 m).",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
