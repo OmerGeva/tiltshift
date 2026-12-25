@@ -8,7 +8,7 @@ Openings are laid out by eye.
 """
 from math import cos, pi, sin
 
-from art import brick, clear_glass, glass, metal, warm, washed
+from art import brick, clear_glass, glass, metal, warm
 
 W, MID, TOWER = 35.4, 37.4, 38.7       # half widths: hall wings, north, south
 NORTH, GABLE = 30.5, 8.2               # north wall, back of the drill hall
@@ -32,7 +32,7 @@ WHITE = PLAIN = "e9e6dc"
 TONE = "d3d1c8"
 JOINT = "c3c1b8"
 BRICK = brick("6a3a31")
-ROOF = washed("cfd0cb")
+ROOF = "cfd0cb"
 SEAM = "b7b9b5"
 COPING = metal("a9adab")
 IRON = metal("2b2f31")

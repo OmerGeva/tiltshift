@@ -4,7 +4,7 @@ Frame: +X east, +Y north, origin at 122.3502 W 47.6241 N. Zero is the
 promenade at 33.3 m in the USGS 2021 survey. Mercer Street lies on the north.
 """
 from math import hypot
-from art import clear_glass, glass, metal, standing_seam, warm, washed
+from art import clear_glass, glass, metal, standing_seam, warm
 
 # The glazed lobby, surveyed from the north prow down to the south end.
 CURVE = [(-41, 27.6), (-44.2, 28.7), (-48.4, 28.3), (-51.6, 26), (-53.4, 24),
@@ -28,7 +28,7 @@ CLAD_DARK = metal("6c6e7d")
 TRIM = metal("a7a9b5")
 ROOF = "e5e6e4"
 GRAVEL = "a9abad"
-CREAM = washed("ded8ca")
+CREAM = "ded8ca"
 LINING = "cfc9bb"
 SLAB = "d3d0c8"
 STEEL = metal("c3c8cb")
@@ -37,7 +37,7 @@ DARK = glass("33414d")
 ROOM = warm("5f605f")
 LOBBY = warm("d8d3c7")
 STACK = 21.2
-SOFFIT = washed("c2c2c0")
+SOFFIT = "c2c2c0"
 
 
 def inset(ring, d):
