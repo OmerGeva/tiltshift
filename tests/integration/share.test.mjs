@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
 import {frame,snapshot} from '../../hosting/snapshot.js'
-import {card,sharePage} from '../../hosting/share.js'
+import {card,sharePage,describe} from '../../hosting/share.js'
+import {worldCities} from '../../site/ui/world-cities.js'
 
 const cities=[{id:'new-york',name:'New York',origin:[0,0],scale:[1,1],bounds:[0,0,10,10],
   coverage:{width:1,height:1,values:'/w=='},places:[
@@ -44,6 +47,46 @@ test('legacy cards replace existing tags early, preserve scripts and avoid cross
       assert.ok(html.indexOf('second-night.webp')<html.indexOf('init()'))
       assert.doesNotMatch(html,/Old/)
     }
+  }
+})
+
+test('world cities show their own name and picture',()=>{
+  // A building on its own lot in Paris, without a picture yet.
+  const lot={id:'paris-tower',name:'Paris',origin:[2.2945,48.8584],scale:[1,1],bounds:[-.001,-.001,.001,.001],
+    coverage:{width:1,height:1,values:'/w=='},places:[{id:'tower',name:'Tower',center:[2.2945,48.8584]}]}
+  const read=(query,dynamic=false,extra=[])=>card(link(query),[...cities,...extra],dynamic)
+  for(const extra of [[],[lot]])for(const query of ['city=paris&light','view=2.3,48.86,14,50,0,0&light','city=tokyo&view=2.3,48.86,14,50,0,0&light']){
+    const html=read(query,false,extra)
+    assert.match(html,/og:title" content="Paris"/)
+    assert.match(html,/<title>Paris 3D map · Tiltshift<\/title>/)
+    assert.match(html,/share\/paris\/view-day.jpg\?v=[0-9a-f]{16}"/)
+    assert.match(html,/og:image:type" content="image\/jpeg"/)
+    assert.match(html,/og:image:width" content="1200"/)
+    assert.match(html,/og:image:alt" content="Paris in 3D"/)
+  }
+  assert.match(read('city=paris'),/view-night.jpg/)
+  const tower=read('city=paris&place=tower',false,[lot])
+  assert.match(tower,/og:title" content="Tower · Paris"/)
+  assert.match(tower,/share\/paris\/view-night.jpg/)
+  assert.match(read('place=tower',false,[lot]),/share\/paris\/view-night.jpg/)
+  // The name still shows before a new city has a picture.
+  const bare=describe(link('city=tokyo'),cities,false,{})
+  assert.equal(bare.title,'Tokyo')
+  assert.equal(bare.path,'/home/earth-night-small.webp')
+  // A captured image wins, and the wide world stays the world.
+  assert.match(read('view=2.3,48.86,14,50,0,0&shot='+'a'.repeat(32),true),/snapshot\?/)
+  assert.match(read('view=2.3,48.86,5,0,0,0'),/og:title" content="World"/)
+  assert.match(read('city=new-york'),/share\/new-york\/first-night.jpg/)
+  assert.match(read('city=unknown'),/share\/new-york\/first-night.jpg/)
+})
+
+test('every listed picture exists and its address follows its contents',()=>{
+  const stills=JSON.parse(readFileSync('hosting/world-stills.json'))
+  for(const [id,version] of Object.entries(stills)){
+    assert.ok(worldCities.some(c=>c.id===id),id)
+    const both=createHash('sha256')
+    for(const theme of ['day','night'])both.update(readFileSync('hosting/shares/'+id+'/view-'+theme+'.jpg'))
+    assert.equal(both.digest('hex').slice(0,16),version,id)
   }
 })
 
