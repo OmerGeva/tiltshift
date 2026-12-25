@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "miami-one-miami-west/one-miami-west",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Miami West, 325 South Biscayne Boulevard, a 2005 residential tower. Measured from the 2024 USGS point cloud: position, a footprint about 70 by 24 m, the folded parapet from 133.8 to 138.1 m above street grade, balcony slab roofs at 130.9 m, ten rooftop boxes, the limits and 1.5 m depth of nine balcony stacks, and 2.84 m between floors. Published height is 449 ft (137 m) with 45 floors. Estimated by eye: colors, the order of green and blue floor stripes, window strips, sliding doors, the lobby, the north and east glazing and east terraces, fan sizes and lit rooms. The model supplies the West Tower alone. The East Tower, the garage, the office annex and the shared pool deck belong to the live map, so the plain lower walls stand where those structures adjoin. The raised river forecourt, about 2.7 m above the street, is not modeled. No lettering, logos or public art. Lot check: the drop-off drive passes within about a metre of the southeast corner, so the lot edge sits beside a service road. The remaining map outline is a hidden record of the whole complex and is not drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. EPSG 6438 with NAVD88 feet. Returns within 190 m of 25.7713, -80.1870, withheld and noise classes excluded.",
+      "use": "Position, 2 degree rotation, tower outline, folded parapet, rooftop boxes, balcony bay limits, 2.84 m floor spacing and heights above street grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.18715,25.77108,-80.18560,25.77190&bboxSR=4326&imageSR=3857&size=1200,705&format=jpg&f=image",
+      "use": "Miami-Dade County GIS, aerial imagery service labeled 2025 and 2026, exact flight date not shown. Overhead visual comparison only. Zigzag pale parapet, dark mechanical well with two large fans near the northeast, a plain sloping roof at the east end, lower margins on both long sides, garage to the west, pool deck to the north and East Tower beyond."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Onemiami.jpg",
+      "use": "Public domain photo dated 2007 by Marc Averette, looking northeast across the river. Four south balcony stacks between blue walls, white frame, tan folds, west window strip, and irregular green and blue stripes. Visual reference only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Miami",
+      "use": "Names, 325 South Biscayne Boulevard for the West Tower, 335 for the East Tower, completion in 2005, 449 ft and 45 floors."
+    }
+  ]
+}
