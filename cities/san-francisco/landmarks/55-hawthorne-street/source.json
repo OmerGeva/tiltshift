@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/55-hawthorne-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "55 Hawthorne Street, a 1970 concrete office building with eight office floors (4 to 11) over a parking podium. Original geometry. Measured from the DataSF footprint and USGS laser returns: axes, 60.5 by 25.75 m frame, roof 40.6 m and parapet 41.7 m above street, penthouse 45.8 m with an overrun near 46.9 m, northwest core, northeast stair at 43.4 m, parking deck at 6.3 m with its low parapet, northwest strip at 7.5 m, Hawthorne panels to 7.5 m, raised roof deck and the position, extent and height of the main plant and umbrella. Street elevation is taken as 10.4 m. The parking deck and northwest strip are absent from the municipal footprint, so their edges come from the laser returns. Estimated: 3.72 m storey height, sill and head heights, pier and mullion widths, the openings under the panels, open landings, rear facades (assumed to follow the photographed bays), colours, roof furniture, parked cars and night occupancy. The street number on the entrance panel is left out and the panel is blank. 75 Hawthorne and One Hawthorne are outside this model.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39925,37.7848,-122.39765,37.7864&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP through USGS The National Map. Tile m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the pale roof margin, grey roof deck with a reddish centre and a small green patch, three dark fans beside the pale penthouse, the projecting northwest core and northeast stair, and the narrow deck towards 75 Hawthorne."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialsearch.com/commercial-property/us/ca/san-francisco/55-hawthorne/",
+      "use": "Address, 1970 completion, office floors 4 to 11, 11th floor roof deck, and three exterior photos. Checked the tan frame, three bays on Hawthorne, recessed ribbon windows, open landings, grey canopy panels, glazed lobby and garage portal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1773226298/MyListing/public/prod/55-hawthorne-brochure.pdf",
+      "use": "Current owner brochure. Checked seven by three structural bays, eight office floors, side core, on-site garage, parking deck beside the tower, rooftop plant and roof deck furniture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check only. Active parcel 3735046 is 55 Hawthorne Street and includes the parking deck and northwest strip."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001625, filtered row 1624. Pack san-francisco/3/3_2/110",
+      "use": "Location, orientation, tower, core and stair outline, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, 60 m half-width square around -122.3984523, 37.7856493",
+      "use": "Frame edges, roof, parapet, penthouse, podium and deck levels, rooftop plant.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
