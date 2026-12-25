@@ -56,6 +56,9 @@ export function github(path,method='GET',data){
 
 export async function main([action,state],{repo,event,run,pull,preparedBase,api=github,attempt='1'}){
   const root='repos/'+repo
+  // A PR can keep its original base.sha across many successful merges.
+  // The branch ref is the parent to compare with a refreshed preparation.
+  const mainTip=()=>api(root+'/git/ref/heads/main').object.sha
   const mine=number=>api(`${root}/issues/${number}/comments?per_page=100`).find(c=>c.user.login===bot&&mark.test(c.body))
   const write=(old,number,body)=>old?api(`${root}/issues/comments/${old.id}`,'PATCH',{body}):api(`${root}/issues/${number}/comments`,'POST',{body})
   if(action==='offer'||action==='refresh'){
@@ -63,7 +66,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     const pulls=refresh||pull==='all'?api(root+'/pulls?state=open&base=main&per_page=100'):[api(root+'/pulls/'+pull)]
     const underway=new Set()
     if(refresh&&pulls.length){
-      const tip=api(root+'/git/ref/heads/main').object.sha
+      const tip=mainTip()
       const runs=api(root+'/actions/workflows/release.yml/runs?branch=main&event=workflow_dispatch&head_sha='+tip+'&per_page=100')
       for(const run of runs.workflow_runs)underway.add(run.display_title)
     }
@@ -96,7 +99,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
   }
   if(action==='ready'){
     const now=api(root+'/pulls/'+pull),head=event.inputs.head
-    if(now.state!=='open'||now.draft||now.base.ref!=='main'||now.head.sha!==head||now.base.sha!==preparedBase)return
+    if(now.state!=='open'||now.draft||now.base.ref!=='main'||now.head.sha!==head||mainTip()!==preparedBase)return
     const old=mine(pull)
     // A later push, click or failed release takes precedence.
     if(old?.body!==comment(head))return
@@ -116,14 +119,15 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     const resume=action==='promote'&&Number(attempt)>1&&ready&&now.merged&&now.head.sha===head
     if((now.state!=='open'&&!resume)||now.draft||now.base.ref!=='main')return
     if(now.head.sha!==head)return put(comment(now.head.sha))
-    if(action==='promote'&&ready&&(now.base.sha===ready[2]||resume)){
+    const current=ready&&mainTip()===ready[2]
+    if(action==='promote'&&(current||resume)){
       put(comment(head,'queued',run))
       return {approved:{head,prepared_run:ready[1],base:ready[2]}}
     }
     put(comment(head,'queued',`https://github.com/${repo}/actions/workflows/release.yml`))
     const inputs={pull_request:String(number),head}
     if(event.comment.updated_at)inputs.approved_at=event.comment.updated_at
-    if(ready&&now.base.sha===ready[2])inputs.prepared_run=ready[1]
+    if(current)inputs.prepared_run=ready[1]
     try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs})}
     catch(error){put(comment(head,'failed',run));throw error}
     return

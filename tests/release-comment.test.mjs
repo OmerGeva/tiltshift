@@ -9,12 +9,12 @@ const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited
   changes:{body:{from}},sender:{login:'maintainer',type}})
 
 /** A pull request with its comments. Every write is recorded. */
-function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[],tip=newer}={}){
+function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[],tip=newer,reportedBase=tip}={}){
   const comments=body?[{id:1,body,user:{login:bot}}]:[],log=[]
-  const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main',sha:tip},draft}
+  const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main',sha:reportedBase},draft}
   const api=(path,method='GET',data)=>{
     if(method!=='GET')log.push([method,path.replace('repos/example/map/',''),data])
-    if(path.includes('/git/ref/'))return {object:{sha:newer}}
+    if(path.includes('/git/ref/'))return {object:{sha:tip}}
     if(path.includes('/workflows/release.yml/runs?'))return {workflow_runs:runs}
     if(path.includes('/files'))return files.map(filename=>({filename}))
     if(path.includes('/permission'))return {permission}
@@ -194,4 +194,20 @@ test('a failed activation resumes only for a re-run of the same merged approval'
   const {api,log}=site({at:newer,body:comment(newer)})
   await main(['report','live'],{repo,event,api,run,pull:'7'})
   assert.deepEqual(log,[])
+})
+
+test('a refreshed PR uses the branch tip even when GitHub returns its earlier base',async()=>{
+  const previous='c'.repeat(40)
+  const current=site({reportedBase:previous,body:comment(head)})
+  const announce={repo,run:run+'/98',pull:'7',preparedBase:newer,event:{inputs:{head}}}
+  await main(['ready'],{...announce,api:current.api})
+  const ready=current.log[0][2].body,event=edit(tick(ready),ready)
+  assert.match(ready,/Ready to ship/)
+  const result=await main(['promote'],{repo,api:current.api,run,event})
+  assert.equal(result.approved.base,newer)
+  const stale=site({reportedBase:newer,tip:previous,body:comment(head)})
+  await main(['ready'],{...announce,api:stale.api})
+  assert.deepEqual(stale.log,[])
+  assert.equal(await main(['promote'],{repo,api:stale.api,run,event}),undefined)
+  assert.deepEqual(stale.log.at(-1)[2].inputs,{pull_request:'7',head})
 })
