@@ -116,3 +116,16 @@ dialog::backdrop{background:#071026a6;backdrop-filter:blur(6px)}
 @media(max-width:760px){
   .building{grid-template-columns:minmax(0,1fr)}.building>.shot{position:relative;top:0;aspect-ratio:1}
 }
+
+.issue-addendum{display:block;margin-top:6px}
+.issue-addendum button{font:inherit;color:var(--ink);padding:0}
+.issue-dialog{width:min(520px,calc(100vw - 32px));margin:auto;padding:24px;max-height:calc(100dvh - 32px);border-radius:18px;overflow:auto}
+.issue-dialog h2{font-size:24px;line-height:1.25;padding-right:36px}
+.issue-dialog p{margin:10px 0 16px;color:var(--soft);font-size:15px}
+.issue-dialog strong{font-weight:550}
+.issue-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.issue-close:hover{background:var(--land)}
+.issue-close svg{width:18px;height:18px}
+.issue-dialog textarea{display:block;width:100%;height:min(290px,36dvh);padding:14px;border:1px solid var(--wall);border-radius:12px;resize:vertical;background:var(--land);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.5}
+.issue-actions{display:flex;align-items:center;gap:12px;margin-top:16px}
+.issue-actions [role=status]{color:var(--soft);font-size:13px}

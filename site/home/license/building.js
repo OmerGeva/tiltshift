@@ -1,3 +1,4 @@
+import './model-issue.js'
 import {loadAuthors} from './authors.js'
 // The page works without this. It only switches the light.
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'

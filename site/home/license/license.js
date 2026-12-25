@@ -1,3 +1,4 @@
+import './model-issue.js'
 import {cityName as name} from './cities.js'
 import {loadAuthors} from './authors.js'
 // A gallery built for a long list. Cards arrive in batches while scrolling,
@@ -100,7 +101,7 @@ async function open(key){
     <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <h2 id="sheet-name">${esc(b.name)}</h2><p>${esc(about)}</p>
     ${grant(r)}
-    ${rights}
+    ${rights(r,key)}
     <div class="actions"><a class="button" href="${esc(map)}">Open in the map</a>${download(r)}</div>
     ${r.bundle?zip(r)+notes(r):''}
     ${evidence(r)}

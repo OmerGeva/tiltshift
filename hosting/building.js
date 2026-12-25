@@ -43,7 +43,7 @@ export function render(city,place,r,{head,foot}){
     ${notes(r)}
     <h2>License</h2>
     ${grant(r)}
-    ${rights}
+    ${rights(r,city.id+'/'+place.id)}
     ${zip(r)}
     <h2>Use it on your site</h2>
     <p>The <a class="text" href="/home/sdk/">Web SDK</a> opens a MapLibre map at this building.${r.bundle?'':' The download is a .bkm file, the compact format the SDK reads.'} The <a class="text" href="${esc(r.recipe)}">Python source</a> builds the model.</p>
