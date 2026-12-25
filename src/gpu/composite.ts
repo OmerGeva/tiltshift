@@ -1,6 +1,6 @@
 import type {Camera} from '../camera';
 import {atlas,crowd,register,type Site} from '../neighbors';
-import {coverageBand,field,type Region} from '../catalog';
+import {coverageBand,groundMix,field,type Region} from '../catalog';
 import type {Compositor,HostDepth} from '../gl/scene';
 import {combine,orbit,ripple} from './shading';
 import {Block,Uniforms,behind,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
@@ -86,7 +86,7 @@ export class Composite implements Compositor {
       limits:this.region.bounds,band:coverageBand(c.view.zoom,this.region),span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
       origin:[c.target[0]+(c.eye[0]-c.target[0])/scale[0],c.target[1]+(c.eye[1]-c.target[1])/scale[1],
         (this.sites.length?0:c.target[2]-c.view.altitude)-c.eye[2]],
-      right:axis(c.right),up:axis(c.up),forward:axis(c.forward),opacity});
+      right:axis(c.right),up:axis(c.up),forward:axis(c.forward),ground:groundMix(c.view.zoom,this.region),opacity});
     const {pass}=host;
     pass.setPipeline(pipeline);
     pass.setBindGroup(0,device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[

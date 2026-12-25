@@ -157,7 +157,14 @@ export function coverageBand(zoom:number,r?:Region):Point {
   const width=mix(9*cell,cell,near);
   return [fadeInset/range,(fadeInset+width)/range];
 }
-export const solidAt=(zoom:number,r?:Region)=>coverageBand(zoom,r)[1]+margin/range;
+// A neighborhood survey smaller than the overview blend has no interior
+// at city scale. Let the host supply its streets and shoreline until closer.
+export function groundMix(zoom:number,r?:Region) {
+  if(!r||compact(r))return 1;
+  const [w,s,e,n]=r.bounds;
+  return Math.max(e-w,n-s)<=9*cell?ease(clamp((zoom-14)/2,0,1)):1;
+}
+export const solidAt=(zoom:number,r?:Region)=>groundMix(zoom,r)<1?Infinity:coverageBand(zoom,r)[1]+margin/range;
 export function coverageAt(r:Region,x:number,y:number) {
   const [w,s,e,n]=r.bounds,{width,height}=r.coverage;
   const u=(x-w)/(e-w)*width-.5,v=(y-s)/(n-s)*height-.5;
