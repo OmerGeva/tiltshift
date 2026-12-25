@@ -5,7 +5,8 @@ from art import glass, metal, rectangle, warm, window
 W, D, TOP = 68.2, 38.2, 213.1
 PLACE = dict(name="City National Tower", at=[-118.25763308, 34.05080507],
              group="attraction", angle=-38.11, view=[0, 0, 104, 17.2, 58, 104],
-             detail=80, replace=[[-34.1, -19.1, 34.1, 19.1]])
+             detail=80, replace=[[-34.1, -19.1, 34.1, 19.1]],
+             lot=dict(ground=[-35.1, -20.1, 35.1, 20.1], surface="plaza"))
 
 GRANITE = "97958a"
 BAND = "8e8d82"
