@@ -11,6 +11,7 @@ import {packer} from '../../scripts/pack.mjs';
 import {bytes,source} from '../modules.mjs';
 import {Kernel,binary,city,decodeModel,decodeOverview,narrow,typescript} from './compare.mjs';
 
+const {shareCorners}=await source('src/mesh.ts');
 const {terrain,ways,masks,models}=city('new-york'),root='tiles/new-york/',rounds=+(process.env.ROUNDS||5);
 const jobs=['0','1','2','3','paint'].flatMap(level=>{
   const files=readdirSync(root+level).filter(f=>f.endsWith('.bkt')).map(f=>[f,statSync(root+level+'/'+f).size]).sort((a,b)=>b[1]-a[1]);
@@ -21,6 +22,8 @@ for(const [i,job] of jobs.entries()) {
   const data=bytes(root+job.path);
   const mesh=job.overview?decodeOverview(data):job.position?decodeModel(data,job.position,terrain):typescript(data,job.masks,terrain,ways);
   if(!job.masks)narrow(mesh);
+  // Both worker paths share identical model corners before transfer.
+  if(job.position)shareCorners(mesh);
   job.id=i+1;
   job.want=[mesh.vertices,mesh.indices,mesh.clusters,mesh.water,mesh.field?.values,mesh.wires,...mesh.instances].map(digest);
 }

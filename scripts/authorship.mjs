@@ -98,7 +98,8 @@ export async function inventory(credits){
 }
 
 export async function prepareLedger(previous,options={}){
-  const revision=git('rev-parse','HEAD')
+  // A staged site uses the exact merge commit without checking out its code.
+  const revision=options.revision??git('rev-parse','HEAD')
   if(previous.id&&!/^[a-f0-9]{40}$/.test(previous.revision))throw Error('Invalid ledger head')
   const pulls=pullIndex()
   if(options.pr)pulls.set(revision,{pr:options.pr.number,identity:'github:'+options.pr.user.id,evidence:'pull'})

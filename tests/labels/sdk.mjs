@@ -9,12 +9,12 @@ await session(async(browser,origin,family)=>{
     <script src="/ui/host.js"></script>
     <style>body{margin:0}main{position:fixed;inset:0}</style><main id="map"></main>`}));
   await page.goto(origin+'/labels.html');
-  const observed=await page.evaluate(async()=>{
+  const observed=await page.evaluate(async renderer=>{
     const {createMap}=await import('/instant/instant.js');
     const input={container:document.getElementById('map'),city:'new-york',place:'flatiron',labelOptions:{preferredLandmarks:['flatiron']}};
     const sheet={x:0,y:0,width:390,height:844};
     let preview=false;
-    const map=await createMap({...input,world:false,onFirstView(view){
+    const map=await createMap({...input,renderer,world:false,onFirstView(view){
       preview=!!view;
       view?.setLabelOptions({safeAreas:[sheet]});
     }});
@@ -39,7 +39,7 @@ await session(async(browser,origin,family)=>{
     const last=await names(local);
     local.destroy();
     return {backend,preview,blocked,selected,muted,reset,first,last};
-  });
+  },webgpu?'webgpu':undefined);
   if(webgpu)assert.equal(observed.backend,'webgpu');
   assert.equal(observed.preview,true);
   assert.deepEqual(observed.blocked,[]);

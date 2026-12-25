@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "lexington-high-school/lexington-high-school",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Lexington High School, 251 Waltham Street: the 1953 campus and its additions as they stood in 2021 to 2025. A replacement school is being built on neighbouring fields and is planned to open around 2029, after which this building is due to come down, so the fields may already look different. Measured: outer outlines from the state roofprints, simplified to about 1 m; roof levels, the corners between roof levels and the field house dome's curve from 2021 lidar. The dome is 67 m across and 15.9 m high, the auditorium 12.6 m, the gymnasium 10 m, the long classroom wing 8.7 m and the outlying blocks 6.2 to 6.9 m. All heights are above the quad's paving at 63.8 m. The ground varies by about 1 m either way and is drawn flat. The paved circle, raised beds, paths, covered walks, roof units and solar panels were placed by eye against the 2025 aerial. Estimated: the quad entrance, stair tower and field house walls follow photos. No photo was found of the other sides, so the window rows, concrete fins and doors on the classroom wings, and the modular classrooms' walls, are plausible stand-ins. The entrance porch is drawn standing proud of the wall instead of recessed. The school's name and emblem are left out; a plain oval marks the emblem. The coloured segments painted on the quad's centre circle are left out and it is drawn as plain paving. Parked cars, car park lamps, trees, benches and lit windows are illustrative. The lot takes in the school's own two car parks, measured from the 2025 aerial, because the live map shows only their lanes. It therefore covers those campus lanes, and stops short of Worthen Road and its sidewalk. Bay lines are evenly spaced and do not match the real count. The grass pitch and the two ball diamonds beside the school are placed from the same aerial. The football pitch has goalposts 110 m apart; its yard lines, hash marks, mown stripes and team benches are illustrative, since only faint markings show. The grandstand is 84 m long with eight sections, and its slope from 1 to 3.3 m and its 6.9 m press box follow the lidar. The number of seat rows, the press box windows and the rails are estimated. The scoreboard is a plain panel at its measured place and height. The running track, turf field with its small stands and tennis courts across the park road are outside this lot. The file is about 20 kB because it holds a whole campus: seven building groups, two car parks, a football grandstand and three fields.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "position",
+      "record": "Q6537817 revision 2510147451, P625 statement 5F9C7301-9B50-418D-89D4-C85DDBB5C722",
+      "use": "WGS84 point in the quad, used as the origin.",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6537817.json?revision=2510147451",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, 90 nodes to octree depth 11 around 42.4436, -71.2326 and 59 around the fields to the north-west. Noise classes 7 and 18 excluded. Heights relative to 63.8 m, near the class 2 ground at the quad.",
+      "use": "Roof levels, corners between roof levels, the dome's centre, radius and curve, ground levels, and the grandstand's slope, ends and press box. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "massgis-structures",
+      "record": "STRUCT_ID 221962_910349 (main complex, 2011 roofprint) and 222009_910252 (modular classrooms).",
+      "use": "Outer roof outlines. Source: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-aerial-2025",
+      "record": "Spring 2025, tiles at zoom 18 and 19 around the car parks and the fields north-west of the school.",
+      "use": "Edges of both car parks, their rows and islands, the drop-off loop the forecourt, the edges of the fields, both goalposts, the grandstand and its aisles, the scoreboard, the ball diamonds and the lane round the north block. Source: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "MassGIS, Spring 2025 aerial imagery, 15 cm. Overhead comparison: roof colours, solar panels, ducts, covered walks, the round centre of the quad, raised beds, paths and lawns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Lexington_High_School,_Lexington_MA.jpg",
+      "use": "Quad entrance in winter. Four white columns, tall glazing, brick stair tower with a white louvred lantern, blank brick hall with a low white window strip, round windows and curved bed walls."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Lexington_High_School_quad,_June_2020.jpg",
+      "use": "Quad entrance in summer. Blue doors, oval emblem, raised lawns, lamps, benches and the round paving."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Lexington_High_School_dome.JPG",
+      "use": "Field house. Low concrete wall, dark window strip under the eave, blue-green doors and the shallow dome."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Lexington_High_School_(Massachusetts)",
+      "use": "Names and arrangement of the buildings round the quad, dates of the additions and the planned replacement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.bostonglobe.com/2026/09/09/sports/miaa-football-division-1-teams-2026/",
+      "use": "States that the new school was under construction in September 2026."
+    }
+  ]
+}

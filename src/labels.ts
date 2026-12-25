@@ -2,7 +2,8 @@ import {Camera,clamp,mix} from './camera';
 import type {Batch} from './gl/scene';
 import type {Landmark,Point,Vec3} from './types';
 import {groundAt} from './terrain';
-import {covered,hit} from './visibility';
+import {SightLines} from './labels/sight';
+import {hit} from './visibility';
 import {shownModels} from './tiles/spatial';
 import {darkLabels,face,labelInk,labelDepthLimit,ramp,roadStart,roadType,street,upright} from './labels/type';
 import {LabelAtlas} from './labels/atlas';
@@ -41,30 +42,20 @@ const conflicts=(p:Placement,q:Placement)=>overlaps(p,q)||
 /** Include preferred models, destinations and station buildings. */
 const countsAsLandmark=(a:Caption)=>a.id!==undefined&&a.group!=='park'&&!a.moving;
 
-function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
-  const end:[number,number,number]=[x,y,groundAt(c.city.relief,x,y)+(a.z??1.6)];
-  for(const b of batches){
-    if(!b.field || (a.id&&b.landmark===a.id))continue;
-    if(hit(b.field,c.eye,end,1,b.offset)<.998)return true;
-    if(a.stop&&covered(b.field,...end,b.offset))return true;
-  }
-  return false;
-}
-
-function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
+function caption(c:Camera,m:Landmark,sight:SightLines):Caption {
   const [x,y,anchorZ]=m.anchor??[m.position[0],m.position[1],m.height];
   // A building's roof is relative to the model origin, even on a slope.
   const [ox,oy,base]=m.position;
   const roof=!m.motion&&(m.group==='tower'||m.group==='building');
   const z=roof?Math.max(anchorZ,base+m.height+groundAt(c.city.relief,ox,oy)-groundAt(c.city.relief,x,y)):anchorZ;
-  const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
+  const p=m.motion?sight.model(m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
   const importance=landmarkImportance(m);
   const a:Caption={id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
     text:m.name,importance,featured:importance>=80,group:m.group,
     buildingHeight:roof?m.height:undefined,moving:m.motion?m:undefined};
   if(!roof||m.height<45)return a;
-  const field=batches.find(b=>b.landmark===m.id)?.field;
+  const field=sight.model(m.id)?.field;
   if(!field?.tip)return a;
   a.roofModel=m;
   const set=([u,v,h]:Vec3)=>{
@@ -73,7 +64,7 @@ function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
   };
   const [tx,ty]=set(field.tip);
   if(tx>=0&&tx<=c.width&&ty>=48&&ty<c.height-6&&
-     (c.eye[2]>=field.top||hit(field,c.eye,field.tip,1)>=.9999)&&!blocked(c,batches,a))return a;
+     (c.eye[2]>=field.top||hit(field,c.eye,field.tip,1)>=.9999)&&!sight.blocked(a))return a;
   // Only use exposed horizontal roof patches. Include the tower itself in
   // the ray test so a rear setback cannot show through its own facade.
   const obstruction={index:-1};
@@ -104,7 +95,7 @@ function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
         }
         continue;
       }
-      if(blocked(c,batches,a))continue;
+      if(sight.blocked(a))continue;
       a.leader=(sx<c.width*.25?1:sx>c.width*.75?-1:sx<tx?-1:1)*29;
       return a;
     }
@@ -249,9 +240,6 @@ export class Labels {
     if(road){
       const type=roadType(a.rank,zoom);
       if(!type.opacity)return;
-      const next=c.project(a.x+Math.cos(a.angle)*6,a.y+Math.sin(a.angle)*6,.24);
-      if(!Number.isFinite(next[0]))return;
-      angle=upright(Math.atan2(next[1]-y,next[0]-x),last?.angle);
       size=type.size;repeat=type.repeat;
       strength=type.opacity*(1-ramp(1.04,1.34,depth/c.distance));
     }else if(park){
@@ -278,6 +266,11 @@ export class Labels {
     // Let fade() animate whole labels to the same contrast at rest.
     // Keep a small hysteresis band during slow pinches.
     if(strength<(this.incumbents.has(key)?.2:.3))return;
+    if(road){
+      const next=c.project(a.x+Math.cos(a.angle)*6,a.y+Math.sin(a.angle)*6,.24);
+      if(!Number.isFinite(next[0]))return;
+      angle=upright(Math.atan2(next[1]-y,next[0]-x),last?.angle);
+    }
     const {text,width,inkWidth}=this.measure(a);
     const w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
@@ -305,25 +298,27 @@ export class Labels {
     list.push(p);
   }
   private *plan(c:Camera,batches:Batch[]):Generator<void,Placement[]>{
+    const sight=new SightLines(c,batches);
     const candidates:Placement[]=[];
     if(this.route)for(const a of this.route.names)this.candidate(c,a,candidates);
     let n=0;
+    const sliced=this.slice!==Infinity;
     for(const a of this.extra??=points(c.city,this.options)){
-      if(!(++n&15)&&performance.now()>this.slice)yield;
+      if(!(++n&15)&&sliced&&performance.now()>this.slice)yield;
       this.candidate(c,a,candidates);
     }
     for(const m of shownModels(c)){
-      if(!(++n&15)&&performance.now()>this.slice)yield;
+      if(!(++n&15)&&sliced&&performance.now()>this.slice)yield;
       if(this.route&&!this.preferred.has(m.id)&&m.id!==this.options.destination)continue;
       if(m.group==='detail'&&m.id!==this.options.destination&&!this.preferred.has(m.id))continue;
-      const a=caption(c,m,batches);
+      const a=caption(c,m,sight);
       this.candidate(c,a,candidates);
     }
     // Even the closest point on the ground has a limited zoom boost.
     // Reject whole classes of minor roads before sampling the terrain.
     const maxZoom=c.view.zoom+Math.log2(maxPerspective);
     for(const b of batches)for(const a of b.labels) {
-      if(!(++n&15)&&performance.now()>this.slice)yield;
+      if(!(++n&15)&&sliced&&performance.now()>this.slice)yield;
       // Survey tiles supply only street and park names by default.
       if(a.role!==0&&a.role!==1&&!(a.role===2&&this.options.priorities?.district))continue;
       if(this.route&&(a.role!==0||a.rank<178))continue;
@@ -354,17 +349,19 @@ export class Labels {
     let stops=stopLimit(c.width,c.height,c.view.zoom);
     for(const p of candidates){
       if(used.length>=cap)break;
-      if(performance.now()>this.slice)yield;
-      if(!slots&&countsAsLandmark(p.anchor)||p.limited&&!available||used.some(q=>conflicts(p,q)))continue;
+      if(sliced&&performance.now()>this.slice)yield;
+      if(!slots&&countsAsLandmark(p.anchor)||p.limited&&!available)continue;
       const a=p.anchor;
       if(a.stop&&!stops)continue;
       const overviewRoad=overview&&a.role===0;
+      if(overviewRoad&&roads.length>=roadCap)continue;
+      if(used.some(q=>conflicts(p,q)))continue;
       if(overviewRoad&&!roomForRoad(this.city,roads,p,roadCap))continue;
       // A stop belongs on the street, so not even an overhead view may
       // draw it on a roof.
       // Spire and setback candidates already passed the same sight-line
       // test in caption(), including when reprojected during a gesture.
-      const hidden=!a.roofModel&&!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
+      const hidden=!a.roofModel&&!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&sight.blocked(a);
       if(hidden&&!(cityScale&&overviewRoad))continue;
       if(a.role===0&&!a.guide&&c.view.pitch>18&&(!cityScale||hidden)) {
         // Sample along the baseline, so a caption can settle on a clear
@@ -375,9 +372,9 @@ export class Labels {
         if(span<.4)continue;
         // Include three pixels of halo beyond each end of the ink.
         const half=6*(cityScale?(p.w-13)*.9:p.w-10)/span;
-        const left=blocked(c,batches,a,a.x-ux*half,a.y-uy*half);
+        const left=sight.blocked(a,a.x-ux*half,a.y-uy*half);
         if(!cityScale&&left)continue;
-        if((!cityScale||left)&&blocked(c,batches,a,a.x+ux*half,a.y+uy*half))continue;
+        if((!cityScale||left)&&sight.blocked(a,a.x+ux*half,a.y+uy*half))continue;
       }
       if(overviewRoad)roads.push(p);
       used.push(p);
@@ -408,12 +405,14 @@ export class Labels {
       if(step.done){this.work=undefined;this.retain(step.value);this.laid=now;}
     }
     const used:Placement[]=[];
+    // Only a handful of retained anchors need a new ray between searches.
+    const sight=new SightLines(c,batches,false);
     for(const {anchor} of this.held){
       // There are only a few stops. A tower can cross one between searches.
-      if(anchor.stop&&blocked(c,batches,anchor))continue;
+      if(anchor.stop&&sight.blocked(anchor))continue;
       const i=used.length;
       const model=anchor.moving??anchor.roofModel;
-      this.candidate(c,model?caption(c,model,batches):anchor,used);
+      this.candidate(c,model?caption(c,model,sight):anchor,used);
       // The search can be several frames old. Test the actual screen boxes
       // again, in priority order, rather than painting an old arrangement.
       if(used.length>i)for(let j=0;j<i;j++){

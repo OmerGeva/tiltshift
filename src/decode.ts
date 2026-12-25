@@ -450,26 +450,35 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
 // Index and swatch streams are independent of the basemap. Axis deltas
 // wrap in 16 bits and are rotated into the city grid only after decoding.
 export function decodeModel(buffer:ArrayBuffer, position:Vec3, terrain?:Relief): Geometry {
-  const r=new Reader(buffer), m=new Mesh(terrain);
+  const r=new Reader(buffer);
   const version=r.string(4);
   if (!['BM02','BM03','BM04','BM05'].includes(version)) throw Error('Unsupported landmark version');
   const scale=r.u16()/1000, count=r.u32(), triangles=r.u32(), cs=r.f32(), sn=r.f32();
   if (!count || !triangles || count>300000 || triangles>100000 || scale<.005 || scale>1 ||
       !Number.isFinite(cs+sn) || Math.abs(cs*cs+sn*sn-1)>.0001 ||
       22+count*6+triangles*7>buffer.byteLength) throw Error('Invalid landmark header');
-  const points:Vec3[]=[];
+  // Only terrain-following faces need a height relative to the model.
+  // Keep it in the original units alongside the transformed coordinates.
+  const levels=new Int16Array(count);
+  const world:Vec3[]=new Array(count);
+  // One corner per vertex of each face. The builder can still grow to
+  // split a terrain-following triangle across elevation cells.
+  const m=new Mesh(terrain,false,triangles*3);
   const base=position[2]+groundAt(terrain,position[0],position[1]);
   let dx=0,dy=0,dz=0;
   for (let i=0;i<count;i++) {
     dx=(dx+r.i16())<<16>>16;
     dy=(dy+r.view.getInt16(22+2*(i+count),true))<<16>>16;
     dz=(dz+r.view.getInt16(22+2*(i+count*2),true))<<16>>16;
-    points.push([position[0]+scale*(dx*cs-dy*sn),position[1]+scale*(dx*sn+dy*cs),scale*dz]);
-  }
-  const world=points.map(([x,y,z]):Vec3=>{
+    const x=position[0]+scale*(dx*cs-dy*sn),y=position[1]+scale*(dx*sn+dy*cs),z=scale*dz;
+    levels[i]=dz;
     const foot=Math.abs(z)<=.1 && terrain ? Math.min(base,groundAt(terrain,x,y)-.3) : base;
-    return [x,y,foot+z];
-  });
+    world[i]=[x,y,foot+z];
+  }
+  const local=(i:number,follow=false):Vec3=>{
+    const [x,y]=world[i],z=scale*levels[i];
+    return [x,y,follow?groundAt(terrain,x,y)+z:z];
+  };
   const colors=22+count*6;
   r.offset=colors+triangles*4;
   const smooth=new Map<number,number[]>();
@@ -504,16 +513,12 @@ export function decodeModel(buffer:ArrayBuffer, position:Vec3, terrain?:Relief):
         }
       }
     }
-    else if (points[a][2]===points[b][2] && points[b][2]===points[c][2]) {
+    else if (levels[a]===levels[b] && levels[b]===levels[c]) {
       m.drape=true;
-      m.face(points[a],points[b],points[c],s);
+      m.face(local(a),local(b),local(c),s);
       m.drape=false;
     } else {
-      const at=(i:number):Vec3=>{
-        const [x,y,z]=points[i];
-        return [x,y,groundAt(terrain,x,y)+z];
-      };
-      m.face(at(a),at(b),at(c),s);
+      m.face(local(a,true),local(b,true),local(c,true),s);
     }
   }
   const lights=r.u16();
