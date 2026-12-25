@@ -2,7 +2,7 @@
 // The host's declarations use the GeoJSON namespace even when an app
 // opts out of automatic ambient types. The standalone scene stays separate.
 import {Map as HostMap,LngLat as Position,type GeoJSONSource,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
-import {bindTerrain} from './world-terrain';
+import {bindTerrain,type WorldTerrain} from './world-terrain';
 import {plots} from './plots';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
@@ -38,8 +38,8 @@ export interface Options extends MapOptions, LayerOptions {
   /** A TileJSON URL or OpenMapTiles-compatible vector source. Supply style
    * instead for a different schema, a raster basemap or an existing product. */
   world?:WorldSource;
-  /** Elevation tiles for US views on the default style. */
-  worldTerrain?:'us';
+  /** Elevation tiles on the default style, everywhere or only for US views. */
+  worldTerrain?:WorldTerrain;
   /** Optional ID of the first host layer above the city. */
   beforeId?:string;
   /** 'auto' uses WebGPU on desktops and WebGL 2 on phones and tablets, with a
@@ -121,7 +121,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
       customAttribution:[...(typeof custom==='string'?[custom]:custom),dataCredit,...(cover?[coverCredit(cover)]:[])]};
   }
   const plain=!style&&!host.canvasContextAttributes;
-  const relief=worldTerrain==='us'&&!style&&world!==false;
+  const relief=(worldTerrain==='us'||worldTerrain==='global')&&!style&&world!==false;
   const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
   settings.webgpuDevice=device;
   // Somebody may have started to drag while the GPU answered.
@@ -164,7 +164,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     map.on('error',error);map.on('style.load',loaded);
   });
   install();
-  if(relief)bindTerrain(map,directory.cities);
+  if(relief)bindTerrain(map,directory.cities,worldTerrain!);
   bindRotation(map,host);
   if(adaptivePitch&&!host.transformCameraUpdate)bindCamera(map,layer,host);
   // Restoration starts an asynchronous style rebuild. The native route

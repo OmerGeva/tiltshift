@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {source,json} from './modules.mjs';
 
-const {usTerrain,bindTerrain}=await source('src/world-terrain.ts');
+const {hasTerrain,bindTerrain}=await source('src/world-terrain.ts');
 const {cities}=json('tiles/catalog.json');
+const usTerrain=(...args)=>hasTerrain(...args,'us');
 
 test('US local views use world terrain except inside survey frames',()=>{
   const lots=json('site/ui/lots.json');
@@ -20,6 +21,17 @@ test('US local views use world terrain except inside survey frames',()=>{
   assert.equal(usTerrain(139.7,35.7,16,cities),false);
 });
 
+test('global terrain covers views abroad and still skips survey frames',()=>{
+  const world=(...args)=>hasTerrain(...args,'global');
+  const {lot}=json('site/ui/lots.json').find(item=>item.lot.id==='paris-eiffel-tower');
+  assert.equal(world(...lot.origin,18,[...cities,lot]),true);
+  for(const at of [[139.7,35.7],[-43.21,-22.95],[179.9,-16.8],[-110.83,43.59]]){
+    assert.equal(world(...at,16,cities),true,String(at));
+    assert.equal(world(...at,8.99,cities),false,String(at));
+  }
+  for(const city of cities)assert.equal(world(...city.origin,16,cities),false,city.id);
+});
+
 test('terrain follows settled moves and leaves caller-owned terrain alone',()=>{
   const events={},sources=new Map();
   let terrain=null,clamp=false,zoom=15,changes=0;
@@ -30,7 +42,7 @@ test('terrain follows settled moves and leaves caller-owned terrain alone',()=>{
     getTerrain:()=>terrain,setTerrain:t=>{terrain=t;changes++},triggerRepaint(){},
     on:(k,f)=>events[k]=f,once:(k,f)=>events[k]=f,off:k=>delete events[k]
   };
-  bindTerrain(map,cities);
+  bindTerrain(map,cities,'us');
   assert.equal(sources.get(terrain.source).encoding,'terrarium');
   assert.equal(terrain.exaggeration,1.25);
   assert.equal(clamp,true);
