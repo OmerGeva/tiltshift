@@ -1,7 +1,6 @@
 name: Release checkbox
-# Puts a release checkbox on ready pull requests. Ticking it
-# starts the Release workflow. Only scripts from main run here, and nothing
-# from the pull request is checked out.
+# Only trusted scripts from the default branch run here. A prepared
+# checkbox uses the same protected queue as a manual or cold release.
 on:
   pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review, edited]
@@ -30,18 +29,112 @@ jobs:
       github.repository == 'tiltshift-maps/tiltshift' &&
       github.event_name == 'issue_comment' && github.event.issue.pull_request &&
       github.event.comment.user.login == 'github-actions[bot]' && github.event.sender.type == 'User' &&
-      startsWith(github.event.comment.body, '<!-- tiltshift release ')
+      startsWith(github.event.comment.body, '<!-- tiltshift release ') &&
+      !contains(github.event.comment.body, '<!-- prepared ')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {contents: read, pull-requests: write, actions: write}
     steps:
       # An issue_comment workflow runs at the default branch commit. Load
       # only that trusted, self-contained script, never a ref from the PR.
-      - run: |
+      - &approve
+        id: approval
+        run: |
           test "$GITHUB_REF" = refs/heads/main
           gh api -H 'Accept: application/vnd.github.raw+json' \
             "repos/$GITHUB_REPOSITORY/contents/scripts/release-comment.mjs?ref=$GITHUB_SHA" \
             > "$RUNNER_TEMP/release-comment.mjs"
-          node "$RUNNER_TEMP/release-comment.mjs" start
+          node "$RUNNER_TEMP/release-comment.mjs" "${MODE:-start}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # Only the authorizer can supply a run ID and a reviewed commit. A
+  # stale base falls back to the normal release with the same approval.
+  publish:
+    if: >-
+      github.repository == 'tiltshift-maps/tiltshift' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      github.event.comment.user.login == 'github-actions[bot]' && github.event.sender.type == 'User' &&
+      startsWith(github.event.comment.body, '<!-- tiltshift release ') &&
+      contains(github.event.comment.body, '- [x] **Release to tiltshiftmaps.com**') &&
+      contains(github.event.comment.body, '<!-- prepared ')
+    concurrency:
+      group: release
+      queue: max
+    environment: release
+    permissions: {contents: write, pull-requests: write, checks: write, actions: write}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MODE: promote
+      PULL: ${{ github.event.issue.number }}
+    outputs:
+      live: ${{ steps.activate.outcome == 'success' && !steps.activate.outputs.restaged }}
+    steps:
+      - *approve
+      - id: inputs
+        if: steps.approval.outputs.prepared_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_HTTP_LOW_SPEED_LIMIT: '1024'
+          GIT_HTTP_LOW_SPEED_TIME: '60'
+          HEAD: ${{ steps.approval.outputs.head }}
+          BASE: ${{ steps.approval.outputs.base }}
+          RUN: ${{ steps.approval.outputs.prepared_run }}
+        run: |
+          gh auth setup-git
+          (
+            git clone --quiet --no-checkout --filter=blob:none --no-tags \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/trusted"
+            cd "$RUNNER_TEMP/trusted"
+            git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+            git sparse-checkout set --no-cone /scripts/ /hosting/wrangler.jsonc /package.json
+            git checkout --quiet --detach "$GITHUB_SHA"
+          ) &
+          checkout=$!
+          if gh run download "$RUN" --repo "$GITHUB_REPOSITORY" \
+               --pattern "catalog-$PULL-$HEAD-$BASE-*" --dir "$RUNNER_TEMP/staged"; then
+            matches=("$RUNNER_TEMP"/staged/catalog-"$PULL"-"$HEAD"-"$BASE"-*)
+            test "${#matches[@]}" = 1
+            mv "${matches[0]}" "$RUNNER_TEMP/catalog"
+            echo 'download=success' >> "$GITHUB_OUTPUT"
+          fi
+          wait "$checkout"
+      - id: activate
+        if: steps.approval.outputs.prepared_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HEAD: ${{ steps.approval.outputs.head }}
+          BASE: ${{ steps.approval.outputs.base }}
+          PREPARED_RUN: ${{ steps.approval.outputs.prepared_run }}
+          APPROVED_AT: ${{ github.event.comment.updated_at }}
+          DOWNLOAD: ${{ steps.inputs.outputs.download }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          cd "$RUNNER_TEMP/trusted"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/catalog-publish.mjs "$RUNNER_TEMP/catalog"
+      - if: always() && steps.approval.outputs.prepared_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.activate.outputs.restaged == 'true' && 'queued' || steps.activate.outcome == 'success' && 'live' || 'failed' }}
+        run: node "$RUNNER_TEMP/release-comment.mjs" report "$STATE"
+
+  # Refresh other ready PRs after releasing the production lock.
+  refresh:
+    needs: publish
+    if: needs.publish.outputs.live == 'true'
+    permissions: {contents: read, pull-requests: write, actions: write}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
+      - run: node scripts/release-comment.mjs refresh
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
