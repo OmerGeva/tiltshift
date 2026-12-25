@@ -4,7 +4,9 @@ from art import glass, metal, warm
 PLACE = dict(name="Citigroup Center", at=[-80.186786016, 25.772239271], angle=1.9,
              group="attraction", view=[0, 0, 70, 17.8, 60, 150],
              replace=[[(-25.3, -29.3), (20.3, -29.3), (20.3, 28.45), (16.4, 34.3),
-                       (-16.4, 34.3), (-25.3, 28.5)]])
+                       (-16.4, 34.3), (-25.3, 28.5)]],
+             lot=dict(ground=[(-31.6, -30.3), (21.2, -30.3), (21.2, 35.4),
+                              (-29, 35.4), (-31.6, 32)], surface="plaza"))
 
 # Tower outline and levels, metres above the boulevard.
 W, S, E, N = -20.3, -28.45, 20.3, 28.45
