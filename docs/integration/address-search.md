@@ -8,9 +8,15 @@ Landmarks come from the catalog that the page already has, so they answer every 
 
 The menu lists cities with at least ten landmarks, set by `enough` in [explore.js](../../site/explore.js). Smaller places open from the search or a link, and join the menu while they are on the map.
 
+## Where the map goes
+
+A result keeps the whole building in view, below the bar. `framing` in [found.js](../../site/ui/found.js) moves back as far as its height needs. A height is only known once the building has loaded, so a tall one far away takes a second, short move, unless the visitor has moved the map. An ordinary building gets a pin. A landmark has its own label instead.
+
+On phones the city shrinks to an icon while the search has text.
+
 ## iPhone Duo
 
-When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it, while buttons and labels stay on the page. If Safari doesn't draw the map there, it shows the map's background color. This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
+When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it. Share, compass, zoom and location sit at the edge of the screen, over that column. The other buttons and the labels stay on the page. If Safari doesn't draw the map there, it shows the map's background color. This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
 
 ## Turn it off
 

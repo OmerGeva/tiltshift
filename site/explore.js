@@ -427,7 +427,7 @@ async function start(){
   map.on('moveend',()=>{zoomTarget=undefined})
   $('plus').onclick=e=>stepZoom(1,e)
   $('minus').onclick=e=>stepZoom(-1,e)
-  const pin=addPin(map,library)
+  const pin=addPin(map,library,labels)
   function go(){
     stopRide()
     pin.clear()

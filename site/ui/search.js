@@ -37,10 +37,11 @@ export function addSearch(root,{city,near}){
   const write=(node,value)=>{if(node.textContent!==value)node.textContent=value}
   // Several answers and keys can land between two frames. Paint once.
   const paint=()=>{frame||=requestAnimationFrame(draw)}
+  const gather=()=>text?[...local,...remote.filter(r=>!local.some(l=>same(l,r)))].slice(0,rows):local
   function draw(){
     frame=0
     const focused=field.contains(document.activeElement)||panel.contains(document.activeElement)
-    items=text?[...local,...remote.filter(r=>!local.some(l=>same(l,r)))].slice(0,rows):local
+    items=gather()
     if(active>=items.length)active=-1
     pool.forEach(({li,path,title,detail},i)=>{
       const item=items[i]
@@ -61,6 +62,7 @@ export function addSearch(root,{city,near}){
     write(note,message);show(note,!!message)
     show(credit,remote.length>0)
     show(clear,!!input.value)
+    root.classList.toggle('filled',!!input.value)
     const visible=focused&&(items.length>0||loading||!!message)
     root.classList.toggle('typing',focused)
     root.classList.toggle('open',visible)
@@ -74,6 +76,9 @@ export function addSearch(root,{city,near}){
   new ResizeObserver(([{borderBoxSize:[box]}])=>{
     if(root.classList.contains('open'))root.style.setProperty('--found',Math.ceil(box.blockSize)+'px')
   }).observe(sheet)
+  // The city gives its place to a long address on phones. Its name keeps its
+  // own width, so the label can glide between the name and an icon.
+  new ResizeObserver(([{borderBoxSize:[box]}])=>root.style.setProperty('--city',Math.ceil(box.inlineSize)+1+'px')).observe($('select'))
   const same=(a,b)=>a.title.toLowerCase()===b.title.toLowerCase()&&a.city===b.city
   // Where the map was at the last key press. It may keep moving after that.
   let spot=''
@@ -212,6 +217,8 @@ export function addSearch(root,{city,near}){
       if(timer)void ask()
       return
     }
+    // Enter can come before the frame that shows what the last key found.
+    items=gather()
     if(items.length)choose(items[0])
     else if(failed&&!off&&performance.now()>=resting){
       failed=false;waiting=enter=true;bones.dataset.due='yes'
