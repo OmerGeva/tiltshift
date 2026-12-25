@@ -5,8 +5,7 @@
   // The map goes blank in Safari 27.2 with WebGPU.
   const [,major=0,minor=0]=/Version\/(\d+)\.(\d+)/.exec(navigator.userAgent)??[]
   const steady=!/^Apple/.test(navigator.vendor)||+major>27||+major===27&&+minor>=3
-  const terrain=document.documentElement.hasAttribute('data-terrain')&&!query.has('local')
-  const gpu=asked&&asked!=='auto'?asked==='webgpu':!terrain&&!!navigator.gpu&&steady&&!/Firefox\//.test(navigator.userAgent)&&
+  const gpu=asked&&asked!=='auto'?asked==='webgpu':!!navigator.gpu&&steady&&!/Firefox\//.test(navigator.userAgent)&&
     matchMedia('(hover:hover) and (pointer:fine)').matches
   // A retry needs a fresh module graph. WebKit may reuse the original
   // module even after its evaluation failed and the page was reloaded.
