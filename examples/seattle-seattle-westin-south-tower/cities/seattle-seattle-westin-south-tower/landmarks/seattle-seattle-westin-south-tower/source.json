@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-westin-south-tower/seattle-seattle-westin-south-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "South tower of The Westin Seattle, 1900 Fifth Avenue, opened in 1969 as the Washington Plaza Hotel. This is the shorter, older cylinder at Stewart Street and Westlake Avenue. Measured from the federal laser survey, with heights above a mean street grade of 33.9 m NAVD88: axis position, 17.16 m cornice radius, 15.63 m ledge radius, thirteen bays and their direction, 34 ledges every 2.817 m from 15.69 m, roof deck at 114.15 m, cornice lip at 117.1 m, machine room at 119.85 and 121.05 m, and the main rooftop units. The 121.05 m roof agrees with the published 397 feet. Estimated by eye: sash and pier widths, railings, metal aprons, lobby bays, cornice underside, colors, occupied rooms, small roof units under the survey spacing, and the 125.7 m flagpole top. The site slopes about 3 m from Fifth to Westlake and is modeled flat. Sign lettering is omitted and two blank frames remain. The shared podium, terraces and north tower are not modeled. The live map keeps the podium, whose block outline also passes under the tower, so the lot check reports one building through the footprint. Its roof stays inside or behind the solid tower.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCounty_2021_B21, WA_KingCo_1_2021, sheet King_2356. EPSG 6597 with NAVD88 US survey feet. Returns within 18 m of the fitted tower axis, plus class 2 ground returns within 34 m.",
+      "use": "Center, cornice and ledge radii, thirteen-bay phase, 2.817 m floor pitch, crown, roof drum, equipment and mean street grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/WA_KingCounty_2021_B21/WA_KingCo_1_2021/LAZ/USGS_LPC_WA_KingCounty_2021_B21_King_2356.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/export?bbox=-13618624.304015933,6042742.551165725,-13618560.304015933,6042806.551165725&bboxSR=3857&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "King County and EagleView, 2025 color overhead (exact day not stated). Visual comparison only, nothing traced or measured. Ribbed sloping cornice ring, off-center raised sector on the round machine room, air handlers northwest and southwest, twin-fan unit southeast, two low boxes to the south and a flagpole shadow. Podium touches the north and west sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/3222/",
+      "use": "Pacific Coast Architecture Database. Name history, 1900 5th Avenue, John Graham and Company, 1967 to 1969, 40 floors, 397 feet, 442 rooms, 96-foot round plan at Stewart and Westlake."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Westin_Seattle",
+      "use": "Westin Seattle. South tower is the 1969 tower of 121 m, north tower the 1982 tower of 137 m. Current name, with a new operator announced for January 26, 2027."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_Seattle_from_Olive_8.jpg",
+      "use": "Open crown level, flared cornice, louvered machine room, flag and brown-grey facade seen from the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Westin_from_Westlake_food_court.jpg",
+      "use": "Piers, curved ledges, tall lobby bays and sign position seen from the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle,_Washington_-_November_2022_-_099.jpg",
+      "use": "Bent aprons over ribbed piers, railings, sashes and lobby fins seen from below."
+    }
+  ]
+}
