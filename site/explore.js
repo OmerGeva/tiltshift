@@ -1,6 +1,6 @@
 import {enableShare,viewport} from './ui/share.js'
 import {isNight} from './ui/theme.js'
-import {homes} from './ui/homes.js'
+import {loadHomes} from './ui/homes.js'
 import {mapHeading,mapTitle} from './ui/title.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
@@ -160,11 +160,33 @@ function attribution(cities){
 }
 
 async function start(){
+  // Flatiron is in the New York pack. A shared camera or a link to
+  // another place may need a standalone building from the first frame.
+  const atFlatiron=!viewpoint.center&&(!preferred||preferred==='new-york')&&(!placeId||placeId==='flatiron')
+  const early=atFlatiron?undefined:loadHomes()
   const {createMap,loadCatalog,drawStill}=await import('./instant/instant.js')
   const catalog=await initialCatalog(loadCatalog)
-  for(const home of homes())if(!catalog.cities.some(c=>c.id===home.id))catalog.cities.push(home)
-  redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
+  function appendHomes(list){
+    const known=new Set(catalog.cities.map(c=>c.id))
+    for(const home of list)if(!known.has(home.id)){
+      known.add(home.id)
+      catalog.cities.push(home)
+      cities.push(home)
+    }
+  }
+  const initial=await early
+  const unavailable='Some buildings could not load. Open search to try again.'
+  if(initial)appendHomes(initial)
+  else if(early){
+    // Do not substitute a different landmark for an unresolved link.
+    if(!requested&&!viewpoint.center&&(
+      preferred&&!cities.some(c=>c.id===preferred)||
+      placeId&&!cities.some(c=>c.places.some(p=>p.id===placeId))
+    ))throw Error('Building directory unavailable')
+    notify(unavailable)
+  }
+  redirect=undefined
   finder.index(cities)
   if(requested)viewpoint=cityView(requested)??{}
   const at=viewpoint.center&&regionAt(catalog.cities,[...viewpoint.center,viewpoint.zoom])
@@ -179,6 +201,26 @@ async function start(){
   world.disabled=world.hidden=true
   regions=[...cities,...worldCities]
   guest=undefined
+  const search=$('search')
+  let started=false
+  async function finishDirectory(){
+    if(started)return
+    started=true
+    const list=await loadHomes('low')
+    if(!list){
+      started=false
+      notify(unavailable)
+      return
+    }
+    search.removeEventListener('focusin',finishDirectory)
+    appendHomes(list)
+    regions=[...cities,...worldCities]
+    finder.index(cities)
+  }
+  if(!initial){
+    search.addEventListener('focusin',finishDirectory)
+    if(search.contains(document.activeElement))finishDirectory()
+  }
   const main=cities.filter(c=>c.places.filter(p=>p.group!=='detail').length>=enough)
   city.replaceChildren(world,...main.map(c=>new Option(c.name,c.id)))
   setCity(region?.places.length?region.id:near())
@@ -272,8 +314,10 @@ async function start(){
   window.map=map
   const layer=map.tiltshift
   scene=layer
-  // Stops join the names once the opening view has everything it needs.
-  layer.whenIdle().then(loadStations).then(refreshLabels).catch(e=>console.warn(e.message))
+  // Let the map finish loading before nearby search results compete for bandwidth.
+  const idle=layer.whenIdle()
+  if(atFlatiron)idle.then(finishDirectory).catch(e=>console.warn(e.message))
+  idle.then(loadStations).then(refreshLabels).catch(e=>console.warn(e.message))
   map.once('remove',controls.remove)
   const bar=$('credits'),panel=$('source-panel')
   let credits,sourceText,privateView=false
