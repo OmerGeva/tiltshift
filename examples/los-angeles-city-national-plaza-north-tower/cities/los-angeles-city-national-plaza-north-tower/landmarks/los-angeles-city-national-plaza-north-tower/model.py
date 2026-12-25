@@ -8,7 +8,8 @@ from art import brass, glass, metal, rectangle, warm
 W, D = 68.2, 38.0
 PLACE = dict(name="City National Plaza North Tower", at=[-118.256944, 34.051541],
              group="building", angle=-37.7, view=[0, 0, 106, 17.15, 60, -62],
-             detail=60, replace=[[-34.1, -19, 34.1, 19]])
+             detail=60, replace=[[-34.1, -19, 34.1, 19]],
+             lot=dict(ground=[-35.1, -20, 35.1, 20], surface="plaza"))
 
 GRANITE = "686c67"
 PIER = "757a74"
