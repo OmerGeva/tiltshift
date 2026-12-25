@@ -1,5 +1,5 @@
 import type {Camera} from '../camera';
-import {coverageBand,field,type Region} from '../catalog';
+import {coverageBand,groundMix,field,type Region} from '../catalog';
 import {atlas,crowd,register,type Site} from '../neighbors';
 import type {Compositor,HostDepth} from './scene';
 import {waterMark} from './water';
@@ -21,7 +21,7 @@ uniform vec3 vertical;
 uniform vec2 span,shift;
 uniform vec4 limits;
 uniform vec3 origin,right,up,forward;
-uniform float opacity;
+uniform float opacity,ground;
 float weight(vec2 xy){
   vec2 uv=(xy-limits.xy)/(limits.zw-limits.xy);
   float mask=texture(coverage,clamp(uv,vec2(0.),vec2(1.))).r;
@@ -45,7 +45,7 @@ void main(){
   vec4 scene=texture(image,st);
   float z=range;
   bool paint=drape&&scene.a<1.&&abs(scene.a-${waterMark})>.00195;
-  if(hasDepth && (paint || alpha<1.)){
+  if(hasDepth && (paint || alpha<1. || ground<1.)){
     float d=texture(zbuf,st).r;
     z=clip.x*clip.y/(clip.y-d*(clip.y-clip.x));
     // A near roof can sit in front of distant, unsurveyed terrain.
@@ -79,7 +79,13 @@ void main(){
     if(!solid)z=range;
     if(solid&&abs(scene.a-${waterMark})>.00195)
       alpha=max(alpha,scene.a*smoothstep(.16,.34,z*ray.z-origin.z-level));
-  }else alpha=max(alpha,1.-smoothstep(.105,.204,-ray.z));
+  }else{
+    alpha=max(alpha,1.-smoothstep(.105,.204,-ray.z));
+    if(ground<1.){
+      float object=hasDepth&&z<clip.y*.999&&abs(scene.a-${waterMark})>.00195?scene.a:0.;
+      alpha*=mix(object,1.,ground);
+    }
+  }
   alpha*=opacity;
   if(paint){
     // The depth of the visible pavement gives a position along our ray.
@@ -184,6 +190,7 @@ export class Composite implements Compositor {
     }
     gl.uniform2fv(u.band,coverageBand(c.view.zoom,this.region));
     gl.uniform1f(u.opacity,opacity);
+    gl.uniform1f(u.ground,groundMix(c.view.zoom,this.region));
     gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   // Present the cached image directly between host frames. No depth,
