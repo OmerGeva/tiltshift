@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "needham-town-hall/town-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Needham Town Hall, 1471 Highland Avenue. Measured from 2021 lidar: position, 0.25 degree turn, 34.8 by 26.15 m envelope, 16.7 m ridge, 18.1 m stepped gables, 12.9 m balustrade, the glazed link and rear addition, 25.85 m dome top, both gable balconies and the 1.55 m entrance landing. Wall faces are set slightly inside the measured cornices. Estimated by eye: window sizes and spacing, stringcourse height, cupola openings and dials, weathervane height, lanterns, ramp rails and planting. The north face follows a street photo of its west end, with its nine bays and downspout positions confirmed from local knowledge. Bay spacing is by eye. The front ground is about 0.45 m above the street and is modeled flat, so the steps gain one riser at grade. The flat paving stops short of the lowest steps because the live map draws the curved drive close to them. Sign lettering and the town seal are left out. Lit windows and cupola lighting are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, 32 nodes to octree depth 11 around 42.2811, -71.2365. 282,028 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the median class 2 ground return, 49.82 m.",
+      "use": "Position, angle, wall extents, roof planes, parapet steps, cupola stages, balconies, front steps and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "MassGIS, Spring 2025 aerial imagery, 15 cm, flown March 18 to April 23, 2025. Overhead comparison only. Slate gable roof with a cupola at its center, a long glazed ridge between two brick blocks, rooftop equipment behind a north slope, wide front steps and a curved drive."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/dd362a6f-540c-4bb8-a624-19c6a54bc0f0",
+      "use": "National Register nomination, 1990. Bay counts, window types, three-arch loggia, stringcourses, modillion cornice, balustrade, stepped gables, Palladian windows, balconies, and the stages of the cupola. Photographs from 1989 checked for materials and proportions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:NeedhamMA_TownHall.jpg",
+      "use": "South front in 2011 after the restoration. Brick, stone and white trim colors, dark louvers, front steps and lanterns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Needham_Center_Dec_2024.jpg",
+      "use": "South and west sides in December 2024. Dark clock dials with gilded marks, gold dome, slate and the white parapet returns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:MBTA_route_59_bus_in_Needham_Center_(2),_February_2019.jpg",
+      "use": "West ends of the link and addition in 2019. Narrow glazed slot, one tall upper window and one arched lower window."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mapillary.com/app/?pKey=483871756208071&focus=photo",
+      "use": "West end of the north face. Rectangular upper windows, arched lower windows, basement windows, downspouts, plain frieze and evenly spaced balustrade."
+    }
+  ]
+}
