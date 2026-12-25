@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/one-grant-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Grant Avenue, the former Savings Union Bank of 1910 and City Landmark 132, at O'Farrell Street. Measured from USGS laser returns above a 13.7 m street datum, to about 0.1-0.2 m: outer wall planes, 15.7 m main cornice, 19.4 m pediment ridge and attic deck, 20.2 m crest, 23.2 m upper block and its cut corners, dome profile, 31.4 m cap, flagpole height, roof rooms, tank, west duct, column line, O'Farrell window positions, canopies and the projecting sign panels. DataSF supplies the outline, orientation and mask. Estimated by eye: window heads and sills, moulding profiles, column and capital details, door surround, Grant Avenue window widths, colors, the plain west wall, crest spacing and all night lighting. The flutes, dentils, crest and pediment relief are simplified; the relief is a blank roundel with two plain shapes. Sign panels are blank. No meshes, textures or traced imagery are included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 4904 (zero-based, sf16_bldgid order), building 201006.0004905, parcel SF0313008. Pack san-francisco/3/1_2/159",
+      "use": "Building identity, street orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 45 m of -122.4051777, 37.7870013",
+      "use": "Street datum, wall planes, ledges, pediment, upper block, dome profile, roof equipment, columns, openings, canopies and neighbouring roof heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey overhead orthophoto, 0.25 m, captured 2025-02-05 to 2025-02-08. Viewed for the pale dome, dark ringed skylight with a pale centre, stepped curb, two rooftop rooms against 17-23 Grant Avenue and the taller white neighbouring roof. The south half is in shadow. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher and capture record for the NOAA overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0313008 is 1 Grant Avenue. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address point for 1 Grant Avenue on parcel 0313008. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf132.asp",
+      "use": "City Landmark 132, built 1910, steel frame, granite cladding, concrete dome and pedimented Ionic front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socketsite.com/archives/2021/08/landmark-bank-and-former-moic-building-on-the-market.html",
+      "use": "Identity, northwest corner of Grant and O'Farrell, Bliss and Faville, single tall banking hall, former retail use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Savings_union_bank_san_francisco_large.jpg",
+      "use": "2008 view: six fluted columns, five O'Farrell Street bays, side door, pediment, crest, upper block with three openings a side, louvred roof room, flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Emporio_Armani,_San_Francisco_(2013).JPG",
+      "use": "2013 view: pilasters, panels over the windows, iron canopies, cut corners of the upper block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Savings_Union_Bank_1_Grant_Avenue.jpg",
+      "use": "2017 view: column pedestals, doorway hood, window divisions, dentils and stone color."
+    }
+  ]
+}
