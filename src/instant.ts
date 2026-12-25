@@ -3,7 +3,8 @@ import {Camera,mercator,spin} from './camera';
 import {coverageAt,loadCatalog,local,openRegion,rootURL,solidAt,solidFootprint,pose as framePlace,streetView,type Catalog,type Loaded,type Region} from './catalog';
 import {tileURL} from './tiles/store';
 import {opening} from './opening';
-import {cityCover,coverRoot} from './cover';
+import {cityCover,coverRoot,type Cover} from './cover';
+import {loadGPU,wantsGPU} from './backend';
 import {limits,mobile,modelAsset,openingCells,shownModels} from './tiles/spatial';
 import type {Head} from './stream';
 import {compactView} from './quality';
@@ -49,7 +50,16 @@ export async function createMap({onFirstView,terrainWindows,...options}:InstantO
   let preview:Preview|undefined,late=false;
   // Two import paths in flight can download MapLibre twice on mobile WebKit.
   let pending:Promise<typeof import('./map')>|undefined;
-  const library=()=>pending??=import('./map');
+  // The host asks for its WebGPU renderer only once it has a map. Start that
+  // file at the same time, so it does not add a round trip of its own.
+  const plain=!options.style&&!options.canvasContextAttributes;
+  const library=()=>{
+    if(!pending){
+      pending=import('./map');
+      if(wantsGPU(options.renderer,plain))loadGPU().catch(()=>{});
+    }
+    return pending;
+  };
   let told=false,fault:{error:unknown}|undefined;
   const tell=(controller?:FirstView)=>{
     if(told)return;
@@ -169,7 +179,9 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   // The block in the middle can travel together with the elevations.
   const head:Head=new Map();
   const root=coverRoot(options.landCover);
-  const cover=root?cityCover(root,region,compactView(quality??'auto',box.clientWidth,box.clientHeight),request.signal):undefined;
+  const cover=root?cityCover(root,region,compactView(quality??'auto',box.clientWidth,box.clientHeight),request.signal,!singleFrame):undefined;
+  // The preview lasts a moment. Leave the full size to the map that follows.
+  const brief:Cover|undefined=cover&&(async than=>than===undefined?cover():undefined);
   if(part){
     const staged=staging(part,source.root+region.terrain,source.city,request.signal,source.asset);
     source.city=staged.city;
@@ -200,7 +212,7 @@ function open(options:Options,catalog:Catalog,windows?:InstantOptions['terrainWi
   let map:TiltshiftMap;
   try {
     map=new TiltshiftMap({container:veil,city:region.id,...view,tiles:region.tiles??tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,
-      theme,adaptivePitch,interactive:!singleFrame},{city:seed,head,cover,singleFrame});
+      theme,adaptivePitch,interactive:!singleFrame},{city:seed,head,cover:singleFrame?cover:brief,singleFrame});
   } catch(error) {veil.remove();box.style.position=position;request.abort();throw error;}
 
   // Fingers and inertia. Nothing heavy may start during either.

@@ -1,5 +1,10 @@
 export type Backend='auto'|'webgl2'|'webgpu';
 
+/** The WebGPU renderer is a file of its own. Everybody shares one request,
+ * since WebKit can download a module twice. A failure can be tried again. */
+let renderer:Promise<typeof import('./gpu')>|undefined;
+export const loadGPU=()=>renderer??=import('./gpu').catch(error=>{renderer=undefined;throw error;});
+
 /** In Safari 27.2 the map goes blank after zooming. The likely cause is a GPU
  * hang on repeated indirect draws, fixed in 27.3 (WebKit 185057290). An app's
  * own web view does not say its version, so it counts as older. */

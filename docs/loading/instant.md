@@ -16,6 +16,12 @@ zoomIn.onclick=()=>map.zoomIn()
 
 - **One download of each file.** Both renderers share the city manifest, the
   elevations, the overview and every compressed tile. Each decodes its own copy.
+- **Land color in two sizes.** On a large screen the preview uses the small image
+  where that is less than half of the transfer, as in New York and Austin. The
+  full map starts with it, too, and then downloads the full size. Phones, stills
+  and maps without a preview make one request, as before.
+- **WebGPU next to MapLibre.** Where the map will use WebGPU, its renderer
+  starts downloading together with the host and not after it.
 - **A handover that nobody has to wait for.** MapLibre follows the preview in
   the gaps between touches. It takes over at rest with a short fade. If the
   city still glides, the next touch goes straight to MapLibre. It never
