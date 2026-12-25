@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-ennis-house/ennis-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Ennis House (also Ennis-Brown House), 2607 Glendower Avenue, Los Feliz, Los Angeles. Frank Lloyd Wright, 1924. A standing private house. Measured from the USGS 2023 survey: position, 21.5 degree turn, outlines and flat roof levels of the west rooms, dining tower, living room, east shoulder, loggia, hearths, east bedroom, garage wing and gate bridge, motor court, terrace and pool terrace levels, parapets, the foot of the south wall and main tree heights. The tallest chimney stands 17.9 m above the foot of the south wall and 10.4 m above the court. Estimated by eye or from the 16 inch block module: window and door sizes, wall batter in five-course steps, relief spacing, gate openings, posts, pool edge, planting species, colors and lit rooms. The block relief and gate lattices are simplified original shapes, not copies of the patterns. The art glass is left plain. The real hillside is steep and the lot workflow is flat. Zero is set at the foot of the south wall, about 248.5 m, so the whole retaining wall shows. The entrance gate then stands about 8 m above the flat map, on a shortened planted bank. No driveway is joined to the street because Glendower Avenue is really level with the gate there. The west bank is lowered beside the garage. Against the survey, model tops differ by a median of 0.12 m over 1,677 sampled cells, with the large differences under tree canopy. The live map check reports the lot close to the road on the north. The surveyed roadway is about 7 m wide and starts at the foot of the pool terrace wall. The mapped street line runs about 1.3 m closer to the wall than the middle of that roadway, within the 2.5 m the check allows, so the lot keeps the surveyed wall.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all octree nodes crossing a 220 m EPSG:3857 square centered on WGS84 -118.2929, 34.1162. 1,058,620 returns, noise classes 7 and 18 excluded. Local frame turned 21.5 degrees clockwise.",
+      "use": "Site placement, bearing, wall and roof extents, terrace levels, ground heights and tree canopy",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2939,34.11538,-118.2919,34.11702&bboxSR=4326&imageSR=3857&size=1100,1090&format=jpg&f=image",
+      "use": "USGS National Map NAIP imagery, capture date not verified. Overhead comparison of pale stepped roofs, cross-shaped dining block, open motor court, narrow garage wing at its west side, bright rectangular pool on the north terrace, the south terrace strip and trees at the east end. No pixels were measured, traced or used as textures."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/ca0227/",
+      "use": "Historic American Buildings Survey CA-1942. Address, date, 16 inch block module, level names, chimneys, terraces and gate arrangement. The measured drawing was viewed for bay counts and was not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/AssetDetail/NRIS/71000145",
+      "use": "National Register record 71000145. Name, address, entrance court and terrace description."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0",
+      "use": "Los Angeles County Assessor parcel record 5588-020-001. Address, single residence and 1924 build year only. No parcel geometry was used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Ennis_House",
+      "use": "Current name, alternate address 2655, 2011 restoration, private ownership and room arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Ennis_House_aerial_view_Los_Angeles.jpg",
+      "use": "South side after restoration. Window groups, lintels, patterned courses, terraces and material colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Ennis_House_front_view_2005.jpg",
+      "use": "North side. Gate bridge openings, dining window, loggia piers and pool terrace wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Ennis_House_rear_view_2005.jpg",
+      "use": "South side. Woven dining tower, corner window and living room openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Ennis_House_(4)_(28416950915).jpg",
+      "use": "South side in 2016. Stepped prow and wall courses."
+    }
+  ]
+}
