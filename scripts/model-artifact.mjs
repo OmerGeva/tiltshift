@@ -6,7 +6,7 @@ import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
-const api=path=>JSON.parse(execFileSync('gh',['api',path],{encoding:'utf8'}))
+const api=path=>JSON.parse(execFileSync('gh',['api',path],{encoding:'utf8',maxBuffer:16*1024*1024}))
 export function compatible(base,tip,head){
   if(![base,tip,head].every(s=>/^[a-f0-9]{40}$/.test(s)))return false
   if(base===tip)return true
@@ -14,7 +14,8 @@ export function compatible(base,tip,head){
   const files=git('diff','--name-only',base,tip).split('\n')
   const modified=git('diff','--name-only',base+'...'+head).split('\n')
   const targets=modified.map(path=>path.startsWith('examples/')?path.split('/').slice(0,2).join('/'):path.split('/').slice(0,4).join('/'))
-  return files.every(path=>!targets.some(folder=>path.startsWith(folder+'/'))&&
+  const orchestration=/^(?:\.github\/workflows\/release(?:-comment)?\.yml|scripts\/(?:model-artifact|release-comment)\.mjs|AGENTS\.md|README\.md)$/
+  return files.every(path=>orchestration.test(path)||path.startsWith('docs/')||path.startsWith('.agents/skills/')||!targets.some(folder=>path.startsWith(folder+'/'))&&
     /^(?:cities\/[^/]+\/landmarks\/|examples\/[^/]+\/cities\/|site\/home\/license\/(?:records\/|downloads\/|portraits\/|buildings\.json$|datasets\.json$)|hosting\/lot-previews\.json$|hosting\/shares\/|site\/ui\/lots\.json$|tests\/website\/audit\.json$|tiles\.json$)/.test(path))
 }
 export async function sameSurvey(base,tip){
@@ -28,18 +29,41 @@ export async function sameSurvey(base,tip){
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
-  const {GITHUB_REPOSITORY:repo,HEAD:head,BASE:tip,PULL:pull}=process.env
-  const name='model-'+pull+'-'+head
-  const {artifacts}=api('repos/'+repo+'/actions/artifacts?per_page=100&name='+name)
-  const workflow=api('repos/'+repo+'/actions/workflows/release.yml')
-  for(const item of artifacts){
-    if(item.expired||item.workflow_run?.head_branch!=='main')continue
-    const run=api('repos/'+repo+'/actions/runs/'+item.workflow_run.id)
-    if(run.workflow_id!==workflow.id||run.event!=='workflow_dispatch'||run.head_repository?.full_name!==repo)continue
-    const suffix=' pull request '+pull+' at '+head
-    if(!['Prepare'+suffix,'Stage'+suffix,'Release'+suffix].includes(run.display_title))continue
-    if(!compatible(run.head_sha,tip,head)||!await sameSurvey(run.head_sha,tip))continue
-    appendFileSync(process.env.GITHUB_OUTPUT,'run='+run.id+'\n')
-    break
+  const {GITHUB_REPOSITORY:repo,HEAD:head,BASE:tip,PULL:pull,GITHUB_RUN_ID:current}=process.env
+  const root='repos/'+repo+'/actions',name='model-'+pull+'-'+head
+  const workflow=api(root+'/workflows/release.yml')
+  const suffix=' pull request '+pull+' at '+head
+  const titles=new Set(['Prepare'+suffix,'Stage'+suffix,'Release'+suffix])
+  const eligible=async run=>run.workflow_id===workflow.id&&run.event==='workflow_dispatch'&&
+    run.head_repository?.full_name===repo&&titles.has(run.display_title)&&
+    compatible(run.head_sha,tip,head)&&await sameSurvey(run.head_sha,tip)
+  async function cached(){
+    const {artifacts}=api(root+'/artifacts?per_page=100&name='+name)
+    for(const item of artifacts){
+      if(item.expired||item.workflow_run?.head_branch!=='main')continue
+      const run=api(root+'/runs/'+item.workflow_run.id)
+      if(await eligible(run))return run.id
+    }
+  }
+  // If review and release arrive together, wait for the earlier render on
+  // Linux. Only wait on lower run IDs, so concurrent requests cannot deadlock.
+  async function pending(){
+    const {workflow_runs}=api(root+'/workflows/release.yml/runs?branch=main&event=workflow_dispatch&per_page=100')
+    for(const run of workflow_runs){
+      if(run.id>=Number(current)||run.status==='completed'||!await eligible(run))continue
+      const {jobs}=api(root+'/runs/'+run.id+'/jobs')
+      if(!jobs.some(job=>job.name==='build'&&job.status==='completed'))return true
+    }
+    return false
+  }
+  let id=await cached()
+  const until=Date.now()+30*60000
+  while(!id&&process.argv.includes('--wait')&&Date.now()<until&&await pending()){
+    await new Promise(resolve=>setTimeout(resolve,10000))
+    id=await cached()
+  }
+  if(id){
+    console.log('Reusing model artifact from run '+id)
+    appendFileSync(process.env.GITHUB_OUTPUT,'run='+id+'\n')
   }
 }

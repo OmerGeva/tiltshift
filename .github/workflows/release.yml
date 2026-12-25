@@ -29,12 +29,13 @@ jobs:
   plan:
     if: github.repository == 'tiltshift-maps/tiltshift' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: &comment {contents: read, pull-requests: write}
+    timeout-minutes: 45
+    permissions: {contents: read, pull-requests: write, actions: read}
     outputs:
       kind: ${{ steps.plan.outputs.kind }}
       base: ${{ steps.plan.outputs.base }}
       tree: ${{ steps.plan.outputs.tree }}
+      artifact_run: ${{ steps.cached.outputs.run }}
     steps:
       - &main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,6 +47,12 @@ jobs:
         run: node scripts/release-queue.mjs plan
         env: &token
           GH_TOKEN: ${{ github.token }}
+      - if: steps.plan.outputs.kind == 'model'
+        id: cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ steps.plan.outputs.base }}
+        run: node scripts/model-artifact.mjs --wait
       - if: ${{ inputs.operation == 'release' }}
         run: node scripts/release-comment.mjs report building
         env: *token
@@ -53,7 +60,8 @@ jobs:
   # The candidate runs without any release credentials.
   build:
     needs: plan
-    if: needs.plan.outputs.kind == 'model' || inputs.operation == 'release'
+    if: >-
+      !needs.plan.outputs.artifact_run && (needs.plan.outputs.kind == 'model' || inputs.operation == 'release')
     concurrency:
       group: prepare-${{ inputs.pull_request }}-${{ inputs.head }}
       queue: max
@@ -107,7 +115,9 @@ jobs:
   # Validate the prepared files and upload immutable assets with zero traffic.
   stage:
     needs: [plan, build]
-    if: needs.plan.outputs.kind == 'model' && inputs.operation != 'prepare'
+    if: >-
+      always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.kind == 'model' &&
+      inputs.operation != 'prepare' && (needs.plan.outputs.artifact_run || needs.build.result == 'success')
     environment: release
     permissions: {contents: read, pull-requests: read, actions: read}
     runs-on: ubuntu-24.04
@@ -124,7 +134,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ needs.build.outputs.artifact_run }}
+          run-id: ${{ needs.plan.outputs.artifact_run || needs.build.outputs.artifact_run }}
           name: model-${{ inputs.pull_request }}-${{ inputs.head }}
           path: ${{ runner.temp }}/release
       - run: |
@@ -150,7 +160,7 @@ jobs:
     needs: [plan, build, stage]
     if: >-
       always() && !cancelled() && inputs.operation == 'release' && needs.plan.result == 'success' &&
-      needs.build.result == 'success' && (needs.stage.result == 'success' || needs.plan.outputs.kind == 'code')
+      (needs.stage.result == 'success' || (needs.plan.outputs.kind == 'code' && needs.build.result == 'success'))
     outputs:
       restaged: ${{ steps.activate.outputs.restaged }}
     concurrency:
@@ -213,7 +223,7 @@ jobs:
     if: always() && inputs.operation == 'release' && github.repository == 'tiltshift-maps/tiltshift' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions: *comment
+    permissions: {contents: read, pull-requests: write}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
