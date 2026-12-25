@@ -9,6 +9,7 @@ type Survey = Pick<CityManifest,'bounds'|'attribution'|'surveyContext'>;
 export function usesSurveyInfill(city?:Survey){
   if(!city)return false;
   if(city.surveyContext!==undefined)return city.surveyContext;
+  if(!city.bounds || !city.attribution)return false;
   const [w,s,e,n]=city.bounds;
   const sources=city.attribution.map(a=>a.name);
   return w===-1024&&s===-1024&&e===1024&&n===1024&&sources.length===2&&sources.includes('U.S. Census Bureau')&&

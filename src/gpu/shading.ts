@@ -1610,7 +1610,7 @@ fn fragment_main(){
       scene.rgb=scene.rgb * (1. - nativeLine.a) + nativeLine.rgb;
     }
   }
-  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),among > .5 || (lots == 0 && host.x > 0.));
+  fragDepth=select(0.,clamp(host.x - host.y / max(min(z,range) - .25,.01),0.,1.),(among > .5 || (lots == 0 && host.x > 0.)));
   color=vec4f(scene.rgb * alpha,alpha);
 }`};
 
