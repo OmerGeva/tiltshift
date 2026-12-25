@@ -2,14 +2,15 @@
 // include cache hits and are not proof of a second download.
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {session,watch} from '../engine.mjs';
+import {session,watch,webgpu} from '../engine.mjs';
 import {server} from '../../scripts/serve.mjs';
 
+const host=webgpu?'/maplibre-webgpu/maplibre-gl.mjs':'/maplibre-gl.mjs';
 await session(async(browser,_origin,family)=>{
   const paths=[];
   const app=server();
   app.on('request',req=>{
-    if(/^\/(tiles|start)\/.*\.(json|bkh|bka)$/.test(req.url)||req.url==='/maplibre-gl.mjs')paths.push(req.url);
+    if(/^\/(tiles|start)\/.*\.(json|bkh|bka)$/.test(req.url)||req.url.endsWith('/maplibre-gl.mjs'))paths.push(req.url);
   });
   app.listen(0,'127.0.0.1');
   await once(app,'listening');
@@ -29,7 +30,7 @@ await session(async(browser,_origin,family)=>{
       const root='/tiles/'+city+'/';
       const parts=paths.filter(p=>/^\/start\/[a-f0-9]{20}\.bkh$/.test(p));
       const expected=['/tiles/catalog.json',root+'city.json',root+'overview.bka'];
-      expected.push('/maplibre-gl.mjs');
+      expected.push(host);
       if(url.startsWith('/map')){
         const nav=await page.locator('nav').boundingBox();
         const credits=await page.locator('#credits').boundingBox();
@@ -47,7 +48,7 @@ await session(async(browser,_origin,family)=>{
     paths.length=0;
     await globe.goto(site+'/map?local&view=2.35,48.85,3,0,0,0');
     await globe.waitForFunction(()=>window.map?.tiltshift&&map.loaded());
-    assert.deepEqual(paths.slice().sort(),['/maplibre-gl.mjs','/tiles/catalog.json']);
+    assert.deepEqual(paths.slice().sort(),[host,'/tiles/catalog.json']);
     assert.equal(await globe.locator('#city').inputValue(),'');
     assert.equal(await globe.locator('nav').isVisible(),false);
     assert.equal(new URL(globe.url()).searchParams.has('place'),false);
