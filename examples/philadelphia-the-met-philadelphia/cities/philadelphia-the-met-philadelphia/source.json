@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "city": "philadelphia-the-met-philadelphia",
+  "checked": "2026-12-25",
+  "scope": "One theatre on North Broad Street at Poplar Street, Philadelphia. Both fingerprints were taken from downloaded bytes: the whole 2024 LAZ tile, and the index of the 2015 point cloud. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar-2024": {
+      "name": "USGS 3DEP lidar PA_17County_D24, tile 18SVK486424",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_17County_D24/PA_17Co_5_D24/LAZ/USGS_LPC_PA_17County_D24_18SVK486424.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, bearing, wall and roof extents, cornice levels, parapets, pediments, rooftop sign, blade sign, canopy, equipment and heights.",
+      "sha256": {
+        "USGS_LPC_PA_17County_D24_18SVK486424.laz": "5cf0b14141c25c17a497a343b95c6f069cd3000d08635f9a0f189b6ab7ab8539"
+      }
+    },
+    "usgs-lidar-2015": {
+      "name": "USGS 3DEP lidar USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Independent check of walls, main roofs and cornice levels before the 2018 restoration.",
+      "sha256": {
+        "ept.json": "337ac530dafee090ca40eae745df8cf3f0db7fd5628d4d720a8cba715432840e"
+      }
+    }
+  }
+}

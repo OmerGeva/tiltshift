@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-one-logan-square/one-logan-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Logan Square, 130 North 18th Street, a 30-story office tower completed in 1983. The model covers the tower only. The hotel to the north, its courtyard and Two Logan Square are separate buildings and stay on the live map. Measured from 2024 federal lidar: position, angle, the five wall planes (92.5 m on Cherry Street, 63.8 m north, 38.1 m northeast, 25.5 m west and a 4.7 m tip), main parapet 114.65 m and penthouse parapet 121.85 m above mean grade, penthouse outline, cooling-tower well, larger roof equipment, 3.556 m floor pitch, 28 rows of windows, 9.144 m pier spacing on the north, northeast and Cherry Street faces, and the recessed slots at the ends of the elevator core, which narrows above the 17th floor. Zero is 7.4 m NAVD88. The real sidewalk falls about 1.3 m from 18th to 19th Street and is drawn flat. Window heights are published by the owner. Estimated or simplified by eye: stone and glass colors, pane widths, the lower two floors, doors, colonnade depth, small roof vents, railings and the pattern of lit rooms. The west ground floor and the Cherry Street service openings are the least certain. No sign lettering, logos or artwork is included.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_17County_D24, PA_17Co_5_D24, USGS_LPC_PA_17County_D24_18SVK485422.laz. EPSG 6347, NAVD88. Noise classes 7 and 18 excluded.",
+      "use": "Wall planes fitted to returns between 25 and 118 m, giving position, angle and footprint. Roof levels, setback, equipment envelopes, floor pitch, window heads, pier spacing and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_17County_D24/PA_17Co_5_D24/LAZ/USGS_LPC_PA_17County_D24_18SVK485422.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia, 2025 3-inch orthophoto, viewed at 39.9562, -75.1700. Visual comparison only. Lower gravel terrace on the north and northeast, taller penthouse flush with Cherry Street, three fans in a west well, stair block, light slot and vents. The hotel wing stands clear of the tower across a courtyard."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2020_3in/MapServer",
+      "use": "City of Philadelphia, 2020 3-inch orthophoto. Visual comparison only. Building lean shows ribbon windows on the west wall and a blank core between windowed flanks on Cherry Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sah-archipedia.org/buildings/PA-02-PH119",
+      "use": "SAH Archipedia. Gray granite and glass by Kohn Pedersen Fox, 1979-1983. Largest windows at the narrow east end and darker polished granite marking the elevator core."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Logan_Square",
+      "use": "Address, completion, 400-foot height, and an exterior photo used to count bays and judge proportions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.brandywinerealty.com/property/one-logan-square",
+      "use": "Current name and owner, and an exterior photo of the north and northeast faces for bay rhythm and the plain top band. The owner's brochure, served only over plain HTTP at digitaldev.brandywinerealty.com/bdnpublic/media/0153-BB001.pdf, supplied these facts. 30 floors, 1983, polished and flamed granite, gray tinted glass, 30-foot column spacing, windows 6 ft 7 in tall north and east and 4 ft 7 in south and west. Its 10 ft 3 in slab figure disagrees with the lidar and was not used."
+    }
+  ]
+}

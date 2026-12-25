@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-society-hill-towers-north/philadelphia-society-hill-towers-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the north tower (200 Locust Street), one of three separate I. M. Pei towers completed in 1964. MEASURED from 2015 USGS lidar: center, bearing (long axis 9.5 degrees clockwise of north), 23.8 by 34.6 m outer walls, 30 sill levels at a 2.672 m pitch, column positions, roof deck 89.2 m, parapet 90.5 m, penthouse roof 94.35 m, cooling equipment to 95.75 m and mast top 97.85 m, all above a terrace near 8.65 m elevation. ESTIMATED: 0.95 m window recess (supported by sill returns), 1.83 m bay from the bay count and column spacing, rib and spandrel sizes, 5.1 m colonnade height, notch size, lobby plan and finishes, mast lattice, colors, curtains and occupied rooms. Published heights of 89 and 94.2 m fall between the surveyed roof deck and penthouse roof. Overhead comparison: City of Philadelphia 2025 imagery viewed on PASDA shows the stepped corners, parapet, long penthouse, paired fans in a north well and paved terrace. The city reserves rights in it, so it was used only for looking. The public court, fountain, sculpture and other two towers are left out. One 4,776-triangle mesh of about 4.8 kB serves both distances, because the lighter version saved too little to ship separately.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes at depths 0-11 intersecting EPSG:3857 x -8365069.74, y 4858025.65 within 190 m; returns within 40 m of WGS84 -75.14464071, 39.94584398, checked 2026-12-25",
+      "use": "Center, bearing, outer walls, sill levels, column positions, roof deck, parapet, penthouse, cooling equipment, mast top and grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer",
+      "use": "Overhead photograph, City of Philadelphia 2025 imagery hosted by PASDA, visually checked for stepped corners, parapet, penthouse, two cooling fans in the north well, roof hatches, terrace and separation from the west tower. No tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2024/MapServer",
+      "use": "City of Philadelphia 2024 imagery hosted by PASDA, visually checked for the same roof layout and terrace a year earlier. No tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Society_Hill_Towers",
+      "use": "Name, architect, 1964 completion, three separate 31-story concrete towers, still standing as condominiums",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://centercitycondos.com/high-rises/society-hill-towers/",
+      "use": "Tower addresses (200 north, 210 west, 220 south) and a ground-level view of the colonnade, transfer band and set-back lobby walls",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Society_Hill_Towers_PA1.jpg",
+      "use": "CC BY-SA 4.0 photograph, visual check of 18 long-side bays, taller top floor, notched corners, louvre, mast and concrete color",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Society_Hill_Towers_PA2.jpg",
+      "use": "CC BY-SA 4.0 photograph, visual check of the penthouse, cooling well and wing walls",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Society_Hill_Towers_closeup.jpg",
+      "use": "CC BY-SA 4.0 photograph, visual check of recessed windows, 12 short-side bays and the base",
+      "terms": "reference-only"
+    }
+  ]
+}

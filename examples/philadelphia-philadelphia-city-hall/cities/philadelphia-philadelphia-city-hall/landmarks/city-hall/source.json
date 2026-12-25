@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "philadelphia-philadelphia-city-hall/city-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Philadelphia City Hall alone, 1 Penn Square, standing and in use. MEASURED from USGS 2015 lidar: centre, 9.35 degree clockwise bearing, cornice outline (143.8 m by 149.5 m over the middle bays), courtyard, south arm, light wells, roof levels (36, 39, 44, 49 m), lantern and pole tops, tower setbacks and the 166.9 m top. Heights count from 13.64 m in the survey, the median pavement beside the walls. Plan edges are good to about 0.3 m and are regularised to be symmetrical about Broad Street. ESTIMATED by eye: window sizes, bay counts, storey lines, columns, dormers, portals, roof curves between returns, clock hands, courtyard paving, planting and colours. The statue, eagles and four corner groups are simplified original silhouettes of Alexander Milne Calder's works, raised in 1894 and long in the public domain. All other sculpture is reduced to plain forms. No lettering.\nSize: 19,713 triangles and 22,260 compressed bytes near, 5,501 triangles far. Both the byte and distant targets are exceeded because one building fills a 144 by 150 m block with four street fronts, a courtyard, eight roofed pavilions and a tower, and the overview keeps every one of those roofs. Overhead check: a straight-down view was compared with the City's 2025 orthophoto. Courtyard, south arm, light wells, raised roofs, lantern roofs, tower stair, stack and paving circle agree in position. Shadows hide the west courtyard beds and parts of the south roofs in the photo, and small roof equipment is only suggested. Courtyard trees follow the 2015 lidar loosely.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, all EPT returns within 190 m of 75.1636 W, 39.9527 N (905,469 returns, 481 noise returns excluded)",
+      "use": "Position, bearing, footprint, courtyard, light wells, roof levels, pavilion setbacks, tower profile and heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.16530,39.95135,-75.16190,39.95405&bboxSR=4326&imageSR=2272&size=1400,1400&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 orthophoto via PASDA, opened for visual comparison only. Hollow square with the tower on the north range, a south arm of the courtyard between two round stair turrets, two light wells in the south range, one boiler stack beside the east well, square lantern roofs on the four middle pavilions and four corner pavilions, raised roofs beside each middle pavilion, half-round stair on the south side of the tower, round compass paving and planted beds in the courtyard. Nothing was traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Philadelphia_City_Hall",
+      "use": "Name, address (1 Penn Square), present use, 548 ft height with the statue, 26 ft clock faces, 37 ft bronze Penn facing northeast, stone facing, four eagles and four figure groups by Alexander Milne Calder."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa1000/pa1054/photos/136815pr.jpg",
+      "use": "HABS PA-1530-29, Jack Boucher, 1963. Tower stages from belvedere to statue: paired columns, arched pediments, corner turrets, louvred eight-sided crown and round balcony."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa1000/pa1054/photos/136794pr.jpg",
+      "use": "HABS PA-1530-8, Jack Boucher, 1963. West middle pavilion: attic order, great dormer, curved slates and flared lantern roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa1000/pa1054/photos/136812pr.jpg",
+      "use": "HABS PA-1530-26, Jack Boucher, 1963. Corner pavilion: portico, pediment, dormer with figures, tapered mansard."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa1000/pa1054/photos/136814pr.jpg",
+      "use": "HABS PA-1530-28, Jack Boucher, 1963. Window rhythm, pilasters, stone dormers and small iron dormers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa1000/pa1054/photos/136808pr.jpg",
+      "use": "HABS PA-1530-22, Jack Boucher, 1982. North front and overall massing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa1000/pa1054/photos/136811pr.jpg",
+      "use": "HABS PA-1530-25, Jack Boucher, 1982. South front, portal and tower alignment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/pa/pa4000/pa4092/color/361725cr.jpg",
+      "use": "HABS PA-6771-4. Colours of the marble tower, painted iron crown, blue-grey slates and green bronze; lower tower openings."
+    }
+  ]
+}

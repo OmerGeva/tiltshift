@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-touraine/the-touraine",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of The Touraine, a 13-storey 1917 apartment hotel by Frederick Webber. Measured from classified and unclassified USGS 3DEP lidar flown in 2015: position, 9-degree street bearing, T-shaped plan with chamfered inner corners (34.5 m frontage, about 73 m deep), grade near 11.8 m above datum, main roof 48.4 m, side parapets 49.2 m, front parapet 49.9 m, rooftop rooms 51 to 54 m, cooling tower about 54.8 m and flue 58.0 m above grade. Plan edges carry roughly 0.3 m uncertainty. Estimated: storey heights, bay spacing and window sizes, moulding depths, colors, carriage court depth, the unseen court and lane elevations, night occupancy and small roof equipment positions. The street front follows a 1931 and a 2010 photograph for bay count, belts, consoles, twin arches, piers and canopy, with ornament simplified and all lettering left out. The one-storey hall in the west court touches both this building and the former Newport. Its ownership is unconfirmed, so it is left out. The attached Annex at 1516-1518 Spruce, the former Newport at 1530-32 and the tower at 1512-14 are separate buildings and stay on the map. City of Philadelphia footprint and aerial data have reserved rights, so no City coordinate, outline or height shapes the model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes covering 70 m around 75.16745 W, 39.94712 N; 188,844 returns, plan axes rotated 9 degrees clockwise from east",
+      "use": "Position, street bearing, plan outline, grade, main roof, parapet and rooftop structure heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 three-inch orthophoto, straight down, viewed at zoom 21. Checked the T-shaped roof, front pavilion steps, chamfered corners, raised northern hall, grey fan unit, cooling tower with a four-part top, white-edged stair blocks, lane-end terraces, round vents, two davits, and which neighbors attach. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2022_2in/MapServer",
+      "use": "City of Philadelphia 2022 two-inch orthophoto. Checked buff brick court walls, terracotta copings, the skylit hall in the west court, roof paths and pipework. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ocfrealty.com/?p=1952172",
+      "use": "Site history and photographs from 1931 and 2014. Checked 13 storeys, paired pavilion windows, wide central windows with balconettes, belts and cornices, and the former Newport as a separate western neighbor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tourain_Philadelphia.JPG",
+      "use": "Street view photographed in February 2010. Checked limestone color, twin arched windows, consoles, three piers, open carriage court and dark hung canopy. Sign panels and lettering omitted."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Touraine",
+      "use": "Name, address, 1917 date, architect, 13 storeys, 1983 conversion and National Register listing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/AssetDetail/NRIS/82003816",
+      "use": "National Register record 82003816. Checked name, address, architect and date."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://metrophiladelphia.com/eco-friendly-apartments-open-at-annex-at-touraine/amp/",
+      "use": "Confirms the Annex at 1516 and 1518 Spruce Street is a separate walk-up building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://phl.carto.com/api/v2/sql?q=SELECT+location,number_stories,year_built+FROM+opa_properties_public+WHERE+location='1520-28+SPRUCE+ST'",
+      "use": "City property record. Checked the current address, 13 storeys and 1917 date."
+    }
+  ]
+}

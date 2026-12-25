@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-masonic-temple/philadelphia-masonic-temple",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Masonic Temple, 1 North Broad Street, also used as the One North Broad event venue. Measured from USGS laser returns: position, a 9.3 degree clockwise turn, about 73 by 46 m at the eaves, 27.2 m eaves, 37.4 m ridge, hip and cross-gable roof planes, chimneys, ventilators, gables, both towers and the turrets. The southwest pinnacle top is 71.3 m in the survey and 70.7 m (232 ft) in the HABS report, the northwest tower 45 m against 44.8 m (147 ft). Estimated by eye: window sizes and sill heights, tower stage heights, bay widths between surveyed corners, wall projections, porch arch depth, balustrades, railings, flag, colors, the occupied rooms at night and the north bay rhythm. Carving is reduced to plain rings, piers and lattices, and the Juniper Street roundel is left out. No lettering or emblems. The plaza stops at the north and east walls because Cuthbert and Juniper are narrow service streets. Overhead comparison: the 2024 and 2025 city photos match the hipped seamed roof, triangular south, east and north gable roofs, square shaft house, two stacks, two ventilators and seven main roof turrets. Modeled top is 71.0 m at both detail levels, with 17,291 triangles and 16,320 compressed bytes close up and 3,902 triangles and 7,258 bytes at a distance.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, all returns in -75.1638,39.9530 to -75.1616,39.9543 (280,561 points, 40 nodes)",
+      "use": "Position, rotation, footprint, eaves, roof planes, gables, chimneys, turrets and tower heights above median ground returns",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 overhead photo, exact day not stated. Visual comparison only, never traced or measured. Building stands, pale seamed metal hip roof, shaft house near the east end of the ridge, two chimneys, two ventilators, narrow alley to the parking structure on the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2024_1in/MapServer",
+      "use": "City of Philadelphia 2024 overhead photo, exact day not stated. Visual comparison of gable roofs, turrets, Broad Street porch terrace and tower roof decks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1000/pa1064/data/pa1064data.pdf",
+      "use": "HABS PA-1532 report, 2009. Address, 1868-1873 construction, about 150 by 250 ft footprint, 232 ft and 147 ft tower heights, bay counts, granite walls, 1952 metal roof, porch, balconies and doors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/pa1064/",
+      "use": "HABS photographs of all four elevations, porch, attic and towers. Counts of floors, openings and gables, and proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Masonic_Temple_(Philadelphia,_Pennsylvania)",
+      "use": "Current name, address, headquarters use and One North Broad venue name. No coordinates used."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "philadelphia-two-penn-center/two-penn-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Two Penn Center, 1500 John F. Kennedy Boulevard at 15th Street, a 20-storey office slab from the 1950s. Measured in USGS lidar: position, axis, 82.0 by 29.1 m outer walls, 19 upper storeys at 3.41 m, roof 70.8 m, parapet 71.3 m, rooftop screen 83.1 m, cooling tower and lower rooftop levels, gantry, and the curved south addition with a roof near 9.4 m. Heights are NAVD88 less 11.8 m at grade, which varies by about 0.6 m across the site. The 83 m screen agrees with the published 271 ft. Counted or judged from photos: 20 window bays on the short ends, blue four-pane and five-pane corners that step out on alternate storeys, pale spandrels, granite base and dark storefronts. Estimated: 56 bays on the long sides from the same pane width, window height, ledge depth, storefront divisions, the position and size of the glazed boulevard entrance, the glazing of the south addition, mechanical steel and lit rooms. The south and west facades repeat the visible pattern because no clear permitted view of them was found. The flat plaza stops about a metre from the walls. Fascia plates are blank and all lettering is omitted. Neighboring Three Penn Center is a separate building and is not modeled or masked. A straight-down render at the same orientation was compared with the federal orthophoto: the screen position, two fans, diagonal steel, eastern roofs, south gantry and roof joint agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, 20 EPT nodes at depth 11 pinned in the city register plus their coarser parents (44 nodes, depth 0 to 12), 464691 points within 110 m of -75.1657, 39.9533",
+      "use": "Center, 9.25 degree clockwise axis, 82.0 by 29.1 m wall envelope, 3.41 m storey spacing from ledge returns, roof, parapet, rooftop screen and tower heights, south addition outline and local grade (11.8 m NAVD88).",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-75.1672,39.9522,-75.1640,39.9546&bboxSR=4326&imageSR=3857&size=1300,1270&format=png&f=image",
+      "use": "Overhead orthophoto from USGS, The National Map, viewed 2026-12-25. The service gave no capture date for this view. Checked the brown roof with pale edge, open-topped rooftop screen with two fans and diagonal steel to the west, lower roofs to the east, gantry on the south, curved addition, and the clear gap to Three Penn Center."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Philadelphia_(2642146883).jpg",
+      "use": "June 2006 view from the northeast. Checked 20 end bays, alternating projecting corners with blue glass, plain top band, granite base, storefront piers and the glazed boulevard entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:JFK_plaza_-_Philadelphia_(2642171833).jpg",
+      "use": "June 2006 view of the boulevard side from LOVE Park. Checked five blue panes at alternate corners and an all-blue top storey."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2022-10-24_09_26_24_View_west_along_Pennsylvania_State_Route_3_(John_F_Kennedy_Boulevard)_just_west_of_15th_Street_in_Philadelphia,_Pennsylvania.jpg",
+      "use": "October 2022 street view. Checked the present facade, dark stone base and louvres above the storefront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Penn_Center,_Philadelphia",
+      "use": "Name, address, 271 ft height, 20 floors and 1958 date. Three Penn Center listed as a separate building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/office/pa/philadelphia/1500-john-f-kennedy-boulevard/s126509-228876-l",
+      "use": "Leasing page. Current name and address, 20 storeys and a two-storey addition on the south side. It gives 1954 as the year built."
+    }
+  ]
+}

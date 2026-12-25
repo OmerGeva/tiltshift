@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "philadelphia-first-bank-of-the-united-states",
+  "checked": "2026-12-25",
+  "scope": "A single bank building and its rear addition at 120 South Third Street. Surroundings are supplied at runtime. Digests for the 2024-25 survey identify local 120 m extracts, not the full published tiles.",
+  "datasets": {
+    "usgs-lidar-2025": {
+      "name": "USGS 3DEP PA_17County_D24, tiles 18SVK487421 and 18SVK487422",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_17County_D24/PA_17Co_5_D24/LAZ/USGS_LPC_PA_17County_D24_18SVK487421.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, angle, walls, roofs, chimneys, addition and steps. The site straddles the tile edge, so the neighbouring tile 18SVK487422 in the same directory was also read. Points selected by byte range within 60 m of the site.",
+      "sha256": {
+        "p24_421.npy (extract of 18SVK487421)": "0265a2d3d1b1c398d07ed194c8f237b06ce6bf31facbaf56f1ca6a41bedca708",
+        "p24_422.npy (extract of 18SVK487422)": "9d3f5510933059aa28913159aac86b11a119277283406bac352529e974866a41"
+      }
+    },
+    "usgs-lidar-2015": {
+      "name": "USGS 3DEP DE_DelawareValley_HD_2015",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Roof balustrade, gate piers, steps and ground before the 2023-26 building work.",
+      "sha256": {
+        "ept.json": "337ac530dafee090ca40eae745df8cf3f0db7fd5628d4d720a8cba715432840e"
+      }
+    }
+  }
+}
