@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-little-tokyo-city-hall-east/city-hall-east",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "James K. Hahn City Hall East, 200 North Main Street, Los Angeles. In the Civic Center, beside Little Tokyo. Measured from lidar: position, 52.05 degree turn, 56.6 m square plan, 15 grid floors at a 4.27 m pitch, seven legs a side, 9.4 m soffit, 75.85 m lower parapet, 79.1 m roof, 80.3 m roof parapet, 85.6 m sloped plant screen, 85.25 m helipad, fan positions, masts to 86.6 m, rooftop units and the 6 m wide bridge with its 15.3 m roof. Counted from photos: 18 bays and 15 rows on the Main Street face. The other three faces repeat it. Estimated by eye: coffer depth and window size, the setback and underside of the shadowed top floor, lobby setback and glazing, leg section, bridge side windows, mast shapes, joints and colors. The bridge crosses Main Street and stops just short of City Hall, so it extends past the lot. The site is modeled flat at the Main Street plaza. The Los Angeles Street side is about 2.4 m lower and the two sunken courts beside the lobby about 4 m lower. The Millard Sheets entrance mosaics, helipad lettering and all signs are left out. A plain framed panel stands in for each mosaic. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 62 nodes to octree depth 14 within 130 m of 34.0533, -118.2416. 857,551 returns. Noise classes 7 and 18 excluded. Heights relative to the median ground on the Main Street side, 87.9 m.",
+      "use": "Position, angle, wall extents, floor pitch, leg spacing, roof levels, rooftop equipment, masts and the bridge.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS National Map, NAIP Plus aerial imagery, viewed December 25, 2026. Overhead comparison only. Square roof with a pale band, a square plant screen near its center, a tan helipad with a painted square and a triangle pointing north, four pairs of fans on the northeast side, small units on the southeast side, and the bridge west to City Hall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.silent-observers.com/james-k-hahn-city-hall-east/",
+      "use": "Main Street face, roof and corner photographs. 18 bays by 15 rows, splayed coffers with deep hoods, diagonal corners, shadowed top floor, sloped screen on piers, masts, carriage, helipad and fans."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.themcla.org/murals/untitled-city-hall",
+      "use": "Address, 17 by 40 foot size of the entrance mosaic, and the granite wall, glazed doors, legs and coffered soffit around it. The artwork is not modeled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Los_Angeles_Mall",
+      "use": "Name, address, 18 floors, 1972 completion, Stanton and Stockwell. A street photo shows the pale concrete color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://westsidetoday.com/2014/09/05/former-los-angeles-mayor-james-k-hahn-honored-renamed-city-hall-building",
+      "use": "Current name since 2014, city offices and the Main Street entrance."
+    }
+  ]
+}
