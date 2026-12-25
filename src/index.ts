@@ -429,6 +429,8 @@ export class TiltshiftMap {
       if(t>=1)this.lighting=undefined;
       else this.invalidate();
     }
+    // Budget the search during a run of uploads to the same street map.
+    const streetsReady=!this.dirty&&!this.stream.groundOnly&&!this.stream.refining;
     if(this.dirty){
       const destination=this.flight&&!this.flight.subject?
         this.frame(this.camera.city,this.flight.at(1)):undefined;
@@ -456,7 +458,8 @@ export class TiltshiftMap {
     }finally{landCover?.close();}
     if(this.renderer.refining)this.invalidate();
     this.rendered++;
-    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle,this.moving);
+    if(this.enabled)this.labels.draw(this.camera,batches,this.dark,1,this.settle,
+      this.moving||streetsReady&&!!this.stream.pending);
     else this.labels.clear();
     this.settle();
   };
