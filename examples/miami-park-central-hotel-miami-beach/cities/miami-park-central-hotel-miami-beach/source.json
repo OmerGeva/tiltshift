@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "city": "miami-park-central-hotel-miami-beach",
+  "checked": "2026-12-25",
+  "scope": "One historic hotel building on Ocean Drive. Digests identify the federal laser sheet and the index of the older cloud copy. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS National Map LiDAR FL_MiamiDade_1_D23",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, angle, wall extents, roof levels, parapets, penthouse, rooftop equipment and courtyard canopies.",
+      "sha256": {
+        "USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz": "dfa514ff43232c5a9914a08e30cec111c3e7cadab1216576107d30fb5ace8816"
+      }
+    },
+    "usgs-lidar-2019": {
+      "name": "USGS 3DEP point clouds / FL_TopobathyFLKeysNOAA_Hydroflattened_2019",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Second survey of the same walls and roofs, and the projecting second-floor and entrance canopy heights.",
+      "sha256": {
+        "ept/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json": "bffce0ac219afd21396c8784c03d685d71623202651e98e2f484b0cbb35c7f11"
+      }
+    }
+  }
+}
