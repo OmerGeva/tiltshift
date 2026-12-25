@@ -5,7 +5,9 @@ body.night{--ink:#f8f8fa;--paper:#172037ed;color:var(--ink);color-scheme:dark;ba
 /* See ui/strip.js. The map runs on below Safari's side column. Buttons and
    labels stay out of it. */
 #map{position:absolute;inset:0 calc(-1 * var(--strip,0px)) 0 0;background:#f4f0e7}
-#strip{position:absolute;inset:0 auto 0 100%;width:var(--strip,0px);pointer-events:none}
+#strip{position:absolute;inset:0 auto 0 100%;width:var(--strip,0px);pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top)}
+/* The clock is in that column, so nothing covers the top. X still reports 82px. */
+.strip{--top:var(--edge)}
 .strip,.strip body{touch-action:pan-y pinch-zoom}
 /* What Safari shows there if it can't draw the map. */
 .strip body{background:#f4f0e7}
@@ -173,11 +175,11 @@ aside,#share,#zoom,#locate{--fade:opacity .18s ease-out,visibility 0s}
    to 542px down. The map's fit there, in line with them and clear of the open search.
    Turned, there is no such gap, so they stay on the page. */
 @media(orientation:portrait) and (min-height:530px){
-  .strip :is(#share,#zoom,#locate){left:auto;right:calc(26px - var(--strip));bottom:auto;transform:none}
-  .strip #share{top:296px}
-  .strip #zoom{top:346px}
-  .strip #locate{top:484px}
-  .strip header:has(.open)~:is(#share,#zoom,#locate){opacity:1;visibility:visible;--fade:opacity .18s ease-out,visibility 0s}
+  .column :is(#share,#zoom,#locate){left:auto;right:calc(26px - var(--strip));bottom:auto;transform:none}
+  .column #share{top:296px}
+  .column #zoom{top:346px}
+  .column #locate{top:484px}
+  .column header:has(.open)~:is(#share,#zoom,#locate){opacity:1;visibility:visible;--fade:opacity .18s ease-out,visibility 0s}
 }
 @media(prefers-reduced-motion:no-preference){
   aside.pane,#share,#zoom,#locate{transition:background-color .58s ease-in-out,color .18s ease-in-out .2s,var(--fade)}
