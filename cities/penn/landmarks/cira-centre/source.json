@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "penn/cira-centre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Cira Centre, 2929 Arch Street, a completed 2005 office tower beside 30th Street Station. Measured from 2015 federal lidar: position, 9.0 degree clockwise turn, 70.3 by 36.8 m base, the outward lean of the east wall (4.6 m over its height) and west wall (1.5 m), the two sloping corner facets that start at points on the plaza, both roof planes, and a 133.2 m peak above the plaza. The published height is 437 ft, or 133.2 m. Heights are relative to the plaza at 11.1 m in the survey. Near-vertical glass gives sparse returns, so the southeast facet plane carries roughly half a metre of uncertainty. Estimated from photos: 4.12 m floor spacing, 14.4 m lobby, 1.52 m mullion modules, vision and spandrel bands, colors, LED point spacing, doors, lobby bays and the size of the roof screen grid. The three roof openings and the cleaning crane are placed approximately from thin lidar returns and photos. The LED color and occupied rooms are illustrative, and LEDs on the west wall are assumed. The small red roof beacon is estimated from a night photo. The plaza is modeled flat, though the ground falls away to rail tracks on the west. The parking garage, 30th Street Station and the footbridge over Arch Street are separate structures and are left to the live map. Only a blank frame marks where the bridge meets the tower. No signs, logos or LED artwork are included. Overhead check: the USDA NAIP photo of July 2023 shows the same two-slope lattice roof, clipped corners, roof openings, crane arm, garage to the north and footbridge to the south.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, 70 nodes to octree depth 11 within 160 m of 39.9574, -75.1822. 969,152 returns, noise class 7 excluded",
+      "use": "Position, 9.0 degree clockwise turn, base outline, wall lean, both corner facets, both roof planes, plaza level, roof opening positions and peak height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/nj_m_3907507_ne_18_030_20230728_20231019",
+      "use": "Overhead orthophoto, USDA NAIP, July 28, 2023, 30 cm. Two-slope lattice roof, clipped northwest and southeast corners, openings and crane arm near the ridge, garage touching the north side, footbridge on the south side. Comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Cira_Centre",
+      "use": "Name, 29 stories, 437 ft, completion in 2005, 50 ft lobby, separate garage and footbridge, LED points behind the glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cira_Centre_(53590496644).jpg",
+      "use": "South side, March 2024. Flush blue glass, paired horizontal lines per floor, narrow mullions, pale roof edge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cira_Centre_c.jpg",
+      "use": "East side, October 2025. Current condition, sharp peak, sloping southeast facet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cira_Centre,_Philadelphia-south.JPG",
+      "use": "Roof from the south, 2006. Pale gridded screen, corner facets and coping."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cira_Centre,_Philadelphia-north.JPG",
+      "use": "Roof from the north, 2006. Three dark openings below the ridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cira_Centre_bridge_from_30_St_Sta_platform_jeh.jpg",
+      "use": "South base, February 2020. Footbridge connection, ground doors and glass lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Ciracentre_atnight.jpg",
+      "use": "East and north sides at night, 2008. Regular LED grid, dark southeast facet, lit lobby, scattered offices."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Cira_Centre,_Philadelphia_(night).JPG",
+      "use": "South side at night, 2006. LED grid spacing and scattered offices."
+    }
+  ]
+}
