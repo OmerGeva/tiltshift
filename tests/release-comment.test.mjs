@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {bot,comment,main,releasable,ticked} from '../scripts/release-comment.mjs'
 
 const head='a'.repeat(40),newer='b'.repeat(40),repo='example/map',run='https://github.test/run'
-const prepare=head=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation:'prepare'}}]
+const prepare=(head,operation='stage')=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation}}]
 const tick=body=>body.replace('- [ ]','- [x]')
 const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited',issue:{number:7},comment:{id:1,body,user:{login:user}},
   changes:{body:{from}},sender:{login:'maintainer',type}})
@@ -34,8 +34,8 @@ test('all ready pull requests get the checkbox and only model changes use the co
   assert.deepEqual(good.log,[['POST','issues/7/comments',{body:comment(head)}],prepare(head)])
   const code=site({files:['src/map.ts']})
   await main(['offer'],{repo,pull:'7',api:code.api})
-  assert.deepEqual(code.log,good.log.slice(0,1))
-  const fork=site({permission:'read'});await main(['offer'],{repo,pull:'7',api:fork.api});assert.deepEqual(fork.log,code.log)
+  assert.deepEqual(code.log,[...good.log.slice(0,1),prepare(head,'prepare')])
+  const fork=site({permission:'read'});await main(['offer'],{repo,pull:'7',api:fork.api});assert.deepEqual(fork.log,good.log.slice(0,1))
   for(const other of [{draft:true},{state:'closed'},{body:comment(head,'building',run)}]){
     const {api,log}=site(other);await main(['offer'],{repo,pull:'7',api});assert.deepEqual(log,[])
   }

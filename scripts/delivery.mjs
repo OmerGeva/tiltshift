@@ -2,29 +2,54 @@ import {hash} from 'node:crypto';
 import {glob,mkdir,readFile,rename,stat,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {promisify} from 'node:util';
-import {brotliCompress,constants} from 'node:zlib';
+import {brotliCompress,brotliDecompress,constants} from 'node:zlib';
 
-const compress=promisify(brotliCompress);
+const compress=promisify(brotliCompress),decompress=promisify(brotliDecompress);
 const minimum=4096,maximum=2*1024*1024;
 const fits=n=>n>=minimum&&n<=maximum;
 const cache=resolve('.cache/http');
-const variant=bytes=>join(cache,hash('sha256',bytes)+'.br');
+const filename=bytes=>hash('sha256',bytes)+'.br';
+const variant=bytes=>join(cache,filename(bytes));
+const active=new Map();
+
+// zlib runs on the libuv pool. Distinct files can compress concurrently.
+async function processFiles(files,work){
+  const paths=[];
+  for await(const file of files)paths.push(file);
+  const next=paths.values();
+  await Promise.all(Array.from({length:4},async()=>{for(const path of next)await work(path)}));
+}
 
 // Only text on the way to a map. The binary city packs and decoder already
 // have their own compression. Never put a second copy in the npm package.
 export async function prepareDelivery(){
   await mkdir(cache,{recursive:true});
-  for await(const file of glob(['dist/**/*.{js,mjs,css,html}','tiles/catalog.json','tiles/*/city.json','tiles/earth.geojson'])){
-    if(!fits((await stat(file)).size))continue;
+  await processFiles(glob(['dist/**/*.{js,mjs,css,html}','tiles/catalog.json','tiles/*/city.json','tiles/earth.geojson']),async file=>{
+    if(!fits((await stat(file)).size))return;
     await smaller(await readFile(file));
-  }
+  });
 }
 /** The strongest Brotli, which takes a while, so keep each result. */
 async function smaller(source){
   const name=variant(source);
+  if(!active.has(name))active.set(name,encode(source,name).finally(()=>active.delete(name)));
+  return active.get(name);
+}
+async function encode(source,name){
   const known=await readFile(name).catch(()=>undefined);
   if(known)return known;
-  const data=await compress(source,{params:{[constants.BROTLI_PARAM_MODE]:constants.BROTLI_MODE_TEXT}});
+  // A PR can contribute entries to the shared seed. Use one only after
+  // decoding it back to the exact source bytes. Each job saves just what
+  // it actually used, so the cache does not accumulate old revisions.
+  let data;
+  if(process.env.DELIVERY_SEED){
+    const seed=await readFile(join(process.env.DELIVERY_SEED,filename(source))).catch(()=>undefined);
+    if(seed&&seed.length<=maximum+4096){
+      const decoded=await decompress(seed,{maxOutputLength:source.length}).catch(()=>undefined);
+      if(decoded?.equals(source))data=seed;
+    }
+  }
+  data??=await compress(source,{params:{[constants.BROTLI_PARAM_MODE]:constants.BROTLI_MODE_TEXT}});
   const tmp=name+'.'+process.pid;
   await writeFile(tmp,data);
   await rename(tmp,name);
@@ -34,12 +59,12 @@ async function smaller(source){
 export async function pack(out){
   await mkdir(cache,{recursive:true});
   let count=0;
-  for await(const file of glob(['**/*.{js,mjs,css}','start/*.json'],{cwd:out})){
+  await processFiles(glob(['**/*.{js,mjs,css}','start/*.json'],{cwd:out}),async file=>{
     const path=join(out,file);
-    if(!fits((await stat(path)).size))continue;
+    if(!fits((await stat(path)).size))return;
     await writeFile(path+'.br',await smaller(await readFile(path)));
     count++;
-  }
+  });
   return count;
 }
 

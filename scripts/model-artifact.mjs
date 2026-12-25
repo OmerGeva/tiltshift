@@ -2,6 +2,7 @@
 import {execFileSync} from 'node:child_process'
 import {isDeepStrictEqual} from 'node:util'
 import {release} from './tiles.mjs'
+import {previousHead} from './authorship.mjs'
 import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
@@ -30,40 +31,68 @@ export async function sameSurvey(base,tip){
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,HEAD:head,BASE:tip,PULL:pull,GITHUB_RUN_ID:current}=process.env
-  const root='repos/'+repo+'/actions',name='model-'+pull+'-'+head
+  const kind=process.env.KIND||'model',tree=process.env.TREE
+  const root='repos/'+repo+'/actions',name=kind==='code'?'code-'+pull+'-'+head+'-'+tree:'model-'+pull+'-'+head
   const workflow=api(root+'/workflows/release.yml')
+  // Content is checked by decoding every entry against the file to ship.
+  // A missing performance cache never blocks the full build.
+  try{
+    const {artifacts}=api(root+'/artifacts?per_page=100&name=delivery-br-v1')
+    const seed=artifacts.find(a=>!a.expired&&a.workflow_run?.head_branch==='main')
+    if(seed)appendFileSync(process.env.GITHUB_OUTPUT,'delivery_run='+seed.workflow_run.id+'\n')
+  }catch(error){console.warn('Compression cache lookup failed. Building from source.')}
   const suffix=' pull request '+pull+' at '+head
   const titles=new Set(['Prepare'+suffix,'Stage'+suffix,'Release'+suffix])
   const eligible=async run=>run.workflow_id===workflow.id&&run.event==='workflow_dispatch'&&
     run.head_repository?.full_name===repo&&titles.has(run.display_title)&&
-    compatible(run.head_sha,tip,head)&&await sameSurvey(run.head_sha,tip)
-  async function cached(){
-    const {artifacts}=api(root+'/artifacts?per_page=100&name='+name)
+    (kind==='code'?run.head_sha===tip:compatible(run.head_sha,tip,head)&&await sameSurvey(run.head_sha,tip))
+  async function cached(artifactName=name,exact=false){
+    const {artifacts}=api(root+'/artifacts?per_page=100&name='+artifactName)
     for(const item of artifacts){
       if(item.expired||item.workflow_run?.head_branch!=='main')continue
       const run=api(root+'/runs/'+item.workflow_run.id)
-      if(await eligible(run))return run.id
+      if(exact&&run.head_sha!==tip||!await eligible(run))continue
+      if(kind==='code'||exact){
+        const {jobs}=api(root+'/runs/'+run.id+'/jobs')
+        if(!jobs.some(job=>job.name===(exact?'stage':'build')&&job.conclusion==='success'))continue
+      }
+      return run.id
     }
   }
   // If review and release arrive together, wait for the earlier render on
   // Linux. Only wait on lower run IDs, so concurrent requests cannot deadlock.
-  async function pending(){
+  async function pending(jobName='build'){
     const {workflow_runs}=api(root+'/workflows/release.yml/runs?branch=main&event=workflow_dispatch&per_page=100')
     for(const run of workflow_runs){
       if(run.id>=Number(current)||run.status==='completed'||!await eligible(run))continue
+      if(jobName==='stage'&&run.display_title==='Prepare'+suffix)continue
       const {jobs}=api(root+'/runs/'+run.id+'/jobs')
-      if(!jobs.some(job=>job.name==='build'&&job.status==='completed'))return true
+      if(!jobs.some(job=>job.name===jobName&&job.status==='completed'))return true
     }
     return false
   }
-  let id=await cached()
   const until=Date.now()+30*60000
+  if(kind==='model'&&process.env.OPERATION==='release'){
+    const live=await previousHead()
+    const catalog='catalog-'+pull+'-'+head+'-'+tip+'-'+live.id
+    let stage=live.revision===tip&&await cached(catalog,true)
+    while(live.revision===tip&&!stage&&process.argv.includes('--wait')&&Date.now()<until&&await pending('stage')){
+      await new Promise(resolve=>setTimeout(resolve,10000))
+      stage=await cached(catalog,true)
+    }
+    if(stage){
+      console.log('Reusing staged catalog from run '+stage)
+      appendFileSync(process.env.GITHUB_OUTPUT,'catalog_run='+stage+'\ncatalog_name='+catalog+'\n')
+      process.exit(0)
+    }
+  }
+  let id=await cached()
   while(!id&&process.argv.includes('--wait')&&Date.now()<until&&await pending()){
     await new Promise(resolve=>setTimeout(resolve,10000))
     id=await cached()
   }
   if(id){
-    console.log('Reusing model artifact from run '+id)
+    console.log('Reusing '+kind+' artifact from run '+id)
     appendFileSync(process.env.GITHUB_OUTPUT,'run='+id+'\n')
   }
 }

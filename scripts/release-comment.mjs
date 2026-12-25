@@ -67,8 +67,10 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
         const permission=api(root+'/collaborators/'+encodeURIComponent(user.login)+'/permission').permission
         if(!['admin','maintain','write'].includes(permission))continue
         const files=api(root+'/pulls/'+number+'/files?per_page=100')
-        if(files.length&&releasable(files.map(f=>f.filename)))
-          api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation:'prepare'}})
+        // Only pure model releases can stage immutable data with the main
+        // publisher before approval. Code preflights have no release secrets.
+        const operation=releasable(files.map(f=>f.filename))?'stage':'prepare'
+        api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation}})
       }
     }
     return

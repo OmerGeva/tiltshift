@@ -214,26 +214,28 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       toggleSearch(rest[0]==='off')
       process.exit()
     }
-    if(rest.length||!['build','serve','deploy'].includes(action))throw Error('Use npm run site -- [serve|deploy|search on|search off]')
+    const prepared=action==='deploy-prepared',deploy=action==='deploy'||prepared
+    if(rest.length||!['build','serve','deploy','deploy-prepared'].includes(action))throw Error('Use npm run site -- [serve|deploy|search on|search off]')
     // The live site must match a commit that others can find.
-    if(action==='deploy'){
+    if(deploy){
       const git=(...args)=>spawnSync('git',args,{encoding:'utf8'}).stdout.trim()
       if(git('status','--porcelain'))throw Error('Commit or remove local changes before a deploy')
       run('git',['fetch','--quiet','origin','main'])
       if(git('rev-parse','HEAD')!==git('rev-parse','origin/main'))throw Error('Deploy from the current main branch')
     }
-    // The opening views read tiles from disk, so they must be this release.
-    run(process.execPath,['scripts/tiles.mjs','check',...process.env.TILTSHIFT_MODEL_PUBLISH==='1'?['--models']:[]])
-    // Start clean. A page that is gone from the source must not stay live.
-    await rm('dist',{recursive:true,force:true})
-    run('npm',['run','--silent','build'])
     const out='.cache/site'
-    await stage(out)
+    if(!prepared){
+      // The opening views read tiles from disk, so they must be this release.
+      run(process.execPath,['scripts/tiles.mjs','check',...process.env.TILTSHIFT_MODEL_PUBLISH==='1'?['--models']:[]])
+      await rm('dist',{recursive:true,force:true})
+      run('npm',['run','--silent','build'])
+      await stage(out)
+    }
     if(action==='serve'){
       const {server}=await import('./serve.mjs')
       const site=server({site:out}).listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+site.address().port+'/'))
     }
-    if(action==='deploy'){
+    if(deploy){
       const {prepareLedger,previousHead,recordLive}=await import('./authorship.mjs')
       const ledger=await prepareLedger(await previousHead())
       await writeFile(out+'/authorship-deployment.txt',ledger.release.id)
