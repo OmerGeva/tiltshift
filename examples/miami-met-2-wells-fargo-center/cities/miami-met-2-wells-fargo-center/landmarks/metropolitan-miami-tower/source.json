@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "miami-met-2-wells-fargo-center/metropolitan-miami-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Metropolitan Miami, 333 SE 2nd Avenue, a 47-floor office tower completed in 2010. It opened as Met 2 Financial Center and was the Wells Fargo Center until the 2026 renaming. MEASURED from the 2019 USGS survey, above a local grade of 2.86 m in the survey: 2.0 degree plan rotation, all wall planes, the slanted crease on the north and south faces, the avenue bay that leans back about 1.7 m, the east bay that flares out about 2.1 m, main roof 191.2 m, wing parapets sloping from 200.3 to 194.1 m, avenue parapet 196.7 m, two masts to 204.6 m, and rooftop plant heights. Published heights are 197 to 200 m. ESTIMATED by eye from photos: 4.03 m floor pitch, 14 m bay soffit, mullion spacing, width of the pale garage cladding, louvres, lobby, canopy, colours, steel frame layout, small plant and night lighting. The facade behind the podium below 71 m is hidden and left plain. The shared garage podium, the pool deck and the JW Marriott Marquis tower to the east are separate and are not modelled or masked. All sign lettering is omitted, with a blank canopy fascia. The public sidewalk and its palms are left to the map. LIVE MAP, December 2026: a mapped garage ramp enters under the south edge of the tower, so the lot check reports a service road. The building stands over it and the lot stays within a metre or so of the walls. The map's separate podium and hotel volumes stay in place.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1908,25.7703,-80.1886,25.7723&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Miami-Dade County GIS aerial. The service text names 2026 imagery, while its title says 2024. Top-down photo opened and inspected, not traced or measured. Open steel frames over both wings, four fans at each avenue end, white plant between them, projecting east bay, podium roof and pool deck between this tower and the hotel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-80.1897,25.7704,-80.1875,25.7724&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS National Map imagery, capture date not given. Coarse overhead used to cross-check surroundings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_LandInformation/MapServer/24",
+      "use": "Miami-Dade property record. Address 333 SE 2 AVE, 47 floors, built 2010, office use. Confirms which tower in the survey is the subject."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.connectcre.com/stories/former-wells-fargo-center-tower-revamped-renamed/",
+      "use": "Search summary only, the page itself refused access. Current name The Metropolitan Miami and address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.bisnow.com/south-florida/news/office/wells-fargo-gives-up-naming-signage-rights-for-wells-fargo-center-132885",
+      "use": "Search summary only. Former tenant gave up naming and sign rights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wells_Fargo_Center_(Miami)",
+      "use": "Earlier names, 47 floors, 197 to 200 m, link to the hotel through a parking garage. Its coordinate is about 100 m too far east and was not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_2_Miami_(Wells_Fargo_Center).JPG",
+      "use": "South and west faces, 2011. Slanted crease, teal wings, blue bay, plain upper parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_Miami,_2017_west.jpg",
+      "use": "West and north faces, 2017. Recessed strips with louvres, striped garage levels, scattered lit rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Building_Built_2010.jpg",
+      "use": "West face, 2024. Wing and bay heights, corner masts, floor rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center,_Miami_(main_entrance).jpg",
+      "use": "Avenue entrance, 2011. Hung bay soffit, lobby glazing and metal canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Metromover_passes_Wells_Fargo_Center_building_parking_garage.jpg",
+      "use": "North face, 2017. Pale garage cladding, dark louvre bands and the crease above the street."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, 69 EPT nodes to full depth within 110 m of -80.1897, 25.7713. 1,276,345 returns, class 7 excluded",
+      "use": "Placement, rotation, wall planes, roof, parapet, mast and plant heights, and local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

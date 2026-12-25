@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-freedom-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Freedom Tower, 600 Biscayne Boulevard, Miami. Opened in 1925 for the Miami Daily News, later the Cuban Assistance Center, now part of Miami Dade College and reopened in September 2025 after restoration. MEASURED from federal lidar, relative to the 2.1 m NAVD88 pavement at the entrance: tower center, 1.9 degree turn, 36.4 by 54.2 m base with its side steps, 12.6 m square shaft, flat roof 14.55 m, front parapet 16.6 m, side parapets 15.5 m, hall ridges 24.15 and 19.65 m, lean-to roofs, corner penthouses, air handler rows, sill spacing of 3.2 m, balcony 46.7 to 48.1 m, corner turrets, square stage to 56.15 m, obelisks to 60.7 m, octagon cornice 67.6 m, dome 71.8 to 74.8 m, lantern eave 77 m, vane arms 79.5 m, vane tip 82.6 m, the north flagpole and the triangular front terrace with its 0.87 m floor. The two surveys agree within 0.06 m on the roofs. Published heights of 255 ft and 78 m fall near the top of the lantern roof, below the vane tip. The February 2024 survey caught scaffolding on the upper tower, so 2019 returns set everything above the shaft. ESTIMATED by eye from photographs: window sizes and positions, floor bands, entrance portal and curved gable outline, balustrade spacing, pilasters, arches, columns, finial sizes, colors, pipe diameters, the south flagpole (matched to the north one), four palms and night lighting. The north flank is assumed to follow the south one, and windows on the west wall are a plausible pattern because trees hide that side. The coats of arms, relief carving, press-hall sculpture, banners, sign lettering and flag designs are left out or reduced to blank shapes. The weathervane is a plain original ship silhouette. The site also falls inside the ground frame of the miami-arena pack, which has no model of this building.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024-0026",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz. EPSG 6438 with NAVD88 heights. Unclassified and ground returns in a 220 m square around the site, flown 14 to 22 February 2024. Noise classes excluded.",
+      "use": "Base outline and 1.9 degree turn, flat roofs, gables, lean-to roofs, penthouses, equipment, north flagpole, triangular terrace and grade. Upper tower not used because the returns there include restoration scaffolding.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, 26 point tiles meeting a 64 m square around the tower. Noise classes excluded.",
+      "use": "Tower center, 12.6 m shaft, sill spacing, balcony, corner turrets, setbacks, octagon, dome and weathervane tip at 82.6 m above the front pavement.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1905,25.7793,-80.1888,25.7808&bboxSR=4326&imageSR=4326&size=1100,1080&format=png&f=image",
+      "use": "USGS National Map, NAIP Plus overhead photo, opened and inspected. No capture date was returned. Two red-brown gabled roofs in line behind the tower, lower roofs beside the first, pale flat roofs on both sides, louvred equipment row on the north, penthouses at the west corners, open lot to the west. The tower leans east in the image. Nothing measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Freedom_Tower,_Miami,_Southeast_view_20160709_1.jpg",
+      "use": "Wikimedia Commons, 2016. Bay counts, portal, curved gable, balconies, spikes, terrace wall, flagpoles and colors of the south and east fronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Freedom_Tower,_Miami_FL_December_2022.jpg",
+      "use": "Wikimedia Commons, December 2022. South flank: six tall sashes, grouped upper windows, side gables, steel flues and step in the wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Freedom_Tower_Miami_(top),_NE_view.jpg",
+      "use": "Wikimedia Commons. Turrets, blind arches, obelisks, octagon, green dome and ship weathervane."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Freedom_Tower,_Miami,_Florida_LCCN2011630393.tif",
+      "use": "Library of Congress photograph on Wikimedia Commons. Proportion of the stages and three window columns on each side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Freedom_Tower_and_Biscayne_Boulevard_-_panoramio.jpg",
+      "use": "Wikimedia Commons. View from the boulevard, relation of the base to the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Freedom_Tower_at_night_03,_Miami,_FL,_September_2016.jpg",
+      "use": "Wikimedia Commons, 2016. Floodlit cornices and stages, with nearly all windows dark."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wlrn.org/south-florida/2025-03-31/freedom-towers-centennial-restoration",
+      "use": "WLRN, March 2025. Restoration status. Its picture shows the north side with red-brown roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/54443b54-d5a3-4350-8f1a-4d4537f33545",
+      "use": "National Historic Landmark nomination. Address, east-facing front, four-storey base, scored ground floor, three-bay tower, stepped upper stages, stucco and cast concrete."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Freedom_Tower_(Miami)",
+      "use": "Current name and use, 255 ft published height, 2023 to 2025 restoration and reopening on September 16, 2025."
+    }
+  ]
+}

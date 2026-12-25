@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-the-leslie-hotel/miami-the-leslie-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Leslie Hotel, 1244 Ocean Drive, Miami Beach, a three-storey Art Deco hotel of 1937. Measured from 2024 federal laser returns: a 38.3 by 13.6 m outline with a narrower south middle, an 8 degree turn from true east, the front parapet steps at 13.5, 14.15, 14.45 and 14.85 m, sunshades at 7.75 and 10.75 m, the main canopy at 4.65 m, roof decks at 12.35 and 13.05 m, the awning at 16.05 m, the pool, stair court and plant positions. Heights are above the local street. Estimated: all window sizes and positions, fluting, the ground floor, terrace depth and balustrade, stairs, planting, furniture, side and lane openings, condenser details, and the flagpole at 17.7 m. The sign band stays blank and the lettering above it is left out. The terrace is shown to an estimated lot line. Public walk, cafe umbrellas beyond that line and neighboring hotels are not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz. EPSG 6438 with NAVD88 Geoid18, US survey feet. 90 m square centered on 80.13032 W, 25.783555 N, class 7 excluded, 170,320 returns.",
+      "use": "Position, 8 degree street angle, outline, parapet steps, canopy projections, pool outline and roof levels. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery/MapServer/export?bbox=-80.1307,25.7831,-80.1299,25.7838&bboxSR=4326&imageSR=3857&size=1200,1166&format=png&f=image",
+      "use": "Miami-Dade County overhead, service labeled 2026 aerial imagery with a 2024 map description. Visual comparison only. L-shaped yellow awning on the north and west of a rectangular pool, open stair court, small tub, plant roof by the lane, yellow canopies toward the street. Clear gaps separate the Carlyle to the north and the low tiled roofs to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1244+Ocean+Drive,+Miami+Beach,+FL+33139&benchmark=Public_AR_Current&format=json",
+      "use": "US Census address range check. 1244 falls on the west side of the 1200 block of Ocean Drive. Interpolated point not used for placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.miamiandbeaches.com/l/hotels/leslie-hotel/5583",
+      "use": "Visitor bureau listing and photos. Current name and address, yellow fluted center, canted windows, faceted sunshades, white side bays, roof pool with metal guardrail and flag."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://artdecotour.blogspot.com/search/label/Historic%20buildings%20in%20Miami",
+      "use": "Art Deco tour notes and photos. Roof pool installed in 2014, vertical yellow bands and stepped parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://mdpl.org/?p=6440",
+      "use": "Miami Design Preservation League. Address and an earlier street view showing the porch, blank wall areas, corner sunshades and terrace balustrade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Albert_Anis",
+      "use": "Architect Albert Anis and the 1937 date."
+    }
+  ]
+}

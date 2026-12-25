@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "miami-axis-brickell-north/axis-brickell-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Axis Brickell North, 1111 SW 1st Avenue (also listed as 1100 or 1101), the north tower of the 2008 Axis on Brickell pair. Measured from USGS lidar: center, 2.2 degree angle, a slab envelope about 65 by 25 m, 3.0 m floor spacing with 30 balcony slabs above the garage, the east slab edge that moves in and out by about 1 m, stepped side ledges, a roof screen rising from 118.8 m at the west to 126.6 m at the east above median ground, and rooftop equipment envelopes. Published roof height is 127.4 m. Estimated: balcony depth of about 1.35 m, bay count, pier widths, balcony dividers, glass colors, lit rooms, fans, storefront and V strut spacing. The five-storey garage and pool deck are shared with the south tower. This model holds only the part directly below its own slabs, so neither the shared deck nor the south tower is included. A straight-down render agrees with the county overhead on the roof frame, central plant row, east cooling units and gaps to neighbors.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, all depths, returns within longitude -80.1953 to -80.1932 and latitude 25.7625 to 25.7643, withheld points excluded, 767,574 points",
+      "use": "Position, 2.2 degree angle, 65 by 25 m slab envelope, 3.0 m floor spacing, varying east slab edge, parapet slope, rooftop boxes and heights above median classified ground",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1955,25.7623,-80.1930,25.7645&bboxSR=4326&imageSR=3857&size=1000,980&format=jpg&f=image",
+      "use": "Miami-Dade County overhead, labeled 2026 in the service (its description also says 2024; exact capture date not given). Visual comparison only. White sloped roof frame, central plant row, cooling fans near the east end, pool deck to the west and south tower to the southwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://arquitectonica.com/architecture/project/axis/",
+      "use": "Arquitectonica project page. Two towers on a shared retail and garage base, wavy ends to the horizontal bands, opposed sloping roofs, white slabs, glass rails and flush glass at the upper end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalconstruction.com/projects_posts/axis",
+      "use": "Builder project page. Two 40-story towers completed in 2008, five-story garage and wraparound balconies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Axis_at_Brickell_Village",
+      "use": "Name variants, address, 40 floors, 418 foot roof height and completion in 2008. Coordinates not used."
+    }
+  ]
+}

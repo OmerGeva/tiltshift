@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-epic-miami/epic-miami",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Epic, the hotel and residential tower at 270 Biscayne Boulevard Way in Miami, operating as the Kimpton EPIC Hotel. Residences use 300. Completed in 2008. One tower and its own podium; the planned second tower was never built and its site is left alone. MEASURED from the 2019 USGS survey, with zero at the 1.8 m ground beside the river front: position, podium outline and deck (47.6 m), podium slab levels about 3 m apart, curved river front, flat rear wall and ends, tower slabs 2.975 m apart, terrace (166.4 m), upper roof (170 m), plant screen (173.6 to 175.8 m), cooling towers, fin (180.4 m) and mast (186.7 m). The survey also shows the balcony depth changing by about 0.5 m along two lines that climb toward the central blade. The published 601 ft (183 m) lies between the fin and mast. ESTIMATED by eye: balcony dividers, glazing depth, colours, lobby and columns, short podium balconies, pool positions and sizes, cabanas, planting, roof terrace details, occupied rooms, and the podium street and east walls, which the photos barely show. The site is modeled flat, although the street on the north side climbs about 2 m toward the bridge. A straight-down view was compared with the federal overhead photo: the plant screen, both cooling towers, fin, corner tubs, angled pools and deck palms agree. The overview keeps every tower slab, the roofline, fin, mast and occupied rooms, and simplifies railings and drops dividers and slab undersides. Original geometry. No signs, lettering, logos or artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, returns between longitude -80.1910 and -80.1876, latitude 25.7690 and 25.7722. Noise and overlap classes 7 and 18 excluded.",
+      "use": "Placement; podium and tower outlines; podium slab, tower floor, terrace, roof, screen, fin and mast heights above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1905,25.7694,-80.1879,25.7716&bboxSR=4326&imageSR=4326&size=1000,940&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead photo, opened and inspected. No capture date returned; the finished Aston Martin tower next door suggests 2023 or later. Checked the lens-shaped plant screen, two four-fan cooling towers, white fin, round terrace tub, three angled pools, west arbour, glazed rear wall with a central white line and the palms on the river deck. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Epic_skyscraper_Miami_20100211.jpg",
+      "use": "River front, February 2010. Balcony rhythm, stepped change of balcony depth, white blade, blue podium glazing with staggered half-level balconies, colonnade and deck palms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Epic_20080514.jpg",
+      "use": "River front and west corner under construction, May 2008. Podium bands, corner balconies and blade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Epic_Residences_%26_Hotel",
+      "use": "Name, address at 270 Biscayne Boulevard Way, architect, 2008 completion, 54 floors and published 601 ft roof height. The second tower was never built."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cervera.com/condo/epic-residences",
+      "use": "Residential entrance address, 300 Biscayne Boulevard Way, and 54 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5382437.json?revision=2541619650",
+      "use": "Kimpton EPIC Hotel. Current hotel name and an identity check only. Its position is imported from Wikipedia, so it was not used for placement."
+    }
+  ]
+}

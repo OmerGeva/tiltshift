@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-miami-dade-county-courthouse-historic",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Miami-Dade County Courthouse, 73 West Flagler Street, the 1928 building formerly called the Dade County Courthouse. Standing, vacant and offered for sale in 2026. MEASURED in the 2019 USGS point cloud and confirmed within about 0.2 m in the 2023-24 survey: position, 1.9 degree bearing, plan and height of every tier, corner notches, porch columns and bays, terrace, stairs, lamp positions, roof steps and a peak 103.9 m above the street. ESTIMATED by eye: window sizes and heights, floor spacing, column profiles, mouldings, porch floor and depth, lamp design, palms and hedges, colors, lit rooms and lighting. The basement areas beside the terrace are shown at street level. Carved panels and pediments are plain. The statue, plaques, signs and lettering are omitted, as are rooftop flagpoles seen in older photos and absent from both surveys. The Wikidata position was not used because it cites Wikipedia. The straight-down view was compared with the county's 2026 aerial and agrees on the setbacks, notches, stepped roof and stairs.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, returns within 90 m of -80.195139, 25.774611, noise and withheld classes 7 and 18 excluded, street datum 1.93 m",
+      "use": "Position and 1.9 degree bearing. Half widths above street: base 25.75 m to 16.9 m, notched tier 21.05 m to 30.7 m, shaft 12.0 m to 70.4 m, crown 12.1 m to 83.9 m, stepped roof 9.55 m at 88.8 m to a 103.9 m finial. Porch columns, terrace at 1.5 m, stairs and lamp positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024",
+      "record": "FL_MiamiDade_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, returns within 60 m of the same point",
+      "use": "Confirms every roof level and outline in the newer survey and the absence of the former rooftop flagpoles.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.19589,25.77392,-80.19439,25.77530&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Miami-Dade County GIS, overhead orthophoto described by the service as 2026 aerial imagery, opened and inspected. Compact stepped grey octagonal roof on four projecting fronts, notched middle tier, two flat setback roofs with few fixtures, slate terrace, stairs at both ends, narrow planted strips. The separate new court tower stands west across the side street. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_FL_old_cnty_crths_tall_pano01.jpg",
+      "terms": "reference-only",
+      "use": "Flagler Street front. Six porch columns between piers, five courtroom bays, five window bays on the shaft with eleven rows, three triple-window bays at the crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami-Dade_County_Courthouse_EDSC06169.jpg",
+      "terms": "reference-only",
+      "use": "Corner view. Notched middle tier, balustrades, diagonal crown corners, side colonnade, pierced terrace rail, palms and hedges."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Dade_Courthouse,_Feb_2024.jpg",
+      "terms": "reference-only",
+      "use": "Crown in 2024. Attic windows, low pediments with small upright ornaments, drum windows and stepped grey roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dade_County_Courthouse_(29978275672).jpg",
+      "terms": "reference-only",
+      "use": "Porch, paired casements, granite plinth, slate paving and twin-lantern lamps. The statue, plaques and lettering are left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Miami-Dade_County_Courthouse",
+      "terms": "reference-only",
+      "use": "Name, address, 1925 to 1928 construction, 28 floors and National Register listing. Its 361 ft height is about 6 m above the surveyed peak, so the survey is used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://therealdeal.com/miami/2026/07/01/historic-miami-dade-county-courthouse-heads-to-auction/",
+      "terms": "reference-only",
+      "use": "July 2026 status. The building stands and was offered at auction. Its courts had moved to the new tower."
+    }
+  ]
+}

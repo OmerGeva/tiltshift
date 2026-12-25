@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "miami-east-miami/east-miami",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "EAST Miami, 788 Brickell Plaza, Miami, a hotel tower opened in 2016 at Brickell City Centre. Measured from USGS 2024 lidar, relative to street ground at 1.90 m NAVD88: bearing 2.2 degrees, glass planes 65.9 by 18.2 m, balcony envelope 69.2 by 20.8 m, 27 balcony levels at 3.25 m from 40.2 to 124.7 m with taller levels above, parapet climbing in a straight line from 152.6 m to about 166.6 m at the west end, cooling tower well at 153 m, garden deck near 142.4 m, pergola top 152.4 m and pool deck 24.2 m. Balcony bay positions on all four faces come from the returns. CTBUH lists 157.3 m (516 ft); the survey parapet stands about 9 m higher and is used here. Estimated: balcony bays on the lower south face between x -20 and 3 m, which taller neighbors hid from the scanner, so the measured pattern above is continued there; articles describe triangular cutouts, which could not be placed from permitted evidence. Also estimated by eye: soffit height, splayed legs, perforated core wall, dark north core wall and its two window strips, colors, glazing, lit rooms, garden planting, zinc cladding, timber canopy and street front. Below the deck the model holds only a plinth within the tower outline, with an illustrative street front. The shared Brickell City Centre podium, the glass canopy to the north, the pools and the other towers are left to the live map. All sign lettering and artwork are omitted; the crown sign sits directly on glass, so the bay is left blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz (NAD83(2011) Florida East ftUS, NAVD88 Geoid18). Returns within 40 m by 16 m of the tower centre in its own axes, noise and withheld returns excluded",
+      "use": "Position, bearing, glass planes, balcony bays and slab levels on all four faces, sloping parapet, cooling tower well, roof garden, pergola, deck and ground level",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.19385,25.76640,-80.19265,25.76750&bboxSR=4326&imageSR=3857&size=1200,1222&format=jpg&f=image",
+      "use": "Overhead photo. Provider Miami-Dade County GIS; the service text names both 2024 and 2026 imagery, so the capture date is uncertain. Checked two cooling tower fans in a well at the west end, plain white roof, small roof units, roof garden on the east third, pool deck beyond it, glass canopy to the north and low podium roof to the west. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://hotelonline-assets1.nyc3.digitaloceanspaces.com/wordpress/2024/09/East-Miami-09042024.jpg",
+      "use": "Crown from the northwest: sloping white coping, blue-green glass, floor bands, metal panels on the west end, dark blank north wall, open white garden frame on square columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.designboom.com/galleries/east-miami-review-brickell-city-center-swire-12-25-2017/",
+      "use": "Pool deck views: three splayed concrete legs, perforated concrete wall with a round opening, white soffit, corner balconies and glass guards."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Brickell_City_Centre_-_Flickr_-_Phillip_Pessar.jpg",
+      "use": "Night view from the northwest: dark north wall with two vertical strips of small lit windows, mostly dark rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hotel-online.com/news/defining-the-new-miami-with-east-miami",
+      "use": "Street front: number 788, concrete piers, slatted timber soffit, glazed lobby bays and metal cladding above."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/east-miami/15155",
+      "use": "CTBUH listing seen in search results only, as the page refused access: 157.3 m architectural height and 41 floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.costar.com/article/255517578/trinity-investments-certares-sell-east-miami-lifestyle-hotel-to-blackstone-real-estate",
+      "use": "2025 sale confirms the hotel is standing and operating under its current name. Read as a search summary."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q111393147",
+      "use": "Name and street address, 788 Brickell Plaza. The coordinate there was not used."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "miami-miami-riverwalk-met-1/met-1",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Met 1, a 40-floor condominium tower at 300 South Biscayne Boulevard, with its own garage podium. Measured from the federal point cloud above local grade: main roof 134.8 m, shoulders 123.2 m, roof blocks 140.6 m, sloped crown rim from 143.4 to 149.0 m, pool deck 43.2 m. The published roof height is 440 ft (134.1 m). Slab returns place the tall loft floors at about 6 m, the typical floors at 3.04 m and three upper floors at 3.7 to 4.2 m. The outline, corner steps, 2 degree rotation, balcony positions on the river and boulevard faces, crown radius and canopy extent are also measured. Estimated by eye from photos: wall and glass colors, window widths and positions, recess depth, balcony positions facing the court, entrance glazing, podium openings, small roof units, crown ribs and bracing, canopy posts, pool outline, planting and which rooms are lit. The garage grid follows photos taken during construction, so finished screens may differ. The laser survey did not see the deck strip beside the east wing, which is filled in at deck level using the aerial view for confirmation. County aerial imagery was compared by eye with a straight-down render. The L plan, round crown with four fans, roof blocks, corner room and pool position agree. The aerial pool has a more irregular edge. A service road on the live map ends inside the garage, so the lot check reports it on the lot. Sign lettering and logos are omitted. The neighboring towers and the walkway to the west are not part of the model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT. 260 m square centred on 80.1880 W, 25.7711 N, 2,301,414 returns. Classes 7 (low noise) and 18 (high noise) excluded. Local ground 1.2 m.",
+      "use": "Position, 2 degree rotation, L-shaped outline, podium and shoulder steps, floor slab levels, balcony projections, roof levels and sloped crown.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.18835,25.7708,-80.18715,25.77188&bboxSR=4326&imageSR=3857&size=1100,1100&format=png&f=image",
+      "use": "Miami-Dade County aerial map service. The service text names 2026 imagery, with a 2024 map title. Visual comparison only. L-shaped white roof, round braced crown with four cooling fans, stepped wing ends, two roof blocks, freeform pool, corner amenity room, palms and glazed entrance canopy on the boulevard.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_1_Miami_20100206.jpg",
+      "use": "South face from the river. White walls, teal glass, five tall loft floors, balcony and window column order, three taller top floors and rising rim of the crown.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Met_1_Building_in_Miami.jpg",
+      "use": "West side under construction. Open garage grid, solid northwest corner, stepped shoulders and rounded inner corner.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://cervera.com/wp-content/uploads/2020/development/10737/met-1.jpg",
+      "use": "Southeast view. The boulevard face repeats the river face, with continuous rounded balconies between them.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://cervera.com/wp-content/uploads/2020/development/10737/met-1_0.jpg",
+      "use": "Pool deck. Balcony columns at the inner corner, plain walls and palms.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Met_1",
+      "use": "Current name, address, 40 floors, 440 ft roof height and completion in 2007.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=300+S+Biscayne+Blvd+Miami+FL+33131&benchmark=Public_AR_Current&format=json",
+      "use": "Census match for 300 South Biscayne Boulevard, beside the east face of the surveyed tower. Site identity check only.",
+      "terms": "reference-only"
+    }
+  ]
+}

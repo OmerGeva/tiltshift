@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-900-biscayne-bay",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "900 Biscayne Bay, 900 Biscayne Boulevard, a 63-story condominium completed in 2008. Measured from 2019 USGS returns: position, tower and podium outline, 3.15 m upper floor beat, 3.0 m lower beat, opening through the middle block about 43 to 50 m up, pool deck at 41.7 and 43.3 m, lap pool, shade sail, main roof at 190.0 m and crown at 197.15 m above local ground (1.68 m in the survey datum). The published height is 198 m. Estimated: balcony depth, pier widths, wall and rail colors, room lighting, garage openings, shopfronts, lagoon pool outline, planting, rooftop fans and ducts. Sign lettering, logos and artwork are left out. The live map runs a service road into the north side of the podium. It is the garage entrance on NE 10th Street, under the building, so the lot check reports it.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.19065,25.78295,-80.18965,25.78400&bboxSR=4326&imageSR=3857&size=1000,1166&format=jpg&f=image",
+      "use": "Miami-Dade County overhead, service text says 2026 imagery. Visual comparison only. Oval opening in the north roof, framed well over the northwest wing, plant yard over the middle, two rows of cooling fans on the south, curved bay side, pools, palms and white shade sail on the west deck. The view leans, so balcony fronts show east of the true roof edge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/900_Biscayne_Bay",
+      "use": "Name, street address, block, 2005 to 2008 construction, 63 stories and 198 m height. Rooftop spire dropped from the final design."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.terragroup.com/projects/900-biscayne",
+      "use": "Developer page. Completed 2008, architect Luis Revuelta, undulating facade, pool deck on the 17th floor. Photograph from the bay for white piers and teal glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://condoblackbook.com/downtown-miami/900-biscayne-bay/",
+      "use": "Photographs for facade facts. Six white piers on the bay side, recessed middle, two-story opening at the pool deck, continuous glass-fronted balconies, blank white pool-side panels with a glazed slot."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, all 89 nodes meeting longitude -80.1912 to -80.1884, latitude 25.7822 to 25.7848. EPSG 3857 converted to local WGS84 metres. 1,897,944 returns. Noise classes 7 and 18 excluded.",
+      "use": "Position, tower and podium outline, floor spacing, roof levels, pool deck and the opening through the tower. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

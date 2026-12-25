@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-ivy-at-riverfront/ivy",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Ivy at Riverfront (The Ivy), 90 SW 3rd Street, Miami. Revuelta Vega Leon for Key International, completed 2008, 45 storeys, standing. MEASURED from 2019 USGS 3DEP returns, with zero at local grade near 2.05 m: placement, the 44.5 degree tower axis, bowed southeast slab edge, stepped city side and ends, garage and loft outlines, garage deck at 27 m, loft terraces at 24 m with slabs at 6, 12 and 18 m, tower slabs every 2.944 m, main roof at 135.9 m, terrace canopy at 140 m, center block at 141.8 m, plant rooms at 142.2 to 142.4 m and four high points at 146.1 m. The published 156 m (512 ft) height disagrees with the survey, so the surveyed height is used. The survey does not identify the thin high points. They are drawn as slim rods. ESTIMATED by eye: glass line and balcony depth, blade, column and mullion sizes, window positions, garage louvers, storefronts, pool and deck layout, furniture, tree sizes, colors and night lighting. The tower ends step in about a metre above 90 m. The model has its own garage and lofts only. Mint, to the south, and Wind, to the east, are separate buildings and are not included. All sign lettering, logos and artwork are omitted. OVERHEAD: USGS NAIP Plus was opened and compared with the straight-down model view.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, returns within 52 m of -80.195225, 25.770336, excluding noise classes 7 and 18",
+      "use": "Placement, tower and podium outlines, slab spacing, deck, canopy, plant and spine heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1970,25.7685,-80.1935,25.7715&bboxSR=4326&imageSR=4326&size=1160,1100&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead photo, opened and inspected. No capture date was returned. Checked the diagonal tower over a square garage, center spine and block, two pairs of roof fans, canopy on the bowed side, loft terraces, triangular and lap pools, and the gap to Mint. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://revuelta.com/ivy",
+      "use": "Architect's project page and three photos. Address, 2008 date, 45 floors, five-part bowed facade, white blades, corner columns, balcony rails, teal glass, open crown and pointed spine.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Riverfront_(Miami)",
+      "use": "Identity, 45 floors, developer, architect, opening date and the published 512 ft height, which the survey does not support.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://miamicondoinvestments.com/ivy-condos",
+      "use": "Exterior photos of the pool deck, loft terraces, garage louvers, city side with alternating solid walls and balconies, and covered drop-off.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://condoblackbook.com/miami-river/ivy",
+      "use": "Current name and address, 90 SW 3rd Street, with 2026 sales as evidence that the building is in use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=90+SW+3rd+St,+Miami,+FL+33130&benchmark=Public_AR_Current&format=json",
+      "use": "US Census address match. Confirms the address range on SW 3rd Street, one block north of the building. Not used for placement.",
+      "terms": "reference-only"
+    }
+  ]
+}

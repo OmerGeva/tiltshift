@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "city": "miami-jade-at-brickell-bay",
+  "checked": "2026-12-25",
+  "scope": "A single waterfront condominium tower with its own residential and parking podium on Brickell Bay Drive. The digest identifies the original public USGS laser sheet. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP, Miami-Dade County, Florida, D23 (collected 2024)",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, orientation, tower and podium outlines, balcony edges, floor levels, roof heights, crown and mast from the federal point cloud.",
+      "sha256": {
+        "USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz": "a587f1732edddab61d4cb5c00efc1c30e74991a62dc1dd98dd3d724b29c3bedb"
+      }
+    },
+    "usgs-lidar-2019": {
+      "name": "USGS National Map lidar, FL_TopobathyFLKeysNOAA_Hydroflattened_2019",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Second pass over the same site. Confirms outline and roof heights and fills facade and ground gaps in the 2024 sheet.",
+      "sha256": {
+        "ept.json": "bffce0ac219afd21396c8784c03d685d71623202651e98e2f484b0cbb35c7f11"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-mint-at-riverfront/mint-at-riverfront",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Mint at Riverfront, 92 SW 3rd Street, Miami, the southern and tallest tower of the Riverfront group, with its own podium. The Ivy and Wind are separate buildings and are not modeled. Measured from 2024-delivery USGS lidar above 1.9 m local grade: tower and podium outlines, stepped balcony edges, pool voids, podium deck 27.2 m, floor spacing 2.94 m, main roof 154.7 m, plant levels 158.5 to 160.5 m and sloping crown walls peaking at 165.0 m. Published lists give 192 m (631 ft). The survey shows 165 m, and its floor spacing fits the 53 floors in county property records, so the measured height is used. Estimated by eye from reference photos: pier widths, window columns, glass bays, garage louver strips, curved terrace glazing, colors, deck furniture, palm sizes, interior roof plant and night lighting. Lit rooms follow an invented fixed pattern. Lettering is left out and the site has none that needed a blank panel. The live-map check notes a service lane 1.3 to 2.3 m west of the lot edge; the garage wall is measured from the survey and a real lane runs beside it in reference photos, so the lot stops 0.3 m outside the wall. The riverwalk, entry garden, driveway and neighbors come from the live map. Overhead comparison used USGS NAIP imagery: the tower leans east in that photo, so it was used only for layout.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, EPSG 6438 with NAVD88 feet. 359,848 returns within 100 m of 80.19505 W, 25.76953 N, heights relative to 1.9 m local grade.",
+      "use": "Position, tower and podium outlines, balcony edges, pool voids, 2.94 m floor spacing, 27.2 m podium deck, 154.7 m main roof, plant levels and 165 m crown. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-80.1960,25.7687,-80.1942,25.7703&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead photo. USGS National Map, NAIP Imagery, viewed 2026-12-25; the catalog query timed out, so the capture date is unknown. Checked the bent plan with a river wing, white roof frames and plant, curved east terrace with three pools, west lawn, round stair towers, and the open lane between this podium and The Ivy. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_LandInformation/MapServer/24",
+      "use": "Miami-Dade property points. Address 92 SW 3 ST at this site and a 53-floor building record dated 2009."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Riverfront_(Miami)",
+      "use": "Identity, Riverfront group, 2008 completion, Revuelta Vega Leon as architect, and the published 631 ft and 55 floors that the survey does not support."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/miami-river/mint/",
+      "use": "Address, and photos viewed for facade rhythm: white piers, teal glass, continuous river balconies, louvered garage, curved pool terrace, stair towers and palms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mint_at_Riverfront_20080514.jpg",
+      "use": "2008 construction view from the east. Wing arrangement, pier positions and balcony bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Mint_at_Riverfront.jpg",
+      "use": "2008 construction view. River wing, window columns and slab edges."
+    }
+  ]
+}
