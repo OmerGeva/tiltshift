@@ -265,6 +265,20 @@ await session(async(browser,origin)=>{
       assert.equal(got.inset,'82px');assert.equal(got.map,width);assert.deepEqual(got.tops,[got.edge,got.edge]);assert.deepEqual(got.out,[])
       assert.deepEqual(errors,[]);await page.close()
     }
+    // X can also call the open Duo a Mac, or give the new screen late on unfolding.
+    for(const [userAgent,from] of [['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)',[867,551]],
+      ['Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',[382,482]]]){
+      const page=await browser.newPage({viewport:{width:from[0],height:from[1]},hasTouch:true,isMobile:true,userAgent})
+      await page.addInitScript(([w,h])=>{window.size=[w,h];['width','height'].forEach((k,i)=>Object.defineProperty(Screen.prototype,k,{get:()=>size[i]}))},from[0]===382?[466,678]:[669,951])
+      await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:82}})
+      await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city)
+      if(from[0]===382){
+        await page.setViewportSize({width:867,height:551});await page.waitForTimeout(100)
+        await page.evaluate(()=>{size=[669,951]});await page.waitForFunction(()=>document.documentElement.classList.contains('strip'))
+      }
+      for(const part of ['header','aside'])assert.equal((await page.locator(part).first().boundingBox()).y,18)
+      await page.close()
+    }
     // Other phones keep clear of the clock.
     const page=await browser.newPage({viewport:{width:402,height:760},hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'})
     await page.addInitScript(()=>{for(const [k,v] of [['width',402],['height',874]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
