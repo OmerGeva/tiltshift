@@ -5,6 +5,7 @@ import {createHmac} from 'node:crypto'
 import {appendFile,cp,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
+import {setTimeout as sleep} from 'node:timers/promises'
 import {prepareLedger,previousHead,recordLive} from './authorship.mjs'
 import {checkPull,pushMain} from './release-queue.mjs'
 import {pushReview} from './model-pr.mjs'
@@ -65,7 +66,7 @@ export async function stageCatalog(folder,{shared,names,review,images,models,lot
 
 export async function activateCatalog(folder){
   const plan=await json(join(folder,'catalog.json')),pr=pull()
-  const {base,commit,head,version,id,tiles,lots,models,parent}=plan
+  const {base,commit,head,version,id,tiles,lots,parent}=plan
   if(head!==process.env.HEAD||plan.pull!==pr.number)throw Error('Prepared a different PR revision')
   git('fetch','--quiet','origin','main','+refs/pull/'+pr.number+'/head:refs/pull/'+pr.number)
   const tip=git('rev-parse','origin/main'),live=await previousHead()
@@ -106,13 +107,34 @@ export async function activateCatalog(folder){
     wrangler('deploy',version+'@100%','--yes')
     await recordLive({release:{id,tiles},bearer:bearer(id),lots},folder+'/site')
   }
-  const local=path=>readFile(folder+'/site'+path,'utf8'),text=async path=>{
-    const r=await fetch(site+path,{cache:'no-store',signal:AbortSignal.timeout(20000)})
-    return r.ok?r.text():''
+  await verifyCatalog(plan,folder+'/site')
+}
+
+// Different edge locations can briefly serve different revisions after
+// activation. Only a single complete pass can certify the deployment.
+export async function verifyCatalog({models,index,places,tiles,lots},out,{request=fetch,wait=sleep}={}){
+  const local=path=>readFile(out+path,'utf8'),code=await local('/instant/chunk.js')
+  const text=async path=>{
+    try{
+      const r=await request(site+path,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)})
+      return r.ok?await r.text():''
+    }catch{return ''}
   }
-  if(!await liveRelease(models,{id:tiles,code:await local('/instant/chunk.js'),local,text,lots}))
-    throw Error('Live model records do not match the staged catalog')
-  await verifyCards(site,plan.index,plan.places,{out:folder+'/site'})
+  const delays=[1000,2000,4000,8000]
+  for(let attempt=0;;attempt++){
+    let stale
+    const checks=await Promise.allSettled([
+      liveRelease(models,{id:tiles,code,local,text,lots,complete:true,onMismatch:path=>{stale??=path}}),
+      verifyCards(site,index,places,{out,request,attempts:1,complete:true})
+    ])
+    const errors=checks.filter(r=>r.status==='rejected').map(r=>r.reason.message)
+    if(checks[0].status==='fulfilled'&&!checks[0].value)errors.unshift('Staged content differs at '+stale)
+    if(!errors.length)return
+    const reason=errors.join('. ')
+    if(attempt===delays.length)throw Error('Live catalog verification failed after '+(attempt+1)+' attempts: '+reason)
+    console.warn('Live catalog verification attempt '+(attempt+1)+': '+reason+'. Retrying the complete comparison.')
+    await wait(delays[attempt])
+  }
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)
   await activateCatalog(process.argv[2])

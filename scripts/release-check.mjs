@@ -10,20 +10,23 @@ const built=path=>readFile('.cache/site'+path,'utf8')
 
 /** Verify one deployment. A retry checks all the records again, since two
  * successive attempts may have reached different versions of the site. */
-export async function liveRelease(models,{id,code,text,local=built,lots=[]}){
+export async function liveRelease(models,{id,code,text,local=built,lots=[],complete=false,onMismatch}){
   const [map,script]=await Promise.all([text('/map'),text('/instant/chunk.js')])
-  if(!map.includes(id)||script!==code||!lots.every(address=>map.includes(address)))return false
+  let matches=true
+  const mismatch=path=>{matches=false;onMismatch?.(path)}
+  if(!map.includes(id)||!lots.every(address=>map.includes(address)))mismatch('/map')
+  if(script!==code)mismatch('/instant/chunk.js')
+  if(!matches&&!complete)return false
 
   // A district can have thousands of records. Limit both open files and
   // connections, and stop taking new work as soon as one record is stale.
   const queue=models.values()
-  let matches=true
   async function check(){
     for(const model of queue){
-      if(!matches)return
+      if(!matches&&!complete)return
       const path='/home/license/records/'+model.join('/')+'.json'
       const [actual,want]=await Promise.all([text(path),local(path)])
-      if(actual!==want)matches=false
+      if(actual!==want)mismatch(path)
     }
   }
   await Promise.all(Array.from({length:Math.min(12,models.length)},check))
