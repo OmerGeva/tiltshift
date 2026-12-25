@@ -554,15 +554,19 @@ export function bindWorld(map:Host,layer:TiltshiftLayer,source:WorldSource,label
     if(!tilesChanged&&lastBatches.length===batches.length&&batches.every((b,i)=>b===lastBatches[i]))return infillIds;
     tilesChanged=false;
     lastBatches=batches.slice();
-    infillIds=[];
+    // A global feature ID can occur in several clipped vector tiles.
+    // Keep it visible if any loaded fragment lacks a replacement roof.
+    const matched=new Set<number>(),unmatched=new Set<number>();
     for(const {id,geometry} of map.querySourceFeatures(planet,{sourceLayer:'building'})){
       if(typeof id!=='number')continue;
       const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[];
       if(polygons.length&&polygons.every(poly=>{
         const rings=poly.map(r=>r.map(p=>toLocal(city,p as LngLat)));
         return surveyReplaces(rings,batches);
-      }))infillIds.push(id);
+      }))matched.add(id);
+      else unmatched.add(id);
     }
+    infillIds=[...matched].filter(id=>!unmatched.has(id));
     return infillIds;
   };
   const fit=(lots:readonly Region[])=>{
