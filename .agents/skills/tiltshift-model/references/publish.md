@@ -45,15 +45,7 @@ To try everything without publishing, use `npm run release -- --dry-run` in a sc
 
 ## From GitHub
 
-The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workflows/release.yml) does the same for one pull request, including one from a fork. No keys or checkout are needed. It takes longer, since GitHub builds the models again.
-
-1. Read the recipes in the pull request.
-2. Tick **Release to tiltshiftmaps.com** in the comment on the pull request. It takes write access and builds only the commit it names. A push clears the box. The first job builds without any key.
-3. Follow the link in the comment when it says **Ready to go live**. Inspect `day.jpg`, `night.jpg` and the portraits in the release artifact. Approve the second job to publish both screenshots, refresh the same PR, merge, deploy and check the live site.
-
-The comment appears on pull requests that hold nothing but models, except drafts. Run the **Release checkbox** workflow to add it where it is missing, or start the Release workflow with a pull request number.
-
-Only reviewers of the `release` environment can approve, so an agent stops here. If the pull request or the models on `main` changed after the build, start a new run. If only the deploy failed, use **Re-run failed jobs**.
+A maintainer can release a pull request, including one from a fork, with the **Release to tiltshiftmaps.com** checkbox in its comments. Ticking it approves that commit for merge and production, so an agent never ticks it. Report the pull request and stop there. Keep model folders and code changes in separate pull requests.
 
 ## If it stops
 
@@ -64,15 +56,13 @@ Fix the cause and run it again. Repeating it is safe.
 - **`git merge` fails**: the branch conflicts with `main`, often because the same model landed there first. Compare the two and ask which to keep. Trying again does not help until the branch is updated.
 - **The deploy fails after the merge**: the model is on `main` but the site is old. Run `npm run site -- deploy` from a clean, current `main`.
 
+Published tiles never change, and newer releases read from older ones. Never delete or overwrite anything under `p/`, `k/` or `examples/` in the tile bucket.
+
 Everyone using the code gets the model with `npm run tiles`. An app can also read the release directly, and stays on it until the address changes.
 
 ```js
 createMap({ container: 'map', place: 'ID', tiles: 'https://tiles.tiltshiftmaps.com/p/RELEASE/' })
 ```
-
-## How a release works
-
-Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.com/p/ID/`, not in Git. A release never changes after it is published. A new one holds only the files that changed and a small set that every map opens first. Its `city.json` says which older release has each of the others. Old releases must stay, because newer ones read from them. Never delete or overwrite anything under `p/`. The same goes for `k/`, which has a smaller copy of every tile for browsers with the WebAssembly decoder. `npm run release` makes those by itself.
 
 ## The keys
 
@@ -84,12 +74,4 @@ Built tiles are in the `tiltshift-tiles` bucket at `https://tiles.tiltshiftmaps.
 | Workers Scripts Write, Account Settings Read | Deploying the site |
 | Workers Routes Write, on tiltshiftmaps.com | Deploying the site |
 
-**On GitHub**, the workflow uses the secrets `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `CLOUDFLARE_API_TOKEN`.
-
-**On a maintainer's computer**, the AWS profile `tiltshift-r2` and the Wrangler profile `tiltshift` are used instead.
-
 Recipes run without these keys in their environment. Never ask for a key in chat, print one or write one to a file.
-
-## Undo
-
-Removing a model is by hand. Revert the model's pull request, merge that, and run `npm run site -- deploy`. The old release is still in storage.
