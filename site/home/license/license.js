@@ -1,11 +1,11 @@
+import {cityName as name} from './cities.js'
+import {loadAuthors} from './authors.js'
 // A gallery built for a long list. Cards arrive in batches while scrolling,
 // pictures load as they come near and each record loads when it is opened.
 import {download,esc,evidence,grant,notes,rights,zip} from './record.js'
 
 const $=id=>document.getElementById(id)
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'
-const places={us:'United States','new-york':'New York',boston:'Boston','san-francisco':'San Francisco','washington-dc':'Washington, DC'}
-const name=city=>places[city]||city.replace(/(^|-)(.)/g,(_,a,b)=>(a&&' ')+b.toUpperCase())
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const portrait=b=>`/home/license/portraits/${b.city}/${b.id}-${theme()}.webp`
 
@@ -25,7 +25,7 @@ addEventListener('scroll',scrolled,{passive:true});scrolled()
 
 const load=path=>fetch(path).then(r=>{if(!r.ok)throw Error(path+' returned '+r.status);return r.json()})
 const [buildings,datasets]=await Promise.all([load('/home/license/buildings.json'),load('/home/license/datasets.json')])
-for(const b of buildings)b.text=plain(b.name+' '+b.find)
+for(const b of buildings)b.text=plain(b.name+' '+name(b.city)+' '+b.find)
 for(const d of datasets)d.text=plain([d.name,d.by,d.use,d.license,name(d.city)].join(' '))
 
 const query=new URLSearchParams(location.search)
@@ -33,7 +33,7 @@ const views=['buildings','data','software']
 // The growing gallery would push a direct link to the credit off screen.
 const credit=hash=>hash==='#land-cover'||hash==='#globe'
 const initialView=credit(location.hash)?'software':'buildings'
-let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('city')||'',found=[],drawn=0
+let view=views.includes(query.get('view'))?query.get('view'):initialView,city=query.get('locality')||(query.get('city')?name(query.get('city')):''),found=[],drawn=0
 $('search').value=query.get('q')||''
 
 const card=b=>`<a class="card" href="/buildings/${esc(b.city)}/${esc(b.id)}" data-key="${esc(b.city+'/'+b.id)}"><span class="shot"><img src="${esc(portrait(b))}" alt="" width="800" height="960" loading="lazy" decoding="async"></span><b>${esc(b.name)}</b><small>${esc(name(b.city))}</small></a>`
@@ -49,12 +49,19 @@ function update(){
   const words=plain($('search').value).split(/\s+/).filter(Boolean)
   const all=view==='buildings'?buildings:view==='data'?datasets:[]
   const matched=all.filter(x=>words.every(w=>x.text.includes(w)))
-  const tally={}
-  for(const x of matched)tally[x.city]=(tally[x.city]||0)+1
-  const known=[...new Set(all.map(x=>x.city))]
-  if(city&&!known.includes(city))city=''
-  $('cities').innerHTML=view==='software'?'':['',...known].map(c=>`<button type="button" data-city="${esc(c)}" aria-pressed="${c===city}">${c?esc(name(c)):'All cities'}</button>`).join('')
-  found=city?matched.filter(x=>x.city===city||x.city==='us'&&city!=='world'):matched
+  const totals=new Map()
+  for(const item of all){
+    const locality=name(item.city)
+    totals.set(locality,(totals.get(locality)||0)+1)
+  }
+  const cities=[...totals.keys()].sort((a,b)=>totals.get(b)-totals.get(a)||a.localeCompare(b,'en'))
+  if(city&&!totals.has(city))city=''
+  $('cities').innerHTML=view==='software'?'':['',...cities].map(locality=>{
+    const count=locality?totals.get(locality):all.length
+    const subtitle=view==='buildings'?`<small>${count.toLocaleString('en-US')} model${count===1?'':'s'}</small>`:''
+    return `<button type="button" data-city="${esc(locality)}" aria-pressed="${locality===city}">${esc(locality||'All cities')}${subtitle}</button>`
+  }).join('')
+  found=city?matched.filter(x=>name(x.city)===city||view==='data'&&x.city==='us'&&city!==name('world')):matched
   // An exact start of the name belongs at the top.
   if(words.length)found.sort((a,b)=>plain(b.name).startsWith(words[0])-plain(a.name).startsWith(words[0]))
   drawn=0
@@ -69,7 +76,7 @@ function update(){
   $('search').placeholder=view==='data'?'Search map data':'Search buildings'
   more()
   const url=new URL(location)
-  for(const [key,value] of [['q',$('search').value.trim()],['city',city],['view',view==='buildings'?'':view]])value?url.searchParams.set(key,value):url.searchParams.delete(key)
+  for(const [key,value] of [['q',$('search').value.trim()],['city',''],['locality',city],['view',view==='buildings'?'':view]])value?url.searchParams.set(key,value):url.searchParams.delete(key)
   history.replaceState(null,'',url)
 }
 const show=next=>{view=next;update()}
@@ -98,6 +105,7 @@ async function open(key){
     ${r.bundle?zip(r)+notes(r):''}
     ${evidence(r)}
   </div>`
+  loadAuthors($('record').querySelector('[data-authors]'),key)
   if(!sheet.open)sheet.showModal()
   history.replaceState(null,'','#'+key)
 }

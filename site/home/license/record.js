@@ -2,11 +2,12 @@
 // imports this too, so it cannot use the document.
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 export const size=n=>n<1e6?Math.round(n/1000)+' KB':(n/1e6).toFixed(1)+' MB'
-export const grant=r=>`<dl class="grant"><div><dt>Tiltshift’s work</dt><dd>MIT</dd></div><div><dt>Commercial use</dt><dd>Allowed under MIT</dd></div><div><dt>Include</dt><dd>${r.bundle?'MIT notice and survey credits':'MIT notice'}</dd></div></dl>`
-export const rights='<p>Data licenses apply separately. Tiltshift cannot grant rights in third-party designs, artwork or trademarks.</p>'
+export const grant=r=>`<dl class="grant"><div data-authors hidden><dt>Author</dt><dd></dd></div><div><dt>Tiltshift model license</dt><dd>MIT</dd></div><div><dt>Commercial use</dt><dd>Allowed under MIT</dd></div><div><dt>Include</dt><dd>${r.bundle?'MIT notice and survey credits':'MIT notice'}</dd></div></dl>`
+export const rights='<p class="rights">Data licenses apply separately. Tiltshift cannot grant rights in third-party designs, artwork or trademarks.</p>'
 export const download=r=>{
   const {file,bytes}=r.bundle||r
-  return `<a class="button quiet" href="${esc(file)}" download>Download${r.bundle?' ZIP':''}, ${size(bytes)}</a>`
+  return `<a class="button download" href="${esc(file)}" download>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download${r.bundle?' ZIP':''}<small>${size(bytes)}</small></a>`
 }
 export const notes=r=>r.description?`<h3>Model notes</h3><p>${esc(r.description)}</p>`:''
 export const zip=r=>r.bundle?'<p>The ZIP includes both levels of detail, the source record and credits for data adapted from <a class="text" href="https://opendata.dc.gov/">Open Data DC</a> under <a class="text" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Keep the credits and indicate any changes.</p>':''
@@ -14,4 +15,4 @@ export const evidence=r=>`<h3>Public records behind it</h3>
     <ul>${r.data.map(d=>`<li><a href="${esc(d.url)}">${esc(d.name)}</a>, ${esc(d.by)}<small>${esc(d.use.replace(/\.$/,""))}. <a href="${esc(d.terms)}">${esc(d.license)}</a>.${d.records.map(([t,u])=>` <a href="${esc(u)}">${esc(t)}</a>`).join('')}</small></li>`).join('')}</ul>
     ${r.reading.length?`<h3>Research</h3><ul class="reading">${r.reading.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul>`:''}
     <h3>Verified build</h3>
-    <ul><li>Rebuilt from its <a href="${esc(r.recipe)}">source code</a> on ${new Date(r.checked+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}. The result was identical to the published model.<code>SHA-256 ${esc(r.sha256)}</code>${r.bundle?`<code>ZIP SHA-256 ${esc(r.bundle.sha256)}</code>`:''}</li></ul>`
+    <ul><li>Rebuilt from its <a href="${esc(r.recipe)}">source code</a> on ${new Date(r.checked+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}. The result was identical to the published model.<code class="digest"><span>SHA-256</span>${esc(r.sha256)}</code>${r.bundle?`<code class="digest"><span>ZIP SHA-256</span>${esc(r.bundle.sha256)}</code>`:''}</li></ul>`

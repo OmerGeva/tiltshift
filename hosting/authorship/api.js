@@ -1,4 +1,4 @@
-import {changes,headSQL,stateSQL,statements,historySQL,history} from './ledger.js'
+import {changes,headSQL,stateSQL,statements,historySQL,authorsSQL,history} from './ledger.js'
 
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}})
 export async function authorship(request,db,release){
@@ -27,8 +27,27 @@ export async function authorship(request,db,release){
       WHERE v.version=(SELECT max(version) FROM model_versions WHERE model=v.model)`)])
     return reply({...heads.results[0],since:Object.fromEntries(models.results.map(m=>[m.model,m.revision]))})
   }
-  const match=/^\/api\/models\/([a-z0-9-]+\/[a-z0-9-]+)\/history$/.exec(path)
+  const match=/^\/api\/models\/([a-z0-9-]+\/[a-z0-9-]+)\/(history|authors)$/.exec(path)
   if(!match)return reply({error:'unknown path'},404)
+  if(match[2]==='authors'){
+    const {results}=await db.prepare(authorsSQL).bind(match[1]).all()
+    const people=new Map()
+    for(const {identity,pr} of results){
+      if(!people.get(identity))people.set(identity,pr)
+    }
+    const authors=await Promise.all([...people].map(async ([identity,pr])=>{
+      const id=identity.slice('github:'.length)
+      if(!/^\d+$/.test(id))return null
+      const profile=await fetch('https://api.github.com/user/'+id,{
+        headers:{'User-Agent':'Tiltshift-Model-Credits'},
+        cf:{cacheEverything:true,cacheTtlByStatus:{'200-299':86400,'400-599':0}}
+      })
+      if(!profile.ok)return null
+      const {login}=await profile.json()
+      return login?{login,pr}:null
+    }))
+    return reply(authors.filter(Boolean))
+  }
   const {results}=await db.prepare(historySQL).bind(match[1]).all()
   return results.length?reply(history(match[1],results)):reply({error:'unknown model'},404)
 }
