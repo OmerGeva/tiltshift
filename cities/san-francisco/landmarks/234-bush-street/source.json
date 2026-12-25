@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "san-francisco/234-bush-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "234 Bush Street, the ten-storey 1914 and 1918 Bush Street addition to the Mills Building (San Francisco Landmark 76). It has its own assessor lot, 0268007, and survey footprint. The 1892 corner building at 220 Montgomery Street and Mills Tower at 220 Bush Street are separate footprints and are not modeled or masked here. The outline, court notch and mask are the DataSF footprint. Measured from USGS laser returns relative to Bush Street pavement at about 8.05 m NAVD88: main roof 43.7 m, cornice and parapet 44.7 m projecting about 1.2 m, court copings 44.9 m, highest rooftop unit 45.9 m, light court roof 11.05 m, skylight ridge 12.95 m, belts at 10.95, 15.1, 34.75 and 39.65 m, sills about 3.85 m apart, and the five front bay centres and opening widths to about 0.25 m. Four arched bays and one single window bay were also checked by eye in photographs. Estimates: six attic openings above the arcade, shop and door divisions, ornament (reduced to plain blocks), reveal depth, rear and court window layout, equipment shapes, colours and all lighting. The neighbouring lot's half of the shared light court is not modeled, so the low roof ends at this lot's edge. No sign lettering or logos; transoms are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004771, Filtered row 4770, lot SF0268007. Pack san-francisco/3/2_3/119",
+      "use": "Placement, orientation, outline, light court notch and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths to 10, 60 Web Mercator unit half-width square about -122.4015113, 37.7913727",
+      "use": "Roof, parapet, cornice, belt and sill heights, bay positions and widths, court roof, skylight and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2024/ca_060cm_2024/37122/m_3712213_se_10_060_20240520.tif",
+      "use": "Overhead photo. USDA NAIP, 0.6 m, captured 2024-05-20. Cream roof wrapping the east end of the open court, long skylight on the tan court roof, pale court copings, seam with the olive-gray roof to the west, equipment row on the rear wing and Mills Tower directly east. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2022/ca_060cm_2022/37122/m_3712213_se_10_060_20220518.tif",
+      "use": "Second overhead photo. USDA NAIP, captured 2022-05-18. Same roof layout as 2024. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA NGS, 0.25 m, February 2025. Mills Tower leans over and shades most of this roof, so it only confirmed the court and the adjoining buildings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0268007 at 234 Bush Street. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0268007: office, ten storeys, built 1918. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits to 2017 for 234 Bush: existing ten storeys, interior work only, no demolition. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://themillsbuilding.com/about-the-building/mills-building-history",
+      "use": "Owner's history: 1914 five-storey addition 68.5 feet wide, floors six to ten added in 1918. The width agrees with this footprint. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.themillsbuilding.com/userfiles/cms/building/images/1/The-Mills-Building-exterior.jpg",
+      "use": "Exterior photo. Marble base, buff brick, arcade and single end bay beside the tower. Judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:GENERAL_VIEW,_BUSH_STREET_SIDE_-_Mills_Building,_220_Montgomery_Street,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,159-1.tif",
+      "use": "HABS photo of the Bush Street side. Counted four arches and one single window column, attic loggia, corbel table and cornice. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mills_Tower.jpg",
+      "use": "Photo of the junction with Mills Tower. Window surrounds, belts, paired attic windows and materials by eye. Not traced."
+    }
+  ]
+}
