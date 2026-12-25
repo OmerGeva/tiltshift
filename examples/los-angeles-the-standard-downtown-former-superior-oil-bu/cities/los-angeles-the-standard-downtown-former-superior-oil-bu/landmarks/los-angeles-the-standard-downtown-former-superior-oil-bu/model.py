@@ -8,7 +8,9 @@ from art import glass, leaf, lit, metal, rectangle, standing_seam, warm, water
 
 PLACE = dict(name="The Delphi Hotel", at=[-118.25697638, 34.05016575], angle=-38,
              group="attraction", view=[0, 0, 28, 18.75, 60, 112], detail=54,
-             replace=[[-17.7, -17.7, 17.7, 17.7]])
+             replace=[[-17.7, -17.7, 17.7, 17.7]],
+             lot=dict(ground=[[-18.7, -18.7], [25.4, -18.7], [25.4, 7.4], [18.7, 7.4], [18.7, 18.3], [-18.7, 18.3]],
+                      surface="plaza"))
 
 MARBLE = "eeece5"
 COPING = metal("c9cfd1")
