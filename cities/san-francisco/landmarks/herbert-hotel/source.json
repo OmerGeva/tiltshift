@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/herbert-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Herbert Hotel, 151-161 Powell Street, a seven-storey 1909 hotel over shops on assessor lot 0326002. Measured: outline and orientation from the DataSF footprint. Sidewalk grade, sloping roof, parapets, cornice height and projection, string course, window-hood level, five fire escape landings, two light courts, blade panel position and rooftop equipment from the 2023 USGS laser survey, rounded to about 0.1 m. Heights are relative to 16.94 m NAVD88. Laser returns were moved 0.6 m north to the footprint frame. The street wall follows the laser parapet at 19.5 m, because the city outline includes the cornice. The highest return is a raised rooftop pipe at 29.1 m; the street parapet is 26.2 m. Estimated: window sizes and sills, front bay spacing, court and rear windows (not visible in any permitted photo), shopfront divisions, ornament, end pavilion depth, colours and occupied rooms. The walls are buff brick as seen in June 2025; an undated hotel photo shows the front painted brown. Signs and advertising are blank panels without lettering or artwork. Overhead imagery was viewed for facts only, not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006078, mblr SF0326002. Pack san-francisco/3/1_2/82",
+      "use": "Location, outline, orientation, light court positions and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 45 Web Mercator metres each side of -122.4083346, 37.7861803",
+      "use": "Street grade, roof, parapet, cornice, string course, fire escape landings, courts and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Top-down photo, NOAA National Geodetic Survey, February 2025, 0.25 m. Shows a pale roof with a light court on each long side, stair head and equipment near the northeast corner, a reddish duct crossing to the north court, scattered vents, a lower pale roof to the south and the lower corner building to the north.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA record for the overhead photo: capture dates, resolution and CC0 terms.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0326002",
+      "use": "Active parcel and address range, 151-161 Powell Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0326002&closed_roll_year=2025",
+      "use": "2025 assessor roll: commercial hotel, seven storeys, built 1909, 46 ft frontage.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0326&lot=002",
+      "use": "Permit facts: seven existing storeys, 2002 window replacement, 2014 shopfront alteration and ground-floor retail. No demolition filing found.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_planning/0-0-0-28957",
+      "use": "Planning Code list identifies 151 Powell, block 326 lot 2, as the Hotel Herbert.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.urbanests.com/properties/the-herbert-residences",
+      "use": "Exterior and entrance photos viewed: five bays, hooded end windows on the sixth floor, bracketed string course, deep cream cornice, central fire escape, blade sign, pale street floor with the hotel door at the uphill end.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell-Mason_cable_car_17_at_Powell_and_Ellis_20250606.jpg",
+      "use": "June 2025 street view: buff brick, brick parapet above the cream cornice, dentils and modillions, cream fire escape, white blade sign and a large wall panel facing south.",
+      "terms": "reference-only"
+    }
+  ]
+}
