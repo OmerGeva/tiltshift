@@ -148,3 +148,11 @@ test('only a writer approving the exact staged pair gets the promotion shortcut'
   assert.equal(next.log[0][2].body,comment(head))
   assert.deepEqual(next.log[1],prepare(head))
 })
+
+test('a checkbox dispatch includes the edit time for the exact approval',async()=>{
+  const {api,log}=site({permission:'write'})
+  const event=edit(tick(comment(head)))
+  event.comment.updated_at='2026-12-25T12:12:14Z'
+  await main(['start'],{repo,api,event})
+  assert.deepEqual(log[1][2].inputs,{pull_request:'7',head,approved_at:event.comment.updated_at})
+})

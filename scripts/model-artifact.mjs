@@ -38,6 +38,18 @@ export async function needsRebuild(base,tip,head){
   return !compatible(base,tip,head)||!await sameSurvey(base,tip)
 }
 
+// A job may finish between the artifact lookup and the status check. Read
+// once more after observing completion before launching a duplicate build.
+export async function waitForArtifact(read,pending,until){
+  let id=await read()
+  while(!id&&Date.now()<until){
+    if(!await pending())return read()
+    await new Promise(resolve=>setTimeout(resolve,10000))
+    id=await read()
+  }
+  return id
+}
+
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,HEAD:head,BASE:tip,PULL:pull,GITHUB_RUN_ID:current}=process.env
   const kind=process.env.KIND||'model',tree=process.env.TREE
@@ -74,32 +86,24 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
     const {workflow_runs}=api(root+'/workflows/release.yml/runs?branch=main&event=workflow_dispatch&per_page=100')
     for(const run of workflow_runs){
       if(run.id>=Number(current)||run.status==='completed'||!await eligible(run))continue
-      if(jobName==='stage'&&run.display_title==='Prepare'+suffix)continue
+      if(jobName==='stage'&&(kind==='model'?run.display_title==='Prepare'+suffix:run.display_title!=='Prepare'+suffix))continue
       const {jobs}=api(root+'/runs/'+run.id+'/jobs')
       if(!jobs.some(job=>job.name===jobName&&job.status==='completed'))return true
     }
     return false
   }
-  const until=Date.now()+30*60000
-  if(kind==='model'&&process.env.OPERATION==='release'&&process.env.RESTAGE!=='true'){
+  const until=process.argv.includes('--wait')?Date.now()+30*60000:0
+  if((kind==='model'||process.env.STAGE_SITE==='true')&&process.env.OPERATION==='release'&&process.env.RESTAGE!=='true'){
     const live=await previousHead()
     const catalog='catalog-'+pull+'-'+head+'-'+tip+'-'+live.id
-    let stage=live.revision===tip&&await cached(catalog,true)
-    while(live.revision===tip&&!stage&&process.argv.includes('--wait')&&Date.now()<until&&await pending('stage')){
-      await new Promise(resolve=>setTimeout(resolve,10000))
-      stage=await cached(catalog,true)
-    }
+    const stage=live.revision===tip&&await waitForArtifact(()=>cached(catalog,true),()=>pending('stage'),until)
     if(stage){
       console.log('Reusing staged catalog from run '+stage)
       appendFileSync(process.env.GITHUB_OUTPUT,'catalog_run='+stage+'\ncatalog_name='+catalog+'\n')
       process.exit(0)
     }
   }
-  let id=await cached()
-  while(!id&&process.argv.includes('--wait')&&Date.now()<until&&await pending()){
-    await new Promise(resolve=>setTimeout(resolve,10000))
-    id=await cached()
-  }
+  const id=await waitForArtifact(()=>cached(),()=>pending(),until)
   if(id){
     console.log('Reusing '+kind+' artifact from run '+id)
     appendFileSync(process.env.GITHUB_OUTPUT,'run='+id+'\n')

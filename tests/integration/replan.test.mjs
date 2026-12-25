@@ -116,7 +116,7 @@ test('a site release during model compilation requests a fresh build without pub
   const tip=git('rev-parse','HEAD'),output=join(dir,'output'),dispatch=join(dir,'dispatch')
   await writeFile(join(dir,'release.json'),JSON.stringify({base}))
   const env={...process.env,AWS_ACCESS_KEY_ID:'local',AWS_SECRET_ACCESS_KEY:'local',MODEL_STAGE:join(dir,'catalog'),
-    OPERATION:'release',GITHUB_OUTPUT:output,PULL:'223',HEAD:head,BASE:'',REPLAN_COUNT:'1'}
+    OPERATION:'release',GITHUB_OUTPUT:output,PULL:'223',HEAD:head,BASE:'',REPLAN_COUNT:'1',APPROVED_AT:'2026-12-25T12:12:14Z'}
   const stage=(extra={})=>execFileSync(process.execPath,[resolve('scripts/release.mjs'),'--publish',dir,'--pull','223','--head',head],
     {cwd,stdio:'pipe',env:{...env,...extra}})
   assert.throws(()=>stage({OPERATION:'stage'}),/inputs to the model build changed/)
@@ -136,5 +136,17 @@ else process.exit(2)`,{mode:0o755})
   assert.throws(()=>report({REPLAN_COUNT:'5'}),/retry limit/)
   report()
   assert.equal(await readFile(output,'utf8'),'rebuild=true\nrestaged=true\n')
-  assert.deepEqual(JSON.parse(await readFile(dispatch)).slice(-6),['-f','pull_request=223','-f','head='+head,'-f','replan_count=2'])
+  assert.deepEqual(JSON.parse(await readFile(dispatch)).slice(-8),
+    ['-f','pull_request=223','-f','head='+head,'-f','replan_count=2','-f','approved_at='+env.APPROVED_AT])
+})
+
+test('measure from approval through activation and ledger confirmation separately',async()=>{
+  const {approvalTiming}=await import('../../scripts/authorship.mjs')
+  const start='2026-12-25T12:12:14Z',click=Date.parse(start)
+  assert.equal(approvalTiming(start,click+20500,click+25000,'76'),
+    'Release from checkbox · staged\n\n- Cloudflare activation in 21s\n- Live revision recorded in 25s\n')
+  assert.match(approvalTiming(start,click+173000,click+176000,''),/regular\n\n- Cloudflare activation in 173s/)
+  for(const invalid of [undefined,'bad','2099-01-01']){
+    assert.equal(approvalTiming(invalid,click+5,click+7,'76'),'')
+  }
 })

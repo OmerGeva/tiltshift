@@ -1,6 +1,6 @@
 // Only run from a clean main checkout. Never check out a candidate in the job
 // with write access. Build the same merge tree again from the two approved IDs.
-import {execFileSync} from 'node:child_process'
+import {execFile,execFileSync} from 'node:child_process'
 import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
@@ -77,7 +77,11 @@ export function pushMain(commit){
     current()
     push(commit+':refs/heads/main')
   }finally{
-    try{push(':'+ref)}catch{console.warn('Could not remove '+ref)}
+    // Once the protected push has returned, cleanup can overlap activation.
+    // Keep the child attached so the runner waits for cleanup before exit.
+    execFile('git',['push','--quiet','origin',':'+ref],{timeout:30000},error=>{
+      if(error)console.warn('Could not remove '+ref)
+    })
   }
 }
 
@@ -96,6 +100,7 @@ export function requeue({restage=false}={}){
   if(!/^[0-4]$/.test(count))throw Error('Automatic release retry limit reached. Check main and production.')
   run('gh','workflow','run','release.yml','--repo',repo,'--ref','main',
     '-f','pull_request='+pull,'-f','head='+head,'-f','replan_count='+(Number(count)+1),
+    ...(process.env.APPROVED_AT?['-f','approved_at='+process.env.APPROVED_AT]:[]),
     ...(restage?['-f','restage=true']:[]))
   appendFileSync(process.env.GITHUB_OUTPUT,'restaged=true\n')
 }

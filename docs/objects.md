@@ -4,7 +4,7 @@ One contributor owns one folder. It contains a recipe, a source record and any s
 
 ## Set up once
 
-Use Node 22.16+ and Python 3.13. The following uses an existing Python interpreter, npm and uv. A regular Python environment with the three dependencies in `compiler/model-requirements.txt` also works. Respect your dependency release cooldown.
+Use Node 22.16+ and Python 3.13. The following uses an existing Python interpreter, npm and uv. A regular Python environment with the dependencies in `compiler/model-requirements.txt` also works. Respect your dependency release cooldown.
 
 ```sh
 npm ci --ignore-scripts
@@ -14,6 +14,8 @@ npm run build
 ```
 
 The scripts pick up `.venv`, or set `PYTHON` to an existing interpreter. For a browser you already have, try `CHANNEL=chrome npm run model -- shots new-york flatiron` or use `BROWSER=webkit` with Playwright WebKit installed. Preview works in your own browser without installing a test browser.
+
+Model builds use Zopfli to make smaller gzip files. It can take a little longer to build each model. The map reads the same bytes after decompression. Environments without Zopfli keep the original gzip output. Run the install command above to update an existing environment. Only newly built models change, and the choice of near and far files stays the same.
 
 ## A first object
 

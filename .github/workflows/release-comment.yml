@@ -27,6 +27,7 @@ jobs:
   # Editing this comment takes write access, and the script checks it again.
   start:
     if: >-
+      github.repository == 'tiltshift-maps/tiltshift' &&
       github.event_name == 'issue_comment' && github.event.issue.pull_request &&
       github.event.comment.user.login == 'github-actions[bot]' && github.event.sender.type == 'User' &&
       startsWith(github.event.comment.body, '<!-- tiltshift release ')
@@ -34,8 +35,13 @@ jobs:
     timeout-minutes: 5
     permissions: {contents: read, pull-requests: write, actions: write}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
-      - run: node scripts/release-comment.mjs start
+      # An issue_comment workflow runs at the default branch commit. Load
+      # only that trusted, self-contained script, never a ref from the PR.
+      - run: |
+          test "$GITHUB_REF" = refs/heads/main
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/scripts/release-comment.mjs?ref=$GITHUB_SHA" \
+            > "$RUNNER_TEMP/release-comment.mjs"
+          node "$RUNNER_TEMP/release-comment.mjs" start
         env:
           GH_TOKEN: ${{ github.token }}
