@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import {session,watch} from '../engine.mjs'
 
-const row=(title,center=[-73.98569,40.74818],city='new-york')=>({title,detail:'Manhattan, New York · NY 10118',center,city,kind:'address'})
+// An ordinary house. A landmark shows its own label instead of the pin.
+const row=(title,center=[-73.98068,40.67131],city='new-york')=>({title,detail:'Manhattan, New York · NY 10118',center,city,kind:'address'})
 await session(async(browser,origin)=>{
   async function open(answer,{viewport={width:1200,height:760},wait=true,url='/map?local&city=new-york',...more}={}){
     const page=await browser.newPage({viewport,reducedMotion:'reduce',...more}),errors=watch(page),asked=[]
@@ -58,7 +59,7 @@ await session(async(browser,origin)=>{
     assert.equal(await input.inputValue(),'350 5th Avenue')
     const state=()=>page.evaluate(()=>({place:document.getElementById('place').value,center:map.getCenter().toArray(),url:new URLSearchParams(location.search).get('view')}))
     const at=await state()
-    assert.ok(Math.abs(at.center[0]+73.98569)<.0005&&at.place===''&&at.url,JSON.stringify(at))
+    assert.ok(at.place===''&&at.url,JSON.stringify(at))
     await page.locator('#search .clear').click()
     assert.equal(await page.locator('.pin').count(),0);assert.equal(await input.inputValue(),'')
     await page.keyboard.type('chrysl');await rows.first().waitFor()
@@ -70,9 +71,53 @@ await session(async(browser,origin)=>{
     assert.equal(await input.inputValue(),'')
     assert.deepEqual(errors,[]);await page.close()
   }
+  async function framed(){
+    // The whole building fits under the bar, tall or low, in its own colors.
+    for(const [width,height] of [[1200,760],[390,844],[844,390]])for(const [title,center,tall,city] of [['350 5th Avenue',[-73.985687,40.748185],380],['600 Montgomery Street',[-122.4028,37.7952],255,'san-francisco'],['200 7th Avenue',[-73.98068,40.67131],0]]){
+      const {page,errors,input}=await open(()=>({json:{results:[row(title,center,city)]}}))
+      await page.setViewportSize({width,height});await page.waitForFunction(w=>map.getCanvas().clientWidth===w,width)
+      await page.evaluate(()=>{const l=map.tiltshift,f=l.highlightBuilding;window.painted=0;l.highlightBuilding=(...a)=>{painted++;return f.apply(l,a)}})
+      await input.focus();await page.keyboard.type(title);await page.keyboard.press('Enter');await page.waitForTimeout(100)
+      await page.evaluate(async()=>{await map.tiltshift.whenIdle();await new Promise(r=>setTimeout(r,1800));await map.tiltshift.whenIdle()})
+      const got=await page.evaluate(([c,roof])=>{const point=map.tiltshift.project(c,roof),pin=document.querySelector('.pin')?.getBoundingClientRect(),bar=document.getElementById('search').getBoundingClientRect()
+        const foot=map.tiltshift.project(c,0);return {roof:point,pin:pin&&[pin.left,pin.top,pin.right,pin.bottom],bar:bar.bottom,foot:Array.isArray(foot)?foot:[foot.x,foot.y],zoom:map.getZoom(),painted}},[center,tall||12])
+      const say=title+' '+width+' '+JSON.stringify(got)
+      assert.equal(got.painted,0);assert.ok(got.roof[1]>got.bar&&got.roof[0]>0&&got.roof[0]<width,say)
+      // A landmark has its own label instead of a pin.
+      if(tall)assert.equal(got.pin,undefined,say)
+      else assert.ok(got.pin[1]>=got.bar&&got.pin[0]>=0&&got.pin[2]<=width&&got.pin[3]<height,say)
+      assert.ok(got.foot[1]>got.bar&&got.foot[1]<height&&got.foot[0]>0&&got.foot[0]<width,say)
+      if(!tall)assert.ok(got.zoom>16.3,say)
+      assert.deepEqual(errors,[]);await page.close()
+    }
+  }
+  async function fast(){
+    // Enter in the same frame as the last key goes by the text, not by the
+    // suggestions that are still on the screen.
+    const {page,errors,input}=await open(()=>({json:{results:[]}}),{url:'/map?local&city=yale'})
+    await input.focus();await page.waitForFunction(()=>document.querySelector('#search li:not([hidden])')?.textContent.startsWith('Harkness'))
+    await page.evaluate(()=>{const i=document.querySelector('#search input');i.value='flatiron';i.dispatchEvent(new InputEvent('input',{bubbles:true}));i.form.requestSubmit()})
+    await page.waitForFunction(()=>map.tiltshift.city==='new-york',null,{timeout:15000})
+    assert.deepEqual(errors,[]);await page.close()
+  }
+  async function icon(){
+    // Typing turns the city into an icon on phones.
+    for(const [width,url] of [[390,'/map?local&city=san-francisco'],[320,'/map?local&city=washington-dc'],[1200,'/map?local&city=san-francisco']]){
+      const {page,errors,input}=await open(()=>({json:{results:[]}}),{url})
+      await page.setViewportSize({width,height:844})
+      const city=()=>page.evaluate(()=>{const s=document.getElementById('city'),r=s.closest('label').getBoundingClientRect(),i=document.querySelector('.skyline').getBoundingClientRect()
+        return {width:r.width,height:r.height,name:getComputedStyle(s).opacity,icon:getComputedStyle(document.querySelector('.skyline')).opacity,middle:Math.abs(i.x+i.width/2-r.x-r.width/2)<1,over:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.id}})
+      await page.waitForTimeout(60);const before=await city();assert.equal(before.icon,'0');assert.equal(before.name,'1')
+      await input.focus();await page.keyboard.type('600 montgomery');await page.waitForTimeout(60);const small=await city()
+      if(width>510)assert.deepEqual(small,before)
+      else assert.deepEqual(small,{width:48,height:44,name:'0',icon:'0.8',middle:true,over:'city'})
+      await page.locator('#search .clear').click();await page.waitForTimeout(60);assert.deepEqual(await city(),before)
+      assert.deepEqual(errors,[]);await page.close()
+    }
+  }
   async function elsewhere(){
-    const {page,errors,input}=await open(()=>({json:{results:[row('600 Montgomery Street',[-122.4026,37.7954],'san-francisco')]}}))
-    await input.focus();await page.keyboard.type('600 montgomery sf');await page.keyboard.press('Enter')
+    const {page,errors,input}=await open(()=>({json:{results:[row('1200 Vallejo Street',[-122.4166,37.7969],'san-francisco')]}}))
+    await input.focus();await page.keyboard.type('1200 vallejo sf');await page.keyboard.press('Enter')
     await page.waitForFunction(()=>map.tiltshift.city==='san-francisco'&&!map.isMoving(),null,{timeout:20000})
     assert.equal(await page.locator('#city').inputValue(),'san-francisco')
     assert.equal(await page.locator('#place').inputValue(),'');assert.equal(await page.locator('.pin').count(),1)
@@ -127,7 +172,7 @@ await session(async(browser,origin)=>{
     const {page,errors,input}=await open(()=>({json:{results:[row('350 5th Avenue')]}}),{wait:false})
     await input.focus();await page.keyboard.type('350 5th ave');await page.keyboard.press('Enter')
     await page.locator('.pin').waitFor({timeout:20000})
-    await page.waitForFunction(()=>Math.abs(map.getCenter().lng+73.98569)<.0005)
+    await page.waitForFunction(()=>Math.abs(map.getCenter().lng+73.98068)<.0005)
     assert.deepEqual(errors,[]);await page.close()
   }
   async function phone(){
@@ -193,7 +238,12 @@ await session(async(browser,origin)=>{
       await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
       const got=await page.evaluate(()=>({map:map.getCanvas().clientWidth,page:document.documentElement.clientWidth,
         out:[...document.querySelectorAll('.pane,#credits')].filter(n=>n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth+.5).map(n=>n.id||n.tagName)}))
-      assert.deepEqual(got,{map:width+84,page:width,out:[]})
+      // The column of map controls sits at the edge of the screen, over Safari's
+      // side column. The rest stays on the page.
+      const right=height>440?['share','zoom','locate']:['zoom','locate']
+      assert.deepEqual({...got,out:got.out.sort()},{map:width+84,page:width,out:[...right].sort()})
+      const edges=await page.evaluate(ids=>ids.map(id=>document.getElementById(id).getBoundingClientRect().right),right)
+      assert.deepEqual(edges,right.map(()=>width+84-(height>440?12:10)))
       // Unfolding gives an ordinary page, without a reload.
       await page.evaluate(()=>{for(const [k,v] of [['width',669],['height',951]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
       await page.setViewportSize({width:669,height:867});await page.waitForFunction(()=>map.getCanvas().clientWidth===669)
@@ -204,6 +254,7 @@ await session(async(browser,origin)=>{
   const run=f=>f().then(()=>console.log('ok',f.name),e=>{failed.push(f.name);console.error('not ok',f.name,e.message)})
   await Promise.all([typing,choosing,elsewhere].map(run))
   await Promise.all([bar,menu,duo].map(run))
+  await Promise.all([fast,icon].map(run));await run(framed)
   await Promise.all([closed,broken,early,phone,abroad,retry,recovers].map(run))
   if(failed.length)process.exitCode=1
 })
