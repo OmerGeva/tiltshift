@@ -4,7 +4,8 @@ from art import ashlar, brick, glass, metal, pavers, warm, washed
 
 PLACE = dict(name="Pioneer Building", at=[-122.33348344, 47.60219515], angle=-58.3,
              group="attraction", view=[1, -1, 14, 19.0, 60, 22], detail=60,
-             replace=[[(-17.6, -16.5), (13.4, -16.5), (17.2, -12.7), (17.2, 16.8), (-17.6, 16.8)]])
+             replace=[[(-17.6, -16.5), (13.4, -16.5), (17.2, -12.7), (17.2, 16.8), (-17.6, 16.8)]],
+             lot=dict(ground=[-17.8, -18.1, 19.4, 16.95], surface="plaza"))
 
 BRICK = brick("a65a43")
 PIER = brick("b3654b")
