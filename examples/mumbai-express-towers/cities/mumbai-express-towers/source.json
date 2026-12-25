@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "mumbai-express-towers",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Express Towers, Nariman Point. Surroundings are supplied at runtime.",
+  "datasets": {
+    "express-position": {
+      "name": "Wikidata contributors, Express Towers (Q5421678)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5421678.json?revision=2485955725",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 tower center from P625 only. The statement was imported from English Wikipedia. Neighbour order checked independently.",
+      "sha256": {
+        "Q5421678.json": "18502083c46af77c03d8cc0668cd9cffeec203ed7ac7caa82817bbadbe7e51d3"
+      }
+    },
+    "open-buildings-3bf": {
+      "name": "Google Research, Open Buildings v3, 3bf",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "3bf_buildings.csv.gz": "1b453ac5e7369247dd30122890264d5a99baebd52e71249307b2d806ab5b37b6"
+      },
+      "use": "Orientation of the neighbouring slab 7JCJWRHC+CXVC (confidence 0.9057), used as an estimate of the tower's angle, and clearance from the small building 7JCJWRHC+7XH6 (0.8965) that limits the podium's east end. Machine-inferred outlines, not surveyed measurements."
+    }
+  }
+}
