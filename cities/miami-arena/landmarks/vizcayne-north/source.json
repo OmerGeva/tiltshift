@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-arena/vizcayne-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Vizcayne North, 244 Biscayne Boulevard, Miami: the north tower of the residential pair first called Everglades on the Bay, finished in 2008 and occupied. MEASURED from the 2019 USGS survey, above a median local grade of 2.45 m: tower center, 1.5 degree turn, 41.4 by 28.9 m plan, stepped corners, recessed centers of the long fronts, setbacks at 86, 121 and 152.4 m, glazed block at 159.5 m, end-to-end blade at 167 m, side blocks at 165.5 m, core at 168.8 m, west bay projection and 3 m storey spacing. The survey top is about 5 m above the published 164 m roof height, which seems to leave out the plant levels. ESTIMATED: the east bay mirrors the west one, since the survey has few returns there. Window sizes and bays, lower storey heights, balcony guards, stone entry frames, awnings, louvres, rooftop units, colors and lit rooms are original approximations checked by eye against photos. The eight-storey podium shared with the south tower, its Biscayne Boulevard front, pool deck and the south tower are left out and stay on the live map, so the podium outline passes through the lower 28 m of the model by design and hides the east, south and west sides there. All sign lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, EPT nodes intersecting a 270 m EPSG:3857 square centered on -80.18885, 25.7767 (78 nodes, 2,507,281 points). Noise classes 7 and 18 excluded. Tower returns within 26 m of -80.188657, 25.776984.",
+      "use": "Position, angle, stepped plan, roof levels, floor spacing and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1900,25.7758,-80.1878,25.7776&bboxSR=4326&imageSR=3857&size=1000,910&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead, capture date not returned. Opened and inspected. Slim east-west roof blade, raised core with round fans, pale terraces, neighboring oval podium roof, pool deck and south tower. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Vizcayne",
+      "use": "Identity, former name, 49 floors, 538 ft roof, 2008 completion, shared podium and architect Fullerton-Diaz."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cervera.com/?p=981",
+      "use": "Search listing only: current name Vizcayne North, 244 Biscayne Boulevard, 409 units."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami-Skyscraper1.jpg",
+      "use": "Northeast corner, 2009. Bowed balconies, corner windows, recessed center, stone entry frames, red awnings and terraces above the first setback."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Vizcayne-Everglades_on_the_Bay_north_and_south_towers.JPG",
+      "use": "Both towers and the podium, 2011. Setbacks, white piers, balcony columns and glazed blade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Everglades_on_the_Bay_south_20080514.jpg",
+      "use": "Both towers, 2008. Glass top storeys and the central white rib between paired balconies."
+    }
+  ]
+}
