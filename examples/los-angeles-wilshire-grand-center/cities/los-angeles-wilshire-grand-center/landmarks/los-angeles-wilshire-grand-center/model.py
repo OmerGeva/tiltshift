@@ -14,7 +14,9 @@ PLACE = dict(name="Wilshire Grand Center", at=[-118.259901852, 34.050105059], an
              group="building", view=[-14, -14, 140, 16.6, 60, 80], detail=60,
              replace=[SOUTH + CURVE[1:7] + [(-24, -30), (-24, -14.4), (-2, -16.6), (16, -15.1),
                       (30.6, -11.8), (33.6, -4.5), (33.6, 6), (29, 6), (29, 16.4), (-7, 18.2),
-                      (-50, 18.8), (-87.5, 18.8)]])
+                      (-50, 18.8), (-87.5, 18.8)]],
+             lot=dict(ground=[(-88.7, -91.8), (18.2, -56.6), (39, -49.2), (39, 20), (-88.7, 20)],
+                      surface="plaza"))
 
 BLUE = silvered("7fa9c2")
 NORTH = silvered("7599af")
@@ -397,7 +399,7 @@ def skylight(m):
 
 
 def plaza(m):
-    m.cap([(-88.7, -91.8), (18.2, -56.6), (39, -49.2), (39, 20), (-88.7, 20)], .05, STONE)
+    m.cap(PLACE["lot"]["ground"], .05, STONE)
     # Two raised planters and the palms beside the Figueroa Street steps.
     for x, y, w, d in ((14, -21.5, 17, 3), (35.6, -13, 2.6, 15)):
         m.box(x, y, .05, w, d, .85, SHEET, top="66784d", bottom=False)
