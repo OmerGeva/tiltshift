@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {bot,comment,main,releasable,ticked} from '../scripts/release-comment.mjs'
 
 const head='a'.repeat(40),newer='b'.repeat(40),repo='example/map',run='https://github.test/run'
-const prepare=head=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,prepare_only:true}}]
+const prepare=head=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation:'prepare'}}]
 const tick=body=>body.replace('- [ ]','- [x]')
 const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited',issue:{number:7},comment:{id:1,body,user:{login:user}},
   changes:{body:{from}},sender:{login:'maintainer',type}})

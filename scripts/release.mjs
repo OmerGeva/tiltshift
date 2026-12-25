@@ -211,10 +211,10 @@ async function again(){
 let prepared=false
 async function main(){
   if(pull&&merged()){
-    if(made)throw Error(`Pull request ${pull} is already merged`)
+    if(made||process.env.MODEL_STAGE)throw Error(`Pull request ${pull} is already merged`)
     return again()
   }
-  if(take&&process.env.GITHUB_ACTIONS)await node('scripts/release-queue.mjs','verify')
+  if(take&&process.env.GITHUB_ACTIONS&&!process.env.MODEL_STAGE)await node('scripts/release-queue.mjs','verify')
   const branch=dry?undefined:await prepare()
   prepared=!dry
   // Main may have brought a new library. Find out before the long part.
@@ -271,6 +271,10 @@ async function main(){
   if(lots.length){
     await listLots(lots)
     await publishPreviews(lots)
+  }
+  if(take&&process.env.MODEL_STAGE){
+    const {stageCatalog}=await import('./catalog-publish.mjs')
+    return stageCatalog(process.env.MODEL_STAGE,{shared,names,review,images,models,lots})
   }
   say('Merging')
   await merge(branch,names,review,images)

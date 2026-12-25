@@ -37,7 +37,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
     const run=api('repos/'+repo+'/actions/runs/'+item.workflow_run.id)
     if(run.workflow_id!==workflow.id||run.event!=='workflow_dispatch'||run.head_repository?.full_name!==repo)continue
     const suffix=' pull request '+pull+' at '+head
-    if(!['Prepare'+suffix,'Release'+suffix].includes(run.display_title))continue
+    if(!['Prepare'+suffix,'Stage'+suffix,'Release'+suffix].includes(run.display_title))continue
     if(!compatible(run.head_sha,tip,head)||!await sameSurvey(run.head_sha,tip))continue
     appendFileSync(process.env.GITHUB_OUTPUT,'run='+run.id+'\n')
     break

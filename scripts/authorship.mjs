@@ -97,14 +97,16 @@ export async function inventory(credits){
   return {models,lots:lots.map(l=>l.tiles)}
 }
 
-export async function prepareLedger(previous){
+export async function prepareLedger(previous,options={}){
   const revision=git('rev-parse','HEAD')
   if(previous.id&&!/^[a-f0-9]{40}$/.test(previous.revision))throw Error('Invalid ledger head')
-  const credits=contributions(previous.since??{},revision,pullIndex())
+  const pulls=pullIndex()
+  if(options.pr)pulls.set(revision,{pr:options.pr.number,identity:'github:'+options.pr.user.id,evidence:'pull'})
+  const credits=contributions(previous.since??{},revision,pulls)
   const {models,lots}=await inventory(credits)
   const {id:tiles}=await json('tiles.json')
-  const bearer='Bearer '+randomUUID()+randomUUID()
-  const release={id:randomUUID(),parent:previous.id??'',revision,tiles,models,proof:sha(bearer)}
+  const id=randomUUID(),bearer=options.bearer?options.bearer(id):'Bearer '+randomUUID()+randomUUID()
+  const release={id,parent:previous.id??'',revision,tiles,models,proof:sha(bearer)}
   // Private Worker bundle. Never copy into the static site directory.
   await writeFile('.cache/authorship.json',JSON.stringify(release),{mode:0o600})
   return {release,bearer,lots}
@@ -117,8 +119,8 @@ export async function previousHead(){
   return r.json()
 }
 
-export async function recordLive({release,bearer,lots}){
-  const code=await readFile('.cache/site/instant/chunk.js','utf8')
+export async function recordLive({release,bearer,lots},out='.cache/site'){
+  const code=await readFile(out+'/instant/chunk.js','utf8')
   const text=async path=>download(origin+path).then(r=>r.text()).catch(()=>'')
   for(let attempt=0;attempt<30;attempt++){
     if(await liveRelease([],{id:release.tiles,code,text,lots})&&

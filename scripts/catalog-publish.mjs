@@ -1,0 +1,102 @@
+// Stage immutable files concurrently. Only promotion of a matching main
+// revision and ledger parent runs under the production queue.
+import {execFileSync} from 'node:child_process'
+import {createHmac} from 'node:crypto'
+import {appendFile,cp,mkdir,readFile,writeFile} from 'node:fs/promises'
+import {dirname,join,resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {prepareLedger,previousHead,recordLive} from './authorship.mjs'
+import {checkPull,pushMain} from './release-queue.mjs'
+import {pushReview} from './model-pr.mjs'
+import {liveRelease} from './release-check.mjs'
+import {verifyCards} from './share-previews.mjs'
+
+const run=(command,...args)=>execFileSync(command,args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim()
+const git=(...args)=>run('git',...args)
+const json=async file=>JSON.parse(await readFile(file,'utf8'))
+const repo='tiltshift-maps/tiltshift',site='https://tiltshiftmaps.com'
+const pull=()=>JSON.parse(run('gh','api','repos/'+repo+'/pulls/'+process.env.PULL))
+// Keep the ledger credential out of the transferable staging artifact.
+const bearer=id=>'Bearer '+createHmac('sha256',process.env.CLOUDFLARE_API_TOKEN)
+  .update('tiltshift staged authorship '+id).digest('hex')
+const wrangler=(...args)=>execFileSync('npx',['wrangler@4.176.0','versions',...args,'--config','hosting/wrangler.jsonc'],{stdio:'inherit'})
+
+export async function stageCatalog(folder,{shared,names,review,images,models,lots}){
+  folder=resolve(folder)
+  await mkdir(folder,{recursive:true})
+  const pr=pull(),base=git('rev-parse','origin/main'),head=process.env.HEAD
+  checkPull(pr,head)
+  git('add','--',...shared)
+  const commit=git('commit-tree',git('write-tree'),'-p',base,'-p',head,'-m','Merge pull request #'+pr.number,'-m','Add '+names)
+  git('checkout','--quiet','--detach',commit)
+  git('update-ref','refs/heads/staged-catalog',commit)
+  git('bundle','create',join(folder,'catalog.bundle'),'refs/heads/staged-catalog','^'+base,'^'+head)
+  execFileSync(process.execPath,['scripts/site.mjs'],{stdio:'inherit',env:{...process.env,TILTSHIFT_MODEL_PUBLISH:'1'}})
+  const previous=await previousHead()
+  const ledger=await prepareLedger(previous,{pr,bearer})
+  await writeFile('.cache/site/authorship-deployment.txt',ledger.release.id)
+  const output=resolve('.cache/worker-version.jsonl')
+  await writeFile(output,'')
+  const env={...process.env,WRANGLER_OUTPUT_FILE_PATH:output}
+  execFileSync('npx',['wrangler@4.176.0','versions','upload','--message','Model PR #'+pr.number,
+    '--config','hosting/wrangler.jsonc'],{stdio:'inherit',env})
+  const reports=(await readFile(output,'utf8')).trim().split('\n').map(line=>JSON.parse(line))
+  const version=reports.find(r=>r.type==='version-upload')?.version_id
+  if(!/^[a-f0-9-]{36}$/.test(version||''))throw Error('Wrangler did not report an uploaded version')
+  const index=await json('.cache/share-index.json')
+  const places=[...models,...lots.map(l=>[l.city,l.id])]
+  const files=['/instant/chunk.js',...models.map(m=>'/home/license/records/'+m.join('/')+'.json')]
+  for(const [city,id] of places){
+    const place=index.find(c=>c.id===city)?.places.find(p=>p.id===id)
+    if(!place)throw Error('Missing share entry '+city+'/'+id)
+    for(const theme of ['day','night'])files.push(place.portrait?
+      '/home/license/portraits/'+city+'/'+id+'-'+theme+'.webp':'/share/'+city+'/'+id+'-'+theme+'.jpg')
+  }
+  for(const path of files){
+    const dest=folder+'/site'+path
+    await mkdir(dirname(dest),{recursive:true})
+    await cp('.cache/site'+path,dest)
+  }
+  for(const theme of ['day','night'])await writeFile(join(folder,theme+'.jpg'),images[theme])
+  const {id,tiles,parent}=ledger.release
+  await writeFile(join(folder,'catalog.json'),JSON.stringify({base,head,commit,version,id,tiles,parent,
+    lots:ledger.lots,models,places,index,review,pull:pr.number}))
+}
+
+export async function activateCatalog(folder){
+  const plan=await json(join(folder,'catalog.json')),pr=pull()
+  const {base,commit,head,version,id,tiles,lots,models,parent}=plan
+  if(head!==process.env.HEAD||plan.pull!==pr.number)throw Error('Prepared a different PR revision')
+  git('fetch','--quiet','origin','main','+refs/pull/'+pr.number+'/head:refs/pull/'+pr.number)
+  const tip=git('rev-parse','origin/main'),live=await previousHead()
+  const alreadyMerged=pr.merged&&tip===commit&&pr.head.sha===head
+  if(!alreadyMerged){
+    checkPull(pr,head)
+    if(live.revision!==tip)throw Error('The previous production deployment must finish first')
+    if(tip!==base||live.id!==parent){
+      run('gh','workflow','run','release.yml','--repo',repo,'--ref','main','-f','pull_request='+pr.number,'-f','head='+head)
+      await appendFile(process.env.GITHUB_OUTPUT,'restaged=true\n')
+      console.log('Main advanced. Queued preparation of the catalog against its new parent.')
+      return
+    }
+    git('bundle','unbundle',resolve(folder,'catalog.bundle'))
+    if(git('rev-parse',commit+'^1')!==base||git('rev-parse',commit+'^2')!==head)throw Error('Unexpected staged merge parents')
+    const images={day:await readFile(join(folder,'day.jpg')),night:await readFile(join(folder,'night.jpg'))}
+    pushReview({pull:pr.number,review:plan.review,images})
+    pushMain(commit)
+  }
+  if(live.id!==id){
+    if(live.id!==parent)throw Error('The production ledger moved after staging')
+    wrangler('deploy',version+'@100%','--yes')
+    await recordLive({release:{id,tiles},bearer:bearer(id),lots},folder+'/site')
+  }
+  const local=path=>readFile(folder+'/site'+path,'utf8'),text=async path=>{
+    const r=await fetch(site+path,{cache:'no-store',signal:AbortSignal.timeout(20000)})
+    return r.ok?r.text():''
+  }
+  if(!await liveRelease(models,{id:tiles,code:await local('/instant/chunk.js'),local,text,lots}))
+    throw Error('Live model records do not match the staged catalog')
+  await verifyCards(site,plan.index,plan.places,{out:folder+'/site'})
+}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href)
+  await activateCatalog(process.argv[2])

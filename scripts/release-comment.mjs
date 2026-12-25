@@ -68,7 +68,7 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
         if(!['admin','maintain','write'].includes(permission))continue
         const files=api(root+'/pulls/'+number+'/files?per_page=100')
         if(files.length&&releasable(files.map(f=>f.filename)))
-          api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,prepare_only:true}})
+          api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation:'prepare'}})
       }
     }
     return
