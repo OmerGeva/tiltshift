@@ -20,6 +20,7 @@ PLACE = dict(
     view=[-15, 0, 26, 18.3, 56, 106],
     detail=60,
     replace=[[WEST, SOUTH, EAST, REAR]],
+    lot=dict(ground=[WEST - 1, SOUTH - 1, EAST + 1, REAR + .6], surface="plaza"),
 )
 
 STONE = ashlar("d9d0bd")
