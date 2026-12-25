@@ -16,7 +16,9 @@ CX, CY = -4.9, -9.7
 
 PLACE = dict(name="Smith Tower", at=[-122.331722762, 47.601951735], angle=-58.3,
              group="attraction", view=[-2, -4, 70, 17.65, 58, 28], detail=60,
-             replace=[[list(p) for p in OUTLINE]])
+             replace=[[list(p) for p in OUTLINE]],
+             lot=dict(ground=[[-18.7, -17.5], [9.2, -17.5], [19.4, -1], [19.4, 16.9], [-18.7, 16.9]],
+                      surface="plaza"))
 
 CREAM = "e6e1d5"
 BAND = "ddd7c9"
