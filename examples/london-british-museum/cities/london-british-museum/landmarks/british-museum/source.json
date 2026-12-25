@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "london-british-museum/british-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "British Museum, Great Russell Street, London WC1B 3DG, as standing in 2026. Placement, axis and simplified plan extents come from the generalized OS OpenMap Local outline, which is approximate. Published figures: Ionic columns 13.7 m high and 44 in number, south front about 370 ft (113 m), Great Court roof about 96 by 72 m rising to about 26 m, Reading Room about 42.6 m across and 5 m nearer the north side, conservation centre about 20 m high. Estimated: all other heights including the 18.9 m cornice, 23.7 m pediment, 36.8 m Reading Room lantern top, 24.4 m King Edward VII Galleries and flagpole, plus courtyard position, column spacing, wall positions, windows, rooflights, services, forecourt and colors. The model supplies the quadrangle, Great Court, Reading Room, west galleries, White Wing, two front houses, King Edward VII Galleries and conservation centre. The Bloomsbury Street terrace in the same OS shape and the Montague Street houses are left to the map. Pediment figures are abstract masses and all lettering is omitted. No usable vertical photo was found: the Environment Agency web service offers tile indexes rather than imagery, and a limited Commons search gave only obliques. Two oblique aerials were used to understand the roof layout, so rooflight positions are estimates and there was no overhead comparison. The live-map check reports a service road on the lot. The front gate drive and a yard passage beside and beneath the north link meet the building outline there, so the lot is not pulled back.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "os-openmap-local-tq",
+      "record": "Building 43199843-B7FF-4F99-A942-0391C93B30D1",
+      "use": "Site position, 34.7 degree axis and simplified plan extents, excluding the Bloomsbury Street terrace in the same shape",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:British_Museum_(aerial).jpg",
+      "use": "Oblique aerial by Luke Massey and the Greater London National Park City Initiative, 2015-06-30. Viewed for roof layout, rooflights, copper areas, colonnade column counts, west galleries and conservation centre. Visual reference only, nothing traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/British_Museum",
+      "use": "Address, architects, building phases, Portland stone, Ionic order and column height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:BM;_Aerial.2.jpg",
+      "use": "Second oblique aerial, date not confirmed. Viewed for the convex Great Court glazing, dome proportions and west galleries. Visual reference only, nothing traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://projects.pilkington.com/show/7555/The-Great-Court-at-The-British-Museum-London-UK.aspx",
+      "use": "Great Court roof spans 96 by 72 metres, about 26 metres to the top of the glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.britishmuseum.org/about-us/british-museum-story/architecture/reading-room",
+      "use": "Reading Room diameter 42.6 m and completion in 1857."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rshp.com/projects/culture-and-leisure/british-museum-wcec/",
+      "use": "Conservation and exhibitions centre height of about 20 m and pavilion arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://environment.data.gov.uk/spatialdata/vertical-aerial-photography/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+      "use": "Searched for a vertical photo. The service lists tile indexes only, so no overhead comparison was possible."
+    }
+  ]
+}

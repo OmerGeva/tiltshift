@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "london-hms-belfast-adjacent-hay-s-galleria/hays-galleria",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hay's Galleria, 1 Battle Bridge Lane, Tooley Street, London SE1, the Grade II listed former Hay's Wharf beside HMS Belfast. The request reads as the building adjacent to the ship, so the ship is not modeled. Position, orientation and the generalized outer outline (about 88 m river front, 116 m north to south) come from OS OpenMap Local, a generalized product and not a measured survey. Everything else is an estimate from storey counts and visual proportion: cornice 20.8 m, slate roof 26.4 m, plant enclosures 28.9 m, vault crest about 28.4 m and its river-end hoop 29.7 m (the highest point), dock width 20 to 23 m and its curve, bay spacing, roof enclosures and occupied rooms. The upper vault glass is a solid reflective tone so the roof reads from above. The lower panes are clear. No usable straight-down photo was available. The Environment Agency catalogue lists a 2008 40 cm RGB orthophoto for TQ3280, but only as an ECW archive that the installed tools cannot open. Steep public views from The Shard were used for roof layout by eye. The separate Tooley Street front block and Counter House are left to the live map. The Navigators sculpture, stalls, shop signs and all lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "os-openmap-local-tq",
+      "record": "OS OpenMap Local TQ building 7C2081CB-B5CF-4D27-A650-134D49668A8A",
+      "use": "Identity, position, orientation and generalized outer outline, rounded to about 0.1 m. All heights, the dock width and curve, bays and roof levels are estimates.",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://britishlistedbuildings.co.uk/101385450-hays-galleria-riverside-ward",
+      "use": "List entry 1385450. Name, Grade II status, stock brick with artificial stone, giant storeys and attic, round-headed openings, central pediment, bay rhythm and the filled, roofed dock."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.planning.data.gov.uk/entity/42115058",
+      "use": "Southwark listed building outline. Independent identity and location check only. It agrees with the selected OS shape. No coordinates copied."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hay%27s_Galleria",
+      "use": "Current name, 1980s conversion by Twigg Brown Architects and the 1987 sculpture that is omitted."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q5685733",
+      "use": "Item identity and list entry number. Its position is imported from Wikipedia and was not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hay%27s_Galleria_from_The_Shard_-_geograph.org.uk_-_3342012.jpg",
+      "use": "Steep high view, February 2013. Curved vault, flat glazed margins, slate slopes, paired plant enclosures and the separate Tooley Street block. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Shard_19.jpg",
+      "use": "Steep high view. Roof enclosures, vault end, pediment and neighboring buildings. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hays_Galleria_from_Thames_Clipper_2026-05-17.jpg",
+      "use": "River front, May 2026. Current condition, five main bays and two set-back bays per pavilion, arcade, dark hoist bays and attic."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hay%27s_Galleria_concourse.jpg",
+      "use": "Dock interior. Iron columns, vault ribs, glazed margins and four floors above the arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://environment.data.gov.uk/spatialdata/survey-index-files/wfs?request=GetCapabilities&service=WFS",
+      "use": "Environment Agency aerial photography catalogue. Searched for an overhead photo. No image or measurement used."
+    }
+  ]
+}
