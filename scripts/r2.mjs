@@ -51,7 +51,7 @@ async function send(method,key,body,extra={}){
     const {host,...sent}=headers
     let problem
     try{
-      const response=await fetch(url,{method,body,signal:AbortSignal.timeout(120000),
+      const response=await fetch(url,{method,body,signal:AbortSignal.timeout(Math.max(120000, Math.ceil((body?.length ?? 0) / 262144) * 1000)),
         headers:{...sent,authorization:`AWS4-HMAC-SHA256 Credential=${id}/${scope}, SignedHeaders=${signed}, Signature=${signature}`}})
       const text=await response.text()
       // A copy can answer 200 and still hold an error.
