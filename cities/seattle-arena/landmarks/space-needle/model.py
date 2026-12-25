@@ -8,8 +8,7 @@ from art import circle, clear_glass, edges, glass, lit, metal, washed, window
 
 PLACE = dict(name="Space Needle", at=[-122.34928374, 47.62050386], angle=0,
              group="attraction", view=[0, 0, 90, 17.3, 64, 24], anchor=[0, 0, 186],
-             replace=[circle(0, 0, 20.9, 24)],
-             lot=dict(ground=circle(0, 0, 26.5, 32), surface="plaza"))
+             replace=[circle(0, 0, 20.9, 24)])
 
 CREAM = washed("f3e6c8")
 WHITE = washed("f4ecd9")
