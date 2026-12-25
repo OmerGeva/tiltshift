@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/449-powell-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "449 to 465 Powell Street, a four-story 1913 commercial building on the southwest corner of Powell and Sutter. Measured from DataSF and USGS laser data: site, orientation, mask, wall planes, courses at 6.0, 9.6 and 16.15 m, the 19.77 m eave and 19.5 m roof above map ground at the placement point, the light well and its floor, party wall parapets, the rear penthouse, main rooftop equipment and flagpole tops at 26.45 and 24.2 m. The laser walls and the city parcel agree and sit about 1.1 m south of the footprint, so the laser sets the walls and the footprint sets only the mask. Estimated by eye: window sizes and spacing, set on a regular module from counted bays, storefront divisions, ornament depth, colors, small vents, flag size and direction, and all lighting. The carved relief and shields are plain abstract shapes. The blank south and west walls and the light well windows were not visible and are plain interpretations. Exterior photos predate 2023, so the current shopfront may differ. No sign lettering or logos are drawn. Overhead check: USDA NAIP of 18 May 2022 (0.6 m) and a 2024 City tile, neither traced nor measured. No explicit reuse license was found for the City tile, so it was only looked at.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004697, parcel 0296001. Filtered row 4696, pack san-francisco/3/1_2/35",
+      "use": "Site, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, classes 1-6, 42 m around -122.408861, 37.789006",
+      "use": "Wall planes, belt, cornice, roof and parapet heights, light well, rooftop equipment, flagpoles and street levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Tile n38w123, city terrain grid sampled at -122.408861, 37.789006",
+      "use": "Ground elevation used to convert laser elevations into model heights.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP via USGS, captured 2022-05-18 per the neighboring model records. Pale gray roof, off-center light well, rear plant and penthouse along the south wall, white lower roof to the south and brown roof to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/20/167746/405244",
+      "use": "Overhead photo. City and County of San Francisco, 2024 series, exact date not stated. Light well with a raised rim, two dark skylights on the penthouse, ducts, west parapet, eave clips and two rooftop flags."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.blatteisrealty.com/properties/all-properties/449-powell-street?return=%2Fcompany%2Fteam%2Fdavid-blatteis",
+      "use": "Leasing photo from the Powell and Sutter corner. Window counts, arched centre bays with balconies, brackets, brick and trim colors, marble storefront piers and blank panel positions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Sutter_Street_(San_Francisco)_July_2022.jpg",
+      "use": "July 2022 view of the west end on Sutter Street. Casement and sash windows, brackets, corner moulding and the recessed upstairs entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_st_cable_car_-)_(5879369311).jpg",
+      "use": "Night view of the Powell Street storefront and mostly dark upper windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0296001 is active at 449 to 465 Powell Street. Its edges were compared with the laser walls as a check."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll: built 1913, four stories, commercial retail."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for block 0296 lot 001 through 2019 describe an existing four-story building. No demolition permit was found."
+    }
+  ]
+}
