@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/king-george-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "King George Hotel, 334 Mason Street, San Francisco (block 0315, lot 017). Measured: outline from the city footprint; heights and main extents from USGS lidar, relative to 23.3 m NAVD88 on the Mason Street sidewalk. Main roof 31.65 m, cornice top 33.0 m, highest penthouse roof 37.3 m, canopy crown 3.5 m. Lidar also gives the 3.0 m upper-storey spacing, bow projection, tank peak, vent stack, antenna screens and fire escape position. Overhead comparison: NOAA orthophotos from February 2025 and 2022, used to check features only, not traced or measured. The hotel's own street photo covers the lower half of the front. Estimated: front bay widths, window sizes, top-storey front, cornice profile, ornament, all colours, tank diameter and exact position, small roof equipment, planting and room lights. The side and rear window layout is the least certain part. No permitted view of it was found beyond the alley corner. The canopy valance and awnings are blank and the flag is a simplified cloth.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/549000e4185000n.tif",
+      "use": "Top-down photo. NOAA NGS, captured 5-8 February 2025, 0.25 m. Checked pale tan roof, wide pale cornice on Mason Street and the alley only, stepped south arm, grey penthouse, round brown tank, east equipment, green canopy and dark front with pale ornament rows. The adjoining sheet 552000e4185000n.tif shows the east half. Terms: https://www.fisheries.noaa.gov/inport/item/75476"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2022_9784/549000e4185000n.tif",
+      "use": "Top-down photo. NOAA NGS, 2022, 0.25 m. Checked roof outline, cornice, tank, penthouse and canopy from another angle. The adjoining sheet 552000e4185000n.tif shows the east half."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://assets.talentronic.com/photos/employers/281209/837308_o.jpg",
+      "use": "Hotel's photo on its hospitalityonline.com employer page. Checked three front bays, shallow three-light bows beside flat paired windows, dark green walls with pale outline ornament, red two-storey base, buff belt, awnings, lanterns, canopy, flag and alley fire escape. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://assets.talentronic.com/photos/employers/281209/837309_l.jpg",
+      "use": "Hotel's photo of the entrance on the same page. Checked green barrel canopy, dark valance, red piers, lanterns and planters. Facts only, lettering left out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/21587",
+      "use": "Checked address, nine storeys, 1912 date and architects MacDonald and Applegarth. Its Street View images were not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0315017",
+      "use": "Active parcel record. Checked the address 334 Mason Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0315017",
+      "use": "Assessor roll. Checked hotel use, 1912 construction, nine storeys and 151 rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0315&lot=017",
+      "use": "Building permits. Checked current hotel use, nine storeys and rooftop antennas and screens in 2022-2023. No demolition seen in the records reviewed."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006973, mblr SF0315017. Filtered row 6972, pack san-francisco/3/1_2/8",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, returns within 38 m of -122.4094335, 37.7867665",
+      "use": "Heights and main extents of the roof, cornice, penthouse, stair house, tank, vent stack, screens, entrance canopy and fire escape, plus storey spacing and bay projection.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
