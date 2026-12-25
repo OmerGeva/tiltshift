@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-insignia-south/insignia-south",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Insignia South Tower, 588 Bell Street, the 2015 south tower of the two-tower Insignia condominium block between 5th and 6th Avenues. Measured from the 2021 USGS lidar: position, 48.8 degree bearing, 44 by 25 m wall outline, six balcony stacks, slim west bay, podium steps at 17.9 and 27.15 m, 2.94 m storey spacing, main roof at 121.9 m, roof lounge at 126.75 m, plant enclosure at 132.75 m with a screen to 134.1 m and lift overrun to 135.5 m. Heights are above 36.6 m, the survey grade at the middle of the Bell Street front. Real grade falls about 2.7 m from 5th to 6th Avenue, while the lot is flat. Estimated by eye: glazing divisions, opaque bays, podium windows, entrances, canopies, material colors, planted roof patches, plant units and lit rooms. Only the south tower and its own podium wing are included, up to a straight joint at the shared courtyard. The north tower, courtyard, street planting and all signs are left out. The site also lies inside the seattle-arena pack frame, which has only generated massing here. Compared with a straight-down view, the USGS overhead agrees on the offset plant slab, lounge roof on the 6th Avenue side, stepped corners and planted roof toward 5th Avenue. The live map holds the shared upper podium as one block-wide shape. This wing covers about a third of it, so the map leaves out the whole shape and a stretch of 6th Avenue frontage between the towers stays bare until the north side has its own model. The retained outline reported by the lot check is hidden in 3D and is never drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, the 29 nodes at depths 0-10 meeting a 95 m half-width square about 122.3433 W, 47.6170 N, withheld returns excluded. Tower returns between 72 and 174 m elevation, podium returns between 41 and 72 m.",
+      "use": "Position, bearing, wall and balcony outline, podium steps, storey spacing, roof heights and local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3448,47.6160,-122.3420,47.6179&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS NAIP Plus overhead, capture date not stated by the service. Visual comparison only. Two parallel slabs on one block, long plant roofs, a round unit near the west end of each, a pale lower roof on the 6th Avenue side and planted podium roofs toward 5th Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://thinkbosa.com/wp-content/uploads/2017/05/HERO-Insignia-1-1600x894.jpg",
+      "use": "Bosa Development photo from 6th Avenue and Bell Street. Glass corner, white balcony slabs with glass guards, grey piers below a terrace, two set back white storeys, timber clad homes and corner canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://thinkbosa.com/wp-content/uploads/2017/05/Insignia-1-gallery-2-984x847.jpg",
+      "use": "Bosa Development photo of both towers. Pale slab bands, opaque panel bays and the raised plant slab continuing a slim end bay."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Insignia_Towers",
+      "use": "Name, address, 41 storeys, 441 ft roof, 400 ft top floor, south tower completed in July 2015 and shared podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://urbnlivn.com/seattle-condos/belltown/insignia-towers",
+      "use": "588 Bell Street and 583 Battery Street towers, top floor lounge, roof decks and landscaped podium terrace."
+    }
+  ]
+}
