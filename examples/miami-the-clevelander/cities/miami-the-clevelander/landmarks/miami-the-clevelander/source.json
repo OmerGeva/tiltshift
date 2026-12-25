@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "miami-the-clevelander/miami-the-clevelander",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Clevelander, 1020 Ocean Drive, Miami Beach. Five-story Art Deco hotel of 1938 by Albert Anis, with its curved rear wing and pool court. Measured from November 2018 lidar: position, 78.75 degree turn, 12.5 by 38.6 m hotel block, 17.55 m roof, 18.45 m parapet, 19.9 m stepped crest, four sunshade levels, 24.85 m stair tower, 30.4 m mast tip, lower penthouses, the 11.4 m wing with its curved front and 14.8 to 17.2 m rooftop plant, canopy levels and outlines, main pool lobe and palm positions. Estimated by eye: window sizes, spacing and sash bars, porch depth, fluting, spandrel ornament, side, rear and wing window layouts, rooftop machinery, railings, umbrellas, hedges, canopy supports and the second pool lobe. The north and alley faces had no clear photo, so their windows are illustrative. Pool water is drawn at deck level because the site is modeled flat. The wing is part of the hotel property and joined to the block, so both are one object. Lettering on both signs, the printed terrace shade and branded umbrellas are left out. A blank rail marks the front sign. Lit windows and court lighting are illustrative. The live-map check says the lot reaches the service road. The lidar shows the rear alley starts at the back wall and is only 4 to 5 m wide, so its centerline is within the 2.5 m test distance. The lot stops 5 cm beyond the wall and covers no alley paving. The low roof along 10th Street has its own mask because the model draws it. A 2023 proposal for a tower on the wing site is not modeled. County aerial imagery labeled 2026 still shows the hotel and wing.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, 56 nodes around 25.7812, -80.1311, 1.02 million returns flown November 2018. Noise classes 7 and 18 excluded. Heights relative to local median class 2 ground, 1.62 m.",
+      "use": "Position, angle, wall extents, roof, parapet, penthouse and mast heights, sunshade levels, annex curve, court canopies, pool and palm positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.13135,25.78030,-80.13060,25.78100&bboxSR=4326&imageSR=3857&size=1000,1036&format=jpg&f=image",
+      "use": "Miami-Dade County aerial, labeled 2026 by the service, exact flight date not given. Overhead comparison only, nothing traced or measured. White parapet, stair tower and pale shelter toward the street, dark plant strip on the north half, curved wing with a sun deck, plant enclosure at 10th Street, two-lobed pool, coral canopies and an oval shade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/florida/miami/clevelander/clelveander.html",
+      "use": "Mary Ann Sullivan. Date, architect, five stories, three-part front, separate front sunshades and continuous side courses, stepped crest with fluting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Clevelander_Hotel.jpg",
+      "use": "South and east sides, November 2021. All-white walls, side window rhythm, rooftop railing, stair tower, mast, curved three-floor wing and coral canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:10)_Clevelander_(1939).jpg",
+      "use": "Front in March 2017. Three-part windows, diamond spandrels, porch piers and door."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Ocean_Drive_(2023).jpg",
+      "use": "December 2023. Current white paint, sunshades and rooftop features."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Clevelander_Hotel_entrance.jpg",
+      "use": "Entrance surround, wood doors and stone roundels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Clevelander_Hotel_Bar.jpg",
+      "use": "January 2020. Canopy, V-shaped supports, ground-floor windows and round bar."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.miamiandbeaches.com/l/hotels/clevelander-south-beach/3720",
+      "use": "Current name, address and operation as a hotel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://therealdeal.com/miami/2023/09/07/clevelander-hotel-owner-plans-tower-with-affordable-housing/",
+      "use": "2023 tower proposal. Checked for the present state of the site."
+    }
+  ]
+}
