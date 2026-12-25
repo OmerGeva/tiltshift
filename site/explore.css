@@ -169,11 +169,14 @@ aside,#share,#zoom,#locate{--fade:opacity .18s ease-out,visibility 0s}
 @media(max-height:610px){
   header:has(.open)~#share{opacity:0;visibility:hidden;--fade:opacity .18s ease-out,visibility 0s .18s}
 }
-/* Safari's side column has room for the map's own, at the very edge. The open
-   search doesn't reach that far. */
-.strip :is(#zoom,#locate){right:calc(var(--edge) - var(--strip))}
-@media(min-height:441px){
-  .strip #share{left:auto;right:calc(var(--edge) - var(--strip));top:auto;bottom:calc(50% + 1.5 * var(--h) + 11px)}
+/* Upright, Safari's side column leaves a gap between its own buttons, from 282px
+   to 542px down. The map's fit there, in line with them and clear of the open search.
+   Turned, there is no such gap, so they stay on the page. */
+@media(orientation:portrait) and (min-height:530px){
+  .strip :is(#share,#zoom,#locate){left:auto;right:calc(26px - var(--strip));bottom:auto;transform:none}
+  .strip #share{top:296px}
+  .strip #zoom{top:346px}
+  .strip #locate{top:484px}
   .strip header:has(.open)~:is(#share,#zoom,#locate){opacity:1;visibility:visible;--fade:opacity .18s ease-out,visibility 0s}
 }
 @media(prefers-reduced-motion:no-preference){

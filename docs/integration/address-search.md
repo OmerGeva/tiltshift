@@ -16,7 +16,7 @@ On phones the city shrinks to an icon while the search has text.
 
 ## iPhone Duo
 
-When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it. Share, compass, zoom and location sit at the edge of the screen, over that column. The other buttons and the labels stay on the page. If Safari doesn't draw the map there, it shows the map's background color. This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
+When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it. Upright, share, compass, zoom and location sit in that column, in the gap between Safari's own buttons. The gap was measured on a Duo with the back, bookmarks and tab buttons showing. Turned, they stay on the page. The other buttons and the labels stay on the page. If Safari doesn't draw the map there, it shows the map's background color. This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
 
 ## Turn it off
 
