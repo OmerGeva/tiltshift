@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "city": "lexington-high-school",
+  "checked": "2026-12-25",
+  "scope": "One public high school campus at 251 Waltham Street. Aerial digests cover the display tiles that were measured. The lidar digest identifies the index of the federal point cloud, not every remote point. Surroundings are supplied at runtime.",
+  "datasets": {
+    "position": {
+      "name": "Wikidata contributors, Lexington High School (Q6537817)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6537817.json?revision=2510147451",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center from P625 only.",
+      "sha256": {
+        "Q6537817.json": "b9848cd9bc9c5c8408eaf63eb107105983808e02e2911c1a83c6cfd766695038"
+      }
+    },
+    "usgs-lidar": {
+      "name": "USGS 3DEP point clouds / MA_CentralEastern_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Roof and ground levels, the dome's curve and the corners of roofs at different levels.",
+      "sha256": {
+        "ept/MA_CentralEastern_1_2021/ept.json": "68adfe80e074a89784592e424a49a12eb5a681cc5a8bcb26c46d3e8a08503828"
+      }
+    },
+    "massgis-structures": {
+      "name": "MassGIS Building Structures (2-D)",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data",
+      "use": "Outer roof outlines of the campus buildings.",
+      "sha256": {
+        "lexington-high-school-structures.geojson": "c1d77dc91777a1f6886324ad53b650db4a90641240a8a6fcbc1f5a753566f8ff"
+      }
+    },
+    "mass-aerial-2025": {
+      "name": "MassGIS 2025 Aerial Imagery",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data",
+      "use": "Plan of the two car parks, the forecourt, the sports fields and the lane beside them, at 15 cm resolution, read from the MassGIS tile service. Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "sha256": {
+        "tile/18/96873/79198": "38a09480daaacf61baa08500f189db4170428ece4ee3e7329a92274e1afa225d",
+        "tile/18/96873/79199": "61d601d520a1755c3b9f46caead6415e6af50dd10feb7b055954a01e80bbdd9c",
+        "tile/18/96873/79200": "0169eb788421357492494e69be86b52785d720a7a72123353a32ebdd8afc01ff",
+        "tile/18/96873/79201": "656f0d79fa2bdd4d8ae7d4cb7c0543f0e601f1a5efc92da4310557e01073e5fa",
+        "tile/18/96874/79198": "1624cdd5a650768503fdb57a35c21dc8546c5b25657de028693d9f8b50108cd8",
+        "tile/18/96874/79199": "20923b56a1c51aa8fa3b591dba0ee8eca85d598f9862f8c05ba4f6212a294cd4",
+        "tile/18/96874/79200": "8df231ae6b3173f91015e6ce5104b108b12eef1417f28bb9d63ed0ebc5d35e46",
+        "tile/18/96874/79201": "caffe5d9b4a6f877c2877c88918fbfb3e394c229219792f4176f4e595d2975e6",
+        "tile/18/96874/79202": "32a0c157bfba2654d4e71c76b4d493e62ad53abbcbfda244d3f0554541a9d195",
+        "tile/18/96874/79203": "cbb90b8079c120c1f92bf81b809eb8443eb69e2372da223a0bd104336e50a307",
+        "tile/18/96875/79198": "e4eb3059ea8e2fa35a4755feb15ca554619808dc29111d1636f9a6057ebbe317",
+        "tile/18/96875/79199": "b05fe455b67c6c6e1674b20b9d473d50a75f345479779c7f007606eb0d97ed11",
+        "tile/18/96875/79200": "c45253c4d14cf99f80f70cdd14f9e34b71841520f97f51fdb4e5b2e10d02205c",
+        "tile/18/96875/79201": "b44a3a6714abebfc2366a789f3d9f2222d39ea8489e8ea49604ef219ea16b65c",
+        "tile/18/96875/79202": "bc11f578ca05fa7a32c3587e9061dc3d3af084108d08cb76db092d8ca241c437",
+        "tile/18/96875/79203": "2ffc13989ab1fa1c8878d0e81291ab3d361a0665146324dbac448978feb6e9e9",
+        "tile/18/96876/79198": "9213aa48f39eceda4a1f6acd4367f4beff6eeaf92e4812a70090ca79c9dcf076",
+        "tile/18/96876/79199": "dd09509151c8b6a00f2801aad4755534582c6d0a070c5ac94603df8562eda697",
+        "tile/18/96876/79200": "a45b2933a20236b0282dc24582cdc69c2b69af5710cbafa96c4000ba704d90f9",
+        "tile/18/96876/79201": "07a5b7c07d0ba1ce2f4583db16cb9dcac676fe3c040d464dab27e6ec098a2853",
+        "tile/18/96876/79202": "2a9de30a56d29ee880883d14a067ee0c156e40db4c629396170b499815271bd1",
+        "tile/18/96876/79203": "a6d8c4f8c84a18f969fba0905681d2a08f6fb8a51fa46daea5e2685395c9cda5",
+        "tile/18/96877/79202": "c1419519d6b2c24d5d6e9f52e413012ca562eb7f7229a4fd0e5137b2ea008dce",
+        "tile/18/96877/79203": "89a25002173e434b2a3fef44f35f2da9624c0fe8060e45803474e75361e00fa0",
+        "tile/19/193748/158399": "4a518fbf765fe178a2b6c7cbf2f3a3044cb6c90d66ac855f276fb0fbef22de2c",
+        "tile/19/193748/158400": "daf7936aab4c18db20c3d4c591890ade92080349f4d5a56808fbd2a518770774",
+        "tile/19/193748/158401": "32c768b3ca5592ecb21d5a1cc17036dae6dccdb7e5e91eaf34641174d8ccaafa",
+        "tile/19/193749/158399": "86f48bbab54606defad0feca4376df9a66271432c474a35f00260fad10bed2c1",
+        "tile/19/193749/158400": "aa1ca61634c1bb30fa42905947b86bc82f6141ab263bf3965d3d6029da15bde1",
+        "tile/19/193749/158401": "7a8818beccf3fb58c0c2ce394c0a2e3c9693a8af51093c881f1df30aeadb7996",
+        "tile/19/193750/158399": "57b65a7332d618b74edc26ff2e5372f6155fb80f5f0afe3dfb0ddaf03a61380a",
+        "tile/19/193750/158400": "1d5d4b80cbe15635ff4a398c29eb3a26a0956a9bdb407afe5778224a99933f28",
+        "tile/19/193750/158401": "eade5e9ee14f5e31548c4aebc11c89dfd92ea1b08c731b28c0ffa3c414b4ee57",
+        "tile/19/193751/158399": "e1cad20f85efc1409dc33b4fafef1fd66e88a164965c3ecaf78972ac3e5e983e",
+        "tile/19/193751/158400": "2a96ba25d431db36cd5de778713831a21d467976d1ecdbc5a3ffc7aeb6976e9e",
+        "tile/19/193751/158401": "bace037fff94b2e3893aa297d05dec228c819932c4c274ae8ccbdb5b7d9b4c10",
+        "tile/19/193753/158400": "666de5f6a4367947529a21e46eb9acdf006391bbf5378e50f1981cef7c03cd3f",
+        "tile/19/193753/158401": "b57c18345e6da6004be7dc99b2ebaa3aaafcd63e2b83358d05b0b6d05c806d7c",
+        "tile/19/193753/158402": "02e8ad363176d57c8307e973213468167cc481e40cd496cb9909141b3eefdb37",
+        "tile/19/193753/158403": "de54a7cb7934f074238467caaf5dd6b2d05f2b124816bb38d65a36ff23b61dc3",
+        "tile/19/193754/158400": "ea63a2aca942d384845978e88a1722f0d67464608f72e666dbe82bd36074c842",
+        "tile/19/193754/158401": "cdd2f2da1f22e1dc4d92d1473b9ab8a023cad9a7cd1d848c26007942fe8b3e32",
+        "tile/19/193754/158402": "0b783fc223ea1aeb0229a243e3070851b5bf0ea366dec975ab4f8911f08ab39c",
+        "tile/19/193754/158403": "190cd550dbec01a77df642187711dda665811bfa34fd5e83b14d77fdfe2b3544",
+        "tile/19/193755/158400": "519e64831d51f5df274cca6751cd3db3d3d1803c72473d8174134e6f71543af9",
+        "tile/19/193755/158401": "5d05ced636b85b011dd28d494f9f3031a8adc208eeb5e1ec801132d6de23d5e7",
+        "tile/19/193755/158402": "7f5212cc1eb2735e245123cc5ebef11a1511d98bb4a0612685ff7bbdad5ecb6c",
+        "tile/19/193755/158403": "ea6af036fe9fcb342cb1f7eb9c5e4bb9eee8d91b36e660a9fd30a6a4b97354af"
+      }
+    }
+  }
+}
