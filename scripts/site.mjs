@@ -10,6 +10,8 @@ import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
+import {shell} from '../hosting/building.js'
+import {directory,listedLot,sitemap} from '../hosting/search.js'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
@@ -99,17 +101,30 @@ export async function analytics(out,config){
 // still without making a second request on every visit.
 export async function shareIndex(out,files){
   const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
+  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push({...home,listed:listedLot(home.id)})
+  // Each model states its own license. Its folder is also the public source.
+  const sources=new Map()
+  for await(const file of glob(['cities/*/landmarks/*/source.json','examples/*/cities/*/landmarks/*/source.json'])){
+    const [city,,id]=file.split(/[\\/]/).slice(-4)
+    const {license,description}=JSON.parse(await readFile(file,'utf8'))
+    sources.set(city+'/'+id,{license,source:file.replaceAll('\\','/').replace('/source.json','')})
+    // The page for a building shows the notes that come with its model.
+    const record=out+'/home/license/records/'+city+'/'+id+'.json',text=await readFile(record,'utf8').catch(()=>'')
+    if(text)await writeFile(record,JSON.stringify({...JSON.parse(text),description})+'\n')
+  }
   const assets=new Set()
-  for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
-  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({
-    id,name,origin,scale,bounds,coverage,places:places.map(({id:key,name,center})=>{
+  for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp','home/license/records/*/*.json'],{cwd:out}))assets.add(file)
+  // Pages for buildings state the MIT license, so nothing else gets one.
+  const recorded=base=>sources.get(base)?.license==='MIT'&&assets.has('home/license/records/'+base+'.json')
+  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
+    id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
       const revision=files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
       const still=pair('share/','.jpg')
       const stale=still&&revision&&stillModels[base]!==revision
-      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{}}
+      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{},
+        ...sources.get(base),...recorded(base)?{record:true}:{}}
     })
   }))
 }
@@ -119,7 +134,7 @@ export async function stage(out){
   await writeFile('.cache/authorship.json','{}')
   await rm(out,{recursive:true,force:true})
   await cp('dist',out,{recursive:true,filter:f=>!/^dist[\\/]types([\\/]|$)/.test(f)})
-  for(const file of ['NOTICE.md','hosting/_headers','hosting/_redirects'])await cp(file,out+'/'+file.split('/').pop())
+  for(const file of ['NOTICE.md','hosting/_headers','hosting/_redirects','hosting/robots.txt'])await cp(file,out+'/'+file.split('/').pop())
   let changed=0
   for await(const file of glob('**/*.{html,js,mjs,css,json}',{cwd:out})){
     const text=await readFile(out+'/'+file,'utf8'),next=address(text,list,base,pin.id)
@@ -130,6 +145,11 @@ export async function stage(out){
   await cp('hosting/shares',out+'/share',{recursive:true})
   const index=await shareIndex(out,files)
   await writeFile('.cache/share-index.json',JSON.stringify(index))
+  await writeFile(out+'/sitemap.xml',sitemap(index))
+  const gallery=out+'/home/license/index.html',grid='<div id="buildings" class="grid"></div>'
+  const listing=await readFile(gallery,'utf8')
+  if(!listing.includes(grid))throw Error('Missing building gallery')
+  await writeFile(gallery,listing.replace(grid,()=>grid+'\n  '+directory(index)))
   // Cached HTML can still request the old JPEG. Only those image requests
   // need a redirect. No image jobs run during deployment.
   const redirects=[]
@@ -151,6 +171,7 @@ export async function stage(out){
       `<script>__SCENE__=${JSON.stringify(scene).replaceAll('<','\\u003c')}</script>\n<title>`))
   }
   const counted=await analytics(out,JSON.parse(await readFile('hosting/analytics.json','utf8')))
+  await writeFile('.cache/building-shell.json',JSON.stringify(shell(await readFile(gallery,'utf8'))))
   // Last, since the copies must hold the final contents.
   const small=await pack(out)
   console.log(`Site ready in ${out} · tiles ${pin.id} in ${changed} files · ${small} compressed · ${counted?'visit counts on '+counted+' pages':'no visit counts, hosting/analytics.json has no token'}`)

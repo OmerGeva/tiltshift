@@ -27,6 +27,8 @@ export function frame(q){
 const image=(body,mode)=>new Response(body,{headers:{
   'content-type':'image/jpeg','cache-control':'public, max-age=86400',
   'x-content-type-options':'nosniff','x-map-source':mode,
+  // People upload these. They are for link previews, not image search.
+  'x-robots-tag':'noindex',
   'content-security-policy':"default-src 'none'; sandbox"
 }})
 

@@ -108,7 +108,9 @@ await session(async(browser,origin)=>{
     await page.goto(origin+'/home/license/#boston/fenway-park');
     await page.waitForSelector('#sheet[open]');
     await page.reload();await page.waitForSelector('#sheet[open]');
-    const broken=await page.evaluate(async()=>(await Promise.all([...document.querySelectorAll('a')].map(a=>a.href.split('#')[0]).filter(u=>u.startsWith(location.origin)).map(async u=>(await fetch(u,{method:'HEAD'})).ok?'':u))).filter(Boolean));
+    // Only the Worker serves /buildings/. Here, check the record behind each page.
+    const broken=await page.evaluate(async()=>(await Promise.all([...document.querySelectorAll('a')].map(a=>a.href.split('#')[0]).filter(u=>u.startsWith(location.origin))
+      .map(u=>u.replace(/\/buildings\/([\w-]+\/[\w-]+)$/,'/home/license/records/$1.json')).map(async u=>(await fetch(u,{method:'HEAD'})).ok?'':u))).filter(Boolean));
     assert.deepEqual(broken,[]);assert.deepEqual(errors,[]);
     await page.close();
   };
