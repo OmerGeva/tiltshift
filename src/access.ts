@@ -75,14 +75,20 @@ export function driveway(r:Region,{path,width,color}:Access,streets:LngLat[][]):
 export function share(outline:Point[],footprints:Point[][]):number {
   const xs=outline.map(p=>p[0]),ys=outline.map(p=>p[1]);
   const w=Math.min(...xs),s=Math.min(...ys),dx=(Math.max(...xs)-w)/samples,dy=(Math.max(...ys)-s)/samples;
-  // Most buildings are nowhere near the lot.
-  if(!footprints.some(f=>f.some(p=>p[0]>w-200&&p[0]<w+dx*samples+200&&p[1]>s-200&&p[1]<s+dy*samples+200)))return 0;
+  const e=w+dx*samples,n=s+dy*samples;
+  // Most buildings are nowhere near the lot. Only a footprint whose bounds
+  // meet the outline's can cover any of it.
+  const near=footprints.filter(f=>{
+    const u=f.map(p=>p[0]),v=f.map(p=>p[1]);
+    return Math.min(...u)<=e&&Math.max(...u)>=w&&Math.min(...v)<=n&&Math.max(...v)>=s;
+  });
+  if(!near.length)return 0;
   let all=0,under=0;
   for(let j=0;j<samples;j++)for(let i=0;i<samples;i++){
     const x=w+(i+.5)*dx,y=s+(j+.5)*dy;
     if(!inside(outline,x,y))continue;
     all++;
-    if(footprints.some(f=>inside(f,x,y)))under++;
+    if(near.some(f=>inside(f,x,y)))under++;
   }
   return all?under/all:0;
 }
