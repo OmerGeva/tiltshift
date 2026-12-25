@@ -2,19 +2,20 @@
 from math import cos, pi, radians, sin
 
 from shapely import LineString, Polygon, get_parts, union_all
-from art import (ashlar, brass, brick, circle, glass, metal, pavement,
+from art import (ashlar, brass, brick, circle, glass, pavement,
                  rectangle, shingle, standing_seam, warm, washed, window)
 
-# One anchor for each active MassGIS record listed in source.json. Small masks
+# Widener, Memorial Church, Sever and Massachusetts Hall have standalone models.
+# One anchor for each remaining MassGIS record in source.json. Small masks
 # target the survey cursor, even when the footprint includes a courtyard.
 ANCHORS = [
     (-127.4, 112.2), (-68.2, 109.9), (-148.4, 90), (32.8, 121.5),
     (-107.2, 87.9), (-134.5, 67.9), (13.6, 98.4), (70.8, 95.5),
     (-149.8, 46.8), (-108.3, 46.3), (-19.3, 64.3), (-131.5, 20.6),
-    (41.4, 60.8), (132.8, 59.6), (-130.5, -24.9), (-32.3, -4),
-    (97, 11.8), (-148.4, -62.7), (-112.2, -63.8), (-25.1, -62.7),
+    (132.8, 59.6), (-32.3, -4),
+    (-148.4, -62.7), (-112.2, -63.8), (-25.1, -62.7),
     (131.6, -37.6), (-75.2, -103.9), (-128.5, -121), (133.6, -77.9),
-    (34.7, -104.4), (-26.5, -130.5), (88, -123.9),
+    (-26.5, -130.5), (88, -123.9),
 ]
 
 WALKS = [
@@ -129,7 +130,7 @@ def panes(m, ring, z, height, floors, seed, spacing=3.15, trim="dbcab0",
                 if not color and not m.detail:
                     continue
                 width = min(1.55, stride*.46)
-                if m.detail and (count >= 6 or seed in (13, 17, 18)):
+                if m.detail and (count >= 6 or seed in (13, 17)):
                     wall.panel(s, sill-.15, width+.25, h+.30, trim, .056)
                 wall.panel(s, sill, width, h, color or GLAZING, .12)
 
@@ -175,156 +176,6 @@ def hall(m, seed, x, y, w, d, z, h, rise, floors, a, body=RUSSET, tile=SLATE,
             m.box(xx, yy, z+h+rise+1.22, 1.4, 1.91, .21, "795647", a, bottom=False)
 
 
-def stair(m, x, y, side, z, h, span, run, steps):
-    n = steps if m.detail else min(steps, 4)
-    for i in range(n):
-        u, v = x-side*span/2, x+side*span/2
-        a, b = y+side*i*run/n, y+side*(i+1)*run/n
-        high = z+h*(1-i/n)
-        low = high-h/n if i+1 < n else z-1.3
-        m.quad((u,a,high), (v,a,high), (v,b,high), (u,b,high), "ede2cd")
-        m.quad((u,b,high), (v,b,high), (v,b,low), (u,b,low), "cbbfae")
-    for sign in (-1, 1):
-        u = x+sign*(span/2+.45)
-        front = y+side*run
-        for dx in (-.45, .45):
-            m.quad((u+dx, y, z-1), (u+dx, front, z-1),
-                   (u+dx, front, z+.4), (u+dx, y, z+h+.4), LIME)
-        m.quad((u-.45, y, z+h+.4), (u+.45, y, z+h+.4),
-               (u+.45, front, z+.4), (u-.45, front, z+.4), IVORY)
-
-
-def columns(m, x, y, z, height, n, width, radius):
-    for u in spread(n, width):
-        sides = 10 if m.detail else 5
-        m.column(x+u, y, z, radius, height, "efe6d2", sides, radius*.84, cap=False)
-        if m.detail:
-            for h in (z, z+height-.61):
-                m.box(x+u, y, h, radius*2.52, radius*2.52, .61, IVORY, bottom=False)
-            m.column(x+u, y, z+height-1.03, radius*.82, .43, LIME, sides, radius*1.31)
-
-
-def widener(m):
-    # The north flight rises to the colonnade. The upper roof is a folded
-    # outer rim around a lighter deck and two recessed courts.
-    x, y, z = 35.7, -104, 1.0
-    w, d = 60.7, 76
-    base = rectangle(x, y, w, d)
-    m.prism(base, z-3, z+5.05, GRANITE, cap=False)
-    m.box(x, y, z+5, w+.9, d+.9, .58, LIME, bottom=False)
-    m.prism(base, z+5.55, z+20.65, brick("9e5544"), cap=False)
-    for j, wall in enumerate(m.walls(base)):
-        count = (15, 19, 15, 19)[j]
-        for i in range(count):
-            s = (i+.5)*wall.length/count
-            if m.detail:
-                wall.panel(s, z+1.6, 1.72, 2.22, GLAZING, .09)
-            if j == 2 and 3 <= i < 12:
-                if m.detail:
-                    wall.panel(s, z+5.6, 2.44, 11.8, "493f38", .12)
-                continue
-            for floor in range(3):
-                pane = occupied(43, j, floor, i)
-                if pane or m.detail:
-                    level = z+6.1+floor*4.56
-                    if m.detail:
-                        wall.panel(s, level-.15, 2.37, 3.88, LIME, .07)
-                    wall.panel(s, level, 1.99, 3.48, pane or GLAZING, .15)
-    m.box(x, y, z+19.9, w+.46, d+.46, .55, GRANITE, bottom=False)
-    m.box(x, y, z+20.44, w+1.62, d+1.62, 1.05, LIME, bottom=False)
-    m.box(x, y, z+21.49, w+.76, d+.76, 1.22, "b6a68d", top="c1b9a3", bottom=False)
-    outer = rectangle(x, y, w+1, d+1)
-    inner = rectangle(x, y, w-9.6, d-10.6)
-    m.sides(outer, z+22.7, inner, z+24.8, COPPER)
-    m.sides(inner, z+22.69, inner, z+24.8, "908979")
-    wells = [rectangle(x+u, y-5, 9.6, 30) for u in (-14.3, 14.3)]
-    m.cap(inner, z+24.75, "dcd8c8", holes=wells)
-    for hole in wells:
-        m.sides(hole[::-1], z+22.77, hole[::-1], z+24.75, GRANITE)
-        m.cap(hole, z+22.75, "6c7779")
-    # Reading room and long skylights above the stacks.
-    m.box(x, y-4, z+24.76, 16.6, 34.6, .82, GRANITE, top="b3b3ac", bottom=False)
-    for v in (-13, -1, 11):
-        roof(m, x, y-4+v, z+25.58, 12.5, 8, 1.48, glass("78939a"))
-        if m.detail:
-            for u in spread(5, 7.5):
-                for sign in (-1, 1):
-                    m.beam((x+u, y-4+v, z+27.11), (x+u, y-4+v+4*sign, z+25.62),
-                           .092, "c6d1cc", 4)
-    if m.detail:
-        for u in (-20, -12, 12, 20):
-            for v in (23.2, 28.3):
-                m.box(x+u, y+v, z+24.78, 3.9, 2.24, .75, metal("999d9a"),
-                      top="818887", bottom=False)
-    m.box(x, -63.6, z-2.4, 36.4, 5.2, 7.98, LIME, top="eee3cd", bottom=False)
-    stair(m, x, -61, 1, z-.3, 5.88, 33, 10.8, 27)
-    columns(m, x, -62.12, z+5.58, 12.97, 12, 33, .84)
-    m.box(x, -63.32, z+18.44, 36.65, 6.25, 2.18, LIME)
-    m.box(x, -63.2, z+20.62, 37.72, 6.86, .66, IVORY, top="81978e")
-    if m.detail:
-        for u in spread(24, 35):
-            m.box(x+u, -60.03, z+20, .48, .49, .6, IVORY)
-    for u in spread(5, 29):
-        m.light(x+u, -59.55, z+7, 8.4, "ffdea0")
-
-
-def memorial_church(m):
-    # East-west nave, projecting four-column porch and a nested square belfry.
-    x, y = 42.2, 49.2
-    m.box(42, 62.5, -1.8, 62, 21.2, 15.6, RUSSET, top=False, bottom=False)
-    m.box(42, 62.5, 13.61, 63.1, 22.1, .68, IVORY, top=False)
-    roof(m, 42, 62.5, 14.29, 63.1, 22.1, 6.4, LEAD, hip=.18, gable=LIME)
-    for j, wall in enumerate(m.walls(rectangle(42, 62.5, 62, 21.2))):
-        count = 12 if j in (0, 2) else 3
-        for k in range(count):
-            s = wall.length*(k+.5)/count
-            if j == 0 and abs(s-31) < 5:
-                if k == 5:
-                    wall.arch(31, 2.1, 3.65, 6.54, IVORY, .14, 6)
-                    wall.arch(31, 2.1, 2.91, 6.11, "3e4b4f", .22, 6)
-                continue
-            color = window("968876") if (k+j*3)%5 == 2 else GLAZING
-            if m.detail:
-                wall.arch(s, 3.65, 2.77, 6.43, IVORY, .075, 7)
-                wall.arch(s, 3.94, 2.23, 5.94, color, .16, 6)
-                wall.panel(s, 4, .118, 5.67, IVORY, .24)
-            else:
-                wall.panel(s, 4, 2.27, 5.8, color, .11)
-    m.box(x, 47.5, -1.4, 17.8, 9.12, 3.53, LIME, bottom=False)
-    stair(m, x, 42.94, -1, 0, 2.13, 17.2, 4.24, 11)
-    columns(m, x, 44.2, 2.13, 10.61, 4, 14.6, .91)
-    m.box(x, 49, 12.72, 18.5, 12.1, 1.72, LIME)
-    m.box(x, 49, 14.44, 19.53, 12.7, .55, IVORY)
-    m.tri((x-9.76,42.61,14.99), (x+9.76,42.61,14.99), (x,42.61,19.25), IVORY)
-    for sign in (-1, 1):
-        a = x+sign*9.76
-        m.quad((a,42.65,14.99), (a,56,14.99), (x,56,19.26), (x,42.65,19.26), LEAD)
-    m.box(x, y, 16.2, 10.85, 10.85, 8.55, RUSSET, top=False, bottom=False)
-    for i, (bottom, top, width) in enumerate([(24.75, 34.6, 10.5), (34.6, 42.45, 8.47),
-                                               (42.45, 48.1, 6.38)]):
-        ring = rectangle(x, y, width, width)
-        m.prism(ring, bottom, top, washed("f5efda"))
-        m.box(x, y, bottom-.28, width+1.12, width+1.12, .72, IVORY)
-        for wall in m.walls(ring):
-            wall.arch(width/2, bottom+1.11, width*.35, top-bottom-2,
-                      "44473e" if i else "59584e", .1, 6)
-            if m.detail:
-                for u in (.105, .895):
-                    wall.box(u*width, bottom+.6, .49, .6, top-bottom-.6, IVORY, .18)
-                if i < 2:
-                    for j in range(4):
-                        wall.panel(width/2, bottom+1.55+.72*j, width*.35, .16, "aca89c", .2)
-        m.box(x, y, top-.53, width+.92, width+.92, .65, IVORY)
-    m.column(x, y, 48.21, 3.23, 2, LIME, 8, 2.87, cap=False, phase=pi/8)
-    m.column(x, y, 50.21, 2.87, 24.7, washed("d6dad8"), 8, .27, phase=pi/8)
-    m.column(x, y, 74.91, .26, 5.65, brass("e3ae47"), 6, .145)
-    m.ellipsoid(x, y, 76, .71, .71, .68, brass("ecc65a"), 8 if m.detail else 5, 4 if m.detail else 2)
-    m.tri((x,y,80.41), (x-2.26,y,79.91), (x,y,79.59), brass("e7b845"))
-    for u in (-6.8, 6.8):
-        m.light(x+u, 42.5, 4.5, 8, "ffdfae")
-    m.light(x, y-6, 24.7, 8.6, "e8cca3")
-
-
 def halls(m):
     # id, centre, plan, foundation relative to the Yard datum, eaves, rise,
     # storeys and departure from the Yard grid. Split the north courts into
@@ -345,9 +196,7 @@ def halls(m):
         (12, -19.3, 65.1, 16.8, 67.3, .1, 15.2, 6.2, 4, -1.3),
         (13, -131.7, 20.6, 34.1, 16.8, .4, 11.6, 4.8, 3, -1.5),
         (15, 132.7, 59.5, 46.3, 25.6, 0, 14.6, 3.8, 3, -1.2),
-        (16, -130.5, -24.9, 28.9, 13.4, -.1, 11.2, 3.6, 3, -.4),
         (17, -32.4, -4.1, 16.7, 44.7, -.2, 12.8, 4.7, 3, -1.5),
-        (18, 97, 12, 23.6, 54.9, .7, 15.2, 9.3, 3, -2.2),
         (19, -148.3, -62.7, 10.8, 54.3, -.7, 10.3, 4.8, 3, .7),
         (20, -113.2, -63.4, 16.8, 51.6, -.5, 16.1, 5.8, 4, -1.6),
         (21, -25.4, -62.6, 17.3, 43.8, -.1, 16.2, 7.7, 4, -1.1),
@@ -359,13 +208,12 @@ def halls(m):
         (31, 89.1, -123.9, 18.4, 37.7, 2.1, 13, 3.5, 3, -2.9),
     ):
         i = args[0]
-        body = {15: LIME, 17: ashlar("dacdb9"), 18: RED, 20: OXBLOOD,
+        body = {15: LIME, 17: ashlar("dacdb9"), 20: OXBLOOD,
                 21: OXBLOOD, 29: LIME, 31: GRANITE}.get(i, (RED, RUSSET, OXBLOOD)[i%3])
-        tile = {1: COPPER, 15: COPPER, 16: COPPER, 18: shingle("af5b41"),
-                22: LEAD, 24: LEAD, 31: LEAD}.get(i, SLATE)
-        hall(m, *args, body, tile, dormers=i in (2, 4, 5, 11, 12, 16, 19, 24),
+        tile = {1: COPPER, 15: COPPER, 22: LEAD, 24: LEAD, 31: LEAD}.get(i, SLATE)
+        hall(m, *args, body, tile, dormers=i in (2, 4, 5, 11, 12, 19, 24),
              stepped=i in (20, 21), hip=0 if i in (2, 3, 10, 12, 19) else .82,
-             spacing=4.4 if i in (15, 18, 22) else 3.08)
+             spacing=4.4 if i in (15, 22) else 3.08)
 
     # Harvard Hall cupola.
     m.column(-131.7, 20.6, 15, 2.68, 2.05, IVORY, 8)
@@ -376,19 +224,6 @@ def halls(m):
     m.column(-131.7, 20.6, 20.3, 2.51, .45, IVORY, 8)
     m.dome(-131.7, 20.6, 20.75, 2.2, 1.88, LEAD, 10 if m.detail else 6, 4 if m.detail else 2)
     m.column(-131.7, 20.6, 22.5, .16, 1.96, brass("e8bf78"), 5)
-    # Sever's round projections and recessed west door.
-    for x, y in [(85.7, 25.3), (84.6, -1.8), (109.1, 24.1), (108, -2.8)]:
-        m.column(x, y, -.6, 3.27, 16.55, RED, 10 if m.detail else 6, cap=False)
-        if m.detail:
-            for f in range(3):
-                for k, face in enumerate(m.walls(circle(x, y, 3.27, 10))):
-                    if (x < 90) == (abs(k-4.5) <= 2):
-                        face.panel(face.length/2, 2.1+f*4.65, .98, 2.49, GLAZING, .11)
-        m.column(x, y, 15.95, 3.56, 5.1, shingle("ae5a43"), 10 if m.detail else 6, .25)
-    m.box(85.6, 12.5, .08, 2.8, 8.8, 7.21, OXBLOOD)
-    wall = m.wall((84.14, 16.9), (84.14, 8.1))
-    wall.arch(4.4, .65, 5.5, 5.6, "b76e53")
-    wall.arch(4.4, .65, 4.17, 4.86, "422e27", .19)
     # University Hall's projecting granite centre.
     m.box(-32.4, -4.1, -1, 19.25, 12.2, 13.8, LIME, top=False, bottom=False)
     roof(m, -32.4, -4.1, 12.8, 19.55, 12.55, 3.5, SLATE, hip=0, gable=LIME)
@@ -448,5 +283,3 @@ def greens(m):
 def build(m):
     greens(m)
     halls(m)
-    widener(m)
-    memorial_church(m)
