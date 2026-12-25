@@ -116,9 +116,11 @@ async function page(models){
   // A skipped render must not silently re-use the previous model's portrait.
   const out='.cache/release-portraits'
   await rm(out,{recursive:true,force:true})
+  const archive=made&&process.env.BULK_REVIEW_ARCHIVE
+  const restored=archive&&read(python,'scripts/bulk-portraits.py','restore',archive,out,...models.map(m=>m.join('/')))==='restored'
   await Promise.all([
     run(bare,python,'tests/website/audit.py','--live','--changed'),
-    run({...bare,OUT:out},process.execPath,'tests/website/portraits.mjs',...models.map(m=>m[1]))
+    restored?Promise.resolve():run({...bare,OUT:out},process.execPath,'tests/website/portraits.mjs',...models.map(m=>m[1]))
   ])
   for(const [city,id] of models)for(const theme of ['day','night']){
     const file=city+'/'+id+'-'+theme+'.webp'
