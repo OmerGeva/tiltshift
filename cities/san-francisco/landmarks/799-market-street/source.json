@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/799-market-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "799 Market Street, the eight-story 1968 office and retail building at Fourth and Market. Measured from 2023 USGS laser returns, relative to a local ground of 12.45 m: wall planes, corner bow (2.55 m radius, starting 10.1 m up), window bay positions, sills and heads on a 5.03 m floor spacing, awning extents, sign blade positions, cornice top 42.8 m, roof 41.4 m, penthouse 45.5 m, wells, cooling tower and main ducts. The DataSF outline gives the site, turn and mask. All were rounded to simple shapes. Counted from photos and laser returns: seven Fourth Street bays, four Market Street bays and four window columns on the south wall. Estimated: glass recess, window frames, corner block spacing, pier joints, cornice blocks, shopfront and lobby details, fan sizes, colors and lit rooms. The east party wall is blank because 785 Market Street covers it. Awnings and sign blades are blank. No signs or lettering. Near 7,015 triangles, far about 2,110. Overhead comparison used the NOAA 2025 orthophoto listed below.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001669, area_id 1669, mblr SF3706047. Filtered row 1668, pack san-francisco/3/1_2/156",
+      "use": "Site, orientation, outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through depth 12 within 75 m (EPSG:3857) of -122.4052763, 37.7856538, noise classes removed",
+      "use": "Wall planes, corner bow, window bay positions, floor spacing, awnings, cornice, roof, penthouse, wells, ducts and local ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 5-8 February 2025, 0.25 m. Checked the white roof, rounded corner cornice, penthouse against the taller neighbor, dark plant well with a twin-fan cooling tower at the east corner, ducts and small hatches. Looked at only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher, capture dates and use terms of the NOAA overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialsearch.com/commercial-property/us/ca/san-francisco/799-market-street/",
+      "use": "Address, 1968 completion and three street photos. Checked the pale stone, green glass, rounded glazed corner over a square base, paired windows, arched top and second floors, banded cornice, blue awnings and vertical sign blades."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3706&lot=047",
+      "use": "City building permits for block 3706 lot 047. Eight existing stories, a reroofing permit filed in September 2024 and marked complete, and interior work issued in December 2026, so the building is standing and in use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/3mea-di5p.json?parcel_number=3706047",
+      "use": "City address record. 799 Market Street is parcel 3706047, and 785 Market Street next door is a separate parcel."
+    }
+  ]
+}
