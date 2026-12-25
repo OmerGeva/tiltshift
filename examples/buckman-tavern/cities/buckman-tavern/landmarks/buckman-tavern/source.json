@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "buckman-tavern/buckman-tavern",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Buckman Tavern, 1 Bedford Street, the colonial tavern where Lexington's militia gathered before the battle of April 19, 1775. It is now a museum beside the Battle Green. Measured: the main house, its eaves at 5.3 m, the kink in the roof at 8 m, the ridge at 8.8 m, the lean-to, rear wing and angled ell come from 2021 lidar and the state roofprint. Dormers and walks are placed from the 2025 aerial, and chimney tops from the lidar to about 0.2 m. Heights are above the lawn at the front door. Estimated from photos: windows, doors, siding, trim, pediment, lantern and flag. The back is drawn from an undated Historic American Buildings Survey photo, so its windows and doors may have changed. The house stands on a low knoll and the ground falls about 1.3 m to the north; both are drawn flat, so the rear wing shows no basement. The white-framed bulkhead beside the rear wing, signs and lettering are left out; a plain white panel marks the wall tablet. Planting, bench, night lighting and lit windows are illustrative. Tree positions and heights follow the lidar, thinned and drawn a little lower; the large linden by the front walk, about 22 m tall, is drawn at 13.5 m to keep the front in view.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "position",
+      "record": "Q4983405 revision 2541543868, P625 statement 3F7F0D8F-9C64-4D9B-B630-4DC42EAA2A6B",
+      "use": "WGS84 point beside the house, used as the origin.",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4983405.json?revision=2541543868",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, 23 nodes to octree depth 14 around 42.4493, -71.2297. Noise classes 7 and 18 excluded.",
+      "use": "Eaves, roof slopes, dormer and chimney heights, wings, trees and ground levels. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "massgis-structures",
+      "record": "STRUCT_ID 222233_911009 (2011 roofprint).",
+      "use": "Plan of the wings and the angle of the ell. Source: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-aerial-2025",
+      "record": "Spring 2025 orthoimagery, display tiles at zoom 20 around 42.4493, -71.2297.",
+      "use": "Dormer positions, walks, garden and sidewalk edge. Source: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Buckman_Tavern",
+      "use": "Name, age and the militia's gathering there on April 19, 1775."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Buckman_Tavern_1.jpg",
+      "use": "South and west fronts from the street: siding, windows, dormers, chimneys, tablet and ell."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Buckman_Tavern,_Lexington_MA.jpg",
+      "use": "South front: five bays, door surround, lantern, flag, ell openings, and the bench round the linden."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Buckman_Tavern_2.jpg",
+      "use": "West and north fronts and the rear wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:EXTERIOR_FROM_THE_EAST_-_Buckman_Tavern,_Bedford_Street,_Lexington,_Middlesex_County,_MA_HABS_MASS,9-LEX,1-6.tif",
+      "use": "Back of the house: lean-to, stair head, rear wing and its chimney."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:20250726-_DSC0663.jpg",
+      "use": "Door, pediment, glazing bars and flag in 2025."
+    }
+  ]
+}
