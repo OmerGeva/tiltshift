@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "singapore-bras-basah-complex/bras-basah-complex",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Bras Basah Complex, 231 Bain Street, with Blocks 232 and 233, Singapore. An HDB mixed-use building opened in 1980. Machine-inferred Google Open Buildings footprints give the street bearing, North Bridge Road frontage line, 42 m office wing and court face of Block 233 (JGF7), plus the approximate 61 m slab length (QJJ5). They are not surveyed measurements. QJJ5 is displaced by satellite viewing angle and gives no position. Estimates: the Bain Street edge, Victoria Street edge and 111 by 69 m podium envelope follow street-photo bay counts and the staggered twin slabs. Block 232 repeats Block 233 with a half turn. Heights are estimates from storey counts: 14.8 m for the four-level podium deck, 18.6 m for the five-level office wing, 2.65 m per flat storey, 72 m to the main parapet and about 75.9 m to the aerial tips. The atrium canopy, planting, rooftop plant and court galleries are approximate. HDB's official building outline was viewed to confirm identity and check plausibility before these estimates were settled. Its coordinates are not in the recipe. The model's podium is narrower on Cashin Street than that outline by about 5 m, and it omits the rounded Bain and Victoria corner and the small western projection. No overhead photo was usable. The OneMap orthophoto returned HTTP 403 in its own public viewer, OpenAerialMap listed no scene here and Wikimedia Commons had only street or oblique views. Roof layout is therefore unverified from above. All sign lettering, logos and poster artwork are omitted, leaving blank panels and framing. The flat plaza lot has no modeled public street or sidewalk.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH57VW3+JGF7 (confidence 0.952) and 6PH57VW3+QJJ5 (confidence 0.8648)",
+      "use": "JGF7: North Bridge Road frontage, bearing, 42 m office wing and court face of Block 233. QJJ5: approximate 61 m length and depth of the Block 233 roof, displaced by satellite viewing angle, so not used for position.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "complex-position",
+      "record": "Q107803645 revision 2485204672, P625 statement cbfd7008-8651-4327-bf58-4527a3cd987d",
+      "use": "Independent check of the site. The unreferenced point falls inside the modeled podium, about 12 m from its centre.",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q107803645.json?revision=2485204672",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.roots.gov.sg/places/places-landing/Places/surveyed-sites/bras-basah-complex",
+      "use": "National Heritage Board. Name, address, HDB as builder, two blocks of 21-storey flats over a 4- and 5-storey podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Bras_Basah_Complex",
+      "use": "Opening in 1980, 240 flats in two blocks and the atrium roof added in 1989."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://stateofbuildings.sg/places/bras-basah-complex",
+      "use": "Podium, central atrium with translucent roof and the 2004 to 2005 renewal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bras_Basah_Complex_(230819).jpg",
+      "use": "2023 street view at Bain Street. Current white, grey and red colours, storey count, projecting laundry bays, stair landings, open decks and corner screen. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bras_Basah_Complex_(230816).jpg",
+      "use": "2023 oblique view from Victoria Street. Block 232 end wall, red hoods, broad blank sign wall and planted balconies. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bras_Basah_Complex_3.JPG",
+      "use": "Office wing window bands, arcade and the gallery side of Block 233. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bras_Basah_Complex,_Dec_05.JPG",
+      "use": "North Bridge Road frontage. Order of the office wing, recessed entrance, Block 233 end wall and Bain Street wing. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.gov.sg/datasets/d_16b157c52ed637edd6ba1232e026258d/view",
+      "use": "HDB Existing Building, records 231, 232 and 233 Bain Street. Identity and plausibility comparison only. No coordinates copied."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.onemap.gov.sg/",
+      "use": "Singapore Land Authority. Address and block arrangement checked. The orthophoto layer returned HTTP 403, so no overhead comparison was made."
+    }
+  ]
+}
