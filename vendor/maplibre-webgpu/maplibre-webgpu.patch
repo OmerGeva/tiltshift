@@ -3905,3 +3905,731 @@ index b8d510dff..a89a31a1a 100644
 -- 
 2.51.0
 
+From 3159640c1332a7af30c45d1b92cddd49c5b0a14f Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Thu, 24 Dec 2026 19:05:13 -0500
+Subject: [PATCH] Drape tile stacks over DEM meshes and sample terrain depth on
+ WebGPU
+
+---
+ src/render/painter.ts                |   3 +-
+ src/render/terrain.ts                |  14 ++++
+ src/webgl/context.ts                 |  12 ++-
+ src/webgl/draw/draw_custom.ts        |   2 +-
+ src/webgl/draw/draw_terrain.ts       |   4 +-
+ src/webgl/render_to_texture.ts       |   3 +-
+ src/webgpu/buffers.ts                |   1 +
+ src/webgpu/shader_module.ts          |   2 +
+ src/webgpu/shaders/basic.ts          |  12 +--
+ src/webgpu/shaders/fill_extrusion.ts |   7 +-
+ src/webgpu/shaders/programs.ts       |   3 +-
+ src/webgpu/shaders/symbol.ts         |   6 +-
+ src/webgpu/shaders/terrain.ts        |  71 ++++++++++++++++++
+ src/webgpu/webgpu_context.ts         | 107 +++++++++++++++++++--------
+ src/webgpu/webgpu_map.test.ts        |  17 +++++
+ src/webgpu/webgpu_program.ts         |  16 +++-
+ 16 files changed, 228 insertions(+), 52 deletions(-)
+ create mode 100644 src/webgpu/shaders/terrain.ts
+
+diff --git a/src/render/painter.ts b/src/render/painter.ts
+index ef970fdf0..86b25ba74 100644
+--- a/src/render/painter.ts
++++ b/src/render/painter.ts
+@@ -248,7 +248,7 @@ export class Painter {
+
+     render(style: Style, projectedCamera: ProjectedCamera, worldCoordinateHelper: WorldCoordinateHelper, data: FrameRenderData): void {
+         if (this.context.gl.isContextLost()) return;
+-        this.context.beginFrame();
++        this.context.beginFrame(!!this.renderToTexture);
+
+         const frameRenderContext = new FrameRenderContext({
+             projectedCamera,
+@@ -520,6 +520,7 @@ export class Painter {
+
+     /** Binds the shared framebuffer with the tile's texture as its color attachment. */
+     bindRTT(obj: RTTObject): void {
++        if (this.context.beginTerrainPass(obj.texture, false)) return;
+         this._rttSharedFbo = this.context.bindOffscreenTarget(this._rttSharedFbo, {
+             width: obj.size, height: obj.size, colorTexture: obj.texture
+         });
+diff --git a/src/render/terrain.ts b/src/render/terrain.ts
+index 46ca0819c..4a4a9e12b 100644
+--- a/src/render/terrain.ts
++++ b/src/render/terrain.ts
+@@ -53,6 +53,8 @@ export type TerrainData = {
+     'u_terrain_exaggeration': number;
+     texture: WebGLTexture;
+     depthTexture: WebGLTexture;
++    demResource?: Texture;
++    depthResource?: Texture;
+     tile: Tile;
+ };
+
+@@ -392,12 +394,24 @@ export class Terrain {
+             'u_terrain_matrix': terrainMatrix,
+             'u_terrain_unpack': sourceTile?.dem?.getUnpackVector() || this._emptyDemUnpack,
+             'u_terrain_exaggeration': this.exaggeration,
++            demResource: sourceTile?.demTexture || this._emptyDemTexture,
++            depthResource: this._fboDepthTexture,
+             texture: (sourceTile?.demTexture || this._emptyDemTexture).texture,
+             depthTexture: (this._fboDepthTexture || this._emptyDepthTexture).texture,
+             tile: sourceTile
+         };
+     }
+
++    /** The depth color target in CSS pixels for explicit render passes. */
++    getDepthTarget(): Texture {
++        const width = Math.max(1, Math.floor(this.painter.width / devicePixelRatio));
++        const height = Math.max(1, Math.floor(this.painter.height / devicePixelRatio));
++        if (this._fboDepthTexture?.size[0] === width && this._fboDepthTexture.size[1] === height) return this._fboDepthTexture;
++        this._fboDepthTexture?.destroy();
++        this._fboDepthTexture = this.painter.context.createTexture({width, height, data: null}, 'rgba', {premultiply: false});
++        return this._fboDepthTexture;
++    }
++
+     /**
+      * get a framebuffer as big as the map-div, which will be used to render depth into a texture
+      * @returns the frame buffer
+diff --git a/src/webgl/context.ts b/src/webgl/context.ts
+index 51684c959..d79f68bd6 100644
+--- a/src/webgl/context.ts
++++ b/src/webgl/context.ts
+@@ -235,7 +235,7 @@ export class Context {
+     }
+
+     /** Called before anything of a frame is drawn. */
+-    beginFrame(): void {}
++    beginFrame(_terrain = false): void {}
+
+     /** Called after everything of a frame is drawn. */
+     endFrame(): void {}
+@@ -250,6 +250,16 @@ export class Context {
+         return true;
+     }
+
++    readonly explicitTerrainPasses: boolean = false;
++
++    /** Starts an explicit terrain render pass on backends without GL framebuffer bindings. */
++    beginTerrainPass(_target: Texture, _depth: boolean): boolean {
++        return false;
++    }
++
++    /** Completes a terrain pass before a drape is sampled or its mip levels are generated. */
++    endTerrainPass(): void {}
++
+     supportsTerrain(): boolean {
+         return true;
+     }
+diff --git a/src/webgl/draw/draw_custom.ts b/src/webgl/draw/draw_custom.ts
+index ffcfb8216..82206aceb 100644
+--- a/src/webgl/draw/draw_custom.ts
++++ b/src/webgl/draw/draw_custom.ts
+@@ -53,7 +53,7 @@ export function drawCustom(painter: Painter, tileManager: TileManager, layer: Cu
+                 applyTerrainMatrix: params.applyTerrainMatrix,
+             });
+         },
+-        renderTerrainHeightMap: terrain && frameRenderContext.currentPass === 'offscreen' ? (target: TerrainHeightMapTarget) => drawTerrainHeightMap(frameRenderContext, terrain, target) : undefined
++        renderTerrainHeightMap: terrain && !context.explicitTerrainPasses && frameRenderContext.currentPass === 'offscreen' ? (target: TerrainHeightMapTarget) => drawTerrainHeightMap(frameRenderContext, terrain, target) : undefined
+     };
+
+     const renderingMode = implementation.renderingMode ? implementation.renderingMode : '2d';
+diff --git a/src/webgl/draw/draw_terrain.ts b/src/webgl/draw/draw_terrain.ts
+index a2f499e33..f60734971 100644
+--- a/src/webgl/draw/draw_terrain.ts
++++ b/src/webgl/draw/draw_terrain.ts
+@@ -26,7 +26,8 @@ function drawDepth(painter: Painter, terrain: Terrain, frameRenderContext: Frame
+     const depthMode = new DepthMode(gl.LEQUAL, DepthMode.ReadWrite, [0, 1]);
+     const tiles = terrain.tileManager.getRenderableTiles();
+     const program = frameRenderContext.useProgram('terrainDepth');
+-    context.bindFramebuffer.set(terrain.getFramebuffer().framebuffer);
++    if (context.explicitTerrainPasses) context.beginTerrainPass(terrain.getDepthTarget(), true);
++    else context.bindFramebuffer.set(terrain.getFramebuffer().framebuffer);
+     context.viewport.set([0, 0, painter.width  / devicePixelRatio, painter.height / devicePixelRatio]);
+     context.clear({color: Color.white, depth: 1});
+     for (const tile of tiles) {
+@@ -36,6 +37,7 @@ function drawDepth(painter: Painter, terrain: Terrain, frameRenderContext: Frame
+         const uniformValues = terrainDepthUniformValues(terrain.getSkirtLength(projectedCamera.zoom));
+         program.draw(context, gl.TRIANGLES, depthMode, StencilMode.disabled, colorMode, CullFaceMode.backCCW, uniformValues, terrainData, projectionData, 'terrain', mesh.vertexBuffer, mesh.indexBuffer, mesh.segments);
+     }
++    context.endTerrainPass();
+     context.bindFramebuffer.set(null);
+     context.viewport.set([0, 0, painter.width, painter.height]);
+ }
+diff --git a/src/webgl/render_to_texture.ts b/src/webgl/render_to_texture.ts
+index 3d6d0fb9c..128ccae27 100644
+--- a/src/webgl/render_to_texture.ts
++++ b/src/webgl/render_to_texture.ts
+@@ -287,7 +287,8 @@ export class RenderToTexture {
+                 }
+                 renderStack ||= createRenderStack(style, layers);
+                 obj.fingerprint = RTTFingerprint.fromStack(renderStack, tile.tileID.key, this._coordsAscending, this._lastPrepareZoom);
+-                obj.texture.generateMipmap();
++                painter.context.endTerrainPass();
++                if (!painter.context.explicitTerrainPasses) obj.texture.generateMipmap();
+             }
+             frameRenderContext.isRenderingToTexture = false;
+             setFrameUniformWorldSize(painter.context.frameUniformBuffer, painter.context.gl.drawingBufferWidth, painter.context.gl.drawingBufferHeight);
+diff --git a/src/webgpu/buffers.ts b/src/webgpu/buffers.ts
+index 3eb8af821..5c2cf0d6e 100644
+--- a/src/webgpu/buffers.ts
++++ b/src/webgpu/buffers.ts
+@@ -78,6 +78,7 @@ export class WebGPUVertexBuffer {
+         this.context = context;
+         this.length = array.length;
+         this.hasByteVertices = attributes.length === 1 && attributes[0].type === 'Uint8' && attributes[0].components === 1;
++        if (attributes.length === 1 && attributes[0].name === 'a_pos3d') attributes = [{...attributes[0], components: 4}];
+         this.attributes = this.hasByteVertices ? [{...attributes[0], type: 'Uint32'}] : attributes;
+         this.itemSize = array.bytesPerElement;
+         this.stride = this.hasByteVertices ? 4 : Math.ceil(array.bytesPerElement / 4) * 4;
+diff --git a/src/webgpu/shader_module.ts b/src/webgpu/shader_module.ts
+index 731db1d02..84b85c5e5 100644
+--- a/src/webgpu/shader_module.ts
++++ b/src/webgpu/shader_module.ts
+@@ -1,3 +1,4 @@
++import {elevationPrelude} from './shaders/terrain.ts';
+ import {globePrelude, mercatorPrelude, prelude} from './shaders/prelude.ts';
+
+ import type {PaintType, ProgramSource, VariableType} from './shaders/program_source.ts';
+@@ -116,6 +117,7 @@ ${uniforms.wgsl}
+ @group(1) @binding(2) var texture1: texture_2d<f32>;
+ @group(1) @binding(3) var sampler1: sampler;
+
++${uniforms.has('u_terrain_dim') ? elevationPrelude : ''}
+ var<private> frag_coord: vec2f;
+ ${variables.join('\n')}
+
+diff --git a/src/webgpu/shaders/basic.ts b/src/webgpu/shaders/basic.ts
+index 3f46e36ce..03f99080e 100644
+--- a/src/webgpu/shaders/basic.ts
++++ b/src/webgpu/shaders/basic.ts
+@@ -139,7 +139,7 @@ export const circle: ProgramSource = {
+         color: 'vec4f', radius: 'f32', blur: 'f32', opacity: 'f32', stroke_color: 'vec4f', stroke_width: 'f32', stroke_opacity: 'f32'
+     },
+     fragmentPaint: ['color', 'radius', 'opacity', 'stroke_color', 'stroke_width', 'stroke_opacity'],
+-    varyings: {v_data: 'vec3f'},
++    varyings: {v_data: 'vec3f', v_visibility: 'f32'},
+     vertex: globe => /* wgsl */`
+ fn vertex() -> vec4f {
+     let raw = a_pos + 32768;
+@@ -150,15 +150,17 @@ fn vertex() -> vec4f {
+     // A minimum blur of about one pixel antialiases the circle.
+     v_data = vec3f(extrude, -max(1.0 / frame.device_pixel_ratio / extent, blur));
+
+-    let projected_center = project_tile_with_elevation(center, 0.0);
++    let elevation = ground(center);
++    let projected_center = project_tile_with_elevation(center, elevation);
++    v_visibility = terrain_visibility(projected_center);
+     if (uniforms.pitch_with_map != 0u) {
+         let perspective = select(projected_center.w / frame.camera_to_center_distance, 1.0, uniforms.scale_with_map != 0u);
+         let corner = center + extrude * uniforms.extrude_scale * extent * perspective;
+         ${globe ? `
+         let sphere = project_to_sphere_offset(center, vec2f(0.0));
+         let angles = extrude * uniforms.globe_extrude_scale * extent * perspective;
+-        return interpolate_projection(corner, globe_rotate_vector_offset(center, sphere, angles), 0.0);` : `
+-        return project_tile_with_elevation(corner, 0.0);`}
++        return interpolate_projection(corner, globe_rotate_vector_offset(center, sphere, angles), elevation);` : `
++        return project_tile_with_elevation(corner, elevation);`}
+     }
+
+     var position = projected_center;
+@@ -177,7 +179,7 @@ fn fragment() -> vec4f {
+     if (stroke_width >= 0.01) {
+         color_t = ramp(antialiased_blur, 0.0, extrude_length - radius / (radius + stroke_width));
+     }
+-    let result = opacity_t * mix(color * opacity, stroke_color * stroke_opacity, color_t);
++    let result = v_visibility * opacity_t * mix(color * opacity, stroke_color * stroke_opacity, color_t);
+     if (all(result < vec4f(0.5 / 255.0))) {
+         discard;
+     }
+diff --git a/src/webgpu/shaders/fill_extrusion.ts b/src/webgpu/shaders/fill_extrusion.ts
+index bd4ac0137..67966fbf6 100644
+--- a/src/webgpu/shaders/fill_extrusion.ts
++++ b/src/webgpu/shaders/fill_extrusion.ts
+@@ -1,8 +1,8 @@
+ import type {ProgramSource} from './program_source.ts';
+
+-/** Ambient occlusion on walls and terrain are left out. The lighting is explained in `fill_extrusion.vertex.glsl`. */
++/** Ground-level walls extend ten meters below the centroid on terrain. The lighting is explained in `fill_extrusion.vertex.glsl`. */
+ export const fillExtrusion: ProgramSource = {
+-    attributes: {a_pos: 'vec2f', a_normal_ed: 'vec4i'},
++    attributes: {a_pos: 'vec2f', a_normal_ed: 'vec4i', a_centroid: 'vec2f'},
+     uniforms: {
+         u_lightcolor: 'vec3f', u_lightpos: 'vec3f', u_lightpos_globe: 'vec3f', u_lightintensity: 'f32', u_lightambient: 'vec3f',
+         u_lightmincolor: 'vec3f', u_vertical_gradient: 'f32', u_fill_translate: 'vec2f'
+@@ -19,7 +19,8 @@ fn vertex() -> vec4f {
+     let bottom = max(0.0, base);
+     let top = max(0.0, height);
+     let is_top = (a_normal_ed.x & 1) != 0;
+-    let elevation = select(bottom, top, is_top);
++    let basement = select(0.0, 10.0, uniforms.terrain_dim > 0.0 && base <= 0.0);
++    let elevation = ground(a_centroid) + select(bottom - basement, top, is_top);
+     let position_in_tile = a_pos + uniforms.fill_translate;
+
+     let intensity = uniforms.lightintensity;
+diff --git a/src/webgpu/shaders/programs.ts b/src/webgpu/shaders/programs.ts
+index c8004c449..56b7a9802 100644
+--- a/src/webgpu/shaders/programs.ts
++++ b/src/webgpu/shaders/programs.ts
+@@ -1,3 +1,4 @@
++import {terrain, terrainDepth} from './terrain.ts';
+ import {background, circle, clippingMask, depth, fill, fillOutline, raster} from './basic.ts';
+ import {fillExtrusion} from './fill_extrusion.ts';
+ import {line, lineGradient, lineSDF} from './line.ts';
+@@ -9,5 +10,5 @@ import type {ProgramSource} from './program_source.ts';
+ /** The programs with a WGSL port, by the names `ProgramCache` knows them by. Draws with any other program are skipped. */
+ export const programSources: Record<string, ProgramSource> = {
+     atmosphere, background, circle, clippingMask, depth, fill, fillExtrusion, fillOutline, fog, line, lineGradient, lineSDF, raster,
+-    sky, symbolIcon, symbolSDF, symbolTextAndIcon
++    terrain, terrainDepth, sky, symbolIcon, symbolSDF, symbolTextAndIcon
+ };
+diff --git a/src/webgpu/shaders/symbol.ts b/src/webgpu/shaders/symbol.ts
+index 0533145fb..6240dff9b 100644
+--- a/src/webgpu/shaders/symbol.ts
++++ b/src/webgpu/shaders/symbol.ts
+@@ -5,7 +5,7 @@ const attributes = {
+ } as const;
+
+ const uniforms: Record<string, UniformType> = {
+-    u_is_size_zoom_constant: 'u32', u_is_size_feature_constant: 'u32', u_size_t: 'f32', u_size: 'f32', u_rotate_symbol: 'u32',
++    u_height_anchor_ground: 'u32', u_is_size_zoom_constant: 'u32', u_is_size_feature_constant: 'u32', u_size_t: 'f32', u_size: 'f32', u_rotate_symbol: 'u32',
+     u_label_plane_matrix: 'mat4x4f', u_coord_matrix: 'mat4x4f', u_is_text: 'u32', u_pitch_with_map: 'u32',
+     u_is_along_line: 'u32', u_is_variable_anchor: 'u32', u_texsize: 'vec2f', u_translation: 'vec2f', u_pitched_scale: 'f32', u_is_offset: 'u32'
+ };
+@@ -26,7 +26,7 @@ fn vertex() -> vec4f {
+     let corner = a_pos_offset.zw;
+     let tex = vec2f(a_data.xy);
+     let size_min = f32(a_data.z >> 1u);
+-    let elevation = a_height_offset;
++    let elevation = a_height_offset + select(0.0, ground(anchor), uniforms.height_anchor_ground != 0u);
+
+     var size = uniforms.size;
+     if (uniforms.is_size_feature_constant == 0u) {
+@@ -40,7 +40,7 @@ fn vertex() -> vec4f {
+     let projected = project_tile_with_elevation(translated, elevation);
+     let fade = unpack_opacity(a_fade_opacity);
+     let fade_change = mix(-frame.symbol_fade_change, frame.symbol_fade_change, fade.y);
+-    let total_opacity = opacity * max(0.0, min(1.0, fade.x + fade_change));
++    let total_opacity = terrain_visibility(projected) * opacity * max(0.0, min(1.0, fade.x + fade_change));
+     if (total_opacity < 0.1) {
+         return HIDDEN;
+     }
+diff --git a/src/webgpu/shaders/terrain.ts b/src/webgpu/shaders/terrain.ts
+new file mode 100644
+index 000000000..14d8d6232
+--- /dev/null
++++ b/src/webgpu/shaders/terrain.ts
+@@ -0,0 +1,71 @@
++import type {ProgramSource} from './program_source.ts';
++
++/** DEM cells are centered half a pixel into the tile, behind two samples of neighbor padding. */
++export const elevationPrelude = /* wgsl */`
++@group(1) @binding(4) var dem: texture_2d<f32>;
++@group(1) @binding(5) var terrain_depth: texture_2d<f32>;
++
++fn terrain_sample(pixel: vec2i) -> f32 {
++    let last = vec2i(textureDimensions(dem)) - 1;
++    let rgb = textureLoad(dem, clamp(pixel, vec2i(0), last), 0).rgb;
++    return dot(rgb * 255.0, uniforms.terrain_unpack.rgb) - uniforms.terrain_unpack.a;
++}
++
++fn ground(pos: vec2f) -> f32 {
++    if (uniforms.terrain_dim == 0.0 || pos.y < -32767.5 || pos.y > 32766.5) { return 0.0; }
++    let uv = (uniforms.terrain_matrix * vec4f(pos, 0.0, 1.0)).xy;
++    let coord = uv * uniforms.terrain_dim + 1.5;
++    let cell = vec2i(floor(coord));
++    let f = fract(coord);
++    let a = mix(terrain_sample(cell), terrain_sample(cell + vec2i(1, 0)), f.x);
++    let b = mix(terrain_sample(cell + vec2i(0, 1)), terrain_sample(cell + vec2i(1, 1)), f.x);
++    return mix(a, b, f.y) * uniforms.terrain_exaggeration;
++}
++
++fn depth_opacity(p: vec3f) -> f32 {
++    let uv = p.xy * vec2f(0.5, -0.5) + 0.5;
++    let size = vec2i(textureDimensions(terrain_depth));
++    let pixel = clamp(vec2i(uv * vec2f(size)), vec2i(0), size - 1);
++    let value = textureLoad(terrain_depth, pixel, 0);
++    let depth = dot(value, 1.0 / vec4f(16777216.0, 65536.0, 256.0, 1.0));
++    return 1.0 - clamp((p.z - depth - 0.0001) * 500.0, 0.0, 1.0);
++}
++
++fn terrain_visibility(position: vec4f) -> f32 {
++    if (uniforms.terrain_dim == 0.0 || textureDimensions(terrain_depth).x == 1u) { return 1.0; }
++    let p = position.xyz / position.w;
++    let a = depth_opacity(p);
++    if (a > 0.95) { return 1.0; }
++    return (a + depth_opacity(p + vec3f(0.0, 0.01, 0.0))) * 0.5;
++}
++`;
++
++/** The fourth component is stride padding for WebGPU's four-wide signed short format. */
++const mesh: ProgramSource = {
++    attributes: {a_pos3d: 'vec4f'},
++    uniforms: {u_ele_delta: 'f32'},
++    varyings: {v_uv: 'vec2f', v_depth: 'f32'},
++    vertex: /* wgsl */`
++fn vertex() -> vec4f {
++    let height = ground(a_pos3d.xy) - select(0.0, uniforms.ele_delta, a_pos3d.z == 1.0);
++    let pos = project_tile_for_3d(a_pos3d.xy, height);
++    v_uv = a_pos3d.xy / 8192.0;
++    v_depth = pos.z / pos.w;
++    return pos;
++}`,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    return textureSample(texture0, sampler0, v_uv);
++}`
++};
++
++export const terrain: ProgramSource = {...mesh, textures: ['u_texture']};
++
++export const terrainDepth: ProgramSource = {
++    ...mesh,
++    fragment: /* wgsl */`
++fn fragment() -> vec4f {
++    let value = fract(v_depth * vec4f(16777216.0, 65536.0, 256.0, 1.0));
++    return value - value.xxyz * vec4f(0.0, 1.0 / 256.0, 1.0 / 256.0, 1.0 / 256.0);
++}`
++};
+diff --git a/src/webgpu/webgpu_context.ts b/src/webgpu/webgpu_context.ts
+index 30c720e5e..483d9a18b 100644
+--- a/src/webgpu/webgpu_context.ts
++++ b/src/webgpu/webgpu_context.ts
+@@ -9,6 +9,7 @@ import {WebGPUProgram} from './webgpu_program.ts';
+ import {WebGPUTexture} from './webgpu_texture.ts';
+ import {updateProjectionUniformBuffer} from '../webgl/projection_uniform_buffer.ts';
+
++import type {TerrainData} from '../render/terrain.ts';
+ import type {WebGPUCustomLayerFrame} from './custom_layer_frame.ts';
+ import type {ProgramConfiguration} from '../data/program_configuration.ts';
+ import type {ProjectionData, RendererProjectionData} from '../geo/projection/projection_data.ts';
+@@ -62,12 +63,18 @@ export class WebGPUContext extends Context {
+     private readonly arena: UniformArena;
+     private readonly textureLayout: GPUBindGroupLayout;
+     private readonly textureBindGroups: Map<string, GPUBindGroup> = new Map();
+-    private readonly textureKeys: Map<number, string[]> = new Map();
++    private readonly textureKeys: Map<number, Set<string>> = new Map<number, Set<string>>();
+     private readonly samplers: Map<string, {sampler: GPUSampler; id: number}> = new Map();
+     private readonly sampledTextures: SampledTexture[] = [];
+     private readonly placeholder: GPUTexture;
+     private readonly placeholderTexture: SampledTexture;
+-    private stencilClearPipeline: GPURenderPipeline | null = null;
++    private readonly stencilClears = new Map<GPUTextureFormat, GPURenderPipeline>();
++    override readonly explicitTerrainPasses = true;
++    private target: GPUTexture | null = null;
++    private depthPass = false;
++    private tileDepth: GPUTexture | null = null;
++    private screenDepth: GPUTexture | null = null;
++    private readonly terrainMipmaps: MipmapGenerator;
+     private depthTexture: GPUTexture | null = null;
+
+     private prepareEncoder: GPUCommandEncoder | null = null;
+@@ -107,7 +114,9 @@ export class WebGPUContext extends Context {
+                 {binding: 0, visibility: ShaderStage.FRAGMENT, texture: {}},
+                 {binding: 1, visibility: ShaderStage.FRAGMENT, sampler: {}},
+                 {binding: 2, visibility: ShaderStage.FRAGMENT, texture: {}},
+-                {binding: 3, visibility: ShaderStage.FRAGMENT, sampler: {}}
++                {binding: 3, visibility: ShaderStage.FRAGMENT, sampler: {}},
++                {binding: 4, visibility: ShaderStage.VERTEX, texture: {}},
++                {binding: 5, visibility: ShaderStage.VERTEX, texture: {}}
+             ]
+         });
+         this.pipelineLayout = device.createPipelineLayout({bindGroupLayouts: [uniformLayout, this.textureLayout]});
+@@ -115,6 +124,7 @@ export class WebGPUContext extends Context {
+             layout: uniformLayout,
+             entries: [0, 1, 2].map(binding => ({binding, resource: {buffer, size: UniformArena.WINDOW}}))
+         }));
++        this.terrainMipmaps = new MipmapGenerator(device, () => this.getFrameEncoder());
+         this.mipmaps = new MipmapGenerator(device, () => this.prepareEncoder ??= device.createCommandEncoder({label: 'prepare'}));
+
+         this.placeholder = device.createTexture({size: [1, 1], format: 'rgba8unorm', usage: TextureUsage.TEXTURE_BINDING});
+@@ -152,9 +162,26 @@ export class WebGPUContext extends Context {
+         return false;
+     }
+
+-    override supportsTerrain(): boolean {
+-        warnOnce('The WebGPU backend does not support terrain yet.');
+-        return false;
++    get targetFormat(): GPUTextureFormat {
++        return this.target?.format ?? this.format;
++    }
++
++    /** A drape and the screen depth map each have a scratch depth attachment independent of the canvas. */
++    override beginTerrainPass(resource: Texture, depth: boolean): boolean {
++        this.endPass();
++        this.target = (resource as unknown as WebGPUTexture).texture;
++        this.depthPass = depth;
++        this.frameOffset = -1;
++        return true;
++    }
++
++    override endTerrainPass(): void {
++        if (!this.target) return;
++        this.getEncoderForDraw();
++        this.endPass();
++        if (this.target.mipLevelCount > 1) this.terrainMipmaps.generate(this.target);
++        this.target = null;
++        this.frameOffset = -1;
+     }
+
+     override setScissor(): void {
+@@ -164,9 +191,10 @@ export class WebGPUContext extends Context {
+     /** Each frame starts from cleared attachments, so this only has work to do for a stencil clear between draws. */
+     override clear({stencil}: ClearArgs): void {
+         if (stencil === undefined || !this.drawEncoder) return;
+-        this.stencilClearPipeline ??= this.createStencilClearPipeline();
++        const format = this.targetFormat;
++        if (!this.stencilClears.has(format)) this.stencilClears.set(format, this.createStencilClearPipeline());
+         const encoder = this.drawEncoder;
+-        encoder.setPipeline(this.stencilClearPipeline);
++        encoder.setPipeline(this.stencilClears.get(format));
+         encoder.setStencilReference(stencil);
+         encoder.pass.draw(3);
+     }
+@@ -178,7 +206,7 @@ export class WebGPUContext extends Context {
+             label: 'stencil clear',
+             layout: this.device.createPipelineLayout({bindGroupLayouts: []}),
+             vertex: {module},
+-            fragment: {module, targets: [{format: this.format, writeMask: 0}]},
++            fragment: {module, targets: [{format: this.targetFormat, writeMask: 0}]},
+             depthStencil: {format: this.depthFormat, depthCompare: 'always', depthWriteEnabled: false, stencilFront: face, stencilBack: face}
+         });
+     }
+@@ -193,28 +221,28 @@ export class WebGPUContext extends Context {
+     }
+
+     private beginPass(): DrawEncoder {
+-        const {width, height} = this.canvas;
++        const {width, height} = this.target ?? this.canvas;
+         this.canvasView ||= this.canvasContext.getCurrentTexture().createView();
+-        const isDepthSized = this.depthTexture?.width === width && this.depthTexture.height === height;
+-        if (!isDepthSized) {
+-            this.depthTexture?.destroy();
+-            this.depthTexture = this.device.createTexture({size: [width, height], format: this.depthFormat, usage: TextureUsage.RENDER_ATTACHMENT});
++        const slot = !this.target ? 'depthTexture' : this.depthPass ? 'screenDepth' : 'tileDepth';
++        if (this[slot]?.width !== width || this[slot].height !== height) {
++            if (this[slot]) this.release(this[slot]);
++            this[slot] = this.device.createTexture({size: [width, height], format: this.depthFormat, usage: TextureUsage.RENDER_ATTACHMENT});
+         }
+         if (this.frameOffset < 0) this.frameOffset = this.arena.push(this.frameUniformBuffer.pending);
+
+         const isCleared = this.redirectView ? this.redirectCleared : this.canvasCleared;
+-        const depthLoadOp: GPULoadOp = this.depthCleared ? 'load' : 'clear';
+-        const depthStoreOp: GPUStoreOp = this.depthKept ? 'store' : 'discard';
++        const depthLoadOp: GPULoadOp = !this.target && this.depthCleared ? 'load' : 'clear';
++        const depthStoreOp: GPUStoreOp = this.depthKept && !this.target ? 'store' : 'discard';
+         const pass = this.getFrameEncoder().beginRenderPass({
+             label: 'map',
+             colorAttachments: [{
+-                view: this.redirectView ?? this.canvasView,
+-                loadOp: isCleared ? 'load' : 'clear',
+-                clearValue: [0, 0, 0, 0],
++                view: this.target?.createView({mipLevelCount: 1}) ?? this.redirectView ?? this.canvasView,
++                loadOp: !this.target && isCleared ? 'load' : 'clear',
++                clearValue: this.target && this.depthPass ? [1, 1, 1, 1] : [0, 0, 0, 0],
+                 storeOp: 'store'
+             }],
+             depthStencilAttachment: {
+-                view: this.depthTexture.createView(),
++                view: this[slot].createView(),
+                 depthClearValue: 1,
+                 depthLoadOp,
+                 depthStoreOp,
+@@ -223,9 +251,11 @@ export class WebGPUContext extends Context {
+                 stencilStoreOp: depthStoreOp
+             }
+         });
+-        if (this.redirectView) this.redirectCleared = true;
+-        else this.canvasCleared = true;
+-        this.depthCleared = true;
++        if (!this.target) {
++            if (this.redirectView) this.redirectCleared = true;
++            else this.canvasCleared = true;
++            this.depthCleared = true;
++        }
+         return new DrawEncoder(pass, width, height, () => this.arena.bindGroup, this.frameOffset);
+     }
+
+@@ -279,10 +309,12 @@ export class WebGPUContext extends Context {
+     }
+
+     /** Returns the bind group for the sampler uniforms with the given names, whose values are texture units. */
+-    getTextureBindGroup(names: string[] | undefined, uniformValues: Record<string, any> | null): GPUBindGroup {
++    getTextureBindGroup(names: string[] | undefined, uniformValues: Record<string, any> | null, terrain?: TerrainData, depth = false): GPUBindGroup {
+         const first = this.getSampledTexture(names?.[0], uniformValues);
+         const second = this.getSampledTexture(names?.[1], uniformValues);
+-        const key = `${first.texture.id}/${first.samplerId}/${second.texture.id}/${second.samplerId}`;
++        const dem = (terrain?.demResource as unknown as WebGPUTexture) ?? this.placeholderTexture.texture;
++        const visibility = (depth && terrain?.depthResource ? terrain.depthResource as unknown as WebGPUTexture : this.placeholderTexture.texture);
++        const key = `${dem.id}/${visibility.id}/${first.texture.id}/${first.samplerId}/${second.texture.id}/${second.samplerId}`;
+         let bindGroup = this.textureBindGroups.get(key);
+         if (!bindGroup) {
+             bindGroup = this.device.createBindGroup({
+@@ -291,14 +323,17 @@ export class WebGPUContext extends Context {
+                     {binding: 0, resource: first.texture.view},
+                     {binding: 1, resource: first.sampler},
+                     {binding: 2, resource: second.texture.view},
+-                    {binding: 3, resource: second.sampler}
++                    {binding: 3, resource: second.sampler},
++                    {binding: 4, resource: dem.view},
++                    {binding: 5, resource: visibility.view}
+                 ]
+             });
+             this.textureBindGroups.set(key, bindGroup);
+-            for (const id of new Set([first.texture.id, second.texture.id])) {
++            for (const id of new Set([first.texture.id, second.texture.id, dem.id, visibility.id])) {
++                if (id < 0) continue;
+                 const keys = this.textureKeys.get(id);
+-                if (keys) keys.push(key);
+-                else this.textureKeys.set(id, [key]);
++                if (keys) keys.add(key);
++                else this.textureKeys.set(id, new Set([key]));
+             }
+         }
+         return bindGroup;
+@@ -311,7 +346,11 @@ export class WebGPUContext extends Context {
+
+     /** Drops the bind groups that refer to a texture that is going away. */
+     forgetTexture(id: number): void {
+-        for (const key of this.textureKeys.get(id) ?? []) this.textureBindGroups.delete(key);
++        for (const key of this.textureKeys.get(id) ?? []) {
++            this.textureBindGroups.delete(key);
++            const [dem, depth, first, , second] = key.split('/');
++            for (const other of [dem, depth, first, second]) this.textureKeys.get(Number(other))?.delete(key);
++        }
+         this.textureKeys.delete(id);
+     }
+
+@@ -374,9 +413,10 @@ export class WebGPUContext extends Context {
+         }
+     }
+
+-    /** Discards what is left of a frame that an error cut short. */
+-    override beginFrame(): void {
++    /** Drape passes can interrupt the canvas pass, so preserve its depth and stencil across them. */
++    override beginFrame(terrain = false): void {
+         if (this.canvasView) this.resetFrame();
++        this.depthKept = terrain;
+     }
+
+     /** Submits what the frame has recorded. */
+@@ -400,6 +440,7 @@ export class WebGPUContext extends Context {
+         this.drawEncoder = null;
+         this.redirectView = null;
+         this.prepareEncoder = this.frameEncoder = null;
++        this.target = null;
+         this.canvasView = null;
+         this.canvasCleared = this.depthCleared = this.depthKept = false;
+         this.frameOffset = -1;
+@@ -416,6 +457,8 @@ export class WebGPUContext extends Context {
+         this.arena.destroy();
+         this.depthTexture?.destroy();
+         this.depthTexture = null;
++        this.tileDepth?.destroy();
++        this.screenDepth?.destroy();
+         this.placeholder.destroy();
+         this.canvasContext.unconfigure();
+     }
+diff --git a/src/webgpu/webgpu_map.test.ts b/src/webgpu/webgpu_map.test.ts
+index 6c7e86186..c1b588220 100644
+--- a/src/webgpu/webgpu_map.test.ts
++++ b/src/webgpu/webgpu_map.test.ts
+@@ -31,6 +31,23 @@ describe('Map with a WebGPU device', () => {
+         map.remove();
+     });
+
++    test('renders terrain offscreen and returns to a single pass when removed', async () => {
++        const {device, calls} = createFakeDevice();
++        const map = await createWebGPUMap(device);
++        map.addSource('dem', {type: 'raster-dem', tiles: ['https://example.org/{z}/{x}/{y}.png'], encoding: 'terrarium'});
++        map.setTerrain({source: 'dem', exaggeration: 1.25});
++        expect(map.getTerrain()).toEqual({source: 'dem', exaggeration: 1.25});
++        calls.length = 0;
++        map.redraw();
++        expect(calls.filter(call => call === 'beginRenderPass').length).toBeGreaterThan(1);
++        expect(calls.indexOf('submit')).toBeGreaterThan(calls.lastIndexOf('beginRenderPass'));
++        map.setTerrain(null);
++        calls.length = 0;
++        map.redraw();
++        expect(calls.filter(call => call === 'beginRenderPass')).toHaveLength(1);
++        map.remove();
++    });
++
+     test('passes the frame to custom layers instead of a WebGL context', async () => {
+         const {device} = createFakeDevice();
+         const map = await createWebGPUMap(device);
+diff --git a/src/webgpu/webgpu_program.ts b/src/webgpu/webgpu_program.ts
+index 877830f8b..cbd9de0b4 100644
+--- a/src/webgpu/webgpu_program.ts
++++ b/src/webgpu/webgpu_program.ts
+@@ -50,6 +50,11 @@ export class WebGPUProgram {
+     constructor(private readonly context: WebGPUContext, private readonly name: string, configuration: ProgramConfiguration | null | undefined, private readonly globe: boolean) {
+         this.source = programSources[name];
+         const types: Record<string, UniformType> = {...this.source?.uniforms};
++        if (name === 'terrain' || name === 'terrainDepth' || name === 'fillExtrusion' || name === 'circle' || name.startsWith('symbol')) {
++            types.u_terrain_matrix = 'mat4x4f';
++            types.u_terrain_unpack = 'vec4f';
++            types.u_terrain_dim = types.u_terrain_exaggeration = 'f32';
++        }
+         const paint = this.source?.paint ?? {};
+         for (const uniform of configuration?.getBinderUniforms() ?? []) {
+             const property = uniform.replace(/^u_/, '');
+@@ -103,6 +108,10 @@ export class WebGPUProgram {
+         this.addVertexBuffer(dynamicLayoutBuffer3);
+
+         if (uniformValues) this.uniforms.setAll(uniformValues);
++        if (this.uniforms.has('u_terrain_dim')) {
++            if (terrain) this.uniforms.setAll(terrain);
++            else this.uniforms.set('u_terrain_dim', 0);
++        } else terrain = null;
+         if (configuration) configuration.setUniforms(this.binderUniforms, currentProperties, {zoom});
+
+         const layout = this.getLayout();
+@@ -115,7 +124,7 @@ export class WebGPUProgram {
+         const encoder = gpu.getEncoderForDraw();
+         encoder.setPipeline(this.getPipeline(layout, drawMode, depthMode, stencilMode, colorMode, cullFaceMode));
+         encoder.setUniforms(gpu.pushProjection(projectionData), gpu.pushUniforms(this.uniforms.data));
+-        encoder.setTextures(gpu.getTextureBindGroup(source.textures, uniformValues));
++        encoder.setTextures(gpu.getTextureBindGroup(source.textures, uniformValues, terrain, this.name.startsWith('symbol') || this.name === 'circle'));
+         encoder.setStencilReference(stencilMode.ref);
+         encoder.setDepthRange(depthMode.range[0], depthMode.range[1]);
+         for (let i = 0; i < layout.sources.length; i++) {
+@@ -147,10 +156,11 @@ export class WebGPUProgram {
+     }
+
+     private getPipeline(layout: Layout, drawMode: number, depthMode: Readonly<DepthMode>, stencilMode: Readonly<StencilMode>, colorMode: Readonly<ColorMode>, cullFaceMode: Readonly<CullFaceMode>): GPURenderPipeline {
+-        const key = getPipelineStateKey(drawMode, depthMode, stencilMode, colorMode, cullFaceMode);
++        const format = this.context.targetFormat;
++        const key = getPipelineStateKey(drawMode, depthMode, stencilMode, colorMode, cullFaceMode) * 2 + Number(format !== this.context.format);
+         let pipeline = layout.pipelines.get(key);
+         if (!pipeline) {
+-            const {device, pipelineLayout, format, depthFormat} = this.context;
++            const {device, pipelineLayout, depthFormat} = this.context;
+             const {primitive, depthStencil, target} = createPipelineState(drawMode, depthMode, stencilMode, colorMode, cullFaceMode, format, depthFormat);
+             pipeline = device.createRenderPipeline({
+                 label: this.name,
+From ead176efe0e191994eb6a9ad6bd521a20bed53cf Mon Sep 17 00:00:00 2001
+From: sridvijay <sridvijay@gmail.com>
+Date: Thu, 24 Dec 2026 19:07:16 -0500
+Subject: [PATCH] Release terrain owned by the lost device before restoring a
+ WebGL canvas
+
+---
+ src/ui/map.ts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/ui/map.ts b/src/ui/map.ts
+index a89a31a1a..fd623dd57 100644
+--- a/src/ui/map.ts
++++ b/src/ui/map.ts
+@@ -4445,6 +4445,11 @@ export class Map extends Evented<MapEventType> {
+         }
+
+         this._createStyleSnapshot();
++        if (this.terrain) {
++            this.terrain.destroy();
++            this.terrain = null;
++            this._camera.setTerrain(null);
++        }
+         this._store.setState({styleLostWithContext: true});
+         this._warnAboutUnrestorableLayers();
+
