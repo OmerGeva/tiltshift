@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-insignia-north/insignia-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Insignia North, 583 Battery Street, the north tower of the Insignia pair. City permit 6119249-CN was completed in January 2017. Measured from 2021 lidar: position, 228.8 degree turn, 46.1 by 28.8 m envelope with balconies, wall lines, eight balcony stacks, 2.95 m storeys, 121.25 m main roof, 125.9 m corner block, 131.8 m plant roof with a 133.35 m parapet, equipment to about 134.8 m and davit tips to about 136.2 m. Estimated by eye: window widths, solid panels, colors, entrance recess framing (drawn about 0.25 m proud of the surveyed wall), canopies, roof ducts and planting. The brick corner is seen in photographs only from Sixth Avenue. The Battery Street sidewalk falls about 1.1 m along the frontage and is modeled flat. Walls below 26 m on the other three sides are plain and mostly hidden by the podium. Only the tower and its own Battery Street frontage are modeled. The shared podium, courtyard and south tower stay with the live map, so one map building is expected to remain around the tower's lower floors. Sign lettering is left out. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 44 nodes to octree depth 10 around 47.61673, -122.34338. 510,334 returns in a 190 m square. Noise classes 7 and 18 excluded. Heights relative to 37.35 m, the Battery Street sidewalk.",
+      "use": "Position, angle, wall lines, balcony extents, storey spacing, roof tiers and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County aerial imagery, captured 2023 by EagleView, 3 inch. Overhead comparison only. Long pale plant roof with a round fan near Fifth Avenue and two bent silver ducts at its middle, tan gravel corner roof, planter on the Battery Street terrace, green podium roof beside the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer",
+      "use": "King County aerial imagery, 2025. Overhead comparison only. Same roof layout, with pale glass canopies visible along Battery Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=6119249-CN",
+      "use": "Seattle building permit. North tower and base at 583 Battery Street, issued June 2012, completed January 2017. The separate south tower permit is at 588 Bell Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Insignia_Towers",
+      "use": "Name, pair of 41-storey residential towers on a shared podium, 2016 completion of the north tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Insignia_Towers,_Seattle.jpg",
+      "use": "Both towers from the east in August 2016. Pale sage panels, floor bands, projecting corner balconies, shaded balcony columns, tall corner block, roof davits and brick podium corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Insignia_Towers_01.jpg",
+      "use": "End faces in January 2016. Dark central band running up into the plant room between paler window grids."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Insignia_Towers_June_2015.jpg",
+      "use": "North tower under construction beside the finished south tower. Relative position and stepped top."
+    }
+  ]
+}

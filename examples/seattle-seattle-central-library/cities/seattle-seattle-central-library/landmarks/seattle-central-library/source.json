@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-central-library/seattle-central-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Seattle Central Library, 1000 Fourth Avenue, open since 2004. Measured from 2021 lidar: position, angle of 58.25 degrees clockwise, every sky-facing facet, the 44.2 by 56.2 m roof, 54.7 by 61.7 m books box, both raking headhouse edges, the 5.5 m headhouse fascia, the 4.2 m Fourth Avenue fascia, the tilted Fifth Avenue crease, the Fifth and Madison corner notch, roof well, screen and rooftop boxes, and the lift tower whose 59.3 m top is the highest point. Flat datum is 48.5 m NAVD88 on Fourth Avenue. The real street climbs about 9 m to Fifth Avenue. This format has flat ground, so a plain concrete base fills that rise below the Fifth Avenue and upper Madison edges. It is a disclosed simplification, not a real wall. Estimated because lidar cannot see beneath the overhangs: soffit faces, the inner end of the Spring Street fascia, the recessed Fourth Avenue glass line, the Spring Street base line, two adjoining facet corners within about 1 m and the entry recess. Estimated by eye: glass and mullion tones, base bays, joints, side door, canopy, planting, plant fans and lit panels. The diagrid is drawn as diamonds 1.3 by 2.28 m, judged by eye, and at three times that spacing in the distance. Lettering, logos, public sculpture, street trees and the public sidewalk are omitted. No Wikidata position is used because its point is coarse and imported.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 36 nodes to octree depth 10 around 47.6067, -122.3328. 676,475 returns in the block. Noise classes 7 and 18 excluded. Heights relative to 48.5 m NAVD88 at the Fourth Avenue frontage",
+      "use": "Position, angle, facet planes and edges, fascias, roof, rooftop volumes, street levels and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07, 0.6 m. Opened for the roof layout: offset pale roof, long raking faces toward Fourth and Spring, plant well with fans, dark slatted screen, tower beside it, pointed corner cuts and clear gaps to every neighbor. No pixels were measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Central_Library",
+      "use": "Identity, address, block, 2004 opening, 11 floors and the published 196 ft height, compared with the measured 59.3 m."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Central_Library_from_Fourth_%26_Madison_Building_-_Nov_2024.jpg",
+      "use": "Fourth and Madison corner in November 2024. Facet arrangement, dark triangular opening, tapering fascia, glazed base, concrete Madison wall and tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Central_Library_from_48th_floor_of_1201_Third_Avenue.jpg",
+      "use": "Spring and Fourth sides from above. Roof equipment, screen, window rail and lower fascia end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Central_Library,_Seattle,_Washington_-_20060418.jpg",
+      "use": "Spring and Fifth corner. Headhouse overhang, splayed struts, wedge fascia and entry recess."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(WA,_USA),_Seattle_Central_Library_--_2022_--_201200.jpg",
+      "use": "Fifth and Madison corner in 2022. Both soffits, crease, lower lattice and corner notch."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(WA,_USA),_Seattle_Central_Library_--_2022_--_200930.jpg",
+      "use": "Fourth and Madison corner in 2022. Base bays, soffit and mullion color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Central_Library_at_Night.jpg",
+      "use": "Night view at Fourth and Spring. Dim skin with scattered lit panes, brighter two-storey base and soffit."
+    }
+  ]
+}

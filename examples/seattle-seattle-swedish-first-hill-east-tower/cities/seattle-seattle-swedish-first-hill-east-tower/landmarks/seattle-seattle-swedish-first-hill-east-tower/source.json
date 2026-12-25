@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-swedish-first-hill-east-tower/seattle-seattle-swedish-first-hill-east-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Swedish First Hill East Tower, the existing bowed inpatient tower above the main entrance at 747 Broadway. It is separate from Hughes Tower (formerly the North Tower project) and the paused Block 95 project. Measured from 2021 federal lidar: orientation, position, bowed front of about 81 m radius and 73 m chord, stepped fins, rear stem, 53.25 m main roof, 55.6 m curved parapet, 50.25 m rear link roof, 10.7 m podium roof, canopy height and reach, and a 66.1 m highest mast return, all above the 111.1 m entrance drive. The true mast tip may be slightly higher. Estimated by eye from photos: 3.68 m floor spacing, window and louvre sizes, colonnade height, column spacing, colours, rear window layout, rooftop housings, planting and night occupancy. The model supplies this tower, its short rear link and the entrance podium directly in front. The South, Southwest, North and Heath buildings stay with the live map. Lettering, the hospital emblem and temporary banners are omitted, leaving a blank round panel. Overhead comparison used federal NAIP imagery. King County orthophotos were not used because the publisher states they are licensed from EagleView. The site falls about 3 m toward Cherry Street, simplified to a flat base at the entrance drive. Live-map findings: the map splits the campus podium into separate pieces, so one low piece west of the tower stays. It lies below the rear wing and is hidden inside the tower walls. The entrance service road passes under the measured canopies and beside the podium, so it falls within the lot check's 2.5 m margin.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 260 m square about 47.6086 N, 122.3218 W. Classes 1, 2 and 18, 840,320 returns before noise was removed. 628 parapet returns fit the bowed front with radius 80.9 m; 3,985 returns set the main roof.",
+      "use": "Position, orientation, roof outline, setbacks, podium front, canopy depth, mast and heights above the entrance drive. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "USDA NAIP, captured 2023-10-07. Overhead comparison only. Fan-shaped roof bowed toward Broadway, straight rear stem joined to the Southwest Tower, separate South Tower and Heath Building, crescent entrance drive."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "USGS imagery, capture date not stated by the service. Overhead comparison only. Dark fan roof, pale curved parapet and lower rear link beside the bright Southwest Tower roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.swedish.org/-/media/project/psjh/swedish/files/first-hill/first-hill-campus-map.pdf",
+      "use": "Swedish campus map. East Tower name, 747 Broadway address, main entrance and separation from neighbouring towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.swedish.org/-/media/project/psjh/swedish/files/first-hill/first-hill-floor-plan.pdf",
+      "use": "Swedish level 1 visitor plan. East Tower patient-room elevators and the main entrance on Broadway."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.swedish.org/locations/first-hill-campus",
+      "use": "Swedish campus page and exterior photo. Seven rows of sixteen windows, two louvre rows, central glazed cleft and mast, rose columns, glass canopies and pale panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/MajorInstitutions/SwedishFirstHill/Presentation20190916.pdf",
+      "use": "City of Seattle advisory committee slides, 2019, pages 5 and 15. Rear stem, teal glazed strips, blank fins, roof trough and connection to the Southwest Tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/co/12174168.html",
+      "use": "Seattle Daily Journal of Commerce. The new inpatient building is Hughes Tower, formerly North Tower, a different building."
+    }
+  ]
+}

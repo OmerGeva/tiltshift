@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-the-edgewater-hotel/the-edgewater-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Edgewater Hotel, 2411 Alaskan Way, Pier 67, opened 1962 and operating in December 2026. Measured from the 2021 USGS lidar: position, orientation, the bent plan, the outer front lines, roof envelope (main roof 14.2 m, west block 14.4 to 14.9 m above the pier deck), third-floor block at 10.5 m, eight-pleat fan roof with a 15.1 m apex, awning folds near 4.28 m apart, street-side skirt roof, roof houses at 16.9 and 19 m, covered drive, east kitchen wing and the 25.7 m top of the rooftop sign structure. Estimated by eye from reference photos: floor levels, window sizes and counts, stagger of balconies, log posts and braces, colors, terrace glazing, occupied rooms and planters. The north face of the west block, the west lobby front and the windows of the link beside the covered drive were not clearly visible, so their openings are conjectural. The rooftop letter and the end-wall lettering are omitted. An original empty frame keeps the rooftop height and a blank panel keeps the wall sign field. The live map is flat, so zero is the pier deck. The piles and the drop of about 7 m from deck to surveyed bay surface are not shown. The parking deck, its trees, Alaskan Way and neighboring piers are excluded. The full model has about 11,700 triangles and the overview about 3,000. Seen from overhead, the bend, fan roof, covered drive, tower and roof houses agree with the federal photo. The hotel's arrival drive stays on the live map and passes under the modeled covered drive.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, returns within 150 m east/west and 70 m north/south of -122.3527, 47.6126; noise classes 7 and 18 excluded; heights relative to the 4.65 m pier deck",
+      "use": "Position, orientation, roof envelope, setbacks, rooftop equipment and heights above the pier deck",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3545,47.6114,-122.3507,47.6138&bboxSR=4326&imageSR=32610&size=1400,1310&format=png&f=image",
+      "use": "USGS National Map NAIP Plus orthophoto, capture date not given by the service response. Visual overhead comparison only: bent white roof, radiating west pavilion, corner terraces, rooftop units, slatted covered drive, log tower notch and east kitchen wing. Water on the south and west, parking pier to the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.edgewaterhotel.com/llm-info/",
+      "use": "Official hotel fact page: current name, Pier 67 and 2411 Alaskan Way address, 1962 opening, pilings over Elliott Bay, operating status in December 2026."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://admin.edgewaterhotel.com/content/uploads/2026/02/Edgewater_Drone4_0819_CC.jpg",
+      "use": "Hotel exterior photo from the bay: two rows of seven windows on the angled grey block, five on its west face, open restaurant deck, paned gallery, triangular lobby window, folded awnings, staggered balconies and fan-roofed lounge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://admin.edgewaterhotel.com/content/uploads/2026/01/TE-Evening-exterior_HI-1.jpg",
+      "use": "Hotel evening photo of the street side: metal tiles, log-framed balcony pairs, sloped brown third-floor roof, braced fourth-floor eave, timber tower and capped roof houses."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_The_Edgewater_01.jpg",
+      "use": "2008 view of the south and east sides: alternating bays by floor, pale tiled end wall, brown fascia and low kitchen wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Edgewater,_Seattle,_WA,_2012.JPG",
+      "use": "2012 view of the same corner: fold rhythm, exposed ducts and terrace balustrade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Edgewater_(Seattle)",
+      "use": "Four-storey count and location over Elliott Bay."
+    }
+  ]
+}

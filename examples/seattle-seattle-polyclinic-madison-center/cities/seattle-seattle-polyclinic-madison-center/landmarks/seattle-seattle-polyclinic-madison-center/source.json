@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-polyclinic-madison-center/seattle-seattle-polyclinic-madison-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Optum Madison Center, formerly The Polyclinic Madison Center, a nine-storey medical office building at 904 7th Avenue, Seattle. Measured from the 2021 USGS lidar: position, 58.2 degree bearing, 68 by 37 m plan with the bend in the 7th Avenue front, corner slots, roof 38.2 m and parapet 38.9 m above a 75.1 m datum, regular 3.77 m storeys, horizontal sill levels, entrance pavilion, raised terrace, and rooftop enclosures to 43.6 m. Estimated: balcony width and depth, pier spacing, glazing module, colonnade depth, wall finishes, equipment shapes, planting, lit rooms and the lower northwest and northeast walls, for which no clear photograph was found. The real pavement falls about 4 m between the uphill and downhill corners. The lot is flat at the average 7th Avenue grade. The live map draws a service lane against the northeast wall and a short drive ending at the Marion Street wall. The paving stops at the wall line on the lane side, and neither is modeled. All sign lettering and marks are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, all octree nodes intersecting a 280 m square in EPSG:3857 centered on (-122.3290, 47.6071), elevations -10 to 250 m, returns restricted to the square and classes 7 and 18 excluded. Main roof isolated as the largest connected 1 m cell cluster between 112.0 and 115.2 m. Minimum-area rectangle at 58.2 degrees clockwise. Wall lines from 0.2 to 1 and 99 percentile extents in 2 m strips, levels from 0.25 m height histograms of wall returns, datum 75.1 m.",
+      "use": "Placement, bearing, footprint, setbacks, roof, storey and equipment heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-122.3302,47.6064,-122.3278,47.6080&bboxSR=4326&imageSR=3857&size=1000,990&format=jpg&f=image",
+      "use": "USGS National Map NAIP overhead, capture date unverified. Pale roof, bend in the avenue front, end notches, off-center rooftop enclosure in three parts with an open yard to the southeast, and a separate residential building across a narrow northeast gap. Visual comparison only. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.halrealestate.com/7thandmadison",
+      "use": "HAL Real Estate. Address, nine stories, NBBJ design, 2009 core and shell completion. Photographs show two glazed wings, a recessed slot, paired sills, stone base, round-the-corner lobby and colonnade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.optum.com/en/care/facilities/wa/optum-madison-center-11999_11999265049.html",
+      "use": "Current Optum name and address. The exterior photograph shows the mullion rhythm, dark frame, lit rooms and balconies beside the bend."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.urbanrengroup.com/casestudy/seventh-madison/",
+      "use": "Urban Renaissance Group. Nine stories, built 2008, office building converted to medical use."
+    }
+  ]
+}

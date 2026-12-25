@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-hyatt-regency/hyatt-regency-seattle",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hyatt Regency Seattle, 808 Howell Street, opened December 2018 in the Denny Triangle. One hotel: a single guest tower on a podium, linked over an alley to its own ballroom block. Measured from 2021 USGS lidar: position, 48.8 degree angle, the 33.6 by 53.9 m tower, the podium, link and ballroom outlines, the podium roof at 34.9 m, ballroom roof at 42.9 m, main roof at 148.4 m, parapet near 151 m, penthouse at 155.8 m and the larger rooftop units. Heights are above 40.6 m survey elevation at Howell Street. Published heights of 500 and 520 ft are a little greater and probably use a lower datum. The real block falls about 4 m toward Stewart Street; the lot is modeled flat. Counted by eye from photos: 9 by 13 guest window bays, 37 guest floors, five main podium window rows. Estimated: window sizes and floor spacing, soffit heights, lobby recess (glass height from a published 25 ft), canopies, flags, terrace fittings, the north notch glazing, and the Stewart Street window wall, for which only a written description was found. The service alley really passes below the link, so the lot check reports a road there. Lettering, logos and flag emblems are omitted. Room lighting is an invented fixed pattern.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, EPSG 3857. 1,149,443 returns in a 460 by 460 m projected window centered on 47.6152 N, 122.3345 W, read from 61 octree nodes. Roof bands above 186 m, 80 to 91 m and 73 to 80 m; class 2 ground for local grade.",
+      "use": "Position, angle, tower, podium, link and ballroom outlines, roof levels, penthouse and rooftop unit positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer/export?bbox=-13618300,6042900,-13618040,6043160&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "King County public aerial map, 2023, imagery by EagleView. Overhead visual comparison only. White tower roof with a central penthouse and open plant to the north, planted south corner terrace, metal link roof, three large fans on the ballroom roof. The east quarter of the block is a separate parking lot."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/export?bbox=-13618300,6042900,-13618040,6043160&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "King County public aerial map, 2025, imagery by EagleView. Overhead visual comparison only. Same roof layout as 2023, thin glass canopy along Stewart Street, parking lot still open."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lmnarchitects.com/?p=4741",
+      "use": "LMN Architects project page. Eight-storey podium, white polished concrete, punched window grid, dark recessed eighth level, glass lobby, entrance canopies and flags. Photos were used for counts, materials and proportions by eye. Plans were viewed to confirm that the ballroom block and alley link belong to the hotel. Nothing was traced or measured from them."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hyatt_Regency_Seattle",
+      "use": "Name, address, 45 floors, opening date and published heights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/?p=321126",
+      "use": "Written description of the deep-set window wall toward Stewart Street and the glass break between podium blocks."
+    }
+  ]
+}

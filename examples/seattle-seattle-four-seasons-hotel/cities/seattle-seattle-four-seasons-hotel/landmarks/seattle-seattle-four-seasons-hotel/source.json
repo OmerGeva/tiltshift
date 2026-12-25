@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-four-seasons-hotel/seattle-seattle-four-seasons-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Four Seasons Hotel Seattle and its private residences, 99 Union Street at First Avenue, completed in 2008. One building, with no neighbours or public stair included. Measured from the 2021 USGS lidar: position, 121.6 degree rotation, 62.0 by 33.3 m main walls with bays and balconies to 35.9 m, the U court and pool deck, and roof tiers at elevations 78.0, 84.8, 88.2, 91.8 and 96.0 m, drawn 51.6, 58.4, 61.8, 65.4 and 69.6 m above a zero of 26.4 m at mid-block First Avenue. Also measured: the projecting First Avenue bays, balcony slabs, the change of cladding near 62 m, hotel floors about 3 m apart, the sunken roof terraces and low roof screens. Wall edges carry about 0.3 m of uncertainty and roof heights about 0.1 m. Estimated: window widths and columns, podium and shopfront layout, lower court wall, mullions, colours, lit rooms, canopies, flags, deck furniture, lawn outline and small roof plant. Pool shapes are inferred from gaps in the laser returns. South wall windows are a plausible guess, as no photo shows them. The site is drawn flat. Real grade is about 28 m at Union Street, 24.5 m at the south end and 13 m on Post Alley, so the lowest bay-side levels are left out. The lot check reports a service road because the hotel's own arrival drive enters under the Union Street rooms and Post Alley runs beside the bay wall. Signs are blank and flags are plain colours. No lettering, logos or artwork. The straight-down preview was compared by eye with the NAIP overhead at the same orientation: court, garden, plant rows and stepped tiers agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 34 octree nodes meeting a 95 m half-width square around -122.33941, 47.60763. 371,633 returns, noise class 7 excluded for fitting. Rotated 121.6 degrees about the lot origin.",
+      "use": "Position, street angle, footprint, roof tiers, wall planes, balcony slabs and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.34024,47.60706,-122.33858,47.60819&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP through USGS, viewed 2026-12-25, capture date not returned by the service. By eye only: U plan open to the southwest with a shaded pool court, irregular green roof garden with pale paving on the tier above it, dark strip shafts, pale south roof with rows of louvred plant near First Avenue, and a street gap to the Harbor Steps tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mka.com/projects/four-seasons-hotel-and-condominiums/",
+      "use": "Structural engineer's page and photos. Ten hotel levels below ten residential levels, bronze panels, floating blue glass boxes, bay-side balconies, roof overhangs, podium windows, arrival canopies and corner flags."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/ae/12000202.html",
+      "use": "Architect's account. Metal panels, curtain wall and exposed concrete frame, U plan toward the water, lower massing on the north side, pool terrace on level four."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/special/FourSeasons/",
+      "use": "Address, 240 ft height, 21 storeys, 147 rooms, 36 residences and the separate public stair to Western Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Four_Seasons_Hotel_%26_Residences_01.jpg",
+      "use": "2008 street view, CC BY-SA 3.0. Window columns, corner balconies, shopfronts, canopies and flags. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Four_Seasons_Hotel_%26_Residences_under_construction_from_rear.jpg",
+      "use": "2007 bay side under construction, CC BY-SA 3.0. Court, slabs and podium levels. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q102318397.json?revision=2540053296",
+      "use": "Name and site cross-check only. Its point falls on Union Street beside the building, so the lidar position is used instead."
+    }
+  ]
+}

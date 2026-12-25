@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-arena/komo-plaza-west",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "KOMO Plaza West, 100 Fourth Avenue North, Seattle. The 2003 west building of the two-building KOMO Plaza, formerly Fisher Plaza. Measured from 2021 federal lidar: position, 0.5 degree clockwise turn, wall lines, stepped terraces at about 13, 17 and 21 m, 25.2 m roof deck, 26.3 m parapet, projecting glass bays, curved corner and entrance drum, penthouses and equipment up to 30.5 m, and four satellite dishes with rims near 30.8 m. The six floors at about 4.05 m above a 5 m ground floor are inferred from the terrace heights and the published floor count. Estimated by eye: window sizes, bay spacing, curtain wall bands, ground-floor piers, canopies, terrace sunshades, dish aim, fans and pipework. No street photo of the Fourth Avenue or north faces was found, so their windows repeat the documented Denny Way and courtyard bays, and the glass bays are carried down on granite as on the east side. The ground is modeled flat at the Denny Way and courtyard level. Fourth Avenue is about 0.5 m higher. The east building with the heliport, the courtyard, planters and flagpoles are left to the live map. Tenant signs and lettering are omitted and the entrance sign panel is blank. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 46 nodes to octree depth 10 within 47.6178 to 47.6202, -122.3500 to -122.3468. 735,776 returns. Noise classes 7 and 18 excluded. Heights relative to local grade at 39.45 m, from class 2 returns beside the south and east walls.",
+      "use": "Position, angle, wall lines, terraces, roof and parapet heights, and the size and height of rooftop equipment. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County orthophoto, 2023, 3 inch, by EagleView Technologies. Overhead comparison only. Four dishes over the south end, open steel frames, screened cooling yard with eight fans, two chillers, white penthouses, a curved southwest corner, stepped terraces with green sunshades at the north and east, and two glass bays on Fourth Avenue. A courtyard separates it from the east building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer",
+      "use": "King County orthophoto, 2025. Overhead comparison only. The building stands and its roof layout matches 2023."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://komoplaza.com/explore-komo-plaza/history/",
+      "use": "Owner's history. West building completed October 2003, about 100,000 square feet, separate from the 2000 east building. Current name."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://komoplaza.com/wp-content/uploads/KOMO_BuildingStacking-v2-4.pdf",
+      "use": "Owner's stacking plan. Six floors in the west building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://komoplaza.com/explore-komo-plaza/building-information/",
+      "use": "Owner's photos. The west entrance is numbered 100 Fourth Avenue North, under a curved green glass drum with a glass canopy, granite piers and black trim."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Fisher_Plaza_pano_01.jpg",
+      "use": "South, east and courtyard faces from Denny Way. White metal panels, deep square windows, six bays on Denny Way, stepped terraces with glass rails and sunshades, green banded glass bay, granite ground floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fisher_Plaza_@_Seattle_(6248884594).jpg",
+      "use": "Courtyard face and terraces in 2011. Window rhythm and glass colors."
+    }
+  ]
+}

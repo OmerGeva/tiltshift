@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-virginia-mason-lindeman-pavilion/seattle-seattle-virginia-mason-lindeman-pavilion",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Virginia Mason Lindeman Pavilion, the nine-story reinforced concrete clinic built in 1988 at 1201 Terry Avenue, corner of Seneca Street, Seattle. Measured from USGS 3DEP lidar (WA_KingCo_1_2021): origin and 31.4 degree bearing, walls 35.4 by 38.7 m plus a 29.4 by 2.9 m projection toward Seneca Street, roof 36.4 m and parapet 37.2 m above the west terrace at 85.7 m NAVD88, loggia floor 30.9 m with three roof openings, north penthouse 40.4 m, east and south penthouses 39.6 and 39.7 m, tallest rooftop unit 41.6 m, round duct routes near 39 m, and the terrace extent. Counted from photographs: Terry bays (one pair, six singles, one pair, two singles), Seneca bays (one pair, six singles, one pair), six recessed west bays with lattice over the middle two, five similar floors over a second floor and street floor, and a taller top floor. Estimates: floor and cast band heights between the measured levels, window sizes, reveal depth, lattice pattern, west terrace glazing, colors, lit rooms, planters, tables, trees, entrance position, small roof units and pipes. Windows on the north wall and the north end of the west wall had no clear photograph and are a plain repeat of the clinic windows. The site is drawn flat at the terrace level. Real grade rises about 2.2 m to the Terry and Seneca corner and falls 8.7 m to the service court on the northwest, so the street floor there is approximate. The live map brings its service drive to within 2.5 m of the lot because that drive ends at the two truck bays inside this building, so the lot line is kept. Their openings are estimated. The Seneca Street skybridge and the attached Health Resources Building are separate structures and are left out. All signs, names, logos and banners are omitted. The straight-down model view was compared with the overhead photographs for roof outline, ducts, penthouses, loggia openings and neighbors. Overhead comparison used USDA NAIP imagery of 15 August 2017 and a 2020 county aerial reproduced in a city landmark report. No pixels were traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, depths 0-10, returns within 90 m of -122.3283, 47.6104 (EPSG:3857 index); building returns above 112 m NAVD88 within 32 m of the lot origin",
+      "use": "Lot origin, 31.4 degree bearing, footprint edges, roof and parapet levels, loggia openings, penthouses, duct runs, skybridge roof level and surrounding grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3295,47.60959,-122.3271,47.61121&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photograph, USGS NAIP Plus / USDA, record m_4712230_nw_10_1_20170815, captured 2017-08-15. Checked the plain pale northwest roof, L-shaped pair of white ducts, three dark loggia openings on the west edge, curled ducts on the east side, planted west terrace, and the lower Health Resources Building wrapping the north and west.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/HistoricPreservation/Landmarks/CurrentNominations/LPBCurrentNom_Blackford.pdf",
+      "use": "Seattle landmark nomination for Blackford Hall, October 2020. Nine stories, reinforced concrete, 1988. Figures 3, 5 and 13 checked for the roof ducts and green penthouse, the Terry Avenue bay rhythm, cast bands, street glazing and top floor windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/MajorInstitutions/VirginiaMasonMedCenter/VMMIMPMasterplan2014.pdf",
+      "use": "Campus master plan. Building name, use, two truck bays, retained status and terrace on the west side.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commonspirit.org/find-a-location/breast-clinic-vmmc-seattle-697",
+      "use": "Current clinic listing, checked for the present name and 1201 Terry Avenue address.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Virginia_Mason_Hospital_and_Pavilions.jpg",
+      "use": "West face in October 2013. Open loggia, six recessed bays with pale crosses, lattice bands, tall corner window and lattice panels in the notch.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lindeman_Pavilion.jpg",
+      "use": "Terrace front in October 2013. Brick piers, green glazing in two tiers with a lattice between, round clay planters, small trees and tables.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-west_on_Seneca_Street_from_around_Virginia_Mason_Hospital.jpg",
+      "use": "Seneca Street face in September 2021. Bay count, notched corner with lattice panels, bands, street floor and skybridge position.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8",
+      "use": "US Census street names, used to confirm the block between Terry Avenue, Ninth Avenue, Seneca Street and University Street.",
+      "terms": "reference-only"
+    }
+  ]
+}

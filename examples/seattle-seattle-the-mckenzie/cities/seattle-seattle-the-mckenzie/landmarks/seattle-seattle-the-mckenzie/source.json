@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-the-mckenzie/seattle-seattle-the-mckenzie",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The McKenzie (McKenzie Apartments), 2202 8th Avenue at Blanchard Street, a 40-storey apartment tower by Graphite Design Group that opened in 2018. Measured from USGS 3DEP WA_KingCo_1_2021, with 0 at the 25.9 m NAVD88 pavement on 8th Avenue: tower ellipse 45.5 by 29.7 m turned 36.3 degrees clockwise, tower deck 121.7 m, crown ellipse 37.3 by 24.9 m in two spiral screens falling from about 132.5 to 129.1 m, overrun 134.0 m, spire tip 136.6 m, podium outline and its roofs near 12.9, 15.3, 18.4 and 21.7 m, terrace, cooling plant positions. The base is flat; the real pavement falls about 1.7 m along Blanchard Street and 2.4 m to the rear. Estimated by eye from photos: 6.2 m street level, 3.04 m even storeys, 54 glass bays, stripe spacing, balcony slot width and depth, corner loggias, vents, podium bays, ground floor setback, canopies, crown lower edge, colours, plaza margin and lit rooms. The rear facade was not seen up close and continues the same rhythm. The rear lot line stays 0.3 m from the podium because lidar shows only about 3 to 4 m between it and the buildings across the alley, so the live map check reports the service alley as close. The roof sign is a blank cabinet at an estimated position. No lettering, logo or artwork. The Wikidata P625 position was not used because it was imported from Wikipedia with coarse precision.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 25 nodes to depth 11 within 75 m of -122.33931, 47.61769, 231,286 returns",
+      "use": "Position, angle, tower ellipse, podium outline, roof levels, crown profile and spire tip",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Checked the elliptical roof, pale crown ring with inner oval overrun, plant on both sides, podium wrapping the tower, narrow gap to the hotel on the northwest and the alley behind. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/McKenzie_Apartments",
+      "terms": "reference-only",
+      "use": "Identity, address, completion in 2018, 40 storeys, 450 ft spire"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.prweb.com/releases/2018/06/prweb15588610.htm",
+      "terms": "reference-only",
+      "use": "Address, elliptical form, faceted glass, fluted metal crown, blade rising from pavement to crown, steel lobby canopy, fanned glass canopies, wraparound deck on the 40th floor"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:McKenzie_Apartments_from_Amazon_Day_One,_April_2018.jpg",
+      "terms": "reference-only",
+      "use": "Blade, balcony slot, fluted stripes, crown and podium arrangement on 8th Avenue"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:McKenzie_Apartments_-_Seattle_-_March_2018.jpg",
+      "terms": "reference-only",
+      "use": "Podium storeys, loggias, white bands, vents and upper corner balconies"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:McKenzie_Apartments_-_2202_8th_Avenue,_Seattle_-_01.jpg",
+      "terms": "reference-only",
+      "use": "Corner of 8th Avenue and Blanchard Street, podium overhang"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archilovers.com/projects/322734/mckenzie.html",
+      "terms": "reference-only",
+      "use": "Completed facade, bronze lobby canopy, blade point, crown and the presence of a roof sign cabinet"
+    }
+  ]
+}

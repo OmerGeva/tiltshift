@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seattle-1201-third-avenue/1201-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "1201 Third Avenue (also Tower 1201, formerly Washington Mutual Tower), a completed 55-storey office tower on the block of Second and Third Avenues, Seneca and University Streets. Measured from USGS lidar, metres: grid angle 31.7 degrees; podium 53.9 square, roof 25.4 above Second Avenue; shaft 44.3 square with bowed bays reaching 25.5 from centre; ledges at 159 and 168.7; corner roofs 179.2; crown arms 26.2 wide with deck 208.9, arch 210 to 215.5; 26.2 square attic, stepped pyramid and 4.8 square lantern topping out at 235.3, matching the published 235.31 m; wings 17.4 high; terrace 5.8 above a west court; 3.71 m floor spacing. Estimated from photos: window widths, pier and bar sizes, lattice ornament, podium bays, entrances, wing shopfronts, stair, planting, colours and occupied rooms. The hidden base below roughly 50 m is only partly visible to lidar and public photos, so its openings are the least certain part. The block falls about 10.5 m from Third to Second Avenue. The model sits on a flat map at Second Avenue level (27.1 m NAVD88), so the lowest order on Third is extended downward. The retained four-storey Brooklyn Building walls at Second and University are part of the complex and the live map draws them with the tower, so a simple 10 by 32 m, 18.9 m high block fills that corner. Its extents are measured; its brick colour, bays and arches are estimates from written descriptions, because no photo could be opened. The live check reports a service road on the lot. It is the garage drive entering the Seneca Street wing, which lidar shows roofed at 17.4 m, so the lot line stays. All sign lettering, logos and plaza artwork are omitted. NAIP 2023 is the overhead reference. King County 2021, 2023 and 2025 orthophotos were downloaded and the 2025 image opened during research, then set aside because the imagery is licensed from EagleView; no dimension or feature was taken from them.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 45 nodes to full depth, 672,145 returns within 125 m of the site",
+      "use": "Position, 31.7 degree grid angle, podium, shaft and crown outlines, bowed bays, setback heights, 3.71 m floor spacing, roof pyramid, wings, terrace and court levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "USDA NAIP overhead photo, captured 2023-10-07. Four crown arms around a ribbed square pyramid, low square corner roofs, open decks with pale frames, wings on University and Seneca, tree-lined west terrace, older corner building standing apart. Visual comparison only"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/1201_Third_Avenue",
+      "use": "Identity, current name, 1988 completion, 55 floors, 235.31 m height, public plaza, retained Brooklyn Building"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://buildingsdb.com/WA/seattle/1201-third-avenue-tower/",
+      "use": "Light granite with green glass, square base, cruciform top and pyramid, west plaza and atrium"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/6328",
+      "use": "Address, blue-green glass, columned base and use of the block"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/6327",
+      "use": "Brooklyn Building: four storeys, Richardsonian Romanesque, north and west walls landmarked, gutted for the tower project"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:1201_Third_Avenue_Tower_02.jpg",
+      "use": "West face: bowed glass bay, paired ribbon windows with round white columns, lattice panels, arched gables and lantern"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:1201_Third_Avenue.jpg",
+      "use": "Crown tiers, ribbed roof and window-cleaning frames"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_palace3.jpg",
+      "use": "Podium cornice studs, tall base bays with glazed transoms and curved courses under the bay"
+    }
+  ]
+}

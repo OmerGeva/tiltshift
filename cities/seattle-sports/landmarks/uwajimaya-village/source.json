@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-sports/uwajimaya-village",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Uwajimaya Village, 600 5th Ave S and 521 S Weller St, a market block with apartments built in 2000 and standing in 2023 imagery. Original geometry. Measured from 2021 USGS lidar: placement and alignment, podium deck 6.35 m above the plaza, ranges at 12.65, 15.7 and 21.0 m, slate ridges at 19.05 m, corner pavilion ridges at 15.7 and 23.95 m, highest gable 24.9 m, terraces, canopies and main rooftop plant. Zero height is the plaza at survey elevation 14.5 m. Streets rise about 2 m from Fifth to Sixth, which the flat lot leaves out. Estimated: window and shopfront sizes and spacing, bay facets, entrance portal, awning extents, stair, planting, colours and room lighting. Sign lettering, logos, murals and the freestanding sculpture on the plaza are left out. The entrance fascia is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021, first returns within 110 m of -122.32715, 47.59683",
+      "use": "Placement, alignment, podium and roof outlines, ridge, eave, terrace and canopy heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County 2023 orthophoto by EagleView, overhead check only. Four blue cross-gabled corner roofs, four slate gables on Weller Street, two slate garden roofs with four sunken terraces each, blue pyramid on the court axis, exhaust ducts, plant yard on Fifth and blue tiled canopies either side of a round-backed entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USDA NAIP overhead. Second check of the same roof layout and that neighbors across all three streets are separate."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.apartmentlist.com/wa/seattle/uwajimaya-village",
+      "use": "Listing photo from Sixth and Weller and the 521 South Weller Street address. Five apartment storeys over a banded masonry base, timber-clad corner, blue-grey panels, white window frames, faceted bays and dark awnings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.supermarketnews.com/retailers/inside-seattles-spectacular-uwajimaya-flagship-remodel",
+      "use": "Market entrance after the 2021 remodel. Dark portal, blue tiled canopies on timber posts and masonry walls with darker courses."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://seattle.gov/documents/Departments/Neighborhoods/HistoricPreservation/HistoricDistricts/InternationalDistrict/2026/ISRD042826_UwajimayaVillageFoodHall_PP.pdf",
+      "use": "City review packet, 2026. Confirms the current name, use and the corner entrance at Fifth and Weller. Its proposed mural is not modeled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/re/12092385.html",
+      "use": "Built in 2000 with 176 apartments."
+    }
+  ]
+}

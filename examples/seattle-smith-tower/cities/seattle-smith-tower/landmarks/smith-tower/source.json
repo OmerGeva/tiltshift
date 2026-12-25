@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "seattle-smith-tower/smith-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Smith Tower, 500-506 Second Avenue, Seattle. Measured from USGS lidar (2021): position, 58.3 degree rotation, 36.75 by 33 m outline with the clipped Yesler side, both light courts, 17 by 13.6 m tower, bay centers, 3.36 m storeys, main roof at 72.5 m, observation deck at 115 m, pyramid slopes, top of the glass ball at 140.7 m, cornice overhangs and main roof equipment. Heights start at 12.3 m NAVD88 at the Yesler corner. The ball height matches the published 462 ft. Estimates: the pole, not caught by the survey, follows the published 484 ft (147.5 m); one source gives 522 ft. Shopfront heights, court wall windows, tie-arch curves, bracket shapes, ornament, terrace furniture, colors and lit rooms are illustrative. Yesler Way climbs about 2 m along the building, but the model stands on level ground, so the east side starts low. The name panel and awnings are blank, with no lettering or signs. The site is about 39 m inside the north edge of the seattle-sports frame, where that pack fades out completely and the live map shows. No model of the building existed there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 24 nodes to depth 9 within 75 m of -122.33185, 47.60186. 332,231 points. Noise classes 7 and 18 excluded.",
+      "use": "Position, rotation, wall outline, light courts, window bay and floor spacing, cornice overhangs, roof equipment and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer/export?bbox=-122.33285,47.60120,-122.33085,47.60255&bboxSR=4326&imageSR=3857&size=900,900&format=png&f=image",
+      "use": "Overhead photograph, King County 2023 aerial, imagery by EagleView Technologies. Looked at only. Confirms the clipped Yesler side, courts open to the north and east, pyramid with rows of pointed openings, light penthouse behind the tower, furnished terrace at the southwest and white plant at the southeast. Nothing measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.33285,47.60120,-122.33085,47.60255&bboxSR=4326&imageSR=3857&size=600,600&format=png&f=image",
+      "use": "Overhead photograph, USGS NAIP Plus service, capture date not confirmed. Second check of the roof outline, pyramid and neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:SmithTower_Seattle_WA_USA2.jpg",
+      "use": "View from the north. Two bays on the narrow tower sides, arched ties across the court, penthouse windows, bracketed cornices, 3-2-1 openings in the pyramid, framed glass ball and pole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Smith_Tower_01.jpg",
+      "use": "View from the southeast. Three bays on each side of the east court, attic windows, cream terra cotta and plain pyramid."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:L_C_Smith_Building,_Seattle,_1914_(CURTIS_2088).jpeg",
+      "use": "1914 view. Four bays on the Yesler side, three on the south side, clipped cornice corners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://seattle.gov/documents/departments/neighborhoods/historicpreservation/historicdistricts/pioneersquare/2025/psb030525breifingsmithtowerpp.pdf",
+      "use": "Existing-condition photographs on pages 12 and 13. Granite piers with capitals, brass entrance doors in the middle bay, dark awnings, leaded band, wall lamps and divided windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/HistoricPreservation/HistoricDistricts/PioneerSquare/2025/PSB0305briefingSmithTowerSR.pdf",
+      "use": "City staff report, March 2025. Current name, 506 2nd Ave, two-storey granite base and terra-cotta upper floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Smith_Tower",
+      "use": "Address 500 Second Avenue, 1914 completion, 462 ft roof and 484 ft spire, blue-lit glass dome about 2.4 m wide."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/4149",
+      "use": "Light courts from the third floor, granite and terra-cotta cladding, bronze window frames."
+    }
+  ]
+}

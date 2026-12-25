@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-houdini/houdini",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Houdini, the Troy Block: 300 Boren Avenue N (south tower, 12 stories, 2016) and 399 Fairview Avenue N (north tower, 13 stories, 2017), Seattle. Both towers and the two kept landmark fronts stand on one block and are modeled together because Amazon uses the one name for the building that joins both landmarks. The towers are separate volumes with no shared podium. Measured from 2021 lidar, relative to the 27.5 m courtyard: position, 0.2 degree turn, both L-shaped outlines and their jogs, roofs at 47.0 m and 50.6 m, the 43 m and 47 m corner setbacks, equipment screens at 50.7 m and 54.8 m, elevator houses at 53.1 m and 57.3 m, the ledges near 7, 7.6, 14.8 and 15.1 m, the laundry roofs at 9.3 and 11.4 m, its 10.1 and 12.2 m parapets, the 13.7 m gable, four skylights and the terrace outline. Plant boxes are simplified. The real block falls about 11 m from its southeast to its northwest corner. A lot is flat, so brick fronts on Fairview and Thomas run 2 to 4 m farther down than they do in place, and the Boren warehouse roof is raised from 0.9 m to 4.3 m to keep its street front visible. Estimated by eye from photographs: 4 m floor spacing (the measured roof-to-ledge heights fit eight and nine floors), band proportions, colors, window bays, recessed lower floors, brick front openings, canopies, terrace decks, planting and trees. The Boren Avenue wall south of the jog, the north walls and the current warehouse doors were not seen in a photograph and are estimated. Lit rooms are illustrative. The live map shows a service road stub from Harrison Street ending at the north tower's surveyed wall. No garage door is modeled because its position was not verified. Left out: all sign lettering and address numerals, the restored neon sign, the courtyard sculpture and the video artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 44 nodes to octree depth 10 around 47.6214, -122.3345. 818,257 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the 27.5 m courtyard ground.",
+      "use": "Position, angle, wall lines, setbacks, roof levels, screens, elevator houses, ledges, laundry parapets, skylights and terrace. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA NAIP Plus orthoimagery, raster m_4712230_nw_10_1_20170815, flown August 15, 2017, after both towers were complete. Overhead comparison only. Two pale L-shaped roofs around a courtyard, equipment inside screens, a lower northeast corner, green roofs along Fairview and Thomas, and skylights between the towers. City and county 2023 orthophotos were not used because they are licensed from EagleView without public terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.aboutamazon.com/news/amazon-offices/the-surprising-stories-behind-the-peculiar-building-names-at-amazon",
+      "use": "Current name Houdini, and that the building joins the Troy Laundry and Boren Investment landmarks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/re/pow.html?id=12106143",
+      "use": "Tower addresses, 12 and 13 stories, two towers on one full block, cross-block connection."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://perkinswill.com/project/troy-block/",
+      "use": "Architect's photographs. Red to gray bands, blue-gray glass, silver reveals, recessed lower floors, brick fronts, gabled entrance, green roofs, courtyard steps and timber terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/relateddocuments/desrpt334borenave.pdf",
+      "use": "Boren Investment Company Warehouse designation report. Six 20-foot bays on each side, seven buttresses, three windows a bay, west loading doors, brick north and west fronts and concrete south wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://urbanrengroup.com/casestudy/troy-block",
+      "use": "Two L-shaped towers with a through-block crossing and central courtyard, completed in 2017."
+    }
+  ]
+}

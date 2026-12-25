@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-sports/seattle-hing-hay-park-bush-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Bush Hotel, 621 South Jackson Street, Seattle, beside Hing Hay Park. Measured from 2021 lidar: position, 36.5 by 32.1 m walls, both light wells, 21.0 to 21.8 m roof, 21.9 m cornice top, 22.5 m parapet, 25.0 m stair and elevator house, the larger rooftop units, 1.35 m cornice projection, belt course height and its gaps, entrance canopy, and the 3.5 m roof of the south sunroom. Estimated by eye: window sizes and spacing, shopfront divisions, cornice profile, fire escape, light-well floor and windows, flue, small vents and sunroom glazing. Alley window positions beyond the visible north end are inferred. The ground falls about 4 m from the northeast corner to the southwest. The model is flat and level with the middle of the Jackson Street sidewalk, so up to 3.6 m of the alley and park walls below that level is not shown. The painted wall sign, shop signs and the park mural are left out, with a plain painted field where the mural stands. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 28 nodes to octree depth 10 within 95 m of 47.5989, -122.3247. 378,808 returns. Noise classes 7 and 18 excluded. Heights relative to 23.2 m, near the median ground return on the Jackson Street sidewalk.",
+      "use": "Position, wall extents, light wells, roof and parapet heights, cornice projection, belt course, canopy, south addition and rooftop equipment. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/pdfhost/docs/nrhp/text/86003153.PDF",
+      "use": "Seattle Chinatown Historic District nomination, 1986, entry 18. Name, 615-627 South Jackson Street, 1915, J. M. McCauley, six stories, six storefronts, reinforced concrete, E plan with two light wells, sheet-metal belt course and bracketed cornice with dentils on Jackson and Maynard, later south additions and mural."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.rolludaarchitects.com/bush-hotel",
+      "use": "Current name, use and park location. Photos of the street corner and park side checked for window counts and rhythm, yellow walls, maroon cornice, shopfronts, fire escape landing, light-well rails and the rear mural, which is left out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pauldorpat.com/2012/01/07/seattle-now-then-the-busch-hotel/",
+      "use": "Street corner around 1925 and west wall around 2011. Alternating paired and single windows on Jackson Street, five hotel floors, shopfront layout, cornice returns and the painted wall sign, which is left out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "USGS The National Map orthoimagery, capture date not stated by the service. Overhead comparison only. Pale roof, E plan open to the south, two narrow light wells, central rooftop structure, and separation from the alley and Maynard Avenue."
+    }
+  ]
+}

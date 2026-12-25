@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-westlake-center/westlake-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Westlake Center, the four-level mall at 400 Pine Street with its attached 25-story office tower at 1601 Fifth Avenue. They share one structure and one property, so they are one object. The monorail beams, piers and trains, public paving and the three separate buildings on the west side of the block are left out. Measured from lidar, in metres above a local ground of 37.0 NAVD88: main roof 14.9, parapets 17.4, front canopy 14.6 and 70.6 long, station roof 16, skylight ridge 21.7, tower terraces 87.8 and 91.5, gable eaves 98.2 and ridge 101.3. The tower outline, its two offset roof wings, the mall outline and rooftop unit positions also come from lidar. Real ground falls from about 38.9 on the west to 34.6 on Olive Way. The lot is flat, so the north street wall is about 2.4 m short of its real base. The mall edge beside the hotel was in lidar shadow and is approximate. Estimated by eye from photos: 3.68 m storey spacing, bay widths, pier and spandrel depth, open upper terraces, shop divisions, columns, station recess depth, trusses, awning, stairs, colors and all night room patterns. On the review date the live map drew 1620 Fourth Avenue as part of the mall, so replacing the mall also removes that neighbor there. It also shows two short service ramps ending at the podium wall on Olive Way, within the 2.5 m road test. The lot was kept to the measured building. Sign areas are blank. There is no lettering, logo or artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, all 47 nodes meeting a 260 m square centred on -122.3374, 47.6119, 709,158 returns",
+      "use": "Position, 4.7 degree angle, mall and tower outline, roof and terrace levels, skylight section, equipment positions and local ground. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Checked the blue metal tower roof with offset wings and sloped glazing, white mall roof, stepped atrium skylight, angled equipment rows, long front canopy, station roof strip, and separate roofs of the three neighbors on the west side. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_PropertyInfo/MapServer/2",
+      "terms": "reference-only",
+      "use": "King County parcel attributes only. One property, Westlake Center at 400 Pine Street, holds the mall, station and tower. Mayflower Park Hotel at 405 Olive Way, 1624 Fourth Avenue and 1620 Fourth Avenue are separate and are left out. No parcel shape was requested"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Westlake_Center",
+      "terms": "reference-only",
+      "use": "Name, 400 Pine Street and 1601 Fifth Avenue addresses, 1988 opening, four mall levels, 25-story tower, monorail terminal on the third level and current operation"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.djc.com/news/re/12064064.html",
+      "terms": "reference-only",
+      "use": "2014 renovation. Coffered canopy over the dining terrace, metal panels, two-story glass front and shortened skylight"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Westlake_Mall_pano_01.jpg",
+      "terms": "reference-only",
+      "use": "Current plaza front after renovation. Column rhythm, terrace, canopy, pale entry, tower bays, open upper terraces and south gable"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_corner_of_Fourth_and_Stewart_from_Securities_Garage_01.jpg",
+      "terms": "reference-only",
+      "use": "Tower from the northwest, stepped top, blue crown glazing and window bands"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:3_Window_Washers_-_Cleaning_the_Westlake_Center_Office_Tower.jpg",
+      "terms": "reference-only",
+      "use": "Window division, spandrel depth and broad corner piers"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Center_Monorail_(Westlake_Center).jpg",
+      "terms": "reference-only",
+      "use": "Fifth Avenue station opening, white trusses, stone lower floors and blue glass end"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Center_Monorail_5th_Avenue_Station_(53826550211).jpg",
+      "terms": "reference-only",
+      "use": "Fifth Avenue shop windows, glass awning and station roof"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Westlake_Center,_circa_1988.jpg",
+      "terms": "reference-only",
+      "use": "Atrium skylight framing and the tower behind it"
+    }
+  ]
+}
