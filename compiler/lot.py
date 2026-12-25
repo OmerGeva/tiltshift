@@ -53,6 +53,16 @@ def describe(city, path):
         raise ValueError(f"{name}: set `replace` to the building's outline, so the map leaves out its own copy")
     if not all(inside(ground, *p) for f in footprints for p in f):
         raise ValueError(f"{name}: the building reaches outside `ground`")
+    # libm can round the geodetic scale one ULP differently on macOS and Linux.
+    # Reuse the reviewed frame only for the same origin and equivalent scale.
+    record = path.with_name("lot.json")
+    if record.is_file():
+        previous = json.loads(record.read_text())
+        scale = previous.get("scale")
+        if (previous.get("origin") == list(city.origin) and isinstance(scale, list) and len(scale) == 2
+                and all(type(v) in (float, int) and abs(v - computed) <= 2 * math.ulp(computed)
+                        for v, computed in zip(scale, city.scale))):
+            city.scale = tuple(scale)
     ox, oy = city.xy(*meta["at"])
     a = math.radians(meta.get("angle", 0))
 
