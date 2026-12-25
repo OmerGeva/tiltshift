@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "miami-brickell-city-centre-rise/brickell-city-centre-rise",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Rise, 88 SW 7th Street, Miami, a condominium tower on the west block of Brickell City Centre, completed in 2016 and occupied. MEASURED from the USGS FL_MiamiDade_D23 survey, above a 1.3 m NAVD88 street level: position, 1.9 degree turn, 30 by 76.5 m roof frame, level crest at 158.8 m, raised inner coping near 159.8 m, the fall of about 0.4 m per metre to 143.9 m at the north edge, slab heights, the soffit that lifts from 38 m to 48 m at the south end, garden deck at 33.1 m, the 144.1, 148 and 151.7 m roof levels, the central spine and the size of the main rooftop plant. ESTIMATED by eye: 1.45 m balcony depth, glazing line, position of the staggered glass bays and fins, raking legs, deck lobby, street cladding, canopies, small plant, plunge pools, colors and lit rooms. Published counts differ, 43 storeys in sales material and 45 floors at 158.5 m in the CTBUH database. Only the tower and the part of the base directly beneath it are modelled. The shared retail podium, garden, pool, glass canopy, Reach and the other towers are left to the map. No signs or lettering. Two larger podium outlines on the live map contain the tower, so the lot check reports them. They are not part of this model and no raised podium was drawn there in the inspected views, leaving the sides of the base exposed.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. EPSG 6438, NAVD88. Noise classes 7 and 18 excluded. Returns above 140 m within 22 by 45 m of the tower centre for the roof, and 33 to 158 m wall returns for the floors.",
+      "use": "Tower position, angle, outline, floor heights, raised south soffit, roof frame, terraces, rooftop equipment and deck height. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.19520,25.76620,-80.19360,25.76760&bboxSR=4326&imageSR=3857&size=1200,1166&format=jpg&f=image",
+      "use": "Miami-Dade County aerial imagery, opened and inspected. The service text names both 2026 and 2024, so the year is uncertain. Checked the closed white frame, narrower central spine, two pairs of terraces with plunge pools at the north end, twin-fan cooling towers on the west side, large plant box and open pit at the south, and the gap to the low building on the west. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1965,25.7650,-80.1920,25.7690&bboxSR=4326&imageSR=4326&size=1200,1066&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead, no capture date returned. Second look at the roof, the garden deck and the separate Reach tower on the east block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:BCC_Miami_2016_progress_2.jpg",
+      "use": "Wikimedia Commons, 2016, east and south faces. Stacked balcony slabs, dark fins that shift up the facade, sloping roof edge and raised south corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.flickr.com/photos/southbeachcars/25099341655/",
+      "use": "Phillip Pessar, 2016, looking west to Rise. Legs under the south corner, glass bays, white slabs and grey metal cladding of the podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/brickell/rise-brickell-city-center",
+      "use": "Building page. 43 storeys, 390 units, built 2016, Arquitectonica. Photo of the east face from the garden deck, used for bay rhythm and colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://awards-api.skyscrapercenter.com/building/rise/15156",
+      "use": "CTBUH building page. Name, address, completed in 2016, 45 floors and 158.5 m. Construction photos of the north and east faces."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=88+SW+7th+St+Miami+FL+33130&benchmark=Public_AR_Current&format=json",
+      "use": "Census geocoder. The street address falls on the 7th Street frontage of this block."
+    }
+  ]
+}
