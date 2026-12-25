@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-st-james-cathedral/st-james-cathedral",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "St. James Cathedral, 804 Ninth Avenue, First Hill, Seattle. Measured from 2021 lidar: position, 58.26 degree turn, tower centers 28.4 m apart, tower stages with cornices at 30.5 and 36.4 m, 48.8 m finials, 20.2 m nave ridge, 23.2 m choir ridge, 24 m gable wall, 24.9 m front cross, the 24 m square crossing with its square skylight, 8.4 m bowed transepts, shallow apse, aisles, side chapels, sacristies and the south chapel with its off-center ridge. Heights count from the front terrace at 97.9 m in the cloud. Estimated by eye from photographs: window sizes and spacing, front arch, doors, string courses, tower channels, lantern openings, scrolls, skylight height and chimney size. Published tower heights of 167 and 175 feet differ. The model keeps the surveyed finial. Ninth Avenue is about 4 to 6 m below the terrace. The model and lot are flat, so the terrace retaining wall, planted bank and stairs are left out. The rectory, its low link and the school building are separate and are not modeled. Statues, door reliefs, stained glass designs and lettering are left out, with blank niches and plain leaded panes in their place. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 47 nodes to octree depth 10 around 47.6077, -122.3258. 801,874 returns in a 260 m square. Noise classes 7 and 18 excluded. Heights relative to the front terrace, 97.9 m in the cloud.",
+      "use": "Position, angle, wall extents, roof planes, tower stages and measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.32715,47.60675,-122.32475,47.60835&bboxSR=4326&imageSR=3857&size=1100,1088&format=jpgpng&f=image",
+      "use": "USGS The National Map, NAIP Plus orthoimagery, public domain, capture date not shown. Overhead comparison only. Red tile nave and choir, pale flat crossing with a dark square skylight, copper apse roof, pale sacristy and transept roofs, separate rectory and school."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/St._James_Cathedral_(Seattle)",
+      "use": "Name, address, 1907 completion, dome lost in 1916 and not rebuilt, clay tile roof, skylight from the 1994 work and the 167-foot height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/4742/",
+      "use": "Heins and LaFarge design, site at Ninth and Marion, and the differing 175-foot tower height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Saint_James_Cathedral_pano_01.jpg",
+      "use": "West front in 2019. Bay arrangement, great arch, niches, pediment, cross, tower channels, cornices and materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:January_2023,_Seattle_-_036.jpg",
+      "use": "Choir, apse, sacristy and south chapel in 2023. Window types, scrolls, chimney and parapets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:January_2023,_Seattle_-_057.jpg",
+      "use": "Aisle and tower side in 2023. Three aisle windows, pilasters, clerestory windows and friezes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_St_James_17.jpg",
+      "use": "South transept, scrolls and chapel gable."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_towers_of_St._James_just_before_sunset_-_01.jpg",
+      "use": "Belfry stage, octagonal lantern, corner piers, urns and ribbed copper dome."
+    }
+  ]
+}
