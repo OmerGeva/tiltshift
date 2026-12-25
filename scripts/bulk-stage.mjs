@@ -74,33 +74,24 @@ async function build(stage){
       const lot=await plain(dirname(recipe)+'/lot.json')
       if(!lot.equals(await plain(root+'/folder/lot.json')))throw Error('Stale lot: '+id)
       fingerprint.update(lot)
-      let compiled=join(root,'overlay')
       const register=await json('examples/'+project+'/cities/'+city+'/source.json')
       const expected={...source,build:{recipe:'model.py',recipeSha256:hash('sha256',recipeBytes),sha256:hashes}}
       const matches=async folder=>isDeepStrictEqual((await json(join(folder,'city.json'))).landmarks,[item])&&
         isDeepStrictEqual(await json(join(folder,'landmarks',id,'source.json')),expected)&&
         isDeepStrictEqual(await json(join(folder,'source.json')),register)
-      if(!await matches(compiled)){
-        // Rebuild against the checked-out sources. Reuse a reviewed image
-        // only when the resulting camera and mesh hashes still match it.
-        const work=await mkdtemp(join(stage,'recompile-'))
-        const env={PATH:process.env.PATH,LANG:'C',TILTSHIFT_PROJECT:resolve('examples',project),TILTSHIFT_OUT:work}
-        await execute('.venv/bin/python',['compiler/lot.py',city],{env})
-        compiled=join(work,city)
-        if(!await matches(compiled))throw Error('Rebuild differs from reviewed model: '+city+'/'+id)
-        if(!lot.equals(await plain(dirname(recipe)+'/lot.json')))throw Error('Rebuilt lot changed: '+id)
-        for(const [path,required] of lotFiles({city,id})){
-          const rel=path.slice(city.length+1)
-          if(required||item.overview)await copyFile(join(compiled,rel),join(dest,rel))
-        }
-        await rm(work,{recursive:true})
-      }else{
-        for(const [path,required] of lotFiles({city,id})){
-          const rel=path.slice(city.length+1)
-          if(rel in hashes||!required&&!item.overview)continue
-          await copyFile(join(compiled,rel),join(dest,rel))
-        }
+      // Rebuild against the checked-out sources. Reuse a reviewed image
+      // only when the resulting camera and mesh hashes still match it.
+      const work=await mkdtemp(join(stage,'recompile-'))
+      const env={PATH:process.env.PATH,LANG:'C',TILTSHIFT_PROJECT:resolve('examples',project),TILTSHIFT_OUT:work}
+      await execute('.venv/bin/python',['compiler/lot.py',city],{env})
+      const compiled=join(work,city)
+      if(!await matches(compiled))throw Error('Rebuild differs from reviewed model: '+city+'/'+id)
+      if(!lot.equals(await plain(dirname(recipe)+'/lot.json')))throw Error('Rebuilt lot changed: '+id)
+      for(const [path,required] of lotFiles({city,id})){
+        const rel=path.slice(city.length+1)
+        if(required||item.overview)await copyFile(join(compiled,rel),join(dest,rel))
       }
+      await rm(work,{recursive:true})
       lots.push({city,id,project,source:git('rev-parse',head+':examples/'+project+'/cities')})
     }else{
       await write(join(dest,'landmarks',id,'source.json'),{...source,build:{recipe:'model.py',recipeSha256:hash('sha256',recipeBytes),sha256:hashes}})
