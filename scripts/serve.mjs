@@ -1,8 +1,9 @@
 import http from 'node:http';
 import {pathToFileURL} from 'node:url';
+import {randomUUID} from 'node:crypto';
 import {createReadStream} from 'node:fs';
-import {mkdir,readFile,rename,stat,writeFile} from 'node:fs/promises';
-import {dirname,extname,resolve,sep} from 'node:path';
+import {mkdir,readFile,rename,rm,stat,writeFile} from 'node:fs/promises';
+import {basename,dirname,extname,join,resolve,sep} from 'node:path';
 import {createGzip} from 'node:zlib';
 import {readPinned,release} from './tiles.mjs';
 import {tiled} from './pack.mjs';
@@ -28,9 +29,9 @@ export function server({tiles=resolve('tiles'),overlay,site=process.env.TILTSHIF
     pinned??=release();
     const bytes=await readPinned(await pinned,name);
     await mkdir(dirname(file),{recursive:true});
-    const part=file+'.'+process.pid+'.part';
-    await writeFile(part,bytes);
-    await rename(part,file);
+    const part=join(dirname(file),'.'+basename(file)+'.'+randomUUID()+'.part');
+    try{await writeFile(part,bytes);await rename(part,file)}
+    finally{await rm(part,{force:true})}
   }
   return http.createServer(async (req,res)=>{
   try {

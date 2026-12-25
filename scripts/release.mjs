@@ -201,7 +201,7 @@ async function again(){
   const {models,lots=[]}=JSON.parse(await readFile(take+'/release.json','utf8'))
   if(!models.every(m=>m.length===2&&m.every(s=>/^[a-z0-9-]+$/.test(s))))throw Error('Unexpected model name in the build')
   git('checkout','--quiet','--detach','origin/main')
-  await node('scripts/tiles.mjs',...made||take?['pull','--models']:[])
+  await node('scripts/tiles.mjs',...(made||take?['pull','--models']:[]))
   await deploy(models,lots,'HEAD')
 }
 let prepared=false
@@ -216,7 +216,7 @@ async function main(){
   // Main may have brought a new library. Find out before the long part.
   await checkInstalled()
   // Start from the pinned release. Everything else counts as a change.
-  await node('scripts/tiles.mjs',...made||take?['pull','--models']:[])
+  await node('scripts/tiles.mjs',...(made||take?['pull','--models']:[]))
   await node('scripts/model.mjs','sources')
   await leftovers()
   const models=await pending(),lots=await pendingLots(path=>git('rev-parse','HEAD:'+path)),from=pull&&inputs()
