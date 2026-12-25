@@ -52,6 +52,64 @@ console.log(JSON.stringify(process.argv[3].endsWith('/main')?{object:{sha:TIP}}:
   assert.equal(git('rev-parse','main'),conflict)
 })
 
+test('workflow preparation requires the merged bytes at the same path on an upstream branch',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'workflow-merge-'))
+  t.after(()=>rm(dir,{recursive:true,force:true}))
+  const git=(...args)=>execFileSync('git',args,{cwd:dir,encoding:'utf8'}).trim()
+  git('init','-q','-b','main')
+  git('config','user.name','Test')
+  git('config','user.email','test@example.org')
+  git('config','commit.gpgsign','false')
+  git('remote','add','origin',dir)
+  const path='.github/workflows/release.yml'
+  await mkdir(join(dir,'.github/workflows'),{recursive:true})
+  const write=async(name,timeout)=>{
+    await writeFile(join(dir,path),'name: '+name+'\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    timeout-minutes: '+timeout+'\n')
+    git('add',path)
+    git('commit','-qm',name)
+    return git('rev-parse','HEAD')
+  }
+  await write('Release',5)
+  git('switch','-qc','proposal')
+  const head=await write('Publish',5)
+  git('update-ref','refs/pull/234/head',head)
+  git('update-ref','refs/remotes/origin/proposal',head)
+  git('switch','-q','main')
+  const tip=await write('Release',10)
+  git('update-ref','refs/remotes/origin/main',tip)
+  const tree=git('merge-tree','--write-tree',tip,head)
+  const combined=git('commit-tree',tree,'-p',tip,'-p',head,'-m','sync')
+  git('update-ref','refs/pull/234/merge',combined)
+  await writeFile(join(dir,'gh'),`#!/usr/bin/env node
+const {TIP,HEAD}=process.env
+console.log(JSON.stringify(process.argv[3].endsWith('/main')?{object:{sha:TIP}}:
+  {head:{sha:HEAD},base:{ref:'main'},state:'open'}))`,{mode:0o755})
+  const output=join(dir,'output')
+  const plan=revision=>execFileSync(process.execPath,[resolve('scripts/release-queue.mjs'),'plan'],{
+    cwd:dir,stdio:'pipe',env:{...process.env,PATH:dir+delimiter+process.env.PATH,BASE:'',PULL:'234',
+      HEAD:revision,TIP:tip,GITHUB_OUTPUT:output}})
+  // A successful synthetic merge is insufficient. A copy under a different
+  // name on an upstream branch also cannot authorize this path.
+  git('switch','-qc','renamed',combined)
+  git('mv',path,'.github/workflows/other.yml')
+  git('commit','-qm','rename')
+  git('update-ref','refs/remotes/origin/renamed','HEAD')
+  git('switch','-q','main')
+  assert.throws(()=>plan(head),/Merge main into the PR branch/)
+  await assert.rejects(readFile(output),{code:'ENOENT'})
+  git('update-ref','refs/remotes/origin/reviewed',combined)
+  plan(head)
+  const expected='kind=code\ntree='+tree+'\nbase='+tip+'\nsite=true\n'
+  assert.equal(await readFile(output,'utf8'),expected)
+  git('update-ref','-d','refs/remotes/origin/reviewed')
+  git('update-ref','refs/pull/234/head',combined)
+  assert.throws(()=>plan(combined),/Merge main into the PR branch/)
+  git('update-ref','refs/remotes/origin/proposal',combined)
+  plan(combined)
+  assert.equal(await readFile(output,'utf8'),expected+expected)
+  assert.equal(git('rev-parse','HEAD'),tip)
+})
+
 test('wait only for the exact live revision and fail closed on persistent lag',async()=>{
   const delays=[],wait=async ms=>delays.push(ms)
   const read=async()=>({revision:delays.length===2?'new':'old',id:'parent'})
@@ -116,7 +174,7 @@ test('a site release during model compilation requests a fresh build without pub
   const tip=git('rev-parse','HEAD'),output=join(dir,'output'),dispatch=join(dir,'dispatch')
   await writeFile(join(dir,'release.json'),JSON.stringify({base}))
   const env={...process.env,AWS_ACCESS_KEY_ID:'local',AWS_SECRET_ACCESS_KEY:'local',MODEL_STAGE:join(dir,'catalog'),
-    OPERATION:'release',GITHUB_OUTPUT:output,PULL:'223',HEAD:head,BASE:'',REPLAN_COUNT:'1',APPROVED_AT:'2026-12-25T12:12:14Z'}
+    OPERATION:'release',GITHUB_OUTPUT:output,GITHUB_EVENT_NAME:'',PULL:'223',HEAD:head,BASE:'',REPLAN_COUNT:'1',APPROVED_AT:'2026-12-25T12:12:14Z'}
   const stage=(extra={})=>execFileSync(process.execPath,[resolve('scripts/release.mjs'),'--publish',dir,'--pull','223','--head',head],
     {cwd,stdio:'pipe',env:{...env,...extra}})
   assert.throws(()=>stage({OPERATION:'stage'}),/inputs to the model build changed/)
@@ -138,6 +196,22 @@ else process.exit(2)`,{mode:0o755})
   assert.equal(await readFile(output,'utf8'),'rebuild=true\nrestaged=true\n')
   assert.deepEqual(JSON.parse(await readFile(dispatch)).slice(-8),
     ['-f','pull_request=223','-f','head='+head,'-f','replan_count=2','-f','approved_at='+env.APPROVED_AT])
+  const source=join(dir,'event.json'),digest='a'.repeat(64)
+  const event={GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_EVENT_PATH:source}
+  const prepare=extra=>writeFile(source,JSON.stringify({inputs:{pull_request:'223',head,bulk_review:digest,...extra}}))
+  await writeFile(dispatch,'')
+  for(const extra of [{head:tip},{pull_request:'123'},{bulk_review:'arbitrary-path'}]){
+    await prepare(extra)
+    assert.throws(()=>report(event),/Bulk review does not match/)
+  }
+  assert.equal(await readFile(dispatch,'utf8'),'')
+  await prepare()
+  report(event)
+  assert.deepEqual(JSON.parse(await readFile(dispatch)).slice(-6),
+    ['-f','replan_count=2','-f','approved_at='+env.APPROVED_AT,'-f','bulk_review='+digest])
+  await writeFile(dispatch,'')
+  report({...event,GITHUB_EVENT_NAME:'issue_comment'})
+  assert.equal(JSON.parse(await readFile(dispatch)).includes('bulk_review='+digest),false)
 })
 
 test('measure from approval through activation and ledger confirmation separately',async()=>{

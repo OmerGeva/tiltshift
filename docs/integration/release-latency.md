@@ -4,6 +4,10 @@ When a writer opens a ready model PR, GitHub can compile it and stage a Worker w
 
 **Ready to ship** in the bot comment means a staged version exists for the displayed main revision. A writer can tick **Release to tiltshiftmaps.com** after reviewing the named commit. That one action authorizes testing, merging and production activation. If a new commit arrives, review the new revision before releasing. A writer can also release before staging completes. Allow time for the remaining work.
 
+### When two PRs edit a workflow
+
+The release token can reuse [a workflow already on a branch in this repository](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes). If Git merges two edits to the same workflow, the combined file can be new even when there is no conflict. The plan checks the path and file contents before building. If it stops here, merge main into the PR branch, push the combined file to this repository and review the updated commit before checking the box.
+
 ## Preparing an outside contribution
 
 Review the full diff, including the model recipe. To prepare a trusted model from a contributor without write access, a writer can run this from the upstream repository with the reviewed PR number and full commit ID.
@@ -22,3 +26,5 @@ For a prepared checkbox, open the **Release checkbox** run and its **publish** j
 The publish job summary measures from the GitHub checkbox edit. It includes runner startup, queueing and any automatic retries. The first time ends when Cloudflare acknowledges activation. The second includes confirmation from the public site and the authorship ledger. Allow for further edge propagation and final checks of records and share images. Direct manual workflow runs without a checkbox timestamp omit the timing summary.
 
 If the staged parent or deployment changed, expect a new plan. A changed PR requires fresh approval. If a release failed after merging, inspect the publish log and the live revision at `/api/authorship/head` before rerunning failed jobs. Never force a replacement of main.
+
+For a bulk release dispatched with a reviewed archive, an automatic retry carries the original `bulk_review` digest for that PR and commit. A new build checks the archive again. A checkbox edit cannot supply or change the digest.
