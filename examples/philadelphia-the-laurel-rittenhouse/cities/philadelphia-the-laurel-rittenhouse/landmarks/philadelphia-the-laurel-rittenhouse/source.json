@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-laurel-rittenhouse/philadelphia-the-laurel-rittenhouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Laurel Rittenhouse, 1911 Walnut Street, a 48-storey residential tower completed in 2022, with its own low retail wing on Sansom Street and the deck between them over Moravian Street. Measured from the 2015 USGS lidar: the Walnut lot of about 29.5 by 42.6 m, the Sansom lot of about 53 by 26 m, the gap between them, street bearing and flat grade. The survey shows the lots empty, so it gives no building heights. Published: 604 ft (184.1 m) height, 48 storeys, three retail levels and a north podium reported as three or four storeys. Some sources state 599 ft. Estimated by eye: tower plan inside the lot, floor heights, setback near floors 26 and 27, east overhang, balcony positions, crown height, wing heights of 16.4 and 12.4 m, deck extent, roof plant, planting, colors, rear openings and occupied rooms. Philadelphia reserves rights in its footprint data, so none was used. The ground outline crosses Moravian Street in a 1 m strip hidden under the deck, which the live map check reports as reaching a service road. Signs are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT returns within 110 m of 39.9506 N, 75.17315 W, all depths, classes 1 and 2, rotated 9.2 degrees clockwise. Wall and ground breaks along and across the vacant Walnut Street and Sansom Street lots.",
+      "use": "Lot outline, position, setback from neighbors, Moravian Street gap and flat grade near 14 m. The survey predates the building.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_42101_roads, Walnut St, Moravian St, Sansom St and S 20th St between 19th and 20th Streets",
+      "use": "Bearing of the street grid and check of the frontages.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-75.1740,39.9500,-75.1722,39.95138&bboxSR=4326&imageSR=26918&size=1000,1000&format=jpg&f=image",
+      "use": "USDA NAIP via USGS, m_3907507_ne_18_060_20220510, flown 2022-05-10. Overhead check of a pale rectangular roof with a recessed plant deck, longer north to south, and a separate flat-roofed wing between Moravian and Sansom Streets. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2023/MapServer",
+      "use": "City of Philadelphia 2023 aerial, viewed only. Two large fans at the north end of the roof, a white L-shaped lift house, two roof levels on the wing and a deck across Moravian Street. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Laurel_Rittenhouse.jpg",
+      "use": "CC0 photo, 2024-01-27. North and west faces, balcony stacks, plain glass strip, glass crown and mid-height break."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Laurel_Rittenhouse_Square_b.jpg",
+      "use": "CC0 photo, 2025-10-17. North and east faces, balcony channels and east overhang."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Laurel_Rittenhouse_Square_f.jpg",
+      "use": "CC0 photo, 2025-10-17. South and east faces, setback toward Walnut Street, corner balconies, pale floor bands and recessed base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Laurel",
+      "use": "Current name, 604 ft height, 48 floors and retail facing Walnut, Sansom and 20th Streets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/id/26891",
+      "use": "Completed status and the alternative 599 ft height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://phillyyimby.com/2022/08/exterior-work-nearly-complete-at-the-laurel-rittenhouse-in-rittenhouse-square-center-city.html",
+      "use": "Address, 604 ft height, 48 storeys and four-storey structure to the north."
+    }
+  ]
+}
