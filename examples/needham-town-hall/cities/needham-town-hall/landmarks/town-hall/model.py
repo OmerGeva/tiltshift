@@ -32,7 +32,7 @@ DECK = "7c8084"
 IRON = metal("25282b")
 GOLD = brass("e0b042")
 PANE = glass("3b4a55")
-LAMP = warm("3b4a55")                # reads as clear glass by day, lit at night
+LAMP = warm("3b4a55")                # the same glass by day, lit at night
 GLOBE = warm("f1dfba")
 
 HALF = 17.4                       # outer face of the gable ends
@@ -54,7 +54,7 @@ def bars(w, s, z, width, h, across, up, out, tint=TRIM, t=.045):
         w.panel(s, z + h * i / up - t / 2, width, t, tint, out + .004)
 
 
-def arched(m, w, s, z, width, h, lit=False, across=4, up=4, trim=.15, key=True):
+def arched(m, w, s, z, width, h, across=4, up=4, trim=.15, key=True, lit=False):
     """A round-headed sash window with a fanlight, in a pale wood frame."""
     n = 10 if m.detail else 5
     w.arch(s, z - trim * .6, width + 2 * trim, h + trim * 1.6, TRIM, .06, n)
@@ -75,7 +75,7 @@ def arched(m, w, s, z, width, h, lit=False, across=4, up=4, trim=.15, key=True):
         w.box(s, z - .24, width + .45, .3, .14, STONE)
 
 
-def sash(m, w, s, z, width, h, lit=False, across=3, up=4):
+def sash(m, w, s, z, width, h, across=3, up=4, lit=False):
     w.panel(s, z - .1, width + .22, h + .2, TRIM, .06)
     w.panel(s, z, width, h, LAMP if lit else PANE, .10)
     w.panel(s, z + h / 2 - .035, width, .07, TRIM, .13)
@@ -175,15 +175,16 @@ def south(m):
     rusticate(m, w, [(HALF + x - 1.05, HALF + x + 1.05) for x in BAYS[2:5]])
     for i, x in enumerate([-END] + BAYS + [END]):
         if abs(x) > 4:
-            arched(m, w, HALF + x, 2.35, 1.4, 2.4, i in (1, 7), key=False)
-    for i, x in enumerate(BAYS):
-        arched(m, w, HALF + x, 5.98, 2.0, 4.0, i in (1, 4, 5), 5, 6)
+            arched(m, w, HALF + x, 2.35, 1.4, 2.4, key=False, lit=i in (1, 7))
+    # The upper floor was built as one large hall, so it lights as one room.
+    for x in BAYS:
+        arched(m, w, HALF + x, 5.98, 2.0, 4.0, 5, 6, lit=True)
         w.panel(HALF + x, 6.98, 2.1, .06, IRON, .2)
         if m.detail:
             for j in range(9):
                 w.panel(HALF + x - 1 + j * .25, 6.05, .035, .94, IRON, .2)
-    for x, lit in ((-END, True), (END, False)):
-        sash(m, w, HALF + x, 6.7, 1.25, 2.4, lit)
+    for x in (-END, END):
+        sash(m, w, HALF + x, 6.7, 1.25, 2.4, lit=True)
         if m.detail:
             w.panel(HALF + x, 9.75, 1.9, .06, JOINT, .022)
     for i in range(8):
@@ -240,28 +241,28 @@ def ends(m):
         w.arch(mid, FLOOR + 2.35, 1.4, .95, LAMP, .13, 8)
         w.panel(mid, FLOOR, 1.3, 2.15, "4b3a30", .13)
         w.panel(mid, FLOOR + .9, .95, 1.1, PANE, .16)
-        for s, lit in ((-4.6, side > 0), (4.6, False)):
-            arched(m, w, mid + s, 2.35, 1.4, 2.4, lit, key=False)
-            sash(m, w, mid + s * 1.06, 9.2, .85, 1.75, False, 2)
+        for s in (-4.6, 4.6):
+            arched(m, w, mid + s, 2.35, 1.4, 2.4, key=False, lit=side * s < 0)
+            sash(m, w, mid + s * 1.06, 9.2, .85, 1.75, 2)
         w.arch(mid, 7.7, 3.3, 5.35, SHADE, .02, 12 if m.detail else 6)
         for s in (-1.12, 1.12):
-            w.panel(mid + s, 7.7, .62, 3.1, PANE, .1)
+            w.panel(mid + s, 7.7, .62, 3.1, LAMP, .1)
             for d in (-.36, .36):
                 w.box(mid + s + d, 7.7, .15, .3, 3.15, TRIM)
             w.box(mid + s, 10.8, .95, .42, .32, TRIM)
-        arched(m, w, mid, 7.75, 1.35, 4.55, side < 0, 4, 7, trim=.17, key=False)
+        arched(m, w, mid, 7.75, 1.35, 4.55, 4, 7, trim=.17, key=False, lit=True)
         w.box(mid, 13.05, .4, .3, .55, STONE)
         if side < 0 and m.detail:
             for s in (-3.0, -2.35, 2.35, 3.0):
-                w.panel(mid + s, 6.7, .26, 1.0, PANE, .05)
+                w.panel(mid + s, 6.7, .26, 1.0, LAMP, .05)
         balcony(m, w, mid)
         for i in range(4):
             m.box(side * (HALF + .2 + .3 * (3 - i) / 2 + .2), 0, 0, .7 + .3 * (3 - i), 2.6, .3 * (i + 1), GRANITE)
         # Rear addition: one arched window under one tall sash.
         x = HALF - .05
         w = m.wall((side * x, BACK0 if side > 0 else BACK1), (side * x, BACK1 if side > 0 else BACK0))
-        arched(m, w, w.length / 2, 2.35, 1.3, 2.4, False, key=False)
-        sash(m, w, w.length / 2, 5.85, 1.35, 2.9, side < 0, 4, 6)
+        arched(m, w, w.length / 2, 2.35, 1.3, 2.4, key=False)
+        sash(m, w, w.length / 2, 5.85, 1.35, 2.9, 4, 6, lit=side < 0)
         w.box(w.length / 2, 8.85, 1.95, .4, .28, TRIM)
 
 
@@ -342,8 +343,8 @@ def north(m):
     m.box(0, BACK1, 0, 2 * x, .28, 1.5, GRANITE)
     m.box(0, BACK1, BAND, 2 * x, .3, .36, STONE)
     for i, u in enumerate(REAR):
-        arched(m, w, x + u, 2.35, 1.5, 2.6, i in (1, 6), key=False)
-        sash(m, w, x + u, 5.85, 1.35, 2.7, i in (2, 3, 8), 4, 6)
+        arched(m, w, x + u, 2.35, 1.5, 2.6, key=False, lit=i in (1, 6))
+        sash(m, w, x + u, 5.85, 1.35, 2.7, 4, 6, lit=i in (2, 3, 8))
         w.panel(x + u, .43, 1.4, .69, PANE, .2)
         if m.detail:
             w.panel(x + u, 8.65, 1.75, .26, STONE, .08)
