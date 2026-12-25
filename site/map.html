@@ -14,15 +14,29 @@
 <body>
 <h1 id="heading" class="sr">New York 3D map</h1>
 <main id="map"></main>
-<header class="pane">
-  <a href="/"><strong>tiltshift</strong></a>
-  <label><select id="city" aria-label="City">
+<div id="strip" aria-hidden="true"></div>
+<header>
+ <div id="search" class="pane">
+  <div class="bar">
+   <label><select id="city" aria-label="City">
     <option value="new-york">New York</option>
     <option value="boston">Boston</option>
     <option value="san-francisco">San Francisco</option>
     <option value="austin">Austin</option>
     <option value="washington-dc">Washington, DC</option>
-  </select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label>
+   </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
+   <form class="ph-no-capture" role="search" autocomplete="off">
+    <input type="text" role="combobox" aria-label="Search addresses and landmarks" placeholder="Search" aria-expanded="false" aria-controls="found" aria-autocomplete="list" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80">
+    <button type="button" class="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+   </form>
+  </div>
+  <div class="found ph-no-capture"><div>
+   <ul id="found" role="listbox" aria-label="Suggestions"></ul>
+   <div class="bones" aria-hidden="true" hidden><p><i></i><span></span></p><p><i></i><span></span></p><p><i></i><span></span></p></div>
+   <p class="note" role="status" hidden></p>
+   <p class="credit" hidden>Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+  </div></div>
+ </div>
 </header>
 <aside class="pane">
  <a id="drive" title="Preview a Fifth Avenue drive" aria-label="Preview a Fifth Avenue drive" href="/navigation.html">
@@ -32,7 +46,6 @@
   <svg viewBox="0 0 24 24" class="moon"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
   <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
  </button>
- <button id="labels" title="Place labels" aria-label="Place labels" aria-pressed="false">Aa</button>
 </aside>
 <button id="share" class="pane" disabled title="Copy map link" aria-label="Copy map link">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg>

@@ -7,8 +7,13 @@ import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
 import {worldCities,cityView,cityNear} from './ui/world-cities.js'
 import {loadStations,placesFor,stationCredit} from './ui/places.js'
+import {addSearch} from './ui/search.js'
+import {addPin} from './ui/found.js'
+import {fillStrip} from './ui/strip.js'
 
 const $=id=>document.getElementById(id)
+// Before anything measures the map.
+fillStrip()
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
 const query=new URLSearchParams(location.search)
 const readView=()=>{
@@ -22,9 +27,17 @@ const {windows,first}=typeof __TERRAIN__==='undefined'?{}:__TERRAIN__
 const preferred=query.get('city'),placeId=query.get('place')
 // These have a view but no pack, so they open like a shared camera.
 if(!viewpoint.center)viewpoint=cityView(preferred)??viewpoint
-const listCities=()=>worldCities.map(c=>new Option(c.name,c.id))
+// The menu lists cities with enough to explore. The other places open from the
+// search, a link or a look around, and join the menu only while they are on.
+const enough=10
+let regions=worldCities,guest
+function setCity(id=''){
+  if(guest?.value!==id){guest?.remove();guest=undefined}
+  const extra=!Array.from(city.options).some(o=>o.value===id)&&regions.find(c=>c.id===id)
+  if(extra)city.add(guest=new Option(extra.name,extra.id))
+  city.value=id
+}
 const near=()=>viewpoint.center&&cityNear(viewpoint.center,viewpoint.zoom)?.id
-city.append(...listCities())
 const opening=viewpoint.center?undefined:Array.from(city.options).find(o=>o.value===preferred)?.value||
   (preferred||placeId?undefined:city.value)
 let redirect=startFiles(opening,{
@@ -33,7 +46,8 @@ let redirect=startFiles(opening,{
   // would make some phones download it twice.
   world:()=>import('./instant/map.js').catch(()=>{})
 })
-let night=isNight(query),labels=query.get('labels')!=='0'
+let night=isNight(query)
+const labels=query.get('labels')!=='0'
 let noticeTimer
 function notify(text){
   const output=$('notice')
@@ -48,12 +62,14 @@ function colors(){
   $('light').setAttribute('aria-label',$('light').title)
 }
 colors()
-$('labels').setAttribute('aria-pressed',labels)
 // Preserve taps even before the catalog arrives. A later destination
 // replaces any camera steps aimed at the previous one.
 const taps=[]
-for(const id of ['plus','minus','north','light','labels','next','prev'])$(id).onclick=()=>taps.push(id)
+for(const id of ['plus','minus','north','light','next','prev'])$(id).onclick=()=>taps.push(id)
 let requested,locateRequested=false
+// Typing works right away. A choice waits for the map if it has to.
+let whereabouts=()=>city.value
+const finder=addSearch($('search'),{city:()=>city.value,near:()=>whereabouts()})
 $('locate').onclick=()=>{locateRequested=true}
 function entitle(place){
   const name=city.selectedOptions[0]?.text||'World'
@@ -68,12 +84,12 @@ function earlyMenu(id,placeId){
   // The page already names the place. A crawler may never get to the map.
   if(known||!placeId)entitle(known&&home.name)
 }
-if(opening)city.value=opening
+if(opening)setCity(opening)
 else{
   const waiting=new Option(viewpoint.center?'World':'Places','',true,true)
   waiting.disabled=waiting.hidden=true
   city.add(waiting,0)
-  if(near())city.value=near()
+  if(near())setCity(near())
 }
 earlyMenu(opening,placeId)
 city.onchange=()=>{
@@ -87,12 +103,6 @@ function replay(){
 }
 const north=bearing=>{$('north').firstElementChild.style.transform='rotate('+(-bearing)+'deg)'}
 function styleControls(scene){
-  $('labels').onclick=()=>{
-    labels=!labels
-    scene.setLabels(labels)
-    $('labels').setAttribute('aria-pressed',labels)
-    updateURL()
-  }
   $('light').onclick=()=>{
     night=!night;scene.setTheme(night?'night':'day')
     colors();updateURL()
@@ -155,6 +165,7 @@ async function start(){
   for(const home of homes())if(!catalog.cities.some(c=>c.id===home.id))catalog.cities.push(home)
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
+  finder.index(cities)
   if(requested)viewpoint=cityView(requested)??{}
   const at=viewpoint.center&&regionAt(catalog.cities,[...viewpoint.center,viewpoint.zoom])
   const region=viewpoint.center?at:cities.find(c=>c.id===(requested||preferred))||
@@ -166,8 +177,11 @@ async function start(){
   // supplied the data when the user opens a worldwide view.
   const world=new Option('World','')
   world.disabled=world.hidden=true
-  city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)),...listCities())
-  city.value=region?.places.length?region.id:near()??''
+  regions=[...cities,...worldCities]
+  guest=undefined
+  const main=cities.filter(c=>c.places.filter(p=>p.group!=='detail').length>=enough)
+  city.replaceChildren(world,...main.map(c=>new Option(c.name,c.id)))
+  setCity(region?.places.length?region.id:near())
   function populate(id,browsing=false){
     const choices=cities.find(r=>r.id===city.value)?.places.filter(l=>l.group!=='detail'||l.id===id)??[]
     place.closest('nav').hidden=!choices.length
@@ -196,7 +210,7 @@ async function start(){
   let scene
   const policy=()=>({places:placesFor(city.value),destination:place.value||undefined,safeAreas:controls.areas})
   const refreshLabels=()=>scene?.setLabelOptions(policy())
-  const controls=labelAreas($('map'),'.pane,#credits',refreshLabels)
+  const controls=labelAreas($('map'),'header,.pane:not(#search),#credits,#strip',refreshLabels)
   // Only MapLibre needs this sheet. Give the first streets and their
   // landmark the connection until the preview draws. A stalled preview
   // can still fall back to MapLibre, so don't wait indefinitely.
@@ -395,7 +409,7 @@ async function start(){
     // A location fix should never turn into a share link.
     if(riding||privateView||event.geolocateSource||locating())return
     viewpoint=layer.getView()
-    if(cityView(city.value)&&!near()){city.value='';populate(undefined,true)}
+    if(cityView(city.value)&&!near()){setCity();populate(undefined,true)}
     updateURL()
   })
   if(touched)viewpoint=layer.getView()
@@ -413,8 +427,11 @@ async function start(){
   map.on('moveend',()=>{zoomTarget=undefined})
   $('plus').onclick=e=>stepZoom(1,e)
   $('minus').onclick=e=>stepZoom(-1,e)
+  const pin=addPin(map,library)
   function go(){
     stopRide()
+    pin.clear()
+    finder.reset()
     viewpoint={}
     privateView=false
     refreshLabels()
@@ -432,7 +449,7 @@ async function start(){
     finally{choosing=false}
     updateURL()
   }
-  city.onchange=()=>{populate();go()}
+  city.onchange=()=>{setCity(city.value);populate();go()}
   place.onchange=go
   $('next').onclick=()=>step(1)
   $('prev').onclick=()=>step(-1)
@@ -448,11 +465,35 @@ async function start(){
   layer.addEventListener('region',()=>{
     credit(layer.regions)
     if(layer.city&&city.value!==layer.city&&cities.some(r=>r.id===layer.city)&&!map.isMoving()){
-      city.value=layer.city;populate(undefined,true);refreshLabels();updateURL()
+      setCity(layer.city);populate(undefined,true);refreshLabels();updateURL()
     }
   })
   layer.addEventListener('error',()=>notify('Some map detail could not load.'))
   if(pendingPlace){pendingPlace=false;notify('');go()}
+  // About 1 km is enough to prefer what is around the middle of the map. A
+  // visitor's own location stays here, and gives no more than the city. From
+  // further out the middle says little, and across the globe nothing.
+  whereabouts=()=>{
+    const own=privateView||locating(),zoom=map.getZoom()
+    if((own||zoom<12)&&main.some(c=>c.id===layer.city))return layer.city
+    if(own||zoom<6)return ''
+    const {lng,lat}=map.getCenter().wrap(),digits=zoom<12?1:2
+    return lng.toFixed(digits)+','+lat.toFixed(digits)
+  }
+  finder.connect(item=>{
+    if(!item)return pin.clear()
+    clearTimeout(clickTimer)
+    const to=item.city??regionAt(cities,[...item.center,17])?.id??'',away=city.value!==to
+    setCity(to)
+    if(item.kind==='landmark'){populate(item.id);go();return}
+    // An address is not one of the landmarks in the menu.
+    if(away)populate(undefined,true)
+    place.value=''
+    stopRide()
+    privateView=false
+    refreshLabels()
+    pin.fly(item)
+  })
   replay()
   if(!status.hidden){
     // Let adjoining tiles join the first street tile for up to 80 ms.

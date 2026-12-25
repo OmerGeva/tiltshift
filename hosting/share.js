@@ -1,4 +1,6 @@
 import {frame} from './snapshot.js'
+// The world cities with a picture, written by scripts/share-images.mjs.
+import pictures from './world-stills.json' with {type:'json'}
 import {isNight} from '../site/ui/theme.js'
 import {regionAt} from '../site/ui/startup.js'
 import {cityNear,worldCities} from '../site/ui/world-cities.js'
@@ -6,12 +8,11 @@ import {mapHeading,mapTitle} from '../site/ui/title.js'
 import {description,escape,facts,mapLink,pageLink,script,site} from './search.js'
 
 // Use the same city selection for metadata and for expired captures.
-export function describe(url,index,dynamic=true){
+export function describe(url,cities,dynamic=true,stills=pictures){
   const q=url.searchParams,id=q.get('place'),view=(q.get('view')||'').split(',').map(Number)
   const camera=view.length===6&&view.every(Number.isFinite)
   // A city without a pack has a view and no places. Its link opens there,
   // like a shared camera, so its card follows that view as well.
-  const cities=index.filter(c=>!c.world)
   const opening=camera?view:worldCities.find(c=>c.id===q.get('city'))?.view
   const city=opening?regionAt(cities,opening):cities.find(c=>c.id===q.get('city'))||
     cities.find(c=>c.places.some(p=>p.id===id))||cities.find(c=>c.id==='new-york')
@@ -31,14 +32,14 @@ export function describe(url,index,dynamic=true){
   // already contains both catalog portraits, so production needs no render.
   if(!shot&&place?.stale&&place.portrait)portrait=true
   // Use the wider view for a building that has no picture of its own.
-  const scene=!place&&around&&index.find(c=>c.world&&c.id===around.id&&c.still)
+  const scene=!place&&around&&stills[around.id]
   const revision=place?.revision
   const version=revision?'?v='+revision:''
   const snapshot=shot&&shot.path+(!shot.id&&revision?'&v='+revision:'')
   const name=city?.name||opening&&around?.name||'World'
   const title=[selected?.name,name].filter(Boolean).join(' · ')
   const alt=shot?title+' map view':place?place.name+', '+city.name+' in 3D':scene?around.name+' in 3D':'World map'
-  const path=shot?snapshot:scene?'/share/'+scene.id+'/view-'+theme+'.jpg?v='+scene.version:!place?'/home/earth-'+theme+'-small.webp':portrait?
+  const path=shot?snapshot:scene?'/share/'+around.id+'/view-'+theme+'.jpg?v='+scene:!place?'/home/earth-'+theme+'-small.webp':portrait?
     '/home/license/portraits/'+city.id+'/'+place.id+'-'+theme+'.webp'+version:
     '/share/'+city.id+'/'+place.id+'-'+theme+'.jpg'+version
   const [width,height]=shot?[shot.width,shot.height]:!place&&!scene?[1344,1032]:portrait?[720,864]:[1200,630]

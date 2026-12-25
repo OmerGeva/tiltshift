@@ -2,7 +2,7 @@
 // from site/cities.json is just its id, such as paris. It needs the network.
 // Only the standalone Somerset example uses remote tiles.
 import {chromium} from 'playwright'
-import {hash} from 'node:crypto'
+import {createHash,hash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {server} from './serve.mjs'
 import {homes} from './homes.mjs'
@@ -48,6 +48,7 @@ async function capture(){
 }
 // The world map draws these, so use the explorer without its controls and
 // print every source it lists, the way the city pictures do.
+const pictures='hosting/world-stills.json'
 async function captureView({id,view}){
   const [lon,lat,zoom,pitch,bearing,altitude]=view,dir='hosting/shares/'+id
   await mkdir(dir,{recursive:true})
@@ -75,6 +76,11 @@ async function captureView({id,view}){
     console.log(id,theme)
     await page.close()
   }
+  // The link previews read this, so a new picture also gets a new address.
+  const both=createHash('sha256'),known=JSON.parse(await readFile(pictures))
+  for(const theme of ['day','night'])both.update(await readFile(dir+'/view-'+theme+'.jpg'))
+  known[id]=both.digest('hex').slice(0,16)
+  await writeFile(pictures,JSON.stringify(Object.fromEntries(Object.entries(known).sort()),null,2)+'\n')
 }
 try{
   await new Promise(resolve=>host.once('listening',resolve))

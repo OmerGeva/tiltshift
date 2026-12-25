@@ -21,7 +21,8 @@
       "/*.css",
       "/start/*.json",
       "/hello/*",
-      "/snapshot"
+      "/snapshot",
+      "/search"
     ]
   },
   "r2_buckets": [
@@ -42,6 +43,22 @@
       "namespace_id": "127",
       "simple": {
         "limit": 15,
+        "period": 60
+      }
+    },
+    {
+      "name": "SEARCH_LIMIT",
+      "namespace_id": "131",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "SEARCH_TOTAL",
+      "namespace_id": "132",
+      "simple": {
+        "limit": 240,
         "period": 60
       }
     }

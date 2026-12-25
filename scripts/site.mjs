@@ -4,8 +4,10 @@
 //   npm run site               build into .cache/site
 //   npm run site -- serve      build, then look at it on this computer
 //   npm run site -- deploy     build, then put it live
+//   npm run site -- search off  stop address search on the live site, or on
 import {spawnSync} from 'node:child_process'
-import {createHash,hash} from 'node:crypto'
+import {hash} from 'node:crypto'
+import {mkdirSync,writeFileSync} from 'node:fs'
 import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -14,7 +16,6 @@ import {shell} from '../hosting/building.js'
 import {directory,listedLot,sitemap} from '../hosting/search.js'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {homes} from './homes.mjs'
-import {worldCities} from '../site/ui/world-cities.js'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
@@ -117,14 +118,7 @@ export async function shareIndex(out,files){
   for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp','home/license/records/*/*.json'],{cwd:out}))assets.add(file)
   // Pages for buildings state the MIT license, so nothing else gets one.
   const recorded=base=>sources.get(base)?.license==='MIT'&&assets.has('home/license/records/'+base+'.json')
-  const views=await Promise.all(worldCities.map(async({id})=>{
-    const pair=['day','night'].map(t=>'share/'+id+'/view-'+t+'.jpg')
-    if(!pair.every(f=>assets.has(f)))return {id,world:true,listed:false,places:[]}
-    const both=createHash('sha256')
-    for(const file of pair)both.update(await readFile(out+'/'+file))
-    return {id,world:true,listed:false,places:[],still:true,version:both.digest('hex').slice(0,16)}
-  }))
-  return [...views,...cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
+  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places,listed})=>({
     id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
@@ -134,7 +128,7 @@ export async function shareIndex(out,files){
       return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{},
         ...sources.get(base),...recorded(base)?{record:true}:{}}
     })
-  }))]
+  }))
 }
 
 export async function stage(out){
@@ -188,10 +182,27 @@ const run=(command,args)=>{
   const {status,error}=spawnSync(command,args,{stdio:'inherit'})
   if(error||status)throw error??Error(command+' failed')
 }
+function wrangler(...args){
+  run('npx',['wrangler@4.176.0',...args,'--config','hosting/wrangler.jsonc',
+    // Automation has a token instead of a person's login.
+    ...process.env.CLOUDFLARE_API_TOKEN?[]:['--profile','tiltshift']])
+}
+// A secret outlasts deploys, so search stays off until somebody turns it on.
+function toggleSearch(off){
+  if(!off)return wrangler('secret','delete','SEARCH_OFF')
+  const file='.cache/search-off.json'
+  mkdirSync('.cache',{recursive:true})
+  writeFileSync(file,'{"SEARCH_OFF":"1"}')
+  wrangler('secret','bulk',file)
+}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const [action='build',...rest]=process.argv.slice(2)
   try{
-    if(rest.length||!['build','serve','deploy'].includes(action))throw Error('Use npm run site -- [serve|deploy]')
+    if(action==='search'&&rest.length===1&&['on','off'].includes(rest[0])){
+      toggleSearch(rest[0]==='off')
+      process.exit()
+    }
+    if(rest.length||!['build','serve','deploy'].includes(action))throw Error('Use npm run site -- [serve|deploy|search on|search off]')
     // The live site must match a commit that others can find.
     if(action==='deploy'){
       const git=(...args)=>spawnSync('git',args,{encoding:'utf8'}).stdout.trim()

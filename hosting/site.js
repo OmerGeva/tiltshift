@@ -5,12 +5,14 @@ import page from '../.cache/building-shell.json' with {type:'json'}
 import {buildingPage} from './building.js'
 import {describe,sharePage} from './share.js'
 import worker from './worker.js'
+import {search} from './addresses.js'
 import {authorship} from './authorship/api.js'
 import deployment from '../.cache/authorship.json' with {type:'json'}
 
 export default {
-  fetch(request,env){
+  fetch(request,env,ctx){
     const url=new URL(request.url)
+    if(url.pathname==='/search')return search(request,env,ctx,cities)
     if(url.pathname.startsWith('/api/authorship/')||url.pathname.startsWith('/api/models/'))
       return authorship(request,env.AUTHORSHIP,deployment)
     if(url.pathname==='/snapshot'){
