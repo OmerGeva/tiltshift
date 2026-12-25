@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "usc/shrine-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Shrine Auditorium and Expo Hall, 665 West Jefferson Boulevard, 1926. Some listings use 649 or 655. One standalone model of the auditorium with its attached Expo Hall, Jefferson wing and north wing. The parking garages to the north and east are separate buildings and are left out. Measured from the 2023 lidar: position and 242 degree turn, the 59.9 by 78.2 m auditorium, 172 m overall length, 28 m side parapets, 31.4 m stage parapets, 34.3 m vault, seven stage ventilators, dome centers and 7.7 m diameters, 35.8 m dome tops, 40.4 m finials, 40.65 m rooftop sign frame, 38.1 m minaret, the 12.3 m Jefferson wing, the Expo Hall ribs, 16.15 m nave ridge and 32nd Street block, and the main rooftop rooms and equipment. Horizontal planes around the north dome and the minaret were read as the scaffolding of the 2023 dome restoration and left out. The north dome therefore repeats the clear south dome, and the 4 m minaret shaft width is estimated. Estimated by eye from photographs: arch curves, window sizes and spacing, columns, cornice depth, merlons, stepped dome bases, drum windows, balconies and colors. The 7.85 m entrance bay follows weak lidar returns from the piers and photo counts. The order of the Jefferson bays combines photographs from 1939 to 2008. The ends of the Expo Hall sides and the low infill beside the garage have no close photo and stay plain. The site falls by about 1 m from 32nd Street to Jefferson and is modeled flat. Sign lettering and emblems are left out. The rooftop sign keeps a blank panel and the finial rings are empty. The flag is simplified and has no stars. Lit windows are illustrative. The five round lobby windows light together because they open to one room.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 64 nodes to octree depth 12 around 34.0233, -118.2816. 1,636,836 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the median class 2 ground return, 57.83 m. nodes.sha256 is the digest of the sorted list of node digests.",
+      "use": "Position, angle, wall extents, roof planes, parapets, domes, finials, minaret, annexes and all measured heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2835,34.0220,-118.2800,34.0248&bboxSR=4326&imageSR=3857&size=1200,1158&format=jpg&f=image",
+      "use": "USGS and USDA NAIP Plus overhead. The catalog lists the USDA image of May 11, 2022 at this point. Visual comparison only. Two ochre domes at the ends of the Royal Street front, pale vaulted roof with a central sign frame, seven ventilators over the stage, lower wing along Jefferson, long pale Expo Hall roof with ribbed aisles, and garages to the north and east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2017/03/shrine-exterior-views.html",
+      "use": "Los Angeles Theatres, Shrine exterior views, 1926 to 2025. Five entrance arches with paired columns, 21-niche upper arcade with blank niches over the piers, stepped dome bases, drum windows, finials, minaret with balcony, Jefferson window groups and shopfront arches, 32nd Street arches, crenellated parapets, colors and evening lighting. Photos from 2023 show restoration scaffolding on a dome."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Shrine_Auditorium_and_Expo_Hall",
+      "use": "Current name, address, open status, architects and approximate location."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://laconservancy.org/locations/shrine-auditorium",
+      "use": "Standing historic venue, Moorish Revival design and address."
+    }
+  ]
+}
