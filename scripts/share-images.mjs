@@ -1,6 +1,8 @@
 // After npm run build, run node scripts/share-images.mjs city/place. A city
 // from site/cities.json is just its id, such as paris. It needs the network.
-// Only the standalone Somerset example uses remote tiles.
+// --lot PROJECT CITY ID renders the local release before it is published.
+import {lotFolder} from './lots.mjs'
+import {previewFolder,publishPreviews} from './share-previews.mjs'
 import {chromium} from 'playwright'
 import {createHash,hash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -9,9 +11,11 @@ import {homes} from './homes.mjs'
 import {worldCities} from '../site/ui/world-cities.js'
 
 // The first eight presets span each city. Named places already have catalog art.
-const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
-const asked=process.argv.slice(2),views=worldCities.filter(c=>asked.includes(c.id))
+const [, ,flag,project,city,place]=process.argv
+const local=flag==='--lot'
+const {cities}=local?{cities:[{id:city,places:[{id:place}]}]}:JSON.parse(await readFile('tiles/catalog.json'))
+if(!local)for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
+const asked=local?[city+'/'+place]:process.argv.slice(2),views=worldCities.filter(c=>asked.includes(c.id))
 const wanted=new Set(asked.filter(a=>!views.some(c=>c.id===a)))
 const records='hosting/still-models.json'
 const models=JSON.parse(await readFile(records))
@@ -19,13 +23,13 @@ const jobs=cities.map(({id,places})=>({id,places:places.filter(p=>wanted.has(id+
   .filter(c=>c.places.length)
 if(!jobs.length&&!views.length||jobs.flatMap(j=>j.places).length!==wanted.size)throw Error('Specify known city/place pairs')
 const browser=await chromium.launch({channel:process.env.CHANNEL,args:['--enable-gpu','--ignore-gpu-blocklist']})
-const host=server().listen(0,'127.0.0.1')
+const host=server(local?{tiles:lotFolder(project)}:{}).listen(0,'127.0.0.1')
 async function capture(){
   const page=await browser.newPage({viewport:{width:1200,height:630}})
   while(jobs.length){
-    const {id,places}=jobs.pop(),dir='hosting/shares/'+id
+    const {id,places}=jobs.pop(),dir=local?previewFolder(project):'hosting/shares/'+id
     await mkdir(dir,{recursive:true})
-    const home=homes().find(h=>h.id===id)
+    const home=!local&&homes().find(h=>h.id===id)
     if(home)await page.route('**/tiles/'+id+'/**',async route=>{
       const url=route.request().url().replace(/^.*\/tiles\//,home.tiles)
       await route.fulfill({response:await route.fetch({url})})
@@ -35,11 +39,12 @@ async function capture(){
     for(const theme of ['day','night']){
       await page.evaluate(theme=>{window.map.setTheme(theme,{duration:0})},theme)
       for(const place of places){
-        await page.evaluate(async id=>{
+        const errors=await page.evaluate(async id=>{
           window.map.show(id,{duration:0})
-          await window.map.whenIdle()
+          return (await window.map.whenIdle()).errors
         },place.id)
-        await page.screenshot({path:dir+'/'+place.id+'-'+theme+'.jpg',quality:86})
+        if(errors)throw Error('Incomplete preview for '+id+'/'+place.id)
+        await page.screenshot({path:dir+'/'+(local?'':place.id+'-')+theme+'.jpg',quality:86})
         console.log(id,place.id,theme)
       }
     }
@@ -86,9 +91,13 @@ try{
   await new Promise(resolve=>host.once('listening',resolve))
   await Promise.all(Array.from({length:Math.min(3,jobs.length)},capture))
   for(const city of views)await captureView(city)
-  for(const key of wanted){
+  const refreshed=[]
+  if(!local)for(const key of wanted){
     const [city,id]=key.split('/')
-    if(!homes().some(h=>h.id===city))models[key]=hash('sha256',await readFile('tiles/'+city+'/landmarks/'+id+'.bkm')).slice(0,16)
+    const home=homes().find(h=>h.id===city)
+    if(home)refreshed.push({city,id,tiles:home.tiles})
+    else models[key]=hash('sha256',await readFile('tiles/'+city+'/landmarks/'+id+'.bkm')).slice(0,16)
   }
-  if(wanted.size)await writeFile(records,JSON.stringify(models,null,2)+'\n')
+  if(refreshed.length)await publishPreviews(refreshed)
+  if(!local&&wanted.size)await writeFile(records,JSON.stringify(models,null,2)+'\n')
 }finally{await browser.close();host.close()}

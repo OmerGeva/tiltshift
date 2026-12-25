@@ -57,6 +57,7 @@ for(const [name,problem,change] of [
   ['a missing screenshot',/night.jpg/,({folder})=>rm(join(folder,'night.jpg'))],
   ['an invalid screenshot',/960 × 640/,({folder,put})=>put(join(folder,'day.jpg'),'wrong image')],
   ['two identical screenshots',/identical/,({folder})=>writeFile(join(folder,'night.jpg'),images.day)],
+  ['a stale portrait',/changed after the build/,({folder,put})=>put(join(folder,'site/home/license/portraits/boston/citgo-day.webp'),'old')],
   ['a missing portrait',/Missing from the build/,({folder})=>rm(join(folder,'site/home/license/portraits/boston/citgo-day.webp'))],
   ['a change to another model',/changed more of boston/,({edit})=>edit('tiles/boston/city.json',d=>{d.landmarks[1].name='x'})],
   ['a change to another city',/changed more of the catalog/,({edit})=>edit('tiles/catalog.json',d=>{d.cities[1].places=['x']})],

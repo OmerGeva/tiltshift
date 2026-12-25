@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {cp,lstat,mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {lotFiles,lotFolder} from './lots.mjs'
+import {lotProof,previewFolder} from './share-previews.mjs'
 import {validatePair,views} from './model-review.mjs'
 import {isDeepStrictEqual} from 'node:util'
 
@@ -35,6 +36,19 @@ const exists=path=>lstat(path).then(()=>true,()=>false)
 
 /** Where the files of a lot are in the build, and on this computer. */
 const parts=lot=>[...lotFiles(lot)].map(([file,needed])=>[`lots/${lot.project}/${file}`,`${lotFolder(lot.project)}/${file}`,needed])
+  .concat(views.map(t=>[`previews/${lot.project}/${t}.jpg`,previewFolder(lot.project)+'/'+t+'.jpg',true]))
+
+async function proofs(models,lots,root){
+  const result=[]
+  for(const lot of lots)result.push(await lotProof(lot,root))
+  for(const [city,id] of models){
+    const hash=createHash('sha256')
+    for(const file of [`tiles/${city}/landmarks/${id}.bkm`,...views.map(t=>`site/home/license/portraits/${city}/${id}-${t}.webp`)])
+      hash.update(createHash('sha256').update(await readFile(join(root||'.',file))).digest())
+    result.push(hash.digest('hex'))
+  }
+  return result
+}
 
 export async function save(folder,models,inputs,images,lots=[]){
   validatePair(images)
@@ -50,7 +64,7 @@ export async function save(folder,models,inputs,images,lots=[]){
     await cp(from,join(folder,to))
   }
   for(const theme of views)await writeFile(join(folder,theme+'.jpg'),images[theme])
-  await writeFile(join(folder,'release.json'),JSON.stringify({inputs,models,lots},null,2)+'\n')
+  await writeFile(join(folder,'release.json'),JSON.stringify({inputs,models,lots,proofs:await proofs(models,lots)},null,2)+'\n')
 }
 
 /** The same list and inputs must come out of this checkout, or the pull
@@ -65,6 +79,8 @@ export async function accept(folder,models,inputs,lots=[]){
   const odd=found.filter(f=>!extras.includes(f)&&!listed.has(f)),gone=[...listed].filter(([f,needed])=>needed&&!found.includes(f))
   if(odd.length)throw Error('Unexpected file in the build: '+odd[0])
   if(gone.length)throw Error('Missing from the build: '+gone[0][0])
+
+  if(!isDeepStrictEqual(made.proofs,await proofs(models,lots,folder)))throw Error('Model or share preview changed after the build')
 
   // These go to the preview branch only. Never overlay them on the checkout.
   const images={}
