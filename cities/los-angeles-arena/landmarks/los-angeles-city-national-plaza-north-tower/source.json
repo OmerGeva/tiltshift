@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/los-angeles-city-national-plaza-north-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "City National Plaza north tower, 515 South Flower Street, completed 1972, also known as Paul Hastings Tower and formerly ARCO Plaza. Measured from federal lidar flown 2023-11-22: position, 37.7 degree clockwise rotation, 68.2 by 38 m outline, 213.0 m parapet, 211.4 m deck, equipment well, low roof units, one slim mast to 215.3 m, and the glazed 2016 crown from 199.8 to 208.5 m. The crown wraps the Flower Street end, 18 bays on the northeast side and 5 on the southwest. Counted from photos: 22 by 12 bays, 11 office rows below the lower louvre band, 22 between bands and 11 above, and tall rows under both bands. Estimated: row elevations and window sizes, lobby height and openings, granite relief, colors, crown mullions, occupied rooms and the one metre plaza margin. Lidar also shows a sloping object about 11 m long and up to 5 m above the deck at the northwest edge. It is absent from the overhead photo and looks temporary, so it is left out. The Jewel Box, its link to this tower, the south tower, plaza fountain and sculpture are not modeled. Rooftop tenant signs are left out and the granite band behind them is blank. A straight-down render agrees with the overhead photo on roof orientation, pad, well, hatch and the separate Jewel Box.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, EPSG 3857, flown 2023-11-22. 53 octree nodes intersecting a 340 m square centered on 34.0516, -118.2566, digests listed in nodes.json. 29,777 returns between 298.6 and 301.2 m on the roof. Ground median 87.78 m. Noise class 7 excluded.",
+      "use": "Position, rotation, 68.2 by 38 m outline, 213.0 m parapet, 211.4 m deck, recessed well and glazed crown from 199.8 to 208.5 m above ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.2585,34.0499,-118.2545,34.0532&bboxSR=4326&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "USDA NAIP overhead through USGS The National Map, viewed 2026-12-25, capture date not confirmed because the catalog query timed out. Pale flat deck, central square landing pad, dark equipment well and small teal hatch toward the north corner, stepped crown ledge on the northeast and southeast sides, low Jewel Box roof to the southwest. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/City_National_Plaza",
+      "use": "Tower names, address range, 52 floors, 1972 completion, 213 m roof, green granite and bronze glass, and the 2016 crown alteration."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://laconservancy.org/locations/city-national-plaza",
+      "use": "Polished greenish black granite with dark windows, two story granite building between the towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/paul-hastings-tower/1396",
+      "use": "Search summary only. 213.1 m height and 52 floors, compared with the lidar parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulhas_tings_tower_new_facade.jpg",
+      "use": "April 2016. 22 bays on the long side, louvre bands, extent of the new glass crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:PaulHastingsCityNationalTwinTowers.jpg",
+      "use": "12 bays on the short side, paired bay seams, row counts between louvre bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_416.jpg",
+      "use": "September 2022. Crown glazing on the Flower Street end, lower row count and dark ground floor openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:City_National_Plaza_(September_2025).jpg",
+      "use": "September 2025. Tower standing, louvred top openings retained on the northwest and southwest sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:City_National_Plaza,_Los_Angeles,_night.jpg",
+      "use": "Night view. Scattered runs of occupied rooms and dark mechanical bands."
+    }
+  ]
+}
