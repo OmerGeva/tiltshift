@@ -34,6 +34,7 @@ export interface Caption extends Label,Partial<Guidance> {
   group?:string;
   moving?:Landmark;
   featured?:boolean;
+  importance?:number;
   destination?:boolean;
   /** A subway stop. Unlike a model it has no ID and may share its name. */
   stop?:boolean;
@@ -47,6 +48,20 @@ export function category(a:Caption):LabelCategory {
   return a.group==='station'||a.group==='transit'?'transit':'landmark';
 }
 
+/** City tour order breaks ties within each class. An address alone is
+ * a weaker wayfinding cue than a named building, regardless of height. */
+export function landmarkImportance(m:Landmark){
+  const order=m.order??Infinity;
+  const bonus=Math.max(0,20-order*.25);
+  if(order<=9||m.group==='monument')return 80+bonus;
+  if(m.group==='building'||m.group==='tower'){
+    return (/^(?:\d+|One|Two|Three) .* (?:Street|Avenue|Road|Boulevard|Plaza)$/i.test(m.name)?0:25)+bonus;
+  }
+  return 45+bonus;
+}
+
+export const maxLandmarks=5;
+
 // Keep the measured height out of the hierarchy. A station or a large
 // park is a better reference at city scale than a tall street address.
 export function priority(a:Caption,kind:LabelCategory,zoom:number) {
@@ -59,7 +74,7 @@ export function priority(a:Caption,kind:LabelCategory,zoom:number) {
     case 'transit':return 178+54*ramp(12.7,14,zoom);
     case 'majorRoad':return 125+(a.rank-150)*.65;
     case 'street':return 94+(a.rank-50)*.4;
-    case 'landmark':return a.featured?155+64*ramp(12.7,14,zoom):95+40*ramp(15,17,zoom);
+    case 'landmark':return (a.importance??0)+(a.featured?90+64*ramp(12.7,14,zoom):70+40*ramp(15,17,zoom));
   }
 }
 

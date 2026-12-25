@@ -59,6 +59,9 @@ p{margin:0;text-wrap:pretty}
 main>section{padding-inline:max(var(--gutter),calc((100vw - 1240px)/2))}
 .hero{position:relative;overflow-x:clip;isolation:isolate;margin-top:-68px;padding-top:clamp(88px,10vh,132px);padding-bottom:190px;text-align:center;
   background:linear-gradient(var(--sky),var(--horizon) 70%,var(--land))}
+/* Safari on phones can lose what the hero paints itself, over the planet. The
+   copy gets a layer of its own, as the rest of the hero has. */
+.copy{position:relative;z-index:1}
 /* The planet runs past the box, then settles into the land below. */
 .planet{position:absolute;z-index:-1;inset:0;width:100%;height:100%;
   -webkit-mask:linear-gradient(#000 calc(100% - 200px),transparent);mask:linear-gradient(#000 calc(100% - 200px),transparent)}

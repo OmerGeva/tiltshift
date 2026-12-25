@@ -9,7 +9,7 @@ import {LabelAtlas} from './labels/atlas';
 import {LabelHistory} from './labels/continuity';
 import {offset,RouteLabels} from './labels/route';
 import {clearance,obstacles,overlaps,type Box} from './labels/collision';
-import {category,landmarkLimit,modelStart,parkStart,points,priority,rankRoads,roomForRoad,stopLimit,type Caption,type LabelOptions} from './labels/policy';
+import {category,landmarkImportance,maxLandmarks,landmarkLimit,modelStart,parkStart,points,priority,rankRoads,roomForRoad,stopLimit,type Caption,type LabelOptions} from './labels/policy';
 
 interface Placement extends Box {
   key:string; anchor:Caption; text:string; inkWidth:number; size:number; angle:number; turn?:number;
@@ -38,6 +38,9 @@ const orbitLift=31,orbitCenter=12;
 const conflicts=(p:Placement,q:Placement)=>overlaps(p,q)||
   p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<Math.max(p.repeat,q.repeat);
 
+/** Include preferred models, destinations and station buildings. */
+const countsAsLandmark=(a:Caption)=>a.id!==undefined&&a.group!=='park'&&!a.moving;
+
 function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
   const end:[number,number,number]=[x,y,groundAt(c.city.relief,x,y)+(a.z??1.6)];
   for(const b of batches){
@@ -56,8 +59,10 @@ function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
   const z=roof?Math.max(anchorZ,base+m.height+groundAt(c.city.relief,ox,oy)-groundAt(c.city.relief,x,y)):anchorZ;
   const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
+  const importance=landmarkImportance(m);
   const a:Caption={id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
-    text:m.name,group:m.group,buildingHeight:roof?m.height:undefined,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
+    text:m.name,importance,featured:importance>=80,group:m.group,
+    buildingHeight:roof?m.height:undefined,moving:m.motion?m:undefined};
   if(!roof||m.height<45)return a;
   const field=batches.find(b=>b.landmark===m.id)?.field;
   if(!field?.tip)return a;
@@ -333,6 +338,9 @@ export class Labels {
       }
     }
     const overview=!this.route&&c.view.zoom<16.5;
+    // Before local streets appear, a single name can span several blocks.
+    // Keep major routes identifiable through gaps in the skyline.
+    const cityScale=overview&&c.view.zoom<roadStart(0)&&c.view.pitch>18;
     const roadCap=clamp(Math.round(c.width*c.height/78000),4,24);
     if(overview)rankRoads(this.city,candidates);
     // Even a maximum category weight or an incumbent bonus must not
@@ -340,13 +348,14 @@ export class Labels {
     candidates.sort((a,b)=>b.tier-a.tier||b.score-a.score);
     const used:Placement[]=[];
     const cap=this.route?5:labelLimit(c);
+    let slots=maxLandmarks;
     let available=landmarkLimit(cap,c.view.zoom);
     const roads:Placement[]=[];
     let stops=stopLimit(c.width,c.height,c.view.zoom);
     for(const p of candidates){
       if(used.length>=cap)break;
       if(performance.now()>this.slice)yield;
-      if(p.limited&&!available||used.some(q=>conflicts(p,q)))continue;
+      if(!slots&&countsAsLandmark(p.anchor)||p.limited&&!available||used.some(q=>conflicts(p,q)))continue;
       const a=p.anchor;
       if(a.stop&&!stops)continue;
       const overviewRoad=overview&&a.role===0;
@@ -356,23 +365,23 @@ export class Labels {
       // Spire and setback candidates already passed the same sight-line
       // test in caption(), including when reprojected during a gesture.
       const hidden=!a.roofModel&&!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
-      if(hidden&&!(overviewRoad&&c.view.pitch>18))continue;
-      if(a.role===0&&!a.guide&&c.view.pitch>18) {
+      if(hidden&&!(cityScale&&overviewRoad))continue;
+      if(a.role===0&&!a.guide&&c.view.pitch>18&&(!cityScale||hidden)) {
         // Sample along the baseline, so a caption can settle on a clear
         // stretch of street instead of running up the corner of a tower.
         const ux=Math.cos(a.angle),uy=Math.sin(a.angle);
         const q=c.project(a.x+ux*6,a.y+uy*6,.24);
         const span=Math.hypot(q[0]-p.x,q[1]-p.y);
         if(span<.4)continue;
-        const half=6*(p.w-13)*.9/span;
+        // Include three pixels of halo beyond each end of the ink.
+        const half=6*(cityScale?(p.w-13)*.9:p.w-10)/span;
         const left=blocked(c,batches,a,a.x-ux*half,a.y-uy*half);
-        const right=blocked(c,batches,a,a.x+ux*half,a.y+uy*half);
-        // At overview scale one clear sample is enough to locate a street.
-        // Close up, keep the full baseline clear of facades.
-        if(overview?hidden&&left&&right:left||right)continue;
+        if(!cityScale&&left)continue;
+        if((!cityScale||left)&&blocked(c,batches,a,a.x+ux*half,a.y+uy*half))continue;
       }
       if(overviewRoad)roads.push(p);
       used.push(p);
+      if(countsAsLandmark(a))slots--;
       if(p.limited)available--;
       if(a.stop)stops--;
     }
@@ -457,12 +466,16 @@ export class Labels {
     const hidden=new Set<Placement>();
     // Departing names follow the same projection and keep-out rules until
     // they are gone. A replacement waits its turn, even after a reversal.
-    for(const p of used)next.set(p.key,p);
+    let slots=maxLandmarks;
+    for(const p of used){
+      next.set(p.key,p);
+      if(countsAsLandmark(p.anchor))slots--;
+    }
     const leaving:Placement[]=[];
     for(const [key,p] of this.active){
       if(next.has(key)||p.alpha<=step)continue;
       const a=p.anchor;
-      if(a.roofModel)continue;
+      if(a.roofModel||!slots&&countsAsLandmark(a))continue;
       const [x,y]=c.project(a.x,a.y,a.z??.24);
       if(!Number.isFinite(x)||x<0||x>c.width||y<0||y>c.height)continue;
       p.x=x+(a.leader??0);p.y=y-(a.id||a.destination||a.stop?orbitLift-orbitCenter:0);
@@ -486,6 +499,7 @@ export class Labels {
         if(!p.alpha)break;
       }
       if(p.alpha<=0)continue;
+      if(countsAsLandmark(a))slots--;
       next.set(key,p);leaving.push(p);changing=true;
     }
     for(const p of used){

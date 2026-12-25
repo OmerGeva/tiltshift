@@ -176,13 +176,13 @@ await session(async(browser,origin)=>{
     assert.deepEqual(errors,[]);await page.close()
   }
   async function phone(){
-    for(const [width,height] of [[320,568],[375,667],[390,844],[844,390],[768,1024],[382,580],[594,368],[669,867],[951,585],[385,571]]){
+    for(const [width,height] of [[390,390],[480,400],[667,280],[320,568],[375,667],[390,844],[844,390],[768,1024],[382,580],[594,368],[669,867],[951,585],[385,571]]){
       const {page,errors,input,rows}=await open(()=>({json:{results:Array.from({length:5},(_,i)=>row(i+' A Very Long Street Name That Does Not Fit Boulevard'))}}),
         {viewport:{width,height},hasTouch:true,isMobile:true})
       const hit=await page.evaluate(()=>{
         const all=[...document.querySelectorAll('.pane')].filter(n=>n.offsetWidth&&!n.hidden).map(n=>[n.id||n.parentNode.id||n.tagName,n.getBoundingClientRect()])
         const out=[];for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const [a,p]=all[i],[b,q]=all[j]
-          if((a==='search'||b==='search')&&p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom)out.push(a+'/'+b)}
+          if(p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom)out.push(a+'/'+b)}
         return out})
       assert.deepEqual(hit,[],'nothing overlaps at '+width+'x'+height)
       await page.touchscreen.tap(...await input.evaluate(n=>{const r=n.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}))
@@ -191,11 +191,23 @@ await session(async(browser,origin)=>{
       const box=await page.locator('#search').boundingBox()
       // Nothing peeks out from below the open search.
       await page.waitForTimeout(220)
-      const under=await page.evaluate(b=>['aside','#share','#zoom','#locate'].filter(s=>{const n=document.querySelector(s),r=n.getBoundingClientRect()
+      const under=await page.evaluate(b=>['aside','#share','#zoom','#locate','nav'].filter(s=>{const n=document.querySelector(s),r=n.getBoundingClientRect()
         return getComputedStyle(n).visibility!=='hidden'&&r.left<b.x+b.width&&r.right>b.x&&r.top<b.y+b.height&&r.bottom>b.y}),box)
       assert.deepEqual(under,[],'covered at '+width+'x'+height)
       assert.ok(box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height,JSON.stringify([width,height,box]))
       assert.ok(await input.evaluate(n=>parseFloat(getComputedStyle(n).fontSize))>=16,'iOS zooms in on smaller text')
+      if(height===280){
+        for(const [key,id] of [['ArrowUp','found-4'],['ArrowDown',null],['ArrowDown','found-0']]){
+          await input.press(key)
+          await page.waitForFunction(id=>document.querySelector('#search input').getAttribute('aria-activedescendant')===id,id)
+          if(!id)continue
+          await page.waitForFunction(()=>{
+            const row=document.querySelector('#search [aria-selected=true]')?.getBoundingClientRect()
+            const panel=document.querySelector('.found').getBoundingClientRect()
+            return row&&row.top>=panel.top&&row.bottom<=panel.bottom
+          })
+        }
+      }
       await rows.first().tap();await page.locator('.pin').waitFor()
       await page.waitForFunction(()=>getComputedStyle(document.querySelector('aside')).opacity==='1')
       assert.deepEqual(errors,[]);await page.close()
@@ -238,23 +250,59 @@ await session(async(browser,origin)=>{
       await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
       const got=await page.evaluate(()=>({map:map.getCanvas().clientWidth,page:document.documentElement.clientWidth,
         out:[...document.querySelectorAll('.pane,#credits')].filter(n=>n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth+.5).map(n=>n.id||n.tagName)}))
-      // The column of map controls sits at the edge of the screen, over Safari's
-      // side column. The rest stays on the page.
-      const right=height>440?['share','zoom','locate']:['zoom','locate']
+      // Upright, the map controls sit in Safari's column, in the gap
+      // its own buttons leave. The rest stays on the page.
+      const right=height>width?['share','zoom','locate']:[]
       assert.deepEqual({...got,out:got.out.sort()},{map:width+84,page:width,out:[...right].sort()})
-      const edges=await page.evaluate(ids=>ids.map(id=>document.getElementById(id).getBoundingClientRect().right),right)
-      assert.deepEqual(edges,right.map(()=>width+84-(height>440?12:10)))
+      const boxes=await page.evaluate(ids=>ids.map(id=>{const {top,right,bottom}=document.getElementById(id).getBoundingClientRect();return {top,right,bottom}}),right)
+      let above=282
+      for(const box of boxes){assert.equal(box.right,width+84-26);assert.ok(box.top>=above+4,'clear of the one above');above=box.bottom}
+      assert.ok(above<=542-8,'clear of the buttons below')
       // Unfolding gives an ordinary page, without a reload.
       await page.evaluate(()=>{for(const [k,v] of [['width',669],['height',951]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
       await page.setViewportSize({width:669,height:867});await page.waitForFunction(()=>map.getCanvas().clientWidth===669)
       assert.deepEqual(errors,[]);await page.close()
     }
   }
+  async function inApp(){
+    // X on the Duo, closed with a post open below, closed without it, and open.
+    for(const [width,height,screen] of [[382,482,[466,678]],[382,620,[466,678]],[867,551,[669,951]]]){
+      const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'}),errors=watch(page)
+      await page.addInitScript(([w,h])=>{for(const [k,v] of [['width',w],['height',h]])Object.defineProperty(Screen.prototype,k,{get:()=>v})},screen)
+      await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:82}})
+      await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
+      const got=await page.evaluate(()=>({map:map.getCanvas().clientWidth,inset:getComputedStyle(document.getElementById('strip')).paddingTop,edge:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge')),
+        tops:['header','aside'].map(s=>document.querySelector(s).getBoundingClientRect().top),
+        out:[...document.querySelectorAll('.pane')].filter(n=>n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth+.5).map(n=>n.id)}))
+      assert.equal(got.inset,'82px');assert.equal(got.map,width);assert.deepEqual(got.tops,[got.edge,got.edge]);assert.deepEqual(got.out,[])
+      assert.deepEqual(errors,[]);await page.close()
+    }
+    // X can also call the open Duo a Mac, or give the new screen late on unfolding.
+    for(const [userAgent,from] of [['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)',[867,551]],
+      ['Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',[382,482]]]){
+      const page=await browser.newPage({viewport:{width:from[0],height:from[1]},hasTouch:true,isMobile:true,userAgent})
+      await page.addInitScript(([w,h])=>{window.size=[w,h];['width','height'].forEach((k,i)=>Object.defineProperty(Screen.prototype,k,{get:()=>size[i]}))},from[0]===382?[466,678]:[669,951])
+      await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:82}})
+      await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city)
+      if(from[0]===382){
+        await page.setViewportSize({width:867,height:551});await page.waitForTimeout(100)
+        await page.evaluate(()=>{size=[669,951]});await page.waitForFunction(()=>document.documentElement.classList.contains('strip'))
+      }
+      for(const part of ['header','aside'])assert.equal((await page.locator(part).first().boundingBox()).y,18)
+      await page.close()
+    }
+    // Other phones keep clear of the clock.
+    const page=await browser.newPage({viewport:{width:402,height:760},hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'})
+    await page.addInitScript(()=>{for(const [k,v] of [['width',402],['height',874]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
+    await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:62}})
+    await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city)
+    assert.equal((await page.locator('header').boundingBox()).y,74);await page.close()
+  }
   const failed=[]
   const run=f=>f().then(()=>console.log('ok',f.name),e=>{failed.push(f.name);console.error('not ok',f.name,e.message)})
   await Promise.all([typing,choosing,elsewhere].map(run))
   await Promise.all([bar,menu,duo].map(run))
-  await Promise.all([fast,icon].map(run));await run(framed)
+  await Promise.all([fast,icon,inApp].map(run));await run(framed)
   await Promise.all([closed,broken,early,phone,abroad,retry,recovers].map(run))
   if(failed.length)process.exitCode=1
 })
