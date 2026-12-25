@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-miami-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Citigroup Center, 201 South Biscayne Boulevard, Miami: the 1983 office tower built as Miami Center. Standing and in use. MEASURED from the 2019 federal point cloud, with zero at the 1.2 m boulevard elevation: placement, 1.9 degree angle, 40.6 by 56.9 m tower outline, roof deck at 144.6 m, parapet at 145.7 m, penthouse at 147.6 m, outline of the plant well and its 137.3 m floor, entrance terrace at about 1.2 m, wing roofs at 10 m, west and north screens at 10.7 and 11.85 m, canopies at 5.4 and 6.3 m. The published height is 147.5 m (484 ft). ESTIMATED by eye: 3.92 m storey spacing, window size, sill heights, the split of frosted glass and louvres, lobby glazing, pier spacing, screen depth, slot depth, fan size, steps, canopy posts, palms, colors and night rooms. Seven bays on the ends, ten on the long sides and 31 window rows were counted in photos. The tall top row, the row count beside the garage and the bay count on the south are partly inferred. The parking garage to the south and the InterContinental hotel with its podium to the east are separate buildings and are not modeled. All sign lettering and logos are omitted, leaving a plain stone top band.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, EPT nodes to depth 11 within 80 m of -80.186786, 25.772239, EPSG 3857, all returns by local position and height",
+      "use": "Position, 1.9 degree angle, 40.6 by 56.9 m outline, roof and parapet heights, plant well, penthouse and low wings. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1873,25.7715,-80.1859,25.7728&bboxSR=4326&imageSR=3857&size=1100,1140&format=png&f=image",
+      "use": "Miami-Dade County public aerial map, credited to Miami-Dade County GIS Groups. Service text names both 2024 and 2026 imagery, so the exact capture date is unclear. Top-down photo opened and inspected for facts only. Rectangular roof, sunken well at the northwest with three fans, two louvred slots to the south, small shaft at the northeast, central penthouse, north drop-off canopy, west canopy and palms, separate garage. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-80.1877,25.7714,-80.1847,25.7741&bboxSR=4326&imageSR=3857&size=1200,1200&format=png&f=image",
+      "use": "USGS National Map imagery. Opened and rejected for roof checks. The neighboring tower leans across this site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Citigroup_Center_(Miami)",
+      "use": "Current and former name, address, 34 floors, 484 ft roof height, 1983 completion and architect Pietro Belluschi."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://skyscrapercenter.com/building/miami-center/4124",
+      "use": "Miami Center listing. 147.5 m height, 34 floors and 1983 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Center-Citi_building.JPG",
+      "use": "Northwest view, 2010. Seven bays on the north, window rows, blank top band, tall top windows and stone piers at the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miamicenter.jpg",
+      "use": "Northeast view from Bayfront Park. Flat roofline, ten bays on the east and pale stone."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_skyscrapers_from_Bayfront_Park,_June_2016.jpg",
+      "use": "Northeast view, 2016. Top band, tall top row and window rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/fl/miami/miami-center/",
+      "use": "Current listing, updated December 2026, with exterior photos after the lobby renovation. Frosted glass wings, open northwest corner, service louvres and three rows of vents on the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialsearch.com/news/miamis-citigroup-center-emerges-from-20m-makeover",
+      "use": "2017 renovation of the glass front, lobby and street-level shops."
+    }
+  ]
+}
