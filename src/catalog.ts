@@ -7,7 +7,7 @@ import type {cityCover} from './cover';
 import type {CityManifest,Landmark,LngLat,Point,View} from './types';
 
 export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
-export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'> {
+export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'|'surveyContext'> {
   /** Independent tile root for a region published outside the main release. */
   tiles?:string;
   places:Place[];

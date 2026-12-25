@@ -45,7 +45,7 @@ void main(){
   vec4 scene=texture(image,st);
   float z=range;
   bool paint=drape&&scene.a<1.&&abs(scene.a-${waterMark})>.00195;
-  if(hasDepth && (paint || alpha<1. || ground<1.)){
+  if(hasDepth && (paint || alpha<1. || ground<1. || host.x>0.)){
     float d=texture(zbuf,st).r;
     z=clip.x*clip.y/(clip.y-d*(clip.y-clip.x));
     // A near roof can sit in front of distant, unsurveyed terrain.
@@ -103,7 +103,7 @@ void main(){
   // Buildings of the world map can stand in front of a lot. Meet them at
   // their own depth. A little closer, since neighbors can share a wall.
   // Until its own building has left the map, a lot stays on top.
-  gl_FragDepth=among>.5?clamp(host.x-host.y/max(min(z,range)-.25,.01),0.,1.):0.;
+  gl_FragDepth=(among>.5||(lots==0&&host.x>0.))?clamp(host.x-host.y/max(min(z,range)-.25,.01),0.,1.):0.;
   color=vec4(scene.rgb*alpha,alpha);
 }`;
 

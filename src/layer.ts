@@ -1,3 +1,4 @@
+import {usesSurveyInfill} from './survey-context';
 import {ElevatedRoute} from './camera/elevated';
 import {Ripples} from './gl/ripples';
 import {Ambient} from './camera/ambient';
@@ -196,6 +197,13 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   /** The graphics API of the host map, once the layer is on it. */
   get backend():'webgl2'|'webgpu'|undefined{return this.map&&(this.device?'webgpu':'webgl2');}
   get landmarks():readonly Landmark[]{return this.stream?.city.landmarks??[];}
+  get surveyInfill(){return usesSurveyInfill(this.region);}
+  get infillBatches():readonly Batch[]|undefined {
+    return this.surveyInfill && this.alpha>.05 && !this.stream?.groundOnly ? this.visible : undefined;
+  }
+  get infillCity(){return this.surveyInfill?this.stream?.city:undefined;}
+  private worldInfill=false;
+  setWorldInfill(active:boolean){this.worldInfill=active;}
   get covered(){return this.full;}
   /** @internal Space occupied by local names in the stock world style. */
   get captions():Labels['placements']{return this.labels.placements;}
@@ -906,7 +914,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   // of 1/65536 at the far end for each layer, so flat layers stay behind.
   private hostDepth(c:Camera,args?:{nearZ:number;farZ:number}):HostDepth|undefined {
     const {map}=this;
-    if(!map||!args||!this.sites.some(s=>s.among))return;
+    if(!map||!args||!(this.worldInfill&&this.surveyInfill)&&!this.sites.some(s=>s.among))return;
     const {nearZ:n,farZ:f}=args,k=(1-(map.getLayersOrder().length+2)*14/65536)*f/(f-n);
     return [k,k*n*c.distance/c.focal];
   }
