@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/88-guy-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "88 Guy Place, a 17-unit live/work condominium of 1998. Original stylized model. Measured from USGS laser returns and rounded: wall planes, two parapet levels, stepped roof, rooftop rooms, rear ledges, equipment and the street slope. Heights are survey elevations less 23.75 m. The map's coarse ground is about 4 m lower than the real street, so this datum sets the garages on the drawn street. The parapets stand 20.75 and 21.6 m and the tallest vent 23.8 m above local ground. The rear therefore shows about 4 m less wall than the real hillside. Seen in one street photo: grey stucco, dark panelled north side, overhanging prows, three tall loft storeys above garages, stacked corner glass, small square windows. Estimated: floor levels, window sizes, garage widths, colours, lit rooms, the rear and south facades and the walls below the rear ledges. The rear window grid follows interior photos. Lettering, address numerals and signs are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0009240, mblr SF3749165, filtered row 9239. Pack san-francisco/3/3_2/19",
+      "use": "Site, outline check, ground elevation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT returns through d10, square of 30 m half-width around -122.3948562, 37.7862372",
+      "use": "Wall planes, parapets, roof levels, rooftop rooms, rear ledges, equipment, street slope and trees.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, city terrain grid at the site",
+      "use": "Map ground and slope used to seat the garages.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39532,37.78587,-122.39440,37.78660&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo check. USGS and USDA orthoimagery from The National Map, public domain, capture date not returned by the service. Pale parapet, grey main roof, three angled sand coloured rooftop rooms, notch on the west side, curved street to the east and pear trees. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://spg-re.com/properties/88-guy-place-301-san-francisco-ca-us-94105-426163444",
+      "use": "Listing photos, facts only. Street facade materials, window arrangement, garages, entry and gridded loft windows. Nothing traced or copied."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check only. Lots 3749165 to 3749181 are active at 88 Guy Place."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Built 1998, live/work condominium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Four storeys, wood frame. No demolition permit found for this address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/tkzw-k3nq",
+      "use": "Three street pears at 88 Guy Place are already in the map. None were added."
+    }
+  ]
+}
