@@ -103,6 +103,11 @@ async function main(action){
   if(action==='plan'){
     const plan=candidate()
     for(const [name,value] of Object.entries(plan))appendFileSync(process.env.GITHUB_OUTPUT,name+'='+value+'\n')
+  }else if(action==='rebuild'){
+    // Recheck the approval before spending another attempt on the new main.
+    if(process.env.OPERATION!=='release')throw Error('Only an approved release can request a rebuild')
+    current()
+    requeue()
   }else if(action==='merge'){
     // The preceding attempt may have pushed the tested tree before deployment failed.
     const pr=api('repos/'+repo+'/pulls/'+pull)

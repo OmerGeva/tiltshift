@@ -169,6 +169,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
+      rebuild: ${{ steps.validate.outputs.rebuild }}
       catalog_name: ${{ steps.pin.outputs.name }}
       base: ${{ steps.pin.outputs.base }}
     steps:
@@ -187,17 +188,20 @@ jobs:
           run-id: ${{ needs.plan.outputs.artifact_run || needs.build.outputs.artifact_run }}
           name: model-${{ inputs.pull_request }}-${{ inputs.head }}
           path: ${{ runner.temp }}/release
-      - run: |
+      - id: validate
+        run: |
           export DELIVERY_SEED="$RUNNER_TEMP/delivery"
           export MODEL_STAGE="$RUNNER_TEMP/catalog"
           npm run release -- --publish "$RUNNER_TEMP/release" --pull "$PULL" --head "$HEAD"
         env:
           GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ inputs.operation }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - id: pin
+        if: steps.validate.outputs.rebuild != 'true'
         run: |
           catalog="$RUNNER_TEMP/catalog/catalog.json"
           base=$(jq -er .base "$catalog")
@@ -205,6 +209,7 @@ jobs:
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "name=catalog-$PULL-$HEAD-$base-$parent" >> "$GITHUB_OUTPUT"
       - id: bundle
+        if: steps.validate.outputs.rebuild != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ steps.pin.outputs.name }}
@@ -217,7 +222,7 @@ jobs:
     needs: [plan, build, stage]
     if: >-
       always() && !cancelled() && inputs.operation == 'release' && needs.plan.result == 'success' &&
-      (needs.plan.outputs.catalog_run || needs.stage.result == 'success' ||
+      (needs.plan.outputs.catalog_run || (needs.stage.result == 'success' && needs.stage.outputs.rebuild != 'true') ||
       (needs.plan.outputs.kind == 'code' && (needs.build.result == 'success' || needs.plan.outputs.artifact_run)))
     outputs:
       restaged: ${{ steps.activate.outputs.restaged || steps.merge.outputs.restaged }}
@@ -297,10 +302,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
-      - run: node scripts/release-comment.mjs report "$STATE"
+      - id: rebuild
+        if: needs.stage.result == 'success' && needs.stage.outputs.rebuild == 'true' && !cancelled()
+        run: node scripts/release-queue.mjs rebuild
         env:
           GH_TOKEN: ${{ github.token }}
-          STATE: ${{ needs.publish.outputs.restaged == 'true' && 'queued' || needs.publish.result == 'success' && 'live' || 'failed' }}
+          OPERATION: ${{ inputs.operation }}
+          REPLAN_COUNT: ${{ inputs.replan_count }}
+      - if: always()
+        run: node scripts/release-comment.mjs report "$STATE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ (steps.rebuild.outputs.restaged == 'true' || needs.publish.outputs.restaged == 'true') && 'queued' || needs.publish.result == 'success' && 'live' || 'failed' }}
       - if: needs.publish.result == 'success' && !needs.publish.outputs.restaged
         continue-on-error: true
         run: node scripts/release-comment.mjs refresh
