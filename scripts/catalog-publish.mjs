@@ -22,7 +22,6 @@ const pull=()=>JSON.parse(run('gh','api','repos/'+repo+'/pulls/'+process.env.PUL
 // Keep the ledger credential out of the transferable staging artifact.
 const bearer=id=>'Bearer '+createHmac('sha256',process.env.CLOUDFLARE_API_TOKEN)
   .update('tiltshift staged authorship '+id).digest('hex')
-const wrangler=(...args)=>execFileSync('npx',['wrangler@4.176.0','versions',...args,'--config','hosting/wrangler.jsonc'],{stdio:'inherit'})
 
 export async function stageCatalog(folder,{shared,names,review,images,models,lots}){
   folder=resolve(folder)
@@ -88,16 +87,15 @@ async function stageVersion(folder,{pr,base,head,tree,commit,review,images,model
 
 export async function activateCatalog(folder){
   const ready=process.env.PREPARED_RUN
-  if(ready){
-    if(!/^[1-9]\d*$/.test(ready)||!/^[1-9]\d*$/.test(process.env.PULL))throw Error('Invalid preparation reference')
-    if(process.env.DOWNLOAD!=='success'||!existsSync(join(folder,'receipt'))){
-      checkPull(pull(),process.env.HEAD)
-      requeue({restage:true})
-      console.log('Preparation expired. Queued a full release of the same approved revision.')
-      return
-    }
-    await checkCatalog(folder,ready)
+  const runId=ready||process.env.CACHED_CATALOG||process.env.GITHUB_RUN_ID
+  if(!/^[1-9]\d*$/.test(runId)||!/^[1-9]\d*$/.test(process.env.PULL))throw Error('Invalid preparation reference')
+  if((ready&&process.env.DOWNLOAD!=='success')||!existsSync(join(folder,'receipt'))){
+    checkPull(pull(),process.env.HEAD)
+    requeue({restage:true})
+    console.log('Preparation expired. Queued a full release of the same approved revision.')
+    return
   }
+  await checkCatalog(folder,runId)
   const plan=await json(join(folder,'catalog.json')),pr=pull()
   const {base,commit,head,version,id,tiles,lots,parent}=plan
   if(plan.tree&&!ready)throw Error('Site promotion requires a signed preparation')
@@ -113,23 +111,11 @@ export async function activateCatalog(folder){
       console.log('Main advanced. Queued preparation of the catalog against its new parent.')
       return
     }
-    if(ready&&!await workerVersion(version)){
+    // Confirm availability before moving main. An expired version can be
+    // restaged, while permission or provider errors must stop publication.
+    if(!await workerVersion(version)){
       requeue({restage:true})
       return
-    }
-    if(!ready&&process.env.CACHED_CATALOG){
-      // Versions can expire or be removed after a PR was staged. Check
-      // before moving main, and re-stage the reviewed meshes on a miss.
-      let available
-      try{
-        const data=run('npx','wrangler@4.176.0','versions','view',version,'--json','--config','hosting/wrangler.jsonc')
-        available=JSON.parse(data).id===version
-      }catch{available=false}
-      if(!available){
-        requeue({restage:true})
-        console.log('Queued a fresh version of the reviewed catalog before merging.')
-        return
-      }
     }
     git('bundle','unbundle',resolve(folder,'catalog.bundle'))
     if(git('rev-parse',commit+'^1')!==base||git('rev-parse',commit+'^2')!==head)throw Error('Unexpected staged merge parents')
@@ -143,8 +129,7 @@ export async function activateCatalog(folder){
   }
   if(live.id!==id){
     if(live.id!==parent)throw Error('The production ledger moved after staging')
-    if(ready)await workerVersion(version,true)
-    else wrangler('deploy',version+'@100%','--yes')
+    await workerVersion(version,true)
     await recordLive({release:{id,tiles},bearer:bearer(id),lots},folder+'/site')
   }
   await verifyCatalog(plan,folder+'/site')

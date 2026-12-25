@@ -50,6 +50,31 @@ export function uploadPair(repo,images,label,api=github){
   }
 }
 
+// The publish runner already has the preview history. Send both JPEGs, the
+// tree and the commit in one fast-forward push instead of seven API calls.
+export function pushPair(repo,images,label,api=github){
+  validatePair(images)
+  const ref='refs/remotes/origin/previews'
+  const tip=git('for-each-ref','--format=%(objectname) %(tree) %(subject)',ref)
+  if(!tip)return uploadPair(repo,images,label,api)
+  const match=/^([a-f0-9]{40}) ([a-f0-9]{40}) Day and night · /.exec(tip)
+  if(!match)throw Error('The previews branch belongs to another project')
+  const entries=views.map(theme=>{
+    const blob=run('git',['hash-object','-w','--stdin'],{input:images[theme]})
+    return '100644 blob '+blob+'\t'+theme+'.jpg\n'
+  })
+  const tree=run('git',['mktree'],{input:entries.join('')})
+  if(tree===match[2])return match[1]
+  const commit=git('commit-tree',tree,'-p',match[1],'-m','Day and night · '+label)
+  try{git('push','--quiet','origin',commit+':refs/heads/previews')}
+  catch{
+    // Another contributor may have advanced the branch. The API re-reads
+    // ownership and appends to the new parent without forcing the ref.
+    return uploadPair(repo,images,label,api)
+  }
+  return commit
+}
+
 export function reviewText(rows){
   const [summary,visual,overhead]=git('log','-1','--no-merges',
     '--format=%s%n%(trailers:key=Visual-review,valueonly,separator=%x20)%n%(trailers:key=Overhead,valueonly,separator=%x20)',
@@ -57,7 +82,7 @@ export function reviewText(rows){
   return {rows,summary:summary||'Update '+rows[0].name,visual,overhead}
 }
 
-export function publishReview({repo,base=repo,branch,head,pull,review,images},api=github){
+export function publishReview({repo,base=repo,branch,head,pull,review,images},api=github,pair=uploadPair){
   const endpoint='repos/'+base+'/pulls',owner=repo.split('/')[0]
   const current=pull?api(endpoint+'/'+pull):
     api(endpoint+'?state=open&base=main&head='+encodeURIComponent(owner+':'+branch))[0]
@@ -65,7 +90,7 @@ export function publishReview({repo,base=repo,branch,head,pull,review,images},ap
     throw Error('The pull request changed. Check its branch and rerun before merging')
   const origin=current?.head.repo?.full_name||repo
   const first=review.rows[0]
-  const sha=uploadPair(repo,images,first.city+'/'+first.id,api)
+  const sha=pair(repo,images,first.city+'/'+first.id,api)
   const body=description(review,`https://raw.githubusercontent.com/${repo}/${sha}`,
     `https://github.com/${origin}/blob/${head}`,current?.body||'')
   let result=current
@@ -86,7 +111,7 @@ export function pushReview({branch,pull,review,images}){
     if(!branch||['main','previews'].includes(branch))throw Error('Use a separate model branch')
     git('push','--quiet','--set-upstream','origin','HEAD:refs/heads/'+branch)
   }
-  return publishReview({repo,base,branch,pull,head,review,images})
+  return publishReview({repo,base,branch,pull,head,review,images},github,pull&&process.env.GITHUB_ACTIONS?pushPair:uploadPair)
 }
 
 export function changedModels(files,project=''){

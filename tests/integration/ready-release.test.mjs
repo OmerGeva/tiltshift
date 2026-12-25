@@ -40,8 +40,8 @@ test('a removed staged Worker requests a fresh stage before main moves',async t=
   const dir=await mkdtemp(join(tmpdir(),'staged-worker-')),base='a'.repeat(40),head='b'.repeat(40)
   t.after(()=>rm(dir,{recursive:true,force:true}))
   await mkdir(join(dir,'catalog'))
-  await writeFile(join(dir,'catalog/catalog.json'),JSON.stringify({base,head,pull:17,version:'missing-version',parent:'live-parent'}))
-  await writeFile(join(dir,'fetch.mjs'),`globalThis.fetch=async()=>Response.json({revision:${JSON.stringify(base)},id:"live-parent"})`)
+  await writeFile(join(dir,'catalog/catalog.json'),JSON.stringify({base,head,pull:17,version:'0'.repeat(36),parent:'live-parent'}))
+  await writeFile(join(dir,'fetch.mjs'),`globalThis.fetch=async url=>url.includes("/versions/")?new Response("",{status:404}):Response.json({revision:${JSON.stringify(base)},id:"live-parent"})`)
   const gh=`#!/usr/bin/env node
 const fs=require("node:fs"),args=process.argv.slice(2)
 if(args[0]==="api")console.log(JSON.stringify({number:17,head:{sha:process.env.HEAD},base:{ref:"main"},state:"open",merged:false}))
@@ -53,10 +53,12 @@ if(args[0]==="rev-parse"&&args[1]==="origin/main")console.log(process.env.BASE)
 else if(args[0]!=="fetch")process.exit(3)`
   await writeFile(join(dir,'gh'),gh,{mode:0o755})
   await writeFile(join(dir,'git'),git,{mode:0o755})
-  await writeFile(join(dir,'npx'),'#!/usr/bin/env node\nif(process.argv.slice(2,5).join(" ")!=="wrangler@4.176.0 versions view")process.exit(4);console.log("{}")',{mode:0o755})
+  const env={...process.env,CLOUDFLARE_API_TOKEN:'fixture',GITHUB_RUN_ID:'27',PREPARED_RUN:''}
+  execFileSync(process.execPath,['--input-type=module','-e',
+    "import {signCatalog} from './scripts/promote.mjs'; await signCatalog(process.argv[1])",join(dir,'catalog')],{env})
   const output=join(dir,'output'),dispatch=join(dir,'dispatch')
   execFileSync(process.execPath,['--import',pathToFileURL(join(dir,'fetch.mjs')).href,'scripts/catalog-publish.mjs',join(dir,'catalog')],
-    {env:{...process.env,PATH:dir+delimiter+process.env.PATH,GITHUB_OUTPUT:output,DISPATCH:dispatch,BASE:base,HEAD:head,PULL:'17',REPLAN_COUNT:'0',CACHED_CATALOG:'27'}})
+    {env:{...env,GITHUB_RUN_ID:'28',PATH:dir+delimiter+process.env.PATH,GITHUB_OUTPUT:output,DISPATCH:dispatch,BASE:base,HEAD:head,PULL:'17',REPLAN_COUNT:'0',CACHED_CATALOG:'27'}})
   assert.equal(await readFile(output,'utf8'),'restaged=true\n')
   assert.deepEqual(JSON.parse(await readFile(dispatch)),['workflow','run','release.yml','--repo','tiltshift-maps/tiltshift',
     '--ref','main','-f','pull_request=17','-f','head='+head,'-f','replan_count=1','-f','restage=true'])
