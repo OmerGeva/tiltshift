@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-town-hall/town-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Town Hall Seattle, 1119 8th Avenue, the former Fourth Church of Christ, Scientist. Measured from 2021 lidar: position, 122.25 degree turn, 33.8 by 35.6 m envelope, cross gables with 14.9 m front and 15.4 m rear ridges, 15.5 m square drum, 14 m wide dome rising to 20.45 m, 10.2 m corner parapets, the taller 11.4 m south-west block, 8.7 m main cornice ledge, 10.15 m portico parapet, raised roof boxes and the 1.3 m entrance landing. Heights use 72.0 m as zero, the 8th Avenue sidewalk near the entrance. The real site falls about 3 m to the alley, and lot models stand on level ground, so most of the lower storey on the alley and Seneca Street sides, the Seneca Street lower entrance and the 2019 at-grade west entrance are below the model and left out. Estimated by eye from photographs: window sizes and spacing, column diameter and height, entablature divisions, doors, balcony, balustrades, lamp standards, steps, dome ribs, joint lines and planting. Colors are estimated. The tall alley chimney in 2012 photographs is absent from the 2021 lidar and is left out. Sign lettering, the carved name and banners are omitted, leaving a blank framed parapet. Stained glass is plain tinted glass with no copied design. Lit windows are illustrative. The auditorium is one room, so its great windows light together.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 25 nodes to octree depth 10 around 47.6090, -122.3299. Noise classes 7 and 18 excluded. Heights relative to 72.0 m, the 8th Avenue sidewalk level near the entrance.",
+      "use": "Position, angle, wall extents, roof planes, parapets, dome profile, ground levels and all measured heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS The National Map, NAIP Plus orthoimagery exported around 47.6090, -122.3299 and viewed 2026-12-25. Capture date not returned by the service. The empty car parks beside the hall show it predates the towers in the 2021 lidar. Overhead comparison only. Cross-gable roof, square drum with cut corners, pale round dome with a small central cap, four flat corner roofs and a projecting east portico."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/HistoricPreservation/Landmarks/RelatedDocuments/town-hall-designation.pdf",
+      "use": "City landmark designation report LPB 547/12, 2012. Name, address, white glazed terra cotta, six-column portico, window types and arrangement on each side, round vents, balcony, copper dome with oculus, parapets and site slope."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/021642de-a936-4ea0-9b72-c6bcc65b48b2",
+      "use": "National Register nomination, 2012. Photographs of all four sides checked for bay counts, materials and proportions. The reproduced drawings were not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Town_Hall_north_side.jpg",
+      "use": "Seneca Street side. Arched window, engaged columns, small side windows, stepped parapets and corner bay."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Town_Hall_south_side.jpg",
+      "use": "South side. Plain tile wall, arched window, window rows and the taller west block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Town_Hall_03.jpg",
+      "use": "East portico. Dark red doors, column rhythm, lamp standards, balustrades and steps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Town_Hall_05.jpg",
+      "use": "Corner view. Dome ribs, muted dome color, drum, roof color and corner bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_Hall-1_(Seattle,_Washington).jpg",
+      "use": "North-east corner. Frieze rhythm, cornice, five-light window band, rusticated quoins and raised panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/co/12143845.html",
+      "use": "Renovation facts. Seismic work, new roof, terra cotta restoration and an accessible west entrance."
+    }
+  ]
+}
