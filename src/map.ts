@@ -7,6 +7,7 @@ import {plots} from './plots';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {coverRoot,coverCredit,dataCredit} from './cover';
+import {selections} from './camera/selection';
 import {bindRotation} from './camera/rotate';
 import {bindCamera} from './camera/host';
 import {profile} from './camera/perspective';
@@ -95,7 +96,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   const directory=await (catalog??loadCatalog(tiles));
   const el=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!el)throw Error('Map container not found');
-  const {view}=opening(directory,city,place,!!host.center,el);
+  const {region,view}=opening(directory,city,place,!!host.center,el);
   const {altitude=0,...start}=view??{center:[0,20] as [number,number],zoom:1.2,altitude:0};
   if(adaptivePitch&&!host.transformCameraUpdate&&!style&&!view&&host.pitch===undefined&&
       host.zoom!==undefined&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -136,6 +137,10 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,
     id,catalog:directory,onError,landCover:cover});
   layer.preview=preview;
+  if(region&&(place||region.replace?.length)){
+    const target=preview?opening(directory,city,place,false,el).view:view;
+    if(target)selections.set(layer,{region,center:target.center});
+  }
   Object.defineProperty(map,'tiltshift',{value:layer});
   // Without its shaders the city goes back to WebGL, as after a lost device.
   if(device)layer.addEventListener('gpuerror',e=>{

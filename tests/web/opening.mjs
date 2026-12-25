@@ -5,8 +5,9 @@ import {once} from 'node:events';
 import {statSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
 import {server} from '../../scripts/serve.mjs';
-import {session,watch} from '../engine.mjs';
+import {session,watch,webgpu} from '../engine.mjs';
 
+const host=webgpu?'/maplibre-webgpu/maplibre-gl.mjs':'/maplibre-gl.mjs';
 await session(async(browser,_url,family)=>{
   const app=server(),[reply]=app.listeners('request');
   app.removeAllListeners('request');
@@ -26,7 +27,7 @@ await session(async(browser,_url,family)=>{
     rule=(path,res,send)=>{
       requests.push(path);
       if(path==='/instant/chunk.js')script.resolve(send);
-      else if(wait&&path==='/maplibre-gl.mjs')hold.push(send);
+      else if(wait&&path===host)hold.push(send);
       else send();
     };
     const page=await browser.newPage(phone);
@@ -51,14 +52,14 @@ await session(async(browser,_url,family)=>{
     assert.ok(await page.evaluate(()=>map.getZoom()>18.5));
     // A shared view without labels still opens without them.
     assert.equal(await page.evaluate(()=>new URLSearchParams(location.search).get('labels')),'0');
-    const only=requests.filter(p=>/^\/(tiles|start)\/|^\/maplibre-gl\.mjs$/.test(p));
+    const only=requests.filter(p=>/^\/(tiles|start)\//.test(p)||p.endsWith('/maplibre-gl.mjs'));
     assert.deepEqual(only.filter((p,i)=>only.indexOf(p)!==i),[]);
-    assert.equal(only.filter(p=>p.endsWith('/maplibre-gl.mjs')).length,1);
+    assert.deepEqual(only.filter(p=>p.endsWith('/maplibre-gl.mjs')),[host]);
     const bytes=paths=>paths.reduce((n,p)=>n+statSync('.'+p).size,0);
     assert.ok(stats.modelBytes>=bytes(['/tiles/new-york/landmarks/flatiron.bkm']));
     assert.ok(stats.tileBytes>=bytes(['/tiles/new-york/3/0_0.bkt','/tiles/new-york/overview.bka']));
     assert.equal(stats.bytes,stats.terrainBytes+stats.modelBytes+stats.tileBytes);
-    assert.ok(only.indexOf('/maplibre-gl.mjs')>only.indexOf('/tiles/new-york/landmarks/flatiron.bkm'));
+    assert.ok(only.indexOf(host)>only.indexOf('/tiles/new-york/landmarks/flatiron.bkm'));
     assert.deepEqual(errors,[]);
 
     // Exercise the actual worker across the height boundary. Two jobs
@@ -144,7 +145,7 @@ await session(async(browser,_url,family)=>{
       const pending=[];
       let hold=true;
       rule=(path,res,send)=>{
-        if(hold&&path==='/maplibre-gl.mjs')pending.push(send);
+        if(hold&&path===host)pending.push(send);
         else send();
       };
       const page=await browser.newPage(phone),errors=watch(page);
@@ -200,7 +201,10 @@ await session(async(browser,_url,family)=>{
       assert.equal(stats.errors,0,scenario);
       assert.ok(stats.groundTiles>0,scenario);
       assert.equal(files.filter(p=>p.endsWith('/terrain.bkh')).length,scenario==='late model'?0:1,scenario);
-      assert.equal(await page.evaluate(()=>map.tiltshift.renderer.gl.getError()),0,scenario);
+      if(webgpu){
+        assert.equal(await page.evaluate(()=>map.tiltshift.backend),'webgpu',scenario);
+        await page.evaluate(()=>map.tiltshift.device.queue.onSubmittedWorkDone());
+      }else assert.equal(await page.evaluate(()=>map.tiltshift.renderer.gl.getError()),0,scenario);
       if(scenario==='stalled complement')assert.ok(await page.evaluate(()=>map.getCenter().lat<40.72));
       assert.deepEqual(errors,[],scenario);
       await page.close();

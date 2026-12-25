@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "city": "needham-town-common",
+  "checked": "2026-12-24",
+  "scope": "One public park south of Needham Town Hall. Aerial digests cover the display tiles that were measured. The lidar digest identifies the index of the federal point cloud, not every remote point. Surroundings are supplied at runtime.",
+  "datasets": {
+    "mass-aerial-2025": {
+      "name": "MassGIS 2025 Aerial Imagery",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data",
+      "use": "Plan of the park, at 15 cm resolution, read from the MassGIS tile service. Its license, at https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00, says \"No restrictions apply to these data\" and asks for acknowledgement. Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "sha256": {
+        "tile/20/388145/316794": "38aa286da649f4e82e41777d39f725e9da0184211b0e2f3080c07798fe8c9843",
+        "tile/20/388145/316795": "3feb7cc4dca98a2f886c7fb1b1ba3484605534cb3b421c12eb257e156717cb7d",
+        "tile/20/388145/316796": "85a1a772480213b1f2be947eafc5a562d37e9a543e714cdbfef64b97225feb38",
+        "tile/20/388145/316797": "a7e90f2bd2762f19eee1c1ad7d1e5a8a053f98868af7224cb2a2958bbb3a94fc",
+        "tile/20/388145/316798": "9e6cf3e8c4ed73f8c7eecbf7cff7e5085bca5c1df92d2525ff9f07e594d972bd",
+        "tile/20/388146/316794": "e5640b3b563aa50e671bef83eb89b7c36a0da0abb16a16d9995602999d50324a",
+        "tile/20/388146/316795": "e7c372410d6eb780d8b97205b357f34d9093c835df72bba7b1e135e004a95388",
+        "tile/20/388146/316796": "bd13dd747928356d5bc0ea9597b3d060fc5d87f7484ac01e16eb05d1c9946b75",
+        "tile/20/388146/316797": "afe6fb5e7c1b1976927bb8698ae199d58db5e9d9051c9a62dddc104da4f8ac86",
+        "tile/20/388146/316798": "923fdd1eac3d8b8a7775ffc4610a02bc0fdb9178dab98225f10e7209fc969902",
+        "tile/20/388147/316794": "23c500ba4dd7f5197e7b49057aad2fc08bbe6b2e610571c7c87f831c263c05f4",
+        "tile/20/388147/316795": "cf61d379b25f462f391fc122f0d95e0209c736ea1ed56ee1d883da1d776c76f9",
+        "tile/20/388147/316796": "ceadc0d857566d3f0731e55b37a47bbd5e761d85dc30eeb74b674fd9da707cc9",
+        "tile/20/388147/316797": "1ddb6ef262314fe8c7e408ea487fb68c4245ebee3f785a76cb19ec74a2cb91bf",
+        "tile/20/388147/316798": "928172d4e0ff22481e5bddd62ebcbbb2e0307568d946df32f5cdc22eb5ba34d2",
+        "tile/20/388148/316794": "173400a05b510b71b83b5c84cc4d9e2c41c509e7b27478ff2a7cb31cebf15a35",
+        "tile/20/388148/316795": "4e3a933a2e59f16a8a00ca5ac636dba815ec94f69b7d7490c47d17e0ca3d481d",
+        "tile/20/388148/316796": "1a3404f23c1aa241fd1b58fa4ec91852cb5c8a61ff963af9be8ea488633eeeb9",
+        "tile/20/388148/316797": "9dd7b3288ad99cbaea41f451a4f564f05f3042e3c4a05b2fb871a7f4ce012595",
+        "tile/20/388148/316798": "79231a59b1bd352116985c9726532898584fe638ede401a68475ddaef5e9f1b8"
+      }
+    },
+    "usgs-lidar": {
+      "name": "USGS 3DEP point clouds / MA_CentralEastern_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Ground level, front walls, memorial wall, flagpole and Blue Tree. Flown before the renovation, so not used for the new layout.",
+      "sha256": {
+        "ept/MA_CentralEastern_1_2021/ept.json": "68adfe80e074a89784592e424a49a12eb5a681cc5a8bcb26c46d3e8a08503828"
+      }
+    }
+  }
+}

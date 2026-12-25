@@ -9,13 +9,13 @@
 //   npm run release -- --build FOLDER --pull NUMBER      build, without a key
 //   npm run release -- --publish FOLDER --pull NUMBER    take that build live
 // Add --head COMMIT to stop if the pull request has anything newer.
-import {compatible,sameSurvey} from './model-artifact.mjs'
+import {needsRebuild} from './model-artifact.mjs'
 import {readPinned,release} from './tiles.mjs'
 import {pushMain} from './release-queue.mjs'
 import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
-import {cp,readFile,readdir,rm} from 'node:fs/promises'
+import {appendFile,cp,readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual,parseArgs} from 'node:util'
 import {measurements,screenshots} from './model-review.mjs'
 import {pushReview,reviewText} from './model-pr.mjs'
@@ -42,7 +42,7 @@ const run=(env,command,...args)=>new Promise((done,fail)=>{
 const node=(...args)=>run(bare,process.execPath,...args)
 const lotEnv=project=>({...bare,TILTSHIFT_PROJECT:'examples/'+project,TILTSHIFT_OUT:lotFolder(project)})
 const read=(command,...args)=>{
-  const {status,stdout,stderr,error}=spawnSync(command,args,{encoding:'utf8'})
+  const {status,stdout,stderr,error}=spawnSync(command,args,{encoding:'utf8',maxBuffer:32*1024*1024})
   if(error||status)throw error??Error(`${command} ${args.slice(0,2).join(' ')} failed\n${stderr.trim()}`)
   return stdout.trim()
 }
@@ -116,9 +116,11 @@ async function page(models){
   // A skipped render must not silently re-use the previous model's portrait.
   const out='.cache/release-portraits'
   await rm(out,{recursive:true,force:true})
+  const archive=made&&process.env.BULK_REVIEW_ARCHIVE
+  const restored=archive&&read(python,'scripts/bulk-portraits.py','restore',archive,out,...models.map(m=>m.join('/')))==='restored'
   await Promise.all([
     run(bare,python,'tests/website/audit.py','--live','--changed'),
-    run({...bare,OUT:out},process.execPath,'tests/website/portraits.mjs',...models.map(m=>m[1]))
+    restored?Promise.resolve():run({...bare,OUT:out},process.execPath,'tests/website/portraits.mjs',...models.map(m=>m[1]))
   ])
   for(const [city,id] of models)for(const theme of ['day','night']){
     const file=city+'/'+id+'-'+theme+'.webp'
@@ -128,15 +130,31 @@ async function page(models){
   await node('tests/website/proof.mjs')
 }
 /** Compile a building on its own lot and look at it on the live map. */
-async function compile({project,city,id}){
+async function compile({project,city,id,source}){
   await rm(lotFolder(project),{recursive:true,force:true})
   const env=lotEnv(project)
   await run(env,process.execPath,'scripts/model.mjs','sources')
   await run(env,python,'compiler/lot.py',city)
   if(git('status','--porcelain','--','examples/'+project))throw Error(`lot.json does not match the recipe. Run the model check for ${project} and commit it`)
+  if(made && process.env.BULK_REVIEW_ARCHIVE){
+    await run(env,python,'scripts/bulk-review.py','restore',process.env.BULK_REVIEW_ARCHIVE,project,source)
+    return
+  }
   await run(env,process.execPath,'scripts/model.mjs','shots',city,id)
   await rm(previewFolder(project),{recursive:true,force:true})
   await node('scripts/share-images.mjs','--lot',project,city,id)
+}
+// Each lot owns a separate compiler output, share directory and upload prefix.
+async function processLots(lots,limit,work){
+  const pending=lots.values()
+  let error
+  await Promise.all(Array.from({length:Math.min(limit,lots.length)},async()=>{
+    for(const lot of pending){
+      if(error)return
+      try{await work(lot)}catch(e){error=e}
+    }
+  }))
+  if(error)throw error
 }
 const onMap=async({project,city,id})=>(await measurements([[city,id]],{local:true,project:`examples/${project}/`}))[0]
 const rows=async(models,lots)=>[...await measurements(models),...(await Promise.all(lots.map(({project,city,id})=>
@@ -212,6 +230,16 @@ async function main(){
   }
   if(take&&process.env.GITHUB_ACTIONS&&!process.env.MODEL_STAGE)await node('scripts/release-queue.mjs','verify')
   const branch=dry?undefined:await prepare()
+  // Check before accepting files, downloading tiles or uploading anything.
+  // Only the reporting job can dispatch another release.
+  const built=take&&JSON.parse(await readFile(take+'/release.json','utf8'))
+  const tip=take&&git('rev-parse','origin/main')
+  if(take&&built.base&&await needsRebuild(built.base,tip,head)){
+    if(!process.env.MODEL_STAGE||process.env.OPERATION!=='release')
+      throw Error('The inputs to the model build changed. Start a new release.')
+    say('Main changed the model inputs. Requesting a new build of the approved commit.')
+    return appendFile(process.env.GITHUB_OUTPUT,'rebuild=true\n')
+  }
   prepared=!dry
   // Main may have brought a new library. Find out before the long part.
   await checkInstalled()
@@ -225,15 +253,11 @@ async function main(){
   let images,review
   if(take){
     say('Checking the build of '+names)
-    const built=JSON.parse(await readFile(take+'/release.json','utf8'))
-    const tip=git('rev-parse','origin/main')
     let baseline,expected=from
     if(built.base&&built.base!==tip){
-      if(!compatible(built.base,tip,head))throw Error('The inputs to the model build changed. Start a new release.')
       const tree=git('merge-tree','--write-tree',built.base,head)
       expected=inputs(tree)
       const old=await release(JSON.parse(git('show',built.base+':tiles.json')))
-      if(!await sameSurvey(built.base,tip))throw Error('The survey changed after rendering')
       baseline=async file=>JSON.parse(await readPinned(old,file.slice('tiles/'.length)))
     }
     images=await accept(take,models,expected,lots,baseline)
@@ -250,7 +274,7 @@ async function main(){
     bare.TILTSHIFT_REVIEW_SITE='.cache/model-review-site'
     await node('scripts/build.mjs','--model-review')
     for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
-    for(const lot of lots)await compile(lot)
+    await processLots(lots,process.env.BULK_REVIEW_ARCHIVE?4:1,compile)
     review=reviewText(await rows(models,lots))
     // A lot was rendered on the live map while it was built.
     images=await screenshots(models.length?review.rows[0]:await onMap(lots[0]),node)
@@ -265,7 +289,7 @@ async function main(){
     if(made)await save(made,models,from,images,lots,git('rev-parse','origin/main'))
     if(local)return say('Ready. Nothing was published')
   }
-  for(const lot of lots)lot.tiles=await uploadLot(lotFolder(lot.project))
+  await processLots(lots,12,async lot=>{lot.tiles=await uploadLot(lotFolder(lot.project))})
   if(lots.length){
     await listLots(lots)
     await publishPreviews(lots)

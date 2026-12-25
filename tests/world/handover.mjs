@@ -44,7 +44,7 @@ await session(async(browser,_origin,family)=>{
   /** A page without a map of its own, for direct calls. */
   async function blank(on,options) {
     const opened=await open(undefined,on,options);
-    await opened.page.route('**/blank.html',r=>r.fulfill({contentType:'text/html',body:`<!doctype html>
+    await opened.page.route(/\/blank\.html(?:\?.*)?$/,r=>r.fulfill({contentType:'text/html',body:`<!doctype html>
       <script type="importmap">{"imports":{"maplibre-gl":"/maplibre-gl.mjs"}}</script>
       <style>body{margin:0}div{width:350px;height:500px;float:left}</style><div id="a"></div><div id="b"></div>`}));
     await opened.page.goto(site+'/blank.html');

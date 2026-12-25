@@ -570,7 +570,8 @@ export class Renderer implements Scene.Engine {
         this.light=lightMatrix(pivot,this.sun,width,this.resolution);this.shadowSpan=width;
         gl.viewport(0,0,this.resolution,this.resolution);
         gl.bindFramebuffer(gl.FRAMEBUFFER,this.shadow);
-        gl.clear(gl.DEPTH_BUFFER_BIT);
+        const added=this.shadowClock.added;
+        if(!added)gl.clear(gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.POLYGON_OFFSET_FILL);
         gl.polygonOffset(1.65,2.2);
         const l=this.cast.use();
@@ -580,7 +581,7 @@ export class Renderer implements Scene.Engine {
         const k=width*.5;
         gl.uniform3f(l.viewRight,k*this.light[0],k*this.light[4],k*this.light[8]);
         gl.uniform3f(l.viewUp,k*this.light[1],k*this.light[5],k*this.light[9]);
-        this.draw(batches,l,c,{pivot,radius:width*.87});
+        this.draw(added?added.map(i=>batches[i]):batches,l,c,{pivot,radius:width*.87});
         gl.disable(gl.POLYGON_OFFSET_FILL);
       }
     }

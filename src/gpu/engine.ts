@@ -117,7 +117,8 @@ export class Renderer implements Engine {
   private ranges=new Ranges();
   private resolution:number;
   private light:Float32Array=new Float32Array(16);
-  private shadowClock=new ShadowClock();
+  // A clock may identify insertions that leave every old caster intact.
+  private shadowClock:ShadowClock&{readonly added?:readonly number[]}=new ShadowClock();
   private shadowSpan=256;
   private sun:Vec3=[-.517,.403,.755];
   private calls=0;
@@ -370,9 +371,11 @@ export class Renderer implements Engine {
     this.shadowSpan=width;
     view.surface.set({transform:m,bounds:c.city.bounds,viewRight:[k*m[0],k*m[4],k*m[8]],viewUp:[k*m[1],k*m[5],k*m[9]]});
     const shadow:Shadow={pivot,radius:width*.87};
+    const added=this.shadowClock.added;
+    if(added)batches=added.map(i=>batches[i]);
     view.crowd.select(encoder,c,batches,this.pages??this.empty,shadow);
     const pass=encoder.beginRenderPass({label:'shadow',colorAttachments:[],
-      depthStencilAttachment:{view:this.shade.createView(),depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
+      depthStencilAttachment:{view:this.shade.createView(),depthClearValue:1,depthLoadOp:added?'load':'clear',depthStoreOp:'store'}});
     const {programs}=this.kit;
     pass.setBindGroup(0,this.bind('sun'));
     this.meshes(pass,batches,clipPlanes(m),({shape,cover})=>programs.cast({shape,paged:!!cover}));

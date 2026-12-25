@@ -34,6 +34,8 @@ assert.equal(list.length,models);
 await session(async(browser,origin)=>{
   const visit=async(name,width,height,theme)=>{
     const page=await browser.newPage({viewport:{width,height}}),errors=watch(page);
+    // The static test server has no D1 binding. Exercise the gallery's public credit contract.
+    await page.route('**/api/models/*/*/authors',route=>route.fulfill({json:[{login:'contributor',pr:154}]}));
     const flat=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' overflows');
     const shot=async part=>{if(shots)await page.waitForTimeout(500),await page.screenshot({path:`${shots}/license-${name}-${part}.png`})};
     const cards=()=>page.locator('.card').count();
@@ -51,6 +53,10 @@ await session(async(browser,origin)=>{
     await page.goto(`${origin}/home/license/?theme=${theme}`);
     await page.waitForSelector('.card');
     assert.equal(await cards(),Math.min(60,models));await flat();await shot('1-all');
+    const counts=(await page.locator('#cities small').allTextContents()).map(text=>parseInt(text.replaceAll(',',''),10));
+    assert.equal(counts[0],models);
+    assert.deepEqual(counts.slice(1),counts.slice(1).sort((a,b)=>b-a));
+    assert.equal(counts.slice(1).reduce((sum,count)=>sum+count,0),models);
     await page.fill('#search','world trade');
     assert.ok(await cards()>=4);
     await page.fill('#search','flatiron');
@@ -61,7 +67,7 @@ await session(async(browser,origin)=>{
     await page.keyboard.press('Escape');assert.equal(await page.locator('#sheet[open]').count(),0);
     await page.fill('#search','zzz');assert.ok(await page.isVisible('#none'));await shot('4-none');await page.click('#clear');
     assert.equal(await cards(),Math.min(60,models));
-    await page.click('[data-city=austin]');
+    await page.click('[data-city=Austin]');
     await checkPage(list.filter(b=>b.city==='austin'));
     await flat();
     await page.fill('#search','Texas State Capitol');
@@ -73,7 +79,7 @@ await session(async(browser,origin)=>{
     await shot('4-austin');
     await page.keyboard.press('Escape');
     await page.fill('#search','');
-    await page.click('[data-city=boston]');
+    await page.click('[data-city=Boston]');
     await checkPage(list.filter(b=>b.city==='boston'));
     await page.click('[data-view=data]');await flat();await shot('5-data');
     await page.click('[data-view=software]');await flat();await shot('6-software');
@@ -82,6 +88,8 @@ await session(async(browser,origin)=>{
     assert.ok((await page.evaluate(()=>document.documentElement.classList.contains('night')))===(theme==='day'));
     await page.goto(origin+'/home/license/?city=washington-dc#washington-dc/smithsonian-castle');
     await page.waitForSelector('#sheet[open]');
+    await page.waitForSelector('#record [data-authors] a');
+    assert.equal(await page.getAttribute('#record [data-authors] a','href'),'https://github.com/tiltshift-maps/tiltshift/pull/154');
     assert.match(await page.textContent('#record'),/MIT notice and survey credits/);
     assert.match(await page.textContent('#record'),/third-party designs/);
     assert.equal(await page.locator('#record a[download]').getAttribute('href'),'/home/license/downloads/washington-dc/smithsonian-castle.zip');

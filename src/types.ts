@@ -79,6 +79,8 @@ export interface Mask {
   layers: ('building' | 'tree' | 'furniture' | CutLayer)[];
 }
 export interface CityManifest {
+  /** Supplement a partial building survey with world footprints. */
+  surveyContext?:boolean;
   version: number;
   /** Two bytes per finest tile, in row-major order. */
   ceilings?: string;

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {json,source} from '../modules.mjs';
 
-const {coverageAt,coverageBand,field,local,sample,solidAt,survey}=await source('src/catalog.ts');
+const {coverageAt,coverageBand,groundMix,field,local,sample,solidAt,survey}=await source('src/catalog.ts');
 const {lotRegion}=await source('src/lot.ts');
 const somerset=()=>lotRegion(json('examples/somerset/cities/somerset/landmarks/colonial/lot.json'));
 const {cities}=json('tiles/catalog.json');
@@ -124,4 +124,18 @@ test('a lot between the viewport probes is still found',()=>{
   }
   assert.equal(survey(above(r,[900,0],700,16),[r]),undefined,'off screen');
   assert.equal(survey(above(r,[0,0],9000,11.9),[r]),undefined,'before basemap buildings appear');
+});
+
+test('small surveys leave overview ground to the host until street scale',()=>{
+  for(const id of ['chicago-lakefront','seattle-sports']){
+    const r=cities.find(city=>city.id===id);
+    assert.ok(r,id);
+    assert.equal(groundMix(13,r),0);
+    assert.equal(groundMix(15,r),.5);
+    assert.ok(solidAt(15,r)>1);
+    assert.equal(groundMix(16,r),1);
+    assert.ok(solidAt(16,r)<1);
+  }
+  assert.equal(groundMix(13,somerset()),1);
+  assert.equal(groundMix(13,cities.find(city=>city.id==='boston')),1);
 });

@@ -7,7 +7,7 @@ import type {cityCover} from './cover';
 import type {CityManifest,Landmark,LngLat,Point,View} from './types';
 
 export type Place=Pick<Landmark,'id'|'name'|'group'|'order'|'frame'|keyof View>;
-export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'> {
+export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'origin'|'bounds'|'attribution'|'terrain'|'overview'|'surveyContext'> {
   /** Independent tile root for a region published outside the main release. */
   tiles?:string;
   places:Place[];
@@ -157,7 +157,14 @@ export function coverageBand(zoom:number,r?:Region):Point {
   const width=mix(9*cell,cell,near);
   return [fadeInset/range,(fadeInset+width)/range];
 }
-export const solidAt=(zoom:number,r?:Region)=>coverageBand(zoom,r)[1]+margin/range;
+// A neighborhood survey smaller than the overview blend has no interior
+// at city scale. Let the host supply its streets and shoreline until closer.
+export function groundMix(zoom:number,r?:Region) {
+  if(!r||compact(r))return 1;
+  const [w,s,e,n]=r.bounds;
+  return Math.max(e-w,n-s)<=9*cell?ease(clamp((zoom-14)/2,0,1)):1;
+}
+export const solidAt=(zoom:number,r?:Region)=>groundMix(zoom,r)<1?Infinity:coverageBand(zoom,r)[1]+margin/range;
 export function coverageAt(r:Region,x:number,y:number) {
   const [w,s,e,n]=r.bounds,{width,height}=r.coverage;
   const u=(x-w)/(e-w)*width-.5,v=(y-s)/(n-s)*height-.5;
@@ -238,8 +245,10 @@ export function survey(map:Host,cities:Region[],inset=0) {
   const ll=map.getCenter().toArray();
   const canvas=map.getCanvas();
   const w=canvas.clientWidth,h=canvas.clientHeight;
-  const reach=Math.min(100000,Math.hypot(w,h)*40075016.69*Math.cos(ll[1]*rad)/512/2**zoom*6);
+  const mpp=40075016.69*Math.cos(ll[1]*rad)/512/2**zoom;
+  const reach=Math.min(100000,Math.hypot(w,h)*mpp*6);
   let probes:LngLat[]|undefined;
+  let edge:{region:Region;full:boolean}|undefined;
   for(const r of cities) {
     const [x,y]=local(r,ll),[l,b,u,t]=r.bounds;
     if(x<l-reach||y<b-reach||x>u+reach||y>t+reach)continue;
@@ -256,9 +265,23 @@ export function survey(map:Host,cities:Region[],inset=0) {
     const limit=solidAt(zoom,r);
     const outline=[0,2,8,6].map(i=>local(r,probes![i]));
     // The basemap's own buildings also start at this zoom.
-    const found=compact(r)?zoom>=12&&meets(lot(r),outline):max>0;
-    if(found)return {region:r,full:min>=limit&&zoom>=11.7&&solidFootprint(r,outline,limit)};
+    const small=compact(r);
+    const found=small?zoom>=12&&meets(lot(r),outline):max>0;
+    if(!found)continue;
+    const scene={region:r,full:min>=limit&&zoom>=11.7&&solidFootprint(r,outline,limit)};
+    // A stadium on the horizon can enter the view before downtown. Keep
+    // it as a fallback while looking for coverage at the camera center.
+    if(zoom<12||cities.length===1||scene.full||coverageAt(r,x,y)>0)return scene;
+    if(small){
+      // All visible lots share a scene. Leave room for the streets between
+      // them so dragging across a block does not switch scenes at each wall.
+      if(!edge)return scene;
+      const [sw,,ne]=lot(r),pad=Math.min(w,h)*mpp/3;
+      if(x>=sw[0]-pad&&x<=ne[0]+pad&&y>=sw[1]-pad&&y<=ne[1]+pad)return scene;
+    }
+    edge??=scene;
   }
+  return edge;
 }
 
 /** The lots in view and just outside it, nearest first. */

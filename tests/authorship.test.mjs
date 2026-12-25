@@ -107,3 +107,15 @@ test('each model keeps its last release boundary across unrelated deploys',async
   assert.deepEqual(data.since,{[model]:'a','other/tower':'b'})
   assert.ok(!JSON.stringify(data).includes('github:'))
 })
+
+test('license credits link each public author to their own PR and honor overrides',async t=>{
+  const db=database()
+  await publish(db,'a','',[record('a',[...credits,{identity:'github:3',pr:null,commit:'direct',evidence:'commit'}])])
+  t.mock.method(globalThis,'fetch',async url=>Response.json({login:'author'+url.split('/').pop()}))
+  const read=async()=>(await authorship(new Request('https://site/api/models/'+model+'/authors'),db,{})).json()
+  assert.deepEqual(await read(),[{login:'author3',pr:null},{login:'author1',pr:1},{login:'author2',pr:2}])
+  db.sql.exec(correction(1890341,{model,pr:1,reason:'Corrected attribution',authors:[{identity:'github:4'},{identity:'user:private'}]}))
+  assert.deepEqual(await read(),[{login:'author3',pr:null},{login:'author4',pr:1},{login:'author2',pr:2}])
+  db.sql.exec(correction(1890341,{model,version:1,reason:'Version attribution',authors:[{identity:'github:2'}]}))
+  assert.deepEqual(await read(),[{login:'author2',pr:2}])
+})

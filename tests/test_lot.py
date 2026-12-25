@@ -1,5 +1,5 @@
 """Checks for buildings on their own lots. They need no network and no tiles."""
-import sys, tempfile, unittest
+import json, math, sys, tempfile, unittest
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -17,6 +17,19 @@ def build(m): m.box(3, -10, 0, 4, 9, .1, "c8c2b6")
 
 
 class LotTest(unittest.TestCase):
+    def test_reviewed_scale_survives_platform_rounding(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "model.py"
+            path.write_text(GOOD)
+            city = SimpleNamespace(id="home", origin=(0, 0), scale=(1e5, 1e5), config={"name": "Home"},
+                                   xy=lambda x, y: (x*1e5, y*1e5), ll=lambda x, y: (x/1e5, y/1e5))
+            saved = describe(city, path)
+            path.with_name("lot.json").write_text(json.dumps(saved))
+            city.scale = (math.nextafter(1e5, math.inf), 1e5)
+            self.assertEqual(describe(city, path), saved)
+            city.scale = (1e5 + 0.001, 1e5)
+            self.assertNotEqual(describe(city, path)["scale"], saved["scale"])
+
     def lot(self, source):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/"home/model.py"

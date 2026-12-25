@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "needham-town-common/town-common",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Needham Town Common, renovated in 2022 and 2023. Digitized by eye from the 2025 state orthophoto: lawns, paths, planting beds, terrace, shade structures, tables, trees and lamps, to about half a meter. Measured from 2021 lidar: 0.95 m front walls, 1.35 m memorial wall, 16.9 m flagpole and the Blue Tree. Orthophoto positions were moved 0.6 m south to agree with the lidar walls. Estimated from photos: 3.6 m shade structures and their posts, seat wall, archways, furniture, lamps and shrubs. New tree heights and species are illustrative. The ground varies by about 0.7 m and is modeled flat. The event tent is seasonal and left out. The Circle of Peace sculpture is a modern artwork, so only its surfacing is shown. Memorial lettering is left out. Movable red chairs stand where the photo shows them. Night lighting is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-aerial-2025",
+      "record": "Level 20 tiles covering the Common, flown March 18 to April 23, 2025.",
+      "use": "Plan positions and outlines. Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, octree depth 11 around 42.2806, -71.2365. Noise classes 7 and 18 excluded. Heights relative to nearby class 2 ground returns.",
+      "use": "Heights and positions of the front walls, memorial wall, flagpole and Blue Tree. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.beta-inc.com/2023/11/needham-town-common-grand-reopening-and-dedication/",
+      "use": "Finished park in 2023. Gray and brick paving, brick seat wall with pale caps, shade structures, red tables and planting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.beta-inc.com/project/needham-town-common/",
+      "use": "West shade structure at dusk. Posts, slats, picnic table and small path lights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://needhamma.gov/5057/Town-Common-Renovation-Project",
+      "use": "Scope of the renovation, tree list and construction photos of the shade structures, seat wall and paving."
+    }
+  ]
+}

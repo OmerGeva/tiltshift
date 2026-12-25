@@ -14,7 +14,7 @@ If the final check fails, inspect production and repeat the site deploy from the
 
 ## Read a model
 
-`GET /api/models/paris-eiffel-tower/eiffel-tower/history` returns opaque contributors, deployment revisions, PR numbers, event types and nullable agent details. The explorer loads this in the background into `window.map.modelHistory` on selection. There is no visible UI. Anything returned is public. The database keeps raw GitHub IDs, optional Tiltshift user IDs, unclaimed account links and edit reasons private. Future account linking must separately verify control of an identity.
+`GET /api/models/paris-eiffel-tower/eiffel-tower/history` returns opaque contributors, deployment revisions, PR numbers, event types and nullable agent details. The explorer loads this in the background into `window.map.modelHistory` on selection. The license gallery and standalone building page use `GET /api/models/CITY/ID/authors` for public GitHub usernames. Each links to the earliest associated model PR when available. Direct-commit credits have a name only. Credits without a public GitHub identity are omitted from this display. Anything returned is public. The database keeps raw GitHub IDs, optional Tiltshift user IDs, unclaimed account links and edit reasons private. Future account linking must separately verify control of an identity.
 
 ## Owner corrections and agent submissions
 
