@@ -24,14 +24,4 @@ If the only good source is in a "No" row, measure from a permitted one or leave 
 
 Leave out logos and sign lettering. A blank sign shape is fine. Sculpture and public art need permission or publication before 1931. The [building and photo rules](../SKILL.md#buildings-photos-and-artwork) have the details.
 
-## Rest of the project
-
-These matter when a change goes beyond the model folder.
-
-- **OpenStreetMap** is ODbL. The optional live world layer uses it unmodified, as a separate source, with a visible "© OpenStreetMap contributors" credit. Never merge it into city files, catalogs or models.
-- **MapLibre GL JS**, including our patched copy, is BSD 3-Clause. Keep its notice and do not suggest that MapLibre endorses us.
-- **Mapbox GL JS** version 2 and later is proprietary. Do not copy code from it.
-- **Earcut** is ISC. Keep its notice in the bundle.
-- **Geist**, the site font, is SIL OFL. Keep `OFL.txt` with it and do not sell the font alone.
-
 [NOTICE.md](../../../../NOTICE.md) has the credits that ship. Update it if a new publisher appears. Tools check that a record is complete, not that it is true, so open the terms yourself.

@@ -135,7 +135,3 @@ Every model PR starts with **Light mode** and **Dark mode** side by side, at the
 Production records [authorship](../../../docs/integration/authorship.md) automatically from GitHub after the public deployment is verified. Keep the original PR for each contribution. A shared agent can ask the owner to supply optional user IDs, provider, model and reasoning level for that PR. Never add identity overrides or private account details to recipes, screenshots or PR text. Leave unknown agent fields empty.
 
 After the review above, a full release merges and deploys automatically. See [publishing](references/publish.md) for how to recover from errors.
-
-## Verify a shared preview
-
-For an integration or shared preview, run `npm run model -- sources --preview URL` from the matching release checkout. Use the root serving `tiles/`. This checks local release records and compares the served catalog, city metadata, model receipts and meshes, including detail-only objects. Investigate a mismatch before sharing the link. A single-object development overlay can intentionally differ. See [preview verification](../../../docs/sources.md#verify-a-shared-preview).
