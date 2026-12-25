@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-pennsylvania-convention-center-marriott-down/marriott-downtown",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Philadelphia Marriott Downtown, 1201 Market Street, guest entrance at 1200 Filbert Street. The separate Headhouse tower across 12th Street is left out. Measured from USGS lidar relative to local grade: a 113 by 72.5 m block turned 9.25 degrees, main roof 67.4 m, wing penthouses 73.2 m, crossbar crown 74.6 m, setbacks at 53.2 and 40.0 m, ballroom roofs 24.1 to 31.7 m, the 20.6 m Filbert Street front, 8.2 m entrance vault, and stepped Market Street atrium. The footbridge over 12th Street is left to the live map, which already draws one across the public street. Estimated by eye: 2.72 m floor pitch, 4.25 m window bays, glass bay positions, base height, colors, awning spacing, flagpoles, planting, forecourt paving and the 57.5 m forecourt edge. The lit rooms are illustrative. The survey dates from 2015. The 2024 city photograph shows the same roof layout. The garage ramp and slight fall in grade at the northwest are simplified to a flat court. The lot check notes a service road on the lot. It is the hotel's own forecourt drive off Filbert Street, which the paving covers. All sign panels are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, EPT nodes to depth 11 around -75.1602, 39.9523. About 81,000 returns above 3 m inside the hotel outline, wall orientation 9.25 degrees clockwise from east, grade from class 2 returns.",
+      "use": "Position, angle, wall lines, setbacks, podium and canopy extents and roof heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2024/MapServer/export?bbox=-75.1615,39.9513,-75.1596,39.9530&bboxSR=4326&imageSR=3857&size=1500,1750&format=jpg&f=image",
+      "use": "City of Philadelphia aerial photography, spring 2024, served by PASDA. Overhead visual comparison only, no measurements. U-shaped tower around a three-part ballroom roof, open crown with three cooling fans, paired penthouses, three setbacks per wing, and a footbridge over 12th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://marriott.scene7.com/is/image/marriotts7prod/mc-phldt-exterior-35933:Classic-Hor?wid=1336&fit=constrain",
+      "use": "Hotel photograph from the southeast. Rose masonry, light base, green glass corner bays, square windows in single bays, dark awnings on Market Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://marriott.scene7.com/is/image/marriotts7prod/mc-phldt-exterior-main-entrance-25381:Classic-Hor?wid=1336&fit=constrain",
+      "use": "Hotel photograph of the Filbert Street front. Lit square lanterns on the setbacks, gray panel podium, round window, glazing pattern, vaulted carriage entrance and three flagpoles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.marriott.com/en-us/hotels/phldt-philadelphia-marriott-downtown/overview/",
+      "use": "Current hotel name, open for business, 1201 Market Street address and guest entrance at 1200 Filbert Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/philadelphia-marriott-downtown/12521",
+      "use": "Search listing only: 22 floors, 76.2 m, completed 1995. Cross-check on the surveyed height."
+    }
+  ]
+}
