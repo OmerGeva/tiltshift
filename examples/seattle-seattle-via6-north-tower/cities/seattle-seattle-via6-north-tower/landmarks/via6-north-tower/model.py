@@ -8,7 +8,8 @@ from art import glass, metal, warm, window
 PLACE = dict(name="Via6 North Tower", at=[-122.340854603, 47.615535435],
              group="tower", angle=139.8, view=[0, 0, 36, 18.25, 60, -92],
              replace=[[(-29, -16.5), (17.6, -16.5), (17.6, -16.2), (22.1, -16.2),
-                       (22.1, 14.8), (17.6, 14.8), (17.6, 16.4), (-29, 16.4)]])
+                       (22.1, 14.8), (17.6, 14.8), (17.6, 16.4), (-29, 16.4)]],
+             lot=dict(ground=[-29.2, -17.5, 23.1, 16.6], surface="plaza"))
 
 BASE, STEP, ROOF = 20.9, 14.1, 73.8
 SHOP, LOW, HIGH = 5.6, (BASE-5.6)/5, (ROOF-BASE)/17
