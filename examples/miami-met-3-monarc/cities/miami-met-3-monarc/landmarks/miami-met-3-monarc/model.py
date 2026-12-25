@@ -14,7 +14,8 @@ PODIUM = [(-62, -32.4), (-43, -33), (25, -33), (28.6, -31.7), (30.6, -29.4), (31
           (31.2, 28.6), (30.3, 32), (28.2, 34.1), (25, 34.9), (-54, 34.3), (-54, 30), (-62, 30)]
 
 PLACE = dict(name="Monarc at Met", at=[-80.18935, 25.77215], angle=1.9,
-             group="building", view=[-18, 0, 50, 17.95, 60, 62], replace=[PODIUM])
+             group="building", view=[-18, 0, 50, 17.95, 60, 62], replace=[PODIUM],
+             lot=dict(ground=[-66.8, -35, 33.2, 36], surface="plaza"))
 
 WHITE = "ecebe6"
 SHADE = "d6d7d5"
