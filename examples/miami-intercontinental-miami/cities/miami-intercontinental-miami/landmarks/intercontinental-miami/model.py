@@ -32,7 +32,7 @@ GROUND = at((-120, -62.5), (27.5, -61), (33.6, -54), (33.6, 17), (31, 27.3), (1,
 
 PLACE = dict(name="InterContinental Miami", at=[-80.18548266, 25.77241961], angle=-.352,
              group="attraction", view=[-12, -4, 43, 17.7, 58, 205], detail=60,
-             replace=[OUTLINE])
+             replace=[OUTLINE], lot=dict(ground=GROUND, surface="plaza"))
 
 TRAVERTINE = ashlar("cdb497")
 PALE = ashlar("dcc8ad")
