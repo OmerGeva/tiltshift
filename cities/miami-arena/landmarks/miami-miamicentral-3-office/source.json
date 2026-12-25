@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-miamicentral-3-office",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "3 MiamiCentral, 161 NW 6th Street, Miami, completed in 2017 and in use. The whole block between NW 2nd Avenue and NW 1st Court. MEASURED from the 2024 USGS survey, above a median grade of 6.73 ft NAVD88: placement and 2 degree angle; garage 81.6 by 76.6 m with a deck at 26.6 m and coping at 27.9 m; trellis top 29.7 m and its extent; rounded southwest corner; office block 66 m long, widening to 70.6 m at the bent southeast corner, with its roof at 47.6 m; plant screen top 54.2 m; street canopy top 6.6 m; sunken ramp; two deck lamps; east stair wall 32 m, red fin 32.6 m and top landings. ESTIMATED by eye or by dividing the measured heights: floor lines, mullion and seam spacing, screen tones, slat and strut spacing, framed west opening, shopfronts, doorways, columns, lower stair flight, plant units, paving stripes, colours and night lighting. No clear photo of the north face was found, so its screen, white base and two garage mouths are assumed. Every sign, tenant name, mural and banner picture is left out. The banner band, wall panel and door rails are blank, and the screen has an original abstract tone pattern instead of the perforated image. The bronze-coloured street frame at the southeast corner is omitted as artwork. Public streets, sidewalks and street trees come from the live map.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1980,25.7797,-80.1961,25.7812&bboxSR=4326&imageSR=3857&size=1200,1052&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead image, opened and inspected. The service returned no capture date; the block to the north is still a cleared site, so it predates that 2020s construction. Checked the trellis on three sides, rounded southwest corner, bent east office face, long open plant screen, sunken parking ramp, two four-armed deck lamps, east stair and separate neighbors. No pixels traced or used as texture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_LandInformation/MapServer/24",
+      "use": "Miami-Dade County property records at 161 NW 6 ST, folios 01-0105-060-1010 to 1040. Confirmed address, 2017 completion, five office floors, eight garage levels and one retail floor. No parcel geometry used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8",
+      "use": "U.S. Census TIGERweb local roads. Checked that NW 6th Street, NW 2nd Avenue and NW 7th Street run outside the lot and that the south face follows NW 6th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://aecom.com/projects/3-miamicentral/",
+      "use": "AECOM project page. Name, 12 stories, opening in early 2018 and the image-perforated metal garage facade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:3_MiamiCentral_(38102245125).jpg",
+      "use": "Phillip Pessar, December 2017. Southeast corner: floor bands and mullion rhythm, bend in the east face, lobby height, canopy and striped paving."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:3_MiamiCentral_(38272864844).jpg",
+      "use": "Phillip Pessar, December 2017. East stair: seven half-round landings, red fin, white wall, curved lower flight and yellow garage doorway."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:3_MiamiCentral_(39371983095).jpg",
+      "use": "Phillip Pessar, February 2018. West face: trellis, framed panel, northwest stair and office floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:3_MiamiCentral_(26397213778).jpg",
+      "use": "Phillip Pessar, February 2018. Rounded southwest corner, vertical screen seams, white coping, trellis blades and shopfronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:3_Miami_Central_Historic_Overtown.jpg",
+      "use": "Phillip Pessar, February 2024. The framed west panel is now an opening that shows the parking decks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Publix_Historic_Overtown,_Miami_Nov_2026.jpg",
+      "use": "Phillip Pessar, November 2026. Building in use, west screen and ground-floor grocery entrance in current condition."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024-0026",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz, EPSG 6438 with NAVD88 height in US survey feet. Returns within 60 m of WGS84 -80.1973, 25.7803, without withheld, class 7 and class 18 points. Median ground 6.73 ft.",
+      "use": "Position, 2 degree angle, garage and office outlines, bend in the east face, roof, plant screen, trellis, coping, canopy, ramp, lamp and stair levels.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
