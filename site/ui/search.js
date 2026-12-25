@@ -71,6 +71,21 @@ export function addSearch(root,{city,near}){
     else input.setAttribute('aria-activedescendant','found-'+active)
     list.setAttribute('aria-busy',String(waiting))
   }
+  // A phone keyboard can shrink the visual viewport while leaving dvh unchanged.
+  const viewport=window.visualViewport
+  function fit(){
+    if(!viewport||document.activeElement!==input)return
+    root.style.setProperty('--visible',viewport.height+'px')
+    if(active>=0)requestAnimationFrame(reveal)
+  }
+  viewport?.addEventListener('resize',fit)
+  function reveal(){
+    if(active<0||!root.classList.contains('open'))return
+    const row=pool[active].li.getBoundingClientRect(),box=panel.getBoundingClientRect()
+    if(row.bottom>box.bottom)panel.scrollTop+=Math.ceil(row.bottom-box.bottom)
+    else if(row.top<box.top)panel.scrollTop-=Math.ceil(box.top-row.top)
+  }
+  panel.addEventListener('transitionend',reveal)
   // The bar opens to the height of its contents. The observer reports that
   // after layout, so this never forces one.
   new ResizeObserver(([{borderBoxSize:[box]}])=>{
@@ -100,6 +115,7 @@ export function addSearch(root,{city,near}){
     if(last)pace=nextPace(pace,now-last)
     last=now
     if(text===before&&!/\s$/.test(input.value)){paint();return}
+    panel.scrollTop=0
     active=-1;enter=false;failed=false;spot=near()
     clearTimeout(timer);timer=undefined
     local=text?matchPlaces(index,text,city(),worthAsking(text)&&/^\d/.test(text)?2:4):suggestions()
@@ -193,6 +209,7 @@ export function addSearch(root,{city,near}){
   }
   input.addEventListener('input',change,{passive:true})
   input.addEventListener('focus',()=>{
+    fit()
     last=0
     if(!text)local=suggestions()
     input.select()
@@ -232,6 +249,7 @@ export function addSearch(root,{city,near}){
       e.preventDefault()
       active=active<0?(step>0?0:items.length-1):active+step
       if(active<0||active>=items.length)active=-1
+      reveal()
       paint()
     }else if(e.key==='Escape'){
       e.preventDefault()
