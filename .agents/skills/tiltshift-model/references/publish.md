@@ -25,7 +25,9 @@ This pushes the committed branch and opens or updates a PR against `main`. It us
 
 The command requires GitHub CLI access and Git push access. In a sandbox with an HTTPS origin and `GH_TOKEN`, use `gh auth setup-git` if Git needs a credential helper. No Cloudflare credentials are needed. To keep a note through future updates, put it below `<!-- end tiltshift model review -->`. An existing free-form description is kept below the new review.
 
-## Release from a checkout
+## Emergency release from an administrator checkout
+
+Use the GitHub queue below for routine releases. Only the emergency override can merge outside the queue.
 
 ```sh
 npm run release
@@ -45,15 +47,13 @@ To try everything without publishing, use `npm run release -- --dry-run` in a sc
 
 ## From GitHub
 
-The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workflows/release.yml) does the same for one pull request, including one from a fork. No keys or checkout are needed. It takes longer, since GitHub builds the models again.
+The [release queue](https://github.com/tiltshift-maps/tiltshift/actions/workflows/release.yml) takes one pull request live at a time, including pull requests from forks. Contributors do not need deployment credentials or a local release build.
 
-1. Read the recipes in the pull request.
-2. Tick **Release to tiltshiftmaps.com** in the comment on the pull request. It takes write access and builds only the commit it names. A push clears the box. The first job builds without any key.
-3. Follow the link in the comment when it says **Ready to go live**. Inspect `day.jpg`, `night.jpg` and the portraits in the release artifact. Approve the second job to publish both screenshots, refresh the same PR, merge, deploy and check the live site.
+1. Anyone with repository write access can approve a release. Review the exact changes first, including any code, recipes and screenshots. Keep changes to model recipes separate from application changes.
+2. Check **Release to tiltshiftmaps.com** on a ready pull request targeting `main`. This authorizes the displayed commit through deployment. A push requires a new check.
+3. Follow the progress link. The queue builds models and their previews or runs the code tests and site build. A successful build is merged, deployed and checked on production automatically. The comment reports the result.
 
-The comment appears on pull requests that hold nothing but models, except drafts. Run the **Release checkbox** workflow to add it where it is missing, or start the Release workflow with a pull request number.
-
-Only reviewers of the `release` environment can approve, so an agent stops here. If the pull request or the models on `main` changed after the build, start a new run. If only the deploy failed, use **Re-run failed jobs**.
+Use **Re-run failed jobs** if deployment stopped after the merge. Verify the live revision before starting another release. For a missing checkbox, run **Release checkbox** on `main` to refresh the offers.
 
 ## If it stops
 
