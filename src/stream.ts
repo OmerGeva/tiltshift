@@ -1,3 +1,4 @@
+import {usesSurveyInfill} from './survey-context';
 import {trailingCars} from './tiles/consist';
 import type {Camera} from './camera';
 import type { Geometry } from './mesh';
@@ -148,6 +149,7 @@ export class Stream {
     };
     const partial=preview?.elevations;
     const send=(window?:[number,number,number,number])=>this.worker.postMessage({
+      surveyBounds:usesSurveyInfill(city)?city.bounds:undefined,
       grid:window?{...city.relief,window}:city.grounds?undefined:city.relief,ways:city.landmarks.flatMap(l=>l.replaceWays??[])});
     send(partial?.bounds);
     if (!workerURL) URL.revokeObjectURL(String(url));

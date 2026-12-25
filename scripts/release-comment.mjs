@@ -3,9 +3,10 @@
 //   offer             add or refresh the comment after a push
 //   refresh           reprepare ready writer PRs after the live parent moves
 //   start             someone changed the comment. Start a release if the box is on
+//   promote           authorize a signed build in the already queued publish job
 //   report STATE      say how far a release is: queued, building, live or failed
 import {spawnSync} from 'node:child_process'
-import {readFile} from 'node:fs/promises'
+import {appendFile,readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 
 const mark=/^<!-- tiltshift release ([a-f0-9]{40}) -->/
@@ -53,8 +54,11 @@ export function github(path,method='GET',data){
   return method!=='GET'||data?out:Array.isArray(out[0])?out.flat():out[0]
 }
 
-export async function main([action,state],{repo,event,run,pull,preparedBase,api=github}){
+export async function main([action,state],{repo,event,run,pull,preparedBase,api=github,attempt='1'}){
   const root='repos/'+repo
+  // A PR can keep its original base.sha across many successful merges.
+  // The branch ref is the parent to compare with a refreshed preparation.
+  const mainTip=()=>api(root+'/git/ref/heads/main').object.sha
   const mine=number=>api(`${root}/issues/${number}/comments?per_page=100`).find(c=>c.user.login===bot&&mark.test(c.body))
   const write=(old,number,body)=>old?api(`${root}/issues/comments/${old.id}`,'PATCH',{body}):api(`${root}/issues/${number}/comments`,'POST',{body})
   if(action==='offer'||action==='refresh'){
@@ -62,7 +66,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     const pulls=refresh||pull==='all'?api(root+'/pulls?state=open&base=main&per_page=100'):[api(root+'/pulls/'+pull)]
     const underway=new Set()
     if(refresh&&pulls.length){
-      const tip=api(root+'/git/ref/heads/main').object.sha
+      const tip=mainTip()
       const runs=api(root+'/actions/workflows/release.yml/runs?branch=main&event=workflow_dispatch&head_sha='+tip+'&per_page=100')
       for(const run of runs.workflow_runs)underway.add(run.display_title)
     }
@@ -95,7 +99,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
   }
   if(action==='ready'){
     const now=api(root+'/pulls/'+pull),head=event.inputs.head
-    if(now.state!=='open'||now.draft||now.base.ref!=='main'||now.head.sha!==head||now.base.sha!==preparedBase)return
+    if(now.state!=='open'||now.draft||now.base.ref!=='main'||now.head.sha!==head||mainTip()!==preparedBase)return
     const old=mine(pull)
     // A later push, click or failed release takes precedence.
     if(old?.body!==comment(head))return
@@ -103,20 +107,27 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     const note=`<!-- prepared ${id} ${preparedBase} -->\n**Ready to ship** · [Staged build](${run}) against \`${preparedBase.slice(0,7)}\`\n\n`
     return write(old,pull,comment(head).replace(empty,note+empty))
   }
-  if(action==='start'){
+  if(action==='start'||action==='promote'){
     const head=ticked(event)
     if(!head)return
     const {number}=event.issue,{login}=event.sender,put=body=>write(event.comment,number,body)
     const {permission}=api(`${root}/collaborators/${login}/permission`)
     if(!['admin','maintain','write'].includes(permission))return put(comment(head))
-    const now=api(`${root}/pulls/${number}`)
-    if(now.state!=='open'||now.draft||now.base.ref!=='main')return
+    const now=api(`${root}/pulls/${number}`),ready=staged.exec(event.comment.body)
+    // A re-run can resume a failed activation after the protected push.
+    // The publisher still requires the signed commit to be the tip of main.
+    const resume=action==='promote'&&Number(attempt)>1&&ready&&now.merged&&now.head.sha===head
+    if((now.state!=='open'&&!resume)||now.draft||now.base.ref!=='main')return
     if(now.head.sha!==head)return put(comment(now.head.sha))
+    const current=ready&&mainTip()===ready[2]
+    if(action==='promote'&&(current||resume)){
+      put(comment(head,'queued',run))
+      return {approved:{head,prepared_run:ready[1],base:ready[2]}}
+    }
     put(comment(head,'queued',`https://github.com/${repo}/actions/workflows/release.yml`))
     const inputs={pull_request:String(number),head}
     if(event.comment.updated_at)inputs.approved_at=event.comment.updated_at
-    const ready=staged.exec(event.comment.body)
-    if(ready&&now.base.sha===ready[2])inputs.prepared_run=ready[1]
+    if(current)inputs.prepared_run=ready[1]
     try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs})}
     catch(error){put(comment(head,'failed',run));throw error}
     return
@@ -126,13 +137,19 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     if(!old)return
     const now=api(`${root}/pulls/${pull}`),head=mark.exec(old.body)[1]
     // After a new push the comment offers that one instead.
-    if(event.inputs?.head&&event.inputs.head!==head)return
+    const approved=event.inputs?.head||mark.exec(event.comment?.body??'')?.[1]
+    if(approved&&approved!==head)return
     return write(old,pull,comment(head,state==='failed'&&now.merged?'stuck':state,run))
   }
-  throw Error('Use offer, refresh, ready, start or report STATE')
+  throw Error('Use offer, refresh, ready, start, promote or report STATE')
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,GITHUB_EVENT_PATH:path,GITHUB_SERVER_URL:server,GITHUB_RUN_ID:id,PULL:pull}=process.env
-  await main(process.argv.slice(2),{repo,pull,preparedBase:process.env.BASE,event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
+  const result=await main(process.argv.slice(2),{repo,pull,preparedBase:process.env.BASE,attempt:process.env.GITHUB_RUN_ATTEMPT,
+    event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
+  if(process.argv[2]==='promote'&&result?.approved){
+    const {head,prepared_run,base}=result.approved
+    await appendFile(process.env.GITHUB_OUTPUT,`head=${head}\nprepared_run=${prepared_run}\nbase=${base}\n`)
+  }
 }

@@ -9,12 +9,12 @@ const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited
   changes:{body:{from}},sender:{login:'maintainer',type}})
 
 /** A pull request with its comments. Every write is recorded. */
-function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[],tip=newer}={}){
+function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[],tip=newer,reportedBase=tip}={}){
   const comments=body?[{id:1,body,user:{login:bot}}]:[],log=[]
-  const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main',sha:tip},draft}
+  const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main',sha:reportedBase},draft}
   const api=(path,method='GET',data)=>{
     if(method!=='GET')log.push([method,path.replace('repos/example/map/',''),data])
-    if(path.includes('/git/ref/'))return {object:{sha:newer}}
+    if(path.includes('/git/ref/'))return {object:{sha:tip}}
     if(path.includes('/workflows/release.yml/runs?'))return {workflow_runs:runs}
     if(path.includes('/files'))return files.map(filename=>({filename}))
     if(path.includes('/permission'))return {permission}
@@ -155,4 +155,59 @@ test('a checkbox dispatch includes the edit time for the exact approval',async()
   event.comment.updated_at='2026-12-25T12:12:14Z'
   await main(['start'],{repo,api,event})
   assert.deepEqual(log[1][2].inputs,{pull_request:'7',head,approved_at:event.comment.updated_at})
+})
+
+test('an exact prepared click authorizes one local promotion and no second workflow',async()=>{
+  const announce=site({body:comment(head)})
+  await main(['ready'],{repo,api:announce.api,run:run+'/98',pull:'7',preparedBase:newer,event:{inputs:{head}}})
+  const ready=announce.log[0][2].body
+  const event=edit(tick(ready),ready)
+  for(const permission of ['admin','maintain','write']){
+    const {api,log}=site({permission})
+    const result=await main(['promote'],{repo,event,api,run})
+    assert.deepEqual(result,{approved:{head,prepared_run:'98',base:newer}})
+    assert.deepEqual(log,[['PATCH','issues/comments/1',{body:comment(head,'queued',run)}]])
+  }
+  for(const extra of [{permission:'read'},{permission:'triage'},{at:newer},{draft:true},{state:'closed'}]){
+    const {api,log}=site(extra)
+    assert.equal((await main(['promote'],{repo,event,api,run}))?.approved,undefined)
+    assert.ok(!log.some(([method])=>method==='POST'))
+  }
+  const invalid=site()
+  const tampered=edit(tick(ready).replace('prepared 98','prepared 99'),ready)
+  assert.equal(await main(['promote'],{repo,event:tampered,api:invalid.api,run}),undefined)
+  assert.deepEqual(invalid.log,[])
+  const late=site({tip:'c'.repeat(40)})
+  event.comment.updated_at='2026-12-25T12:12:14Z'
+  assert.equal(await main(['promote'],{repo,event,api:late.api,run}),undefined)
+  assert.deepEqual(late.log[1][2].inputs,{head,pull_request:'7',approved_at:event.comment.updated_at})
+})
+
+test('a failed activation resumes only for a re-run of the same merged approval',async()=>{
+  const ready=comment(head).replace('- [ ]','<!-- prepared 98 '+newer+' -->\n- [ ]')
+  const event=edit(tick(ready),ready)
+  for(const setup of [{},{at:newer},{permission:'read'},{merged:false},{attempt:'1'}]){
+    const {api}=site({state:'closed',merged:true,...setup})
+    const result=await main(['promote'],{repo,event,api,run,attempt:setup.attempt??'2'})
+    assert.equal(result?.approved?.head,Object.keys(setup).length?undefined:head)
+  }
+  const {api,log}=site({at:newer,body:comment(newer)})
+  await main(['report','live'],{repo,event,api,run,pull:'7'})
+  assert.deepEqual(log,[])
+})
+
+test('a refreshed PR uses the branch tip even when GitHub returns its earlier base',async()=>{
+  const previous='c'.repeat(40)
+  const current=site({reportedBase:previous,body:comment(head)})
+  const announce={repo,run:run+'/98',pull:'7',preparedBase:newer,event:{inputs:{head}}}
+  await main(['ready'],{...announce,api:current.api})
+  const ready=current.log[0][2].body,event=edit(tick(ready),ready)
+  assert.match(ready,/Ready to ship/)
+  const result=await main(['promote'],{repo,api:current.api,run,event})
+  assert.equal(result.approved.base,newer)
+  const stale=site({reportedBase:newer,tip:previous,body:comment(head)})
+  await main(['ready'],{...announce,api:stale.api})
+  assert.deepEqual(stale.log,[])
+  assert.equal(await main(['promote'],{repo,api:stale.api,run,event}),undefined)
+  assert.deepEqual(stale.log.at(-1)[2].inputs,{pull_request:'7',head})
 })
