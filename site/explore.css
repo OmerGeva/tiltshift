@@ -42,7 +42,7 @@ nav{bottom:var(--bottom);left:50%;transform:translateX(-50%)}
 nav label{border-inline:1px solid #90909055;width:clamp(210px,calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px),265px)}
 #status{left:50%;top:50%;transform:translate(-50%,-50%);max-width:85%;padding:.8em 1.35em;font-weight:500}
 @media(max-width:510px){:root{--edge:12px;--h:44px}}
-@media(max-height:440px){:root{--edge:10px;--h:44px}#zoom{top:auto;bottom:var(--bottom);transform:none}}
+@media(max-height:440px){:root{--edge:10px;--h:44px}}
 #map{isolation:isolate}
 #map .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right)}
 #drive{display:grid;place-items:center;width:var(--h);height:var(--h);border-radius:17px;color:inherit}
@@ -62,13 +62,14 @@ nav label{border-inline:1px solid #90909055;width:clamp(210px,calc(100vw - var(-
 :root{--location:#0a6ded}
 body.night{--location:#62baff}
 @media(max-width:365px){nav label{min-width:0;width:calc(100vw - var(--edge) * 2 - var(--h) * 2 - 4px)}}
-@media(max-height:490px) and (min-width:550px){
-  #zoom{top:50%;bottom:auto;transform:translateY(-50%)}
-  #locate{top:calc(50% + 1.5 * var(--h) + 11px)}
+#zoom,aside,#locate{right:calc(var(--edge) + env(safe-area-inset-right))}
+/* Keep the right stack above the landmark bar in short, narrow windows.
+   Location fits under Share on the left. */
+@media(max-height:490px) and (max-width:549px),(max-height:366px){
+  #locate{right:auto;left:calc(var(--edge) + env(safe-area-inset-left));top:calc(var(--top) + 2 * var(--h) + 20px)}
 }
-@media(max-height:366px){#locate{right:auto;left:calc(var(--edge) + env(safe-area-inset-left));top:50%;transform:translateY(-50%)}}
-@supports(padding:max(0px)){
-  #zoom,aside,#locate{right:calc(var(--edge) + env(safe-area-inset-right))}
+@media(max-height:350px) and (max-width:549px){
+  #zoom{top:calc(var(--top) + var(--h) + 10px);transform:none}
 }
 #credits{position:absolute;right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);background:var(--paper);color:var(--ink);border-radius:12px 0 0 0;font-size:11px}
 #credits:not([hidden]){display:flex;align-items:center}
@@ -118,7 +119,7 @@ header{position:absolute;z-index:3;top:var(--top);left:calc(var(--edge) + env(sa
 .bar .clear:not([hidden]){display:grid;flex:none;width:34px;height:34px;margin-right:7px;border-radius:12px;opacity:.66}
 .bar .clear svg{width:18px;height:18px}
 @media(max-width:360px){.bar select{padding:0 27px 0 14px}.bar label svg{right:7px}}
-.found{height:0;visibility:hidden;overflow:hidden auto;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;max-height:calc(100dvh - var(--top) - var(--h) - 12px)}
+.found{height:0;visibility:hidden;overflow:hidden auto;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;max-height:calc(min(100dvh,var(--visible,100dvh)) - var(--top) - var(--h) - 12px)}
 .open .found{height:var(--found,0px);visibility:visible}
 .found>div{padding:6px;box-shadow:inset 0 1px #90909038;width:min(440px,calc(100vw - var(--sides)));box-sizing:border-box}
 :root{--sheet:#fff}
@@ -172,6 +173,12 @@ aside,#share,#zoom,#locate{--fade:opacity .18s ease-out,visibility 0s}
 /* On short ones Share sits below the bar. */
 @media(max-height:610px){
   header:has(.open)~#share{opacity:0;visibility:hidden;--fade:opacity .18s ease-out,visibility 0s .18s}
+}
+@media(max-height:366px){
+  header:has(.open)~#locate{visibility:hidden}
+}
+@media(max-height:560px){
+  header:has(.open)~:is(nav,#ride){visibility:hidden}
 }
 /* Upright, Safari's side column leaves a gap between its own buttons, from 282px
    to 542px down. The map's fit there, in line with them and clear of the open search.

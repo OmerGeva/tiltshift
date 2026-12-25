@@ -176,13 +176,13 @@ await session(async(browser,origin)=>{
     assert.deepEqual(errors,[]);await page.close()
   }
   async function phone(){
-    for(const [width,height] of [[320,568],[375,667],[390,844],[844,390],[768,1024],[382,580],[594,368],[669,867],[951,585],[385,571]]){
+    for(const [width,height] of [[390,390],[480,400],[667,280],[320,568],[375,667],[390,844],[844,390],[768,1024],[382,580],[594,368],[669,867],[951,585],[385,571]]){
       const {page,errors,input,rows}=await open(()=>({json:{results:Array.from({length:5},(_,i)=>row(i+' A Very Long Street Name That Does Not Fit Boulevard'))}}),
         {viewport:{width,height},hasTouch:true,isMobile:true})
       const hit=await page.evaluate(()=>{
         const all=[...document.querySelectorAll('.pane')].filter(n=>n.offsetWidth&&!n.hidden).map(n=>[n.id||n.parentNode.id||n.tagName,n.getBoundingClientRect()])
         const out=[];for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const [a,p]=all[i],[b,q]=all[j]
-          if((a==='search'||b==='search')&&p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom)out.push(a+'/'+b)}
+          if(p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom)out.push(a+'/'+b)}
         return out})
       assert.deepEqual(hit,[],'nothing overlaps at '+width+'x'+height)
       await page.touchscreen.tap(...await input.evaluate(n=>{const r=n.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}))
@@ -191,11 +191,23 @@ await session(async(browser,origin)=>{
       const box=await page.locator('#search').boundingBox()
       // Nothing peeks out from below the open search.
       await page.waitForTimeout(220)
-      const under=await page.evaluate(b=>['aside','#share','#zoom','#locate'].filter(s=>{const n=document.querySelector(s),r=n.getBoundingClientRect()
+      const under=await page.evaluate(b=>['aside','#share','#zoom','#locate','nav'].filter(s=>{const n=document.querySelector(s),r=n.getBoundingClientRect()
         return getComputedStyle(n).visibility!=='hidden'&&r.left<b.x+b.width&&r.right>b.x&&r.top<b.y+b.height&&r.bottom>b.y}),box)
       assert.deepEqual(under,[],'covered at '+width+'x'+height)
       assert.ok(box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height,JSON.stringify([width,height,box]))
       assert.ok(await input.evaluate(n=>parseFloat(getComputedStyle(n).fontSize))>=16,'iOS zooms in on smaller text')
+      if(height===280){
+        for(const [key,id] of [['ArrowUp','found-4'],['ArrowDown',null],['ArrowDown','found-0']]){
+          await input.press(key)
+          await page.waitForFunction(id=>document.querySelector('#search input').getAttribute('aria-activedescendant')===id,id)
+          if(!id)continue
+          await page.waitForFunction(()=>{
+            const row=document.querySelector('#search [aria-selected=true]')?.getBoundingClientRect()
+            const panel=document.querySelector('.found').getBoundingClientRect()
+            return row&&row.top>=panel.top&&row.bottom<=panel.bottom
+          })
+        }
+      }
       await rows.first().tap();await page.locator('.pin').waitFor()
       await page.waitForFunction(()=>getComputedStyle(document.querySelector('aside')).opacity==='1')
       assert.deepEqual(errors,[]);await page.close()
