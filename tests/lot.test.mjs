@@ -33,3 +33,19 @@ test('a checked-in lot opens as a region',()=>{
   assert.equal(r.replace.length,1);
   assert.equal(r.coverage.width*r.coverage.height,atob(r.coverage.values).length);
 });
+
+test('deferred coverage preserves every cell of the original ground polygon',()=>{
+  for(const ring of [box(-10.5,-4.5,9.5,5.5),[[0,0],[9,4],[3,3],[7,11],[-4,6]],
+      [[-330,150],[120,-220],[200,180],[-330,150]]]){
+    const ground=ring.map(p=>[...p]);
+    const {coverage,bounds}=tools.lotRegion({...lot,ground});
+    ground[0][0]+=80;
+    const {width,height}=coverage,cell=(bounds[2]-bounds[0])/width;
+    const expected=Buffer.alloc(width*height);
+    for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+      if(tools.inside(ring,(i+.5)*cell+bounds[0],(j+.5)*cell+bounds[1]))expected[j*width+i]=255;
+    }
+    assert.deepEqual(Buffer.from(coverage.values,'base64'),expected);
+    assert.equal(JSON.parse(JSON.stringify(coverage)).values,expected.toString('base64'));
+  }
+});
