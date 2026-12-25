@@ -53,7 +53,7 @@ The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workf
 
 The comment appears on pull requests that hold nothing but models, except drafts. Run the **Release checkbox** workflow to add it where it is missing, or start the Release workflow with a pull request number.
 
-Only the reviewers of the `release` environment can approve. The second job never runs a recipe. It accepts only the files these models can have and refuses the build if the pull request or the models on `main` changed. Then start a new run. Approve soon after the build, since a model that lands on `main` in the meantime can stop the release. If only the deploy failed, use **Re-run failed jobs**.
+Only reviewers of the `release` environment can approve, so an agent stops here. If the pull request or the models on `main` changed after the build, start a new run. If only the deploy failed, use **Re-run failed jobs**.
 
 ## If it stops
 
