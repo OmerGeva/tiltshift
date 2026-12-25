@@ -17,6 +17,7 @@ PLACE = dict(
     detail=60,
     anchor=[8, 0, 134],
     replace=[[(-35.1, -18.35), (35.1, -18.35), (35.1, 18.3), (-35.1, 18.3)]],
+    lot=dict(ground=[-36.2, -19.7, 36.7, 18.7], surface="plaza"),
 )
 
 # Outward normal and offset of each face: nx*x + ny*y + nz*z <= d, in metres.
