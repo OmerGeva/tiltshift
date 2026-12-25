@@ -58,28 +58,35 @@ export async function lotRevisions(out,homes){
 }
 
 // Check only the named places in this release. Never follow URLs from page content.
-export async function verifyCards(site,index,models,{request=fetch,out='.cache/site',attempts=5}={}){
+export async function verifyCards(site,index,models,{request=fetch,out='.cache/site',attempts=5,complete=false}={}){
   const jobs=models.values()
+  let failure
+  const failed=error=>{if(!complete)throw error;failure??=error}
   async function check(){
     for(const [city,id] of jobs){
       const p=index.find(c=>c.id===city)?.places.find(p=>p.id===id)
-      if(!p?.revision||!p.portrait&&!p.still)throw Error('No preview for '+city+'/'+id)
+      if(!p?.revision||!p.portrait&&!p.still){failed(Error('No preview for '+city+'/'+id));continue}
       for(const theme of themes){
         const key=city+'/'+id+'-'+theme
         const file=p.portrait?'/home/license/portraits/'+key+'.webp':'/share/'+key+'.jpg'
         const url=site+file+'?v='+p.revision
         const page=site+'/map?city='+city+'&place='+id+(theme==='day'?'&light':'')
-        const bytes=await readFile(out+file)
-        const get=link=>request(link,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)})
+        let bytes
+        try{bytes=await readFile(out+file)}catch(error){failed(error);continue}
+        const get=async link=>request(link,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)})
         for(let attempt=1;;attempt++){
           try{
-            const html=await get(page)
-            if(!html.ok||!(await html.text()).includes('property="og:image" content="'+url+'"'))throw Error('Wrong og:image')
-            const image=await get(url)
-            if(!image.ok||!bytes.equals(Buffer.from(await image.arrayBuffer())))throw Error('Wrong image bytes')
+            const results=await Promise.allSettled([
+              get(page).then(async r=>r.ok&&(await r.text()).includes('property="og:image" content="'+url+'"')),
+              get(url).then(async r=>r.ok&&bytes.equals(Buffer.from(await r.arrayBuffer())))
+            ])
+            const network=results.find(r=>r.status==='rejected')
+            if(network)throw network.reason
+            if(!results[0].value)throw Error('Wrong og:image')
+            if(!results[1].value)throw Error('Wrong image bytes')
             break
           }catch(error){
-            if(attempt>=attempts)throw Error('Live preview failed for '+page+': '+error.message)
+            if(attempt>=attempts){failed(Error('Live preview failed for '+page+': '+error.message));break}
             await new Promise(done=>setTimeout(done,2000))
           }
         }
@@ -87,4 +94,5 @@ export async function verifyCards(site,index,models,{request=fetch,out='.cache/s
     }
   }
   await Promise.all(Array.from({length:Math.min(models.length,4)},check))
+  if(failure)throw failure
 }

@@ -8,10 +8,15 @@ on:
         required: true
         type: string
       operation:
-        description: Release, render a model revision, or stage it with zero production traffic
+        description: Release, prepare a reviewed build, or stage a model with zero production traffic
         type: choice
         options: [release, prepare, stage]
         default: release
+      restage:
+        description: Recover if a previously uploaded model version is unavailable
+        required: false
+        type: boolean
+        default: false
       head:
         description: Full reviewed commit SHA
         required: true
@@ -36,10 +41,12 @@ jobs:
       base: ${{ steps.plan.outputs.base }}
       tree: ${{ steps.plan.outputs.tree }}
       artifact_run: ${{ steps.cached.outputs.run }}
+      catalog_run: ${{ steps.cached.outputs.catalog_run }}
+      catalog_name: ${{ steps.cached.outputs.catalog_name }}
+      delivery_run: ${{ steps.cached.outputs.delivery_run }}
     steps:
-      - &main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {ref: main, fetch-depth: 0, persist-credentials: false}
+      - uses: &checkout actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main, fetch-depth: 0, persist-credentials: false, sparse-checkout: scripts}
       - &node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: {node-version: 24}
@@ -47,11 +54,14 @@ jobs:
         run: node scripts/release-queue.mjs plan
         env: &token
           GH_TOKEN: ${{ github.token }}
-      - if: steps.plan.outputs.kind == 'model'
-        id: cached
+      - id: cached
         env:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ steps.plan.outputs.base }}
+          KIND: ${{ steps.plan.outputs.kind }}
+          TREE: ${{ steps.plan.outputs.tree }}
+          OPERATION: ${{ inputs.operation }}
+          RESTAGE: ${{ inputs.restage }}
         run: node scripts/model-artifact.mjs --wait
       - if: ${{ inputs.operation == 'release' }}
         run: node scripts/release-comment.mjs report building
@@ -61,23 +71,34 @@ jobs:
   build:
     needs: plan
     if: >-
-      !needs.plan.outputs.artifact_run && (needs.plan.outputs.kind == 'model' || inputs.operation == 'release')
+      !needs.plan.outputs.artifact_run && !needs.plan.outputs.catalog_run
     concurrency:
       group: prepare-${{ inputs.pull_request }}-${{ inputs.head }}
       queue: max
     permissions: {contents: read, actions: read}
     outputs:
       artifact_run: ${{ steps.cached.outputs.run || github.run_id }}
-    runs-on: ${{ needs.plan.outputs.kind == 'model' && (vars.MODEL_RENDER_RUNNER || 'macos-15') || 'ubuntu-24.04' }}
+    runs-on: ${{ needs.plan.outputs.kind == 'model' && (vars.MODEL_RENDER_RUNNER || 'macos-15') || vars.CODE_BUILD_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 45
     steps:
-      - *main
+      - &main
+        uses: *checkout
+        with: {ref: main, fetch-depth: 0, persist-credentials: false}
       - *node
       - &python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: '3.13'}
+      - if: needs.plan.outputs.kind == 'code' && needs.plan.outputs.delivery_run
+        uses: &download actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        continue-on-error: true
+        with: &delivery
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.delivery_run }}
+          name: delivery-br-v1
+          path: ${{ runner.temp }}/delivery
       - if: needs.plan.outputs.kind == 'code'
         env:
+          DELIVERY_SEED: ${{ runner.temp }}/delivery
           TREE: ${{ needs.plan.outputs.tree }}
           BASE: ${{ needs.plan.outputs.base }}
         run: |
@@ -90,6 +111,26 @@ jobs:
           npm test
           node --test tests/integration/*.test.mjs
           npm run site
+          node scripts/code-artifact.mjs save "$RUNNER_TEMP/site.bundle"
+      - if: needs.plan.outputs.kind == 'code'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: code-${{ inputs.pull_request }}-${{ inputs.head }}-${{ needs.plan.outputs.tree }}
+          path: ${{ runner.temp }}/site.bundle
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 7
+      - if: needs.plan.outputs.kind == 'code'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        with:
+          name: delivery-br-v1
+          path: .cache/http/*.br
+          include-hidden-files: true
+          overwrite: true
+          compression-level: 0
+          retention-days: 7
       - if: needs.plan.outputs.kind == 'model'
         id: cached
         env:
@@ -117,19 +158,23 @@ jobs:
     needs: [plan, build]
     if: >-
       always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.kind == 'model' &&
-      inputs.operation != 'prepare' && (needs.plan.outputs.artifact_run || needs.build.result == 'success')
+      !needs.plan.outputs.catalog_run && inputs.operation != 'prepare' && (needs.plan.outputs.artifact_run || needs.build.result == 'success')
     environment: release
     permissions: {contents: read, pull-requests: read, actions: read}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
-      artifact: ${{ steps.bundle.outputs.artifact-id }}
+      catalog_name: ${{ steps.pin.outputs.name }}
       base: ${{ steps.pin.outputs.base }}
     steps:
       - *main
       - *node
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with: {python-version: '3.13'}
+      - if: needs.plan.outputs.delivery_run
+        uses: *download
+        continue-on-error: true
+        with: *delivery
       - run: npm run setup -- --no-browser --no-tiles
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -138,6 +183,7 @@ jobs:
           name: model-${{ inputs.pull_request }}-${{ inputs.head }}
           path: ${{ runner.temp }}/release
       - run: |
+          export DELIVERY_SEED="$RUNNER_TEMP/delivery"
           export MODEL_STAGE="$RUNNER_TEMP/catalog"
           npm run release -- --publish "$RUNNER_TEMP/release" --pull "$PULL" --head "$HEAD"
         env:
@@ -147,11 +193,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - id: pin
-        run: echo "base=$(jq -er .base "$RUNNER_TEMP/catalog/catalog.json")" >> "$GITHUB_OUTPUT"
+        run: |
+          catalog="$RUNNER_TEMP/catalog/catalog.json"
+          base=$(jq -er .base "$catalog")
+          parent=$(jq -er .parent "$catalog")
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "name=catalog-$PULL-$HEAD-$base-$parent" >> "$GITHUB_OUTPUT"
       - id: bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: catalog-${{ github.run_attempt }}
+          name: ${{ steps.pin.outputs.name }}
+          overwrite: true
           path: ${{ runner.temp }}/catalog
           if-no-files-found: error
           retention-days: 7
@@ -160,7 +212,8 @@ jobs:
     needs: [plan, build, stage]
     if: >-
       always() && !cancelled() && inputs.operation == 'release' && needs.plan.result == 'success' &&
-      (needs.stage.result == 'success' || (needs.plan.outputs.kind == 'code' && needs.build.result == 'success'))
+      (needs.plan.outputs.catalog_run || needs.stage.result == 'success' ||
+      (needs.plan.outputs.kind == 'code' && (needs.build.result == 'success' || needs.plan.outputs.artifact_run)))
     outputs:
       restaged: ${{ steps.activate.outputs.restaged || steps.merge.outputs.restaged }}
     concurrency:
@@ -177,6 +230,17 @@ jobs:
       - *main
       - *node
       - if: needs.plan.outputs.kind == 'code'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.artifact_run || github.run_id }}
+          name: code-${{ inputs.pull_request }}-${{ inputs.head }}-${{ needs.plan.outputs.tree }}
+          path: ${{ runner.temp }}/prepared
+      - if: needs.plan.outputs.kind == 'code'
+        run: |
+          git fetch --quiet origin "refs/pull/$PULL/head"
+          node scripts/code-artifact.mjs restore "$RUNNER_TEMP/prepared/site.bundle"
+      - if: needs.plan.outputs.kind == 'code'
         id: merge
         run: |
           gh auth setup-git
@@ -186,21 +250,20 @@ jobs:
       - if: needs.plan.outputs.kind == 'model'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: ${{ needs.stage.outputs.artifact }}
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.plan.outputs.catalog_run || github.run_id }}
+          name: ${{ needs.plan.outputs.catalog_name || needs.stage.outputs.catalog_name }}
           path: ${{ runner.temp }}/catalog
-          merge-multiple: true
       - if: needs.plan.outputs.kind == 'model'
         id: activate
         env:
-          BASE: ${{ needs.stage.outputs.base }}
+          BASE: ${{ needs.stage.outputs.base || needs.plan.outputs.base }}
+          CACHED_CATALOG: ${{ needs.plan.outputs.catalog_run }}
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           gh auth setup-git
           node scripts/catalog-publish.mjs "$RUNNER_TEMP/catalog"
-      - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with: {python-version: '3.13'}
       - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
         env:
           GH_TOKEN: ${{ github.token }}
@@ -210,13 +273,13 @@ jobs:
           git checkout --quiet --detach origin/main
           test "$(git rev-parse HEAD^{tree})" = "$TREE"
       - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
-        run: npm run setup -- --no-browser
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          npm run site -- deploy
+          npm run site -- deploy-prepared
           node scripts/release-queue.mjs verify
 
   finished:
@@ -224,7 +287,7 @@ jobs:
     if: always() && inputs.operation == 'release' && github.repository == 'tiltshift-maps/tiltshift' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions: {contents: read, pull-requests: write}
+    permissions: {contents: read, pull-requests: write, actions: write}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
@@ -232,3 +295,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STATE: ${{ needs.publish.outputs.restaged == 'true' && 'queued' || needs.publish.result == 'success' && 'live' || 'failed' }}
+      - if: needs.publish.result == 'success' && !needs.publish.outputs.restaged
+        continue-on-error: true
+        run: node scripts/release-comment.mjs refresh
+        env: *token
