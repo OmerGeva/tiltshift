@@ -12,7 +12,7 @@ A request for a new model means the whole job, through to the live site, unless 
 1. **Model** · the sections below. Ends with one checked object folder and inspected light and dark views.
 2. **Release** · `npm run release`. One command uploads the tiles, adds the model to [the buildings page](https://tiltshiftmaps.com/home/license/), merges the pull request, deploys the site and checks the live result. It should take under 3 minutes. **It makes the model public.**
 
-For a PR-only request, stop after `npm run model -- pr`. Respect any requested approval before publishing screenshots or pushing. A maintainer can also release an existing PR through the [Release workflow](references/publish.md#from-github).
+For a PR-only request, stop after `npm run model -- pr`. Respect any requested approval before publishing screenshots or pushing. Without release access, stop there too. A maintainer reads the recipe and takes the PR live with the **Release to tiltshiftmaps.com** checkbox in its comments. See [release from GitHub](references/publish.md#from-github).
 
 ## Start in a sandbox or fresh clone
 
@@ -43,6 +43,8 @@ When replacing a generated building, look up its existing evidence with `npm run
 
 Before starting a new object, search `cities/*/landmarks` and `examples/*/cities/*/landmarks` for its name, address and neighbors. It may exist under another name or as part of a larger model. The site must be inside a published city pack, or stand on [its own lot](#a-building-on-its-own-lot). `new` rejects a place outside the city's frame. A whole neighborhood without ground detail needs a new pack first. That is separate work.
 
+**Look again before you open the PR and before a release.** Others add models while you work. Run `git fetch`, then search `origin/main` for the same name, address and neighbors. If the object is already there, stop and ask whether to refine that one. Do not add a second model or replace the first without approval.
+
 For a new object, run the following from the checkout. Use `--moving` only for a translating object. Supply longitude first.
 
 ```sh
@@ -50,6 +52,15 @@ npm run model -- new CITY ID "Display name" LONGITUDE LATITUDE
 ```
 
 This creates a draft recipe and **one singular `source.json` beside it**. Use `--invented` solely for an entirely invented object with no external inputs. A moving part in another folder needs its own record.
+
+### A campus, square or other group
+
+Model a group as one object only when its buildings share grounds and read as one place, such as Harvard Yard. Give a building that people would search for by name its own object.
+
+- List every building in the group and check each one against `origin/main`. Leave out any that has its own model, along with its mask. Keep the greens, walks and remaining buildings.
+- Put one small mask on each building you replace, so that neighbors stay. Never cover the whole group with one mask.
+- The [size targets](#validate-in-isolation) still apply to the whole group. Simplify the plain buildings first and keep the distant version under 4,000 triangles. If the close view stays over, say why in `description`. Split the group if it is far over.
+- In `description`, say which buildings the model supplies and which keep their own models. Check from above that each building appears once.
 
 ## Record rights and evidence
 
