@@ -53,3 +53,14 @@ snapshots of the original view until they expire.
 For a manual replacement of a specific pair of fallback stills, run
 `node scripts/share-images.mjs city/place` after building with matching
 tiles. The script requires explicit targets and records the model hashes.
+
+## World cities
+
+A city in `site/cities.json` has no pack, so its card uses one picture of its
+opening view. The same picture stands in for a map link nearby and for a
+building there that has no picture of its own. Until it exists, the card shows
+the city's name with the world image. After a build, make both themes with
+
+```sh
+node scripts/share-images.mjs paris
+```

@@ -18,6 +18,8 @@ The view is longitude, latitude, zoom, pitch, bearing and altitude, in the same 
 node scripts/cover-world.mjs warm http://127.0.0.1:8791/ lima
 ```
 
+For its own picture in link previews, build and run `node scripts/share-images.mjs lima`. See [map links](map-shares.md#world-cities).
+
 These cities use the live OpenStreetMap buildings. A detailed city pack is separate work. It also needs a ground texture from `compiler/us_cover.py`, which only covers the US.
 
 ## Try it locally

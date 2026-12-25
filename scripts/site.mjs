@@ -5,13 +5,14 @@
 //   npm run site -- serve      build, then look at it on this computer
 //   npm run site -- deploy     build, then put it live
 import {spawnSync} from 'node:child_process'
-import {hash} from 'node:crypto'
+import {createHash,hash} from 'node:crypto'
 import {cp,glob,readFile,rm,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
 import {homes} from './homes.mjs'
+import {worldCities} from '../site/ui/world-cities.js'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
 
@@ -102,7 +103,14 @@ export async function shareIndex(out,files){
   for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push(home)
   const assets=new Set()
   for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp'],{cwd:out}))assets.add(file)
-  return cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({
+  const views=await Promise.all(worldCities.map(async({id})=>{
+    const pair=['day','night'].map(t=>'share/'+id+'/view-'+t+'.jpg')
+    if(!pair.every(f=>assets.has(f)))return {id,world:true,places:[]}
+    const both=createHash('sha256')
+    for(const file of pair)both.update(await readFile(out+'/'+file))
+    return {id,world:true,places:[],still:true,version:both.digest('hex').slice(0,16)}
+  }))
+  return [...views,...cities.filter(c=>c.places.length).map(({id,name,origin,scale,bounds,coverage,places})=>({
     id,name,origin,scale,bounds,coverage,places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
@@ -111,7 +119,7 @@ export async function shareIndex(out,files){
       const stale=still&&revision&&stillModels[base]!==revision
       return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{}}
     })
-  }))
+  }))]
 }
 
 export async function stage(out){

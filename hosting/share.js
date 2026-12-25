@@ -1,14 +1,19 @@
 import {frame} from './snapshot.js'
 import {isNight} from '../site/ui/theme.js'
 import {regionAt} from '../site/ui/startup.js'
+import {cityNear,worldCities} from '../site/ui/world-cities.js'
 
 const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
 // Use the same city selection for metadata and for expired captures.
-export function describe(url,cities,dynamic=true){
+export function describe(url,index,dynamic=true){
   const q=url.searchParams,id=q.get('place'),view=(q.get('view')||'').split(',').map(Number)
   const camera=view.length===6&&view.every(Number.isFinite)
-  const city=camera?regionAt(cities,view):cities.find(c=>c.id===q.get('city'))||
+  // A city without a pack has a view and no places. Its link opens there,
+  // like a shared camera, so its card follows that view as well.
+  const cities=index.filter(c=>!c.world)
+  const opening=camera?view:worldCities.find(c=>c.id===q.get('city'))?.view
+  const city=opening?regionAt(cities,opening):cities.find(c=>c.id===q.get('city'))||
     cities.find(c=>c.places.some(p=>p.id===id))||cities.find(c=>c.id==='new-york')
   const selected=city?.places.find(p=>p.id===id)
   const shot=dynamic&&frame(q)
@@ -16,7 +21,8 @@ export function describe(url,cities,dynamic=true){
   const theme=isNight(q)?'night':'day'
   const shots=city?.places.filter(p=>p.still)||[]
   let place=portrait?selected:shots[0]
-  const target=camera?view:selected?.center
+  const target=opening??selected?.center
+  const around=target&&cityNear(target,target[2]??16)
   if(!portrait&&target&&city&&shots.length){
     const distance=({center:[x,y]})=>Math.hypot((x-target[0])*city.scale[0],(y-target[1])*city.scale[1])
     place=shots.reduce((a,b)=>distance(a)<=distance(b)?a:b)
@@ -24,16 +30,18 @@ export function describe(url,cities,dynamic=true){
   // An older still must never stand in for the updated model. The release
   // already contains both catalog portraits, so production needs no render.
   if(!shot&&place?.stale&&place.portrait)portrait=true
+  // Use the wider view for a building that has no picture of its own.
+  const scene=!place&&around&&index.find(c=>c.world&&c.id===around.id&&c.still)
   const revision=place?.revision
   const version=revision?'?v='+revision:''
   const snapshot=shot&&shot.path+(!shot.id&&revision?'&v='+revision:'')
-  const title=[selected?.name,city?.name||'World'].filter(Boolean).join(' · ')
-  const alt=shot?title+' map view':place?place.name+', '+city.name+' in 3D':'World map'
-  const path=shot?snapshot:!place?'/home/earth-'+theme+'-small.webp':portrait?
+  const title=[selected?.name,city?.name||opening&&around?.name||'World'].filter(Boolean).join(' · ')
+  const alt=shot?title+' map view':place?place.name+', '+city.name+' in 3D':scene?around.name+' in 3D':'World map'
+  const path=shot?snapshot:scene?'/share/'+scene.id+'/view-'+theme+'.jpg?v='+scene.version:!place?'/home/earth-'+theme+'-small.webp':portrait?
     '/home/license/portraits/'+city.id+'/'+place.id+'-'+theme+'.webp'+version:
     '/share/'+city.id+'/'+place.id+'-'+theme+'.jpg'+version
-  const [width,height]=shot?[shot.width,shot.height]:!place?[1344,1032]:portrait?[720,864]:[1200,630]
-  return {title,alt,path,width,height,revision,type:!shot&&(portrait||!place)?'image/webp':'image/jpeg'}
+  const [width,height]=shot?[shot.width,shot.height]:!place&&!scene?[1344,1032]:portrait?[720,864]:[1200,630]
+  return {title,alt,path,width,height,revision,type:!shot&&(portrait||!place&&!scene)?'image/webp':'image/jpeg'}
 }
 
 export function card(url,cities,dynamic=true){
