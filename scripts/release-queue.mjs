@@ -1,0 +1,88 @@
+// Only run from a clean main checkout. Never check out a candidate in the job
+// with the push key. Build the same merge tree again from the two approved IDs.
+import {execFileSync} from 'node:child_process'
+import {appendFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {releasable} from './release-comment.mjs'
+
+const repo='tiltshift-maps/tiltshift'
+const {HEAD:head,PULL:pull,BASE:base}=process.env
+const run=(cmd,...args)=>execFileSync(cmd,args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim()
+const git=(...args)=>run('git',...args)
+const api=path=>JSON.parse(run('gh','api',path))
+
+export function checkPull(pr,sha){
+  if(!/^[a-f0-9]{40}$/.test(sha)||pr.head.sha!==sha)throw Error('The PR changed. Check the new commit to release it.')
+  if(pr.base.ref!=='main'||pr.draft||pr.state!=='open')throw Error('Expected an open, ready pull request targeting main')
+}
+
+export function route(files){
+  if(!files.length)throw Error('No changes to release')
+  if(releasable(files))return 'model'
+  if(files.some(f=>/^(cities\/[^/]+\/landmarks\/|examples\/[^/]+\/cities\/)/.test(f)))
+    throw Error('Separate model recipes from code changes so the model build can validate them independently.')
+  return 'code'
+}
+
+function current(){
+  if(!/^[1-9]\d*$/.test(pull))throw Error('Expected a pull request number')
+  const pr=api('repos/'+repo+'/pulls/'+pull)
+  checkPull(pr,head)
+  const tip=api('repos/'+repo+'/git/ref/heads/main').object.sha
+  if(base&&tip!==base)throw Error('Main changed during the build. Start a new release.')
+  return tip
+}
+
+function candidate(){
+  const tip=current()
+  if(tip!==git('rev-parse','HEAD'))throw Error('Checkout is behind main')
+  git('fetch','--quiet','origin','refs/pull/'+pull+'/head')
+  if(git('rev-parse','FETCH_HEAD')!==head)throw Error('A newer commit arrived')
+  const files=git('diff','--no-renames','--name-only','-z','HEAD...'+head).split('\0').filter(Boolean)
+  const kind=route(files)
+  const tree=git('merge-tree','--write-tree','HEAD',head)
+  if(!/^[a-f0-9]{40}$/.test(tree))throw Error('Unexpected merge tree')
+  return {kind,tree,base:tip}
+}
+
+// Publish the required check only on the exact, tested merge commit. The PR
+// head never gets a passing queue check, even while production is deploying.
+export function pushMain(commit){
+  if(!process.env.GITHUB_ACTIONS||!base||git('rev-parse',commit+'^1')!==base)
+    throw Error('Expected a queued merge of the tested main revision')
+  current()
+  const ref='refs/heads/release-candidates/'+commit
+  const push=target=>execFileSync('git',['push','--quiet','origin',target],{stdio:'inherit'})
+  push(commit+':'+ref)
+  try{
+    run('gh','api','repos/'+repo+'/check-runs','--method','POST','-f','name=Release queue',
+      '-f','head_sha='+commit,'-f','status=completed','-f','conclusion=success',
+      '-f','details_url=https://github.com/'+repo+'/actions/runs/'+process.env.GITHUB_RUN_ID)
+    current()
+    push(commit+':refs/heads/main')
+  }finally{
+    try{push(':'+ref)}catch{console.warn('Could not remove '+ref)}
+  }
+}
+
+async function live(){
+  const response=await fetch('https://tiltshiftmaps.com/api/authorship/head',{cache:'no-store',signal:AbortSignal.timeout(20000)})
+  if(!response.ok)throw Error('Cannot verify the production revision')
+  return (await response.json()).revision
+}
+
+async function main(action){
+  if(action==='plan'){
+    const plan=candidate()
+    if(await live()!==plan.base)throw Error('Main has not finished deploying. Retry the previous deployment first.')
+    for(const [name,value] of Object.entries(plan))appendFileSync(process.env.GITHUB_OUTPUT,name+'='+value+'\n')
+  }else if(action==='merge'){
+    const {kind,tree}=candidate()
+    if(kind!=='code'||tree!==process.env.TREE)throw Error('The tested merge no longer matches this PR')
+    const commit=git('commit-tree',tree,'-p',base,'-p',head,'-m','Merge pull request #'+pull)
+    pushMain(commit)
+  }else if(action==='verify'){
+    if(await live()!==git('rev-parse','HEAD'))throw Error('The production revision does not match main')
+  }else throw Error('Unknown release action')
+}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main(process.argv[2])

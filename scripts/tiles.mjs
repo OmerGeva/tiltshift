@@ -98,7 +98,7 @@ async function pull(){
   const bytes=need.reduce((sum,n)=>sum+files[n][1],0)
   console.log(`Tiles ${pin.id} · ${need.length} of ${Object.keys(files).length} files to download · ${(bytes/1e6).toFixed(1)} MB`)
   let done=0
-  await pool(need,48,async name=>{
+  await pool(need,process.env.GITHUB_ACTIONS?12:48,async name=>{
     const data=unwrap(await fetched(base+placed(list,name)),prefix(list,pin.id,name))
     if(sha(data)!==files[name][0])throw Error('Wrong contents for '+name)
     const file=join(root,name),part=file+'.'+process.pid+'.part'

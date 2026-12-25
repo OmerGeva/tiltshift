@@ -1,10 +1,10 @@
 name: Release checkbox
-# Puts a release checkbox on pull requests that hold models only. Ticking it
+# Puts a release checkbox on ready pull requests. Ticking it
 # starts the Release workflow. Only scripts from main run here, and nothing
 # from the pull request is checked out.
 on:
   pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
     branches: [main]
   issue_comment:
     types: [edited]
