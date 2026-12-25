@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-hotel-per-la-bank-of-italy/los-angeles-hotel-per-la-bank-of-italy",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hotel Per La, 649 South Olive Street, the 1923 Bank of Italy Building at West 7th and South Olive. Measured from the 2023 federal point cloud: position, a frontage angle of 37.7 degrees clockwise from east, walls 34.3 by 35.15 m, a main roof 47.3 m and cornice 47.6 m above grade, the alley-side light well, base cornice at 12.6 m, 7th Street portico projection, rooftop rooms to 56.1 m, pool outline and a flagpole to 60.5 m. Bay counts and the seven brick floors, paneled tenth floor and two-story loggia follow the nomination and photographs. Floor heights, window sizes, bay spacing, column diameters, profiles, colors, planting, alley and court windows, fire escape, pool deck furniture and lit rooms are estimates. Relief panels, coins, capitals, door screens and masks are reduced to plain original shapes. The frieze tablet is blank, without lettering or logos. The flat plaza covers only the building edge. The live check flags a service road because the narrow alley runs within 2.5 m of the measured northwest wall. The lot stops 0.1 m beyond that wall. No public street or sidewalk is modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all nodes meeting a 110 m half-width EPSG 3857 square centered at -118.2557, 34.0469, reprojected to EPSG 26911. 527,678 returns. Heights from the 81.1 m median ground return at the site.",
+      "use": "Position, angle, wall lines, light well, roof levels, rooftop structures and flagpole height. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13164214,4035036,-13164094,4035156&bboxSR=3857&imageSR=3857&size=900,900&format=jpgpng&f=image",
+      "use": "Overhead photograph, USGS NAIP Plus service (USDA and USGS). Capture date not shown by the export, but the pool places it after the 2018 hotel conversion. Visual comparison only. U-shaped roof open to the alley, turquoise pool on a red-brown deck parallel to 7th Street, pale kitchen and event rooms, planting along the parapets, louvered equipment on the north arm and an abutting neighbor to the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://demo2.parks.ca.gov/pages/1067/files/CA_Los%20Angeles_Bank%20of%20Italy%20Building_DRAFT.pdf",
+      "use": "National Register nomination draft, California Office of Historic Preservation. Address, 1923 date, twelve stories, brick and terra cotta, eight columns and three doors on 7th Street, five pilasters on Olive Street, fourteen and sixteen window bays, plaster alley wall with fire escape, light well and roof uses."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Giannini_Place_Building_2017.jpg",
+      "use": "2017 corner photograph. Paired end bays, seven brick rows, paneled floor, engaged loggia columns, cornices, frieze tablet, colors and flagpole. Proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/learn/historic-places/nomad-los-angeles/",
+      "use": "Los Angeles Conservancy. Restored two-story steel windows and grilles, former NoMad name and the hotel conversion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Bank_of_Italy_Building_(Los_Angeles)",
+      "use": "Current Hotel Per La name since 2022, former names and twelve floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.marriott.com/en-us/hotels/laxdk-hotel-per-la-autograph-collection/overview/",
+      "use": "Operator page. Current name, address at 7th and Olive, and rooftop pool."
+    }
+  ]
+}

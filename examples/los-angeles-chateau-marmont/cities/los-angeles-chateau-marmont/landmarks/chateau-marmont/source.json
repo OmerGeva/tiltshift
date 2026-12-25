@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-chateau-marmont/chateau-marmont",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Chateau Marmont, 8221 Sunset Boulevard, Los Angeles. Measured from USGS 3DEP returns: 1 degree bearing, stepped L-shaped plan about 35 by 38 m, 45 to 51 degree roof planes, ridges at 35.5, 33.4 and 31.7 m, terrace decks near 19.7 and 22.8 m, turret apex near 41.1 m and chimneys near 32.3 and 36.7 m above the south and east grade. Estimated: 3.1 m storeys fitted to the terrace levels, window sizes and positions, balconies, dormers, finial heights, garden arcade, awnings, planting, colors, lighting and the lot edge, which stops at the flat paved lane seen in the survey about 2 m east of the hotel. The site really climbs about 5 m from south to north, so the flat ground exposes part of the buried lower walls at the north and west. The hotel fronts narrow lanes directly, so a lot edge drawn within about 2 m of the walls still lies within 2.5 m of mapped lane centerlines. Bungalows, pool, cottages and the Sunset Boulevard sign are left out. All lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 471,171 returns within 80 m of -118.3685, 34.09815, classes 1, 2, 7 and 18 (noise excluded from fits)",
+      "use": "Position, bearing, wall lines, terrace levels, roof planes, tower, chimneys and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.36937,34.09743,-118.36763,34.09887&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USDA NAIP overhead, May 11, 2022, 0.6 m, served by USGS. Visual comparison only. L-shaped slate roofs around a turret, garden court open to the southwest, pale terraces on the south and east, separate bungalow roof across a planted gap to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.chateaumarmont.com/",
+      "use": "Current name and address, 8221 Sunset Boulevard, Los Angeles, CA 90046."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Chateau_Marmont",
+      "use": "Completion in 1929, architects Arnold A. Weitzman and William Douglas Lee, seven storeys and L-shaped plan."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chateau_Marmont_West_Hollywood_(51017770156).jpg",
+      "use": "East and south elevations. Window rhythm, wall dormers, twin chimney shafts, terrace balustrades, slate and trim colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Chateau_Marmont_Hollywood_(15061611393).jpg",
+      "use": "Dormer count, turret window groups, dark green fascia and balcony brackets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://waterandpower.org/Museum2/Chateau_Marmont.html",
+      "use": "Historic views of the west, court and north elevations. Stacked balconies, terraces and garden loggia."
+    }
+  ]
+}

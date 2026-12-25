@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-united-artists-theatre/los-angeles-united-artists-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Former United Artists Theatre and Texaco office building, 929-937 South Broadway, now The United Theater on Broadway and the STILE hotel. Measured from USGS lidar flown in October-November 2023: a 46 m wide lot 45.7 m deep, 52.5 degree street angle, 48.3 m main roof, 50.4 m side piers, 57.4 m shoulder, 9.2 by 9.8 m open crown with pinnacles at 72.6 m, light court, crowned auditorium roof between 22 and 27 m, pool, rooftop rooms, marquee envelope and rooftop sign position. Levels are above the median Broadway grade; the lot is treated as flat although its north side is about 0.8 m higher. Estimated by eye from photos: pier and bay spacing within the measured front, 3.45 m window pitch, arcade, portal, tracery, colors, side and rear windows, balcony details, alley stair and small rooftop units. Sculptural figures are omitted, and the marquee, blade sign and rooftop sign are blank panels without lettering. The neighboring building attached on the south-west is not modeled. No OpenStreetMap data was used. The site also falls near the east edge of the los-angeles-arena pack, which has no model of this building.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 entwine tiles, 49 nodes meeting a 220 m square centred on 34.0416 N, 118.2568 W. 758570 returns, ground median 76.33 m.",
+      "use": "Position, 52.5 degree street angle, footprint, light court, roof levels, shoulder, crown, marquee and roof sign envelope.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2013/MapServer",
+      "use": "Los Angeles County aerial (LARIAC, 2013), overhead photo, published by the county with a Public Domain Mark. Visual comparison only. Office wing along Broadway, square open crown forward of the middle, pale roofs either side, narrow light court, larger low auditorium behind with a cut rear corner, attached darker-roofed neighbor to the south-west, lots to the north. Photo predates the finished rooftop rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2017/09/united-artists.html",
+      "use": "Building history and names. Current theater and hotel names, 2024 renaming, address 933 South Broadway, one rooftop sign removed in 2011 and one retained."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2017/09/united-artists-recent-exterior-views.html",
+      "use": "Exterior photos 2007-2025. Eleven paired-window bays, coral spandrels between tan piers, carved arcade, theater portal and curved marquee, blade sign, white lattice crown, north balconies, painted rear walls and alley stair."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/United_Artists_Theatre_(Los_Angeles)",
+      "use": "Address 937 South Broadway, 13 stories, 1927, Spanish Gothic style, Historic-Cultural Monument 523, still standing and in use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/758",
+      "use": "Architects, 933 South Broadway address, 13-story tower with paired windows and embedded theater."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "los-angeles-biltmore-hotel/los-angeles-biltmore-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Biltmore Los Angeles, 506 South Grand Avenue, renamed from Millennium Biltmore Hotel in 2024. Measured from 2023 federal lidar: the 97.6 m Olive Street front, three prongs, courts, wall lines to about 0.3 m, eaves 47.65 m and highest plant room about 54.2 m above Olive Street grade, terrace, roof steps, penthouses and helipad deck. Estimated: storey spacing, window sizes and bay positions on the long sides, stone base openings, balconies, awnings, flags, planting and lit rooms. The site rises about 1 to 3 m toward Grand Avenue and the model base is level at Olive Street. The separate 24-storey office tower and its podium at 5th and Grand are left out of the model and its mask. The live map joins the hotel and that podium in one outline, so the podium is hidden with the old hotel and a gap shows beside the tower. No lettering, helipad number or hotel emblem is shown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, EPT entry index, all octree nodes over a 340 m square (EPSG 3857) on 506 South Grand Avenue. 968,119 returns, noise classes 7 and 18 excluded, axes turned 51.6 degrees from UTM 11N.",
+      "use": "Position, angle, wall lines, courts, terrace, roof levels, eaves, penthouse and tank heights. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2014/MapServer",
+      "use": "Los Angeles County, LARIAC4 4 inch orthophoto, 2014, viewed as public level 20 tiles x 179846-179850, y 418697-418701. Visual comparison only. Red roof decks, tiled coping, two hipped tile penthouses, paired round tanks, a raised helipad on the core, planted court terraces and a separate white podium and tower at 5th and Grand."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Millennium_Biltmore_Hotel",
+      "use": "Current name, address, 2024 renaming, architects Schultze and Weaver, and the separate adjoining 24-storey office tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/millennium-biltmore-hotel-los-angeles",
+      "use": "Address, 1923 date and exterior photographs. Red brick with toothed pale corners, patterned top storey with round-headed windows, green eaves, fifth-floor balcony, arched stone base and maroon awnings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pbssocal.org/shows/lost-la/los-angeles-in-buildings-the-biltmore-hotel",
+      "use": "Eleven storeys, three towers and the Olive Street front on Pershing Square."
+    }
+  ]
+}

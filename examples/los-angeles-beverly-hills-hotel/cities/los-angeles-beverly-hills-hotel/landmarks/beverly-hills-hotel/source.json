@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "los-angeles-beverly-hills-hotel/beverly-hills-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Beverly Hills Hotel, 9641 Sunset Boulevard, Beverly Hills. One connected building: the 1912 wings, the low dining and ballroom wing, and the attached 1949 Crescent Wing. The separate bungalows, pool, parking lot and streets stay with the live map. Measured from federal lidar: placement, the 39.3 degree wing angle and the 45.75 degree Crescent Wing angle, footprints, eaves at 11.7 m, ridges at 14.5 m, curved gable parapets at 14.3 and 14.8 m, the central dome tip at 20.3 m and flag at 22.9 m, Crescent Wing roof at 15.6 to 15.8 m and lift house at 23.3 m, the canopy and the palm positions. Heights are above the entrance forecourt at 118.0 m in the survey. The real grade falls about 8 m toward the pool, so the flat model hides the lowest west and south walls. Estimated by eye from photographs: window and arch counts, storey levels, balcony divisions, striped shades, colours, tower openings, flags and low planting. The palms stand near 25 m in the survey. They are drawn at 13 to 18 m and only some are shown, because the shared palm crown is broader than these slender trees and would hide the front. The hotel drive runs beneath the outer canopy, so the live map keeps that private lane and the model adds no paving. The lamps lit at night are invented. All sign lettering and crests are left out, and the sage end wall of the Crescent Wing is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, 70 EPT nodes over longitude -118.41560 to -118.41265 and latitude 34.08020 to 34.08235, listed with digests in the lot register. EPSG 3857 positions. 1,403,439 returns within 150 by 130 m of -118.41405, 34.08125. Noise classes 7 and 18 excluded.",
+      "use": "Position, wing angles, footprints, roof and parapet heights, towers, canopy and palm positions. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.41480,34.08085,-118.41330,34.08195&bboxSR=4326&imageSR=3857&size=1200,1062&format=jpg&f=image",
+      "use": "USGS National Map, NAIP Plus overhead. The service did not return a capture date for this site. Visual comparison only. Tile roofs on the 1912 wings, a sunken plant well on the north ridge, pale scalloped gable parapets, three pale green domes on the entry diagonal, domed corner piers at the wing ends, flat red-brown roofs on the ballroom and Crescent Wing, a round pavilion and green and white striped terrace shades."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Beverly_Hills_Hotel",
+      "use": "Name, address, operating status, the 1912 building by Elmer Grey, the late 1940s Crescent Wing by Paul Williams, pink and green colours, and three domes with flags above the entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Beverly_Hills_Hotel_(2013).jpg",
+      "use": "2013 view up the entrance drive. Sage end wall, pink stucco, dark balcony fronts with planting, tall palms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Beverly_Hills_Hotel,_1959.jpg",
+      "use": "1959 view of the Crescent Wing. Four storeys, wide corner balconies beside the blank end wall, awning at the top floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Beverly_Hills_Hotel_1913.jpg",
+      "use": "1913 front view. Three domed towers, curved Mission gables, arcaded ground floor and window rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Beverly_Hills_Hotel_Red_Carpet_.jpg",
+      "use": "Entrance canopy. Green and white striped ceiling, square pink piers, red carpet and steps to glazed doors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.beverlyhills.org/departments/communitydevelopment/historicpreservation/localregisterofhistoricproperties",
+      "use": "City register entry seen in search results: 9641 Sunset Boulevard, Elmer Grey and Paul R. Williams, 1912."
+    }
+  ]
+}

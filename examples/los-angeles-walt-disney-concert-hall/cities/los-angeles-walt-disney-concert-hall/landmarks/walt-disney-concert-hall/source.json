@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "los-angeles-walt-disney-concert-hall/walt-disney-concert-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Walt Disney Concert Hall, 111 South Grand Avenue, opened 2003 and in use. One model covers the hall, its terraces, garden podium, amphitheatre and the attached Second Street wing. Measured from 2023 lidar: position, 50.8 degree turn, rim line and height of each large sail, the 43.7 m peak above the Grand Avenue sidewalk, the sagging roof (30.5 to 38.4 m), eight skylights, the 20.5 m lobby terrace, 10 m garden, 18.4 m wing, entrance landing and stairs. Estimated: lower sail edges where the overhang hides them, sheet curvature, panel size, the small petals of the Founders Room, the amphitheatre shell, slot glazing, all window and door divisions, garage doors, planting, colors and lighting. The block is modeled on one flat level. In reality Hope Street falls from about 3 m above the Grand Avenue datum to 6 m below it, so the garden wall is shown at an even 10 m. The wall lettering and the banner artwork are left out and their blank surfaces kept. The far mesh keeps every sail, the same rim heights, skylights, booms and rooftop units.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 63 nodes to octree depth 13 within 150 m (Web Mercator) of 34.0553, -118.2499. 1,060,489 returns, classes 1 and 2 used, noise classes 7 and 18 excluded. Heights relative to 117.8 m, the class 2 ground return on Grand Avenue.",
+      "use": "Position, rotation, sail rims, roof surface, skylights, terraces, podium, stone wing, stairs and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3411863_sw_11_060_20240506",
+      "use": "Overhead photo. USDA NAIP, 60 cm, flown May 6, 2024. White sagging roof with eight square skylights and a perimeter track, bright rim sails standing clear of the roof on the First Street side, lobes toward Hope and Grand, curved shell in the garden, long pale wing on Second Street and a dark-roofed pavilion at Hope and First. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Concert_Hall",
+      "use": "Current name, address, block between Hope, Grand, First and Second streets, opening in October 2003, operating status, stainless steel exterior and the sanded polished panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Walt_Disney_Concert_Hall_in_Los_Angeles,_California_LCCN2013633215.tif",
+      "use": "Library of Congress, Carol M. Highsmith. Order and overlap of the sails from the east, roof equipment and entrance steps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Walt_Disney_Concert_Hall_in_Los_Angeles,_California_LCCN2013633216.tif",
+      "use": "Library of Congress, Carol M. Highsmith. First Street side, leaning sail beside the entrance, Founders Room and low wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Image-Disney_Concert_Hall_by_Carol_Highsmith_edit.jpg",
+      "use": "Entrance side. Glass slot between the tall sails, hanging sheet over the doors, cafe glass and stairs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall,_LA,_CA,_jjron_22.03.2012.jpg",
+      "use": "Grand Avenue side. Folded hood, shop glass, stone walls and garden stairs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Broad_%26_Walt_Disney_Concert_Hall_(July_2026).jpg",
+      "use": "Condition in July 2026. The same sails and stone wing are in place."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Walt_Disney_Center_Concert_Hall_in_Los_Angeles,_California_LCCN2013632752.tif",
+      "use": "Steel panel proportions and running bond, low polished screen at the sidewalk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Disney_Center_(4).JPG",
+      "use": "Garden side. Walls lean outward from a narrow base and meet the paving."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_-_Walt_Disney_Concert_Hall_(4134320822).jpg",
+      "use": "Night view. Tall sails softly lit, lower sails darker, warm lobby and lit glass slot."
+    }
+  ]
+}

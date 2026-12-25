@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "los-angeles-us-bank-tower/los-angeles-us-bank-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "US Bank Tower, formerly Library Tower, 633 West Fifth Street, Los Angeles. Measured from USGS lidar: crown center, 38 degree bearing, 47.8 by 59.8 m plan, terraces at 192, 224, 245 and 278 m, drum top at 291.5 m, crown rim at 307.4 m, helipad at 310.3 m, 24 crown folds and the 26.6 m rear wing with a 29.6 m parapet, all relative to Fifth Street at 92.0 m survey elevation. Estimated by eye: 4.0 m floor modules, bay subdivision, window heights, green glass bands, colors, lobby glazing, canopy, plant and windsock. Occupied windows are invented. Signs are blank frames without lettering. A temporarily extended roof maintenance boom in the survey is omitted. The site climbs about 15 m from Fifth Street to the rear terrace; this flat lot uses the Fifth Street level, so rear street-level doors, Bunker Hill Steps and terraces are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 34 nodes to depth 12 intersecting a 150 m square centered on WGS84 -118.254353, 34.050961. 272,030 returns in EPSG:3857, scaled to ground metres. Fifth Street ground returns at 92.0 m.",
+      "use": "Crown circle fit, bearing, wall slices, terrace and roof elevations, crown folds and rear wing extent",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2564,34.0503,-118.2540,34.0520&bboxSR=4326&imageSR=3857&size=1100,940&format=jpg&f=image",
+      "use": "USGS NAIP Plus overhead aerial, viewed 2026-12-25, capture date not returned by the service. Pleated crown ring around a round white helipad with a red edge, green planting on the southeast terrace, three round cooling fans on the rear wing, library across Fifth Street. The tower leans strongly in the image. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcfarchitects.com/projects/us-bank-tower-formerly-library-tower",
+      "use": "Architect project page. 73 stories, 1,018 feet, overlapping circular and orthogonal forms with setbacks, steep site beside the Bunker Hill Steps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/us-bank-tower",
+      "use": "Address, circle and right-angle plan, four setbacks, light cladding with green glass, crown lit at night."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/U.S._Bank_Tower_(Los_Angeles)",
+      "use": "Current and former names, completion in 1989, ownership and rooftop helipad."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Library_Tower_Closeup.jpg",
+      "use": "Crown pleats alternating stone and framed green glass, continuous glass strip below each curved top, faceted bays with narrow side windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Library_Tower_Close-Up.jpg",
+      "use": "Order of setbacks, bay counts and flat return walls with two windows per floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Library_Tower.JPG",
+      "use": "Setbacks and bay rhythm seen from the street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Libtwr1.jpg",
+      "use": "Massing and facade rhythm from below."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:DTLA_towers_from_Pershing_Square_(Los_Angeles)_July_2022.JPG",
+      "use": "Recent skyline view confirming the standing form."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bunker_Hill,_Los_Angeles,_CA,_USA_-_panoramio_-_Sergei_Gussev_(19).jpg",
+      "use": "Night view. Sparse occupied offices, tall glazed lobby."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "los-angeles-the-wiltern-pellissier-building/wiltern",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the Wiltern theatre and the Pellissier Building, one attached complex at the southeast corner of Wilshire Boulevard and Western Avenue. Measured from 3DEP lidar, with heights above the Wilshire sidewalk at 61.3 m: block outline about 91 by 66 m, tower plan 26 by 15.8 m turned 45 degrees with clipped corners, tower shoulder near 49 m, crown screen 53.4 m, penthouse roof 57.5 m with crest returns to about 59 m, clipped corner bays 40.3 m, southwest bay 43.9 m, shop roofs 12.3 m, turret 15.5 to 18.3 m, auditorium 21 to 22.4 m, stage house 23.6 to 24.2 m, marquee arc and roof 5.2 m, blade signs to about 22 m. The published 155 ft (47 m) height is close to the shoulder and excludes the crown and penthouse. Estimated by eye: storey heights, window and pier widths, the ten Wilshire, seven Western and three Oxford window bays, shopfronts, frieze, fins, southwest and rear tower faces, small roof equipment, skylight spacing, colors and occupied rooms. The rear yard levels are simplified and the site is flat, although grade rises about 1.7 m to the south lane. Blade signs, marquee boards and shopfronts are blank, with no lettering or logos. The live map's service lane lies about 2 m south of the lot line because the measured stage annex stands directly beside that lane. The paving stops short of it. The NAIP overhead photo is a USGS overview mosaic without a stated capture date.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT nodes at depth 9 and finer, returns within EPSG:4326 -118.3098,34.0597 to -118.3068,34.0620, classes 7 and 18 excluded",
+      "use": "Site position, block outline, 45 degree tower, setbacks, marquee arc, theatre volumes, turret and heights above the Wilshire sidewalk",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead check, USDA NAIP orthophoto served by USGS, bbox -118.3105,34.0598,-118.3065,34.0628. Diagonal tower with open crown and penthouse at its northeast end, stepped green octagonal turret at Oxford Avenue, white L-shaped shop roofs with a row of skylights, theatre roof and stage house, separate parking structure to the south. No pixels traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Pellissier_Building_and_Wiltern_Theatre",
+      "use": "Name, address range, corner, 1931 completion, 12 storeys, 155 ft published height, blue-green terracotta, landmark status."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2017/03/wiltern-theatre.html",
+      "use": "Exterior photographs. Window grouping of two, four and two on the long tower faces, paired corner bays, wing window rhythm, frieze, marquee, twin blade signs, colors. Judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/wiltern-and-pellissier-building",
+      "use": "Name, tower height near 150 ft, blade signs and marquee as character-defining features. Read through search results."
+    }
+  ]
+}

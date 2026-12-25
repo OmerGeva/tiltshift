@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/metropolis-tower-iv",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "THEA at Metropolis, the 2019 residential tower also listed as Metropolis Tower IV, Tower D or Tower III, 1000 West 8th Street. Measured from federal 2023 laser returns: a 41.1 by 35.1 m plan, 142.05 degree angle, main roof 178.0 m, roof walk 181.2 m, helipad 186.9 m and a sloping glass crown from 183.9 to 187.5 m above the 8th Street sidewalk at 79.7 m. Published heights of 191 and 197 m use other reference levels or tips. Estimated by eye: slot depth, slab and bay rhythm (52 levels of 2.94 m above the garden), staggered fins, retail bays, lobby doors, plant shapes and the smaller corner beacons. Room lighting is invented. An 11.1 to 11.3 m retail front along 8th Street and a 4.6 m lobby canopy are measured too. This front runs unbroken past the tower and its attached 25-story wing, so it is modeled whole. The wing, garage, garden and other three towers are left to the map. The live map draws its garden podium about 3 m under the tower's southwest side, where the model hides it. The crown sign is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all 94 nodes meeting WGS84 box -118.2648,34.0472 to -118.2608,34.0504. Classes 7 and 18 excluded. Returns within 30 m of -118.26361567,34.04883100.",
+      "use": "Tower position, 142.05 degree angle, wall planes, roof, screen, helipad and equipment heights, retail front and local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13165200,4035168,-13164777,4035585&bboxSR=3857&imageSR=3857&size=1000,985&format=jpg&f=image&mosaicRule=%7B%22where%22%3A%22Year%3D2022%22%7D",
+      "use": "USGS NAIP Plus, 2022 overhead, exact day not stated. Visual comparison only. Pale square helipad with a red ring, dark gap and plant around it, open perimeter screen, lower wing on the Francisco Street side, garden podium to the southwest and garage across 8th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://la.urbanize.city/node/6172",
+      "use": "Urbanize LA. Southwest corner of 8th and Francisco Streets, HED as architect. October 2019 photo checked for the slot, pale staggered fins, dark opening band and sloping crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2019/12/greenlands-metropolis-in-dtla-crosses-the-finish-line/",
+      "use": "Commercial Observer, December 2019. Completion, 56 stories. Exterior photo checked for blue glass, freeway elevation, scattered lit rooms and pale lower wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://aciexcellence.secure-platform.com/a/gallery/rounds/79/details/5077",
+      "use": "ACI award entry. 1000 W. 8th Street, 56-story tower with a separate 25-story wing, 9 ft 8 in typical story, unitized curtain wall and rooftop helipad."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://downtownla.com/building/thea-at-metropolis",
+      "use": "DTLA Alliance. Current name, address and 2019 opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Metropolis_(Los_Angeles)",
+      "use": "Tower IV identity and the conflicting 627 and 647 ft published heights."
+    }
+  ]
+}

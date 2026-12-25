@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-globe-theatre/los-angeles-globe-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Globe Theatre (opened 1913 as the Morosco) in the Garland Building, 740-748 South Broadway, Los Angeles. One building: an eleven-story office block with its auditorium and stagehouse behind. Measured from the USGS 3DEP CA_LosAngeles_1_B23 lidar survey: position, 127.7 degree turn, 31.0 by 16.1 m office block, 25.9 m wide auditorium and stagehouse reaching the alley 45.8 m behind the front, 46.0 m cornice with a 1.8 m projection, 47.1 m roof deck, 50.8 m penthouse parapet, 52.7 m highest point, equipment positions and heights, 20.7 to 21.6 m auditorium roof, 25.5 m stagehouse parapet, 28.4 m fan room top, front fire escape bay and landing levels, marquee envelope and the general slope of the side exit stairs. Estimated: floor levels between landings, bay and window widths, all ornament, storefront and lobby layout, marquee edge details, rear windows and rear fire escape positions, alley doors, the south stair and wall colors. The current color of the stagehouse alley wall was not confirmed, so it matches the other concrete walls. The mural, painted wall signs, marquee letters, building name and land masses on the globe are left out, and carved masks are plain shields. Lit rooms and lamps are illustrative. The site is modeled flat. The separate Chapman Building against the south wall is not modeled. Far version is simplified with the same outline and heights.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 27 nodes to octree depth 14 around 34.0440, -118.2540. 302,436 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the median class 2 ground return, 78.24 m.",
+      "use": "Position, angle, outline, roof levels, parapets, cornice projection, penthouse, equipment, fire escape landings, exit stairs and marquee envelope. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS The National Map, NAIP Plus orthoimagery (USDA, public domain), 240 m window centered on 34.0438, -118.2545. Image m_3411862_se_11_060_20220511, captured May 11, 2022, 60 cm. Overhead comparison only. White auditorium and stagehouse roofs in two levels behind the office block, long pale roof deck with equipment rows, penthouse at the north-east corner, parking deck to the north and the separate Chapman Building against the south wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/globe-theatregarland-building",
+      "use": "Address 744 South Broadway, eleven stories, 1913, glazed brick with terra cotta, Morgan, Walls & Morgan, theatre interior by Alfred F. Rosenheim, 1940s marquee, still standing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Globe_Theatre_(Los_Angeles)",
+      "use": "Name, address, eleven stories, opening year and operation as a venue in 2025."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2018/06/globe-theatre.html",
+      "use": "History and current status through November 2025. Broadway entrance reopened in 2015, exit passages on both sides, stagehouse and alley."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2018/06/globe-theatre-recent-exterior-views.html",
+      "use": "Photographs of 2007 to 2025 viewed for bay and floor counts, window grouping, materials and colors, marquee shape, fire escapes, rear brick wall, roof vents, fan room, side passages and stage wall. No photograph was traced, measured or used as a texture."
+    }
+  ]
+}
