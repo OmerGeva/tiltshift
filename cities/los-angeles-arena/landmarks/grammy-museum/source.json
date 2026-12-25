@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/grammy-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Five-storey building at 800 West Olympic Boulevard, home of the Grammy Museum, restaurants and offices. The model covers the whole building because the museum has no separate structure. Measured from the 2023 USGS lidar survey: placement, slanted outline about 173 m long, grade 74.8 m NAVD88 at the museum corner, west roof 24.5 m, east roof 25.5 m, north eave 26.7 m, south canopy 25 m, corner terrace 20.7 m, museum tower screen 30.8 m, tallest rooftop plant 31.5 m, court floor 10.3 m, south balcony levels, and the plan of the court, penthouses and terrace roof. Estimated from photos by eye: panel joints, blade and mullion spacing, corner screen size, doors, restaurant base, balcony guards, colours and night lighting. The full Olympic Boulevard window layout west of the corner, west wall glazing and ground-floor shop fronts have no clear photo and are approximations. Small rooftop units are simplified. All lettering, logos, posters and roof lettering are omitted. Sign cabinets and corner screens are blank. The lot is modelled flat although the pavement falls about 1 m to the southwest. The Wikidata position was rejected because it cites OpenStreetMap. Overhead check: public-domain USGS NAIP Plus imagery inspected, capture date unknown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23: 68 EPT nodes intersecting longitude -118.2672 to -118.2638, latitude 34.0438 to 34.0461; classes 1 and 2 retained, 7 and 18 excluded",
+      "use": "Building outline, orientation, grade, roof levels, courtyard, terrace, canopy overhang and rooftop equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. Provider USGS The National Map, NAIP Plus, exports of longitude -118.2663 to -118.2642, latitude 34.0441 to 34.0455 and a wider view. Capture date not returned by the service. Confirms the slanted plan, pale membrane, square court, rooftop plant yards, jointed south canopy, blue edge on the northwest wall, bronze blades on the southwest wall and planted corner terrace. No pixels measured or traced. Roof lettering omitted.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grammys_Museum,_Los_Angeles,_October_2026.jpg",
+      "use": "Olympic and Figueroa corner in October 2026: grey panels, bladed glass stair, corner screens, projecting terraces, louvres and restaurant base. Advertising and lettering omitted.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Grammy_Museum_(July_2022).jpg",
+      "use": "Proportions of the glass tower, blank panel wing and upright sign cabinet.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grammy_Museum_front-2009.jpg",
+      "use": "Entrance doors, honey stone, vertical glazing rhythm and fascia.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grammy_Museum.JPG",
+      "use": "Entrance soffit, stone coursing and ticket window.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:La_live_downtown_la.jpg",
+      "use": "Night view of the Figueroa side, stacked balconies at the south end and small upper window.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:RTKLLALive.jpg",
+      "use": "Glazed plaza side with white framing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://grammymuseum.org/visit/faq",
+      "use": "Current name and address, 800 W. Olympic Boulevard, Suite A245.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://architizer.com/projects/herbalife-la-live",
+      "use": "Five storeys, with offices on two floors.",
+      "terms": "reference-only"
+    }
+  ]
+}
