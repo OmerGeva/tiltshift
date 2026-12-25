@@ -25,6 +25,13 @@ export function route(files){
   return 'code'
 }
 
+// These inputs can change the built site but never the trusted Worker,
+// its imports, Wrangler configuration, installed packages or tile inventory.
+export function canStageSite(files){
+  return files.length>0&&files.every(path=>
+    /^(?:src\/|scripts\/|docs\/|tests\/|\.github\/|compiler\/|README\.md$|site\/(?:explore\.(?:css|js)|map\.html)$)/.test(path))
+}
+
 function current(){
   if(!/^[1-9]\d*$/.test(pull))throw Error('Expected a pull request number')
   const pr=api('repos/'+repo+'/pulls/'+pull)
@@ -51,7 +58,7 @@ function candidate(){
   const kind=route(files)
   const tree=git('merge-tree','--write-tree',tip,head)
   if(!/^[a-f0-9]{40}$/.test(tree))throw Error('Unexpected merge tree')
-  return {kind,tree,base:tip}
+  return {kind,tree,base:tip,...(kind==='code'&&canStageSite(files)?{site:'true'}:{})}
 }
 
 // Publish the required check only on the exact, tested merge commit. The PR

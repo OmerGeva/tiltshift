@@ -9,6 +9,7 @@ import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 
 const mark=/^<!-- tiltshift release ([a-f0-9]{40}) -->/
+const staged=/^<!-- prepared ([1-9]\d*) ([a-f0-9]{40}) -->$/m
 const empty='- [ ] **Release to tiltshiftmaps.com**'
 const model=/^(cities\/[a-z0-9-]+\/landmarks\/[a-z0-9-]+\/|examples\/[a-z0-9-]+\/(README\.md$|cities\/))/
 export const bot='github-actions[bot]'
@@ -52,7 +53,7 @@ export function github(path,method='GET',data){
   return method!=='GET'||data?out:Array.isArray(out[0])?out.flat():out[0]
 }
 
-export async function main([action,state],{repo,event,run,pull,api=github}){
+export async function main([action,state],{repo,event,run,pull,preparedBase,api=github}){
   const root='repos/'+repo
   const mine=number=>api(`${root}/issues/${number}/comments?per_page=100`).find(c=>c.user.login===bot&&mark.test(c.body))
   const write=(old,number,body)=>old?api(`${root}/issues/comments/${old.id}`,'PATCH',{body}):api(`${root}/issues/${number}/comments`,'POST',{body})
@@ -72,7 +73,10 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
         // Don't reset an approval or schedule another attempt for the same
         // parent. The previous publication just invalidated ready bundles.
         const suffix=' pull request '+number+' at '+head.sha
-        if(old?.body!==offer||['Release','Stage','Prepare'].some(name=>underway.has(name+suffix)))continue
+        const ready=staged.exec(old?.body??'')
+        const idle=ready&&mark.exec(old.body)[1]===head.sha&&old.body.includes(empty)
+        if((old?.body!==offer&&!idle)||['Release','Stage','Prepare'].some(name=>underway.has(name+suffix)))continue
+        if(idle)write(old,number,offer)
       }else{
         const previous=mark.exec(old?.body??'')?.[1]
         if(previous===head.sha&&!old.body.includes('You approve the result before'))continue
@@ -89,6 +93,16 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
     }
     return
   }
+  if(action==='ready'){
+    const now=api(root+'/pulls/'+pull),head=event.inputs.head
+    if(now.state!=='open'||now.draft||now.base.ref!=='main'||now.head.sha!==head||now.base.sha!==preparedBase)return
+    const old=mine(pull)
+    // A later push, click or failed release takes precedence.
+    if(old?.body!==comment(head))return
+    const id=run.split('/').pop()
+    const note=`<!-- prepared ${id} ${preparedBase} -->\n**Ready to ship** · [Staged build](${run}) against \`${preparedBase.slice(0,7)}\`\n\n`
+    return write(old,pull,comment(head).replace(empty,note+empty))
+  }
   if(action==='start'){
     const head=ticked(event)
     if(!head)return
@@ -99,7 +113,10 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
     if(now.state!=='open'||now.draft||now.base.ref!=='main')return
     if(now.head.sha!==head)return put(comment(now.head.sha))
     put(comment(head,'queued',`https://github.com/${repo}/actions/workflows/release.yml`))
-    try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs:{pull_request:String(number),head}})}
+    const inputs={pull_request:String(number),head}
+    const ready=staged.exec(event.comment.body)
+    if(ready&&now.base.sha===ready[2])inputs.prepared_run=ready[1]
+    try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs})}
     catch(error){put(comment(head,'failed',run));throw error}
     return
   }
@@ -111,10 +128,10 @@ export async function main([action,state],{repo,event,run,pull,api=github}){
     if(event.inputs?.head&&event.inputs.head!==head)return
     return write(old,pull,comment(head,state==='failed'&&now.merged?'stuck':state,run))
   }
-  throw Error('Use offer, refresh, start or report STATE')
+  throw Error('Use offer, refresh, ready, start or report STATE')
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,GITHUB_EVENT_PATH:path,GITHUB_SERVER_URL:server,GITHUB_RUN_ID:id,PULL:pull}=process.env
-  await main(process.argv.slice(2),{repo,pull,event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
+  await main(process.argv.slice(2),{repo,pull,preparedBase:process.env.BASE,event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
 }

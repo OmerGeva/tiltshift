@@ -9,9 +9,9 @@ const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited
   changes:{body:{from}},sender:{login:'maintainer',type}})
 
 /** A pull request with its comments. Every write is recorded. */
-function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[]}={}){
+function site({files=['cities/boston/landmarks/hall/model.py'],at=head,state='open',merged=false,permission='admin',body,draft=false,runs=[],tip=newer}={}){
   const comments=body?[{id:1,body,user:{login:bot}}]:[],log=[]
-  const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main'},draft}
+  const pull={user:{login:'contributor'},number:7,head:{sha:at},state,merged,base:{ref:'main',sha:tip},draft}
   const api=(path,method='GET',data)=>{
     if(method!=='GET')log.push([method,path.replace('repos/example/map/',''),data])
     if(path.includes('/git/ref/'))return {object:{sha:newer}}
@@ -124,4 +124,27 @@ test('the queue pins the PR head, rejects closed or retargeted PRs and routes by
   assert.equal(route(['scripts/site.mjs']),'code')
   assert.equal(route(['cities/boston/landmarks/hall/model.py']),'model')
   assert.throws(()=>route(['cities/boston/landmarks/hall/model.py','scripts/site.mjs']))
+})
+
+test('only a writer approving the exact staged pair gets the promotion shortcut',async()=>{
+  const announce=async extra=>{
+    const {api,log}=site({body:comment(head),...extra})
+    await main(['ready'],{repo,api,run:run+'/98',pull:'7',preparedBase:newer,event:{inputs:{head}}})
+    return log
+  }
+  const ready=(await announce())[0][2].body
+  assert.match(ready,/Ready to ship/)
+  for(const extra of [{draft:true},{state:'closed'},{at:newer},{tip:head},{body:tick(comment(head))},{body:comment(head,'queued',run)}])
+    assert.deepEqual(await announce(extra),[])
+  for(const extra of [{},{permission:'read'},{tip:head},{at:newer}]){
+    const {api,log}=site(extra)
+    await main(['start'],{repo,api,event:edit(tick(ready),ready)})
+    const dispatch=log.find(([method])=>method==='POST')
+    if(extra.permission||extra.at)assert.equal(dispatch,undefined)
+    else assert.deepEqual(dispatch[2].inputs,{pull_request:'7',head,...extra.tip?{}:{prepared_run:'98'}})
+  }
+  const next=site({body:ready,tip:'c'.repeat(40)})
+  await main(['refresh'],{repo,api:next.api})
+  assert.equal(next.log[0][2].body,comment(head))
+  assert.deepEqual(next.log[1],prepare(head))
 })
