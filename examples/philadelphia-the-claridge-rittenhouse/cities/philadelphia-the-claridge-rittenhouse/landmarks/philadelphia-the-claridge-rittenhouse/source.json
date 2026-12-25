@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-claridge-rittenhouse/philadelphia-the-claridge-rittenhouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Rittenhouse Claridge, 201 South 18th Street at Walnut Street, a 25-story apartment tower by Samuel Oshiver opened in 1951. Measured from 2015 federal lidar: the 9.2 degree street angle, slab, east arm, 47.8 m west wings, 10.25 m Walnut Street podium, 4.6 m court and dock roofs, 72.9 m main roof, bulkheads to 79.75 m and 2.87 m floor spacing. Heights are above local grade and wall lines are good to about 0.3 m. The chimney top near 81.3 m rests on sparse returns. Estimated by eye: window heights, pane widths, brick piers, shopfront bays, entrance position, colors, planters, pergolas, small roof equipment and occupied rooms. The survey also recorded an open lattice mast rising to about 136 m. It stands in the 2024 city aerial and is absent in the 2025 aerial, so only its low steel base is modeled. The garage ramp is drawn as a flat dark opening because the lot is level. Signs are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, all returns within 110 m of 75.1707 W, 39.9497 N (808,032 points, 68 octree nodes)",
+      "use": "Center, 9.2 degree street angle, outline of the slab, east arm, two west wings and podium, roof and bulkhead heights above local grade, and 2.87 m floor spacing from facade returns. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.17095,39.94935,-75.16995,39.95015&bboxSR=4326&imageSR=2272&size=1100,1150&format=png&f=image",
+      "use": "City of Philadelphia 2025 orthophoto served by PASDA. Visual comparison only, no pixels measured. T-shaped tower with two lower west wings, long terrace along the square with rounded planters and a pergola, two bulkheads, fan-topped cooling tower on the east arm, planted court with a winding path, podium planting beds and pergolas. No lattice mast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2024/MapServer/export?bbox=-75.17095,39.94935,-75.16995,39.95015&bboxSR=4326&imageSR=2272&size=1100,1150&format=png&f=image",
+      "use": "City of Philadelphia 2024 orthophoto served by PASDA. The lattice mast still stands at the southeast corner of the slab, which dates its removal between the two flights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ansulconstruction.com/projects-case-studies/rittenhouse/",
+      "use": "Contractor's photos of the rooftop project. Buff brick, continuous white-framed window ribbons, plain corner piers, two ribbon floors over the Walnut Street shops, pale shopfront fascia and an 18-foot lounge door facing the terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.kaiserman.com/about-us/",
+      "use": "Owner's history. Address, construction from January 1950, opening in July 1951 and Samuel Oshiver as primary architect."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rittenhouseclaridge.com/",
+      "use": "Owner's current site. Name in use, dark red street-level panels, ivy, planters and glazed entrance on 18th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.rentcafe.com/apartments/pa/philadelphia/rittenhouse-claridge/default.aspx",
+      "use": "Address and the 17 to 25 story range that matches the wing and slab heights."
+    }
+  ]
+}
