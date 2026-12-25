@@ -19,6 +19,7 @@ PLACE = dict(
     view=[-3.5, 0, 12, 19.1, 60, 42],
     detail=60,
     replace=[[list(p) for p in RING]],
+    lot=dict(ground=[[-7.6, -10.1], [9.9, -10.1], [9.9, 9.5], [-19.85, 9.5]], surface="plaza"),
 )
 
 BUFF = brick("c9ad83")            # 1930 west front
