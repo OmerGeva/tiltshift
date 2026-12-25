@@ -17,7 +17,7 @@ LOT = [(-33.4, -27.2), (-19.8, -27.2), (-19.6, -33.5), (25.6, -33.5), (25.6, 33.
 
 PLACE = dict(name="One Biscayne Tower", at=[-80.18798298, 25.77391563], angle=12.2,
              group="attraction", view=[0, 0, 92, 17.45, 58, -50], detail=40,
-             replace=[EAST+WEST])
+             replace=[EAST+WEST], lot=dict(ground=LOT, surface="plaza"))
 
 CONCRETE = "eeebe2"
 SHADE = "d6d2c8"
