@@ -44,19 +44,30 @@ export function statements({id,parent,revision,tiles},rows,now){
 
 // Resolve owner credits by version, then PR, then the original GitHub author.
 // Scope each lookup to this model so opening one place never scans the catalog.
-export const historySQL=`WITH versions AS (
+const resolvedCredits=`WITH versions AS (
   SELECT v.*,(SELECT authors FROM credit_edits e WHERE e.model=v.model AND e.version=v.version
     ORDER BY id DESC LIMIT 1) AS edits FROM model_versions v WHERE v.model=?
 ), credits AS (
-  SELECT model,version,edits AS authors FROM versions WHERE edits IS NOT NULL
+  SELECT model,version,NULL AS pr,edits AS authors FROM versions WHERE edits IS NOT NULL
   UNION ALL
-  SELECT v.model,v.version,COALESCE(
+  SELECT v.model,v.version,a.pr,COALESCE(
     (SELECT authors FROM credit_edits e WHERE e.model=a.model AND e.pr=a.pr ORDER BY id DESC LIMIT 1),
     json_array(json_object('identity',a.identity,'provider',a.provider,'model',a.agent_model,
                            'reasoningLevel',a.reasoning_level)))
   FROM versions v JOIN version_authors a ON a.model=v.model AND a.version=v.version
   WHERE v.edits IS NULL
-)
+)`
+
+export const authorsSQL=resolvedCredits+`
+  SELECT DISTINCT j.value->>'identity' AS identity,
+    COALESCE(c.pr,(SELECT min(a.pr) FROM version_authors a
+      WHERE a.model=c.model AND a.version=c.version AND a.identity=j.value->>'identity')) AS pr,
+    c.version
+  FROM credits c JOIN json_each(c.authors) j
+  WHERE j.value->>'identity' GLOB 'github:[0-9]*'
+  ORDER BY c.version,pr`
+
+export const historySQL=resolvedCredits+`
 SELECT v.version,v.action,d.verified_at AS verifiedAt,
   d.revision,d.id AS deployment,c.public_id AS id,j.value->>'provider' AS provider,
   j.value->>'model' AS agentModel,j.value->>'reasoningLevel' AS reasoningLevel,
