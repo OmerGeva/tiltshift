@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "checked": "2026-12-25",
+  "city": "singapore-ikea-alexandra",
+  "scope": "One standalone store building at 317 Alexandra Road, Singapore 159965.",
+  "datasets": {
+    "ikea-alexandra-position": {
+      "name": "Wikidata contributors, IKEA Alexandra (Q134972346)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q134972346.json?revision=2363169855",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center of the store from P625 only.",
+      "sha256": {
+        "Q134972346.json": "c95880f26e89ebda8c15616c51b20fde493345381fbba88917107d6c3227fb66"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Street bearing, frontage line and northeast limit read from the individual neighboring footprint 6PH57RQ4+GHPR. The store itself has no footprint at 0.85 confidence or above."
+    }
+  }
+}
