@@ -12,7 +12,8 @@ from art import glass, lit, metal, pavers, warm
 W, E, S, N = -19.8, 46.9, -51.2, 34.3
 PLACE = dict(name="MiamiCentral", at=[-80.19585, 25.7775], angle=2,
              group="attraction", view=[14, -9, 8, 18.75, 60, -38], anchor=[13, -28, 23],
-             detail=110, replace=[[(W, S), (E, S), (E, N), (W, N)]])
+             detail=110, replace=[[(W, S), (E, S), (E, N), (W, N)]],
+             lot=dict(ground=[W-.8, S-.8, E+.8, N+.2], surface="plaza"))
 
 WHITE = "efe9dc"
 SHADE = "dcd4c4"
