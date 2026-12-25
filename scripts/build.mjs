@@ -1,6 +1,6 @@
 import {build} from 'esbuild';
 import {driveGround} from './drive-ground.mjs';
-import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import {windows} from './height-parts.mjs';
 import {prepareDelivery} from './delivery.mjs';
@@ -12,26 +12,41 @@ await checkInstalled();
 checkCities(worldCities,JSON.parse(await readFile('tiles/catalog.json','utf8').catch(()=>'{"cities":[]}')).cities.map(c=>c.id));
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
-await mkdir('dist',{recursive:true});
+const reviewOnly=process.argv.includes('--model-review');
+const out=reviewOnly?'.cache/model-review-site':'dist';
+if(reviewOnly)await rm(out,{recursive:true,force:true});
+await mkdir(out,{recursive:true});
 const worker=await build({...common,entryPoints:['src/worker.ts'],write:false,format:'iife'});
 const code=worker.outputFiles[0].text;
 const notice=(await readFile('node_modules/earcut/LICENSE','utf8')).trim();
 const banner={js:'/*! Earcut\n'+notice+'\n*/'};
-await writeFile('dist/worker.js',banner.js+'\n'+code);
+await writeFile(out+'/worker.js',banner.js+'\n'+code);
 // The worker fetches this after the first tiles. Zipped like the tiles, since
 // many hosts don't compress WebAssembly.
-await writeFile('dist/mesh.bin',gzipSync(await readFile('wasm/mesh.wasm'),{level:9}));
+await writeFile(out+'/mesh.bin',gzipSync(await readFile('wasm/mesh.wasm'),{level:9}));
 // The WebGPU renderer is a file of its own. Only a map that uses it loads it.
 const gpu={name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'./webgpu.js',external:true}))};
 for(const [entry,file] of [['index','tiltshift'],['map','map'],['gpu/index','webgpu']])
-  await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:'dist/'+file+'.js',external:['maplibre-gl'],format:'esm',plugins:[gpu],
+  await build({...common,entryPoints:['src/'+entry+'.ts'],outfile:out+'/'+file+'.js',external:['maplibre-gl'],format:'esm',plugins:[gpu],
   define:{__WORKER__:JSON.stringify(code)},banner});
 // A draggable city first and MapLibre later. The three parts share one
 // renderer, so the second download holds only what the preview lacked.
-await build({...common,entryPoints:['src/instant.ts'],outdir:'dist/instant',external:['maplibre-gl'],format:'esm',splitting:true,
+await build({...common,entryPoints:['src/instant.ts'],outdir:out+'/instant',external:['maplibre-gl'],format:'esm',splitting:true,
   chunkNames:'[name]',plugins:[{name:'gpu',setup:b=>b.onResolve({filter:/^\.{1,2}\/gpu$/},()=>({path:'../webgpu.js',external:true}))}],
   define:{__WORKER__:JSON.stringify(code)},banner});
-await cp('dist/mesh.bin','dist/instant/mesh.bin');
+await cp(out+'/mesh.bin',out+'/instant/mesh.bin');
+// The model cameras use the SDK above. Gallery checks can read the
+// freshly generated license records directly from the working tree.
+if(reviewOnly){
+  await cp('site/render.html',out+'/render.html');
+  await writeFile(out+'/maplibre-license.txt',await mapNotices());
+  for(const ext of ['.mjs','-worker.mjs','-shared.mjs','.css']){
+    const name='maplibre-gl'+ext;
+    await cp('node_modules/maplibre-gl/dist/'+name,out+'/'+name);
+  }
+  await cp('vendor/maplibre-webgpu/bundle',out+'/maplibre-webgpu',{recursive:true});
+  process.exit(0);
+}
 await cp('site','dist',{recursive:true});
 // The landing page is the front page. The map is at /map.
 // Its styles travel with it, so the first words need no second request.

@@ -37,7 +37,7 @@ const lot=!query&&existsSync(place)?JSON.parse(await readFile(place,'utf8')):und
 if(lot&&['check','shots'].includes(action))await (await import('./lot.mjs')).check(lot);
 if(action!=='shots'&&action!=='preview')process.exit(0);
 
-if(!existsSync('dist/render.html'))await import('./build.mjs');
+if(!existsSync(resolve(process.env.TILTSHIFT_REVIEW_SITE||'dist','render.html')))await import('./build.mjs');
 const data=JSON.parse(await readFile(resolve(overlay,city,'city.json'),'utf8'));
 const entry=data.landmarks.find(m=>m.id===id);
 const service=server({tiles,overlay});

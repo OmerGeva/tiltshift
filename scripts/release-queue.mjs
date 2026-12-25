@@ -74,12 +74,20 @@ async function live(){
 async function main(action){
   if(action==='plan'){
     const plan=candidate()
-    if(plan.kind==='code'&&await live()!==plan.base)throw Error('Main has not finished deploying. Retry the previous deployment first.')
     for(const [name,value] of Object.entries(plan))appendFileSync(process.env.GITHUB_OUTPUT,name+'='+value+'\n')
   }else if(action==='merge'){
     // The preceding attempt may have pushed the tested tree before deployment failed.
     const pr=api('repos/'+repo+'/pulls/'+pull)
     if(pr.merged&&pr.head.sha===head&&pr.merge_commit_sha===git('rev-parse','HEAD')&&git('rev-parse','HEAD^{tree}')===process.env.TREE)return
+    checkPull(pr,head)
+    const tip=api('repos/'+repo+'/git/ref/heads/main').object.sha
+    if(await live()!==tip)throw Error('The previous deployment must finish before publishing code.')
+    if(tip!==base){
+      run('gh','workflow','run','release.yml','--repo',repo,'--ref','main','-f','pull_request='+pull,'-f','head='+head)
+      appendFileSync(process.env.GITHUB_OUTPUT,'restaged=true\n')
+      console.log('Main advanced. Queued the code tests against its new parent.')
+      return
+    }
     const {kind,tree}=candidate()
     if(kind!=='code'||tree!==process.env.TREE)throw Error('The tested merge no longer matches this PR')
     const commit=git('commit-tree',tree,'-p',base,'-p',head,'-m','Merge pull request #'+pull)

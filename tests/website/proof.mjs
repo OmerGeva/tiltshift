@@ -8,12 +8,16 @@ const json=async path=>JSON.parse(await readFile(path,'utf8'));
 const sha=async path=>createHash('sha256').update(await readFile(path)).digest('hex');
 const list=await json('site/home/license/buildings.json'),shots=process.env.FRAMES;
 const audit=Object.fromEntries((await json('tests/website/audit.json')).models.map(m=>[m.id,m]));
-let models=0;
-for(const city of await readdir('cities'))for(const id of (await readdir(`cities/${city}/landmarks`).catch(()=>[])).filter(n=>/^[a-z0-9]/.test(n))){
-  models++;
+const expected=new Set(list.map(b=>b.city+'/'+b.id)),entries=[];
+for(const city of await readdir('cities')){
+  const ids=await readdir(`cities/${city}/landmarks`).catch(()=>[]);
+  for(const id of ids.filter(n=>/^[a-z0-9]/.test(n)))entries.push([city,id]);
+}
+const models=entries.length;
+async function checkRecord(city,id){
   const receipt=await json(`tiles/${city}/landmarks/${id}/source.json`),record=await json(`site/home/license/records/${city}/${id}.json`);
   const rerun=id+' changed. Rerun audit.py and license.mjs';
-  assert.ok(list.some(b=>b.id===id&&b.city===city),rerun);
+  assert.ok(expected.has(city+'/'+id),rerun);
   assert.equal(await sha('tiles'+record.file.slice(6)),record.sha256,rerun);
   assert.equal(await sha(`cities/${city}/landmarks/${id}/${receipt.build.recipe}`),audit[city+'/'+id].recipeSha256,rerun);
   assert.equal(record.data.length+record.reading.length,receipt.sources.length,rerun);
@@ -24,6 +28,8 @@ for(const city of await readdir('cities'))for(const id of (await readdir(`cities
   }
   for(const theme of ['day','night'])await access(`site/home/license/portraits/${city}/${id}-${theme}.webp`);
 }
+const queue=entries.values();
+await Promise.all(Array.from({length:16},async()=>{for(const [city,id] of queue)await checkRecord(city,id)}));
 assert.equal(list.length,models);
 await session(async(browser,origin)=>{
   const visit=async(name,width,height,theme)=>{

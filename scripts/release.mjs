@@ -113,7 +113,6 @@ const inputs=(tree='HEAD')=>git('rev-parse',...['tiles.json','cities','examples'
 const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python'
 const python=process.env.PYTHON||(existsSync(venv)?venv:'python3')
 async function page(models){
-  await run(bare,'npm','run','--silent','build')
   // A skipped render must not silently re-use the previous model's portrait.
   const out='.cache/release-portraits'
   await rm(out,{recursive:true,force:true})
@@ -126,9 +125,6 @@ async function page(models){
     await cp(out+'/'+file,'site/home/license/portraits/'+file)
   }
   await node('tests/website/license.mjs')
-  // The proof opens the built site, which needs the new license records.
-  const files=git('ls-files','-z','--modified','--others','--exclude-standard','--','site/home/license')
-  for(const file of files.split('\0').filter(Boolean))await cp(file,'dist/'+file.slice(5))
   await node('tests/website/proof.mjs')
 }
 /** Compile a building on its own lot and look at it on the live map. */
@@ -205,7 +201,7 @@ async function again(){
   const {models,lots=[]}=JSON.parse(await readFile(take+'/release.json','utf8'))
   if(!models.every(m=>m.length===2&&m.every(s=>/^[a-z0-9-]+$/.test(s))))throw Error('Unexpected model name in the build')
   git('checkout','--quiet','--detach','origin/main')
-  await node('scripts/tiles.mjs',...take?['--models']:[])
+  await node('scripts/tiles.mjs',...(made||take?['pull','--models']:[]))
   await deploy(models,lots,'HEAD')
 }
 let prepared=false
@@ -220,7 +216,7 @@ async function main(){
   // Main may have brought a new library. Find out before the long part.
   await checkInstalled()
   // Start from the pinned release. Everything else counts as a change.
-  await node('scripts/tiles.mjs',...take?['--models']:[])
+  await node('scripts/tiles.mjs',...(made||take?['pull','--models']:[]))
   await node('scripts/model.mjs','sources')
   await leftovers()
   const models=await pending(),lots=await pendingLots(path=>git('rev-parse','HEAD:'+path)),from=pull&&inputs()
@@ -251,6 +247,8 @@ async function main(){
     if(models.length)await run(process.env,process.execPath,'scripts/tiles.mjs','publish','--models')
   }else{
     say('Building '+names)
+    bare.TILTSHIFT_REVIEW_SITE='.cache/model-review-site'
+    await node('scripts/build.mjs','--model-review')
     for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
     for(const lot of lots)await compile(lot)
     review=reviewText(await rows(models,lots))
@@ -260,7 +258,7 @@ async function main(){
     if(models.length){
       say(local?'Making the license page':'Uploading the tiles and making the license page')
       // The upload is not visible to anyone until tiles.json is on main.
-      const work=await Promise.allSettled([page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[])])
+      const work=await Promise.allSettled([page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[])])
       const failed=work.find(w=>w.status==='rejected')
       if(failed)throw failed.reason
     }
