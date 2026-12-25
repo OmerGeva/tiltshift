@@ -1,3 +1,5 @@
+import './model-issue.js'
+import {loadAuthors} from './authors.js'
 // The page works without this. It only switches the light.
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'
 const paint=()=>{
@@ -16,3 +18,5 @@ document.getElementById('theme').onclick=()=>{
 paint()
 const scrolled=()=>root.classList.toggle('scrolled',scrollY>12)
 addEventListener('scroll',scrolled,{passive:true});scrolled()
+
+loadAuthors(document.querySelector('[data-authors]'),location.pathname.split('/').slice(2,4).join('/'))

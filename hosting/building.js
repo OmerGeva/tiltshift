@@ -1,6 +1,6 @@
 // /buildings/CITY/ID, a readable page for every building. One template, filled
 // from the record that the gallery opens. See docs/integration/search.md.
-import {download,esc,evidence,grant,notes,rights,zip} from '../site/home/license/record.js'
+import {download,esc,evidence,grant,notes} from '../site/home/license/record.js'
 import {mapTitle} from '../site/ui/title.js'
 import {description,escape,facts,mapLink,pageLink,pagePath,script,site} from './search.js'
 
@@ -41,10 +41,7 @@ export function render(city,place,r,{head,foot}){
     <p>A free, open-source 3D model of ${name} under the MIT license, from Tiltshift’s ${esc(city.name)} map.</p>
     <div class="actions"><a class="button" href="${map}">Open in the map</a>${download(r)}</div>
     ${notes(r)}
-    <h2>License</h2>
-    ${grant(r)}
-    ${rights}
-    ${zip(r)}
+    ${grant(r,city.id+'/'+place.id)}
     <h2>Use it on your site</h2>
     <p>The <a class="text" href="/home/sdk/">Web SDK</a> opens a MapLibre map at this building.${r.bundle?'':' The download is a .bkm file, the compact format the SDK reads.'} The <a class="text" href="${esc(r.recipe)}">Python source</a> builds the model.</p>
     <pre tabindex="0" aria-label="JavaScript"><code>import { createMap } from '@tiltshift-maps/sdk'
