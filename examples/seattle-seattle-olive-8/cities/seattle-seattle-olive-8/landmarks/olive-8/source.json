@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-olive-8/olive-8",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Olive 8, 737 Olive Way at 8th Avenue, Seattle, completed in 2009. The Hyatt fills the lower shaft and condominiums the upper one. Measured from USGS 3DEP WA_KingCo_1_2021, NAVD88 metres with model zero at 39.0 on the Olive Way sidewalk: rotation 31.4 degrees; shaft 35.15 m along Olive Way and 41.3 to 42.65 m deep at the hotel; condominium 36.55 and 39.45 m deep with a 2.9 m step in the south wall; podium 72.8 m along 8th Avenue; podium roof 58.2, raised roof 62.5, hotel terrace 97.6, 21 condominium levels at a 3.245 m pitch, penthouse terrace 166.3, roof 170.0, sloped canopy 172.5 to 173.65, plant screen 174.1, plant room 178.0 and highest rooftop return 180.1. Returns inside the wall plane located the balcony recesses on every side. The 139 m plant room agrees with the published 138.7 m. Estimated by eye from photos: 13 hotel storeys fitted between measured levels, window widths and bay counts, fins, frit bands, corner balcony depth on 8th Avenue near the south corner, lobby setback, columns, penthouse glass line, podium fin groups, awning width, canopy panel count, planting, dishes, colours and the night room pattern. The west side faces a neighbour and its glazing is inferred from the visible sides. The real sidewalk climbs about 3.5 m along 8th Avenue. The model keeps the measured awning elevations over a flat lot, so the southeast awning stands higher above the ground than it does in life. All signs, lettering and logos are omitted. The blocks to the south and west are separate buildings and stay outside the mask.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 32 nodes to depth 10 within 110 m of -122.3338, 47.6136, 596,025 returns. Local crop x -20..20, y -24..52 m",
+      "use": "Placement, rotation, plan, floor levels, recesses, canopy, podium and rooftop heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Checked the ribbed blue canopy around all four roof edges, white roof with an inset plant screen and central plant room, planted podium roof to the southeast, raised roof with parallel planted beds, and separate buildings to the south and west. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/olive-8/9678",
+      "terms": "reference-only",
+      "use": "Identity, 39 floors and 138.7 m height"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/8319",
+      "terms": "reference-only",
+      "use": "Address, completion, 39 stories, hotel below condominiums, Gluckman Mayner and Mulvanny G2"
+    },
+    {
+      "kind": "reference",
+      "url": "https://mg2.com/?p=7735",
+      "terms": "reference-only",
+      "use": "Podium screen with grouped blue fins, round lobby columns with blue light, hotel window grid, corner balconies and canopy at dusk"
+    },
+    {
+      "kind": "reference",
+      "url": "https://aeworldmap.com/2009/08/28/olive-8-seattle-wa/",
+      "terms": "reference-only",
+      "use": "High oblique view of the plant enclosure, dishes, canopy, green roof, balcony stacks and hotel frit pattern"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Olive-8_01.jpg",
+      "terms": "reference-only",
+      "use": "Southeast and 8th Avenue sides, step in the south wall, hotel terrace rail"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Olive-8_02.jpg",
+      "terms": "reference-only",
+      "use": "Balcony rhythm and spandrel colours"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Olive-8_03.jpg",
+      "terms": "reference-only",
+      "use": "Penthouse setback, white roof slab, columns and canopy ribs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(WA,_USA),_Hyatt_At_Olive_8_--_2022_--_1475.jpg",
+      "terms": "reference-only",
+      "use": "Condition in 2022, canopy underside and glazing"
+    }
+  ]
+}
