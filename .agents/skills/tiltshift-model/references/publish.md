@@ -53,7 +53,7 @@ The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workf
 
 The comment appears on pull requests that hold nothing but models, except drafts. Run the **Release checkbox** workflow to add it where it is missing, or start the Release workflow with a pull request number.
 
-Only the reviewers of the `release` environment can approve. The second job never runs a recipe. It accepts only the files these models can have and refuses the build if the pull request or the models on `main` changed. Then start a new run. If only the deploy failed, use **Re-run failed jobs**.
+Only the reviewers of the `release` environment can approve. The second job never runs a recipe. It accepts only the files these models can have and refuses the build if the pull request or the models on `main` changed. Then start a new run. Approve soon after the build, since a model that lands on `main` in the meantime can stop the release. If only the deploy failed, use **Re-run failed jobs**.
 
 ## If it stops
 
@@ -61,6 +61,7 @@ Fix the cause and run it again. Repeating it is safe.
 
 - The PR and preview images become public before the merge. A failed PR update stops the merge. Fix GitHub access and retry.
 - **The merge is refused**: someone else published first. Running it again starts from their release.
+- **`git merge` fails**: the branch conflicts with `main`, often because the same model landed there first. Compare the two and ask which to keep. Trying again does not help until the branch is updated.
 - **The deploy fails after the merge**: the model is on `main` but the site is old. Run `npm run site -- deploy` from a clean, current `main`.
 
 Everyone using the code gets the model with `npm run tiles`. An app can also read the release directly, and stays on it until the address changes.
