@@ -79,6 +79,22 @@ export async function activateCatalog(folder){
       console.log('Main advanced. Queued preparation of the catalog against its new parent.')
       return
     }
+    if(process.env.CACHED_CATALOG){
+      // Versions can expire or be removed after a PR was staged. Check
+      // before moving main, and re-stage the reviewed meshes on a miss.
+      let available
+      try{
+        const data=run('npx','wrangler@4.176.0','versions','view',version,'--json','--config','hosting/wrangler.jsonc')
+        available=JSON.parse(data).id===version
+      }catch{available=false}
+      if(!available){
+        run('gh','workflow','run','release.yml','--repo',repo,'--ref','main','-f','pull_request='+pr.number,
+          '-f','head='+head,'-f','restage=true')
+        await appendFile(process.env.GITHUB_OUTPUT,'restaged=true\n')
+        console.log('Queued a fresh version of the reviewed catalog before merging.')
+        return
+      }
+    }
     git('bundle','unbundle',resolve(folder,'catalog.bundle'))
     if(git('rev-parse',commit+'^1')!==base||git('rev-parse',commit+'^2')!==head)throw Error('Unexpected staged merge parents')
     const images={day:await readFile(join(folder,'day.jpg')),night:await readFile(join(folder,'night.jpg'))}

@@ -12,6 +12,11 @@ on:
         type: choice
         options: [release, prepare, stage]
         default: release
+      restage:
+        description: Recover if a previously uploaded model version is unavailable
+        required: false
+        type: boolean
+        default: false
       head:
         description: Full reviewed commit SHA
         required: true
@@ -56,6 +61,7 @@ jobs:
           KIND: ${{ steps.plan.outputs.kind }}
           TREE: ${{ steps.plan.outputs.tree }}
           OPERATION: ${{ inputs.operation }}
+          RESTAGE: ${{ inputs.restage }}
         run: node scripts/model-artifact.mjs --wait
       - if: ${{ inputs.operation == 'release' }}
         run: node scripts/release-comment.mjs report building
@@ -252,6 +258,7 @@ jobs:
         id: activate
         env:
           BASE: ${{ needs.stage.outputs.base || needs.plan.outputs.base }}
+          CACHED_CATALOG: ${{ needs.plan.outputs.catalog_run }}
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |

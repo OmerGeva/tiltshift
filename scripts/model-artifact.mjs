@@ -72,7 +72,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
     return false
   }
   const until=Date.now()+30*60000
-  if(kind==='model'&&process.env.OPERATION==='release'){
+  if(kind==='model'&&process.env.OPERATION==='release'&&process.env.RESTAGE!=='true'){
     const live=await previousHead()
     const catalog='catalog-'+pull+'-'+head+'-'+tip+'-'+live.id
     let stage=live.revision===tip&&await cached(catalog,true)
