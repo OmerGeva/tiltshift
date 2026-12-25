@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/the-castilian",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Castilian, a 1969 private residence hall renovated in 2015, at 2323 San Antonio Street. Measured: the 2023 City outline gives the 37 x 78.6 m podium, position and 4.73 degree axis. 2017 USGS returns give the podium roof (23 m), slab roof (55 m), lower end blocks (52 m), raised corner shafts (56 m), penthouse (60 m), slab width and equipment positions, all above a 178.8 m street datum. The lidar plan lies about 2 m south of the City outline. The model keeps the City position so it stays aligned with neighboring footprints. The outline shows a 1.8 m northern projection where lidar has the end block nearly flush with the podium, so the lidar relationship is used. Estimated by eye: facade level heights, blade spacing and color, window proportions, depth of the notches, ground-floor openings, planting and equipment shapes. No clear photograph of the south end or the east podium wall was found. Both repeat the documented north and west treatment. Occupied rooms are a deterministic illustration. Signs are blank, and the sidewalk mural and all lettering are omitted. Overhead check: USGS NAIPPlus aerial, public domain, opened and inspected for this site. City of Austin public map services listed no imagery layer. TxGIO StratMap 15 cm imagery was not used because its license terms were unclear.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 657418 (3/0_4/30)",
+      "use": "Podium outline, axes, position and comparison with the recorded maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 108316 · 2323 SAN ANTONIO ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7424005, 30.2873252",
+      "use": "Podium, slab, end block and penthouse roof levels, their extents, and rooftop equipment positions.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7432,30.2866,-97.7416,30.2880&bboxSR=4326&imageSR=26914&size=1000,1000&format=png&bandIds=0,1,2&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo. Provider USGS National Map / USDA NAIP, capture date not returned by the service. White podium terraces, long pale slab roof, raised mid-roof plant rooms, grey-green equipment north of center, eight window bays each side of a blank core on the leaning west face, tight eastern neighbors and an open lot to the south. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://educationsnapshots.com/projects/6742/university-of-texas-austin-the-castilian/",
+      "terms": "reference-only",
+      "use": "Identity, 1969 date, 2015 renovation, 22 floors, garage on levels 2-10, dining on 11. Folded blue-white blades in two tiers, recessed plank wall, projecting window boxes, entrance canopy, wood bench and planters."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.casita.com/student-accommodation/1575-the-castilian-austin-usa",
+      "terms": "reference-only",
+      "use": "Whole-building view from the northwest: glass amenity ribbon, 8 + 8 room bays, white piers, grey core with blades, overhanging north end block, notch and corner shop."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(1122468781497978,_9nkff4qcpputie90y01usl)_(oscartx512)_2019-12-11_14H07M01S160.jpg",
+      "terms": "reference-only",
+      "use": "View from Guadalupe Street in December 2019. The east side has a similar room grid and blank core. The north end is pale."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026016038",
+      "terms": "reference-only",
+      "use": "Current name, 2323 San Antonio Street address and a 2026 project limited to interior renovation."
+    }
+  ]
+}

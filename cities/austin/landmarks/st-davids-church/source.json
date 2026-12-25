@@ -3,14 +3,14 @@
   "id": "austin/st-davids-church",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The church and surrounding parish complex are one survey record. The street elevations and ridges follow the roof survey. The battlements, front bell stage, windows, courtyard details and garage floor spacing are estimates.",
+  "checked": "2026-12-24",
+  "description": "The church, parish hall and garage are one survey record. Roof ridges, eaves, slopes, the bell gable, battlement and cross heights, terrace, garage deck, stair towers and solar canopy planes were measured from USGS lidar returns in the model's rotated frame. The 2023 municipal outline checked the walls, with lidar taking precedence where the garage outline is displaced by about 1.5 m. The openings, buttress spacing, moulding depths, merlon widths, garage opening rhythm, north apse windows, pergola members, planting, railing and interior lighting are estimates judged from the cited photographs or designed. No clear photograph of the garage facades or the north and east parish elevations was found. The temporary steel bracing visible in 2021 is omitted because the restoration architect reports its removal.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 656414 (3/0_0/6)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, wall lines of the church, parish wings and courtyards, and comparison with the recorded maximum height.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -27,8 +27,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.73934741, 30.26863304",
-      "use": "The old church rises along the west side with a roof ridge around 17 m and high front returns around 22 m. The connected north structure rises to 26 m, southeast roofs to 9 and 18 m.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · EPT USGS_LPC_TX_Central_B1_2017_LAS_2019 · within 75 m of -97.73934741, 30.26863304",
+      "use": "Heights above 156.6 m local ground. Nave ridge 17.3 m, west eave 10.9, east aisle eave 12.5, battlements 15.7, bell gables 22.5, cross 24.2, terrace 3.2. Parish ridges 16.5 to 17.7 m, low east wing 9.0 to 6.7. Garage deck about 20.7 m, solar canopies 24.7 to 27.6, lift tower 29.0.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -46,19 +46,49 @@
       "kind": "reference",
       "url": "https://sah-archipedia.org/buildings/TX-01-AU34",
       "terms": "reference-only",
-      "use": "Central Gothic portal, paired square towers, battlements and buttresses."
+      "use": "Central Gothic portal, paired square towers, battlements and buttresses. Photograph by Gerald Moorhead checked for the belfry between two stepped gables, roof vents, corner terrace and the gabled parish hall with paired windows and awnings."
     },
     {
       "kind": "reference",
       "url": "https://texashistory.unt.edu/ark%3A/67531/metapth124818/",
       "terms": "reference-only",
-      "use": "South front, punched windows and stone quoins."
+      "use": "Historic view of the west side. Buttressed bays with single lancets, triangular roof vents, gabled porch and battlements on the tower side walls."
     },
     {
       "kind": "reference",
       "url": "https://atlas.thc.texas.gov/Details/5507014196",
       "terms": "reference-only",
       "use": "Native limestone of the original church."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, Texas Geographic Information Office with the City of Austin and partners, flown by Surdex in January 2021. Viewed only. Pale standing-seam roofs, five vents on each nave slope, cross-gabled parish hall, open tower crowns, two solar arrays, rooftop plant, courtyard pergola and blue shade canopies."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead photograph, USGS NAIP Plus service, capture date not stated in the export. Viewed only. Confirms the light roofs, solar arrays and full extent of the blue canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St-davids-episcopal-austin.jpg",
+      "terms": "reference-only",
+      "use": "2008 street photograph, viewed only. One upper lancet above the door, one lancet in each tower, stepped gable, louvred bell opening, cream scored stucco, dark red doors and the terrace railing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fpcarch.com/projects/st-davids-episcopal-church/",
+      "terms": "reference-only",
+      "use": "Stucco over stone, south crenellated addition, north apse and removal of the temporary exterior bracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://stdave.org/175th-anniversary/st-davids-building-and-rector-history",
+      "terms": "reference-only",
+      "use": "East side aisle of 1887, parish hall of 1966, garage of 1988, addition completed in 2001 and solar panels above the garage."
     }
   ]
 }

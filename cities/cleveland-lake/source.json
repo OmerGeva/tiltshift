@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "cleveland-lake",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar OH_Statewide_Phase1_1_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_Statewide_Phase1_1_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "f298147bc84990972a8de173a981a7079b1e958d3ca7a02fae2964f73c83a8d7",
+    "survey.npz": "64aa0f04e3221aac2ad7c23a6f3c877efcc1eb6315b8dc70781a069dedd13c82"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 39035",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_39035_roads.zip": "c7346fed74c71062ac737ac8777a0b7706b5fb4bb4b3cac6de7802ae56766687"
+   }
+  }
+ }
+}

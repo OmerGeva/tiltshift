@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/129-duane",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1860-61 store and loft at 129 Duane Street, also 54 Thomas Street. NYC Open Data sets the through-block footprint, bearing, party walls and six measured roof levels to 28.4 m. The object sits 0.95 m south and 0.12 m east of the raw footprint center so its party walls meet the CityGML outlines used for neighboring buildings. The Duane cornice at 23.4 m, Thomas parapet at 24.55 m, flues at 28.0 m, floor and window heights, facade relief, Thomas Street brick color, rooftop skylight, planter, hot tub and vent positions, colors and night lights are estimates. Rooftop furnishings follow undated architect photos and may have changed. The roof layout was compared by eye with the 2024 city orthophoto without tracing or measuring geometry from it. The original storefront glazing is simplified and no lettering is shown.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead check, level 20 rows 394229-394231 and columns 308725-308727. Pale Duane roof with transverse breaks, a pyramidal roof light and dark skylights, a boxy mid-block bulkhead, a paved terrace and a pale penthouse with two hatches behind the Thomas parapet. Taller neighbors adjoin on the east."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1712.pdf",
+      "terms": "reference-only",
+      "use": "Tribeca South designation report, page 118. Five stories, two double-height three-bay arcades, round-arched third and fifth floors, bracketed cornice, iron storefront, and the plain three-bay brick Thomas Street front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://6tocelebrate.org/site/duane-street-between-west-broadway-and-church-street/",
+      "terms": "reference-only",
+      "use": "Salmon painted Duane facade, matching cornice, balustered spandrels and the relation to the paler facade at 131-135 Duane."
+    },
+    {
+      "kind": "reference",
+      "url": "https://randpc.com/projects/129duanestreet/",
+      "terms": "reference-only",
+      "use": "Penthouse glazing, yellow stucco, garden terrace, planters, screen wall, hot tub and stainless flues."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1001605, DOITT 535989, tile 3/-3_-5 command 28",
+      "use": "Footprint center, 7.6 by 54.7 m envelope, bearing, replacement mask and nominal 91 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 535989, tile 3/-3_-5 command 28",
+      "use": "CityGML roof tiers at 23.1, 28.4, 25.7, 23.3, 27.2 and 24.0 m from Duane to Thomas, with their local outlines.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001477505",
+      "use": "Confirm 129 Duane Street, five floors, 1861, a seven-unit condominium and the 25 by 175 ft lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

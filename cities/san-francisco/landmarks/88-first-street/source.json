@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/88-first-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "88 First Street, the Brandenstein Building, a six-storey concrete loft of 1907-1909 by Edward G. Bolles at First and Mission. Measured from USGS laser returns: an 18.55 by 16.85 m block, roof 24.9 m, street parapet about 26.2 m, cornice shelf 25.1 m projecting about 1 m, belt cornice 6.15 m, stair house ridge 28.3 m and antennas to 29.5 m above the Mission Street pavement. The DataSF outline also takes in a low block on the neighbouring lot, so that 9.65 m block and a 1.5 m strip of the adjoining roof to the north are drawn as plain masses to keep the street wall closed. Estimated: bay and pier widths, window heights, the even storey height, sash pattern, fire escape dimensions, bracket count, shopfronts, all colours, lit rooms, the neighbours' fronts and the function of the roof equipment. No windows are shown on the party walls. The overhead photo has no capture date in the service reply and is too coarse to identify small equipment. A replacement tower was proposed in December 2026. The building was still standing in the records checked.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0007058, mblr SF3708009. Generated record 3/3_2/48, filtered row 7057",
+      "use": "Building identity, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 10, 60 m square centred on -122.3979372, 37.7897566",
+      "use": "Main block and annex extents, wall lines, roof, parapet, cornice and belt heights, rooftop equipment positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3708009.pdf",
+      "use": "City historic survey form and 2007 photo. Name, architect, six storeys, four bays on each street, tripartite sash, square piers with capitals, denticulated cornice and Mission Street fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2026/12/preliminary-application-for-45-story-tower-first-at-mission-soma-san-francisco.html",
+      "use": "Status in December 2026 and a circa 1950 photo. Bay proportions and the fire escape position judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socketsite.com/archives/2016/03/refined-plans-for-a-grand-six-story-urban-room-downtown.html",
+      "use": "Project rendering from 2016. Cross-check of the bay order and the two-storey neighbour on Mission Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3708009 at 88 First Street. Confirms the address and that the low western block is on lot 3708008."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessment roll for parcel 3708009. Built 1907, six storeys, office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 88 First Street. Work filed in December 2026 on the existing six-storey building, and rooftop antennas."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA overhead orthophoto, service dated March 12, 2025, capture date not given. Light parapet, darker flat roof, white strip along the west side, equipment near the middle, and the low neighbour to the west."
+    }
+  ]
+}

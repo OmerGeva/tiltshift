@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/343-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "343 Sansome Street (also 345 Sansome and 537 Sacramento), one parcel joining the brown 1908 building raised in 1929, the 1989-90 granite tower and its low wing on Leidesdorff. Measured: DataSF outline and replacement mask, and USGS laser levels for the tower roof (62.2 m), older roof (55 m), wing roof (26.5 m), penthouse, stepped corners and 3.98 m storey pitch. The laser plan was moved 0.85 m north to register with the city outline. Estimated: window and bay counts and sizes, bay projection, west and Halleck Street facades, storefronts, piers, colors, room lighting, rooftop equipment and terrace planting. Rounded heights. The rooftop obelisk and lobby artwork are omitted because they are protected art, and signs are left blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000982, area_id 982, block and lot 0239030. Filtered row 981. Pack san-francisco/3/2_3/151",
+      "use": "Location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, 60 m half-width box around -122.4017369, 37.7937135",
+      "use": "Roof levels, wall planes, setbacks, penthouse extents and storey pitch.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 11546000, 11224000, 8289000, 6633000",
+      "use": "Street names and frontage check for Sansome, Sacramento, Leidesdorff and Halleck.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 5-8 February 2025, 0.25 m, CC0-1.0. Checked the brown tower roof with green eaves, bright penthouse with fans at its west end, planted terrace at the Sansome end of the older roof, low wing with green eaves on Leidesdorff, and projecting bays on Sacramento. No tracing, pixel measurements or texture use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates, resolution and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sgh.com/project/343-sansome-street/",
+      "use": "Construction history, storey counts, brick and terra-cotta older building, granite tower. Photos viewed for facade rhythm, flat and projecting windows, stepped crown, entry and copper-colored eaves."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://343sansome.info/main.cfm?pid=aboutprop&set_redirect=no&sid=introduction",
+      "use": "Building identity and the 1908, 1929 and 1990 phases."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.city-seen.com/places/crown-zellerbach-sansome.html",
+      "use": "Address, 1908 origin and Moderne remodel. Photo viewed for the Sansome frontage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0239030 at 537 Sacramento, confirming one combined lot. Facts only, no geometry used."
+    }
+  ]
+}

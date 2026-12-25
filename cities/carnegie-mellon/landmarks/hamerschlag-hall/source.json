@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "carnegie-mellon/hamerschlag-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Hamerschlag Hall (Machinery Hall, Palmer & Hornbostel, 1906-1912), a current engineering building. Plan position, orientation, wing extents, eaves, ridges, tower terraces, gallery and flue cap are measured from USGS lidar flown for the 2019 collection. Wall lines are estimated 0.7 m inside the measured eaves. Window, pilaster and arcade counts and sizes, the porch interior, cornice profiles, roof vents, railing and colours are judged by eye from reference photos. The eight windows on each long side of the entrance wing, the three on the north end, the lower working-floor windows and the twelve tower openings are estimates because no permitted view shows them completely. Heights sit on the 32 m display terrain (269.55 m at the tower), which lies up to about 13 m below the real lawns and yards beside the building, so plain foundation walls continue down to it and the axial entrance walk is carried at its surveyed 286.2 m on an estimated low bank until it meets that terrain. The lawn terrace beside the entrance wing is included at its measured level as setting, with estimated edges. Neighbouring Roberts, Scott and Scaife halls are separate buildings and are not modelled. No lettering, relief artwork or bow ornament is drawn, and the tower roundel is blank. Night occupancy is invented.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz: height rows 460-505 / cols 326-375 (local x -372..-274, y -104..-14 m), ground bilinear at (-333.7,-66.0). EPT PA_WesternPA_1_2019 and PA_WesternPA_2_2019: 121,033 points inside local x -410..-255, y -130..0, noise classes 7 and 18 dropped",
+      "use": "Measured site, orientation, extent and levels: tower centre x -333.71, y -66.02 m, frame turned -15.45 degrees; entrance wing eaves 21.0 m apart and end 53.0 m from the tower centre; north and south wings 17.3 m across eaves, ends 37.0 m out; elevations 264.6 local ground, 287.5 terrace, 289.4 porch, 294.6 and 298.2 wing eave and ridge, 299.1 and 303.5 entrance wing eave and ridge, 302.9 and 303.9 tower terrace and parapet, 306.2-306.7 upper octagon, 318.0 gallery, 320.9 flue cap; gallery radius 5.1 m and cap radius 2.6 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-8899752.02,4930356.97,-8899548.64,4930528.21&bboxSR=3857&imageSR=3857&size=1240,1040&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map NAIP Plus (USGS and USDA), USDA NAIP tile m_4007933_nw_17_060_20220509, captured 2022-05-09. Checked the cross plan, hipped wings, long gabled entrance wing, chamfered tower with round flue, pale metal roofs, vents on both wings, lawn strips beside the entrance and the separate Roberts Hall to the west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://outofthepastpgh.blogspot.com/2012/08/hamerschlag-hall.html",
+      "terms": "reference-only",
+      "use": "Entrance and west photos and history. Cream Kittanning brick, Guastavino tile porch, broken pediment, copper trim, arched wing windows, open arcade around the flue, helical stair, architect."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg",
+      "terms": "reference-only",
+      "use": "View from the southwest. Identity, relation to Roberts and Scott halls, five bays plus a link bay on the west faces, three windows on the south end, tower window pattern and roof plant."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/PA-01-AL43",
+      "terms": "reference-only",
+      "use": "Identity, 1906-1912 date, former name, and Roberts Hall as a separate later building on the slope below (read through search results)."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gbbn.com/work/carnegie-mellon-university-college-of-engineering-hamerschlag-hall-renovation/",
+      "terms": "reference-only",
+      "use": "Current engineering use and renovated lower levels."
+    }
+  ]
+}

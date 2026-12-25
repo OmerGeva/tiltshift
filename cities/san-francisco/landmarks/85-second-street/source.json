@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/85-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "85 Second Street (71-99 Second), the eight-storey former Wells Fargo building on Mission Street. Measured: DataSF outline, placement and mask; USGS laser heights for the 38.7 m cornice, roof, light court, lift house, mechanical room and main equipment, relative to 7.0 m NAVD 88 beside the entrance. Highest modeled equipment is 43.9 m, a narrow duct or screen seen only in the laser returns. Estimated: storey levels, bay and pier widths, window sizes, entrance dimensions, cornice profile, colors and occupied rooms. The northeast and northwest walls, including their windows, are estimates because no clear photo was found. Overhead check used public USGS-hosted NAIP imagery dated 2022-05-18 at 0.6 m, for roof layout only. Shop signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001378, area_id 1378 (filtered row 1377), mblr SF3708019",
+      "use": "Location, orientation, plan dimensions, wall lines and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to d10, 110 m EPSG:3857 square centred on -122.3998548, 37.788444",
+      "use": "Ground, roof, cornice, light well, penthouse and equipment heights, cornice projection and roof layout.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13625564.51,4549508.00,-13625414.51,4549658.00&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP via USGS, frame m_3712213_se_10_060_20220518, captured 2022-05-18. Checked the flat grey roof, pale green coping, row of open light wells with cross bridges, central lift house, notched mechanical room at the north corner, and the gap to the northeast tower. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1773226403/MyListing/public/prod/85-2nd-brochure-1-26.pdf",
+      "use": "Street photo and history. Buff brick over a two-storey pale stone base, arched central entrance with balustrade, paired windows, dark bracketed cornice. Built 1897 for Wells Fargo, floor added 1908."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1746241457/MyListing/public/prod/zqmmlanmacj700ynswvs.pdf",
+      "use": "Elevated photo with floor numbers. Eight storeys, seven bays on Second Street, five on Mission Street, wider corner piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=3708019",
+      "use": "Identity check. Active parcel 3708/019 at 71-99 Second Street. No geometry used."
+    }
+  ]
+}

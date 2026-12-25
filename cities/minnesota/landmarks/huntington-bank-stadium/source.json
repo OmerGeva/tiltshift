@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "minnesota/huntington-bank-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "A brick and limestone horseshoe around a sunken pitch, opening west to a gated plaza behind the video board. Identity: the USGS returns show the horseshoe, roofed south stand and west board at the published stadium location, still in use under the Huntington Bank name adopted in 2021. Ring radii, tier and roof heights, light frames, boards and the west cross walls are measured from lidar and mirrored between quadrants, within about 1 m. Estimated from photographs by eye: 7.2 m facade bay, window and band heights, suite floors hidden below the roof, brick fields on the south upper wall, great arch and lobby sizes, gate positions, board pier spacing, colours and the 48 m wide maroon seat blocks on each side of midfield. The southeast board thickness and underside are estimates. The pitch surface is raised 1.4 m above its surveyed level so the map's 32 m terrain grid does not show through at the west end. Stands, walls and roofs keep their surveyed heights. Rows and aisles are grouped. The file exceeds 17,000 compressed bytes because the curved two-tier bowl, about 90 pier bays and the roofed suites are each distinct geometry over a 265 m long site. Lettering, logos, seat graphics and the crest design are omitted; the board and crest are blank. The overhead photo is USGS NAIP imagery, used for observation only. No generated building exists in this local pack, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MN_CentralMissRiver_4_B22 · tiles/minnesota/survey.npz local x 615 to 900, y 160 to 400 m (height rows 592-711, columns 819-961) · EPT nodes to depth 11 over the same bounds, classes 7 and 18 excluded",
+      "use": "Site, axis and all principal dimensions. Pitch centre x 744.5, y 280.4 at 252.1 m elevation, 2.2 m below nearby walks. Rim radii sampled every 5 degrees from 112.4 m on the short axis to 149 m at the east. Above the pitch: lower stand 1.9 to 8.3 m, upper stand 13.1 to 25.5, concourse 26.0, cornice 27.2, south roof 40.6 to 41.0 with a light rail at 42.6, north light frames 45.6, west board 12.3 to 34.1 with a crest at 38.0, southeast board 41.2. Also gave cross wall lines, fence piers, flagstaffs and rooftop units.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MN_CentralMissRiver_4_B22/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto from USGS / USDA NAIP, exported for -93.2272,44.9743 to -93.2215,44.9784 and viewed 2026-12-24. The export carries no capture date. Checked the west opening, white south roof ending at the southeast, pale north and east concourse roof, two north light frames, east camera boxes, dark board beside the roof, field orientation, maroon midfield seat blocks and separation from neighboring buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://campusmaps.umn.edu/tc/building/TCFStad/",
+      "terms": "reference-only",
+      "use": "University campus map entry. Current building name, address at 2009 University Avenue SE and public opening hours, checked 2026-12-24."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Huntington_Bank_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 2009 opening, 2021 renaming, address, tenant and present status."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Huntington_Bank_Stadium_Aerial.jpg",
+      "terms": "reference-only",
+      "use": "August 2021 oblique view. Tier break, roof edge, arched west entries, light frames, penthouse, fence piers and flagstaffs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TCF_Bank_Stadium_-_University_of_Minnesota_4.jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner. Brick piers, limestone bands, glazed corner, brick upper wall and flared roof edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TCF_Bank_Stadium_-_University_of_Minnesota_2.jpg",
+      "terms": "reference-only",
+      "use": "Back of the west board. Seven brick piers, crossbeam, pale ribbed panels and arched crest outline."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_TCF_Bank_Stadium_from_Prospect_Park_water_tower_2015-05-29.jpg",
+      "terms": "reference-only",
+      "use": "Southeast elevation. Continuous pier rhythm, arched ground gates and alternating glass and brick below the south roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Michigan_vs_Minnesota_at_Huntington_Bank_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "Night lighting, four-legged light frames, video board and ribbon board."
+    }
+  ]
+}

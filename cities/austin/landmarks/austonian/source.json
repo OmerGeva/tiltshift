@@ -3,14 +3,14 @@
   "id": "austin/austonian",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The elliptical shaft sits west of the center of its square base. The north and south ends taper into separate balcony arcs. Glazing rhythm, terrace furniture, parapet and lantern lighting are estimates.",
+  "checked": "2026-12-24",
+  "description": "Measured from classified USGS returns: garden deck 28.3 m above local ground, plate outlines, steps near 138 and 174 m, main roof 189.5 m, oval crown of about 24 by 32 m, its shallow vault falling from about 207.5 m along the ridge to 203 m at the east and west sides, and the pool position from a gap in returns. The podium outline and its cut southeast corner follow the city footprint. Outlines are simplified and made symmetrical. The nominal 208.2 m top is kept; a few stray returns up to 211.5 m are not modeled. Storey spacing, bay and balcony widths, window grid, planting, canopies, end plant rooms, materials and lighting are estimates. The north and alley podium walls are the least certain. The overhead photo leans strongly east, so it was used only to compare roof layout, never for dimensions.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 504193 (3/-1_-1/8)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, podium outline with the cut southeast corner, axes and comparison with the recorded maximum height.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c3 · local centre -97.74449253, 30.26479538",
-      "use": "Elliptical residential plate offset to the west of the podium. Changes in width at 35, 111 and 197 metres give the upper setbacks.",
+      "use": "Deck, step, roof and crown elevations, plate half-widths at each tier, the vault profile across the crown and the long pool on the east side of the deck.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -44,6 +44,30 @@
       "url": "https://www.skyscrapercenter.com/explore-data?city_id=1510&country_id=&filter_company=&height=&max_year=&min_year=&output=list&region_id=&statuses%5B%5D=COM&statuses%5B%5D=STO&statuses%5B%5D=UC&statuses%5B%5D=UCT&types%5B%5D=building",
       "terms": "reference-only",
       "use": "56 floors and 208.2 m nominal roof elevation, close to the highest local returns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7452,30.2640,-97.7430,30.2656&bboxSR=4326&imageSR=26914&size=1100,924&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, viewed 2026-12-24. Capture date not given by the service. Shows an oval crown divided into a glazed western half and a pale eastern half, a terrace around it, small plant rooms at both ends, garden planting and the block to the north still open parking."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TheAustonian.jpg",
+      "terms": "reference-only",
+      "use": "Congress Avenue side in August 2010. Balcony columns in the middle and at the corners, pale window grid above the step, recessed garden floor on columns, tall grouped podium bays and teal glass bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The-austonian.jpg",
+      "terms": "reference-only",
+      "use": "Podium stone color, grouped dark bays, stack of small square windows at the north end and the pale piers beside the balconies."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Austonian-Jul2010-a.JPG",
+      "terms": "reference-only",
+      "use": "Crown rim dipping in the middle of the long side, and the change from curtain wall to window grid."
     }
   ]
 }

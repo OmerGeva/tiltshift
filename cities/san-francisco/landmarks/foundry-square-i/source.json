@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "san-francisco/foundry-square-i",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "400 Howard Street, also called Foundry Square I, completed in 2007. Outline, orientation and mask come from the DataSF footprint and USGS returns. Measured from lidar against a 5.0 m site datum: seven-storey block about 79 by 47 m with a 33.5 m parapet, 32.5 m terrace, 4.25 m floor spacing, set-back upper floors, glass screen top near 34.6 m, plaza platform 1.4 m, and a folded roof from 45.3 m at the eaves to 50.3 m at the crown. Estimated: window and mullion spacing, column positions, planting, equipment, colors and lighting. The Fremont Street and Natoma Street facades were not found in a permitted photo, so their punched stone bays continue the Howard Street pattern. The plaza sculpture and all signs are left out. The overhead photo was used for visual comparison only. Original simplified geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000484, SF3720008. Filtered row 483. Pack san-francisco/3/3_2/66",
+      "use": "Site, outline cross-check, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d8, local centre 1774.07, 1460.56 m, 150 m square",
+      "use": "Wall planes, floor-line spacing, plaza, terrace, glass screen and roof fold heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 7032000, 5862000, 106000, 9506000",
+      "use": "Block frontage and address ranges on Howard, Fremont, First and Natoma streets.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo. USGS and USDA NAIP orthoimagery, public domain, captured 2022-05-18, item m_3712213_se_10_060_20220518. Shows a pale folded roof in large panels, one square equipment well toward Fremont Street, a planted terrace with three rows on First Street, a narrow terrace on Fremont Street, pale green glass edges around the corner plaza, and clear gaps to Natoma Street and 181 Fremont."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://studios.com/fr/foundry-square.html",
+      "use": "Architect page and photos. Buff stone with punched windows, green double-layer glass facing the plaza, round columns, eighth-floor terraces and folded roof overhang."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Foundry_Square",
+      "use": "Identity, 400 Howard Street address, ten floors and 2007 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.clarkpacific.com/project/foundry-square-building-i/",
+      "use": "Limestone on architectural precast as the facade material."
+    }
+  ]
+}

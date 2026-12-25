@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "kentucky",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar KY_Eastern_B1_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/KY_Eastern_B1_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "13d8fd452073d3db5bb522eb4c79704023ce25b8e54bbda9c29a12c19bb42e43",
+    "survey.npz": "c6fe38f9d53040a0fa50fa49617a51db2af94071a1eb1e6d89c851bd31d54d0f"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 21067",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_21067_roads.zip": "b130941b11dfdebd1bf67613ba7aa46f0ead1110e451b87f40d525e1c815bf26"
+   }
+  }
+ }
+}

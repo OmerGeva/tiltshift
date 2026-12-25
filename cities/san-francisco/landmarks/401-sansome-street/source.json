@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/401-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "401 Sansome Street, also 405 Sansome and 500 to 512 Sacramento. Four-storey brick building of 1906 to 1907 by Salfield and Kohlberg, listed as Sun in Article 11 Appendix A and as National Building in the Planning GIS. Measured: footprint and orientation from DataSF. From USGS laser returns, heights above the mean Sacramento sidewalk: cornice 17.2 m, roof 15.8 m west to 16.3 m east, belt courses near 5 and 12.6 m, cornice reach about 1.1 m, gabled monitor ridge 19.25 m, flues about 20 m. The survey footprint runs about 0.9 m past the laser party wall on the north, so a low deck strip fills that gap to the neighboring record. The laser monitor continues north over the next building and is cut at the survey line here. Counted from photos: nine Sacramento bays, three Sansome bays, arched third storey, west fire escape, canopies. Estimated: window and pier widths, sills, arch radii, modillion spacing, awning size, furniture, colors, plant details and all lighting. The Sansome shopfronts follow the 1976 view, without its canopy. Overhead check: 2022 USDA NAIP at 0.6 m, inspected for roof layout only. No pixels were measured, traced or used as texture. Lettering, logos and rooftop antennas are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0012413, SF0228004. Filtered row 12412. Pack san-francisco/3/2_3/153",
+      "use": "Site, orientation, south, east and west wall lines, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 64 m square centred at -122.4016341, 37.7940705",
+      "use": "Street level, belt courses, cornice height and overhang, roof fall, parapets, monitor, flues, platforms and north party wall.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40209,37.79371,-122.40118,37.79443&bboxSR=4326&imageSR=3857&size=900,900&format=png&f=image",
+      "use": "Top-down photo, USDA NAIP through USGS The National Map, captured 2022-05-18 (m_3712213_se_10_060_20220518). Pale mottled roof distinct from the tan deck to the north, dark monitor toward the northeast, plant near the west end, attached neighbors north and west, open streets south and east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/1976/0228004.PDF",
+      "use": "San Francisco planning survey sheet, 30 April 1976. Four floors, architects, both facades, bay rhythm, arcade, belt courses, bracketed cornice and frieze panel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfirishtimes.com/",
+      "use": "Tenant photos of the Sacramento front. Buff brick, stone-colored courses, sash windows, ground arches, sloping dark awning, green barrel canopy, outdoor bar tables and west fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://knowthis.place/san-francisco/financial-district/sansome-street/401/",
+      "use": "Addresses, 1907 contracts, Salfield and Kohlberg, brick and terra cotta, current ground-floor use and permit history."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0228&lot=004",
+      "use": "Building permits through 2025 confirm that the four-storey building stands. The 2009 and 2023 records describe the rooftop flues and removal of antennas."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0228004",
+      "use": "Assessor facts: 1906, four storeys, office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/hscdstudy/sanfranciscoarticle11_full.pdf",
+      "use": "Article 11 Appendix A entry for 401 Sansome, block 228 lot 4, named Sun."
+    }
+  ]
+}

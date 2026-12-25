@@ -96,6 +96,7 @@ export const common=`
 diagnostic(off,derivative_uniformity);
 var<private> clipPosition:vec4f;
 var<private> fragCoord:vec4f;
+var<private> fragDepth:f32;
 var<private> vertexIndex:i32;
 fn modulo(a:f32,b:f32)->f32{return a-b*floor(a/b);}
 fn flipped(p:vec2f)->vec2f{return vec2f(p.x,1.-p.y);}
@@ -108,28 +109,33 @@ fn sample_${name}(p:vec2f)->vec4f{
 
 /** A pass over every pixel, from one of the derived shaders. */
 export function screen(shading:Shading,block:Block,resources:string,height='1.') {
+  const deep=shading.code.includes('fragDepth');
   return `${common}
 ${block.wgsl}
 @group(0) @binding(0) var<uniform> uniforms:Uniforms;
 ${resources}
 ${shading.code}
 struct Screen{@builtin(position) position:vec4f,@location(0) st:vec2f}
+${deep?'struct Deep{@location(0) color:vec4f,@builtin(frag_depth) depth:f32}':''}
 @vertex fn vs(@builtin(vertex_index) i:u32)->Screen{
   let p=vec2f(f32((i<<1u)&2u),f32(i&2u));
   return Screen(vec4f(p*2.-1.,0.,1.),p);
 }
-@fragment fn fs(in:Screen)->@location(0) vec4f{
+@fragment fn fs(in:Screen)->${deep?'Deep':'@location(0) vec4f'}{
   ${block.load()}
   ${shading.code.includes('var<private> st:')?'st=in.st;':''}
   fragCoord=vec4f(in.position.x,${height}-in.position.y,in.position.zw);
   fragment_main();
-  return color;
+  return ${deep?'Deep(color,fragDepth)':'color'};
 }`;
 }
 
 export const premultiplied:GPUBlendState={
   color:{srcFactor:'one',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}};
 
+/** Behind whatever the host drew closer. The host's buffer stays as it is. */
+export const behind=(format:GPUTextureFormat):GPUDepthStencilState=>
+  ({format,depthCompare:'less-equal',depthWriteEnabled:false});
 /** Depth and stencil state for a draw that leaves the host's buffer alone. */
 export const untouched=(format:GPUTextureFormat):GPUDepthStencilState=>
   ({format,depthCompare:'always',depthWriteEnabled:false});

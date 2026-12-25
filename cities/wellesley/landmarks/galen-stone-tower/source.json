@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "wellesley/galen-stone-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Green Hall and Galen Stone Tower. Positions, axes, extents, roof planes, eaves, ridges, dormer centres, chimney and tower heights were measured from USGS lidar. Elevations are NAVD88 metres: tower crowns 99.46, tower roof 92.35, main ridge 65.0, court range ridges 64.35 and 61.6, north range ridges 61.85, 60.55, 60.05 and 56.25. The tower crowns stand 55.4 m above the 44.08 m map ground at the anchor, matching the published 182 ft. The tower plan is about 11 m square. Estimated from reference photos by eye: window sizes, positions and floor levels, belfry opening and balcony levels, tower buttress profiles, portal and steps, loggia arches, colours and night occupancy. The 8 m map ground is smoothed and lies about 2 m below the surveyed quadrangle terrace, so the west wall and entrance steps extend down to it. The surveyed link that joins the south wall toward Founders Hall is drawn continuous with Founders on the college map and is left out, along with Founders Hall; the wall there is plain. The survey dates from 2021 and the 2025 state aerial shows the same roof layout.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead aerial, captured 18 March to 23 April 2025. Checked the C-shaped plan, double-ridged court and north ranges, dormer rhythm, court gable, flat roof beside the tower, slate colour and the link to Founders Hall. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Wellesley_College_Green_Hall_tower.jpg",
+      "terms": "reference-only",
+      "use": "Tower seen from the court: brick shaft, corner buttresses with stone hoods, belfry tracery and balcony, clustered stone pinnacles, lower balustrade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Green_Hall,_Wellesley_College,_Wellesley_MA.jpg",
+      "terms": "reference-only",
+      "use": "Quadrangle front: wall dormers, window groups, arched stone entrance, front gable, brick and slate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www1.wellesley.edu/news/2014/05/node/43675",
+      "terms": "reference-only",
+      "use": "Identity and the published height of 182 feet to the highest finial. Read as a search summary."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cs.wellesley.edu/~anderson/icpc/Wellesley-College-campus-map-annotated.pdf",
+      "terms": "reference-only",
+      "use": "College map effective August 2021. Confirms the names and which ranges belong to Green Hall."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021. Local pack tiles/wellesley/survey.npz (height and ground arrays) and EPT returns, all depths to 11, classes 2, 5, 6 and 18. Local bounds x 150 to 345 m, y -215 to 20 m; tower centre x 222.75, y -114.9; building axis 60.5 degrees",
+      "use": "Site, orientation, footprint, roof planes, dormers, tower width, pinnacle and roof heights, and ground levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

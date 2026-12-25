@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "id": "boston/stata-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of MIT Building 32, 32 Vassar Street, Cambridge. Tower positions, main roof heights, the raised terrace, drum radii and the auditorium roof follow 2021 USGS lidar above local ground (about 2.9 m NAVD88). The MassGIS roofprint sets the site extent and the clip. Wall lean between base and roof, window spacing and sizes, lit rooms, canopy folds, the south stair, door positions, brick shoulders, small rooflights and terrace planting are estimates judged by eye from photographs. Building 36, the Alumni Pool and their survey geometry are kept. Artwork, signs, the playground equipment and the nearby memorial are omitted. The close model is about 22 KB, above the 17 KB guide, because several hundred separately angled windows carry the facade rhythm.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233661_901110, part east of Building 36 (roofprint attached to the main MIT group); lookup boston -4 1 0",
+      "use": "Extent of the Stata Center and the clip that keeps the rest of the joined MIT outline.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 233739_901299 and 233714_901306",
+      "use": "Two generated fragments inside the site that this model replaces.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "First and ground returns inside lon -71.0918 to -71.0889, lat 42.3607 to 42.3628, octree depth 10",
+      "use": "Local ground, roof heights, tower positions, terrace level and drum radii.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph by MassGIS, flown 18 March to 23 April 2025, 15 cm. Item a3bbd504c80746ac9aedc7b5ca4e0d00 states no restrictions. Checked white tower roofs with inset plant enclosures, the round yellow kiva and offset lantern, two Vassar Street drums, dark glazed roofs, the pinwheel brick tower, curved metal pavilion, square child care court, amphitheater, auditorium oculus, join to Building 36 and the separate Alumni Pool. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ray_and_Maria_Stata_Center",
+      "terms": "reference-only",
+      "use": "Address, architect, completion, two towers above the fourth floor and facade materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.mit.edu/2004/stata-main-0512",
+      "terms": "reference-only",
+      "use": "Stainless steel exterior and completion in 2004."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ray_and_Maria_Stata_Center_(MIT).JPG",
+      "terms": "reference-only",
+      "use": "East side from the North Court. Brick color, stepped shoulder and window rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Stata_Center_-_2022.jpg",
+      "terms": "reference-only",
+      "use": "North corner. Eight window rows, four bays, auditorium body and folded entrance roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Stata_Center_(MIT_Building_32)_01.jpg",
+      "terms": "reference-only",
+      "use": "East elevation. Folded metal bay between two brick towers and the glazed entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_Stata_Center_(MIT_Building_32)_06.jpg",
+      "terms": "reference-only",
+      "use": "Vassar Street garage canopy and crumpled metal tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Stata_Center_facade,_MIT,_photographed_Oct._6,_2026.jpg",
+      "terms": "reference-only",
+      "use": "Vassar Street drums, screen wall and glass slot."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Stata_Center_and_Alumni_Pool.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view from the south. Massing order, terrace, brick star tower and pool."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Stata_MIT_32_twilite_a_jeh.jpg",
+      "terms": "reference-only",
+      "use": "Yellow kiva, silver turrets, projecting windows and scattered lit rooms at dusk."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:MIT-Building32-from-54-at-night.jpg",
+      "terms": "reference-only",
+      "use": "Night lighting and terrace layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:MIT_Strata_Center.jpg",
+      "terms": "reference-only",
+      "use": "Terrace face, projecting windows, corrugated canopy and mirrored pavilion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MITGehry25June07.jpg",
+      "terms": "reference-only",
+      "use": "Brick child care court and south stair."
+    }
+  ]
+}

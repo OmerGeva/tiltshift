@@ -3,14 +3,14 @@
   "id": "new-york/the-everly",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The south bar and a narrow return follow the city envelope. Heights between the setbacks, fin spacing, highlights and the upper plant screen are estimates. The overhead survey predates completion.",
+  "checked": "2026-12-24",
+  "description": "Measured: the podium follows the city footprint (year 2026) and the top follows its 610 ft roof height, 185.93 m. Estimated: the tower plate is 18.6 by 44.2 m, about 820 m2, sized from PLUTO residential area (401,252 sq ft) spread over roughly 48 floors plus walls and shafts, and set toward Ashland Place. The 12 m podium, 167.4 m pool deck, 47 even shaft floors, crown extent, bay spacing, ribs, colors, pool, planting and roof plant are estimates judged by eye from public renderings. The west elevation is assumed to repeat the east. Overhead photo: the 2024 city orthophoto was opened and inspected. It shows the unfinished concrete deck, so it supports the plate and siting but not the finished roof. The city's public tile directory listed no later orthophoto, so the roof layout relies on the published renderings. Night windows are invented.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1305408, BIN 3429595, nyc-buildings-009.csv line 29095",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 185.93 m.",
+      "use": "Position, bearing, podium outline and replacement centroid. Survey roof height 185.93 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -19,7 +19,7 @@
       "kind": "data",
       "dataset": "nyc-pluto",
       "record": "BBL 3020950026",
-      "use": "Check the building identity against the lot address (180 ASHLAND PLACE).",
+      "use": "Check the lot address (180 ASHLAND PLACE) and 51 floors. Residential floor area used to estimate the tower plate.",
       "url": "https://data.cityofnewyork.us/d/64uk-42ks",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -38,9 +38,21 @@
     },
     {
       "kind": "reference",
+      "url": "https://rockrose.com/?p=220235",
+      "terms": "reference-only",
+      "use": "Developer rendering. South pool deck, taller glazed north crown with pale floor bands and piers, and a ribbed metal south end between glass corners. Amenity list confirms the outdoor pool and hot tub."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/the-everly-180-ashland-place/181272",
+      "terms": "reference-only",
+      "use": "Aerial rendering. Banded south half and pier grid on the north half of the long facade, ribbed north end, framed low podium with a planted terrace. Lists 50 stories."
+    },
+    {
+      "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 NYC OTI overhead photo (tile level 20). Slim rectangular north-south slab under construction, core openings north of its middle, low podium work to the west and north, low neighbors to the south. Later construction can differ."
     }
   ]
 }

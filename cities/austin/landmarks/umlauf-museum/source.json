@@ -3,14 +3,14 @@
   "id": "austin/umlauf-museum",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The museum, garden terrace and adjoining path are the focus. The survey gives the footprint and gable axis. Timber trusses, service structures, planting, empty plinths and pool edge are approximate. No artworks are reproduced.",
+  "checked": "2026-12-24",
+  "description": "The gallery, stone entrance range, glazed octagon and garden lawn are the focus. Measured: the city footprint gives the plan, passage position and court; 2017 lidar gives the gable ridge near 7.6 m, eaves near 4 m, the flat stone range at 3.5 to 4 m, and the octagon with a 3.1 m lower roof and 6.4 m peak. Lidar positions differ from the 2023 footprint by up to about 0.7 m, so the footprint sets the horizontal placement. Estimated from photographs: eight equal timber bays, the porch and glass split, window divisions, colours, siding, service door and low court wall. Pond shape and position, planting, tree heights, roof vents, lamps, lit rooms and empty pedestals are illustrative. The small structure to the north is simplified. No artworks are reproduced. The brick floors follow the map's smoothed ground. The overhead photograph is from 2022 at 0.6 m resolution, and tree cover hides the pond and the southern court.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 92680 (3/-5_-1/23), 216316 (3/-5_-1/26)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Plan outline of the gable, stone range, octagon, link and small north structure, with recorded maximum heights for comparison. Tile references identify survey volumes at full detail.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097424d3 · local centre -97.76614519, 30.26327646",
-      "use": "The 2017 scan separates a narrow stone range at about four metres, gallery ridge about eight metres high, a low porch and a rounded garden-side element.",
+      "use": "Classified roof returns set the gable ridge and eave levels, flat range and parapet, raised south end, and the octagon's lower roof, upper eave and peak. Ground returns show the level lawn and the lower garden beyond the bank.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -36,8 +36,8 @@
     {
       "kind": "data",
       "dataset": "atx-surfaces",
-      "record": "2023 Paved Parking 32433, walks 49282, 346844 and 403562",
-      "use": "Locate the parking-side entry, garden terrace and path junctions.",
+      "record": "2023 Paved Parking 32433, Patio 12728, walks 49282, 346844 and 403562",
+      "use": "Locate the entrance passage where the parking walk meets the stone range, the garden path beyond it, and the south court.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -46,7 +46,7 @@
       "kind": "data",
       "dataset": "usgs-dem",
       "record": "n31w098 cross sections along and across the gallery",
-      "use": "Set the level of the brick terrace above the falling garden grade.",
+      "use": "Set brick floor levels against the falling garden grade.",
       "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -55,13 +55,31 @@
       "kind": "reference",
       "url": "https://larryspeck.com/architecture/umlauf-sculpture-garden-museum/",
       "terms": "reference-only",
-      "use": "Limestone visitor bar, exposed wood gallery frame, terrace, brick pavement and galvanized gable."
+      "use": "Flush limestone parking front with a deep square passage, exposed timber frame, porch beside the glazed gallery, clerestory, brick floor and galvanized gable. One parking view is printed in mirror image, so orientation was checked against the city survey."
     },
     {
       "kind": "reference",
       "url": "https://services.austintexas.gov/edims/document.cfm?id=435067#page=3",
       "terms": "reference-only",
       "use": "Gardens with paths, ponds and small bridges."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph: USDA NAIP through the USGS National Map, image m_3009742_se_14_060_20220608, captured 2022-06-08. Checked by eye: one continuous gable, a separate flat roof on the parking side with small pale fixtures, a pale rounded roof off the north garden corner, a paved link to the garden path and dense surrounding trees. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.umlaufsculpture.org/private-events",
+      "terms": "reference-only",
+      "use": "Venue photographs show the octagon's glass walls, rubble base, low eyebrow roof, clerestory and pointed metal cap, its low glazed link, grey-painted frame, lawn against the gallery, open porch and planted pond."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tclf.org/landscapes/umlauf-sculpture-garden-museum",
+      "terms": "reference-only",
+      "use": "Upper and lower ponds, paths, lawns and mature oaks."
     }
   ]
 }

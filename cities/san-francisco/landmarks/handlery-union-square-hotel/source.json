@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/handlery-union-square-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Handlery Union Square Hotel, 351 Geary Street, the former Hotel Stewart of 1907 with its west addition. DataSF footprints fix the site, outline and light wells. USGS laser returns fix the roof levels, parapets, cornice height and reach, penthouse, entrance canopy, blade sign, flagpoles and the positions of the projecting bays. Original stylized geometry. Estimated by eye: storey spacing, window sizes, brackets, fire escapes, shopfronts, small roof equipment, colors, lighting and the side, court and rear windows. The facade was repaired in 2024. No clear street photo after that work was found, so the cream walls and rust cornice follow a 2021 view. Signs are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001783 and 201006.0028708, parcel 0315022. Pack san-francisco/3/1_2/12",
+      "use": "Site, outline, light wells and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d12, 55 m half-width window around -122.4090043, 37.7869934",
+      "use": "Roof, parapet, cornice, penthouse, canopy, sign and flagpole heights, and the rhythm of projecting bays.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "terms": "reference-only",
+      "use": "NOAA NGS orthophoto, tile 552000e4185000n, captured 5 to 8 February 2025, 0.25 m, CC0. Overhead check of the two east light wells, west well and rear slot, penthouse, higher west roof, vent rows, walkways, rear equipment and joined neighbors. Not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS NAIP Plus overhead view, capture date not given by the service. Second check of roof layout, tan roofing and the pool court to the south. Not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.postcard-past.com/hotel-stewart-san-francisco/",
+      "terms": "reference-only",
+      "use": "2021 street view: bowed bays, flat window columns, four fire escapes, paired brackets, rust cornice, flagpole. History: Cunningham & Politeo, completed 1907, later expansions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://opensfhistory.org/Display/wnp70.1242.jpg",
+      "terms": "reference-only",
+      "use": "1910 view: six upper window rows over a shopfront floor, rounded bays. Caption notes the later west addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://rainbow415.com/blog/handlery-hotel-exterior-restoration/",
+      "terms": "reference-only",
+      "use": "Dusk view before the restoration: dark ribbed shop fascia, pale entrance canopy, scattered lit rooms. Restoration completed December 2024."
+    },
+    {
+      "kind": "reference",
+      "url": "https://plantconstruction.com/projects/handlery-hotel/",
+      "terms": "reference-only",
+      "use": "Seven-floor north facade, materials, and 2024 to 2025 restoration scope. Building stands and stays in use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Building permits for block 0315 lot 022: 351 Geary, eight stories, hotel over retail, facade permit completed 12 December 2024, no demolition of the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Active parcel 0315022, 347 to 373 Geary. Address and lot match only."
+    }
+  ]
+}

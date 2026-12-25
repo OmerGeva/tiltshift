@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/citi-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Citi Field, 41 Seaver Way, Queens. Measured from open data: plan outline and field opening (city footprint), and from the laser survey flown in March and April 2014 the tier, roof, parapet, plaza and light tower heights, the edges of each deck, and the grass, infield and mound positions from return intensity. Published fence distances agree with those positions. Estimated or designed: facade bay count and spacing, arch proportions, window and room pattern, roof trusses, service wing openings, bridge arches, bullpen and dugout details, colors, lighting, and the 2023 center-field screen, whose height follows from its published area over the surveyed support width. The right-center and right-field fence was moved in after the survey, so that section is an estimate from published distances. Screens are blank. Signs, logos, the Robinson sculpture and the Seaver statue are left out. Overhead comparison: spring 2024 state orthoimagery was inspected for roof layout, light towers, terrace, scoreboards, plaza and links to nearby structures. It was not traced or measured. The full-detail file is above the usual size because the venue is about 250 by 310 m with three seating decks, an arcaded front of 58 bays, exposed roof trusses and four lattice light gantries. Straight bands are merged, wire braces replace solid ones, and both triangle counts stay under the guideline.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4536844",
+      "use": "Building name, plan outline, field opening, roof height reference and replacement mask",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT through d12, 300 m around -73.8458, 40.7571",
+      "use": "Tier, roof, light tower and outfield heights and edges. Return intensity for the grass, infield skin and mound.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "use": "Overhead photo by NYS ITS Geospatial Services, spring 2024. Checked the continuous navy roof band around the bowl and its open right-field end, the four light gantries, rotunda roof terrace with a small pavilion, center-field screen, dark batter's eye with red apple, reddish steel footbridge over the bullpens, right-field porch and service roof, and that no neighboring building touches the ballpark."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Citi_Field",
+      "use": "Address, 2009 opening, fence distances, blue outfield wall, orange foul poles, green seats, apple, footbridge, and the 2012, 2015 and 2023 fence changes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://baseballparks.com/indepth/nycitifield/",
+      "use": "Brick, limestone and granite exterior, arches near the rotunda only, gate locations, porch overhang and seating levels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://insights.samsung.com/2024/10/17/the-ny-mets-and-samsung-reinvent-the-fan-experience-at-Citi-Field",
+      "use": "Center-field screen area of 17,400 square feet on the front and 6,900 on the back."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_baseball_stadium_-_July_2024.jpg",
+      "use": "Main entrance: two arch storeys, eight open rotunda bays, glazed bays beside them, stone belts and plain brick parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_main_entrance.jpg",
+      "use": "Entrance canopy, globe lamps, keystones and window divisions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Citi_Field_on_August_27,_2013.jpg",
+      "use": "Whole south front: arcade changing to square bays, open roof trusses and light gantries."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:CitiFieldNight2016.jpg",
+      "use": "Night view: warm light on the stone piers, scattered lit rooms and arched lamp rows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Etihad_Park_and_Citi_Field_aerial_view_in_September_2026.jpg",
+      "use": "Current outfield screens and the adjoining stadium across Seaver Way."
+    }
+  ]
+}

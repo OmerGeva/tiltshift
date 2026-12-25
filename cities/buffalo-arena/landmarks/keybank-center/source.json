@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "buffalo-arena/keybank-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "KeyBank Center, an active NHL and NLL arena opened in 1996. Outline, axes, dome surface, roof levels, crow's nest and both roof antennas are measured from USGS lidar flown in 2019. Lidar points have limited wall coverage, so the lower edge of the navy band (26.8 m), base finish, storey heights, bay widths, window and door arrangement, louvre and lantern details, flags, the tip of the corner pole above 20.9 m (drawn to 32 m) and the depth of the entrance canopies are estimates judged by eye. The 2024 reroofing is shown as a white roof on the 2019 roof shape, with no newer survey to confirm its height. The state orthophoto was compared by eye and supplies no coordinates or dimensions; its service gives a year but no flight date, and no explicit reuse license was found. The seating bowl and ice are not modeled because the roof is opaque and permanent. Pedestrian links to the parking ramp and the hotel complex to the north are left out with those neighbors. Signs, sponsor marks, canopy sculpture and plaza sculpture are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYS ITS Geospatial Services natural color orthophoto, spring 2024 layer, viewed at the site. Oval roof with a perimeter service gutter and small units, pale blue lobby roof with roof lanterns, white west wing roof, two cooling tower blocks to the south, dock to the southeast, links to the ramp and to the north. The old blue-gray membrane was still in place."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:KeyBank_Center_side_view_from_Main_Street_at_Prime_Street,_Buffalo,_New_York_-_20210725.jpg",
+      "terms": "reference-only",
+      "use": "2021 view. Brick west wing with arched windows, upper glass strip and white fascia, navy flared band over tan wall, corner crow's nest, raised terrace, flags and lobby gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:KeyBank_Center_from_side.jpg",
+      "terms": "reference-only",
+      "use": "Crow's nest basket and collars, light blue parapet, louvres and fascia materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Buffalo_December_2024_22_(KeyBank_Center).jpg",
+      "terms": "reference-only",
+      "use": "December 2024 view from the east. White roof after replacement, two thin roof antennas, tan wall and louvres."
+    },
+    {
+      "kind": "reference",
+      "url": "https://buffaloah.com/a/seymour/front/index.html",
+      "terms": "reference-only",
+      "use": "2008 elevation photos. Lobby glass, round piers, beige and red brick base, canopy positions, crow's nest link and west arcade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/KeyBank_Center",
+      "terms": "reference-only",
+      "use": "Address, 1996 opening, continuing Sabres and Bandits use, 2016 canopy replacement and 2024 roof replacement."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "survey.npz cols 465-555, rows 460-565 (local east -94..86, north -104..106 m) and EPT returns for local east -150..60, north -100..115 m",
+      "use": "Placement: oval centroid at local (-44.6, -0.3), lobby axis -13 degrees. Oval about 155 by 119 m, parapet 32.0 m, roof gutter 30.9 m, dome foot 34.2 m, dome crown 45.9 m (fit RMS 0.13 m). Antenna tips 53.2 and 48.6 m. Lobby 102.3 by 28 m, eave 15 m, crest 19.7 m, lanterns 21.1 m. West wing 64 m long, roof 18.9 m, fascia 19.3 m. Upper block 22.0 m, parapet 22.4 m. Terrace 5.6 m. Crow's nest rim 15.4 m, shaft 20.9 m. Dock 5.6 m. Cooling towers 8.7 m. Heights above local ground at 177.0 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_3County_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

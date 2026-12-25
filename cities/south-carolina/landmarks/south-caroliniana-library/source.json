@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "south-carolina/south-caroliniana-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1840 library with its 1927 wings and 1972 rear stair bays, open again since the 2023 renovation. Position, the 19.75 degree orientation, plan outline, roof levels, parapets, portico depth and the three skylights are measured from USGS lidar. Edges are uncertain by about 0.3 m and roof levels by about 0.1 m. The survey dates from about 2019, before the renovation, so later roof equipment is not measured. Estimated by eye: column diameter and spacing, window and door sizes, belt course and entablature heights, colours, small roof vents, the lighting, and all side and rear openings, which no permitted photo showed. The entrance lettering is omitted. No generated building exists in this pack, so nothing is replaced. Nearby trees and paths are left to the map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "SC_SavannahPeeDee_5_2019 EPT, 41,538 returns in local x -240..-135, y 315..425 m, plus tiles/south-carolina/survey.npz",
+      "use": "Library centre at local x -181.07, y 373.98 m. Survey pixels over the building x -203..-161, y 363..389 m. Local ground 92.7 m elevation. Overall 42.3 m wide at the cornice, wings 19.2 m deep, rear wall of the central block 11.5 m behind the front wall, portico 15.8 m wide projecting 4.1 m, rear stair bow radius about 3.8 m. Heights above ground: wing roofs 12.85 m, stair bay roofs 12.2 and 12.4 m, parapets 13.5 m, central ridge 13.8 m with end walls to 14.2 m, strip beside the west stair bay 13.15 m, portico attic 13.95 m, skylights 15.2 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/SC_SavannahPeeDee_5_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo check. USGS and USDA NAIP orthoimagery, acquired 2023-04-12 (tiles m_3308108_ne_17_060_20230412 and m_3408164_se_17_060_20230412). Viewed longitude -81.0304 to -81.0296, latitude 33.9980 to 33.9987. Confirms white roofs, two wings reaching back, three round dark skylights in a line, small vents between them, the rounded rear stair bay, the south portico and a separate building across a narrow gap to the east. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/node/81032",
+      "terms": "reference-only",
+      "use": "Identity, 1840 completion, 1927 wings by J. Carroll Johnson, 1972 rear stairs, four Doric columns, seven bay front, brick walls and semicircular rear stair tower. The entry photo by Alfred Willis was used to check window types, white belt course and portico proportions by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.historiccolumbia.org/online-tours/university-hill/910-sumter-street",
+      "terms": "reference-only",
+      "use": "Address and position at the northwest corner of the Horseshoe. A 1905 view was used to check the stepped attic and portico."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sc.edu/uofsc/posts/2023/10/south-caroliniana-library-reopens.php",
+      "terms": "reference-only",
+      "use": "Current status. Reopened in 2023 with the exterior character, four white columns and three reading room skylights kept."
+    }
+  ]
+}

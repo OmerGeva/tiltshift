@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "washington-dc/farragut-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Farragut Building, 900 17th Street NW. Footprint record 24094 also covers the Barr Building at 910; only the southern 900 portion is modeled and cut, split at the outline's own steps near the shared wall. Plan edges are measured from that record. Its height statistics describe both buildings together, so the 32.8 m shoulder, 39.4 m main roof and plant rooms up to 43.8 m are estimates from the storey count, checked against those figures. The 14 by 12 window module was counted, then spaced evenly along the surveyed walls. Setbacks are estimated in whole or part modules. Penthouse, cooling enclosure, terrace, canopy, rear court windows, colors and lighting are approximate original design. District orthophotography of May 2023 was used to check the roof arrangement by eye. No signs, logos or street number are shown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 24094",
+      "use": "Street, court and west outline of the 900 17th Street portion, and the extent of the cut in generated building washington-dc/3/-2_2/7. The polygon also contains the Barr Building.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 24094",
+      "use": "Scale check for the joined record. Median 33.41 m, mean 34.90 m, maximum 47.03 m. Numeric attributes only.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer/exportImage?bbox=-77.0405763,38.9012328,-77.0391763,38.9022328&bboxSR=4326&imageSR=3857&size=1090,1000&format=png&f=image",
+      "use": "District of Columbia OCTO overhead orthophoto, captured May 6 and 10, 2023. Checked the L-shaped upper storeys, lower strips on the south, east and west, timber terrace on 17th Street, two stepped plant rooms, cooling units to their west, rear court and separate Barr Building roof. Viewed only, not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://catalog.data.gov/dataset/aerial-photography-orthophoto-2023",
+      "use": "Publisher, flight dates and CC BY 4.0 terms of the 2023 orthophoto.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0",
+      "use": "Active addresses. 900 and 906 17th Street NW are on lot 0126 0852, and 910 is on separate lot 0126 0830.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land_WebMercator/MapServer/23",
+      "use": "Commercial property record for lot 0126 0852. Built 1962, remodeled 1988, reinforced concrete.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.commercialsearch.com/commercial-property/us/dc/washington/farragut-building/",
+      "use": "Building name, 12 storeys, and street photographs viewed for bay and floor counts, pale grid, darker ninth row, two-storey setback, ground-floor piers and entrance canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/910%2017th%20Street%20NW%20-%20Barr%20Building_0.pdf",
+      "use": "Barr Building is a separate eleven-storey, 110-foot building abutting this 1960s office block.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Barr_Building_(2022).jpg",
+      "use": "Relative roof heights and materials where the two buildings meet.",
+      "terms": "reference-only"
+    }
+  ]
+}

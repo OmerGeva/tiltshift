@@ -306,6 +306,32 @@ function skipFaces(r:Reader,n:number) {
   }
 }
 
+type Layer=Mask['layers'][number];
+
+// A single coarse tile can have thousands of trees and hundreds of building
+// masks. Index the rings once and reserve the polygon test for nearby points.
+function pointFilter(masks:Mask[]) {
+  type Region={left:number;bottom:number;right:number;top:number;ring:Mask['ring']};
+  if(!masks.length)return ()=>false;
+  const groups:Partial<Record<Layer,Region[]>>=Object.create(null);
+  for(const {layers,ring} of masks){
+    let left=Infinity,bottom=Infinity,right=-Infinity,top=-Infinity;
+    for(const [x,y] of ring){
+      left=Math.min(left,x);right=Math.max(right,x);
+      bottom=Math.min(bottom,y);top=Math.max(top,y);
+    }
+    const region={left,bottom,right,top,ring};
+    for(const layer of layers)(groups[layer]??=[]).push(region);
+  }
+  return (x:number,y:number,layer:Layer)=>{
+    const group=groups[layer];
+    if(group)for(const r of group){
+      if(x>=r.left&&x<=r.right&&y>=r.bottom&&y<=r.top&&inside(x,y,r.ring))return true;
+    }
+    return false;
+  };
+}
+
 export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,replaced?:Set<number>): Geometry {
   buffer=unpackTile(buffer);
   const r=new Reader(buffer);
@@ -320,8 +346,7 @@ export function decodeTile(buffer:ArrayBuffer,masks:Mask[]=[],terrain?:Relief,re
   let street:number[]|undefined;
   const spans:number[]=[];
   if(!overlay)m.ground(ox-size/2,oy-size/2,size);
-  const hidden=(x:number,y:number,layer:Mask['layers'][number])=>
-    masks.some(mask=>mask.layers.includes(layer) && inside(x,y,mask.ring));
+  const hidden=pointFilter(masks);
   while (r.offset<buffer.byteLength) {
     const command=r.u8(), type=r.u8();
     switch (command) {

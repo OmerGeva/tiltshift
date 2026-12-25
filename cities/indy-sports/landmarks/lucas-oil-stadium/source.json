@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "indy-sports/lucas-oil-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Brick field house stadium with the movable roof closed, as it stands in both the 2016 lidar and the 2022 overhead photo. The survey fixes the site, rotation, roof planes, trusses, end walls, corner steps, side parapets, porches and masts. Three of the four roof masts have survey returns. The fourth (north-west) is visible in a photo and copies the measured height. The window opening uses the operator's published 88 by 244 feet. Window sill and arch heights, bay widths, arch sizes, pier depths, canopies, duct shapes, truss bracing, sign rack members and all colors are estimates judged by eye. Which rooms are lit is invented. The field, seating bowl, video boards and interior lights are not modeled because the closed roof and dark glass hide them. The sign racks are blank and the roof lettering, wall signs, banners and team marks are left out. Trees, plaza walls, flagpoles and parking are outside the model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IN_Central_MarionCo_2016_LAS_2018, tiles/indy-sports/survey.npz, local bounds x -570 to -260 m, y -375 to -55 m",
+      "use": "Fitted center at local x -411.0, y -214.7 m with the ridge 25.8 degrees clockwise from north. Along the building axes: movable roof 101 by 185 m, ridge 83.0 m and eaves 71.3 m. End roofs 78.5 m at the ridge. End walls 132 m wide, 262 m apart outside, 80.6 m peak and 69.4 m shoulders. Side roofs 57.5 falling to 46.7 m at 102.6 m from the ridge. Five truss lines per side at -87.6, -43.9, -0.3, 43.9 and 87.6 m, 6.7 m wide and about 9.3 m above the side roof. Corner steps 35 and 44 m. Street piers 35 to 39 m, stair towers 44 m east and 50 m west, porches 12.2 m. Roof masts 90.1 m. Heights are above 216.0 m ground elevation. Grid spacing is 2 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-86.16646881891694,39.758217240710955,-86.1615674065027,39.762&bboxSR=4326&imageSR=32616&size=1100,1100&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP served by USGS, image m_3908615_se_16_060_20220621, captured 2022-06-21, 0.6 m. Checked the closed two-leaf roof, lower end roofs, five open trusses on each long side, stepped corners each with four bent hoods, dark roof bands and the freestanding plaza setting. Nothing was traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lucasoilstadium.com/tours-stadium-info/background-history/",
+      "terms": "reference-only",
+      "use": "Operator facts. Two movable roof leaves, a six-panel operable north window 88 feet high by 244 feet wide, brick exterior, and a field 25 feet below street level."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Lucas_Oil_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address at 500 South Capitol Avenue, 2008 opening, current football tenant, gates on four sides and brick with Indiana limestone trim."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Indianapolis,_Indiana,_with_a_focus_on_Lucas_Oil_Stadium,_highsm.40934.jpg",
+      "terms": "reference-only",
+      "use": "September 2016 oblique view. Checked the south window, east piers with stone caps, two three-arch porches, stone-crowned towers, truss posts, pale wall below the roof and penthouse hoods."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucas_Oil_Stadium_-_June_2012_01.jpg",
+      "terms": "reference-only",
+      "use": "North end composition. Eight tall window bays over arches, arched glass frame around six sliding panels, stone bands and coping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lucas_Oil_Stadium_-_Indianapolis,_IN_01.jpg",
+      "terms": "reference-only",
+      "use": "2008 view of the north end and corner facade. Counted corner window bays and their floor bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2022-0110-CFPtitlegame_Lucas_Oil_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "January 2022 view of the north and west sides. Confirmed west towers, arches, trusses and the north-west roof mast."
+    }
+  ]
+}

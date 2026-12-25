@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/459-lexington-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the three-storey corner block. The clipped outline, bearing and 13.36 m parapet follow the city footprint. The 12.35 m roof deck and the heights of the larger roof equipment are rounded from USGS lidar. Pane counts come from photographs: nine on Lexington, three on the corner and seventeen on East 45th. Floor and spandrel heights, storefront divisions, fascia depths and colors, the bulkhead extent, antennas, small vents, railing and lit rooms are estimates. Shop signs and window graphics are omitted. A rooftop billboard shown in older photographs is omitted because no matching lidar returns or clear overhead evidence was found. Current storefront finishes could not be confirmed.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead orthophoto, 2024, exact day not stated. Checked the clipped corner, pale membrane, dividing line parallel to 45th Street, two bright cabinets at the north end of the Lexington parapet, equipment near the north wall and southeast corner, corner antennas and adjoining party walls. Much of the roof is in shadow."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2016/MapServer",
+      "terms": "reference-only",
+      "use": "NYS ITS overhead orthophoto, 2016. Sunlit check of the same roof arrangement, repeated against the 2018, 2020 and 2022 services."
+    },
+    {
+      "kind": "reference",
+      "url": "https://daytoninmanhattan.blogspot.com/2026/10/the-devastated-bickfords-building-459.html",
+      "terms": "reference-only",
+      "use": "Building identity, 1930 completion, clipped corner and 1992 replacement facade. Photograph used to count panes and judge facade proportions, colors and shop divisions by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://wikimapia.org/27017417/459-Lexington-Avenue",
+      "terms": "reference-only",
+      "use": "Three storeys, glass and metal cladding, dark spandrels and separate ground-floor shops."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "DOB NOW permits for BIN 1036189. Existing building in use, with third-floor work permitted on 2026-12-18 and a replacement wall sign in 2025."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filings for BIN 1036189. Three existing storeys and a nominal 40 ft height."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 284762, BIN 1036189",
+      "use": "Position, outline, bearing, parapet height 43.82 ft and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013000023",
+      "use": "Address, three floors, lot class and lot dimensions.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1036189, two outlines",
+      "use": "Position and approximate extent of the two air-conditioning units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT returns within 22 m of -73.97432, 40.75339, to the deepest available nodes",
+      "use": "Roof deck, parapet, cabinet, bulkhead and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

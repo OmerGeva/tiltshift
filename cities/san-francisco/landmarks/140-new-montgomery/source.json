@@ -3,14 +3,14 @@
   "id": "san-francisco/140-new-montgomery",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "140 New Montgomery. DataSF footprint and mask. Estimated height reference 133 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Original stylized reconstruction of the 1925 tower. MEASURED: DataSF footprint for site, orientation and outline. USGS laser returns, relative to a local ground of 7.83 m, for the tier edges, the 1.5 degree skew of the New Montgomery frontage, tier tops near 75, 94, 112 and 117 m, the 128 m central tower, 131 m roof drum, 147 m flagpole tip, sunken roof wells near 113 m and the 4 m storey interval. COUNTED from photos: nine paired-window bays on New Montgomery Street, seven above the shoulders, the arched and slot window rows near each setback, and eight eagles in pairs. ESTIMATED: pier and window widths, bay counts on the other sides, exact sills above 75 m, the entrance bay and arch size, finial and eagle shapes, roof equipment, colors, and occupied rooms at night. The published 132.7 m architectural height differs from the laser parapet by about 5 m; the survey was used. The company emblem over the entrance is a blank disc. The replacement mask covers the light courts on purpose, because the generated building's anchor lies in one. The low structure in the rear court (3 to 7 m in the laser survey, absent from the footprint) is omitted. OVERHEAD PHOTO: compared with a straight-down render at the same orientation.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 2169 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/78",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, outline and identification of the replaced survey building.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1409.10, 1179.39 m, radius 73 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, local centre 1409.10, 1179.39 m, radius 55 m, classes 1 to 6",
+      "use": "Tier outlines and elevations, storey interval, roof wells, central tower, drum and flagpole.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
-      "use": "Skyline identification and height comparison for 140 New Montgomery."
+      "use": "Skyline identification and published height comparison."
     },
     {
       "kind": "data",
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP via USGS The National Map, public domain, captured 2022-05-18, 0.6 m, raster m_3712213_se_10_060_20220518. Observed the L-shaped stepped roof with chamfered corners, a pale perimeter walk, long sunken equipment well in the northwest wing, second well at the southeast end, square central tower with a round drum, and the separate low roof terrace behind. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/ca3887/",
+      "use": "HABS CA-2870 photographs 1 to 4. Checked setbacks, paired windows between broad piers, spandrels, arched portal with grille and round emblem, tall ground windows, belt course, flared finials, eagles on the central tower and pale speckled cladding."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:140_New_Montgomery_from_Salesforce_Park.jpg",
+      "use": "Northeast front. Counted bays and upper window rows and checked the pale grey color and flagpole. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/140_New_Montgomery",
+      "use": "26 floors, 1925 completion, L-shaped plan, terra cotta, eight 13 ft eagles and lighting of the facade."
     }
   ]
 }

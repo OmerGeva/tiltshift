@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "denver-sports/empower-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Built from the USGS 3DEP CO_DRCOG_2_2020 pack. Measured: site centre, pitch-to-rim ring outlines, tier heights, the undulating deck rim, lighting-truss crest, outer wall with four club lobes, lobe roofs and the lower detached south stand. Rings are averaged across the north-south axis, which smooths local differences of 1 to 2 m. The south video board is newer than the survey. Its 225 x 72 ft picture is a published fact; its housing, 43 m top above the pitch and the flagpoles are estimates. Also estimated: suite-glass positions under the overhangs, wall lean, promenade and gate glazing, truss section, strut spacing, aisles, portals, colours and night lighting. A thin inclined return south of the board (local x -17..1, y -173..-131, to 51 m above grade) is absent from later photos and was treated as a temporary crane. Lettering, logos, banner artwork and the horse sculptures are omitted; sign panels are blank. Overhead photos: a USGS orthophoto and a public-domain 2004 USGS aerial were opened and compared. The pitch is drawn 1.95 m and the front row 3.05 m above the surveyed pitch datum, because the pack's 32 m terrain grid rises up to 1.8 m under the bowl; the tiers above follow the survey. The full mesh is about 39 KB, above the 17 KB guide, because the curved tiers, stairs, portals, gridded lobes and lighting truss wrap a 243 by 266 m venue without repeated straight bays.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CO_DRCOG_2_2020, tiles/denver-sports/survey.npz, local x -156..138 m, y -150..138 m",
+      "use": "Centre at local (-9,-8) m and north-south axis. Pitch datum 1583.3 m; outside grade +5 to +8 m east, north and south and +13 m west. Above the pitch: lower bowl 1.6-9.4 m, club tier 17-20 m, upper deck front 30 m, rim 53 m at the sides, 45 m at the corners and 51 m north, light crest 62.1 m at the sides falling to 53-55 m. Outer radius 115 m at the sides, 143 m at the lobes and 135 m north; outer wall 31 m, lobe roofs 34 m. South stand to 25 m; passages and promenade 13 m; former board 33.6-36.6 m. 2 m grid, so edges are good to about 1-2 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_2_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS The National Map, provider's current mosaic, capture date not stated. Checked horseshoe open to the south, four pale lobe roofs, detached south stand, natural grass, dark blue-grey seats with radial aisles, plaza ring and no attached neighbours. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Invesco_Field_at_Mile_High_satellite_2004.jpg",
+      "terms": "reference-only",
+      "use": "Overhead aerial, public domain, April 2004. Checked continuous wavy outer wall, light truss inside the rim, aisle and portal rhythm, and the promenade behind the south stand. Lobe roof lettering is omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Empower_Field_at_Mile_High_20241001.jpg",
+      "terms": "reference-only",
+      "use": "South elevation after the 2023 board: flat-topped board on four pylon groups, gridded glass lobes, raking deck ends, low curved canopy and glass lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Empower_Field_at_Mile_High,_2025.jpg",
+      "terms": "reference-only",
+      "use": "Silver metal cladding, brown masonry base, dark roof screens and lattice pylons."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:EmpowerFieldAtMileHigh_2026_SEA@DEN.jpg",
+      "terms": "reference-only",
+      "use": "Interior tiers, ribbon boards, grass field with orange end zones, board facing the pitch and lamps on the leaning truss."
+    },
+    {
+      "kind": "reference",
+      "url": "https://walterpmoore.com/projects/empower-field-mile-high",
+      "terms": "reference-only",
+      "use": "Identity, horseshoe bowl, two suite levels, club level, upper bowl and silver aluminium skin."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Empower_Field_at_Mile_High",
+      "terms": "reference-only",
+      "use": "Address 1701 Mile High Stadium Circle, 2001 opening, current use, grass surface and 2023 board picture of 225 x 72 ft."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.denverbroncos.com/news/whats-new-in-2026-at-broncos-games",
+      "terms": "reference-only",
+      "use": "Stadium in use in the 2026 season; no exterior changes listed."
+    }
+  ]
+}

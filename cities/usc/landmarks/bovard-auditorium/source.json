@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "usc/bovard-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Bovard Auditorium (George Finley Bovard Administration Building). MEASURED from the supplied USGS 3DEP lidar grid by fitting simple hipped-roof volumes with the same 2 m highest-point sampling: centre local x 40.5, y 219.45 m, axis -26.81 degrees, roof extent about 49 by 78 m, long-wing eaves 14.5 m, west pavilion ridges about 18.7 m, front-range eaves 12.5 m, auditorium roof about 18 m, roof room about 21.6 m, tower eaves 31.2 m and tower peak 34.7 m (highest return 34.9 m). Uncertainty is about 1 m in plan and 0.5 m in roof height; surrounding trees hide parts of the lower walls and are not modelled. ESTIMATED: wall inset under the eaves, floor levels, bay counts and spacing, openings, steps, colours, rooftop units and the rear service elevation, for which no clear photograph was found. A straight-down preview was compared by eye with the overhead photograph and agrees in roof layout. The Census centreline north of the hall runs under part of the north wing in this pack; it was left unchanged. The eight tower figures (Casper Gruenfeld, 1921) are generic draped forms without likenesses. The university seals, inscription and all lettering are left out. The auditorium interior is not visible and is not modelled. The free-standing flagpole and fountain are outside this object.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/usc/survey.npz height rows 580-649, cols 495-559 (local x -34..96, y 136..276 m)",
+      "use": "Position, outline, orientation, eave, ridge and rooftop heights. Measurement area in the building frame: 49 m deep by 78 m long about local (40.5, 219.45); tower returns above 28 m cover 50 cells",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USGS The National Map / USDA NAIP Plus, exported 2026-12-24 for lon -118.28654 to -118.28438, lat 34.0200 to 34.0222; capture date not stated by the export. Observed: tiled ring of wings with four hipped corner pavilions, square pyramidal tower on the front range, pale flat auditorium roof with a raised room, and equipment in the south roof well. Used for visual comparison only, no pixel measurement"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:USC_Bovard_Auditorium.jpg",
+      "terms": "reference-only",
+      "use": "Red brick, ground arcade, paired middle windows, upper arcade, pale corbel band, tower openings and tile roofs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:052607-016-BovardHall-USC.jpg",
+      "terms": "reference-only",
+      "use": "Front of the tower in 2007: portal, blank-panel position, paired windows, tall arch, five belfry openings and figures"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:USC_Bovard_Auditorium_at_sunset.jpg",
+      "terms": "reference-only",
+      "use": "Side wing in 2021: continuous upper arches, square-headed windows below, pavilion arches and low tile roofs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Usc_bovard_tower_sculptures_1.jpg",
+      "terms": "reference-only",
+      "use": "Two figures on each visible tower face, engaged brick piers and arcaded cornice"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:USC-Bovard-1921.jpg",
+      "terms": "reference-only",
+      "use": "Overall composition of tower, arcades and three-bay end pavilions"
+    },
+    {
+      "kind": "reference",
+      "url": "https://today.usc.edu/bovard-administration-building-a-usc-campus-cornerstone/",
+      "terms": "reference-only",
+      "use": "Identity, June 1921 dedication, architect, Casper Gruenfeld's eight figures and continuing use"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/6662",
+      "terms": "reference-only",
+      "use": "Building identity, architects Parkinson and Parkinson, 1920 to 1921 construction"
+    }
+  ]
+}

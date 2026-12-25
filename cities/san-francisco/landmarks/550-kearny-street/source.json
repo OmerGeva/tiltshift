@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "san-francisco/550-kearny-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "550 Kearny Street, a 10-storey office building of 1957 altered in 1983, at Kearny and Sacramento streets. Measured from DataSF and USGS records: outline, orientation, main roof 41.2 m, parapet 42.3 m, penthouse 47.8 m, highest return about 52 m above the map terrain at the centre, window sill heights and 3.86 m floor pitch, canopy height and extent, and the position of the penthouse, plant well, lift overrun, stair head, air handler and flue. Rooftop positions were moved 0.4 m north to agree with the city footprint. Estimated by eye from public photos: glass height, pane counts, granite base, bay widths, east window groups, garage entrance, colours, louvres and cooling tower fans. The highest rooftop returns could not be identified and are drawn as a slim aerial. The south wall is largely hidden and drawn plain. Night occupancy is illustrative. No signs or lettering. Overhead check: the USGS NAIP image service gave a usable overhead photo (capture date not returned by the service). Requests to the San Mateo County 2018 and Sonoma County 2011 orthophoto services returned blank images for this site.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001540, area_id 1540, mblr SF0240016. Filtered row 1539. Pack san-francisco/3/2_3/133",
+      "use": "Outline, orientation, position and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 9, returns within 45 m of -122.4042242, 37.7933633",
+      "use": "Heights of roofs, parapets, plant, canopy and window sills. Plan positions of rooftop structures.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, compiled terrain at the block and its corners",
+      "use": "Local ground datum and street slope.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40486,37.79286,-122.40359,37.79386&bboxSR=4326&imageSR=7131&size=1200,1200&format=png&f=image",
+      "use": "USGS/USDA NAIP overhead photo, public domain, capture date not returned. Observed a pale flat roof with a raised rim, a beige penthouse offset to the east, a darker overrun box, two fans in a well at its south-east corner, a small block on the east edge and the narrow gap to 580 California. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/550-kearny-street/",
+      "use": "Address, 10 floors, white marble and bronze solar glass, dates and garage. Street photos viewed for the eight window bands, bays, canopy, base, east windows and colours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/office/ca/san-francisco/550-kearny-street/s234243-248867-l",
+      "use": "Current office leasing, 1957 and 1983 dates, facade materials and parking garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0240016",
+      "use": "Active parcel 0240016 confirms the address range 530 to 550 Kearny Street."
+    }
+  ]
+}

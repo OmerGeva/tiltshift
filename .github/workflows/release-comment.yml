@@ -1,0 +1,41 @@
+name: Release checkbox
+# Puts a release checkbox on pull requests that hold models only. Ticking it
+# starts the Release workflow. Only scripts from main run here, and nothing
+# from the pull request is checked out.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+  issue_comment:
+    types: [edited]
+  # Adds the checkbox to every open pull request that lacks it.
+  workflow_dispatch:
+permissions: {}
+jobs:
+  offer:
+    if: github.event_name != 'issue_comment' && github.repository == 'tiltshift-maps/tiltshift'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {contents: read, pull-requests: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
+      - run: node scripts/release-comment.mjs offer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number || 'all' }}
+  # Editing this comment takes write access, and the script checks it again.
+  start:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      github.event.comment.user.login == 'github-actions[bot]' && github.event.sender.type == 'User' &&
+      startsWith(github.event.comment.body, '<!-- tiltshift release ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {contents: read, pull-requests: write, actions: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main, persist-credentials: false, sparse-checkout: scripts}
+      - run: node scripts/release-comment.mjs start
+        env:
+          GH_TOKEN: ${{ github.token }}

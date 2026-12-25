@@ -3,8 +3,8 @@
   "id": "san-francisco/three-embarcadero-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Three Embarcadero Center. DataSF footprint and mask. Estimated height reference 126 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Three Embarcadero Center. Outline, placement and mask from DataSF. Slab outlines, roof levels, cooling well, podium terrace, pavilions, raised disc, court and footbridge decks measured from USGS lidar in local metres above a 3.75 m ground elevation, then moved 0.9 m north to agree with the DataSF footprint. Measured levels: outer slabs 113.4 m with parapet 114.6 m, middle slab 125.1 m with parapet 126.2 m, cooling well rim 127.7 m, terrace 7.3 m, pavilion roofs 11.2 m, disc 13.4 m, bridge to Four 5.3 m, bridges toward Two 7.3 m. Estimated: storey height 3.7 m, bay width 1.45 m, window size, rib depth, crown and base proportions, slab-end groove, shopfronts, canopy, ivy, deck thickness, rounded tree positions and heights, colors and night occupancy. Photos checked facts only and were neither traced nor measured. Lettering and artwork are omitted. Seasonal outline lights are omitted.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1650.89, 2102.75 m, radius 160 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centre -122.39726091, 37.79494503, local window 160 by 120 m",
+      "use": "Slab edges, roof and parapet levels, rooftop equipment, podium levels, footbridges and canopy heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map, USDA NAIP image m_3712213_se_10_060_20220518, captured 2022-05-18. Checked three parallel roofs with a taller middle slab, five round fans in one well, two square pavilions with slatted edges, the pale disc on the eastern pavilion, open court, glass canopy, terrace trees, stepped east ends and windowed west ends."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Embarcadero_Center_03.jpg",
+      "use": "Checked the stepped east end, window groups, ribbed blank crown and base, and the open planted bridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Embarcadero_Center_02.jpg",
+      "use": "Checked the concrete pergola roof edge, ivy, planter walls and street-level shopfronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Embarcadero_Center_01.jpg",
+      "use": "Checked the long south facade, continuous pale ribs, dark windows and two bridge levels on the west side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Embarcadero_Center_front.jpg",
+      "use": "Checked the north facade, taller blank middle crown and northern podium corners."
     }
   ]
 }

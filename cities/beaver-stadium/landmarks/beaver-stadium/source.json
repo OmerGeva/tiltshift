@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "beaver-stadium/beaver-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Beaver Stadium in its surveyed 28 March 2019 form. The west press box measured here was demolished in January 2025 and a new west tower and upper deck are under construction, with completion reported for August 2027. No permitted survey of the new west side was found, so its shape is not guessed. The survey fixes field axis, tier rakes, decks, suite block, press box, boards, masts and roof heights. The playing surface is raised about 0.3 m to clear the terrain grid, and the lower bowl averages small differences between its two sides. Compared on a 1 m grid, 83 percent of modeled cells lie within 1 m of the highest return and 92 percent within 2 m. Frame spacing, undersides, ramp levels, glazing, gates, aisles, colors, lit rooms and flags are visual estimates. The field, boards and walls carry no lettering, logos or artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_Northcentral_B4_2019 EPT, 28 March 2019 returns, 41 nodes; tiles/beaver-stadium/survey.npz. Frame-local bounds east -165 to 165 m, north -150 to 185 m around -77.856, 40.812",
+      "use": "Field centre east -10.57, north 23.21 m and axis 44.81 degrees. Relative to the 354.1 m field: main concourse 13.7, west deck rim 25.3, press box 34.9, its light racks 47, suite roof 44, stair towers 47.7 to 48.9, north rim 35 to 37, north board 50.8, south rim 45, south board 59.2 with rods to 61.9, corner masts 33.1 and 38.5 m. Plan about 240 by 278 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_Northcentral_B4_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PEMAImagery2018_2020/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Pennsylvania Emergency Management Agency via PASDA, 2018 to 2020 cycle, exact flight date not established. Viewed for four separate stands, navy south deck, pale bench decks, dark suite roof with two groups of three pale units, west light racks and the south-west ramp block. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead orthophoto, USDA NAIP via USGS, capture date not reported by the service. Checked the press box, roof units, north board, open corners and adjoining roads and lots."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beaver_Stadium_Penn_State_PA1.jpg",
+      "terms": "reference-only",
+      "use": "2014 street view. Checked pale stair towers, blue corner glazing, open steel frame, tan ramp parapets and stone base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beaver_Stadium_Press_Box.jpg",
+      "terms": "reference-only",
+      "use": "2023 view. Checked press box floors, wider glazed wings and two lattice light towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beaver_Stadium_Whiteout_2018_Pregame.jpg",
+      "terms": "reference-only",
+      "use": "2018 interior view. Checked boards, corner masts and lights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Beaver_Stadium_-_Penn_State_football.jpg",
+      "terms": "reference-only",
+      "use": "July 2026 oblique aerial. Confirmed the retained north, east and south stands and the rebuilt west side that this model does not show."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, natural grass, expansion dates and January 2025 press box demolition."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "alabama",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_AL_3County_2015_LAS_2017",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_AL_3County_2015_LAS_2017/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "975deda15a5ec8b9ea37f94cca35b35cdb6a307de8335a3d1709a77ed463b443",
+    "survey.npz": "ab4061c84aceb29edb2e8b1413223d5965ea996ceb56867de1035c4d82956efe"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 01125",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_01125_roads.zip": "4050ddc19bf79aab45a3a82acab837f7dfc2c74c56eaff5314d741622038e966"
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "columbus-arena/nationwide-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the arena complex: vault, brick drum, street wings, entrance atrium, corner tower, attached practice rink and round corner pavilion. Measured from the 2 m lidar grid (height plus nearest 8 m ground cell, elevations above 220 m): vault plan is a 152 by 129 m ellipse with 2.1 exponent, clipped near y -26 to -29 and y 88 to 90; vault crest 42.6, straight eaves about 35, fitted by least squares to 2,959 returns at 0.10 m RMS; western roof about 3.7 m lower; corner roofs 32.2; street wings 25.2; atrium roof 23.4; tower deck 48.2 and ring 50.0 (about 45 m above its street); rink roof 13.5; pavilion eave 16.2 and parapet 18.8. The rendered map ground at the origin is 225.18 m. Estimated: walls set back under eaves, vault fascia and soffit depth, clerestory position, floor levels, window sizes, bay counts, tower stages, entrance piers and canopies, plant sizes, and all west, north and pavilion elevations, for which no clear permitted ground photo was found. The roof is closed, so the rink and seating bowl are not visible and are not modeled. Signs are omitted and the roof sign frame is blank. The separate north garage is left out. Rebuilding plans announced in 2026 were still in planning and are not shown. The survey project is labelled B21, and its exact flight date was not checked; the overhead photo service gives a 2017 to 2024 range with no date for this frame.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OH_StatewideP3_5_B21, survey.npz, local bounds x 208..460 m, y -60..96 m",
+      "use": "Placement, extents, roof and grade heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_StatewideP3_5_B21/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Ohio Statewide Imagery Program (OGRIP), collected 2017 to 2024, exact date not reported. Checked the clipped oval roof, lower west roof, frame ends at both straight eaves, southern glazed strip, plant well, cooling towers, tower ring and round pavilion. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Nationwide_Arena_exterior.jpg",
+      "terms": "reference-only",
+      "use": "Southeast view. Brick drum, clerestory, grey fascia, tower stages, wing bays and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:NationwideArenaExterior.jpg",
+      "terms": "reference-only",
+      "use": "Southeast view. Wing eaves, atrium glazing and blank sign frame position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_District_31.jpg",
+      "terms": "reference-only",
+      "use": "Plaza entrance. Stone ticket piers, canopies, doors and atrium bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Dispatch_Ice_Haus.jpg",
+      "terms": "reference-only",
+      "use": "West brick wall of the practice rink below the arena roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Nationwide_Arena",
+      "terms": "reference-only",
+      "use": "Identity, address, opening in 2000, attached practice rink and planning status of the renovation."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.columbussports.org/arenafuture/",
+      "terms": "reference-only",
+      "use": "Renovation described as proposed. No exterior change adopted in the model."
+    }
+  ]
+}

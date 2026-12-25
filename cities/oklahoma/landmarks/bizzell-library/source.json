@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "oklahoma/bizzell-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the three connected phases of the library, measured from 2018 USGS lidar. Site-local east/north metres and heights above 356.8 m: 1928 block x -91.9..-34.1, y 190.5..215.2, parapet 14.9, roof rim 16.6, central deck 15.1; entry pavilion centred x -63.15, roof 19.25, battlement 21.3, turret crowns 23.3, finials 21.9; 1958 stacks x -98.5..-26.0, y 215.0..248.5, eave 14.8, roof 16.6, raised centre parapets 17.0, penthouse x -78.0..-48.2, y 215.0..242.2 at 19.4, equipment to 22.2; 1982 Neustadt Wing x -138.0..-98.6, y 200.2..264.0, roofs 15.3 / 19.5 / 24.8, fin tops 16.6 / 20.65 / 26.1. Surrounding ground ranges from about -0.9 at the south entry to +0.5 on the west plaza and -4 in the sunken court south of the wing. Plan edges are good to roughly 0.5 m and roof levels to 0.2 m. Estimated by eye from photographs, with no pixel measurement: facade floor levels, window sizes, band heights, tracery, portal profile, turret radii below the roofline, ground-floor recess depth, night occupancy and colours. Bay counts follow photographs where visible: six upper windows each side of the entry, although the 1998 nomination describes the front as 13 bays. The 1958 north and east window layout is an estimate because permitted photographs show it mostly behind ivy and trees. The wing's north and south ends repeat the photographed west and northwest rhythm. Niche figures, shields, the portal relief, carved emblem and all lettering are omitted or left blank. The freestanding clock tower to the west and Evans Hall to the north are separate structures and are not modelled. The pack contains no generated buildings, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OK_Panhandle_B1B_2018 · supplied tiles/oklahoma/survey.npz plus 83,385 EPT points from the same source to octree depth 9 · site-local bounds x -145..-15, y 183..275 m from -97.445, 35.206 · vertical datum 356.8 m",
+      "use": "Position, footprints, setbacks, roof decks, parapets, turret tops, mansard slopes, penthouse, large roof equipment and ground levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OK_Panhandle_B1B_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph. USDA NAIP tile m_3509753_nw_14_060_20210529, captured 2021-05-29, 0.6 m, served by USGS The National Map. Checked the three connected roofs, green tile margins, pale penthouse with paired units, notch over the west entry, dark membrane on the south end of the wing, four entry turrets and the gap to Evans Hall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/01000071_text",
+      "terms": "reference-only",
+      "use": "Identity, 1928 completion, 1958 rear addition, 1982 west wing, Collegiate Gothic brick and stone, tiled mansard, gabled side bays with three regular bays behind, turrets and blank niches."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Bizzell_Memorial_Library",
+      "terms": "reference-only",
+      "use": "Address, architects, dates of the three phases and present use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://libraries.ou.edu/visit-study/locations/bizzell-memorial-library",
+      "terms": "reference-only",
+      "use": "University location page. Active circulation desk at the west entrance, clock tower directly to the west, no closure notice when read on 2026-12-24."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bizzell_Memorial_Library_original_building_at_OU.jpg",
+      "terms": "reference-only",
+      "use": "South front bay count, arched windows, string courses, battlement and green tile."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bizzell_Memorial_Library_original_building_entrance_at_OU.jpg",
+      "terms": "reference-only",
+      "use": "Turret quoins, hanging stone gallery, recess, stepped portal and finials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bizzell_Memorial_Library_addition_at_OU.jpg",
+      "terms": "reference-only",
+      "use": "Wing entry side: three slots per bay, brick fins, tapered concrete bands and stepped heights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Oklahoma_July_2019_82_(Bizzell_Memorial_Library_Neustadt_Wing).jpg",
+      "terms": "reference-only",
+      "use": "Wing skyline in 2019 and separation of the clock tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:OU-Union-Evans-Bizzell.JPG",
+      "terms": "reference-only",
+      "use": "Oblique view from the north: roof hierarchy, ivy on the 1958 walls, tile margins and the plain upper block with a dark louvre."
+    }
+  ]
+}

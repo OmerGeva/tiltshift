@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "austin/central-presbyterian",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original geometry. Measured: the 2023 footprint outline, and from 2017 laser returns the roof planes, ridges, eaves, cross gable, northwest aisle roof, chapel roof, four vents, two chimneys, spire position with its highest return, terrace levels and court tree crowns. The laser roofs sit about 2.2 m south of the municipal outline, so they were shifted north to agree with the footprint used by neighboring buildings. The two education ridges differ by about 0.7 m in the survey and are drawn at one mean height. Estimated: window sizes, sills and spacing, the sanctuary's east windows, the aisle, alley and court elevations, spire lattice pattern and member sizes, cross size, retaining wall copings, rails and stairs, tree species and night lighting. Stained glass is reduced to dark panels, the porch screen to plain bars, and the gable medallion to a blank disc. All lettering, plaques and banners are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 612995 (3/0_0/25)",
+      "use": "Site, outline, axes and comparison with the recorded maximum height of 57.65 ft.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 305418 · 200 E 8TH ST",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7403227, 30.2697744",
+      "use": "Roof planes and ridges about 14.5 to 15.1 m above the local origin, spire return at 23.8 m, chimneys, terrace levels and tree crowns.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "TIGERweb roads OID 110485713583 and 110485841320",
+      "use": "Identify the Eighth Street and Brazos Street frontages.",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098, as compiled in the city terrain",
+      "use": "Local vertical origin near 159.98 m and the slope below the terraces.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph, Texas Geographic Information Office, flown by Surdex in January 2021. The TNRIS catalog lists this collection as CC0 1.0. Checked by eye: cross gable meeting the sanctuary ridge, lower northwest roof, L-shaped education roof with a hipped northeast corner, four vents and two chimneys on the alley side, low chapel roof with the spire, planted court, alley to the north and parking structure to the east. The south half is in shadow."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections/?search=stratmap%202021",
+      "terms": "reference-only",
+      "use": "Catalog date and CC0 1.0 terms of the 2021 orthoimagery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/central-presbyterian-church/",
+      "terms": "reference-only",
+      "use": "Address, Fehr & Granger, 1957. Photos show rubble limestone, three tall slots in each street gable, four slots by the cross gable, stone verges, open metal spire, retaining walls and stair, porch screen, and the education gable with multi-pane sashes, medallion and arched door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cpcaustin.org/history/",
+      "terms": "reference-only",
+      "use": "Current congregation and address, 1957 cornerstone, limestone masonry, stained glass, and the older education building to the east."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Central_Presbyterian_Church_(Austin,_Texas)",
+      "terms": "reference-only",
+      "use": "Northeast corner of Brazos and Eighth, sanctuary of 1957, and a 2024 photograph confirming the standing building."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-sports/lumen-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Lumen Field, Seattle, in its December 2026 NFL layout. Measured from USGS 3DEP lidar (WA_KingCo_1_2021), local bounds x -169..81 m, y 111..363 m in the seattle-sports frame: axis x -46.8, centre y 239, no rotation. Heights above 5.2 m NAVD88 grade: arch crowns 80.2 m, arch planes 58.8 m either side of the axis, roof edge 62.2 m at the field and 53.1 m at the outer rim, roof half-width 114.4 m, hanger spacing 13.1 m, north tower 64 m (75.7 m with mast), bleacher wedge 10.4 to 31.2 m, terraces 23 to 26 m, south deck 32.2 m, lower tier back 12 to 13 m. Estimates: the high tier, club fronts and soffit hidden beneath the two roofs, arch and truss member sizes, wall openings, colours, lights and field markings. The field is raised about 0.4 m to clear the 8 m ground grid. The playing surface is shown as the usual synthetic gridiron; post-World Cup reinstatement is inferred from the 2026 NFL home schedule, not directly confirmed. The four painted discs on the north tower are public art and are left out, as are all names, logos, banners and roof graphics. The attached event center to the south is a separate building and is not modeled. Overhead comparison used USGS/USDA orthoimagery from 15 August 2017, before the 2021 roof overlay, so the present roof colour is approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, depths 0-10, local bounds x -169..81, y 111..363 m; survey.npz rows 567-693, columns 427-552",
+      "use": "Axis, plan outline, arch profile and hanger spacing, roof surface, bowl tiers, bleacher wedge, tower, terraces and south deck elevations",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3350,47.5920,-122.3275,47.5985&bboxSR=4326&imageSR=26910&size=1200,1540&format=png&f=image",
+      "use": "Overhead photograph, USGS NAIP Plus / USDA, record m_4712230_nw_10_1_20170815, captured 2017-08-15. Checked two lens roofs with pale arch lines, open north end with triangular bleacher, south scoreboard block between two wedges, north-south field, and the attached event center to the south. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lumen_Field_north_side_at_dusk.jpg",
+      "use": "North tower between two gatehouses, red pylons under pointed arch toes, amber concourse lighting. June 2022.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lumen_Field_@_Seattle_(6258750489).jpg",
+      "use": "Brick piers with dark slots, raking frame and dark band below the roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CenturyLink_Field_seen_from_Rizal_Park,_Seattle_WA.jpg",
+      "use": "East side glass club levels, paired hangers and raking supports.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CenturyLink_Field_panorama_from_Section_324_(21182723826).jpg",
+      "use": "Bowl tiers, roof-edge truss, light banks and south face of the tower.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Port_of_Seattle_2_Stadiums.jpg",
+      "use": "West piers and blue-grey roof after the renaming. May 2022.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Covered_signage_at_Lumen_Field_for_the_2026_FIFA_World_Cup.jpg",
+      "use": "Brick, slots and terrace in July 2026.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lumenfield.com/venue-info/stadium-history-facts",
+      "use": "Identity, name history, public ownership, field size and 2026 World Cup use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mka.com/projects/lumen-field/",
+      "use": "Dual steel tied arches spanning 720 ft.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.seahawks.com/news/seattle-seahawks-2026-schedule-release-features-six-primetime-games-including-christmas-at-lumen-field",
+      "use": "Current use: NFL home games scheduled at the venue in December 2026.",
+      "terms": "reference-only"
+    }
+  ]
+}

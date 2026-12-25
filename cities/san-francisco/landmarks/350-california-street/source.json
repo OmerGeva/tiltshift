@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/350-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "350 California Street, the 1977 former California First Bank and Union Bank tower. Bearing, position, 99.6 m parapet, 98.4 m roof, 103 m plant room, 4.18 m storeys, spandrel depth, column lines and the low roof cone are measured from USGS laser returns above local ground. The DataSF outline supplies the replacement mask and a second check on the east core. Extents differ from that outline by up to about 1 m because the laser survey was preferred. Estimated by eye: pane divisions, colours, lobby glazing depth, base relief, louvres, drain notches, joints and night rooms. The corner stud panels are a simplified coarse relief. The salvaged 1908 walrus heads, signs, street furniture and small roof fittings are omitted. The 2022 USGS overhead photo was used to check the roof. The sharper 2025 NOAA mosaic has a seam and tower lean over this roof, so it only confirms the standing building and facade.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001717, mblr SF0238008. Pack san-francisco/3/2_3/47 (filtered row 1716)",
+      "use": "Building selection, core outline, wall extents and the exact replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 55 m half-width window centred at -122.400813, 37.7933867",
+      "use": "Placement, bearing, roof levels, column lines, floor spacing, spandrel depth, roof cone and plant room dimensions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 11545000 (Sansome Street)",
+      "use": "Confirm the street on the west frontage.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map with USDA NAIP, item m_3712213_se_10_060_20220518, captured 2022-05-18. Shows a square pale roof, a centred round cone on a wider tan disc, an off-centre plant room joined to the east core, and open gaps north and south of that core beside the lower neighbour. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "NOAA NGS overhead mosaic, captured 2025-02-05 to 2025-02-08. Tower standing, with four column lines and continuous spandrels. A mosaic seam hides the roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Active parcel 0238008 is addressed 350 to 370 California Street. Identity check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/12700",
+      "terms": "reference-only",
+      "use": "California First Bank Building, 350 California Street, by Skidmore, Owings and Merrill. Identity and date."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:350_California_Street.jpg",
+      "terms": "reference-only",
+      "use": "Street view from the corner. Round columns, a six-pane centre bay between two-pane corner bays, studded corner panels, tall lobby glass and pale stone colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Roof_of_350_California_Street_(7156577812).jpg",
+      "terms": "reference-only",
+      "use": "Shallow metal cone, tan disc, blank parapet with half-round notches, louvre strip and white plant room."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:350_Cal_From_Higher_Up_(7163017238).jpg",
+      "terms": "reference-only",
+      "use": "Whole tower from the west and its relation to neighbouring buildings."
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 // The host's declarations use the GeoJSON namespace even when an app
 // opts out of automatic ambient types. The standalone scene stays separate.
 import {Map as HostMap,LngLat as Position,type GeoJSONSource,type Map as LibreMap,type MapOptions} from 'maplibre-gl';
+import {bindTerrain} from './world-terrain';
+import {plots} from './plots';
 import {TiltshiftLayer,type LayerOptions} from './layer';
 import {compactView} from './quality';
 import {coverRoot,coverCredit,dataCredit} from './cover';
@@ -14,6 +16,7 @@ import {orbitLayer} from './gl/orbit';
 import {patient,wantsGPU,type Backend} from './backend';
 import {bindWorld,OPENFREEMAP,worldStyle,type WorldSource} from './world';
 
+export {lotRegion,type Lot} from './lot';
 export {TiltshiftLayer,type LayerOptions,worldStyle,OPENFREEMAP,loadCatalog};
 export type {PositionBinding,MarkerOptions as PositionMarkerOptions} from './layer';
 export type {NavigationModel,NavigationPart,NavigationOBJ} from './gl/pointer/vehicle';
@@ -35,6 +38,8 @@ export interface Options extends MapOptions, LayerOptions {
   /** A TileJSON URL or OpenMapTiles-compatible vector source. Supply style
    * instead for a different schema, a raster basemap or an existing product. */
   world?:WorldSource;
+  /** Elevation tiles for US views on the default style. Selects WebGL 2. */
+  worldTerrain?:'us';
   /** Optional ID of the first host layer above the city. */
   beforeId?:string;
   /** 'auto' uses WebGPU on desktops and WebGL 2 on phones and tablets, with a
@@ -86,7 +91,7 @@ export async function createMap(options:Options):Promise<Map>;
 export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T;quiet():Promise<void>}):Promise<Map>;
 export async function createMap(options:Options,preview?:Handover&{around<T>(make:()=>T):T;quiet():Promise<void>}):Promise<Map>{
   const {tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme='day',catalog,id,onError,
-    world=OPENFREEMAP,landCover,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
+    world=OPENFREEMAP,worldTerrain,landCover,city,place,beforeId,style,renderer,adaptivePitch=true,...host}=options;
   const directory=await (catalog??loadCatalog(tiles));
   const el=typeof options.container==='string'?document.getElementById(options.container):options.container;
   if(!el)throw Error('Map container not found');
@@ -106,6 +111,8 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??stock
   };
+  const apart=style?undefined:plots(()=>directory.cities,host.transformRequest);
+  if(apart)settings.transformRequest=apart.route;
   const earth=stock&&!settings.bounds&&!settings.hash&&(settings.zoom??0)>12?laterEarth(stock):undefined;
   const cover=coverRoot(landCover);
   if(settings.attributionControl!==false){
@@ -114,7 +121,8 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
       customAttribution:[...(typeof custom==='string'?[custom]:custom),dataCredit,...(cover?[coverCredit(cover)]:[])]};
   }
   const plain=!style&&!host.canvasContextAttributes;
-  const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
+  const relief=worldTerrain==='us'&&!style&&world!==false;
+  const device=!relief&&wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
   settings.webgpuDevice=device;
   // Somebody may have started to drag while the GPU answered.
   if(device!==undefined)await preview?.quiet();
@@ -124,6 +132,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
   catch(error){device?.destroy();throw error;}
   // The map draws with this device but does not own it.
   if(device)map.once('remove',()=>device.destroy());
+  if(apart)map.once('remove',apart.remove);
   const layer=new TiltshiftLayer({tiles,workerURL,quality,detailFade,sun,terrain,streetDetail,labels,labelOptions,theme,
     id,catalog:directory,onError,landCover:cover});
   layer.preview=preview;
@@ -155,6 +164,7 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     map.on('error',error);map.on('style.load',loaded);
   });
   install();
+  if(relief)bindTerrain(map,directory.cities);
   bindRotation(map,host);
   if(adaptivePitch&&!host.transformCameraUpdate)bindCamera(map,layer,host);
   // Restoration starts an asynchronous style rebuild. The native route

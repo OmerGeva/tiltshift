@@ -1,6 +1,6 @@
 import {Camera,clamp,mix} from './camera';
 import type {Batch} from './gl/scene';
-import type {Landmark,Point} from './types';
+import type {Landmark,Point,Vec3} from './types';
 import {groundAt} from './terrain';
 import {covered,hit} from './visibility';
 import {shownModels} from './tiles/spatial';
@@ -23,16 +23,18 @@ const labelLimit=(c:Camera)=>{
 };
 
 const maxPerspective=1.6;
-const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':'-.12px';
+const spacing=(role:number)=>role===2?'2.5px':role===0?'.13px':role===3?'-.15px':'-.12px';
 // A key always refers to one world anchor. Snapping to a coarse grid can
 // move the ink of a fully opaque label when two tiles trade places.
-const keyFor=(a:Caption)=>a.id?(a.facade?a.id+'@face':a.id):a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
+const keyFor=(a:Caption)=>a.id?a.id:a.role+' '+a.text+' '+a.x+' '+a.y+' '+(a.side??0);
 // Follow the actual heading while fading, even beyond the upright range.
 const aligned=(angle:number,last:number)=>Math.cos(angle-last)<0?angle+(angle<0?Math.PI:-Math.PI):angle;
 // Role 3 covers landmarks and stops, which differ in color.
 const inkKey=(a:Caption)=>a.stop?'s':a.role;
 /** Distance between the dots of a stop with several lines. */
 const dotStep=8.4;
+// Center the collision box between the text and the rooftop ring.
+const orbitLift=31,orbitCenter=12;
 const conflicts=(p:Placement,q:Placement)=>overlaps(p,q)||
   p.text===q.text&&Math.hypot(p.x-q.x,p.y-q.y)<Math.max(p.repeat,q.repeat);
 
@@ -47,11 +49,63 @@ function blocked(c:Camera,batches:Batch[],a:Caption,x=a.x,y=a.y) {
 }
 
 function caption(c:Camera,m:Landmark,batches:Batch[]):Caption {
-  const [x,y,z]=m.anchor??[m.position[0],m.position[1],m.height];
+  const [x,y,anchorZ]=m.anchor??[m.position[0],m.position[1],m.height];
+  // A building's roof is relative to the model origin, even on a slope.
+  const [ox,oy,base]=m.position;
+  const roof=!m.motion&&(m.group==='tower'||m.group==='building');
+  const z=roof?Math.max(anchorZ,base+m.height+groundAt(c.city.relief,ox,oy)-groundAt(c.city.relief,x,y)):anchorZ;
   const p=m.motion?batches.find(b=>b.landmark===m.id)?.offset:undefined;
   const alt=p?z+p[2]+groundAt(c.city.relief,x,y)-groundAt(c.city.relief,x+p[0],y+p[1]):z;
-  return {id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
-    text:m.name,group:m.group,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
+  const a:Caption={id:m.id,x:x+(p?.[0]??0),y:y+(p?.[1]??0),z:alt,angle:0,role:3,rank:0,
+    text:m.name,group:m.group,buildingHeight:roof?m.height:undefined,moving:m.motion?m:undefined,featured:(m.order??Infinity)<=9||m.group==='monument'};
+  if(!roof||m.height<45)return a;
+  const field=batches.find(b=>b.landmark===m.id)?.field;
+  if(!field?.tip)return a;
+  a.roofModel=m;
+  const set=([u,v,h]:Vec3)=>{
+    a.x=u;a.y=v;a.z=h-groundAt(c.city.relief,u,v);
+    return c.project(u,v,a.z);
+  };
+  const [tx,ty]=set(field.tip);
+  if(tx>=0&&tx<=c.width&&ty>=48&&ty<c.height-6&&
+     (c.eye[2]>=field.top||hit(field,c.eye,field.tip,1)>=.9999)&&!blocked(c,batches,a))return a;
+  // Only use exposed horizontal roof patches. Include the tower itself in
+  // the ray test so a rear setback cannot show through its own facade.
+  const obstruction={index:-1};
+  for(const shelf of field.shelves??[]){
+    if(shelf[0][2]<field.top-m.height*.47)break;
+    const rim:Vec3[]=[];
+    for(const points of [shelf,rim])for(const point of points){
+      const [sx,sy]=set(point);
+      if(!(sx>10&&sx<c.width-10&&sy>=50&&sy<c.height-6))continue;
+      if(hit(field,c.eye,point,.6,undefined,obstruction)<.99999){
+        // A recessed deck can be hidden by its glass crown. Only accept
+        // the actual lip bordering that deck, never a random wall height.
+        if(points===shelf){
+          const {index:i}=obstruction,{width:w,step,values}=field;
+          const h=values[i]/10;
+          if(h>point[2]+2&&h<point[2]+50&&h<field.top-5){
+            const u=i%w,v=Math.floor(i/w);
+            const r=Math.ceil(2.5/step);
+            let deck=false,outside=false;
+            for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+              if(u+dx<0||u+dx>=w||v+dy<0||v+dy>=field.height)continue;
+              const z=values[i+dx+dy*w]/10;
+              if(Math.abs(z-point[2])<1)deck=true;
+              if(z<point[2]-4)outside=true;
+            }
+            if(deck&&outside)rim.push([field.x+(u+.5)*step,field.y+(v+.5)*step,h]);
+          }
+        }
+        continue;
+      }
+      if(blocked(c,batches,a))continue;
+      a.leader=(sx<c.width*.25?1:sx>c.width*.75?-1:sx<tx?-1:1)*29;
+      return a;
+    }
+  }
+  a.z=NaN;
+  return a;
 }
 
 export class Labels {
@@ -107,7 +161,7 @@ export class Labels {
   clear(){
     this.halt();this.forget();
     if(this.active.size)this.erase();
-    this.active.clear();
+    this.active.clear();this.metrics.clear();
     this.atlas.clear();
   }
   private measure(a:Caption) {
@@ -156,7 +210,8 @@ export class Labels {
   }
   private candidate(c:Camera,a:Caption,list:Placement[],alternate=false) {
     const road=a.role===0,park=a.role===1,district=a.role===2;
-    const [x,screenY]=c.project(a.x,a.y,a.z??.24);
+    const [pinX,screenY]=c.project(a.x,a.y,a.z??.24);
+    let x=pinX+(a.leader??0);
     if(!Number.isFinite(x)||x<0||screenY<0||x>c.width||screenY>c.height+25)return;
     if(a.guide){
       const {text,width,inkWidth}=this.measure(a),key=keyFor(a);
@@ -180,7 +235,7 @@ export class Labels {
     const pinned=destination||a.id!==undefined&&this.preferred.has(a.id);
     if(!destination&&weight<=0)return;
     const dot=a.id||a.destination||a.stop;
-    const y=screenY-(dot?24:0);
+    const y=screenY-(dot?orbitLift:0);
     const depth=c.depth(a.x,a.y,groundAt(c.city.relief,a.x,a.y)+(a.z??.24));
     if(!pinned&&depth>labelDepthLimit*c.distance)return;
     const zoom=c.view.zoom+Math.log2(clamp(c.distance/Math.max(c.near,depth),.28,maxPerspective));
@@ -206,7 +261,11 @@ export class Labels {
       size=mix(12,16.2,ramp(12,19.5,zoom))*(a.stop?.92:1);
       // Several stations on one avenue can share a name.
       if(a.stop)repeat=150;
-      const start=modelStart(a,kind);
+      // A tower can occupy a large part of a tilted view even at city zoom.
+      // Use its apparent vertical extent without extending the far cutoff.
+      const height=a.buildingHeight??0;
+      const projected=height*c.focal/Math.max(c.near,depth)*Math.abs(c.up[2]);
+      const start=modelStart(a,kind)-1.6*ramp(60,170,projected);
       // A stop starts late. Let it claim its place from a street name at once.
       strength=pinned?1:ramp(start,start+(a.stop?.4:1.2),zoom)*(1-ramp(1.2,2.34,depth/c.distance));
     }
@@ -218,17 +277,26 @@ export class Labels {
     const w=(Number.isFinite(inkWidth)?inkWidth:width)*size/32,h=size*.57;
     const sin=Math.sin(angle),cos=Math.cos(angle);
     const padX=Math.abs(w*cos)+Math.abs(h*sin),padY=Math.abs(w*sin)+Math.abs(h*cos);
-    const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?20:padY));
+    // Keep the dot on its roof while shifting the text clear of a side edge.
+    if(a.buildingHeight&&pinX>=6&&pinX<=c.width-6&&2*(padX+18)<c.width){
+      const shifted=clamp(x,padX+18,c.width-padX-18);
+      if(shifted!==x&&Math.abs(shifted-pinX)<=55){
+        x=shifted;
+        a={...a,leader:x-pinX};
+      }
+    }
+    const edge=Math.min(x-padX,c.width-x-padX,y-padY,c.height-y-(dot?36:padY));
     const opacity=ramp(2,22,edge);
     if(opacity<.006)return;
-    const p:Placement={text,inkWidth,key,anchor:a,x,y,w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5),h:dot?21:h+(road?11:8),
+    const p:Placement={text,inkWidth,key,anchor:a,x,y:y+(dot?orbitCenter:0),
+      w:Math.max(w+(road?13:9),dotStep*(a.colors?.length??0)/2+5,Math.abs(a.leader??0)+6),h:dot?25:h+(road?11:8),
       c:cos,s:sin,size,opacity,angle,repeat,alpha:last?.alpha??0,
       tier:destination?2:pinned?1:0,score:0,limited:kind==='landmark'&&!pinned};
     p.opacity*=this.room(p);
     if(p.opacity<.006)return;
     const distance=Math.hypot((x/c.width-.5),y/c.height-.5);
     const base=pinned?0:priority(a,kind,zoom)*clamp(weight,0,2);
-    p.score=base-distance*56+p.opacity*strength*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0)-(a.facade?35:0);
+    p.score=base-distance*56+p.opacity*strength*40+(this.incumbents.has(key)?36*ramp(0,.6,p.opacity):0)-(alternate?12:0);
     list.push(p);
   }
   private *plan(c:Camera,batches:Batch[]):Generator<void,Placement[]>{
@@ -240,14 +308,11 @@ export class Labels {
       this.candidate(c,a,candidates);
     }
     for(const m of shownModels(c)){
+      if(!(++n&15)&&performance.now()>this.slice)yield;
       if(this.route&&!this.preferred.has(m.id)&&m.id!==this.options.destination)continue;
       if(m.group==='detail'&&m.id!==this.options.destination&&!this.preferred.has(m.id))continue;
       const a=caption(c,m,batches);
       this.candidate(c,a,candidates);
-      // Close up, a tower's roof can leave the screen well before its
-      // facade does. Keep the same horizontal anchor for both choices.
-      if(c.view.zoom>16&&!m.motion&&a.z&&a.z>65&&(m.group==='tower'||m.group==='building'))
-        this.candidate(c,{...a,z:a.z*.48,facade:true},candidates);
     }
     // Even the closest point on the ground has a limited zoom boost.
     // Reject whole classes of minor roads before sampling the terrain.
@@ -288,7 +353,9 @@ export class Labels {
       if(overviewRoad&&!roomForRoad(this.city,roads,p,roadCap))continue;
       // A stop belongs on the street, so not even an overhead view may
       // draw it on a roof.
-      const hidden=!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
+      // Spire and setback candidates already passed the same sight-line
+      // test in caption(), including when reprojected during a gesture.
+      const hidden=!a.roofModel&&!a.guide&&a.role!==2&&(a.stop||c.view.pitch>7)&&blocked(c,batches,a);
       if(hidden&&!(overviewRoad&&c.view.pitch>18))continue;
       if(a.role===0&&!a.guide&&c.view.pitch>18) {
         // Sample along the baseline, so a caption can settle on a clear
@@ -336,7 +403,8 @@ export class Labels {
       // There are only a few stops. A tower can cross one between searches.
       if(anchor.stop&&blocked(c,batches,anchor))continue;
       const i=used.length;
-      this.candidate(c,anchor.moving?caption(c,anchor.moving,batches):anchor,used);
+      const model=anchor.moving??anchor.roofModel;
+      this.candidate(c,model?caption(c,model,batches):anchor,used);
       // The search can be several frames old. Test the actual screen boxes
       // again, in priority order, rather than painting an old arrangement.
       if(used.length>i)for(let j=0;j<i;j++){
@@ -394,9 +462,10 @@ export class Labels {
     for(const [key,p] of this.active){
       if(next.has(key)||p.alpha<=step)continue;
       const a=p.anchor;
+      if(a.roofModel)continue;
       const [x,y]=c.project(a.x,a.y,a.z??.24);
       if(!Number.isFinite(x)||x<0||x>c.width||y<0||y>c.height)continue;
-      p.x=x;p.y=y-(a.id||a.destination||a.stop?24:0);
+      p.x=x+(a.leader??0);p.y=y-(a.id||a.destination||a.stop?orbitLift-orbitCenter:0);
       if(a.guide){
         [p.x,p.y]=offset(c,a,p.w,p.h,this.route?.radius??9);
         if(!Number.isFinite(p.x))continue;
@@ -474,16 +543,18 @@ export class Labels {
       ctx.restore();return;
     }
     if(p.anchor.id||p.anchor.destination||p.anchor.stop) {
-      ctx.fillStyle=p.anchor.stop?(dark?'#5aa9f2':'#1f6fc4'):dark?'#ffd488':'#394762';
-      ctx.strokeStyle=dark?'#192741':'#fff';
-      ctx.lineWidth=1.8;
-      const lines=p.anchor.colors?.length?p.anchor.colors:[ctx.fillStyle];
-      // Line colors can be as dark as the city at night.
-      if(p.anchor.colors?.length)ctx.strokeStyle='#fff';
-      lines.forEach((color,i)=>{
-        ctx.fillStyle=color;
-        ctx.beginPath();ctx.arc((i-(lines.length-1)/2)*dotStep,15,3.35,0,Math.PI*2);ctx.fill();ctx.stroke();
-      });
+      const ink=dark?'#effaff':'#112737',halo=dark?'#101e37':'#fff',blue=dark?'#6eeaff':'#0064c9';
+      const dx=p.anchor.leader??0;
+      ctx.translate(0,-orbitCenter);
+      ctx.save();ctx.translate(-dx,orbitLift);ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(dx,-19);ctx.lineTo(0,0);
+      ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.stroke();
+      ctx.strokeStyle=ink;ctx.lineWidth=1.25;ctx.stroke();
+      ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);
+      ctx.fillStyle=halo;ctx.fill();ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.stroke();
+      ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.stroke();
+      ctx.fillStyle=blue;ctx.beginPath();ctx.arc(0,0,1.8,0,Math.PI*2);ctx.fill();
+      ctx.restore();
     }
     ctx.scale(p.size/16,p.size/16);
     // Only the ink is reused. Position, perspective, opacity, collision
@@ -498,6 +569,7 @@ export class Labels {
     ctx.strokeStyle=(road?labelInk.roadHalo:labelInk.halo)[+dark];
     ctx.lineWidth=road?2.4:3.4;
     ctx.fillStyle=(road?labelInk.road:park?labelInk.park:role===2?labelInk.district:p.anchor.stop?labelInk.transit:labelInk.landmark)[+dark];
+    if(role===3){ctx.lineWidth=3;ctx.strokeStyle=dark?"#101e37":"#fff";ctx.fillStyle=dark?"#effaff":"#112737"}
     ctx.strokeText(p.text,0,0);
     ctx.fillText(p.text,0,0);
   }

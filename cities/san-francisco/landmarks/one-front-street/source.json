@@ -3,14 +3,14 @@
   "id": "san-francisco/one-front-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "One Front Street. DataSF footprint and mask. Estimated height reference 164 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "One Front Street, formerly Shaklee Terraces. Original stylized reconstruction from public survey data. Measured from USGS laser returns in a local frame: the chamfered main block, four bay edges and their south faces, terrace decks at about 138.9, 143.1, 147.4 and 151.6 m, main roof 164.3 m, parapet 165.3 m, screen tops about 2.9 m above each deck, sunken plant wells, rooftop overrun, the 10 to 13.6 m plaza wing and the 6.6 m entrance canopy. Storey spacing of 4.25 m is fitted to banded wall returns. Returns on the north wall are even at every height, so it is modelled as a solid party wall. The full round plaza disc in the returns is read as a half-round canopy plus its reflection in the facade, which agrees with the footprint. Estimated: spandrel height, corner radius, mullion spacing, colors, planting, fans, small roof boxes, party wall joints, plaza wing glazing, canopy posts, shopfronts and occupied rooms. No signs or lettering. The distant version uses closer band and glass tones and dimmer rooms to avoid sparkle. The overhead image leans strongly, so it was used only to confirm the roof layout, four planted terraces, plant wells and neighbors. Its service returned no capture date or image record for this site.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 1081 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_3/23",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, plaza wing outline, canopy side and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1504.08, 1750.20 m, radius 84 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, local centre longitude -122.39892739, latitude 37.79176862, radius 68 m",
+      "use": "Bay edges, chamfer, terrace and roof elevations, plant wells, storey spacing, solid north wall, plaza wing and canopy heights.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo check. USGS The National Map, NAIP Plus orthoimagery, capture date not returned. Observed the chamfered pale roof, four planted terraces to the east, two plant wells, a roof box at the north end, the round-looking entrance canopy and the lower building touching the north wall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Front_Street",
+      "use": "Facts: 38 floors, 164 m roof, completed 1979, formerly Shaklee Terraces."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Front_Street.jpg",
+      "use": "Rounded bays, continuous pale metal bands, dark glass, glass terrace screens, tall blank crown and the solid strip at the north end of the east face."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Shaklee_Terraces.jpg",
+      "use": "Count of five stepped bays and band-to-glass proportion by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/07/number-25-one-front-street-financial-district-san-francisco.html",
+      "use": "Chamfered Market Street face, stepped terrace profile, glazed ground floor and thin mullions."
     }
   ]
 }

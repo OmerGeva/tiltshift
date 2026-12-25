@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/11-north-moore",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the condominium also addressed 24 Varick Street. Footprint, angle, overall height and cooling tower position come from city data. Job filings give a 119 ft roof, used for the main parapet. The remaining 13 ft are taken as the stair bulkhead. Bay and floor counts on Varick and North Moore streets come from photographs. Setback depths, floor heights, the courtyard, bulkheads, pools and equipment are estimates by eye, mostly rounded to the 2.2 m bay. The setback and courtyard estimates were sanity-checked against the approximate scale of the 2024 overhead photo, not traced from it, and need reviewer attention. The Ericsson Place front, rear walls, party walls and room lighting are inferred. The 2014 city 3-D model and lidar predate the building, and the 2017 lidar index has no sheet here, so upper roof levels are unmeasured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1002169, DOITT 1268696",
+      "use": "Site, outline, angle and 132 ft overall height, used here for the top of the stair bulkhead.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001907509",
+      "use": "Address, nine-floor count, 2013 lot year and floor area check.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1002169, one 2120 polygon",
+      "use": "Cooling tower position and size on the roof.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2024 (exact day not stated). Shows a narrow north roof bar with a pool, a wider south roof with cooling tower, skylight and condensers, an equipment roof on the northeast wing, a deep courtyard against 10 Beach Street, and terraces on the west, south and north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI overhead photo, 2022. Confirms the same roof layout in different light."
+    },
+    {
+      "kind": "reference",
+      "url": "https://ma.com/11-north-moore.html",
+      "terms": "reference-only",
+      "use": "Architect's page. Limestone and black granite, blackened steel two-floor base, rooftop pools, bay counts, setbacks and the grey central volume."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/tribeca/11-north-moore-street/review/54733",
+      "terms": "reference-only",
+      "use": "Windows recessed 18 inches, dark grey frames, courtyard garden."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filing M00981381-I1 for BIN 1002169. Nine storeys and 119 ft existing height, current address 11 North Moore Street."
+    }
+  ]
+}

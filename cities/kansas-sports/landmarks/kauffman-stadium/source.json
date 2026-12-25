@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "kansas-sports/kauffman-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Horseshoe ballpark modeled from the 2020 USGS lidar survey. Elevations in metres: concourse 270.5, playing field 260.5, lower seats 261.9 to 271, upper deck front 279.2 and back about 294.5, canopy 303.2 to 306.0, canopy light bar 309.7, outfield light banks 316.1 (45.6 above the concourse, the maximum), crown tips 313.7, board body top about 304.7 with its base estimated from the published 105 ft screen height, southwest pavilion roof 291.9, flank roofs 285.0, spiral ramps 284.5 and 283.2, outfield ring canopy 276.0. Home plate, foul poles, infield skin, warning track and bullpens come from lidar heights and intensity. The survey tile interpolates across the sunken bowl, so a ground cut opens it and the field sits at its surveyed depth. The survey predates the 2026 fence change. The two gaps are moved in by about 2.5 m and the fence is 2.6 m high from published figures. Its exact new curve is an estimate. Also estimated: seating rows and aisles, loge glazing, undersides, column positions, ramp turns, facade bays, doorways, fountain jets, roof thickness, flagpoles, plaza edge, colors and night lighting. Screens and facades are blank. The Census road centerline runs along the pavilion wall, closer than in the overhead photo, and is left unchanged. The neighboring youth field and service buildings are left out. The overhead photograph is a USDA NAIP frame of 29 June 2022, served by USGS. No dimensions were taken from it. The detailed file is about 25 KB, over the 17 KB guide, because it carries curved seating rows on two decks, two helical ramps, the sunken field and three light banks.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "Local pack bounds x -30..280 m, y 112..425 m from origin -94.482, 39.049, in survey.npz (height columns 497-651, rows 568-724) and EPT nodes of MO_FEMANRCS_1_2020 covering x -40..300, y 130..440 (358,739 returns, classes 1 and 2 used)",
+      "use": "Plan, roof outlines, seating rake, field level, light bank and video board heights, and field markings from return intensity.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MO_FEMANRCS_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-94.4825,39.0500,-94.4784,39.0532&bboxSR=4326&imageSR=26915&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead photo. USDA NAIP via USGS, frame m_3909461_sw_15_060_20220629, captured 29 June 2022. Checked the white canopy over the middle of the upper deck with open rafters at both ends, two round ramps, southwest pavilion and terrace, entry canopies, pools either side of the board, bullpens and outfield ring canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kauffman_Stadium_08-31-2013.jpg",
+      "use": "Oblique view. Checked canopy, concrete back band, ribbed pavilion, ramps, light banks, crown-topped board and materials.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kauffman2017.jpg",
+      "use": "View from the upper deck. Checked four crown points, three posts per light bank, green batter’s eye, waterfalls, dugouts and navy seats.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kauffman_Stadium",
+      "use": "Identity, two main decks and loge, dark blue seats, 330 ft foul lines, 410 ft center field and the board size of 85 by 105 ft, read as the screen without its crown. That reading is a judgment from the proportions visible in the 2017 photo; the crown heights are surveyed.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.kctv5.com/2026/01/13/royals-move-outfield-wall-kauffman-stadium-ahead-2026-season/",
+      "use": "Current use in 2026, gaps shortened from 387 to 379 ft, fence lowered to 8.5 ft and seats added behind it.",
+      "terms": "reference-only"
+    }
+  ]
+}

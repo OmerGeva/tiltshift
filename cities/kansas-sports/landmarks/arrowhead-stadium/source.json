@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "kansas-sports/arrowhead-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the open, two-tier football stadium built from the 2020 USGS lidar survey. Measured: field axis (133 degrees counterclockwise from east), sunken pitch about 13.4 m below the plaza, front rail and rear rim of the upper deck, seating slopes, ramp towers, end and north-east club buildings, press box roof, screens, light racks and gate roofs. Estimated: undersides, wall depths, columns, glazing, room lighting, screen bottoms, aisle count and portal positions, since airborne returns do not show them. Colours follow reference photos. Seat rows are grouped. Screens and the pitch carry no names, logos or artwork. The regulation football markings are standard dimensions. The plaza outline is an illustrative extent joining the surveyed gates and ramps. Against a 24,000-point lidar sample the median height difference is 0.1 m on both seating tiers and near zero on the pitch and press box roof. About 33 KB compressed covers the individual seat rows of a two-tier bowl with four ramp towers, two boards and light racks. A few street-level rooms are lit at night in the same bays at both scales.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MO_FEMANRCS_1_2020 · local pack survey.npz height rows 427-583, columns 347-502 (x -330..-20, y -170..142 m) and the 'ground' grid · EPT nodes to depth 12 over x -335..-15, y -175..155 m (348,484 points) · centre -94.48399037, 39.04893154",
+      "use": "Pitch at 256.6 m against a 270.0 m plaza. Upper deck front rail 91 m from centre on the long axis and 68 m on the short axis at +6.8 m, fitted by even harmonics with 0.31 m RMS. Rear rim 103.6 m and 101.4 m out, at +15.4 m on the ends, +29.1 m on the sides and about +30.7 m at the corners. Press box roof +41.5 m, light truss +43.2 m. Four ramp towers of 16.5 m radius at (+-85.3, +-103.1) with roofs at +9.4 m. End buildings +12.2 m, north-east pavilions +15.5 m and +11.6 m. North-west oval board top +27.1 m, south-east screen +30.8 m and its square panel +39.9 m. Light racks to +41.3 m. Gate roofs +4.2 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MO_FEMANRCS_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP orthoimage m_3909461_sw_15_060_20220629 from the USGS National Map, captured 29 June 2022. Shows an open bowl with no roof, red seats, a pale loge ring, the long press box roof on the south-west, two light racks on the north-east deck, four round ramp towers with open centres, boards at both ends, curved low buildings and white gate roofs. The pitch was covered for an event. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_(Kansas_City).jpg",
+      "terms": "reference-only",
+      "use": "Recent dusk aerial, listed with a December 2026 date. Checked red seating with a gold loge ring, white aisles, floodlight racks and struts, oval board on raking supports, press box glazing and the grass field."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Arrowhead_Stadium_08-31-2013.jpg",
+      "terms": "reference-only",
+      "use": "Oblique aerial of 31 August 2013. Checked the raised press box on columns, stacked ramp tower bands, terraces, rear parapet and end boards."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nfl.com/news/chiefs-announce-they-will-leave-arrowhead-relocate-across-kansas-missouri-border",
+      "terms": "reference-only",
+      "use": "Current status. The team announced a move to a new Kansas stadium for 2031 and remains at Arrowhead through the 2030 season."
+    }
+  ]
+}

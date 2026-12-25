@@ -3,14 +3,14 @@
   "id": "san-francisco/four-seasons-hotel-san-francisco",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Four Seasons Hotel San Francisco. DataSF footprint and mask. Estimated height reference 121 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Four Seasons Hotel San Francisco, 757 Market Street. Original stylized reconstruction. Measured from USGS laser returns: tower wall lines, L plan and tapered blade, lower roofs at 122.5 m and crown at about 127.4 m above the Market Street sidewalk, mechanical blocks at 127.5-129 m, podium roofs at 8.8, 17.9, 22.7, 23.8, 25.1, 27 and 28.6 m, the shallow vaulted roof, the projecting glass box and the entrance canopy. The published 121 m height is close to the lower roofs. The DataSF footprint gives the site and mask. The mask spans the footprint notch, which laser returns show is roofed, because the survey block's centre lies there. Estimated: 30 equal storeys of 3.28 m above the podium (counted by eye), bay widths, fin and spandrel sizes, shopfront layout, lane and rear openings, small rooftop units, rooflights, planters, colors and occupied rooms. No sign lettering. Overhead views from 2022 and 2025 were compared by eye for roof layout only.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 320 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/101",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, podium outline and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1032.93, 1136.72 m, radius 111 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, 139 intersecting nodes at all depths, within 70 m of -122.40427536, 37.78624142",
+      "use": "Wall lines, setbacks, roof and podium heights, crown, mechanical blocks and canopy, relative to the Market Street sidewalk at 13.25 m.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_San_Francisco",
-      "use": "Skyline identification and height comparison for Four Seasons Hotel San Francisco."
+      "use": "Published height comparison, 121 m."
     },
     {
       "kind": "data",
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 0.25 m, captured 5-8 February 2025, CC0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked by eye: hollow tapered crown, two-fan cooling tower, separate lower roofs, brim along Market Street, vaulted podium roof and planted rear terrace. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo m_3712213_se_10_060_20220518. USDA NAIP through USGS, 0.6 m, captured 18 May 2022. Checked by eye: roof layout, podium roof levels and adjoining buildings. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://handelarchitects.com/project/four-seasons-hotel-residences",
+      "use": "Architect's page and photos. L plan, clear and blue-tinted glass, silver aluminum, horizontal mullions with deep vertical fins, columned top gallery under a brim, stone Market Street wing with a glass box, dark portal and canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Four_Seasons_San_Francisco.jpg",
+      "use": "Photo from the southeast. Storey count, framed end bay, finned return, crown slot and podium terrace."
     }
   ]
 }

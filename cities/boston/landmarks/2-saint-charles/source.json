@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/2-saint-charles",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "2 Saint Charles Street, parcel 0501030000, an 1890 single-family brick house at the south end of its row. Position, the 11.65 m main depth, 3.2 m bow and 13.2 m main roof come from Bos3D. The survey polygon laps about 0.6 m onto the row to the north, so that sliver is left out. USGS returns set the shallow roof pitch, four chimney stacks, roof deck, rails, stair hatch and rear deck. The 13.2 m roof is measured from the catalog ground value, near the back yard. Laser returns put the same roof 11.0 to 11.2 m above the Saint Charles Street sidewalk. The map uses one ground plane, so the 13.2 m roof is kept level with the surveyed row and storey heights are stretched by about 1.2. Estimated: storey lines, window sizes, bow curvature, dormer, cornice, rear and side window positions, chimney caps, furniture, colors and lit rooms. Bos3D draws neighboring 65R Chandler as a tall block, while the laser returns and photographs show a low structure. That neighbor is unchanged and hides part of the south wall. The straight-down view was compared with the 2025 and 2023 MassGIS orthophotos. No image was traced, measured or used as a texture.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured March 18 to April 23, 2025. Checked the roof deck, long white-framed stair hatch, chimneys, gray roof, bow roof, rear decks and the low planted neighbor to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Second check of the deck, hatch and chimney arrangement and continuous roof of the row."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Address, parcel, 1890 construction, three floors, row-end type, mansard and slate roof, brick finish."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Current address record 120987 for 2 Saint Charles St."
+    },
+    {
+      "kind": "reference",
+      "url": "https://compass.com/listing/2-st-charles-street-boston-ma-02116/24847704471445569",
+      "terms": "reference-only",
+      "use": "Exterior photographs. Rounded brick bow, red double door with transom, bracketed hood, stone steps and cheeks, black sashes and flower boxes, rear deck, side window. Description mentions the roof deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/file/2022/06/11%20Saint%20Charles%20Street%20presentation.pdf",
+      "terms": "reference-only",
+      "use": "Public landmark district filing for a different house across the street. Checked the typical storey arrangement and bow dormer in a mansard. No drawing geometry reused."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-2PFY7-0CWX5-M22CB",
+      "use": "Position, outline, bow, main roof height of 13.2 m and replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-GF3VZ-SZHRQ-I6P3F and BOS-4WCRO-3946Q-M01OD",
+      "use": "Adjoining wall lines and roof heights, used to avoid overlap.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 30 m of the site",
+      "use": "Roof pitch, chimneys, roof deck, hatch, rails, rear deck and street-to-roof height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

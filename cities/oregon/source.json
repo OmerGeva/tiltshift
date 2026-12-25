@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "city": "oregon",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR OR_WILLAMETTE_VALLEY_OLC_2008",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002088.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002088.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002089.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002093.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002094.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002098.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002099.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002110.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002115.laz",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/OR_WILLAMETTE_VALLEY_OLC_2008/LAZ/USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002120.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Classified ground.",
+   "sha256": {
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002088.laz": "144ad960f79c658cd4ea0d6c8d77554cbe9c5aabbbef3123731f722486fcd425",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002089.laz": "fab1e138ec6e26f7811f639574d29e3b82967ceee004661d8186f27d9341dc77",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002093.laz": "0d8b6a6fcda24e47763258ebbdc7f29855c5cd31e23a2aba4d10e25087d65874",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002094.laz": "d57cb6bea6cf8e0ab5aaab8435b9a6ac8b239d0e50acb2f614a6edfe21d80a9b",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002098.laz": "b8d92c056f9f92cc597954a9a7d39e6d1851b74548a44170cdd4c3d2614aa750",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002099.laz": "ea68cb39382286976af224bc8040450304cb2d2d391be1d1c4669e8a9eeb1a94",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002110.laz": "b9c04d5da3adbaad63f57d6f4b323338030a603b32af19f01547ee6d022654a3",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002115.laz": "b7b303c1a143929a5813f9e335a79ae931ea344dbd8c6a0f4eca04a03cc7f17d",
+    "USGS_LPC_OR_WILLAMETTE_VALLEY_OLC_2008_002120.laz": "3372ff2ab86fbba97a5e64f3b6261b69b21c29476f58bd152f97ddbaea653750",
+    "survey.npz": "cd56ad95e93139ff178d1e66ea1e591da3e28d2b35a0cbd5cdcf608295cd075b"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 41039",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_41039_roads.zip": "9ff7743ebd87d5fe3bed57f4555784e747aab25c96e72f2aac382da5d11bda2b"
+   }
+  }
+ }
+}

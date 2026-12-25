@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "arizona/arizona-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Arizona Stadium, officially Casino Del Sol Stadium since November 2025, in current use. Plan, sections and tops are measured from the supplied 2 m survey and 1.3 million raw returns of the same USGS project. The recipe is original geometry. Heights are above the playing surface at 741.4 m. Measured: goalposts 109.6 m apart centred at pack (110.0, -351.1); west stand 1.3 to 25.7 m; curved east deck 20.8 to 41.1 m with a 43.4 m parapet; press box roof 41.1 m, its towers 46.6 m and light banks 53.0 m; north building roof 22.2 m; south wall 14 m, towers 18.1 m; video board 15.6 to 39.3 m; four corner masts 43.6 to 44.3 m; round stair towers 30 m. Estimated by eye or structural convention: spacing and depth of concrete frames, seat row pitch, aisle and stair-mouth positions, window sizes, underside walls and slabs, ramp supports, lamp counts, screen divisions, rooftop units, colours and all night lighting. The southwest mast has sparse returns, so its top is set level with the southeast one. The 2021 survey predates the 2026 sound, lighting and premium-seat work, whose exact shape and position could not be verified and is not modelled. Names, logos, end-zone lettering and sponsor panels are left out. The low gatehouse block and pylon attached to the east stand are included as part of its entry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "AZ_PimaCo_2_2021. survey.npz height rows 281-392, cols 512-638 (pack x 0..252, y -462..-240 m) and ground grid; raw EPT returns for the same bounds, 1,309,806 points",
+      "use": "Field centre and level, bowl sections, deck arcs, press box, towers, roofs, south wall, video board, gatehouse, stair towers and floodlight positions and tops. Top returns are unclassified for buildings and were separated by hand.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/AZ_PimaCo_2_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USGS The National Map, NAIP Plus / high-resolution orthoimagery, exported for the pack window x -80..290, y -560..-160 m. Capture date not returned by the service; the finished 2013 north building and synthetic field with conference marks are visible. Checked by eye: curved east deck, scalloped press box with four rounded towers, two rows of stair mouths on the west, angled north seats, horseshoe with square corner towers, board outside the south wall, attached east gatehouse, corner masts, dark end zones with red borders. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "Earlier overhead photo showing the older north bleachers. Used only to tell superseded features from current ones."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_May_2019_24_(Arizona_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "South front: concrete piers, three window rows, stepped tower ornament, board on steel legs, three rods on top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_May_2019_25_(Arizona_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner: open concrete frames under the west stand and a three-row corner light mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_May_2019_20_(Arizona_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "North building: blue glass, brown panelled wing, terrace bridge and round brown stair tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_May_2019_33_(Arizona_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "East side: cantilevered raking frames, rim light trusses, pale gatehouse and tapered pylon."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Arizona_May_2019_23_(Arizona_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "Southeast corner: deck end profile and relation to the south horseshoe."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arizona_Stadium_Wide_Angle.jpg",
+      "terms": "reference-only",
+      "use": "Interior: aluminium benches, red portals and rails, outward-stepping glass of the press box."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arizona_Stadium_East_Side.jpg",
+      "terms": "reference-only",
+      "use": "East tiers: red wall between lower sections, dark fascia and stair mouths of the upper deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UAScoreboard.jpg",
+      "terms": "reference-only",
+      "use": "Board layout: central screen, side columns and lower score strip. No content reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Casino_Del_Sol_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address, 2025 renaming, current use, construction phases, field surface and board history."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.kold.com/2026/08/14/new-upgrades-coming-casino-del-sol-stadium-this-season/",
+      "terms": "reference-only",
+      "use": "2026 status: new sound, lights and premium seating before the September season opener."
+    }
+  ]
+}

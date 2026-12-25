@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/40-water-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The combined 40 Water Street, 82 Devonshire Street and 33-35 Congress Street building, now Congress Square. The 2021 laser survey sets the glass addition: folds and corners, terrace 65.5 m, southeast parapet 67.4 m, screens 71.1 m and plant roof 73.2 m above local ground. The municipal 3D model gives the masonry outline but shows the addition about 14 m too low, so its upper heights were not used. Estimates: the wall inset below the cornice, storey spacing, window sizes and bay counts by eye, column and door dimensions, the soffit height and setback, facade colors, planters and night lighting. The entrance recess and the 2015 proposal details are simplified, and there is no lettering. The straight-down view was compared with the spring 2023 state orthophoto.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023, 15 cm. Folded glass outline, pale sloped coping on the south and east, terrace at the southwest, open mechanical well with four fans at the northwest, central plant room, low infill in the Water Street court and separate roofs to the north. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Date, resolution and public use statement for the MassGIS overhead photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/embed/file/2019-11/congress_square_-_blc_review_-_151208_reduced.pdf",
+      "terms": "reference-only",
+      "use": "Boston Landmarks Commission review of 2015. Component buildings, dates, architects, storey counts, granite and tan stone, copper crest, bronze grillwork, Water Street columns and window rhythm. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arrowstreet.com/portfolio/congress-square/",
+      "terms": "reference-only",
+      "use": "Architect's photographs of the finished building. Folded glass planes, copper-colored soffit, recessed first floor of the addition and facade colors. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thearchitecturecommunity.com/?p=158654",
+      "terms": "reference-only",
+      "use": "Current name, joined Monks Building, fold positions, setback at the southeast corner and seven-storey addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/SAM_BERDO_addresses/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address check. Building 136603 on parcel 0303882000 is 40 Water, 82 Devonshire and 33-59 Congress Street. 56-68 Devonshire and 13-21 Congress are separate buildings."
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-MJQUD-RBD3U-0RY4M, sheet BOS_H_4",
+      "use": "Outline of the masonry block and the court, cornice and infill heights. Limits of the replacement mask. The generated parts for 68 and 54 Devonshire Street and 19 Congress Street stay in place.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 30 octree nodes over 110 x 130 m around -71.0569, 42.3579",
+      "use": "Edges and heights of the glass addition, raked parapet, floor levels, roof plant, cornice and surrounding street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n43w071 and n43w072 at the site, as packed in the city's terrain",
+      "use": "Convert survey elevations to height above the map's local ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

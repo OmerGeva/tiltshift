@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "carnegie-mellon/hunt-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Hunt Library, 4909 Frew Street, opened 1961 and in use. Measured from USGS lidar: position, axis, roof slab extent, slab width, main roof, penthouse eave, hipped ridge, vent and entrance canopy extent and level. The raster top surface has 2 m cells and includes trees, so edges come from EPT points of the same two surveys, with about 0.3 m uncertainty. Penthouse eave edges are less certain where returns fall under the overhang. Estimated by eye from photos: 38 bays on the long sides, 21 on the short ends, fin profile and depth, floor bands, panes, penthouse wall inset, louvres, canopy underside, pier, doors, paving and low granite walls. No usable view of the south and east sides was found, so the south repeats the north glazing and the east repeats the closed west end. The loading area on Frew Street, hedges and trees are omitted. The exterior lights change colour. A blue setting is shown, with an invented pattern of occupied rooms. No inscription, lettering, logo or carving is drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_WesternPA_1_2019 and PA_WesternPA_2_2019 · survey.npz height/ground, local x -96 to -30, y -234 to -186 · EPT points in local x -105 to -20, y -245 to -172",
+      "use": "Centre x -62.29, y -210.63, axis -15.3 degrees. Slab 59.5 x 34.0 m, 1.75 m wide, top 17.87 m above 294.2 m grade. Main roof 15.8 m. Penthouse eave 52.1 x 24.1 m at 19.95 m, ridge 22.05 m, vent 22.7 m. Entrance canopy 6.1 x 10.9 m at 3.9 m. Grade 293.7 m west to 294.6 m east.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS NAIP Plus / HRO, public domain, viewed for bounds -79.9446,40.4406,-79.9428,40.4416. The export gives no capture date. Pale perimeter slab, dark recessed roof strip, tan hipped upper roof, small vent near the ridge, paved entry on the north and Frew Street on the south. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_University_Hunt_Library_front.jpg",
+      "terms": "reference-only",
+      "use": "North front: bay rhythm, four glazed floors below an open top screen, off-centre entrance canopy on one pier, lit rooms."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_University_Hunt_Library_daytime.jpg",
+      "terms": "reference-only",
+      "use": "Daytime aluminium colour, solid corner, closed west end, fins meeting a thin roof slab."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hunt_Library_at_Carnegie_Mellon_University,_Pittsburgh.jpg",
+      "terms": "reference-only",
+      "use": "Tapered fins, panes and rails between them, red granite at the entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hunt_Library_CMU_-_IMG_7844.JPG",
+      "terms": "reference-only",
+      "use": "Blue wash on the fins and soffit, folded canopy underside."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hunt_Library_at_Carnegie_Mellon_University.jpg",
+      "terms": "reference-only",
+      "use": "Penthouse overhang, piers and louvres above the roof slab. Changing light colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://library.cmu.edu/about/hours/hunt",
+      "terms": "reference-only",
+      "use": "Name, 4909 Frew Street address, four library floors with the Hunt Institute on the fifth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.cmu.edu/history",
+      "terms": "reference-only",
+      "use": "Opened in 1961. Exterior lights added in 2010."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.library.cmu.edu/about/news/2024-11/hunt-library",
+      "terms": "reference-only",
+      "use": "Library in active use, November 2024."
+    },
+    {
+      "kind": "reference",
+      "url": "https://colorkinetics.com/global/showcase/huntlibrary",
+      "terms": "reference-only",
+      "use": "Fixtures at the base of the vertical aluminium columns and at the entrance canopy."
+    }
+  ]
+}

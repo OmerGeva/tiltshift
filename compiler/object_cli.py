@@ -83,6 +83,8 @@ def compile_one(city,obj,directory):
     data=json.loads(base.read_text())
     city.out=directory/city.id
     city.out.mkdir(parents=True,exist_ok=True)
+    from lot import save
+    save(city,path)
     item=one(city,path)
     validate_item(item)
     data["landmarks"]=[m for m in data["landmarks"] if m["id"]!=obj]+[item]

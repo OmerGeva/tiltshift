@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/235-east-44th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model of 235 East 44th Street, also filed as 227 and 229, completed in 2016. Measured: street orientation, plan, lot depth, 36.0 m setback, 56.4 m main roof, about 2.83 m lower and 2.9 m upper floor pitch, slab-edge curves, roof tiers up to 62.4 m and rear wing. Lidar was moved 0.55 m north in the street frame to agree with the city footprints on this block. Heights are above East 44th Street. Estimated: glass line and balcony depth, pier and column diameters, mullions, balcony rail extents, west wall bays, rear openings, entrance divisions, roof furniture, small roof equipment, planting, colors and occupied rooms. The low rear extension is assumed to belong to this lot. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1089880, DOITT 1283960, base_bbl 1013180015",
+      "use": "Site, street orientation, side and rear walls, rear core outline and position relative to adjoining footprints. The 176 ft roof height is a cross-check only.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013187501, 227 EAST 44 STREET",
+      "use": "Address and identity match, 19 floors, 70 by 100.42 ft lot and 100 ft building depth.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_990212.copc.laz, returns within 24 m of -73.9720763, 40.7516725 (EPSG:6347)",
+      "use": "2017 survey after completion. Floor levels, curved slab edges, 36.0 m terrace, 56.4 m roof, penthouse tiers, condenser platform and rear wing relative to street ground at 16.24 m. Unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC Office of Technology and Innovation 2024 orthophoto, exact capture day not stated. Overhead view inspected at zoom 20: curved terrace front, set-back upper roof, pale west sundeck with loungers and corner bench, central bulkhead beside an open plant well, two rows of condenser modules at the east edge and abutting stepped building. Nothing traced or measured from the image."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.avisonyoung.us/properties/235-east-44th-street",
+      "use": "Street photographs and facts: 19 stories, 2016 delivery, Gerner Kronick + Valcarcel, exposed concrete, two dark base floors, ten lower and seven set-back apartment floors, reversed bays, round columns, glass balcony fronts and west window wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.6sqft.com/leasing-begins-at-neo-brutalist-rental-tower-in-midtown-east/",
+      "use": "Exterior photographs and facts: cast-in-place concrete, glass and slab edges curving in opposite directions, balconies and rooftop sundeck."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.cityofnewyork.us/resource/ic3t-wcy2.json?bin__=1089880",
+      "use": "Department of Buildings job 120572344: new 19-story building at 229 East 44th Street, signed off. Links the 227, 229 and 235 addresses to one BIN."
+    }
+  ]
+}

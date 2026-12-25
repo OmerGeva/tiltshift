@@ -31,24 +31,36 @@ await session(async(browser,origin)=>{
     const flat=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,name+' overflows');
     const shot=async part=>{if(shots)await page.waitForTimeout(500),await page.screenshot({path:`${shots}/license-${name}-${part}.png`})};
     const cards=()=>page.locator('.card').count();
+    // Filtering still pages at 60. Check the full count and the keys on
+    // the first page even when several buildings share a name.
+    const checkPage=async matches=>{
+      const n=matches.length;
+      assert.equal(await page.textContent('#count'),n.toLocaleString('en-US')+(n===1?' building':' buildings'));
+      const keys=await page.locator('.card').evaluateAll(rows=>rows.map(row=>row.dataset.key));
+      const expected=new Set(matches.map(b=>b.city+'/'+b.id));
+      assert.equal(keys.length,Math.min(60,n));
+      assert.equal(new Set(keys).size,keys.length);
+      for(const key of keys)assert.ok(expected.has(key),key);
+    };
     await page.goto(`${origin}/home/license/?theme=${theme}`);
     await page.waitForSelector('.card');
     assert.equal(await cards(),Math.min(60,models));await flat();await shot('1-all');
     await page.fill('#search','world trade');
     assert.ok(await cards()>=4);
-    await page.fill('#search','flatiron');assert.equal(await cards(),1);await shot('2-search');
-    await page.click('.card');await page.waitForSelector('#sheet[open]');
+    await page.fill('#search','flatiron');
+    await checkPage(list.filter(b=>/flatiron/i.test(b.name+' '+b.find)));await shot('2-search');
+    await page.click('[data-key="new-york/flatiron"]');await page.waitForSelector('#sheet[open]');
     assert.match(await page.textContent('#record'),/Commercial use\s*Allowed/);
     assert.ok(page.url().endsWith('#new-york/flatiron'));await shot('3-record');
     await page.keyboard.press('Escape');assert.equal(await page.locator('#sheet[open]').count(),0);
     await page.fill('#search','zzz');assert.ok(await page.isVisible('#none'));await shot('4-none');await page.click('#clear');
     assert.equal(await cards(),Math.min(60,models));
     await page.click('[data-city=austin]');
-    assert.equal(await page.textContent('#count'),'100 buildings');
+    await checkPage(list.filter(b=>b.city==='austin'));
     await flat();
     await page.fill('#search','Texas State Capitol');
-    assert.equal(await cards(),1);
-    await page.click('.card');await page.waitForSelector('#sheet[open]');
+    await checkPage(list.filter(b=>b.city==='austin'&&['texas','state','capitol'].every(w=>(b.name+' '+b.find).toLowerCase().includes(w))));
+    await page.click('[data-key="austin/texas-state-capitol"]');await page.waitForSelector('#sheet[open]');
     assert.equal(await page.textContent('#sheet-name'),'Texas State Capitol');
     assert.match(await page.textContent('#record'),/City of Austin Watershed Protection Department/);
     assert.match(await page.getAttribute('#record a.button','href'),/city=austin&place=texas-state-capitol/);
@@ -56,7 +68,7 @@ await session(async(browser,origin)=>{
     await page.keyboard.press('Escape');
     await page.fill('#search','');
     await page.click('[data-city=boston]');
-    assert.equal(await cards(),list.filter(b=>b.city==='boston').length);
+    await checkPage(list.filter(b=>b.city==='boston'));
     await page.click('[data-view=data]');await flat();await shot('5-data');
     await page.click('[data-view=software]');await flat();await shot('6-software');
     await page.locator('.answers').scrollIntoViewIfNeeded();await shot('7-answers');

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/230-east-48th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model. NYC Open Data, OTI and DCP. The I-shaped plan, 29.3 m main roof and 32.6 m setback penthouse follow the matched survey roof faces, rounded, with the west party wall extended about 0.45 m to meet the neighboring footprint. The footprint record gives a 31.8 m roof height. Estimates: floor heights, window spacing, 1 m parapet, entrance portal and canopy sizes, ninth floor trim, the 38.35 m top of the water tank and all rooftop equipment sizes and positions. Court, rear and penthouse window layouts, occupied rooms, terrace planters and air conditioners are illustrative. No usable photo of the rear or side walls was found, so the two party walls are left blank. The address lettering on the canopy is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037992, DOITT 746047",
+      "use": "Footprint, frontage, orientation, notched rear plan and 31.8 m roof height check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013210034, 230 East 48 Street",
+      "use": "Address, 1928 construction, 10 floors, single building on the lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 746047, three roof faces in new-york/3/3_3/88",
+      "use": "Anchor, main roof at 29.3 m, setback penthouse at 32.6 m, light courts and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-tanks",
+      "record": "BIN 1037992",
+      "use": "Presence of a rooftop drinking water tank.",
+      "url": "https://data.cityofnewyork.us/d/gjm4-k24g",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo, visual check only. Front terrace with pale coping and a partition near its west end, pale penthouse roof set back from the street, round water tank with a light conical roof behind the west half of the front wing, roof hatch, small equipment and a lower rear terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2022 overhead photo, visual check only. Same penthouse, tank and terrace layout under different shadows, and lower buildings on both sides."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/turtle-bay-united-nations/230-east-48th-street/4049",
+      "terms": "reference-only",
+      "use": "Identity, 1928 date, ten stories, position between Second and Third Avenues, penthouse and terraces."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thumbs.cityrealty.com/assets/smart/x424/webp/6/67/67f60860c6214e2352099e157eb0fb68057aaa0a/230-east-48th-street-00.jpg",
+      "terms": "reference-only",
+      "use": "Street photograph viewed for facts. Red-brown brick over two pale stone stories, string course, pedimented entrance, burgundy barrel canopy, dark sash windows, six central bays between brick quoins and wider end windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "DOB filings for BIN 1037992. Ten stories, facade, roof and terrace repairs, a penthouse roof, chimney and rooftop antennas. No demolition filing appeared in the returned records."
+    }
+  ]
+}

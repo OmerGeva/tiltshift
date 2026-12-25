@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "jacksonville/everbank-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The stadium as surveyed in 2018, before the rebuild that began in 2025. Reports from December 2026 describe the upper-deck seats as removed, new canopy steel around the bowl and a 2028 reopening; no permitted survey of that interim state exists, so it is not modeled. Measured from USGS returns, heights above a 1.7 m NAVD88 plaza: field axis 15.46 degrees clockwise of north, bowl rows from 0.8 to 17.5 m on the sidelines and about 14 to 15 m at the ends, upper decks from about 25.5 m, banner tops at 39.7 m east and 41 m west, north terrace at 20 m, 111 m boards from 31 to 49.3 m, their lights to 55.5 m, sideline lights to 58.1 m east and 60.1 m west, corner lights to 54.7 m east and 56.6 m west, glazed side pavilions at 27.7 m, escalator roofs at 28.6 m, and three levels of sloping ramps. The field surface is raised about 0.1 to 0.6 m above its returns so it clears the 8 m map terrain. Estimated: concourse walls and floor depths, column and brace sizes, facade bays, stair cores, corner bridges' supports, colors, dark end zones, cabana and aisle counts, deck portals, furniture, screen margins and occupied rooms. Quarters are treated as mirror images, except for measured height differences. The attached amphitheater and practice hall to the south are a separate structure and are left out. Signs and screens are blank. The overhead comparison uses a public-domain USDA NAIP frame of 6 February 2023; nothing was traced or measured from it. The close mesh is about 19 KB compressed, over the 17 KB guide, because a 275 m bowl needs separate rakes, aisles, ramps, fourteen screen frames and eight open masts to be recognizable. Triangle counts stay within both guides.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_Peninsular_FDEM_Duval_2018 · tiles/jacksonville/survey.npz local bounds x -65..200, y -170..150 m and EPT nodes over the same box",
+      "use": "Position, axis, seating rakes, deck and rim heights, video boards, masts and ramps",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Duval_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS, m_3008143_ne_17_030_20230206, captured 2023-02-06. Checked open bowl, club blocks, two pools on the north terrace, paired boards with rear frames, eight floodlight masts, two teal escalator roofs, side pavilions, open south corners and the separate white hall to the south."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:EverBank_Stadium_aerial_view.jpg",
+      "terms": "reference-only",
+      "use": "January 2026 oblique view. Checked teal seats, grey club blocks, rear board frames, mast forms and dark rim banner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Everbank_Stadium_2024.jpg",
+      "terms": "reference-only",
+      "use": "West elevation in January 2024. Checked ramps, exposed frame, glazed pavilion, dark banner and corner lattice mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:EverBankField2014.jpg",
+      "terms": "reference-only",
+      "use": "Sideline elevation. Checked bay rhythm, ramp direction and leaning light frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Everbank_Field,_Gate_2_looking_at_escalators.JPG",
+      "terms": "reference-only",
+      "use": "Checked the open steel escalator tower, its roofs and curved concrete ramp ends."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/EverBank_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address at 1 EverBank Stadium Drive, 1995 opening, 2014 boards and pools, and the 2025-2028 rebuild."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sports.yahoo.com/nfl/articles/why-everbank-stadium-looks-different-230037998.html",
+      "terms": "reference-only",
+      "use": "Status on 14 December 2026: upper deck closed and its seats removed, canopy trusses rising, reopening planned for August 2028."
+    }
+  ]
+}

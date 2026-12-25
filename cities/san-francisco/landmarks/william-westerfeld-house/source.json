@@ -3,14 +3,14 @@
   "id": "san-francisco/william-westerfeld-house",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "William Westerfeld House. DataSF footprint and mask. Estimated height reference 23 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "William Westerfeld House, 1198 Fulton Street. Original stylized reconstruction. Measured: DataSF footprint outline, replacement mask and position; USGS laser returns for the main eave (about 14.6 m above the 69 m local ground), low hip ridge (17.4 m), dormer crests (16.1 m), tower eave (21 m) and finial (29 m), the 6.2 m square tower roof on the midblock east side, chimney positions, the one-storey rear garage deck and the porch balcony. The laser plan was shifted about 1 m to agree with the DataSF outline used by neighboring buildings. Checked by eye: three rectangular bays, clipped-gable dormers, attic lights in the fascia, tower pediments, portico and stairs. Estimated: storey levels, window sizes and spacing, trim profiles, chimney sizes, stairs, yard, garage door, east wall, colors and lit rooms. Photos show at least two paint schemes; this uses the olive siding and copper trim seen in one undated photo, and the present scheme is unconfirmed. Overhead photo: the USGS NAIP Plus image is about 0.6 m per pixel and leans, so it only supports general roof layout; its capture date was not resolved. The sharper NOAA 2022 and 2025 San Francisco mosaics (Digital Coast 9784 and 10318) have no image data at this site.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 12288 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-4_0/159",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "sf16_bldgid 201006.0012289. Filtered rows 12288 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/-4_0/159",
+      "use": "Building location, orientation, wall and bay outline, rear garage extent and replacement mask. Adjoining outline 201006.0023241 checked for clearance.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre -1798.00, 149.12 m, radius 53 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, full depth, within 30 m of -122.43640886, 37.77734353",
+      "use": "Ground, eave, ridge, dormer, tower, finial, chimney, porch and garage heights and roof plan.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -28,7 +28,7 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://en.wikipedia.org/wiki/William_Westerfeld_House",
-      "use": "Identity and architectural context of William Westerfeld House."
+      "use": "Identity, address, architect Henry Geilfuss, 1889 date and Stick/Eastlake style."
     },
     {
       "kind": "data",
@@ -38,6 +38,36 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/226ebb96-fb56-41e9-82fd-d6746ff21b13",
+      "use": "National Register nomination text: storeys, bay on three sides, tower on the midblock side, clipped-gable dormers, pent roofs, finials, rear garage, siding."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerfeld_House_(San_Francisco).jpg",
+      "use": "1981 view from Fulton and Scott: bay and window counts, belt courses, blank wall areas, portico, tower form."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/alamo/westerfeld_house_detail.jpg",
+      "use": "Dormer, tower, sunburst, red shingle band and chimney appearance. Shows an earlier gray-green paint scheme."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://creativejewishmom.com/?p=23374",
+      "use": "Tower color photo, undated: olive siding, copper trim, red shingle bands, paired windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead aerial photo, USDA and USGS NAIP Plus, export centred on -122.43640886, 37.77734353, capture date not resolved. Observed the tower at the southeast midblock side with reddish roof, a continuous gray-brown main roof, the lower garage to the north and the flat-roofed neighbor close on the east. No pixels measured or traced."
     }
   ]
 }

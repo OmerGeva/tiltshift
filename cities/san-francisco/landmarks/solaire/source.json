@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/solaire",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Solaire, 299 Fremont Street. Original stylized reconstruction of the Transbay Block 6 tower, its six-storey podium and the townhouses on the lane. Measured from public laser returns: footprint extents, 45.0 degree building angle (plant-room lid edges fit 44.9 to 45.2 degrees), roof at 92.4 m, crown at 100.3 m, plant room at 101.6 m, podium roof at 21 m, terrace spacing of 8.42 m and townhouse tops at 8.6 to 10.4 m, all above local ground at about 8.4 m NAVD88. The city footprint reports a 55.8 m median height and omits the podium and the eastern townhouses, so the laser survey takes precedence. Estimated: window bays on Fremont and Clementina, pier widths, storefronts, room lighting, finish colors, podium glazing setback, roof equipment shapes, spa size, garden planting and trellis spacing. The neighboring 280 Beale Street building is not replaced or modeled. Overhead check: a USGS NAIP Plus image was opened and inspected. The service credit is dated March 12, 2025 but gives no capture date. A straight-down model view was compared with it at north-up orientation: roof edge, plant room, planted strip, podium opening and canopy agree in layout. The model omits most small rooftop equipment. In the photo, the courtyard and townhouse roofs lie in tower shadow, so those areas rely on laser returns. Six individual townhouses are drawn plus a lane wing; published accounts count seven, and the division within the wing is estimated. No sign lettering or logos.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13624897,4549489,-13624707,4549679&bboxSR=3857&imageSR=3857&size=1125,1125&format=png&f=image",
+      "use": "Overhead photo by USGS / USDA NAIP, capture date not stated. Checked the pale roof edge on Fremont and Folsom, brown planted roof strip, plant room, square opening on the podium roof, slatted Folsom canopy and separation from 280 Beale Street. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sgh.com/project/transbay-block-6/",
+      "use": "Identity, 32-storey tower, six-storey podium, seven three-storey townhouses. Photos viewed for sun shades, stacked terraces with timber soffits, dark podium stone, canopy and lane fronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://golubandcompany.com/?p=234",
+      "use": "Address identity and seventh-floor terrace with spa. Photos viewed for bay order beside the terraces and relation to 280 Beale Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Solaire_(San_Francisco)",
+      "use": "Name, 299 Fremont Street address, completed status, 32 floors and 91 m roof height."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1847, sf16_bldgid 201006.0001848. Pack san-francisco/3/3_2/88",
+      "use": "Building location, tower and townhouse outline, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, box centred on -122.3936799, 37.7884553, 85 m half-width",
+      "use": "Block orientation, tower, podium, terrace and townhouse extents, roof levels, floor spacing and ground height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check only: active lot 3738016 is listed as 299 Fremont Street and 280 Beale Street. No parcel geometry is used in the model."
+    }
+  ]
+}

@@ -1,11 +1,16 @@
 /** A contributor can render one object in place without a survey rebuild. */
 import {spawnSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
-import {mkdir,readFile} from 'node:fs/promises';
+import {mkdir,readFile,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {server} from './serve.mjs';
 
 const [action,city,id,...args]=process.argv.slice(2);
+if(action==='pr'){
+  try{await (await import('./model-pr.mjs')).openModelPR(process.argv.slice(3))}
+  catch(error){console.error(error.message);process.exitCode=1}
+  process.exit(process.exitCode||0);
+}
 const query=action==='lookup'||action==='sources';
 if(!query&&(!['new','check','preview','shots','cite','add'].includes(action)||!city||!id)){
   console.log('npm run model -- new CITY ID "Name" LONGITUDE LATITUDE [--moving] [--invented]\n'+
@@ -13,6 +18,7 @@ if(!query&&(!['new','check','preview','shots','cite','add'].includes(action)||!c
               'npm run model -- sources [--release] [--preview URL]\n'+
               'npm run model -- lookup CITY TILE_X TILE_Y ORDINAL\n'+
               'npm run model -- check|preview|shots CITY ID\n'+
+              'npm run model -- pr [--dry-run]    open or update the model PR with light and dark screenshots\n'+
               'npm run model -- add CITY ID    put it in the local tiles, ready to publish');
   process.exit(action==='--help'?0:1);
 }
@@ -25,6 +31,10 @@ const build=query||['new','cite','add'].includes(action)?process.argv.slice(2):[
 const task=spawnSync(python,['compiler/object_cli.py',...build],{stdio:'inherit'});
 if(task.error)throw task.error;
 if(task.status!==0)process.exit(task.status||1);
+// A building on its own lot also has to fit the live map around it.
+const place=resolve(process.env.TILTSHIFT_PROJECT||'.','cities',city||'','landmarks',id||'','lot.json');
+const lot=!query&&existsSync(place)?JSON.parse(await readFile(place,'utf8')):undefined;
+if(lot&&['check','shots'].includes(action))await (await import('./lot.mjs')).check(lot);
 if(action!=='shots'&&action!=='preview')process.exit(0);
 
 if(!existsSync('dist/render.html'))await import('./build.mjs');
@@ -52,6 +62,7 @@ if(action==='preview'){
     await page.evaluate(async()=>{await map.ready;await map.whenIdle()});
     const path=resolve(overlay,'shots');
     await mkdir(path,{recursive:true});
+    await rm(resolve(path,'pair.sha256'),{force:true});
     for(const [name,theme,turn,zoom,t] of [['day','day',0,0,0],['night','night',0,0,0],
       ['reverse','day',180,0,.5],['wide','night',40,-2.65,1]]){
       const result=await page.evaluate(async({theme,id,turn,zoom,t})=>{
@@ -66,6 +77,12 @@ if(action==='preview'){
       await page.screenshot({path:resolve(path,name+'.png')});
     }
     console.log('Day, night, reverse and wide views in '+path);
+    if(lot){
+      await (await import('./lot.mjs')).shots(page,service,lot,path);
+      if(errors.length)throw Error(errors.join('\n'));
+      console.log('Four views on the live map in '+path+'/lot-*.png');
+    }
+    await (await import('./model-review.mjs')).recordShots(city,id,page);
   }finally{
     service.close();service.closeAllConnections();
     await browser?.close();

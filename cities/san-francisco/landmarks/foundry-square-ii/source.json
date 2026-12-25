@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/foundry-square-ii",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Foundry Square II, 405 Howard Street, with the brick building and slate annex on First Street that share its survey outline. DataSF footprint and mask. Plan edges, terrace at 30.7 m, upper roof between 39.6 and 48.5 m, annex heights and light well read from USGS laser survey, relative to 6.7 m ground and rounded. Original stylized reconstruction. Floor heights, bay widths, colors, lighting, canopy and roof equipment are estimated. The Fremont and rear facades had no clear photo and repeat the Howard Street rhythm. Plaza trees follow laser canopy returns with an assumed species. Tenant signs, address numerals and public art are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000184, area_id 184. Filtered row 183. Pack san-francisco/3/3_2/79",
+      "use": "Location, orientation, outline, ground elevation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 200 m square centred on -122.3951137, 37.7885583",
+      "use": "Facade planes, terrace, annex, light well and curved roof heights from local returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "Overhead photo, USGS The National Map, exported around the site and inspected 2026-12-24. Capture date not stated by the service. Checked the open corner plaza, central light well, gap beside the First Street annex, pale roof and terraces. Observation only, no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.theorrickbuilding.com/",
+      "use": "Owner's aerial photo. Checked five slate floors over a tall base, bay grouping, glass skin on both plaza sides, white upper grid and wavy roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.theorrickbuilding.com/building-info.html",
+      "use": "Address, name, 10 stories, 2002 completion and double pane curtain wall. Entrance photo shows window proportions and glass canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:FoundrySquare13.jpg",
+      "use": "First Street view. Checked brick building, slate walls, window count and annex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Lead_Photo_For_Foundry_Square0-8539623124524951.jpg",
+      "use": "Howard Street view. Checked colonnade, window bays and roof overhang."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Foundry_Square",
+      "use": "Identity among the four Foundry Square buildings and designers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Confirmed 405 Howard Street and parcel 3737030 at this site. No coordinates used."
+    }
+  ]
+}

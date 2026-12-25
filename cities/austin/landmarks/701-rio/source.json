@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/701-rio",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Completed five-storey office building on the northeast corner of West Seventh and Rio Grande. The municipal outline supplies the site, axes and a squared 64 by 40 m plan. The recorded maximum of 72.04 ft is read as the main parapet above the lowest corner, because five office storeys leave no room for a stair tower below it. With USGS grade at the anchor this puts the parapet 19.4 m above local ground. The stair tower (about 4.9 m above the roof slab), plant court, terrace furniture, planters, storey heights, reveal depth, exact window widths and spacing, and lit rooms are estimates. The east side is partly hidden in the photographs and is inferred. Lettering and the terrace mural are omitted. The photographs and architect's drawing were used by eye for counts, colours and arrangement, never traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 506563 (3/-2_0/72)",
+      "use": "Site, rectangular outline, axes and MAX_HEIGHT 72.04 ft (elevation 554.90 ft), taken as the main parapet.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 416893 · 701 RIO GRANDE ST; OBJECTID 306135 · 602 W 7TH ST",
+      "use": "Address match. Both points fall inside the outline.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "3DEP elevations at the anchor and four corners, read through the USGS Elevation Point Query Service",
+      "use": "Ground slope across the site, from about 147.4 m at the southwest to 153.5 m at the northeast. Sets the base and the parapet relative to the anchor.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. USDA NAIP orthoimagery served by the Texas Geographic Information Office, 2022, exact day not recorded. Finished pale roof, plant court near the middle and east, a stair tower at its west end, and a paved terrace with planters along the north edge. No building joins it on any side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. Texas Geographic Information Office StratMap, Surdex, January 2021. Shows the nearly rectangular slab topped out with a tower crane, confirming that the 2023 outline is the new building. Separate houses stand east and north."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bgk-architects.pages.dev/perspectives/701-rio-case-study",
+      "terms": "reference-only",
+      "use": "Pale brick frame with paired-storey glazing, glazed street corners, dark brick upper northwest, dark vertical slots on the north and south, bay counts, about 22 ft of grade change, stair tower and terrace positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://henselphelps.com/project/701-rio/",
+      "terms": "reference-only",
+      "use": "Five storeys, underground parking, 6,418 sq ft roof terrace, timber soffit, dark brick planter, bronze screen, string lights and railings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/701-rio-office-project-keeping-it-low-rise-in-downtown-austins-west-end",
+      "terms": "reference-only",
+      "use": "Name, address, five storeys and ground-floor retail."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2019012577",
+      "terms": "reference-only",
+      "use": "State project record: new construction at 701 Rio Grande, five office storeys above a five-level garage, June 2021 completion date."
+    }
+  ]
+}

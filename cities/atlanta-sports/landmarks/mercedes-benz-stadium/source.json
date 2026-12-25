@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "atlanta-sports/mercedes-benz-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the open, operating stadium. MEASURED from the 2018 USGS lidar surface: centre, eight roof corners, crests and seams, the sloping roof plates, flat roof level, closed-petal height and radius, and the east window's outward lean. Heights are above 309.93 m, the ground level at the centre. Opposite corners were averaged under a half turn. PUBLISHED FACTS: the video ring's 58 ft height and 1,100 ft length set the board and aperture size, with the oval ratio taken from the lidar petal zone; football field 120 by 53.3 yards. ESTIMATED by eye or designed: facade feet and glazing divisions (other than the east lean), petal outline, parked positions, underside and tracks, aperture shape, field level and its 17 degree bearing, seating tiers and rake, entries, lighting and all colours. The survey caught the roof closed, so the open petals shown here follow the overhead photo in arrangement only. The real field may lie below plaza grade. No names, logos, sign lettering or artwork are drawn. The replacement list is empty because this local pack has no generated buildings. SIZE: about 27 KB compressed, above the 17 KB guide, because the open roof exposes three seating tiers, a marked field and eight ribbed petals along with all eight facades. Triangle counts stay below the close-up guide. OVERVIEW: the far version is under 4,000 triangles.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B2_2018, tiles/atlanta-sports/survey.npz (sha256 fcac016f...), local bounds x -430..-90 m, y -230..100 m from origin -84.398, 33.756",
+      "use": "Roof centre local (-264.0, -65.5). Corners from centre, repeated under a half turn: (43,126.5), (132,67.5), (143,-24), (78,-107) m. Plane fits to the eight sloping plates, 295-369 cells each, rms 0.24-0.34 m: high tips 67.1-68.5 m, low ends 56.8-58.6 m, crests 78.0-81.1 m. Flat roof median 80.1 m. Closed petals 94.3 m median at 5-40 m radius, 97.4 m local peak, zone about 142 by 121 m. East facade returns fall from 64 to 28 m about 12 m beyond the roof edge.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B2_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-84.402965,33.753656,-84.398648,33.757262&bboxSR=4326&imageSR=26916&size=1000,1000&bandIds=0,1,2&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS National Map NAIP Plus (public domain service). Exact capture date not established: the catalog query returned no matching scene, but the finished stadium is shown. Checked the pinwheel of eight roof plates, oval aperture, eight parked petals with lengthwise pillows and a dark cross walk, field direction, and separate neighbours outside the footprint. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 1 AMB Drive NW address, August 2017 opening, current operation in 2026, eight-panel roof, 58 by 1,100 ft video ring, field size and artificial surface."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hok.com/news/2017-08/atlantas-mercedes-benz-stadium-to-host-first-game/",
+      "terms": "reference-only",
+      "use": "Eight petals about 220 ft long on 16 linear tracks, alternating metal and ETFE facade. Read as a search summary."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium_exterior_December_2026.jpg",
+      "terms": "reference-only",
+      "use": "Current exterior, overlapping roof silhouette and glazed corners."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium,_December_2024.jpg",
+      "terms": "reference-only",
+      "use": "Inverted metal wings, upright glazed corners, tall concourse panes and sloping columns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium,_Jan_2018.jpg",
+      "terms": "reference-only",
+      "use": "Clear city window between two glazed corners and its white grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium,_Atlanta,_Georgia,_United_States.jpg",
+      "terms": "reference-only",
+      "use": "Facade order, colours and roof returns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercedes_Benz_Stadium_Interior_in_2024.jpg",
+      "terms": "reference-only",
+      "use": "Red lower and upper seats, darker club tier, video ring, ribbon boards, sports lights and field."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "boston/emerson-paramount-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the joined Emerson College complex at 555 Washington Street: the 1932 theater front, the arcade front and the residence hall through to Mason Street. Outlines come from the city survey. Roof levels come from 2021 lidar. The main roof deck is at 41.05 m elevation, about 33 m above local ground. The city model puts it about 0.5 m higher, so lidar was used. Facade spacing, window counts, floor levels, sign depth, marquee profile, skylight slope, colors, lit rooms and small roof equipment are estimated by eye. No clear photograph of the Mason Street front was found, so its openings and panel finish are illustrative, guided by the assessor's metal and glass note. Sign lettering, emblems and carved scenes are left out. The survey stores this site in one mesh with the opera house and a tower, so convex cuts clip only this complex.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-6A9IU-UH5QQ-RJQZZ",
+      "use": "Mason Street wall line, low-wing outline and record to replace.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-DRXHB-OYFTP-1Q2VP, roof faces inside this site only",
+      "use": "Residence hall, auditorium and Washington Street outlines, sign position, roof levels and edges shared with the opera house and tower.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within the site outline, 2021",
+      "use": "Current roof levels, penthouse, cooling-tower, riser, parapet, cornice and street elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "One third arc second grid as shipped in the Boston terrain at the model origin",
+      "use": "Local ground reference of 8.03 m.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, captured 18 March to 23 April 2025. Checked the long dark residence roof, skewed Mason Street setback, pale penthouse with an open equipment well, paired cooling-tower fans, riser block, red units on the stage roof and separation from the opera house and tower. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0304839010 on Mason Street: Emerson College, dormitory, built 2008, metal and glass finish. Parcel 0304831000 at 543 Washington Street: Emerson College, 2008. No parcel outline used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://emerson.edu/housing-dining/residence-halls",
+      "terms": "reference-only",
+      "use": "Current name, use and 555 Washington Street address."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.asumag.com/construction/article/20850539/strengthening-the-arts-paramount-center-at-emerson-college",
+      "terms": "reference-only",
+      "use": "New building on the former Arcade Building site, nine stories with residence rooms on the upper four floors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.elkus-manfredi.com/project/the-paramount-center/",
+      "terms": "reference-only",
+      "use": "Parts of the complex, and visual study of the two Washington Street fronts, sloped skylight, bays and night lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Paramount_Theatre_(Boston)_(54954549890).jpg",
+      "terms": "reference-only",
+      "use": "Visual study of the stone screen, grilles, blade sign, marquee, brick side wall and mansard. No image content or lettering used."
+    }
+  ]
+}

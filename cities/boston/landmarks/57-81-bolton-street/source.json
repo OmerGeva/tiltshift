@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/57-81-bolton-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the four joined rowhouse modules at 57-81 Bolton Street, South Boston, a single physical building on parcel 0601314000. The Boston 3D survey labels it 57 79A Bolton St. Plan, dormers and recesses follow that survey. Heights follow 2021 USGS returns: parapet 10.05 m, flat roof 9.0 m, four gable peaks 10.9 m and rear decks 3.4 m above local ground. The older photogrammetric model gives a uniform 11.1 m top. Estimated by eye: window sizes and sill heights, mansard eave level, doors, porch rails and steps, stairs, vents and colours. The ground floor and window layout at the rear is illustrative because no full rear photo was found. Occupied windows are illustrative. House numbers are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-QFVK3-GE4X8-FE50J",
+      "use": "Outline, module steps, dormer and mansard recess positions, rear deck positions and site placement.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT returns within 42 m of 42.34145 N, 71.05223 W",
+      "use": "Heights of the parapet, flat roof, gable peaks and rear decks, deck edges, porch hood edges, skylight and party wall stub positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured between 2025-03-18 and 2025-04-23. Checked one continuous flat roof with a raised edge, central skylights, notched street edge, stepped rear decks, end stairs and gaps to the neighbours. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/BCCE_All_Addresses_06162026/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address file, June 2026. Confirms 57-81 Bolton St as the current address of parcel 0601314000 in residential use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://media.mlspin.com/photo.aspx?mls=72642257&h=600&w=800&n=15",
+      "terms": "reference-only",
+      "use": "Street photo of 81A to 75. Checked grey lap siding, dark mansard, dormer order, window groups and porch layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://media.mlspin.com/photo.aspx?mls=73279148&h=600&w=800&n=0",
+      "terms": "reference-only",
+      "use": "Street photo looking northwest. Checked that the module rhythm, gables and porches repeat along the row."
+    },
+    {
+      "kind": "reference",
+      "url": "https://media.mlspin.com/photo.aspx?mls=73545135&h=600&w=800&n=15",
+      "terms": "reference-only",
+      "use": "Rear deck photo. Checked white railings, sliding doors, siding and the continuous stepped deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://barrettsothebysrealty.com/listing/73528650/79-bolton-street-boston-ma-02127/",
+      "terms": "reference-only",
+      "use": "Built 1988, rubber roof with a skylight, upper duplex units."
+    }
+  ]
+}

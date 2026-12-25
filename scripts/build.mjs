@@ -6,8 +6,10 @@ import {windows} from './height-parts.mjs';
 import {prepareDelivery} from './delivery.mjs';
 import {mapNotices} from './notices.mjs';
 import {checkInstalled} from './installed.mjs';
+import {checkCities,worldCities} from '../site/ui/world-cities.js';
 
 await checkInstalled();
+checkCities(worldCities,JSON.parse(await readFile('tiles/catalog.json','utf8').catch(()=>'{"cities":[]}')).cities.map(c=>c.id));
 
 const common={bundle:true,minify:true,legalComments:'none',target:['safari17','chrome114','firefox117']};
 await mkdir('dist',{recursive:true});
@@ -70,7 +72,8 @@ await cp('vendor/maplibre-webgpu/README.md','dist/maplibre-webgpu/README.md');
 // The WebGPU build bundles the same packages under the same license texts.
 await writeFile('dist/maplibre-webgpu/LICENSE.txt',await mapNotices('vendor/maplibre-webgpu/LICENSE.txt'));
 const explorer=await build({...common,entryPoints:['site/explore.js'],format:'iife',write:false,
-  define:{__TERRAIN__:JSON.stringify(await windows())},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
+  // A trial land cover server, such as a local hosting/cover.
+  define:{__TERRAIN__:JSON.stringify(await windows()),__COVER__:JSON.stringify(process.env.TILTSHIFT_COVER||true)},external:['./instant/*','maplibre-gl'],supported:{'inline-script':true}});
 const css=await readFile('site/explore.css','utf8');
 const page=await readFile('site/map.html','utf8');
 const sheet='<link rel="stylesheet" href="/explore.css">';

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/500-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "500 Sansome Street, an eight-storey 1929 office building between Clay and Merchant. Measured: DataSF outline and mask; USGS laser survey for the 33.1 m roof, 34.7 m parapet, 41.6 m lift penthouse, 45.3 m flagpole tip, seven-bay pilaster spacing, light wells, rooftop plant and fire escape decks. The laser rooftop was shifted 1 m north along Sansome to fit the DataSF outline, so it stays aligned with neighbouring survey buildings. Counted by eye from public photos: seven bays, paired sashes, curved top-floor heads, arched entrance, balcony, lanterns. Estimated: storey heights, window sizes, colours, flag, small rooftop fittings, lit rooms, the Clay facade openings (assumed to match Merchant) and the rear windows. Parapet simplified to one height. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1765 (sf16_bldgid 201006.0001766, SF0206008). Pack san-francisco/3/2_4/48",
+      "use": "Placement, orientation, outline, light notch and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 40 m around -122.4012056, 37.7951579",
+      "use": "Roof, parapet, pilaster spacing, light wells, rooftop plant, fire escape decks and flagpole heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 11549000",
+      "use": "Confirms the Sansome Street frontage between Clay and Merchant.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40155,37.79488,-122.40086,37.79543&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, frame m_3712213_se_10_060_20220518, captured 2022-05-18. Observed a pale flat roof, two central light wells, a western penthouse with southern annex, a brown lift penthouse beside a lower pale block, grey plant to the north and the stepped neighbour to the east. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.centricgc.com/commercial/offices-and-warehouses/500-sansome-office-building",
+      "use": "1929 date, rehabilitation scope including new rooftop, mechanical and windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/centric-general-contractors/image/upload/f_auto,fl_lossy,q_auto/centric-marketing/project-photos/commercial/offices-warehouses/500-sansome/500_Sansome_Exterior_06.jpg",
+      "use": "Sansome and Merchant facades: bay and floor counts, colours, curved top windows, fluted frieze, fire escape position."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/centric-general-contractors/image/upload/f_auto,fl_lossy,q_auto/centric-marketing/project-photos/commercial/offices-warehouses/500-sansome/500_Sansome_Exterior_07.jpg",
+      "use": "Sansome facade: seven bays, central arch and balcony."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/centric-general-contractors/image/upload/f_auto,fl_lossy,q_auto/centric-marketing/project-photos/commercial/offices-warehouses/500-sansome/500_Sansome_Exterior_05.jpg",
+      "use": "Base, plinth openings, belt course, wall lanterns and arch detail before repainting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0206008&closed_roll_year=2025",
+      "use": "Assessor roll: address, eight storeys, built 1929, office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0206&lot=008",
+      "use": "Building permits issued through November 2026 confirm the building stands and is occupied."
+    }
+  ]
+}

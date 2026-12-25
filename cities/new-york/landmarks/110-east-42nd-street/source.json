@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/110-east-42nd-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of 110 East 42nd Street, the 1921-23 Bowery Savings Bank Building. NYC footprint and CityGML roof faces establish the lot faces, light court, block-through wing, 41st Street setbacks and main roof levels, with small offsets between the two surveys reconciled to the footprint. Neither survey gives a roof in the light court, so its 21.5 m banking room roof is an estimate based on the landmark report's full-block banking room. Facade levels, arch radii, bay sizes and window spacing are estimates by eye. The 41st Street, court and east elevation bay counts, colors, night lighting, rooftop enclosure, small equipment and the height of the empty steel sign frame are also estimates. The 1931-33 annex is a separate survey building and stays generated. Carving, sign lettering, logos and temporary scaffolding are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1083181, DOITT 640222",
+      "use": "Site, street alignment, footprint edges, light court and 259 ft roof height comparison. Annex BIN 1036154 checked and left separate.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 640222, member DA12",
+      "use": "CityGML roof faces for the 38.4, 42.1, 69.3, 73.4 and 79.7 m levels, setback lines, light court and equipment spine.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012967501",
+      "use": "Confirmed 110 East 42 Street, 18 floors, 1921 and landmark status.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "Overhead photograph, NYC OTI, 2024 (exact capture day not stated). Checked the pale L-shaped deck, raised west equipment spine, red tile edges, steel frame behind 42nd Street, planted 41st Street terrace, dark rooftop enclosure and the adjoining Pershing Square cooling towers. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "Overhead photograph, NYC OTI, 2022. Cross-checked the same roof layout and light court with different shadows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1912.pdf",
+      "use": "Landmark report LP-1912: identity, dates, eighteen stories, banking room arrangement, arches, four double bays, arcades, materials, setbacks, 41st Street brickwork and the separate annex. Facts and by-eye comparison only; drawings and maps were not used for geometry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:100-110_E_42nd_St_Nov_2019_07.jpg",
+      "use": "42nd Street silhouette, main and narrow bay window rhythm, wide corner piers and top arcade, compared by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:100-110_E_42nd_St_Nov_2019_18.jpg",
+      "use": "Upper arcades, cornices, narrow bay setback and spandrel colors, compared by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:100-110_E_42nd_St_Nov_2019_12.jpg",
+      "use": "Entrance arch, rose windows, fifth-story arcade, office entrance and stone color, compared by eye."
+    }
+  ]
+}

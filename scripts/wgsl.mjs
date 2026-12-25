@@ -11,7 +11,7 @@ import {pathToFileURL} from 'node:url';
 
 const types={float:'f32',int:'i32',uint:'u32',bool:'bool',vec2:'vec2f',vec3:'vec3f',vec4:'vec4f',
   ivec2:'vec2i',mat2:'mat2x2f',mat3:'mat3x3f',mat4:'mat4x4f',void:''};
-const renamed={dFdx:'dpdx',mod:'modulo',gl_FragCoord:'fragCoord',gl_Position:'clipPosition',
+const renamed={dFdx:'dpdx',mod:'modulo',gl_FragCoord:'fragCoord',gl_FragDepth:'fragDepth',gl_Position:'clipPosition',
   gl_VertexID:'vertexIndex',ref:'image_',pass:'pass_',target:'target_'};
 const reserved=/^(active|common|final|filter|layout|static|shared|smooth|precise|resource|self|sample|var|let|fn|struct|private|storage|workgroup|loop|ptr|array|from|with|where|type|move|new|do|meta|mod|macro|set|get|yield|super|regardless|premerge|handle|precise)$/;
 const name=id=>renamed[id]??(reserved.test(id)?id+'_':id);

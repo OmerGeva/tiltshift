@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "rose-bowl/rose-bowl-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the standing stadium at 1001 Rose Bowl Drive. MEASURED from USGS lidar: field centre and 7.5 degree axis, front-row and rim ellipses, rake curve, cross-aisle position, bearings of all 28 tunnels, colour-block limits (return intensity), pavilion plan and roof steps, elevator block, roof lighting racks, six light masts, north and east boards and the south sign-wall steps. ESTIMATED: concourse wall depth, column size and count (84 grouped), pavilion floor lines and window rhythm, benches grouped into 10 rake steps instead of individual rows, wall openings, hedge size, colours, goal posts and night occupancy. The south Field Club opened in September 2026, after the survey and the overhead photo. Its patio, chairs and glazed lounge are placed between the two surveyed ramps from published descriptions, so its extent, depth and heights are estimates. The survey ground under the seats is interpolated and rises through the northeast rows, so the ground is cut inside the concourse wall. Separate concession buildings, trees and the court to the south are not modelled. The model compresses to about 19 KB, over the 17 KB guide, because the non-repeating elliptical seating, 28 tunnels and curved pavilion have few shared coordinates. Sign wall and video boards are blank. No names, logos or field artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 · tiles/rose-bowl/survey.npz height/ground and the 82 EPT nodes over local east -130..200, north -240..100 m",
+      "use": "In city-local metres: field centre (35.18,-74.84), grass 245.0 m elevation. Front row ellipse 49.7 x 78.2 m semi-axes, about 1.0 m above grass; rim 100.9 x 135.2 m, parapet 19.8-21.0 m. Cross aisle at 6.9 m. Pavilion roof 33.9 m on the wings and 37.4 m in the centre, elevator block 38.6 m. Mast tops 55.6-58.1 m, modelled at 57.3 m. North board 25-34 m, south sign wall 25.4 m stepping to 27.8 m. Heights are above the grass. Trees over the east rim were excluded by the ellipse fit.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.16940984%2C34.15983638%2C-118.16583102%2C34.16290151&bboxSR=4326&imageSR=3857&size=1000%2C1200&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, public domain, tile m_3411855_se_11_060_20220511, captured 2022-05-11. Observed: unroofed oval, red side stands and bare grey ends, a pale cross aisle with tunnels just above it, curved white pavilion with a central rear block on the west, two dark ramps at the south corners, hedges beside the field, six masts, trees over the east rim. Looked at only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loc.gov/item/ca2274/",
+      "terms": "reference-only",
+      "use": "Historic American Buildings Survey CA-2667 photographs. Observed: tall round columns under the overhanging rows, plain concourse wall, tunnel side walls, blank-able stepped south sign wall, four tall grilles between two gate openings. The older press box and scoreboards shown there have since been replaced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Rose_Bowl_(stadium)",
+      "terms": "reference-only",
+      "use": "Identity, address, city ownership, continued use by UCLA and the Rose Bowl Game, seven-storey Terry Donahue Pavilion, and a north video display about 30 by 77 feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pasadenanow.com/main/new-history-filled-field-club-opens-at-the-rose-bowl-with-ribbon-cutting",
+      "terms": "reference-only",
+      "use": "Current status: Field Club opened in September 2026 beneath the south stands, with an outdoor patio near the end zone, board-formed concrete outside and a team route through the middle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://uclabruins.com/the-field-club",
+      "terms": "reference-only",
+      "use": "Field-level seating types, first three rows closest to the field and an enclosed lounge at the south end."
+    }
+  ]
+}

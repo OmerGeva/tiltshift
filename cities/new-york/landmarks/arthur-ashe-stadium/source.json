@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "new-york/arthur-ashe-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the stadium with its moving roof open so the court shows. Measured from public records: placement, axis and bowl octagon (footprint); membrane, eave, panel and closed roof heights (2017 lidar); seating rake, concourse, rim and broadcast block heights (lidar from before the roof). Estimated: the parked panel positions, which continue the measured closed curve outward by one panel width, truss depth, column and brace sizes, brick wing depths under the eave, south stairs, window bays, screens and seat rows. The bowl follows the pre-2025 seating survey. A renovation of the courtside seats, suites and entrance is under way until 2027 and is not modeled. Overhead review: New York State orthophotos of 2014 and 2024 were inspected by eye, not traced. The 2024 photo shows the roof closed, so its open position was checked against photographs. Signs, sponsor marks and artwork are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 4467715, DOITT ID 1109548",
+      "use": "Building identity, octagonal bowl outline, axis and placement. Nearby BIN records checked to keep the replacement mask off neighbors.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170511_25210.copc.laz and 20170511_25212.copc.laz",
+      "use": "Closed roof heights, membrane and eave extents, moving panel size, perimeter podium blocks and ground level in 2017.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, octree depth 9, 120 m around the site",
+      "use": "Seating rake, concourse, rim and south broadcast block heights before the roof was added.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 4020180001 (26v3)",
+      "use": "Tax lot containing the stadium, including its lot address. Checked by BBL, not from the stored Brooklyn selection.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2024. Closed white octagonal roof, two raised panels meeting on a seam along the court axis, corner sheets, pale perimeter framing and the separate buildings, courts and plaza around it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2014/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, NYS ITS Geospatial Services, spring 2014, before the roof. Blue court on green, lower, suite, loge and upper tiers, aisle rhythm, and the flat-roofed broadcast block across the south side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Ashe_Stadium,_July_7,_2018.jpg",
+      "terms": "reference-only",
+      "use": "Exterior with the roof open: parked arched panels, blue columns with paired braces, slatted bowl soffit and brick base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Ashe_Stadium_(48613684807).jpg",
+      "terms": "reference-only",
+      "use": "Exterior from the opposite side: brick blocks, window rows, promenade and roof proportions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_USTA_NTC_Court_4_and_Ashe.jpg",
+      "terms": "reference-only",
+      "use": "Eave underside, brace directions and brick window bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_USTA_NTC_View_of_US_Open_Store_and_Ashe_from_Armstrong.jpg",
+      "terms": "reference-only",
+      "use": "East brick block with paired windows, column and brace at the corner."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Ashe_Stadium_Exterior.jpg",
+      "terms": "reference-only",
+      "use": "South entrance before the roof: grey core, paired stairs, round columns, V struts, gates."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Ashe_Stadium_Retractable_Roof_Open_US_Open_Tennis.jpg",
+      "terms": "reference-only",
+      "use": "September 2026 interior: open roof, trusses, duct, screens, seating colors and court colors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bdcnetwork.com/us-open-stadiums-new-retractable-roof-showcases-innovative-problem-solving-its-design-and",
+      "terms": "reference-only",
+      "use": "Eight columns, sixteen braces rising 125 feet, 62,500 square foot opening, two moving panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hok.com/news/2026-08/rebuilding-ashe-while-the-us-open-plays-on/",
+      "terms": "reference-only",
+      "use": "Renovation scope and planned completion before the 2027 tournament."
+    }
+  ]
+}

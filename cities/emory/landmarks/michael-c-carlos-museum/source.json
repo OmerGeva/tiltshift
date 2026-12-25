@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "emory/michael-c-carlos-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The 1993 museum building at 571 South Kilgo Circle with its flat western link. Carlos Hall (581), the older building to the west, is separate and is not modelled. Measured from lidar: site, 35.5 degree axis, eave lines, roof slopes, ridges, corner pavilions, south wing, flat link, entrance frame, raked stair walls, south bay, pergola heights, one roof box and ground levels. Estimated: the 1.2 m eave overhang and so the wall lines, all window sizes, sills and courses, slab and column spacing of the frame, door and triangular portal sizes, stair treads, soffit vents, pergola bays, colours and lighting. The triangular portal is known from photos, and its place in the surveyed shallow south bay is inferred. The west and south-west elevations and parts of the wing were not seen clearly and repeat the documented window rhythm. Lettering, banners and artwork are omitted. The map terrain is a coarse 32 m grid. Surveyed heights are kept relative to 278.8 m at the origin, the plaza floor stands about 0.6 m above the drawn ground, walls continue below grade and the lower stair treads are raised to clear it. The lidar dates from the 2018 statewide collection. Overhead check: undated USGS NAIP Plus view, visual comparison only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B3_2018 EPT and tiles/emory/survey.npz. Local bounds x 50 to 100, y -192 to -146 m, centre (76, -168). EPT selection x -20 to 170, y -260 to -90 m, 110973 returns, class 6 for roofs and class 2 for ground",
+      "use": "Placement, 35.5 degree axis, roof outlines and heights in metres NAVD88: eaves 291.4, main and south ridges 294.85, pavilion peaks 292.7, flat link roof 290.8 to 291.1, entrance frame top 291.1, terrace 287.35, roof box 295.0, quadrangle ground 280.2, south plaza 276.6. Main hall eaves 35.7 by 19.2 m, south wing 19.5 m wide, pavilions 8.5 m square",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS The National Map, NAIP Plus overhead photo, capture date not given by the service. Checked the red tile hips, two small corner pavilions, south wing, pale flat link to the west, white open entrance frame, pale box on the south wing and the gap to the building on the east. Visual check only, nothing traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://carlos.emory.edu/visit",
+      "use": "Address 571 South Kilgo Circle and current opening hours, confirming the museum is in use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://arthistory.emory.edu/about/history.html",
+      "use": "Carlos Hall is a separate 1916 building by Henry Hornbostel, next to the later museum by Michael Graves.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~Sullivanm/atlanta/gravesemory/emory.html",
+      "use": "1993 date, Georgia marble, tile roofs, quadrangle and plaza entrances, converging stairs, east stair with pergola. Photos checked for bay rhythm, courses, soffit, triangular portal and colours.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Michael_C._Carlos_Museum%2C_Atlanta_%2810453374255%29.jpg",
+      "use": "Quadrangle front in July 2010: three slabs on round columns, three large windows each side, small framed windows and raked stair walls.",
+      "terms": "reference-only"
+    }
+  ]
+}

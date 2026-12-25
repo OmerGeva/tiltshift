@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/250-park-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT geometry of the 1924 former Postum Building. Measured from NYC Open Data: 38.1 by 61.2 m footprint, court podium roof at 13.9 m, wing roofs at 61.6 m, main roof at 76.0 m, penthouses at 78.9, 80.3, 82.0 and 86.3 m, and cooling tower plans. The CityGML roof faces were moved about 0.5 m west and 0.7 m north to sit on the footprint and squared to one 29 degree grid. Estimated: storey heights within the surveyed levels, bay counts on the south, north and west sides, window and shopfront sizes, cornice and parapet depths, loggia and frieze proportions, equipment heights, terrace furniture, colors and lit rooms. The carved frieze and entrance cartouche are plain abstractions of the 1924 ornament. Signs, sidewalk sheds and the 2026 facade repair scaffold are left out. City permits through December 2026 list repairs and 20 floors, with no demolition.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 481534, BIN 1035405",
+      "use": "Site origin, podium outline, street frontages, grid angle, construction year and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012820034",
+      "use": "Address, 20 floors, 1924 construction and lot dimensions.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 481534 via new-york/3/2_3/31",
+      "use": "Decoded roof faces for the light court, wings, setbacks, main roof and penthouse outlines and heights.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1035405, features 1212001029 and 1212001030 and nine unnumbered records",
+      "use": "Plan positions and sizes of the rooftop fan banks and small cooling units.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 NYC OTI overhead photo, exact capture day not stated. Checked the Park Avenue light court, end setbacks, corner terraces with furniture, a three-fan bank east of the tank house, louvered plant to the north and small green units along the parapets. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://us1.discourse-cdn.com/flex019/uploads/yimby/original/3X/0/a/0a26c7b121d968a873ebef74ed51caf7e7bc1c51.jpeg",
+      "terms": "reference-only",
+      "use": "Street photo from the southeast. Tan brick, 13 rows between cornices, six-window wing fronts, recessed bays, upper loggias and dark bracketed cornices."
+    },
+    {
+      "kind": "reference",
+      "url": "https://us1.discourse-cdn.com/flex019/uploads/yimby/original/3X/e/d/ed25742215ddeee5c9d6c7c3297313e3dc1113f7.jpeg",
+      "terms": "reference-only",
+      "use": "Park Avenue entrance. Limestone piers, bronze door surround, black shopfront spandrels, sconces, attic windows alternating with carved squares and a cartouche."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hdc.org/buildings/the-postum-building/",
+      "terms": "reference-only",
+      "use": "Former name, 1923-24 date, architects Cross & Cross with Phelps Barnum and the full Park Avenue blockfront."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "DOB NOW permits for BIN 1035405. Confirms the building stands, with facade repair and shed permits in 2026."
+    }
+  ]
+}

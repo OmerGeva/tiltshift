@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "inglewood/sofi-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Stadium at 1001 Stadium Drive, open since 2020, with its attached music hall under one canopy. Measured from USGS lidar: canopy outline, height field, west shell curl, film boundary, 18.2 m cable grid, ten arched bays, sixteen raised vents, oval seam, high sideline decks and concourse level, outer theater walls. The canopy surface is a sixth-degree fit to the returns, 0.33 m rms before the arched bays and vents are added. Lidar cannot see through the film, so the field, lower and middle tiers, video board, columns, steps, inner theater wall, windows and doors are estimates guided by photos. The real field is reported about 30 m below grade. The city terrain cannot be cut, so the playing surface sits just above the plateau and the lower tiers are vertically compressed beneath the measured upper deck and roof. The hidden lower lip of the west shell is estimated where it folds under. The local terrain has an interpolated hollow under the northwest of the bowl, covered here by a plinth. The last few metres at the southeast tip are smoothed between neighboring returns. One Census road centerline that crosses the bowl is clipped beneath the building only. Paving under the canopy is illustrative. No names, logos or screen content are drawn. Above the usual size guide because the canopy is 480 m long and its net, vents, bowl and shell must read separately. The film is built from stacked clear sheets at both levels.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, EPT nodes to depth 12 and tiles/inglewood/survey.npz, local x -190..330 m, y 60..610 m from -118.339, 33.95",
+      "use": "Canopy spans local x -150..292 and y 111..583 m, about 10.8 ha in plan. North tip (91, 583), southeast tip (292, 111). Peak near 87.6 m elevation, 43 m above the 44.5 m northeast plateau; south plaza is 36 to 38 m. Field axis 24.75 degrees west of north from arched bays. Oval seam semi-axes 155 by 117 m. Bays and vents repeat at 18.2 m; vents rise 0.7 to 1.3 m. Sideline deck tops near 72 m and end deck near 60 m elevation. Film edges come from return intensity and height steps. Theater wall and some column returns place the south supports.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, USGS NAIP Plus (USDA/USGS, public domain), exportImage for -118.3415,33.9508,-118.3352,33.9561, opened 2026-12-24. Capture date was not returned by the service; the completed stadium is shown. Checked the pointed three-sided outline, white rim, blue-gray film, oval seam, sixteen vent groups, ten arched bays, solid southeast tail and separate office block to the west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_SoFi_Stadium_(July_2022).jpg",
+      "terms": "reference-only",
+      "use": "CC0 aerial, 21 July 2022. North colonnade, shell toe, pale film and slotted vents compared by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_Photos_of_Los_Angeles_for_SB56_(52272561694).jpg",
+      "terms": "reference-only",
+      "use": "U.S. government aerial, 7 February 2022. Open northwest and south ends and the shell lifting off the ground along the west side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_2023.jpg",
+      "terms": "reference-only",
+      "use": "South elevation, April 2023. Freestanding round columns, separate upper sideline decks, white theater wall and recessed terrace."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_interior_2021.jpg",
+      "terms": "reference-only",
+      "use": "Dark seating, continuous lower tiers, blue ribbon fascias and the two-sided oval board above the field."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/SoFi_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, opening in 2020, continuing operation, address, translucent film roof with embedded lights and the attached theater."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/15494-sofi-stadium-and-hollywood-park-by-hks-with-studio-mla",
+      "terms": "reference-only",
+      "use": "Field and bowl reported 100 feet below grade, open sides, planted entry canyons and theater beneath the shared canopy."
+    }
+  ]
+}

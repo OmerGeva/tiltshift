@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/handlery-hotel-ofarrell-wing",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "O'Farrell Street wing of the Handlery Union Square Hotel, 250-260 O'Farrell Street, San Francisco (block 0315, lot 011), built as the Handlery Motor Inn. Measured: outline from the city footprint; roof, low wing, pool court, penthouse, stair, canopy and parapet heights and main extents from USGS lidar, relative to 21.3 m NAVD88. Survey roof 26.6 m and highest stair roof 30.9 m above that datum, about 27.9 m and 32.2 m above the O'Farrell sidewalk. Overhead comparison: NOAA orthophotos from February 2025 and 2022. They are used to check roof features only, not traced or measured for geometry. Estimated: equal floor heights, pool outline, balcony and gallery depths, arch count, ironwork spacing, colours, planting, furniture, roof equipment sizes and room lights. The O'Farrell facade is the least certain part. No permitted street-level photo was found, so its six bays, white piers, rose panels, window layout, street storey and sign are a simplified reading of the oblique lean in the 2025 orthophoto. The sign is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001812, mblr SF0315011. Filtered row 1811, pack san-francisco/3/1_2/11",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, returns within 40 m of -122.4090689, 37.7866049",
+      "use": "Heights of the slab, low wing, pool court, penthouse, stair, canopy and parapets, plus courtyard and penthouse extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Top-down photo. NOAA NGS, captured 5-8 February 2025, 0.25 m. Checked white slab roof, west-side stair and penthouse, raised southeast corner, dark low roof, pool, canopy, east wall strip and the visible lean of the street facade with white piers, rose panels and an upright sign. Terms: https://www.fisheries.noaa.gov/inport/item/75476"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2022_9784/index.html",
+      "use": "Top-down photo. NOAA NGS, 2022, 0.25 m. Checked blank west wall, balcony fins on the north face, roof equipment, pool and planted strip."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sf.handlery.com/wp-content/uploads/2024/12/HUSH_Pool_0612-scaled.webp",
+      "use": "Owner's photo of the pool court. Checked two-storey arcaded galleries, stacked balconies, cream walls, terracotta ironwork, planters and pool surround. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sf.handlery.com/?p=13936",
+      "use": "Motor Inn history: 93 rooms, outdoor heated pool, valet parking, outside balconies and the 1987 merger with the Hotel Stewart."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0315011",
+      "use": "Assessor roll. Checked address 250-260 O'Farrell, hotel use, 1965 construction, 93 units and nine storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0315&lot=011",
+      "use": "Building permits. Checked current hotel use and seven to eight storeys on most records. No demolition record found."
+    }
+  ]
+}

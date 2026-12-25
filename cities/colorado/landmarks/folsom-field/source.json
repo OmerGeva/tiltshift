@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "colorado/folsom-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Horseshoe bowl with a lower deck on three sides, an upper deck from the east club building around to the south-west, the west press box, the 2003 club and suite building, the north-east Champions Center with its fan of seats, and the Dal Ward center closing the north end. Plan positions, deck rakes, roof heights, mast tops and floodlight racks were read from the 2020 lidar surface (2 m cells, so edges are good to about 2 m and heights to about 1 m). Zero height is the playing surface at about 1627 m. Estimated: facade bays, floor levels, window rhythm, entry portals, bench rows (grouped), aisle positions, parapet thickness, open frame below the club level, north flagpoles and all colours. The south video display was installed in 2024, after the survey. Its 117 by 40 ft face, two 30 by 15.5 ft rear displays and four columns come from published facts. Its exact centre, curve and base height are estimates placed on the surveyed rim. The regulation gridiron is centred in the surveyed flat field. Signs, displays, the south apron and the field carry no lettering, logos or artwork, so yard numbers are left out. Balch Fieldhouse, a separate gymnasium behind the press box, and the small annex north of it are not modelled, and nothing is modelled for the surrounding campus. A cut opens the pack's 32 m terrain mesh below the decks, because that mesh is too coarse for the sunken field. Two plain paved service gaps close the cut at the north end. The near mesh is a little over the 17 kB guide because one object holds the bowl and four connected buildings. The pack has no generated buildings here, so there is nothing to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CO_DRCOG_1_2020 · tiles/colorado/survey.npz · local bounds x 98 to 298, y 148 to 392 m from -105.269, 40.007",
+      "use": "Position, extent, orientation and heights above the 1627 m field. Flat field x 150 to 212, y 211 to 331. Lower deck 0 to 12 m at 61 m from the axis. Upper deck 13 to 24 m, south rim 20 to 22 m at 80 to 87 m radius about (181, 238). Press box x 110 to 121, y 240 to 300, top 32.6 m. Club building x 251 to 296, y 173 to 319, main roofs 41 and 46 m, gables 53 m. Champions Center x 220 to 292, y 328 to 388, terrace 28 m, towers 39 to 44 m. Dal Ward x 144 to 212, y 352 to 390, ridges 25 m, north display 30 m. West masts 49 and 55 m, east light racks 50 m. Ground outside the bowl 8 to 12 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_1_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check in NAIP frame m_4010562_se_13_060_20190919, USDA, captured 19 September 2019. Horseshoe open to the north, alternating pale and tan bench sections, dark south apron, walkway between decks, red tile roofs with flat equipment decks on the club building, roof terrace and fan of seats at the north-east corner, two dark blocks among the north end boxes. Viewed only. Nothing was traced or measured from it. The frame predates the 2024 south display."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Folsom_Field",
+      "terms": "reference-only",
+      "use": "Identity, north-south horseshoe layout, 1968 six-level press box in front of Balch Fieldhouse, 2003 east suites and club seats, 2014 to 2016 north-east and north end work, 2024 video display, artificial turf from 2025 and current use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mortenson.com/projects/cu-boulder-folsom-field-scoreboard-renovation",
+      "terms": "reference-only",
+      "use": "Announced display size of 130 by 36 ft, four new outer columns, and the ribbon display running from the east club level around the bowl to Balch Fieldhouse."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.daktronics.com/en-us/markets/colleges/folsom-field",
+      "terms": "reference-only",
+      "use": "Photos of the finished south display from the field, the plaza and the air. Slight curve, grey ribbed back, light header, dark base band and brick bays in the rim wall below. Marks and lettering were not reproduced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sportsvideo.org/2024/04/03/university-of-colorado-calls-on-daktronics-for-new-led-display-system/",
+      "terms": "reference-only",
+      "use": "Manufacturer's display size, nearly 40 ft high by about 116.5 ft wide, with two 15.5 by 30 ft displays on the back."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.colorado.edu/today/2025/07/30/folsom-field-feature-new-turf-football-season",
+      "terms": "reference-only",
+      "use": "Artificial turf in place for the 2025 season."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Folsom_Field_Champions_Center.jpg",
+      "terms": "reference-only",
+      "use": "Champions Center openings, tall concrete base of the corner stand, two glazed bands and floodlight rack on the club building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Folsom_Field_Facade_2006.jpg",
+      "terms": "reference-only",
+      "use": "East street front. Open steel concourse, rose stone panels, paired windows, twin gabled towers and pale arched entry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Folsom_Field_North_Endzone.jpg",
+      "terms": "reference-only",
+      "use": "Dal Ward gables, chimneys, raised north display, end zone boxes, glazed west press box and tall west light mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Folsom_Field_Mountain_View.jpg",
+      "terms": "reference-only",
+      "use": "Two seating decks at the south end, walkway parapet and dark apron."
+    }
+  ]
+}

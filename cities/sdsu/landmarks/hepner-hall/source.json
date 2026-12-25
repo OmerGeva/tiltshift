@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "sdsu/hepner-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Hepner Hall, the 1931 Mission Revival entrance building of San Diego State University, standing and in use. Original stylized reconstruction in MIT. Measured from 2014 USGS lidar: placement, orientation, roof plan, eaves, ridges, turret centers and radii, belfry step heights. Accuracy is about 0.5 m in plan, and the 0.7 m sampled bell wall is less certain in width and thickness. Estimated by eye: wall insets under eaves, opening sizes and counts, floor levels, passage size, belfry arch sizes, colors, lamps and occupied rooms. East, west and low wing elevations had no clear reference photo and are simplified. The low southeast wing is included because the campus map draws it with Hepner Hall. Communication, the Little Theatre and the north walkway arcade adjoin the building and are not modelled. Two taller fan palms near 21 m are left out because the shared palm mesh widens with height and would hide the entrance. No lettering or logos. No generated building exists here, so replace is empty. The encyclopedia coordinate falls about 60 m southeast of the real building; the turrets, belfry and campus map established the correct site.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanDiegoQL2_2014: tiles/sdsu/survey.npz and full-density EPT returns, local x -160..-20, y 105..190 m from pack origin; class 7 noise removed; datum 133.1 m",
+      "use": "Placement, plan limits, eave and ridge heights. Main bar x -119.9..-51.4, y 152.3..164.0, eaves 9.9, ridge 12.0. East wing x -67.7..-52.4, ridge 11.3; south cross gable y 126.8..133..138.8, ridge 10.7. Low wing x -59.3..-35.4, y 121.8..134.1, 4.4 to 6.4. North pavilions x -107.4..-91 and -78..-62, to y 167.7, ridge 11.9. Turrets centers -89.75 and -79.3, y 151.8, eave 12.3, apex 13.1. Belfry steps 13.7, 15.8, 18.2. Stack at x -52.6..-51.1, y 127.1..129.4, top 11.5; its identity as a chimney or vent is uncertain. Two entrance date palm crowns near 13.5 and 14. Metres, heights above datum.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanDiegoQL2_2014/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead orthophoto, USGS NAIP Plus (USDA/USGS, public domain; capture date not returned by the service). exportImage bbox -117.072441,32.776037,-117.071320,32.776668. Checked the red tiled main bar, two north hips, two round turret roofs with the pale belfry between, wider south end of the east wing, low southeast roof with one rooftop unit, and the joins to Communication, Little Theatre and the north walkway. Roof edges were compared approximately with the lidar plan as a cross-check; every dimension in the model comes from lidar or is an estimate. The rooftop unit appears in the lidar as a stack and is placed from those returns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bhsoac.ca.gov/sites/default/files/SDSU%20Campus%20Map%202019Color.pdf",
+      "use": "2019 campus map. Identity and which adjoining wings belong to Hepner Hall, Communication and Little Theatre."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sohosandiego.org/tours/sohosdsutour2022.pdf",
+      "use": "History, five bells, imitation cut stone arch, tiled vaulted lobby. South and north elevation photos checked for four-arch loggias, paired and triple pavilion windows, and court arches."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hepner_Hall",
+      "use": "Name, 1931 completion, architect Howard Spencer Hazen, style and current use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sdsumain.jpg",
+      "use": "South front: turrets, stepped belfry, terrace railing, stucco, pink stone arches, tile roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hepner_Hall,_San_Diego_State_University.jpg",
+      "use": "Close view of the bell arches, finials, wall lanterns, steps, turret windows and open passage."
+    }
+  ]
+}

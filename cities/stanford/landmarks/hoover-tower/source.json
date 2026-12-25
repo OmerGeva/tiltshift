@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "stanford/hoover-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Hoover Tower alone: the shaft, its two-step library base and its domed north entry hall. Measured from the lidar: position, 15 degree clockwise rotation, plan sizes, roof and ledge heights, wall lean, the three 0.3 m recessed channels per face, paired-window and hood-arch heights, belfry openings, pilasters, dome and lantern profile, corner pinnacles, and the size of the entry arch. Local street level is 25.2 m in the survey and the finial is at 110.0 m, so the model is 84.8 m tall. The published height is 285 ft (86.9 m). The grade falls and rises around the site, and the published datum is not stated, so the survey value is kept. Estimated by eye from photos: base window counts, sizes and sills, the spacing of the shaft's small centre windows (only the top one is measured), pilaster fluting, pinnacle grooves, belfry grille, the carillon room, entry doors and steps, parapet widths, colors and all night lighting. The tile finish of the entry dome is an inference because it is in shadow in the aerial photo. The four faces of the shaft are treated as alike. Window heights merge returns from all four sides. Relief on the belfry and pinnacles is left out or reduced to plain blocks. The low covered walkway along the south side, nearby Hoover Institution buildings and trees are separate and are not modeled. No generated building exists here, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SantaClaraCounty_2020. survey.npz height rows 480-502, columns 635-655, peak 84.7 m above grade at [490,645]. EPT returns in local bounds E 247..289, N -65..-18 m, about 434,000 returns in the wider E 200..335, N -110..25 m query.",
+      "use": "Centre E 267.60, N -42.88 m from the pack origin, rotation -15.0 degrees. Shaft 16.9 m square at 45 m elevation, 16.5 m near the top. Base half widths 18.55 and 12.6 m with roofs at 32.2 and 35.35 m. Corner deck 82.2, belfry deck 85.2, cornice 95.4, dome radius 6.8, finial 110.0 m. Entry hall 13.5 m wide to 22.85 m north, roof 37.35, dome top 41.2 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SantaClaraCounty_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-122.16774037542471%2C37.427008881155345%2C-122.1662151288364%2C37.42822525428287&bboxSR=4326&imageSR=26910&size=1000%2C1000&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP served by USGS The National Map, tile m_3712239_se_10_060_20220518, captured 2022-05-18. Red tiled round dome with a pale lantern, two stepped reddish flat roofs with pale parapets, entry hall with a round roof on the north side, brick walk to the north. The tower leans in the photo and shades the hall. Nothing was traced or measured from it.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Hoover_Tower",
+      "use": "Identity, 285 ft published height, 1941 completion, Arthur Brown Jr., observation deck and carillon, and the finial damaged by lightning in 2020.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://architectplanning.stanford.edu/hoover-tower",
+      "use": "Cement stucco colored like the sandstone of the Main Quad, plain lower walls, set-back octagonal top.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hoover.org/visit-us-hoover-tower",
+      "use": "Current status. The tower stands and is in use. The tower is listed as closed for winter break from 2026-12-18 to 2027-01-03, and the observation deck from 2026-08-14 to 2027-01-25.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoover_Tower_Stanford_January_2013.jpg",
+      "use": "Paired arched windows, twin square windows, fluted belfry piers, pinnacles, tiled dome and lantern.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hoover_Tower,_Stanford,_California_01.jpg",
+      "use": "Sloped foot of the shaft, small centre windows and window rhythm of the two-step base.",
+      "terms": "reference-only"
+    }
+  ]
+}

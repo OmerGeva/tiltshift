@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/sampson-henricks-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original rendering of the 1859-60 limestone commercial block at Congress and West 7th. USGS lidar (2017) sets the wall lines, 15.4 m parapet, 14.75 m cornice ledge, sloping roof, rooftop unit sizes and stair landings. The city outline confirms the site. Belt, sill and frieze levels, bay centres, opening sizes, brackets, colours and lit rooms are judged by eye from photos and are estimates. The south party side faces a narrow gap beside One American Center and is left plain because no clear view was found. Tenant signs and awning lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 633923 (3/0_0/10)",
+      "use": "Site selection, outline axis and replacement mask. MAX_HEIGHT compared with lidar.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 88705 · 620 CONGRESS AVE",
+      "use": "Address match for the site.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7429435, 30.2689575",
+      "use": "Wall lines, parapet, cornice ledge, roof slope, skylights, rooftop units, west stair and sidewalk grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office StratMap, flown by Surdex in January 2021, 6 inch pixels. Viewed only. Pale membrane roof behind a thin parapet, two gridded skylights, a plant cluster between them nearer Congress, a stair strip on the west end, and a narrow gap to One American Center. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap20_NCCIR_CapArea_McLennan/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo from January 2020, same publisher. Same skylights, plant and roof layout as 2021."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sampson_Building_Austin_Texas_2023.jpg",
+      "terms": "reference-only",
+      "use": "Street photo of 19 February 2023. Building standing. Four bays on Congress, smooth stone front, rubble side, arched sash, bracketed cornice, rectangular doors near the corner and a navy awning."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ecrtx.com/wp-content/uploads/2020/07/Sampson_Building_Lease_Flyer.pdf",
+      "terms": "reference-only",
+      "use": "Cover photo only. Bay count on West 7th, round vent, arched ground doors, west wall and steel stair. The floor plan was not used for geometry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://atlas.thc.texas.gov/Details/5507014087",
+      "terms": "reference-only",
+      "use": "Texas Historical Commission record. Name, 620 Congress Avenue at the southwest corner of West 7th, completed 1860, Abner Cook, Italianate arched windows."
+    }
+  ]
+}

@@ -3,14 +3,32 @@
   "id": "san-francisco/grand-hyatt-san-francisco",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "Grand Hyatt San Francisco. DataSF footprint and mask. Estimated height reference 127 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Grand Hyatt San Francisco, 345 Stockton Street. Original stylized reconstruction. Measured: DataSF footprint and position. USGS laser returns give the 3.12 m storey pitch, balcony ledges, plant openings, crown ledge, eave, four-sided sloping crown, 129.1 m parapet, 132.4 m penthouse, corner pier and window field widths, cooling deck and plaza level. Heights are above a 27.0 m site datum and are drawn 0.5 m higher because the map ground at the origin is 26.5 m. Published architectural height is about 108 m, which disagrees with the laser survey. The survey value is used. Two generated shapes conflict with the laser returns: a 99 m sliver on open ground south of the tower is removed, and an outdated 14.8 m block is cut back to reopen the plaza. The rest of that block stays as generated, although the present shop is about 10 m tall. Counted from photos: four and eight bays, column rhythm, louvres and clerestory. Estimated: balcony depth, pier joints, base recess and openings (alley side unseen), plaza steps, planters, tree positions, party wall windows, rooftop unit shapes, colors and lighting. Signs and the Ruth Asawa fountain are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 2392 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/1_2/122",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, outer plan and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 142617 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/1_2/53",
+      "use": "Identify and mask the 99 m sliver on the south face.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1160 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/1_2/31",
+      "use": "Outline and height of the block cut back at the plaza, and its closing walls.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +36,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 772.81, 1457.06 m, radius 66 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre 772.81, 1457.06 m, within 90 m",
+      "use": "Storey pitch, facade ledges, crown slopes, parapet, penthouse, roof plant, plaza level and checks of neighboring masks.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -32,6 +50,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40765,37.78865,-122.4068,37.78935&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USGS and USDA NAIP Plus, catalog tile captured 2022-05-18 at 0.6 m. Checked the angled roof edges beside the long slopes, hollow corners, pale penthouse, fans on its south side, and the open plaza with tables, trees and planting strips.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_2021.jpg",
+      "use": "Eight bays on the long face and four on the short, solid corners, louvred top openings, clerestory and pale precast color.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_from_Union_Square.jpg",
+      "use": "South face bays, corner piers above the sloping crown and glass balcony guards.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco_exterior.JPG",
+      "use": "Balcony recesses, guard rails, curtains and the narrow, wide, narrow bay rhythm at the base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hotel_San_Francisco.JPG",
+      "use": "Street base at Stockton and Sutter: deep colonnade, splayed columns and raised display windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_San_Francisco.jpg",
+      "use": "Crown, penthouse and overall proportions from a distance.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Grand_Hyatt_San_Francisco",
+      "use": "Name, 1972 completion and published 108 m height.",
+      "terms": "reference-only"
     }
   ]
 }

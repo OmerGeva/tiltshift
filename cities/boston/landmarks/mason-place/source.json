@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "boston/mason-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Mason Place, 80 Mason Street (also 70-80 Mason and 19-25 Avery), the former Boston Herald Traveler building. Measured from the Boston 3D survey: C-shaped outline, 36.4 m roof, 37.7 m pier tops, 42.5 m penthouse, 41.4 m court shaft, 39.5 m east block and Avery Street pier spacing. The register's OBJ sheet BOS_H_4.zip returned HTTP 404 on 2026-12-24, so these come from the same records in the local compiled tile, with walls rounded to half a metre. Estimated: storey heights, base height, Mason Street and corner bay counts, window sizes, colors, relief pattern, rear and alley windows, rooftop vents, cooling unit, court paving and planting, and the night light pattern. The parapet carving is reduced to a plain zigzag and the canopy has no lettering. Overhead photos were inspected by eye for roof layout only, without tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-6EVBZ-RQGSD-2S66T (level-3 tile 0_-1, building commands 61, 62 and 65)",
+      "use": "Outline, pier spacing on Avery Street, roof, parapet, penthouse, court shaft and stair-head levels, read from the city's generated tile geometry. Replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS, spring 2025, publisher states no restrictions apply. White C-shaped roof with an open court to the alley, L-shaped penthouse with a cooling unit in its notch, square shaft at the court corner, small vents, raised blocks at both wing ends, and closely spaced piers along Mason and Avery only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS, spring 2023. Second view confirming the same roof layout, windows on the court walls and separation from the buildings across Mason, Avery and the east alley."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.schochet.com/Portfolio/Mason-Place-Boston-MA",
+      "terms": "reference-only",
+      "use": "Manager's page and photos. Name, eight storeys, former Herald Traveler use, two-storey pale base, buff brick piers rising past a carved parapet, fluted lower piers, tan panels above the sliders and blue canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://rhf.org/?p=3672",
+      "terms": "reference-only",
+      "use": "Owner's page. Current name and the 80 Mason Street address, with photos of the Mason Street entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "City address list. Building 136851 on parcel 0304838000 carries 70-80 Mason Street and 19 and 25 Avery Street."
+    }
+  ]
+}

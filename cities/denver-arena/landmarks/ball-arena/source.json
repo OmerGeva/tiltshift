@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "denver-arena/ball-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Ball Arena (Pepsi Center until 2020), 1000 Chopper Circle, Denver. In use in December 2026. A renovation announced in September 2026 would enlarge the east atrium, and this model shows the building before that work. Measured in the 2 m USGS survey: the oval roof edge (point-symmetric fit, 0.5 m residual), dome profile, outer wall parapets, balcony, both glass prows, the office arc, the north block and its rooftop levels. Estimated from photos by eye or designed: the roof overhang and brick drum hidden under it, fascia depth, bay and pier widths, window rows, mullions, entry canopies, doors, roof ribs, colours and night lighting. The border between the low north annex and the adjoining deck is also an estimate, and the deck is left out. The bowl, seating and playing surface are enclosed by the roof and are not modelled. Signs, banners, flags and artwork are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CO_DRCOG_2_2020 EPT, survey.npz height rows 440-540 and columns 480-580 (local x -64 to 136, y -144 to 56 m) and ground grid",
+      "use": "Position, outline and levels above grade. Roof edge centred at local (34.0, -37.75), radius 61 to 75 m, edge 31.4 m, crown 40.1 m (highest cell 40.5 m). West parapet 26 m, balcony 14 m, south atrium 24.5 m with tip at (23.4, -138), east prow 23.4 m with tip at (128.8, -29), office eave 22.2 m on a 73 m arc centred at (38, -42), north block 34.7 m, plant level 39.2 m with a 40.7 m peak, low annex 7 m. Heights lowered by up to 1.1 m where grade is below the centre.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_2_2020/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-105.0094,39.7472,-105.0062,39.7497&bboxSR=4326&imageSR=26913&size=1200,1200&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, inspected 2026-12-24. Capture date not returned by the service; plaza emblems indicate a date before the 2020 renaming. Shows a pale oval membrane roof with a thin line inside its edge and short ribs on two sides, grey lower roofs with a sawtooth south-west edge, a curved office front, a pointed east prow and a stepped north block with roof plant. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ball_Arena_exterior_2022.jpg",
+      "terms": "reference-only",
+      "use": "Main entry in 2022. Five glass bays with projecting fins, tan precast, red brick recess, dark overhanging roof edge, west balcony."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepsi_Center,_Denver.jpg",
+      "terms": "reference-only",
+      "use": "Glazed stair, brick recess, main prow and the pale piers of the office front."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pepsi_Center_2013.jpg",
+      "terms": "reference-only",
+      "use": "East prow beside tall windows set in red brick."
+    },
+    {
+      "kind": "reference",
+      "url": "https://hlblighting.com/project/ball-arena/",
+      "terms": "reference-only",
+      "use": "Night lighting of the roof edge and office piers, and uneven occupied windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/ball-arena",
+      "terms": "reference-only",
+      "use": "Identity, tied-arch roof, glass atrium and attached two-story practice facility."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nba.com/nuggets/news/ball-arena-to-undergo-massive-renovation",
+      "terms": "reference-only",
+      "use": "Status in September 2026 and the planned east atrium expansion."
+    }
+  ]
+}

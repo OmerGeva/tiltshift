@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/vanderbilt-hall-nyu",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Vanderbilt Hall, 40 Washington Square South. Measured: site, orientation, plan and light-court outline from the city footprint; eave, ridge, attic, rooftop plant, stack, arcade and rear-block levels and roof breaks from classified USGS returns. The lidar roof reaches about 1 m farther south than the footprint, so the south wall is set between them at 32.2 m from the origin. Estimated: storey division, window sizes and bay counts, arch proportions, doorcase, canopy depth, fence line, planting, materials and all lighting. The West Third Street and MacDougal Street elevations are inferred from the photographed Sullivan Street front and the roof survey. The 2024 city orthophoto was inspected as a visual reference only and was neither traced nor measured. Four illustrative courtyard trees replace the survey trees there. The commemorative tablets, plaques and signs are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1008716, DOITT 405023",
+      "use": "Site, 1951 construction year, orientation, outer walls, wing recesses, courtyard outline and the building to replace.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1005410001 via new-york/3/-2_-2/4",
+      "use": "Confirm the tax lot of the generated building being replaced.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity to depth 11, within 110 m of -73.99940, 40.73045, axes rotated -32.83 degrees",
+      "use": "Eave, ridge, gable, attic, rooftop plant, stack, arcade and rear roof levels relative to nearby ground returns, and south wall position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "2024 New York City orthoimagery (exact flight date not stated). Overhead check of the H plan, green copper slopes with grey flat strips, gabled wing ends with inner hips, three-part east plant block, shorter west plant block, paired stacks, arcade roof, courtyard trees, rear flat roof with central notch, and separate neighbors across the streets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://untappedcities.com/2015/08/14/nyus-vanderbilt-hall-from-destroyer-of-washington-square-to-charming-landmark/",
+      "terms": "reference-only",
+      "use": "Four and a half storeys, neo-Georgian brick with stone belts, bracketed cornice, street pediment with lunette, sash windows, seven open arches and two blind end bays, courtyard doorcase, Sullivan Street canopy and fence. Photographs viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.law.nyu.edu/operations/nyulawcampus",
+      "terms": "reference-only",
+      "use": "Confirm the building name and its block on Washington Square South, bounded by West Third and MacDougal Streets."
+    }
+  ]
+}

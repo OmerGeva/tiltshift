@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ucsd/price-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Price Center, the student union of UC San Diego: the 1989 west building around its plaza and the 2008 east expansion, both standing and in use. MEASURED from the USGS CA_SanDiegoCo_1_D24 survey (2 m local pack plus 0.5 m resampling of the classified returns): roof outlines, bar tapers, rooflights, roof wells, terrace and roof heights. Heights are above a 112.0 m survey datum. North-west wing 8.2-8.4 m with a 10.1 m spine, north-east wing 11.2 m, curved hall 14.1 m with 16.0 m rooflights, south wing 11.15 m, ballroom roof rising evenly from 10.2 m to 20.1 m, long bar 18.1 m rising to a 22.5 m parapet, second bar 17.9 m with a 19.4 m plant wedge, low cafe block 12.7 m, plaza terraces 4.15 m. ESTIMATED: window counts and rhythm, glazing depths, soffit heights, stair tread counts, materials and colours, plaza paving, seat steps, tables and small trees, and the wing ends hidden by tree canopy near local x -229 to -206, y 6 to 12 and x -166 to -153, y -3 to 13. Three plaza shades are placed from lidar returns, with colour assumed. The pack terrain is smoothed across the building and stands up to about 1.5 m above the real plaza floor on its south side, so paving follows the pack terrain. The vegetation band south of the building and the separate buildings to the south, east and north are excluded. No names, logos, sign lettering or the atrium mural are drawn. The pack has no generated building here, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_CA_SanDiegoCo_D24_11SMS477637 and 11SMS477638 (SHA-256 match the city register), and tiles/ucsd/survey.npz height and ground arrays. Local bounds x -231 to -50, y -96 to 24 m from the ucsd origin; rows 464-524, columns 396-487",
+      "use": "Position, outlines, roof planes and heights, terraces, rooflights, roof wells and plaza shades. Multiple-return points separate tree canopy from roofs.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_SanDiegoCo_D24/CA_SanDiegoCo_1_D24/LAZ/USGS_LPC_CA_SanDiegoCo_D24_11SMS477637.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map imagery, public domain, capture date not stated. Export box -117.238740,32.877746,-117.234466,32.881353. Confirms the plaza opening west, white roofs with east-west rooflight rows, folded ballroom roof, splayed east bars, south stair and hedge. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Price_Center",
+      "terms": "reference-only",
+      "use": "Identity, position in campus, 1989 opening, 2008 east expansion, architects, four-storey atrium and grand stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Price_Center,_UCSD.jpg",
+      "terms": "reference-only",
+      "use": "2006 view: curved glass hall with white ribs, travertine wings, terraces, blue umbrellas and awnings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Price_Center_East_-_South_Entrance,_UCSD.jpg",
+      "terms": "reference-only",
+      "use": "2011 view: framed south bar, patterned glass, scattered slot windows and dark ground floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/File:Price_Center_East_-_North_Entrance,_UCSD.JPG",
+      "terms": "reference-only",
+      "use": "2011 view: framed north bar, projecting window box, glazed atrium, raised entrance and stair, folded roof edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/24519/ucsd-price-center-east-yazdani-studio",
+      "terms": "reference-only",
+      "use": "East expansion massing seen from several sides, framed lounge front, roof well, atrium rooflights and plaster colour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://universitycenters.ucsd.edu/about-us/PCW_6701_UCSD_FCA_Report.pdf",
+      "terms": "reference-only",
+      "use": "Search extract only, the file did not open: travertine west exterior and a rounded glazed roof area at the tower element."
+    },
+    {
+      "kind": "reference",
+      "url": "https://universitycenters.ucsd.edu/about-us/PCE_6862_UCSD_FCA_Report.pdf",
+      "terms": "reference-only",
+      "use": "Search extract only, the file did not open: stucco east exterior and sloped membrane roofing."
+    }
+  ]
+}

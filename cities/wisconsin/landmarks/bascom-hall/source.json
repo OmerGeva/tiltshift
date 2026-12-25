@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "wisconsin/bascom-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the standing Bascom Hall only. Measured from USGS lidar WI_DaneCo_2017 in the pack's local frame (origin -89.405, 43.075): model origin x 72.57, y 39.81, pack ground 291.19 m, front facing 8.5 degrees south of east. In the building frame, heights above that ground: main block 22.9 x 26.3 m at the eaves, eave 18.2, apex 22.7; portico eaves to x 18.64 and about 14.2 m wide, eave 14.8, ridge 17.7; links and wings about 88 m north to south, wing roofs 15.2-15.4, parapet tops 16.4; auditorium eave 12.8, ridge 14.8; stage house roof 14.1, fly tower 18.6; rear connector 11.1; low south-west wing 6.8. Lidar grade falls from +1.3 at the front walls to -1.5 north and south, -2.6 behind the stage and -3.9 west of the low wing. Estimates: storey lines, window sizes and counts, column and moulding sizes, entrance arches, rooflight positions to about 1 m, terrace planting, lamps and flagpole height. No permitted photograph of the rear or long outer sides was found, so openings there, on the theatre range and on the low wing are inferred from the photographed fronts. Edges are good to about 0.5 m and roof heights to about 0.2 m. The survey is from 2017; recent photographs show the same building. The building name, banners, flags, pediment ornament and the seated statue on the plaza are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WI_DaneCo_2017 EPT, 174,730 points in local bounds x -10..170, y -60..130 m, and survey.npz rows 482-576, cols 507-596",
+      "use": "Placement, 8.5 degree axis, plan extents, ground levels and every eave, parapet, roof and ridge height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WI_DaneCo_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-89.4060,43.0742,-89.4025,43.0763&bboxSR=4326&imageSR=3857&size=1000,820&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USGS/USDA NAIP Plus from The National Map. Tile m_4308961_ne_16_060_20220626, captured 2022-06-26, 0.6 m. Opened and compared by eye: grey hipped roof over the centre, gabled portico to the east, dark flat roofs with pale parapets on both wings, small rooflights, grey gabled auditorium roof, pale fly tower and dark low wing around the south-west court. Construction equipment stood on the north side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bascom_Hall_aerial.jpg",
+      "terms": "reference-only",
+      "use": "Front composition, seven-bay links with small columned doorways, balustrades, two roof ventilators."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bascom_Hall_(53327498237).jpg",
+      "terms": "reference-only",
+      "use": "Portico from the south-east, flank windows, lamps and steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_of_Bascom_Hall_(53369882376).jpg",
+      "terms": "reference-only",
+      "use": "Six Ionic columns with paired outer columns, three arches, oval pediment window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Wisconsin%E2%80%93Madison_August_2022_13_(Bascom_Hall).jpg",
+      "terms": "reference-only",
+      "use": "Front condition in August 2022 and window rows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bascom_Hall,_University_of_Wisconsin,_Bascom_Mall,_Madison,_WI_-_54302228797.jpg",
+      "terms": "reference-only",
+      "use": "Side of the portico and its solid rear part."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bascom_Hall,_University_of_Wisconsin,_Bascom_Mall,_Madison,_WI_-_54303345168.jpg",
+      "terms": "reference-only",
+      "use": "Three-bay wing end, giant pilasters, pedimented windows, basement openings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://fpmphysicalplant.wiscweb.wisc.edu/wp-content/uploads/sites/23/2017/01/BascomHall.pdf",
+      "terms": "reference-only",
+      "use": "University building history: opened 1859, architect William Tinsley, additions of 1899, 1905 and 1927, dome lost in the 1916 fire."
+    }
+  ]
+}

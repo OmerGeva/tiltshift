@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/70-72-mount-vernon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 70-72 Mount Vernon Street condominiums, including the former Robinson Chapel range at 27 Chestnut Street, which stands on the same city parcel. The Boston 3D record named 70 72 MT VERNON ST also contains neighboring row houses on Mount Vernon, Walnut and Chestnut Streets. Those are not modeled, and only this property's part of the record is clipped away. Measured from the survey: outline, wings, courtyard, corner tower projection and top, chapel roof section, setbacks and roof heights. The survey elevations were converted to local height with the shipped terrain grid. The highest roof is 30.9 m above the ground at the model origin. Estimated by eye: storey levels, window sizes, chimney, fan, vent and skylight sizes, porch and balcony depths, colors, and the windows on the outer side walls, which no reference showed. Occupied rooms and courtyard planting are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-4MTGE-OO8OZ-CVGOZ",
+      "use": "Outline, wing layout, corner towers, courtyard, chapel roof slopes, penthouses and roof heights of 70-72 Mount Vernon Street and 27 Chestnut Street only. The rest of this record is neighboring houses and is left alone.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 1/3 arc second n43w072, as sampled in the shipped Boston terrain grid",
+      "use": "Ground elevation at the site, to convert survey roof elevations to heights above local grade.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS spring 2023 aerial imagery, 15 cm, published with no restrictions. Checked the U-shaped plan and courtyard, the seam between the two halves of the main roof, west roof deck, pyramidal skylights, penthouses, rear chimney, round fan, the pale green front slope and ridge of the chapel roof with four rooflights, and the separate white roof of the house to the east. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Parcels_2021/FeatureServer",
+      "terms": "reference-only",
+      "use": "City of Boston 2021 parcels. Confirmed that one parcel, 0501560000, spans from Mount Vernon Street to Chestnut Street, and that the adjoining houses are separate parcels. No parcel geometry used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/MA-01-BH21",
+      "terms": "reference-only",
+      "use": "Search summary only, the page itself was not accessible. Richard Upjohn, 1847, paired houses for John and Nathaniel Thayer, converted 1965-1970 by Bullerjahn Associates. Arched entrances, quoins, oversized windows and stone balconies."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/file/2024/03/22624projectdescriptionbhac.pdf",
+      "terms": "reference-only",
+      "use": "2024 preservation report. Current address, two storeys added about 1860, condominium conversion about 1965, entry steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/file/2024/05/bhacwindowpresentation42524.pdf",
+      "terms": "reference-only",
+      "use": "2024 window application for 27 Chestnut Street. Four pointed-arch bays between two narrow end bays, buttresses, triple lancets, arched porch, pale stone and dark frames. Shop drawings not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.luxuryboston.com/Boston-ma/Beacon-Hill/72-Mt-Vernon/73393837",
+      "terms": "reference-only",
+      "use": "Listing photographs. Mount Vernon Street bay and storey counts, corner towers, eight-arch attic, stone colors, cream painted brick courtyard, fire balconies and brick-piered galleries."
+    }
+  ]
+}

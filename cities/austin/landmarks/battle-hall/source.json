@@ -3,14 +3,14 @@
   "id": "austin/battle-hall",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The connected library and west wing follow the measured site plan. Window and balcony spacing, carved profiles, brackets, eave projection, north steps and the less prominent connecting volume are approximate.",
+  "checked": "2026-12-24",
+  "description": "The two halls, lower link and south-west service bays follow the City footprint, and hall ridge heights follow the recorded lidar reading. The overhead USGS photo confirmed the tiled link roof around an open plant court, two grey panels on the west hall slope and small roof vents. It was viewed only and never traced or measured. Estimates: wall inset below the eaves, bay spacing, arch and storey heights, link eave and court size, plant sizes and layout, service bay height, hedges, and west hall window detail. The south return and south end arches mirror the photographed north side. The type of the grey roof panels is unconfirmed. Tile patterns, roundel figures and soffit ornament are reduced to plain colour. Occupied rooms at night are illustrative.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 487501 (3/0_3/2)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, outline of both halls, the recessed link and the two small south-west bays, axes and comparison with the recorded maximum height.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.74043723, 30.28542342",
-      "use": "Two north–south hipped roofs peak near x −19 and 16 at about 19 m. Lower central stack at approximately 16 m.",
+      "use": "Earlier recorded reading of this sheet, retained: two north–south hipped roofs peak near x −19 and 16 at about 19 m, with a lower central stack at approximately 16 m.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -80,6 +80,24 @@
       "url": "https://larryspeck.com/writing/the-university-of-texas-vision-and-ambition/",
       "terms": "reference-only",
       "use": "West face and connected stack wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7411,30.2849,-97.7398,30.2860&bboxSR=4326&imageSR=26914&size=1000,980&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo from the USGS National Map NAIP Plus service, capture date not returned by the service. Two hipped tile roofs, a tiled link around an open plant court, two grey panels on the west hall's court slope, small vents, and no red roofs over the south-west bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Battle_hall_2014.jpg",
+      "terms": "reference-only",
+      "use": "East front in 2014. Seven recessed arches, impost mouldings, eight roundels, a wider central balcony, three square windows each side of the door, two lanterns and clipped hedges."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.traditionalbuilding.com/features/reviving-a-masterpiece-the-historic-restoration-of-cass-gilberts-battle-hall-at-ut-austin",
+      "terms": "reference-only",
+      "use": "Restored green ironwork and door, pale limestone, coloured soffit, single arch and balcony on the north end and west return, lower link eave with green lattice panels."
     }
   ]
 }

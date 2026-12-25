@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/flatiron-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Flatiron House, 39 West 23rd Street, completed about 2022. The lot outline, bearing, street lines and 274 ft (83.5 m) roof height are NYC survey measurements; PLUTO gives 25 floors. The survey is one manually added polygon at one height, so the division into parts is estimated: 18 even storeys of 3.34 m on 23rd Street, the 5.3 m setback, the 3.9 m eastern cantilever from the 11th level, the garden link, and the ten-storey 33.4 m loft on 24th Street. Main deck is set at 80.2 m and the open crown at 84.7 m around the surveyed roof, following a published 278 ft height. Bay sizes, window positions, colors, planting, night rooms and rooftop equipment sizes are illustrative. The 24th Street facade had no clear exterior photograph and repeats the 23rd Street grid as an estimate. The 2024 city orthophoto was viewed for roof arrangement only; its northern half is in shadow. No image was traced, measured or used as texture, and signs and the patterned railing artwork are omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC Office of Technology and Innovation 2024 overhead imagery, exact capture date not stated. Checked tower set back from 23rd Street and reaching over the eastern neighbor, a sunlit field of rooftop equipment with paired fans, planting along the east edge, the dark court, and a separate lower loft roof with a lower strip on 24th Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cookfox.com/?p=4860",
+      "terms": "reference-only",
+      "use": "Architect page: through-lot massing, tower change above the eighteenth floor, limestone grid, bronze painted aluminum, planted loggias and lower 24th Street portion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fieldcondition.com/blog/tag/Flatiron+House",
+      "terms": "reference-only",
+      "use": "2022 photographs: four street bays, paired-storey limestone cells, eight-bay east grid with open top, dark ribbed side walls, single windows, slender east bay and cantilever."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/flatiron-house-launches-sales-green-airy-manhattan-condos-steps-madison-square-park/54381",
+      "terms": "reference-only",
+      "use": "Published 25 storeys and 278 ft, connected buildings and planted garden."
+    },
+    {
+      "kind": "reference",
+      "url": "https://cityrealty.com/nyc/market-insight/features/future-nyc/anbau-cookfox-condo-near-madison-square-park-reaches-top-floor-sales-launch-horizon/35261",
+      "terms": "reference-only",
+      "use": "Ten-storey and 24-storey parts, setback at the eighteenth floor and relative arrangement of loft, garden and tower. The article reverses the north and south labels."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1290571, BIN 1091569",
+      "use": "Site position, bearing, lot-shaped outline and 274 ft roof height used as the height control.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008257502",
+      "use": "Address 39 West 23rd Street, 25 floors, 2018 lot record, 41.67 by 197.5 ft through lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015579, 1015580, 1015585, 1015588",
+      "use": "Neighboring party walls, street lines and roof heights, used to fit the outline and mask and keep the cantilever clear.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

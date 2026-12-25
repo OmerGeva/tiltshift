@@ -3,8 +3,8 @@
   "id": "washington-dc/house-of-the-temple",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The House of the Temple and its stepped crown. Generalized survey plan. Survey elevations inform the massing. Simplified pedestals and capitals. Sculptural decoration omitted. Original interpretation with approximate details, colors and lighting.",
+  "checked": "2026-12-24",
+  "description": "The House of the Temple with its forecourt, 33-column chamber, two-level rear apse and stone pyramid. Measured inputs: lower plan and apse from the District footprint, terrace and stair extents from the sidewalk survey, 15.38 m median and 41.27 m maximum roof heights from the height statistics, and the published 33-foot column height. Estimates judged by eye from reference photos: the 31 m upper storey, attic, pyramid width, 13 modelled courses, intermediate elevations, stair risers (fewer and wider than built), window counts and sizes, openings behind the north and south colonnades, colors and night lighting. The column arrangement of 10 west, 9 more on each side, 2 rear and 3 on the apse is inferred from photos and agrees with the published total of 33. The two 1915 entrance sphinxes and roof corner ornaments are generalized original shapes without inscriptions or fine carving. The overhead photos were compared visually only, with no tracing or pixel measurement.",
   "sources": [
     {
       "kind": "data",
@@ -19,8 +19,8 @@
     {
       "kind": "data",
       "dataset": "dc-footprints",
-      "record": "OBJECTID 32774",
-      "use": "Plan, alignment and replacement of generated building washington-dc/3/-1_5/7.",
+      "record": "OBJECTID 32774 (OBJECTID 68561 in the live service on 2026-12-24)",
+      "use": "Lower walls, forecourt recess, lower apse radius, alignment and replacement of generated building washington-dc/3/-1_5/7.",
       "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
       "terms": "CC-BY-4.0",
       "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -52,6 +52,52 @@
       "kind": "reference",
       "url": "https://scottishrite.org/blog/about/media-publications/journal/article/sidebar-john-russell-pope-architect-of-the-house-of-the-temple/",
       "use": "Stepped pyramid at the top of the colonnade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-walks",
+      "record": "Live service OBJECTID 15866 and 17852 (Stairs), 14412 (Sidewalk), queried 2026-12-24",
+      "use": "Forecourt stair extents, intermediate flight and pedestal edges.",
+      "url": "https://www.arcgis.com/home/item.html?id=2347fa1f3fd9412dbf11aa6441ddca8b",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Sidewalks. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "District of Columbia OCTO orthophoto, captured 2025-03-27. Overhead check: gray stone pyramid on a set-back attic, square glazed skylight, upper apse with stepped roof inside a wider lower apse, pale lower roofs, full-width forecourt stair.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "District of Columbia OCTO orthophoto, flown 2023-05-06 and 2023-05-10. Second overhead check of the roof levels, entrance pedestals and neighboring buildings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:House_of_the_Temple.JPG",
+      "use": "West front in 2008: ten columns, dark door with hood, tall grilled windows, sphinx pedestals, terrace walls, attic and roof corner ornaments.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:House_of_the_Temple_rear_view.JPG",
+      "use": "Rear: engaged apse columns, four upper windows, one tall main storey over a granite basement with small windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/Staff%20Report_Scotish%20Rite%20Temple%20%28amendment%29_1733%2016th%20Street%20NW_Case%2023-04_0.pdf",
+      "use": "Completion in 1915, entry steps across the entire front, and northeast apse view in Figure 15.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://scottishrite.org/scottish-rite-myths-and-facts/sphinx-symbolism/",
+      "use": "Identification of the two entrance sphinxes by Adolph A. Weinman, 1911 to 1915. Simplified forms only.",
       "terms": "reference-only"
     }
   ]

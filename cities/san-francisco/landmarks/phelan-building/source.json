@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/phelan-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Phelan Building, 760 Market Street, 11 storeys, 1908. The DataSF outline also joins the separate four-storey corner store at 2 Stockton Street, so a simple version of that neighbour is included to keep the block whole. Measured: DataSF outline and mask. USGS laser returns, relative to a 13.3 m street datum, for the main roof, parapet, light court, plant room, pavilion, lift rooms, stack, flagpole, skylight positions and the corner store's roof levels. The laser survey shows a continuous 4 m wide surface near 50.4 m along the Market Street edge. It is absent from the O'Farrell side and from the photos, so it is treated as temporary and the matching O'Farrell cornice level is used. Counted from photos: 14 Market and 13 O'Farrell bays, three windows per bay, eight terra cotta storeys above a dark base, arched top floor and rounded prow. Estimated: storey heights, window sizes, moulding profiles, party wall and court windows, court floor shape, steel roof frames, 2 Stockton's facade, colours and lighting. Ornament is simplified. Signs, lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000308, filtered row 307, pack san-francisco/3/1_2/152",
+      "use": "Location, outline of the Phelan Building and joined 2 Stockton store, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, within 80 m of -122.4056806, 37.7863555",
+      "use": "Roof levels, light court, rooftop structures and skylight positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey ortho-rectified mosaic, captured February 5-8, 2025, 0.25 m, CC0. Checked the triangular roof and light court, the skylight rows on both street wings, the plant room and eight-sided pavilion near the prow, western lift rooms and the lower adjoining roofs at 2 and 48 Stockton. Viewed only. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo metadata: publisher, capture dates, resolution and CC0 terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Phelan_Building",
+      "use": "Name, address, 1908 date, 11 storeys, cream glazed terra cotta, rooftop penthouse."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf156.asp",
+      "use": "Landmark 156 identity, architect, cladding, and cornice and prow appearance in 2008 photos."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Phelan_Building_in_San_Francisco.JPG",
+      "use": "Bay counts, arched top floor, roof pavilion, skylights and the neighbouring store's arches, 2014."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Phelan_Building_2017.jpg",
+      "use": "Prow windows, dark storefront base, flagpole and floor count, 2017."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025: 760 Market, parcel 0328001, 1908, 11 storeys. 2 Stockton, parcel 0328002, 1907, four storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address check: 750-784 Market and 43-75 O'Farrell on parcel 0328001, 790 Market on 0328002."
+    }
+  ]
+}

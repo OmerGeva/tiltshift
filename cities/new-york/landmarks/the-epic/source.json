@@ -3,8 +3,8 @@
   "id": "new-york/the-epic",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The Epic at 125 West 31st Street, including the friary and 32nd Street wing. City of New York Open Data supplies the lot, footprint, 59 floors and 605 ft general roof datum. Simplified CityGML tiers take precedence for the slab (179.5–182.9 m), mechanical enclosure (186.5 m) and upper rim (193.1 m). The two surveys differ by about a metre in plan. Estimated slope, folded bays, floor spacing, entrance recess, planting, rooftop equipment, palette and room lights. Original geometry and styling.",
+  "checked": "2026-12-24",
+  "description": "The Epic at 125 West 31st Street, including the friary and 32nd Street wing. Measured: City of New York Open Data supplies the lot and base footprint, 59 floors, the 605 ft general roof datum and the position of the rooftop cooling unit. Simplified CityGML tiers take precedence for the slab (179.5 m), terrace parapet (182.9 m), west end of the crown (186.5 m) and its highest point (193.1 m). The two surveys differ by about a metre in plan. Estimated by eye from reference photos: floor spacing, the step out at the twelfth floor, height and depth of the window folds, crown curve, pier widths, lobby, friary and 32nd Street wing heights and openings, water tank, planting, palette and occupied rooms. The 2024 city orthophoto was compared with a straight-down view for the terrace, crown enclosure, round tank, cooling unit and friary roof. Its shadows hide most of the 31st Street garden and the 32nd Street terrace, so their planting is illustrative. Original geometry and styling. No signs, logos or lettering.",
   "sources": [
     {
       "kind": "data",
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "nyc-model",
       "record": "DOITT 999549",
-      "use": "CityGML roof tiers from new-york/3/0_2 building 96",
+      "use": "CityGML roof tiers and tower plan steps from new-york/3/0_2 building 96",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,13 +37,34 @@
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.newyorkitecture.com/the-epic/",
-      "use": "Street and skyline photos on both sides show the brick friary, glazed entrances, pale twin piers, window folds and horizontal trim."
+      "use": "Street and skyline photos: pale band at every floor, heavier alternate bands on the recessed bays, folded windows, blank twin east piers, buff brick friary with four bays of arched and paired windows, granite and glass lobby below a planted terrace, and the glass screen over an open ground floor on 32nd Street."
     },
     {
       "kind": "reference",
       "terms": "reference-only",
       "url": "https://www.cityrealty.com/nyc/midtown-west/epic-125-west-31st-street/review/48811",
-      "use": "Identity and address, connected wings, recessed lobby and direction of roof slope."
+      "use": "Identity and address, three-story recessed lobby, friary terrace, angled bulges on the long faces and roofline rising from west to east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fxcollaborative.com/projects/40/the-epic",
+      "use": "Architect's project page: apartments and slight cantilever from the 12th floor, 32nd Street base, blank west pier, convex crown and its warm night lighting. Viewed for facts only. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "City of New York 2024 orthophoto, exact flight date not given. Paved terrace west and south of a walled upper deck, round tank and open bays at the east end, cooling unit on the south terrace, planted friary roof with a long louvred unit. No material incorporated."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1087535, globalid 7f0917cf-de9f-44f9-a40d-8a4d42c57d51",
+      "use": "Position and plan size of the rooftop cooling unit",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
     }
   ]
 }

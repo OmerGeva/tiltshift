@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/hayden-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Hayden Hall, 370 Huntington Avenue, five floors, 1956. The outline, orientation, light court and roof levels come from the city survey. The survey joins Hayden and Richards in one record, so only the Hayden block is clipped. Richards, its low link and all other neighbors stay in the survey. Bay counts, storey levels, window sizes, louvers, colors, doorways, steps and every rooftop unit except the surveyed penthouse and bulkhead are estimates by eye. No permitted close view of the south, east, north or court walls was found, so they repeat the west rhythm. The overhead comparison used the MassGIS spring 2023 orthophoto, viewed only. The city survey dates from 2011 aerial photography.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS_G_5, Model_ID BOS-VOSCJ-FPURC-JC4OG (360-402 Huntington Av, joined Richards and Hayden record)",
+      "use": "Southern block only. Orientation, 60.9 by 36.3 m outline, east light court, 21.0 m main roof, 8.6 m court roof, 24.4 m penthouse and small bulkhead. Also the limits of the north link that remains in the survey.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "BOS_G_5, Model_ID BOS-GFXUB-VG83Y-ARKNO",
+      "use": "Position and extent of the small raised west entrance structure, replaced here by the terrace.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 Aerial Imagery, 15 cm, spring 2023 (exact flight date for this tile not established). White C-shaped roof open to the east, long raised penthouse beside the west front, paired fan units in a northeast equipment yard, small south roof curbs, dark lower court roof with ducts, and a low dark link north to Richards Hall. No image, trace or pixel measurement used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Publisher page for the 2023 imagery. It refused automated access on 2026-12-24, so its statement that the imagery is available for public use and distribution was read in a search result, not on the page. A person should confirm it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bpb-us-e1.wpmucdn.com/sites.northeastern.edu/dist/3/787/files/2023/12/Northeastern-IMP-2013-2023-2012-12-21-1.pdf",
+      "terms": "reference-only",
+      "use": "Facilities table and Figure 1-1 confirm the name, position south of Richards Hall, address 370 Huntington Avenue, 1956 date, five floors above ground and one below. The plan was not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.northeastern.edu/2016/09/07/a-helpful-guide-to-navigating-campus/",
+      "terms": "reference-only",
+      "use": "The article places Hayden Hall behind the Cy Young statue. Its 2016 photo shows pale brick piers, paired stacked windows, upper louvers, a black awning and a raised stone doorway with two lanterns. The statue is not modelled."
+    }
+  ]
+}

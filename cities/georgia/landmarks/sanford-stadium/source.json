@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "georgia/sanford-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The closed east bowl, hedged field, overhanging north third tier, south suites and open west plaza are modeled from the 2018 USGS survey. Local survey frame: metres east and north of -83.375, 33.951. Midfield is at (151.8, -133.2), pitch elevation 185.6 m, and the long axis bears 25.3 degrees clockwise from east, set from goal crossbar returns 109.6 m apart. Measured above the pitch: lower seating 1.1 to 12.6 m, middle deck 23.4 to about 34 m with a 35.3 m rim (36.8 m east), north tier 39.9 to 50.6 m with a 52 m rim, south suite roof 46.3 m with a 47.9 m parapet, video board 16.2 to 35.6 m and 32 m wide, light masts 60.4 m (southeast 50.4 m). Overall plan is about 254 by 230 m including both plazas. Estimated: the 2024 southwest press tower postdates both the survey and the overhead photo. Its 18 m extension continues the measured suite roof and is placed from written accounts and a 2025 photo. The 2018 southwest light mast is omitted because it stood on that site and is absent in 2025 views. Also estimated: the shaded concourse and club balcony, roof light banks, suite glazing, exterior bays and openings, field canopies, flagpoles, tunnel portals, aisle rhythm and seat colours. The whole model is lifted 4.3 m because the pack's 32 m terrain mesh rounds off the valley and would otherwise bury the lower rows. Internal measurements are unchanged, so rims stand about 4 m above their surveyed elevation. End zones, ribbon and screen are blank. The full model is about 21 KB, over the 17 KB guide, because three curved decks need fine facets, stepped rows and aisles across a 250 m bowl. Triangle counts stay within the guide. The separate Sanford Drive bridge deck just west of the plaza is not part of the stadium and is left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "GA_Statewide_B4_2018 · tiles/georgia/survey.npz rows 367-521, cols 522-661 · local bounds x 20..300, y -290..20 m · 22 EPT nodes to depth 10 (237,643 returns)",
+      "use": "Field centre, axis, goal line spacing, deck outlines and heights, suite roof, video board, light masts, ramps and plaza",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/GA_Statewide_B4_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through USGS, tile m_3308305_ne_17_060_20230930, captured 2023-09-30, public domain. Checked the asymmetric bowl, straight west and east field ends, separate north third tier, white south suite roof with plant, west plaza and board, southeast gate plaza, aisle and portal rhythm. It shows the site before the press tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UGA_vs._Marshall_2025_(corner).jpg",
+      "terms": "reference-only",
+      "use": "2025-08-30 view from the northeast. Checked three suite glass bands, the southwest press tower flush with the suites, ribbon, hedge, red seating, west board and absence of the former southwest mast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sanford_Stadium_south_view.jpg",
+      "terms": "reference-only",
+      "use": "2025-08-30 view from the south stand. Checked the north light masts, northwest ramp and tower, silver and red seating, east field canopies and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_north_side_of_the_stadium_seen_in_July_2020.jpg",
+      "terms": "reference-only",
+      "use": "Checked the north concourse, balcony, middle deck, suite band and third tier order, and the twin lamp racks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Sanford_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address, east-west field, expansion history, 2024 hedges and continued use through August 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ajc.com/sports/georgia-bulldogs/sanford-stadium-grows-larger-as-construction-continues-on-685-million-renovation/IY3XDQ6OCBFZLD3HAFQ2L3FWOM",
+      "terms": "reference-only",
+      "use": "The 2024 press tower joins the west end of the south side, with six suites below the press level."
+    }
+  ]
+}

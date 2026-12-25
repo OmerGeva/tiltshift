@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/149-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "149 Second Street (also 92 Natoma Street), the four-story Pacific Glove Works building of 1907 or 1908. Records differ on the year. Measured: L-shaped DataSF footprint and mask, with a 35 cm corner notch squared; USGS laser heights for the gabled front parapet (17.1 m), side parapets, roof slopes, stair bulkhead (19.3 m) and rooftop housings, above local ground at 7.25 m. Laser features were moved 0.9 m on both local axes to register with the footprint. Estimated by eye: story heights, window and pier sizes, storefront divisions, trim, colors, lamps, the partly seen Natoma front, equipment type and occupied rooms. The rear and side walls are left blank for lack of evidence. Original stylized geometry. The tenant's blade sign, lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 7996 (sf16_bldgid 201006.0007997, parcel 3721049). Pack san-francisco/3/2_2/17",
+      "use": "Building location, orientation, L-shaped outline, 16.92 m median height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns within 60 m of -122.3987339, 37.7875261",
+      "use": "Parapet profile, roof slopes, penthouse and rooftop equipment positions and heights above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3721049.pdf",
+      "use": "Identity, address, 1907 date, four stories, stucco over brick, two bays of four double-hung windows per upper floor, aluminum storefronts, intermediate cornice, stepped parapet and one-bay Natoma front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/nat1999000894.aspx",
+      "use": "1908 date, architect John A. Ettler, original tenants, lost cornice, and December 2019 street photos for floor and bay counts, colors, corner brackets, lamps and the edge of the Natoma front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo viewed, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured May 18, 2022. Pale roof, open front half, raised housings and equipment toward the rear, light joint with 163 Second Street and lower 90 Natoma Street behind. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3721 lot 049. Four stories and a basement, 2001 seismic work, 2004 window replacement, no demolition found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll for parcel 3721049. Current address, commercial use, 1907 and four stories."
+    }
+  ]
+}

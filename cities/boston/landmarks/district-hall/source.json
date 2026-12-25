@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/district-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of District Hall, 75 Northern Avenue (Hacin + Associates, 2013), a single-storey pavilion. Measured: outline, folded roof corners, parapet and screen heights, corner marker, skylight and plant positions, from the Bos3D model and 2021 airborne laser returns. By eye or estimated: glass line, soffit and portal under the restaurant roof, doors, window rhythm, steps, colors, lights and tree positions. No facade photo was found for the west wall or the Seaport Boulevard end, so their openings are illustrative. The three-sided marker is modeled blank. Sign lettering is omitted. The building was reported closed but standing in March 2026, and is shown in its designed condition.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "use": "MassGIS overhead orthophoto, captured 18 March to 23 April 2025. Checked that the building stands, that the white low roof, two gray folded roofs, open triangular marker, paired skylights and plant deck are present, and that no neighbor is attached. A temporary tent and construction to the south are omitted. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "use": "MassGIS overhead orthophoto, 2021. Compared the same roof layout, park edge and Northern Avenue apron before the later site works. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archdaily.com/505631/distict-hall-boston-s-public-innovation-center-hacin-associates",
+      "use": "Exterior photographs viewed for facade facts: glass room below a cantilevered white soffit, white fascia, black corrugated boxes on Northern Avenue, silver corrugated park wall with a ridge and fold.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architectmagazine.com/?p=300135",
+      "use": "Identity, 75 Northern Avenue address, architect, 2013 completion, single storey and adjoining park.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.architecturalrecord.com/articles/5986-district-hall",
+      "use": "Two volumes, corrugated metal and glass, standing-seam metal roof and skylights.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bizjournals.com/boston/news/2026/03/05/district-hall-shuttered-no-update.html",
+      "use": "Search summary only, page access was refused. Reported closed and still standing in March 2026.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-Z8BF7-F7PTK-UQN7V, sheet BOS_I_4",
+      "use": "Placement, building outline, roof corner positions and heights, replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 14 EPT nodes to depth 10 within 32 m of 71.0453162 W, 42.3522914 N",
+      "use": "Roof slopes and ridge, parapet and screen heights, marker height, skylights, plant and planting heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "milwaukee-baseball/american-family-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of the ballpark with its roof parked open. The plan, roof edges, arch profiles, podium, tower, track beam and field level were measured in the local 2017 USGS lidar pack; leaves overlap there, so hidden parts of the lower leaves are inferred. Home plate is set 18.44 m behind the surveyed mound on the measured symmetry axis, and the published fence distances fall on the surveyed fence steps to within a few metres. Estimated: seating tier rakes and depths under the roof, the lower stacked leaf, lattice and strut spacing, window bays, wall thickness, screen placement, light banks, colors and night lighting. The video boards use published areas from 2024, later than the survey. The entrance sign is a blank panel, and names, logos, roof artwork, banners and statues are left out. A ground cut opens the sunken field. The pack has no generated building here, so nothing is replaced. Compressed size is about 37 KB, above the usual 17 KB, because the arches, roof lattices, four stepped seating tiers and brick arcades are modeled in the round and visible from every side. The overview has about 4,070 triangles, just above the usual 4,000, to keep every arch and strut on the skyline.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_WI_SEWRPC_2017_LAS_2019, local survey.npz (height 2 m grid, ground 8 m grid), local bounds x -140 to 110 m, y -124 to 134 m from -87.971, 43.028",
+      "use": "All siting and principal dimensions. Heights are height plus ground, above the 183.0 m playing field; surrounding grade is about +5 m. Measured: podium outline and roof +30.0 to +30.5 m; clock tower about 14 x 13 m, top +53 m; fixed roof leaves spring at +46 m and crest at +67.2 m; parked moving leaves crest at +85 m (north) and +79 m (southwest); freestanding arches crest at about +101 m (north) and +94 m (southwest); outfield roof track about 11 m wide at +46 m on a radius of roughly 162-179 m from the hinge; pitcher's mound near x -36, y 35; fence steps, left and right field deck levels. An isolated +104.2 m return at x -7, y 97 is read as a thin mast and left out.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_WI_SEWRPC_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo inspected. USGS/USDA NAIP orthophoto, sheet m_4308757_sw_16_060_20220623, captured 2022-06-23, bounds -87.9745,43.0255 to -87.9675,43.0307. Roof open. Confirms two stacks of leaves fanning from a hinge behind home plate, arches at both edges of the north moving leaf and a pair on the southwest leaf, a dark flat podium roof with rooftop units, the clock tower at the north, the curved outfield track, warning track and mowing pattern. The roof artwork is left out. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/American_Family_Field",
+      "terms": "reference-only",
+      "use": "Identity, 2021 renaming from Miller Park, current use by the Milwaukee Brewers, published fence distances (342, 371, 400, 374 and 337 ft), 56 ft backstop, 2024 video board areas (12,077 and 2,840 sq ft)."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/buildings/WI-01-MI93",
+      "terms": "reference-only",
+      "use": "Search summary only: 154 ft clock tower with belvedere, limestone base and stone cornice. Cross-check of the surveyed tower height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Family_Field_Taken_By_Isaac_Rowlett.jpg",
+      "terms": "reference-only",
+      "use": "Home plate side: seven arched entrance bays, brick, limestone base and cornice, green end walls, glazed side under the roof truss, hinge tripod and arch arrangement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miller_Park_in_2007.jpg",
+      "terms": "reference-only",
+      "use": "Oblique from the southeast: alternate solid and glazed outfield bays, pale track beam, brick corner blocks, roof edge lattices."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_American_Family_Field_before_game_2_of_the_2026_World_Series,_near_home_plate_gate.jpg",
+      "terms": "reference-only",
+      "use": "Present appearance of the home plate entrance in October 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miller_Park_from_outside.JPG",
+      "terms": "reference-only",
+      "use": "Arched window divisions, clock faces and belvedere."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miller_Park_(20801025655).jpg",
+      "terms": "reference-only",
+      "use": "Four seating levels, dark green seats, screen position, foul poles and infield shape."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Milwaukee_Miller_Park_2009.jpg",
+      "terms": "reference-only",
+      "use": "Roof lattice, light banks along the lower chord and window wall above the top deck."
+    }
+  ]
+}

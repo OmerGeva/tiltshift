@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "virginia/rotunda",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Rotunda, University of Virginia, as it stands after the 2012-2016 restoration. Original drawing fitted to USGS lidar. MEASURED (metres, heights above 174.0 m): dome centre at local x 53.09, y 70.85, from a sphere fit to 2015 returns (median residual 0.12); long axis turned 23.0 degrees clockwise from north, from wall alignment; site bounds local x 8..99, y 28..116; oculus apex 26.5, curb 25.8 at radius 2.4, stepped dome profile from 0.5 m radial medians, attic cornice top 19.8 at radius 11.9, portico ridge 18.7 falling 0.40 per metre to an eave of 15.5; attic block to 12.5 north and south of centre; south porch edge 20.5, shallower north porch edge 15.7; wing roofs 4.9 with balustrades to 5.95; wing envelope 33.8 east and west, 20.6 north and south, court 29.5 by 10.5; Lawn 2.3, courts 0.5-0.6, north landing 0.95 and lower plaza -2.2. SURVEY CAUTION: the survey dates from the restoration. Flat returns at 9.2, 11.7, 14.2, 15.5 and 18.2 m beside the drum and porches are read as scaffold decks and were not modelled. They blur the exact cornice projection and porch edges by about 0.5 m. ESTIMATED: column diameter and centres, entablature divisions, drum radius below the cornice (checked against the published 77 ft diameter), five windows a side on the drum, all opening sizes, wing bay spacing, both court walls and the east and west wing ends, stair counts, planting, colours and lit rooms. The map terrain has 32 m cells and lies up to 1.3 m below the surveyed ground, so a graded lawn apron on the south and a planted bank on the north join the surveyed levels to it. The pavilions, the plaza and its Jefferson statue, plaques and lettering are left out. No generated building exists here to replace.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "VA_ChesapeakeBaySouth_2015 EPT, all 24 nodes intersecting local x 0..115 m, y -5..130 m (178,077 returns), and survey.npz pixels in the same bounds",
+      "use": "Placement, 23.0 degree clockwise axis, plan extents, dome profile, roof, terrace, stair and ground heights. Heights are metres above NAVD88 174.0 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/VA_ChesapeakeBaySouth_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP via USGS The National Map, image m_3807860_se_17_060_20231023, captured 2023-10-23. Inspected for the finished white stepped dome, round oculus, two gabled porches with the south one deeper, four pale wing roofs around two courts, and the separate pavilions south of the wings. Not traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/The_Rotunda_(University_of_Virginia)",
+      "use": "Identity, 77 ft published height and diameter, 2012-2016 restoration and reopening in September 2016.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rotunda_UVa_from_the_south_east.jpg",
+      "use": "South porch three bays deep, six front columns, clock, window types, fanlights and balustrade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Rotunda_at_The_University_of_Virginia,_Charlottesville,_Virginia.jpg",
+      "use": "North front in 2018. Shallow porch, clock, two stair flights, wing doors, sashes and blind arches.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rotunda_-_University_of_Virginia_-_Charlottesville_-_Virginia_-_USA_-_03_(47011058204).jpg",
+      "use": "White capitals, marble steps, railings and wing passage in 2019.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Virginia_Rotunda,_Charlottesville,_Virginia_LCCN2011630779.tif",
+      "use": "Lawn front, count of wing fanlights and drum window rhythm.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:UVA_Rotunda_2016.jpg",
+      "use": "Night character. Lit porch, oculus and wing fanlights.",
+      "terms": "reference-only"
+    }
+  ]
+}

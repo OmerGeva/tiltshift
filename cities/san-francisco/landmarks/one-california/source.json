@@ -3,8 +3,8 @@
   "id": "san-francisco/one-california",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "One California. DataSF footprint and mask. Estimated height reference 134 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "One California. Original stylized reconstruction. Measured: DataSF outline, position and mask. USGS lidar gives, above the surrounding ground, the parapet at 137 m, roof deck 132.2 m, penthouse 136.6 m, cooling-tower well 126.8 m, arcade beam ledge 7.7 m, the 1.15 m glass recess and the size and position of roof units. The published height is 133.5 m; the model follows the lidar parapet. Lidar plan positions were shifted about 1 m to fit the DataSF outline. Counted by eye in photos: eight bays a side, one bay at each cut corner, one louvred floor. Estimated: 31 equal storeys above the arcade, louvre level, glass head and fluted crown heights, pier width, arcade soffit and depth, lobby bays, fan count, colors and lit rooms. Corporate signs are left out. The low octagonal pavilion to the east is a separate survey building and is unchanged.",
   "sources": [
     {
       "kind": "data",
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1657.17, 1912.30 m, radius 67 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT, all nodes to full depth within 45 m of -122.39718971, 37.7932291. Ground median 3.45 m from class 2 returns",
+      "use": "Parapet, deck, penthouse, plant and well heights and positions, arcade beam ledge, and glass recess from facade returns.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,42 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey 4-band ortho mosaic, 0.25 m, captured 2025-02-05 to 2025-02-08, CC0. Viewed only. Checked the pale parapet rim, sunken deck, central penthouse longer east to west, cooling-tower row on the west side, small units around the deck, white piers and the separate octagonal pavilion to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Terms, resolution and capture dates of the NOAA overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/?p=4711",
+      "use": "Facade materials: sandblasted white concrete columns and a dark curtain wall. Photos checked for beveled piers, open arcade, light beam above it and two panes per bay."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_California",
+      "use": "Completion in 1969, 32 stories and 133.5 m published height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_California_2021.jpg",
+      "use": "Bay count, glazed cut corners, louvred floor and fluted head below the plain crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_California_Street_San_Francisco_2019.jpg",
+      "use": "Relationship to the low pavilion, spandrel banding and crown."
     }
   ]
 }

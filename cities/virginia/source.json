@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "virginia",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar VA_ChesapeakeBaySouth_2015",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/VA_ChesapeakeBaySouth_2015/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "cd24e70a8d486bfb59f6ea5555a180ff31ca637a5b03d03eea0d46d525fcd483",
+    "survey.npz": "79311d0fb6ecbf8bce10c61d2b8466429761c27a190ed6fe57a585440dd76231"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 51540",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_51540_roads.zip": "31aa5a1542d1a60d08b5a27579d1dd37da9d15cccb416034d989b5d7c93e1dae"
+   }
+  }
+ }
+}

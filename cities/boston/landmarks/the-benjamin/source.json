@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "boston/the-benjamin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 22-storey residential tower and three-storey retail base at 25 Northern Avenue. Outline, main roof levels and the larger rooftop units follow the Boston 3D survey (2021 photogrammetry). Floor spacing is the surveyed height divided by 19 residential floors. Bay widths, balcony sizes and levels, corner rounding, base band heights, planting, pool size and position, ducts, colors and night lighting are estimates by eye. No permitted photograph of the plaza side was found, so the plaza elevation and most of the Northern Avenue base are estimated from the visible sides. The sidewalk canopies and the VIA building next door are separate survey records and stay in place. Signs and tenant graphics are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-1RXF1-AZK12-DLD6F (sheet BOS_I_4, catalog name Seaport Square Blocks B & C, parcel 0602641200)",
+      "use": "Placement, footprint, podium roof at 18.0 m, pool deck at 19.2 m, tower roof at 78.1 m, cooling well, rooftop plant slabs and trellis height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead imagery, spring 2025 (flown 18 March to 23 April 2025). Viewed only: white V-shaped tower roof, dark cooling well with fans in the west wing, long air handlers and curved ducts, planted roof terrace with crescent beds above Sleeper Street, paved pool court between the wings, white parapet on the boulevard and plaza edges, separate VIA block across the plaza. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.elkus-manfredi.com/project/one-seaport",
+      "terms": "reference-only",
+      "use": "Architect's page and photographs: three-storey retail base, 22-storey tower, blue glass, two slipped south volumes with a pale slot, balcony groups on the Sleeper Street side, white banded rounded corner, dark-framed base, pool court and glazed residents' entrance. Facts and appearance only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/BCCE_All_Addresses_06162026/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "City address table: 25 Northern Ave belongs to parcel 0602641200, the parcel listed for the survey model. Address check only."
+    }
+  ]
+}

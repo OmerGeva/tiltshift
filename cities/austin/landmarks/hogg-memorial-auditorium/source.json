@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/hogg-memorial-auditorium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1933 auditorium, still standing and reopened after its 2021–2023 renovation. Measured from the 2017 lidar and 2023 municipal outline: axis, plan extents, ledge above the base, eaves, roof slopes and flats, parapets, stage monitor and height of the front corner urns. The lidar was moved about 1.6 m north to centre it on the municipal outline. Estimated by eye: window and door sizes and spacing, loggia depth and piers, balcony, railing, brackets, urn profile, wall positions beneath the eaves and all colours. The west service face, stage wing windows and some side openings had no clear photograph and are illustrative. Night occupancy is invented. Carved faces are replaced by plain discs, and lettering is omitted. Overhead check used 60 cm NAIP photographs. Capital Area 2019 and 2021 image services returned only a checkerboard placeholder at this site.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 527965 (3/0_4/5)",
+      "use": "Site selection, outline, axis and maximum height. The replacement mask covers this one survey building.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 39003 · 2300 WHITIS AVE",
+      "use": "Current address match at the building.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.7406196, 30.2868944",
+      "use": "Roof tiers, eaves, slopes, parapets, stage monitor, corner finial positions, ledge above the base and ground levels on each side. Horizontal positions are recentred on the municipal outline.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP20_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead photograph, 2020 season, served by the Texas Geographic Information Office. Checked clay slopes north and south of a flat hall roof, hipped stage roof with a long grey monitor, flat front block, four lower corner roofs and the separate Texas Union to the west."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS and USDA overhead photograph, capture date not returned by the service. Shows the same roof layout with renovation materials on the flat roofs, which are treated as temporary and omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hogg_memorial_auditorium_ut_austin_2014.jpg",
+      "terms": "reference-only",
+      "use": "Three-bay loggia, square piers, clay canopy, central pediment, rusticated base, corner urns, side brackets and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.utexas.edu/2023/10/19/hogg-heaven",
+      "terms": "reference-only",
+      "use": "Completion in 1933, clay tile reinstalled in the renovation, current front view, three tall windows over three wide ones, and a 1937 view of the roof and south side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.traditionalbuilding.com/hogg-memorial-auditorium-renovation-earns-leed-platinum-at-ut-austin",
+      "terms": "reference-only",
+      "use": "Limestone exterior retained, three sets of formerly covered side windows facing the service alley, and medallion positions."
+    }
+  ]
+}

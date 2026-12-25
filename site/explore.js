@@ -1,9 +1,10 @@
 import {enableShare,viewport} from './ui/share.js'
 import {isNight} from './ui/theme.js'
-import {somerset} from './ui/somerset.js'
+import {homes} from './ui/homes.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
+import {worldCities,cityView,cityNear} from './ui/world-cities.js'
 import {loadStations,placesFor,stationCredit} from './ui/places.js'
 import {addSearch} from './ui/search.js'
 import {addPin} from './ui/found.js'
@@ -20,6 +21,11 @@ const readView=()=>{
 let viewpoint=readView()
 const {windows,first}=typeof __TERRAIN__==='undefined'?{}:__TERRAIN__
 const preferred=query.get('city'),placeId=query.get('place')
+// These have a view but no pack, so they open like a shared camera.
+if(!viewpoint.center)viewpoint=cityView(preferred)??viewpoint
+const listCities=()=>worldCities.map(c=>new Option(c.name,c.id))
+const near=()=>viewpoint.center&&cityNear(viewpoint.center,viewpoint.zoom)?.id
+city.append(...listCities())
 const opening=viewpoint.center?undefined:Array.from(city.options).find(o=>o.value===preferred)?.value||
   (preferred||placeId?undefined:city.value)
 let redirect=startFiles(opening,{
@@ -65,6 +71,7 @@ else{
   const waiting=new Option(viewpoint.center?'World':'Places','',true,true)
   waiting.disabled=waiting.hidden=true
   city.add(waiting,0)
+  if(near())city.value=near()
 }
 earlyMenu(opening,placeId)
 city.onchange=()=>{
@@ -89,7 +96,24 @@ function styleControls(scene){
     colors();updateURL()
   }
 }
+// Load the selected model's public credit history independently of drawing.
+// A late response from the previous selection must never replace this one.
+let creditKey,creditRequest
+function loadCredits(){
+  const key=city.value&&place.value?city.value+'/'+place.value:''
+  if(!window.map||key===creditKey||!['tiltshiftmaps.com','www.tiltshiftmaps.com'].includes(location.hostname))return
+  creditKey=key
+  creditRequest?.abort()
+  window.map.modelHistory=null
+  if(!key)return
+  creditRequest=new AbortController()
+  fetch('/api/models/'+key+'/history',{signal:creditRequest.signal,priority:'low'})
+    .then(response=>response.ok?response.json():null)
+    .then(data=>{if(key===creditKey&&data?.model===key)window.map.modelHistory=data})
+    .catch(()=>{}) // The map must also work offline and before the first import.
+}
 function updateURL(){
+  loadCredits()
   ride.hidden=place.value!=='roosevelt-tram'
   const search=new URLSearchParams()
   if(city.value)search.set('city',city.value)
@@ -126,11 +150,11 @@ function attribution(cities){
 async function start(){
   const {createMap,loadCatalog,drawStill}=await import('./instant/instant.js')
   const catalog=await initialCatalog(loadCatalog)
-  if(!catalog.cities.some(c=>c.id==='somerset'))catalog.cities.push(somerset())
+  for(const home of homes())if(!catalog.cities.some(c=>c.id===home.id))catalog.cities.push(home)
   redirect=undefined
   const cities=catalog.cities.filter(c=>c.places.length)
   finder.index(cities)
-  if(requested)viewpoint={}
+  if(requested)viewpoint=cityView(requested)??{}
   const at=viewpoint.center&&regionAt(catalog.cities,[...viewpoint.center,viewpoint.zoom])
   const region=viewpoint.center?at:cities.find(c=>c.id===(requested||preferred))||
     cities.find(c=>c.places.some(l=>l.id===placeId))||cities.find(c=>c.id==='new-york')||cities[0]
@@ -141,8 +165,8 @@ async function start(){
   // supplied the data when the user opens a worldwide view.
   const world=new Option('World','')
   world.disabled=world.hidden=true
-  city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)))
-  city.value=region?.places.length?region.id:''
+  city.replaceChildren(world,...cities.map(c=>new Option(c.name,c.id)),...listCities())
+  city.value=region?.places.length?region.id:near()??''
   function populate(id,browsing=false){
     const choices=cities.find(r=>r.id===city.value)?.places.filter(l=>l.group!=='detail'||l.id===id)??[]
     place.closest('nav').hidden=!choices.length
@@ -171,7 +195,7 @@ async function start(){
   let scene
   const policy=()=>({places:placesFor(city.value),destination:place.value||undefined,safeAreas:controls.areas})
   const refreshLabels=()=>scene?.setLabelOptions(policy())
-  const controls=labelAreas($('map'),'.pane,.maplibregl-ctrl-attrib',refreshLabels)
+  const controls=labelAreas($('map'),'.pane,#credits',refreshLabels)
   // Only MapLibre needs this sheet. Give the first streets and their
   // landmark the connection until the preview draws. A stalled preview
   // can still fall back to MapLibre, so don't wait indefinitely.
@@ -185,8 +209,9 @@ async function start(){
   const timer=setTimeout(styleHost,1500)
   const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
-    landCover:!query.has('local'),
-    city:city.value||undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
+    worldTerrain:query.get('renderer')==='webgpu'||query.has('local')?undefined:'us',
+    landCover:query.has('local')?false:typeof __COVER__==='undefined'?true:__COVER__,
+    city:region?.places.length?city.value:undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
     attributionControl:false,terrainWindows:windows,onFirstView(first){
       styleHost()
@@ -235,31 +260,75 @@ async function start(){
   // Stops join the names once the opening view has everything it needs.
   layer.whenIdle().then(loadStations).then(refreshLabels).catch(e=>console.warn(e.message))
   map.once('remove',controls.remove)
-  // City credits can wrap onto several lines. Keep the selector above them.
-  function fitCredits(node){
-    document.documentElement.style.setProperty('--credit-height',node.offsetHeight+'px')
+  const bar=$('credits'),panel=$('source-panel')
+  let credits,sourceText,privateView=false
+  // MapLibre separates its sanitized credits with a text node. Keep each
+  // provider's own wording and links together, including multi-link credits.
+  function listSources(){
+    const rows=[]
+    let row=document.createElement('li')
+    for(const item of sourceText.childNodes){
+      if(item.nodeType===Node.TEXT_NODE&&item.textContent.trim()==='|'){
+        rows.push(row)
+        row=document.createElement('li')
+      }else row.append(item.cloneNode(true))
+    }
+    if(row.hasChildNodes())rows.push(row)
+    const list=$('source-list')
+    list.replaceChildren(...rows)
+    for(const link of list.querySelectorAll('a')){
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+    }
   }
-  const creditSize=new ResizeObserver(([{target}])=>{
-    fitCredits(target)
-    // Refresh the label observer outside this resize notification.
-    requestAnimationFrame(()=>{if(target.isConnected)controls.refresh()})
+  const updates=new MutationObserver(()=>{if(panel.open)listSources()})
+  $('sources').onclick=()=>{
+    // WebKit leaves focus on the map after a pointer click. Give the
+    // native dialog a return target for Escape and the close button.
+    $('sources').focus({preventScroll:true})
+    listSources()
+    panel.showModal()
+  }
+  panel.onclick=e=>{
+    if(e.target!==panel)return
+    const box=panel.getBoundingClientRect()
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)panel.close()
+  }
+  // Show the map credits once on entry. Region changes update the panel
+  // without restarting the timer or moving focus out of the dialog.
+  bar.hidden=false
+  bar.querySelector('span').hidden=query.has('local')
+  const listeners=new AbortController()
+  const collapse=()=>{
+    bar.classList.add('settled')
+    listeners.abort()
+    clearTimeout(timeout)
+  }
+  const timeout=setTimeout(collapse,5000)
+  for(const type of ['pointerdown','wheel','keydown'])
+    $('map').addEventListener(type,collapse,{capture:true,passive:true,signal:listeners.signal})
+  for(const id of ['plus','minus','north'])$(id).addEventListener('click',collapse,{signal:listeners.signal})
+  controls.refresh()
+  map.once('remove',()=>{
+    collapse()
+    updates.disconnect()
+    credits?.onRemove()
+    panel.close()
+    bar.hidden=true
   })
-  map.once('remove',()=>creditSize.disconnect())
-  let credits,privateView=false
-  function credit(region){
-    creditSize.disconnect()
-    if(credits)map.removeControl(credits)
-    const customAttribution=attribution(region?[region]:[])
-    if(region&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
-    if(region)customAttribution.push(stationCredit)
+  function credit(regions){
+    updates.disconnect()
+    credits?.onRemove()
+    const customAttribution=attribution(regions)
+    if(regions.length&&layer.landCoverAttribution)customAttribution.push(layer.landCoverAttribution)
+    if(regions.length)customAttribution.push(stationCredit)
     credits=new library.AttributionControl({compact:false,customAttribution})
-    map.addControl(credits)
-    const node=$('map').querySelector('.maplibregl-ctrl-attrib')
-    fitCredits(node)
-    creditSize.observe(node)
-    controls.refresh()
+    // Keep MapLibre's sanitization, deduplication and live source updates.
+    sourceText=credits.onAdd(map).querySelector('.maplibregl-ctrl-attrib-inner')
+    updates.observe(sourceText,{childList:true})
+    if(panel.open)listSources()
   }
-  credit(region)
+  credit(region?[region]:[])
   $('locate').onclick=null
   const locating=addLocation(map,$('locate'),notify,library)
   if(locateRequested)void (async()=>{
@@ -325,6 +394,7 @@ async function start(){
     // A location fix should never turn into a share link.
     if(riding||privateView||event.geolocateSource||locating())return
     viewpoint=layer.getView()
+    if(cityView(city.value)&&!near()){city.value='';populate(undefined,true)}
     updateURL()
   })
   if(touched)viewpoint=layer.getView()
@@ -350,6 +420,14 @@ async function start(){
     viewpoint={}
     privateView=false
     refreshLabels()
+    const target=cityView(city.value)
+    if(target){
+      const {altitude,...view}=target
+      map.flyTo({...view,elevation:altitude,duration:3200})
+      viewpoint=target
+      updateURL()
+      return
+    }
     // A second choice can synchronously finish the previous flight.
     choosing=true
     try{layer.setTime(0).show(place.value,{city:city.value})}
@@ -370,7 +448,7 @@ async function start(){
   })
   map.on('dblclick',()=>clearTimeout(clickTimer))
   layer.addEventListener('region',()=>{
-    credit(catalog.cities.find(r=>r.id===layer.city))
+    credit(layer.regions)
     if(layer.city&&city.value!==layer.city&&cities.some(r=>r.id===layer.city)&&!map.isMoving()){
       city.value=layer.city;populate(undefined,true);refreshLabels();updateURL()
     }

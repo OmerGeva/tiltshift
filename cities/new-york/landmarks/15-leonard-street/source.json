@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "new-york/15-leonard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the nine-storey 2015 condominium by The Turett Collaborative. NYC footprints set position, orientation, the 18.1 m front and most outer edges. 2017 lidar, shifted about 1 m to agree with the footprint, sets the 26.1 m terrace, 29.75 m deck, 33.2 m penthouse roof, 36.0 to 37.8 m bulkheads, 4.85 m west garage and rear steps. Storey spacing, window widths, steel, canopy, planting, equipment sizes, colors and lit rooms are estimates informed by photos. The rear openings are inferred, since no usable rear view was found. Street numbers are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1262795, BIN 1089431",
+      "use": "Site, orientation, 18.1 m street front, rear outline, 119 ft roof height, 2015 construction. Neighbor BINs 1002013 and 1002009 bound the garage and east wall.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001797507, 15 Leonard Street",
+      "use": "Address, nine floors and six units. Its 1940 year describes the earlier lot and was not used.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_980200.copc.laz, 32 m each side of E 583785.80 N 4508022.30 (EPSG:6347)",
+      "use": "2017 NYC lidar. Terrace, penthouse, bulkhead, west garage and rear roof heights and extents relative to the street. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC orthoimagery, level 20 tiles around row 394221, column 308724; exact flight date not stated. Pale penthouse roof with two offset bulkheads, equipment on its east side, front planting, lower east deck with a white rooftop box. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/2017/03/14/new-building-report-card-15-leonard/",
+      "use": "Nine storeys with the top two set back, west garage, five street entrances, glass canopy and brick sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/wp-content/uploads/2017/02/15-Leonard-from-west.jpg",
+      "use": "Order of broad, slim and paired windows by floor, steel beams, west brick step and garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/wp-content/uploads/2017/02/15-Leonard-from-across-Leonard-on-east-side.jpg",
+      "use": "East wall openings and stepped brick profile, window order and glass penthouse."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/wp-content/uploads/2017/02/15-Leonard-street-level.jpg",
+      "use": "Ground floor openings, garage door divisions, canopy supports and spandrel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tribecacitizen.com/wp-content/uploads/2017/02/15-Leonard-penthouse-nub.jpg",
+      "use": "Penthouse front, guardrail, pale bulkhead and fascia."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/turett/project/15-leonard-street",
+      "use": "Architect, seven-storey street front, two-storey penthouse, red brick, steel and channel glass."
+    }
+  ]
+}

@@ -58,6 +58,6 @@ export function upright(angle:number,last?:number) {
   return a;
 }
 export function face(role:number) {
-  const weight=role===3?690:role===2?670:role===1?630:600;
+  const weight=role===3?570:role===2?670:role===1?630:600;
   return weight+' 16px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
 }

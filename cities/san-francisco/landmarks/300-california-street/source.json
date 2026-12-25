@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/300-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "300 California Street, also addressed 320 California and 255 Battery. Existing eight-story office building of 1946. Measured from lidar above local grade: roof 33.2 m, parapet about 34.45 m, elevator house 40.2 m, wall planes, roof plant extents and heights, canopy at 5.15 m and fire escape landings, whose 3.86 m step sets the floor spacing. The lidar places the south wall about 1 m outside the DataSF outline, so wall planes follow the lidar. Estimated: window strip, pier, spandrel and storefront widths, Halleck Street window spacing, colors, lighting, roof flashing pads, pipes and walkways. The four-story addition approved in 2013 was not built and is not shown. Signs are omitted. Ground-floor alterations permitted after 2018 are simplified. Overhead comparison used public USGS NAIP imagery from May 2022.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 2055, sf16_bldgid 201006.0002056, mblr SF0238002. Pack san-francisco/3/2_3/48",
+      "use": "Site position, rectangular plan and orientation. Neighbor footprints checked for clearance.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 45 m square around -122.4003493, 37.7934596",
+      "use": "Wall planes, parapet, roof and penthouse heights, rooftop equipment extents, entrance canopy and fire escape landings.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, item m_3712213_se_10_060_20220518, captured 2022-05-18. Observed a rectangular dark flat roof with pale parapet, pale equipment mostly on the west half and scattered pale pads to the east, with the taller neighbor close on the west. North part in shadow. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sfplanning.s3.amazonaws.com/default/files/meetingarchive/planning_dept/commissions.sfplanning.org/cpcpackets/2012.0605BEKUX.pdf",
+      "terms": "reference-only",
+      "use": "Existing-building facts and photos: 1946, eight stories, 2-3-3-3-3-2 window strip counts on both main fronts, plaster piers, granite base, Battery fire escape and louver, Halleck punched windows and roof equipment types. Drawings not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only",
+      "use": "Assessor roll 2025, parcel 0238002: address 300-320 California, office use, built 1946, eight stories."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Building permits for block 0238 lot 002: 2023 to 2026 permits still describe the eight-story building. 2018-2019 ground-floor storefront changes noted."
+    }
+  ]
+}

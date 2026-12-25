@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "memphis-arena/fedexforum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the FedExForum complex at 191 Beale Street: round arena, plaza lobby and practice wing, box office, attached garage with its curved exit ramp, and the brick range joined to the garage on the west street. These form one continuous mass in the survey. Measured from USGS lidar: position, plan outlines at 2 m resolution, roof heights, dome profile, central mast, penthouse, ramp slope and garage light positions. Estimated, because top returns cannot show them: drum wall radius below the canopy, canopy thickness and brackets, height of the red and tan bands, bay spacing, window sizes, yard equipment, forecourt paving limits and its six lamps, garage openings, materials and night lighting. The central mast rests on one or two returns and its thickness is estimated. The bowl and court are enclosed by the opaque roof and are not modelled. No lettering, logos, roof graphics, banners or murals are drawn. The survey ground has a false rise of up to 7 m under the north-west wing, which the building covers except for a small shoulder of about 2 m on the north edge. Survey flown 2017; no later exterior change was found, though a major renovation was in planning in 2026. No generated building existed here, so nothing is replaced. The permitted overhead photo was compared by eye only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_TN_ShelbyCo_2017_LAS_2019 local survey.npz (sha256 46c42ba921581e17f3e95dd3977fbcd9125d2d8f37eafaa3559cb071b16a9c10); 2 m height cells in local bounds x -150..128 m, y -96..108 m (rows 464..565, columns 437..575) and 8 m ground cells beneath",
+      "use": "Circle fit to the round roof edge gives centre x 47.92, y 24.27 m and radius 72.2 m (residual 0.7 m). Ring medians: 40.9 m crown, 27.5-27.8 m at the dome foot (r 61-63), 30 m at the canopy edge (r 71), 48.0 m highest central return (mast). Heights combined with ground, relative to 75.98 m at the centre: west wing roof 15.5, its plaza edge about 17.3, penthouse 33.4, shelf 21.4, garage deck 13.1, west brick range 16.1, corner blocks 15.4-15.6, south-east shaft about 25.7 m. Outlines, exit ramp slope and 26 garage roof lights near 20.5 m also come from these cells.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TN_ShelbyCo_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-10024700,4182400,-10024150,4182950&bboxSR=3857&imageSR=3857&size=1200,1200&format=png&f=image",
+      "use": "Overhead photo, USGS National Map NAIP imagery, capture date not stated in the export. White round roof inside a separate grey ring, white penthouse on the south-west side, grey plaza wing with rooftop units, open framed yard at the south-east corner, garage deck and curved ramp on the south. Visual comparison only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FedExForum.jpg",
+      "use": "Plaza front: dark glass in wide bays with pale crossbars, dark columns, projecting silver roof edge, glass doors, curved box office with a red band.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FedExForum_at_night.jpg",
+      "use": "2022 view. Downlights below the lobby roof edge, bright ground floor, mostly dark upper glass.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FedEx_Forum_Memphis_TN_2013-01-13003.jpg",
+      "use": "East side materials and order: brick base, mottled red panels, tan ribbed upper wall, bracketed canopy, tan shaft, glazed entry and brick corner blocks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FedEx_Forum_Memphis_TN_2013-01-13001.jpg",
+      "use": "South-east silhouette, central mast and mechanical corner.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:FedExForum_exterior_2014_.jpg",
+      "use": "Plaza setting and brick range beside the garage.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/FedExForum",
+      "use": "Identity, address, 2004 opening, continued use as an arena, and playing floor below ground level.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://dailymemphian.com/article/54180/breakdown-550-million-memphis-fedexforum-renovation",
+      "use": "Status check: existing venue with a planned renovation. Search summary only, article body not read.",
+      "terms": "reference-only"
+    }
+  ]
+}

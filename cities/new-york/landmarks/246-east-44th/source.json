@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "new-york/246-east-44th",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original interpretation of 246 East 44th Street. NYC Open Data supplies the outline, street angle and 17.61 m roof height. City lot data supplies five floors and the shop below four homes. The street front is an estimate: no usable, permitted photograph of it was found on Wikimedia Commons, in the restaurant's own site or in listing pages, several of which refused access. Three window bays, brick and trim colors, storefront layout, awning, cornice, floor heights and lighting are illustrative. The 2024 city aerial was inspected by eye for roof layout. Parapet, bulkhead and vent sizes are estimates. The large water tank seen behind the lot belongs to the neighbor and is not modeled. A 2025 permit for a temporary sidewalk shed is omitted. No signs or lettering. NYC inputs retain their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037567, DOITT 415300. Neighbors BIN 1084824, 1037561 and 1037562 to 1037566",
+      "use": "Site, 7.0 by 23.0 m outline, street angle, 57.77 ft roof height, replacement mask and exposed party walls.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013170128",
+      "use": "Address, five floors, 1910 year, S4 class, shop area and four homes.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 orthoimagery, published as NYC_Orthos_2024, exact capture day not stated. Tile level 20 seen by eye: one gray roof, pale coping on the street edge, small box near the west side, lower roofs to the east, water tank behind. No measurements or imagery taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "Building permit filings for BIN 1037567: five stories, ground floor restaurant, elevator lobby and 1996 conversion of four floors to homes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "terms": "reference-only",
+      "use": "May 2025 sidewalk shed permit. Shows the building standing, shed omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/43nn-pn8j",
+      "terms": "reference-only",
+      "use": "Restaurant inspection listing confirms a restaurant at this address and BIN."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/turtle-bay-united-nations/246-east-44th-street/44",
+      "terms": "reference-only",
+      "use": "Address, five floors, four apartments and 1910 date cross-check."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:India_UN_Mission_235_E43_jeh.jpg",
+      "terms": "reference-only",
+      "use": "Red granite neighbor to the west, for setting only."
+    }
+  ]
+}

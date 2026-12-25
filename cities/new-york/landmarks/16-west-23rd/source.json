@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/16-west-23rd",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Five-story dwelling of 1857 converted to shops and offices, on the south side of West 23rd Street. Measured: footprint, rotation, 21.03 m roof height, cooling tower plans. Approximate from sparse airborne lidar: roof deck steps, parapet levels, three sloping roof hoods, low flat box and equipment height. Estimated: story heights, bay and pier widths, window recess, colors, rear openings, third equipment unit and small roof fittings, current shopfront and lit rooms. The rear wall stays on the city footprint, although lidar roof returns run about 1.5 m farther south. The 2024 overhead photo has most of the rear roof in shadow. No signs or lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1015569, DOITT 438928",
+      "use": "Site, outline, rotation, 68.99 ft roof height and survey replacement.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008240048, 16 WEST 23 STREET, Manhattan",
+      "use": "Address, five stories, 20 by 92 ft building and class O5.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1015569, two towers",
+      "use": "Position and plan size of the two rear rooftop cooling towers.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes within 35 m of -73.990452, 40.7416133",
+      "use": "Roof deck levels and approximate extents and heights of the roof hoods and equipment above local ground returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 overhead photo, exact day not stated. Checked by eye: long narrow roof, pale front parapet, dark sloping hood behind it, further crosswise hoods, west parapet, a row of equipment near the rear and attached neighbors on both sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report2_LPC_ladies_mile.pdf",
+      "use": "Landmarks Preservation Commission Ladies' Mile report, pages 906-907. Checked address, block and lot, 1857 and 1913 dates, stucco upper floors with three-window bands, second-floor pivoting sash, curved center head, missing cornice and visible roof projection."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://daytoninmanhattan.blogspot.com/2011/03/from-wharton-to-tacos-no-14-west-23rd.html",
+      "use": "Street photo of No. 14 with No. 16 beside it. Checked colors, door position, cream second floor, dark ledge and teal sash."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Flatiron_District_March_2023_020.jpg",
+      "use": "March 2023 street photo. Checked that the building stands, its three-part window bands, plain parapet, dark roof hood and relative height of neighbors."
+    }
+  ]
+}

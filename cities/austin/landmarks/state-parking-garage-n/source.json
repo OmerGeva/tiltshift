@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "id": "austin/state-parking-garage-n",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "State of Texas parking garage with a district cooling plant on its southeast corner. Footprint, bearing and the maximum height come from the municipal survey. Laser returns give the split roof decks, ramps, east parapet and pipe rail, stair roofs and 2017 plant heights. The paved crossings fix the Nueces and San Antonio vehicle entries. Bay counts, opening sizes, storey spacing below the roof, joints, entry clearances, roof lamps, stall lines, colours and night lighting are estimates. Only the San Antonio Street face was seen in a usable photo. The same precast pattern on the other three faces, and the louvred walls around the plant, are interpretations. The open steel frame and two cooling cells north of the original eight postdate the laser survey. Their extent and height are estimated by eye. The City sought council approval in September 2026 to replace the cooling towers, so the model shows the arrangement before that work.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 505683 (3/-2_0/34)",
+      "use": "Outer footprint of about 80.6 by 83.6 m, centre, bearing and highest point of 107.09 ft (32.64 m) above grade.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 314677 · 310 SAN ANTONIO ST; OBJECTID 331643 · 311 NUECES ST",
+      "use": "Address points inside the footprint. The operator uses 300 San Antonio Street.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2, 3097433c1 · local centre -97.7487998, 30.2671657",
+      "use": "Two roof decks at about 14.0 and 12.2 m, ramps, parapets, stair roofs, and plant steps at 15.8, 18.35, 20.45 and 29.65 m above adjoining grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto opened and inspected. Texas Geographic Information Office, StratMap CapArea, Brazos & Kerr Imagery, collection dated 2021-01-17, CC0. Shows two parking decks with a central divide, a ramp at the north edge and a cross ramp, four grey stair roofs, centre lamp poles, yellow stalls, eight fans in two rows of four, and two further fans between open cross-braced steel bays. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "terms": "reference-only",
+      "use": "Coarser USGS overhead imagery, capture date not stated by the service. Cross-check of the roof outline and neighbouring courthouse."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_C_Series_blue_box_truck.jpg",
+      "terms": "reference-only",
+      "use": "Background of a November 2018 street photo. Cream precast on San Antonio Street, square openings in groups of three between wide piers, horizontal joints and a white pipe rail."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_C_Series_blue_box_truck_2.jpg",
+      "terms": "reference-only",
+      "use": "Same street and date. Pierced block screen at ground level and open steel framing above the parapet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2020008368",
+      "terms": "reference-only",
+      "use": "State of Texas Parking Garage N, 300 San Antonio Street, owned by the Texas Facilities Commission."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tfc.texas.gov/divisions/facilities/prog/pm/AFFORDABLE-PARKING.html",
+      "terms": "reference-only",
+      "use": "Current operator listing for Garage N."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=282978",
+      "terms": "reference-only",
+      "use": "Paul Robbins District Cooling Plant shares the address of State Parking Garage N. Cooling tower expansion project."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=480772",
+      "terms": "reference-only",
+      "use": "Cooling towers in service since 1999. Replacement contract scheduled for review in September 2026."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 532739, 459601 (Paved Driveway)",
+      "use": "Position of the vehicle entries on Nueces and San Antonio Streets.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    }
+  ]
+}

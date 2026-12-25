@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "indy-sports/gainbridge-fieldhouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Active arena at 125 S. Pennsylvania St. (opened 1999, renovated 2020-2023). USGS 3DEP lidar from 2016, survey.npz, frame metres. Measured: vaulted roof x 237-364, y 140-273.5 with canted corners; roof 43.0 m at y 213-217, 35.1 at y 177, 33.0 at y 257, 23.6 at the south flat, 22.9 at the north eave; west tower x 235-247.5, y 236-244.5, 43.9 m; street podium 19.6 m; north hall x 266-334, y 273-316, crest 19.8 m, eave 14.9; roof rooms 22.6 m; northwest block 19.5; northeast block 10.6; canopies about 4.6 and 5.1; lantern posts about 6.5. Heights combine the above-grade returns with local ground, relative to 215.3 m at the centre, and are good to roughly 0.5 m; 2 m cells give about 1-2 m in plan. Estimated by eye: truss depth and web count, glazing grid, bay counts, brick piers, doors, steps, sign frames, colors and occupied rooms. The east podium elevation and northeast block windows are the least certain. The northwest upper terrace and its glass room postdate the lidar; their setback is estimated and kept within the surveyed 19.5 m height. The closed roof hides the court and seating bowl, so neither is modeled. The separate skywalk, the plaza rink and court, public art, murals, lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IN_Central_MarionCo_2016_LAS_2018 / survey.npz height x 228-376 y 136-320 m; ground same bounds",
+      "use": "Position, plan outline, roof section and heights of the arena, tower, podium, north hall, corner blocks, canopies and lamp posts",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IN_Central_MarionCo_2016_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through USGS, inspected at 39.764,-86.1555. The tile date was not returned; the parking garage is already gone and the plaza is under construction, so about 2021-2023. Shows pale center and dark north and south slopes, eight rib lines, white south triangle, west tower, vaulted north hall, paired roof rooms and northeast roof units. No pixels measured or bundled."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Conseco_Fieldhouse_satellite_view.png",
+      "terms": "reference-only",
+      "use": "Second overhead view, credited to NASA World Wind and USGS, screen-stamped 2007. Roof ribs, canted plan and paired roof rooms before the renovation. Nothing measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Gainbridge_Fieldhouse",
+      "terms": "reference-only",
+      "use": "Address, opening date, current name and use, renovation period."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bankers_Life_Fieldhouse,_Indian%C3%A1polis,_Estados_Unidos,_2012-10-22,_DD_02.jpg",
+      "terms": "reference-only",
+      "use": "West and north massing, brick tower, arched hall, window rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Bankers_Life_Fieldhouse_in_May_2017.jpg",
+      "terms": "reference-only",
+      "use": "West end glazing, exposed green arch truss, pale stone base, brick piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_State_Valkyries_at_Indiana_Fever_-_May_2026_-_Sarah_Stierch_13.jpg",
+      "terms": "reference-only",
+      "use": "Current entry in May 2026, canopy, doors, steps and glass grid."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:To_Downtown_Indianapolis.jpg",
+      "terms": "reference-only",
+      "use": "South and east sides, ribbed metal above brick, roof ribs and east arch."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.enr.com/articles/57516-best-project-sports-entertainment-gainbridge-fieldhouse-of-the-future-modernization",
+      "terms": "reference-only",
+      "use": "Post-renovation night view, northwest upper terrace and lit truss."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.gainbridgefieldhouse.com/bicentennialunityplaza",
+      "terms": "reference-only",
+      "use": "Arena and adjoining plaza operating in the 2026 season."
+    }
+  ]
+}

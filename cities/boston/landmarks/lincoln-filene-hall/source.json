@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "boston/lincoln-filene-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1963 Lincoln Filene Hall pavilion and its glazed link, 10 Upper Campus Road, Medford. Measured from USGS lidar: position, 25.1 degree rotation, 15.45 by 28.25 m roof, flat roof at 41.96 m, link outline and its roof 0.6 m lower, four vents and surrounding ground levels. Estimated by eye from references: 4 by 8 bay spacing, pier size, wall recess, floor levels, window and panel widths, rail, link mullions, doors, steps, entrance walk, basement treatment and colors. Lit rooms are invented. The 64 m map terrain is up to about 3 m below surveyed grade here, so the roof is set 9.35 m above map ground at the origin to keep facade heights close to the survey on all sides. The MassGIS outline for Braker and Filene (STRUCT_ID 231453_906370) is tagged GOOGLE ORTHO, so it was not used. The city map omits both buildings for the same reason. No replacement mask is needed, and the link ends in a plain party wall where Braker Hall belongs.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. MassGIS spring 2025 orthoimagery, captured 18 March to 23 April 2025, 15 cm. Checked by eye: dark flat roof, pale metal rim, one vent northwest of a group of three, lower link to Braker Hall, entrance walk southwest of the link, no skylights or large equipment. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "reference-only",
+      "use": "Publisher page for the 2025 overhead imagery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/concern/images/0g354q65t",
+      "terms": "reference-only",
+      "use": "Archive exterior photograph. Pier rhythm, concrete floor beams, alternating panes and panels, upper rail, roof overhang and exposed base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/concern/images/d504rv70z",
+      "terms": "reference-only",
+      "use": "Architects' sketch. Arrangement of the entrance link and front bays. Not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/concern/images/wm117z01n",
+      "terms": "reference-only",
+      "use": "1962 construction photograph. Brick piers and flat roof overhang."
+    },
+    {
+      "kind": "reference",
+      "url": "https://dl.tufts.edu/concern/pdfs/ft8494235",
+      "terms": "reference-only",
+      "use": "2001 renovation study. Completed 1963, floor to ceiling single pane windows separated by wall panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sah-archipedia.org/node/13875",
+      "terms": "reference-only",
+      "use": "Search summary only, page access was refused. Address 10 Upper Campus Road, 1961-1963, Perry, Shaw, Hepburn and Dean, brick piers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commencement.tufts.edu/wp-content/uploads/2025/11/Map.pdf",
+      "terms": "reference-only",
+      "use": "Campus map. Building identity beside Braker Hall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://it.tufts.edu/walk-support-locations",
+      "terms": "reference-only",
+      "use": "Confirms the building was in use in May 2026."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT depth 14, returns within 50 m of 42.40722, -71.11781",
+      "use": "Roof outline, rotation, roof levels, link, vents and surrounding ground levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n43w072, map terrain at the site",
+      "use": "Vertical placement on the city map ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

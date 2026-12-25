@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "new-york/18-east-48th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 18 East 48th Street, a 22-story brick office building completed in 1928. Measured: 23.3 by 28.8 m outline from the NYC footprint; setbacks, 3.43 m typical floor spacing, copper roof pitch, stair wing and 92.35 m highest masonry from 2017 lidar, relative to the 48th Street sidewalk. The 105.2 m upper tier in the city roof model conflicts with lidar and the 298.84 ft (91.1 m) footprint roof height, so it is not used. Estimated: exact window positions and sizes, rear and west openings, the bay holding the entrance, storefronts, parapet piers, small roof housings, colors and lit rooms. The view of the city overhead photo is shaded and leans north. City and NOAA data keep their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 402144, BIN 1035422",
+      "use": "Lot-filling outline, street orientation, placement, replacement extent and 298.84 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1012830058",
+      "use": "Address 18 East 48 Street, 22 floors, 1928, 75.25 by 100.42 ft lot.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 402144, new-york/3/2_3/100",
+      "use": "Plan of the chamfered centre bay and the side and rear setbacks. Heights checked against lidar and the 105.2 m roof tier rejected.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_990212.copc.laz, 32 m each side of BIN 1035422, all levels",
+      "use": "Setback depths and heights, roof slopes, end walls, stair wing and rear roofs relative to 19.2 m NAVD88 street grade. Historical 2017 samples, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "2024 NYC OTI orthoimagery inspected at zoom 20. Green seamed metal on two parallel roof slopes, narrow rear terraces, a pale stepped-looking incline on the southeast wing, masonry at the roof ends and the taller tower to the west. Compared with the straight-down model view."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://18e48.com",
+      "use": "Owner's street photograph. Buff brick, stone base with four wide three-part windows per floor, bracketed cornice, eight window columns in pairs with twelve rows above the cornice, angled centre bay and windows on the west wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://redwoodnyc.com/buildings/18-e-48th-st-midtown-ny-10017/",
+      "use": "Leasing photographs and text. 22 stories, 1928, brass-framed entrance below a tapered stone panel, and terrace parapet piers with pointed stone caps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.newyorkbefore.com/place.php?building=18-22_east_48th_street",
+      "use": "Identity, 1928 completion, 22 stories and attribution to Lafayette A. Goldstone. Architect not independently confirmed."
+    }
+  ]
+}

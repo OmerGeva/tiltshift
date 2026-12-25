@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/st-botolph-apartments",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Boston Housing Authority's St. Botolph Apartments, 70 St. Botolph Street (assessed as 60-84). Outline, bearing and both roof heights are simplified from the municipal 3D survey. Floor levels, window sizes and spacing, ground floor openings, the depth of the balcony, patio wall heights, roof equipment, colors and lit rooms are estimates made by eye. The model shows the exterior before the modernization that began in 2025, because no permitted view of the finished work was found. New cladding, windows, roof screens and entrance ramps from that project are omitted. The 2023 and 2025 MassGIS overhead photographs were inspected for roof layout only. No plan, photograph or sign was traced, measured or copied.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-YMYKM-GW3DV-UC2P1, Parcel_ID 0400975000, BOS_G_5; wall records BOS-N9ILQ-PTCRL-9A7N8 and BOS-NCWIW-ZOMS5-533TB",
+      "use": "Placement, bearing, stepped roof outline with folded bays, main roof 26.1 m and elevator room 31.5 m above the recorded ground, and the plan of the patio walls. Wall heights are estimated.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, spring 2025 (flown March 18 to April 23). Checked the pale membrane roof, stepped long sides, folded street bays, elevator room, walkway toward Garrison Street, scattered exhaust fans and clear gaps to neighbors. No screens or new roof plant were visible."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, spring 2023. Confirmed the same roof layout and that the building stands apart from its neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://d8-dev2.boston.gov/sites/default/files/file/2020/09/1559_01_70STBOTOLPHPRESENTATION_ARCH_DISTRITCT_09162020.pdf",
+      "terms": "reference-only",
+      "use": "Dated 2018 and 2020 site photographs and drawing notes. Facts on eight storeys, brown brick, stucco strips, folded bays, concrete base, number and order of window strips, open Follen Street bay, eighth floor balcony, olive elevator room, stair and fans. No drawing dimensions or linework used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://boston.gov/sites/default/files/file/2023/05/St%20Botolph%20presentation%20FINAL.pdf",
+      "terms": "reference-only",
+      "use": "Building name, main entrance at number 70, street front and rear entrance on Studio Place. Signs omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/MapServer",
+      "terms": "reference-only",
+      "use": "Parcel 0400975000, one building, Boston Housing Authority ownership and elderly housing use. The listed 1899 date does not fit this exposed concrete frame building and is not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bostonhousing.org/en/News/Boston-Housing-Authority-Celebrates-the-Start-of-C.aspx",
+      "terms": "reference-only",
+      "use": "September 2025 start of the modernization and its exterior scope."
+    }
+  ]
+}

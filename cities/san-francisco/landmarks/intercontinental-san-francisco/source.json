@@ -3,14 +3,14 @@
   "id": "san-francisco/intercontinental-san-francisco",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "InterContinental San Francisco. DataSF footprint and mask. Estimated height reference 106 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "InterContinental San Francisco, 888 Howard Street. Original stylized reconstruction. Measured from USGS laser returns: slab outline, arched end walls, stepped glass ends (about 89, 95 and 98 m), Howard Street bays (37.6 m), pier positions, bowed north bay, sloping machine-room roof, canopy levels, terrace, framed court and ballroom wing. Placement, folded Howard Street frontage and mask from DataSF. Heights are above local ground and rounded. The highest return, a window-cleaning crane near 106 m, is kept as a simple form. Published height is 340 ft (103.6 m), close to the surveyed end walls at 103.1 m. Checked by eye against a USDA NAIP overhead photo of 18 May 2022 and one street photo, neither traced nor measured. No clear photo of the north or east fronts was found: the solid north bay follows its dense laser returns, and its colour is estimated. Also estimated: slim fin spacing and steps, storey joints, portal depth, small rooftop units, lower wing cladding, colors, shopfronts and lighting. No lettering or logo.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 582 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/1_1/111",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Building location, orientation, folded lower frontage and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 988.89, 672.66 m, radius 110 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, within 75 m east/west and north/south of -122.40477527, 37.78206039",
+      "use": "Outline, tiers, roof forms, pier positions, canopy levels and heights above local ground.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -32,6 +32,24 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13626132.3,4548588.8,-13625942.3,4548778.8&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead check. USGS National Map, USDA NAIP image m_3712213_se_10_060_20220518, captured 2022-05-18. Rectangular roof with pale end walls, open equipment wells, pale sloping machine-room roof with a bowed north edge, curved glass ends, north terrace, two-row framed court and narrow skylight on the east wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:InterContinental_San_Francisco.jpg",
+      "terms": "reference-only",
+      "use": "Howard and Fifth Street fronts: teal glass, white end walls and piers, five bays with three stepped fins each, street portals, corner canopies, two pale blades on the curve and three lower glass bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/InterContinental_San_Francisco",
+      "terms": "reference-only",
+      "use": "Address, 340 ft height, 32 storeys, six-floor podium, north terraces and the night lighting of the southern facade."
     }
   ]
 }

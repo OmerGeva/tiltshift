@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/505-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "505 Sansome Street, also Two Transamerica Center. Measured: DataSF outline about 26.4 by 37.9 m, seven by eleven projecting bays, bearing and 74.2 m median height; USGS laser returns give a roof deck near 74 m, parapet near 74.5 m, screen near 79 m and raised centre near 79.6 m above local ground at 4.55 m. Laser returns sit about 0.9 m south of the outline, so roof positions were moved to the outline. Estimated: equal floor heights, base and window proportions, shop bay grouping, rooftop plant, colours and night lighting. Original simplified geometry, no lettering.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey, captured 5 to 8 February 2025, CC0-1.0 (terms at https://www.fisheries.noaa.gov/inport/item/75476). Checked scalloped pale parapet, chamfered roof screen, raised centre, open south plant well, north deck and separation from 545 Sansome. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS NAIP Plus service, capture date not recorded. Checked roof layout, park to the west and gaps to neighbouring buildings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialsearch.com/commercial-property/us/ca/san-francisco/505-sansome/",
+      "use": "Address, 1981 completion, and by eye the pale facade, bowed panels, recessed windows, glazed corners and two-storey base in listing photos."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/25834",
+      "use": "Identity as 2 Transamerica Plaza at 505 Sansome Street, completed 1980, replacing the Niantic Building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.propertyshark.com/mason/Property/30418055/505-Sansome-St-San-Francisco-CA-94111/",
+      "use": "Twenty storeys and 1981 build year."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0207037 carries the address 505 Sansome Street. Identity check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3060 (zero-based, sf16_bldgid then :id), 201006.0003061, MBLR SF0207037. Pack san-francisco/3/2_4/89",
+      "use": "Location, orientation, outline, bay rhythm, median height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 45 m around EPSG:3857 -13625707.72, 4550517.74",
+      "use": "Roof deck, parapet and penthouse heights and extents, wall plane check.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "san-antonio-arena/frost-bank-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the open arena at 1 Frost Bank Center Drive (opened 2002, renamed 2023), alone; the coliseum, exhibition halls, parking and trees around it are not modeled. The site has no generated building, so replace is empty. MEASURED from the local survey.npz (USGS_LPC_TX_Central_B2_2017_LAS_2019, 2 m cells; heights re-based to 195.1 m ground at the anchor because grade falls about 3 m to the east doors). In survey metres: high roof x -2..99, y -62..58, a circular cross-section from 35.6 m at y -2 to 27.8 m at its long edges; turned-down side sheets to y -70 and y 66, falling from 22.3 to 18.4 m; east porch roof to x 132, 22.7 falling to 17.2 m; west porch roof to x -34, 22.8 falling to 17 m; four corner disks about 8.9 m in radius at 13 m, centered near (-15,46), (-15,-49), (112,46), (113,-49); roof screen at x 101, y -26..22, top 36 m; entry canopy x 134..150 at 6.1 m; sagging plaza shade x -66..-34, y -23..15, low point 8.3 m; northwest block 30.5 m with equipment to 34.7 m; service boxes 7.9 m. One isolated return at (1,-3) reaches 41.5 m and is modeled as a mast, its identity unconfirmed. ESTIMATED: wall lines beneath the overhangs, bay counts, glazing, balcony, struts, louver and strip counts, canopy posts, stair drum radius, screen underside, colors, lights, and most of the south, north and west elevations, for which no usable permitted photo was found. The seating bowl and court are hidden by the opaque roof and are not modeled. The survey is from 2017 and the overhead image from 2022, so later small changes may be missing. No names, logos, lettering or artwork are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_TX_Central_B2_2017_LAS_2019, tiles/san-antonio-arena/survey.npz, local bounds x -67..150 m, y -72..76 m",
+      "use": "Position, footprint, roof profile, wings, corner canopies, entry canopy, plaza shade and mast heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo check. USGS/USDA NAIP service, public domain imagery, tile m_2909837_se_14_060_20220607 (7 June 2022) listed for this point. Observed the pale central roof band, gray outer bays, faceted porches east and west, four round corner canopies, louvered plaza shade, east entry canopy and service boxes on the north. Nothing traced or measured, and the painted roof lettering is omitted."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:AT%26T_Center_at_day.jpg",
+      "terms": "reference-only",
+      "use": "East front: glazed center, dark splayed struts, pale piers, brick corners, ribbed gable, louvered sign screen and turned-down side sheets."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Texasdd.JPG",
+      "terms": "reference-only",
+      "use": "Horizontal siding, porch overhang, balcony, colored panels behind the glass and corner stair canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:ATTCenter.jpg",
+      "terms": "reference-only",
+      "use": "Night appearance: lit lobby rooms, green light under the corner disks and dark gable."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Frost_Bank_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, former names, 2002 opening, continuing use and architects."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lakeflato.com/developmentcommerical/att-center",
+      "terms": "reference-only",
+      "use": "Published search summary only, as the page itself refused access: perforated-metal corner stairs, porches and cable-hung metal strips shading the plaza."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "lsu/tiger-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Tiger Stadium at LSU, with a horseshoe and split south bowl, raised east and west decks, stepped south club stand, corner boards, floodlights and the arcaded north and south walls. Measured from the 2018 USGS returns: position, 23.3 degree axis, bowl and rim outlines, rakes, deck heights, south roof, tower and corner board heights, and floodlight positions. The survey grid is 2 m, so edges are uncertain by about 1-2 m and thin masts by more. Estimated: facade bays, window rows, wall colors, seat rows and aisles, raker and ramp spacing, suite levels, entrance openings, undersides and flag heights. The west entrance wall height is a visual estimate because the overhanging deck hides it from the survey. The north video board was replaced in 2024, after the survey. Its published 37 by 190 ft overall size is used, and the mounting height of 25.9 m is an estimate kept within the peak of the surveyed earlier board. Work after the overhead photo was not measured. Regulation football markings are standard dimensions. No lettering, logos or statue. No generated building is replaced in this pack. The close view is about 22 KB, above the 17 KB guide, because this 240 m venue has curved stepped decks and two detailed window walls. Both detail levels stay under the triangle guides.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT USGS_LPC_LA_Amite_2018_LAS_2019, survey.npz, local bounds x -400 to -140, y -260 to 30 m, stadium centre x -272, y -105",
+      "use": "Heights above grade: lower bowl 1.2 to 21 m at 38.5 to 84.8 m from the long axis, north rim 22-24 m at 91-96 m radius, sideline decks 32 to 54.7 m reaching 117-118 m, south stand 32.5 to 49.5 m with roof pavilions 52.6-54 m, south-east tower 57 m, corner boards 60 m, floodlights to 67.7 m. Axis from plane fits to both upper decks.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_LA_Amite_2018_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-91.1857,30.4102,-91.1822,30.4137&bboxSR=4326&imageSR=26915&size=1100,1200&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Straight-down USGS NAIP photo captured 2023-05-03. Compared outline, open horseshoe, split south bowl, deck ends, roof pavilions, tower, corner boards, field orientation and bleacher colors. Dimensions come from lidar only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Tiger_Stadium_(Louisiana)",
+      "terms": "reference-only",
+      "use": "Identity, active use, construction phases of each stand, paired-post goals and the bordered 20-yard lines."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:LSU_Tiger_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "West entrance: two masonry portals, screens, glass slot, exposed rakers, floodlight banks and stacked ramps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiger_Stadium_(LSU)_South_End_Zone_expansion.jpg",
+      "terms": "reference-only",
+      "use": "South wall: arches and round openings over grouped windows, piers and a flared corbel."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiger_Stadium_(LSU)_South_End_Zone_expansion_building.jpg",
+      "terms": "reference-only",
+      "use": "Dark glazed end of the pale south-east tower facing the plaza."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiger_Stadium_northeast_side_at_LSU_in_Baton_Rouge,_LA_on_gameday.jpg",
+      "terms": "reference-only",
+      "use": "North arcade above small windows, east deck underside, rakers and the switchback stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Tiger_Stadium_back_of_north_scoreboard_at_LSU_in_Baton_Rouge,_LA.jpg",
+      "terms": "reference-only",
+      "use": "Flagpoles on the north-west rim and the back of the earlier north board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wafb.com/2024/08/28/lsu-tiger-stadium-adds-supersized-video-board/",
+      "terms": "reference-only",
+      "use": "The wider north board was installed in 2024 and sits just above the rim."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.audacy.com/wwl/local-sports/lsu/new-videoboard-in-north-endzone-of-tiger-stadium-is-massive",
+      "terms": "reference-only",
+      "use": "Published size of the 2024 north board and its sound towers: 37 ft high and 190 ft overall."
+    }
+  ]
+}

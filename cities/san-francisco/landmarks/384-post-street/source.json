@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "san-francisco/384-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "384 Post Street, the former Saks Fifth Avenue store at Powell Street (1981, vacated in 2025). DataSF outline. USGS laser returns set the wall planes, both recesses, the drum, window and belt levels, the fascia, the plant storey and the skylight, rounded to about 0.1 m. NOAA overhead photos from August 2022 and February 2025 confirm the roof layout by eye. No plans or photos were traced. Estimated: surround and column profiles, mullions, storefront layout, awnings, small roof equipment, the expansion curb, the soffit gap, colors and night lighting. The Powell Street glazing pattern is inferred from gaps in the laser returns. Sign lettering and the later window mural are omitted. The pavement slope follows the map terrain, which is up to about 1 m above the surveyed sidewalk.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001086, parcel 0295007 (filtered row 1085, pack san-francisco/3/1_2/29)",
+      "use": "Site, orientation, rounded footprint, replacement mask and survey height check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d8, 90 m square centred on local 696.62, 1401.12 m",
+      "use": "Wall planes, recesses, corner drum, bay and belt spacing, fascia, roof levels, plant storey and skylight.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS one third arc second n38w123, as packed in san-francisco/terrain.bkh",
+      "use": "Ground elevation at the origin and pavement slope.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/69582",
+      "use": "NOAA NGS 0.25 m orthophoto mosaic, tile 552000e4185000n, captured 4-7 August 2022, CC0. Overhead photo inspected. Ribbed round skylight, C-shaped plant storey with a sunken unit, flat canopies at the corner and Powell side, pale roof, abutting neighbours.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA NGS 0.25 m orthophoto mosaic, tile 552000e4185000n, captured 5-8 February 2025, CC0. Overhead photo inspected. Roof unchanged. Blank panels either side of a glazed Powell Street recess.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/2128",
+      "use": "Identity, address, 1981 date and architect, Hellmuth, Obata and Kassabaum.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 0295007. 384 Post Street, five storeys, built 1980.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Active addresses 384 and 398 Post Street on parcel 0295007.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nbcbayarea.com/news/local/saks-fifth-avenue-store-san-francisco-union-square-close/3851800/",
+      "use": "Post Street photo. Three bays, a recess and three bays, blank third and fourth floors, window surrounds and overhanging fascia. Store closure.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sfstandard.com/2025/04/23/saks-fifth-avenue-union-square-closing/",
+      "use": "Corner entrance photo. Bronze frames, round columns, pale precast and dark awnings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://jimsteinhart.com/v/USCAF/CAF586.HTM",
+      "use": "Photo of the drum, window surrounds and column rhythm.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_Street_at_Union_Square,_San_Francisco,_May_21,_2020.jpg",
+      "use": "Photo of the drum and the fascia sweeping round the corner.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cbre.com/properties/properties-for-lease/retail/details/US-SMPL-206245/where-luxury-finds-its-future-384-post-street-san-francisco-ca-94108",
+      "use": "Current lease listing. Five full floors and a small sixth level.",
+      "terms": "reference-only"
+    }
+  ]
+}

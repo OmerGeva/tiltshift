@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/starr-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The city outline joins the 1954 Starr (McGarrah Jessee) Building at 121 W 6th to the Buttrey Building at 111 W 6th and low restaurants on Fifth Street. All are modeled so the block stays complete. Position, axis, outline and 2017 roof heights are surveyed. Floor divisions, bay sizes, the Colorado Street openings, garage portals, alley windows, colours and lit rooms are interpreted. The restaurant at 501 Colorado and the Fifth Street tent postdate the laser survey, so their heights are estimates. Signs, the lobby mural and mobile, and the vehicle displayed on the roof terrace are omitted. Parked cars are illustrative.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office with the City of Austin and partners, captured January 2021. Open parking deck with perimeter stalls, plain ramp-house roof, lawn at the Buttrey north-east corner, paired cooling fans, terrace with metal shade and square pad, ridged white tent and the narrow restaurant court."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP, captured May to September 2022. Confirms the same roofs, the tent, the orange brick Colorado Street wall and the paler wall of the ramp house."
+    },
+    {
+      "kind": "reference",
+      "url": "https://endeavor-re.com/wp-content/uploads/brochures/McGarrahJessee_BRO_OFF_Endeavor_web.pdf",
+      "terms": "reference-only",
+      "use": "Address, Sixth Street bay count, double-height lobby, louvred upper floors, canopy, red portal, roof terrace and garage entrance on Colorado."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.endeavor-re.com/wp-content/uploads/brochures/ButtreyBuilding_BRO_OFF_Endeavor_web.pdf",
+      "terms": "reference-only",
+      "use": "Buttrey Building red brick corner, buff window bands, curved canopy, pale alley wall and roof equipment."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/mcgarrah-jessee-building/",
+      "terms": "reference-only",
+      "use": "Date, five storeys, rooftop parking on double helix ramps and irregular openings in the orange brick Colorado Street wall."
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 699591 (3/-1_0/21)",
+      "use": "Site selection, outline, axes and comparison with the recorded 29.7 m maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 175020 · 111 W 6TH ST; OBJECTID 326197 · 118 W 5TH ST; OBJECTID 190810 · 121 W 6TH ST; OBJECTID 343950 · 501 COLORADO ST",
+      "use": "Address match for the four connected frontages.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.743958, 30.2678891",
+      "use": "Street grade and roof tiers: parking deck, ramp house, lift house, Buttrey roof and terraces, and the low Fifth Street roofs. Wall lines adjusted within the outline.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

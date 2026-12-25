@@ -3,14 +3,14 @@
   "id": "new-york/hub-brooklyn",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The tower occupies only the west end of the long parcel. The upper block, podium roof garden, recessed glass bays and roof plant are estimated from the public site dimensions.",
+  "checked": "2026-12-24",
+  "description": "Measured: the parcel outline and roof height (577 ft, 175.9 m) from the NYC building footprint, and the two cooling-tower outlines from the planimetric survey. Estimated by eye, fitted inside that outline: the stepped tower plan, setback levels near 157 and 167 m, brick heights by bay, the glass overhang at 27 m, the 6.5 m podium deck, the pavilion, the Livingston Street wing, the 17 m Flatbush Avenue block, tanks and planting. The crown top at 186 m follows the published 610 ft height. Floor heights are an even division. The brick grid frames three storeys at a time. Sign lettering is left out. Room lighting is invented.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1279373, BIN 3418263, nyc-buildings-009.csv line 20681",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 175.87 m.",
+      "use": "Position, bearing, parcel outline and replacement centroid. Survey roof height 175.87 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -40,7 +40,52 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "2024 NYC OTI overhead photo, opened at the site and compared with the 2022 and 2020 editions. Checked by eye: two lower terraces at the west end, stepped street side, bulkhead, two round tanks inside a three-sided lattice, white pavilion roof with one long skylight, lawn terrace, pergolas and the angled Flatbush Avenue block. Exact capture date not stated by the service. Nothing traced or measured."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 3418263, two outlines dd018ebc-2fdf-4f1d-9da5-cfe3e79c5b8b and 1eb7d004-8767-4753-8d5c-567ade431a3f",
+      "use": "Position and plan size of the tower-roof and Flatbush-block cooling equipment. Heights are estimated.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:333_Schermerhorn_Street_001.jpg",
+      "terms": "reference-only",
+      "use": "South and east faces: glass end overhanging a brick foot, brick rising westward in steps, three-storey brick frames."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:333_Schermerhorn_Street_viewed_from_Flatbush_Ave,_Sept_2017.jpg",
+      "terms": "reference-only",
+      "use": "North and west faces: stepped brick, blank lower west wall, setbacks and lattice crown."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:333_Schermerhorn_Street_(The_Hub),_Sept_2017.jpg",
+      "terms": "reference-only",
+      "use": "West face: paired wide windows and small central windows above a blank brick wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:TheHubatNight.jpg",
+      "terms": "reference-only",
+      "use": "Violet crown lighting and mostly dark apartments."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cityrealty.com/nyc/downtown-brooklyn/hub-333-schermerhorn-street/review/68975",
+      "terms": "reference-only",
+      "use": "55 storeys, long podium, pool pavilion, tall recessed entrance and lit space-frame crown. Listing photos checked for the terrace and pavilion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/The_Hub_(building)",
+      "terms": "reference-only",
+      "use": "Published overall height of 610 ft."
     }
   ]
 }

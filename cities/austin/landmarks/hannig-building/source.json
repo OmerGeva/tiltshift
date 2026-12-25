@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "austin/hannig-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "One municipal outline covers the attached commercial row at 200-222 East Sixth, so all seven frontages replace it together: Jacoby-Pope, Hannig, Padgitt-Warmoth, 212, Webb-Shaw, 218 and 222. The outline sets the envelope. The 2017 laser survey sets party walls, main roof levels and crest heights. Bay counts, colours and ornament come from viewing photographs. Window sizes, trim depth and small roof units are estimates. The San Jacinto and Brazos side openings and alley openings are estimated from the street fronts. Two grey roof canopies and the green terrace at 200 appear in 2021 and 2022 overhead photos but not in the 2017 survey, so their height and extent are estimated. The roof of 214 was dark in January 2021 and pale by June 2022, so it is pale here. Signs, lettering and murals are omitted. City of Austin tiled aerials were not used because no imagery terms were confirmed.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 566651 (3/0_0/4)",
+      "use": "Row outline, block axis, frontage width, depth and mask location. Neighboring records 697223, 549629 and 588427 confirm the alley and street gaps.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTIDs 78578, 374340, 374341, 119091, 10697, 52842, 374342 and 68880 · 200, 204, 206, 208, 212, 214, 218 and 222 E 6TH ST",
+      "use": "Confirm that the outline is the attached north side of the 200 block and the order of its addresses.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.740841, 30.2678135",
+      "use": "Party walls, roof levels, parapet and arched crest heights, lower roof at 222, canopy projection, larger roof equipment and street grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098 · local relief at -97.740841, 30.2678135",
+      "use": "Relate surveyed heights to the map ground and extend walls below the sloping street.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7414,30.2674,-97.7402,30.2682&bboxSR=4326&imageSR=3857&size=800,617&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Straight-down public domain photo from the USDA National Agriculture Imagery Program through The National Map, frame m_3009743_sw_14_060_20220608, captured 2022-06-08 and viewed 2026-12-24. Seven parallel roofs, pale roof on 214, two grey roof canopies, green terrace at the front of 200, a darker equipment strip near 222 and the open alley and streets. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer/exportImage?bbox=-97.7414,30.2674,-97.7402,30.2682&bboxSR=4326&imageSR=3857&size=1200,926&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Straight-down photo from the Texas Geographic Information Office, captured January 2021. No licence is stated by the service, so it was viewed for facts only. Roof of 214 still dark before its later recoating, equipment line, rear plant, canopies on 200 and 212, narrow equipment well beside 222."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=407686",
+      "terms": "reference-only",
+      "use": "2023 city review. Names and addresses from 200 to 212, 1876 Hannig date, six bays, limestone, red brick at 208, roof terrace canopy and arched crests."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411116#page=56",
+      "terms": "reference-only",
+      "use": "January 2022 survey forms C-21 to C-24. Six segmental openings at 202 and the frontages of 206, 208 and 212."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=411103#page=1",
+      "terms": "reference-only",
+      "use": "January 2022 survey forms C-25 to C-27. Four upper windows and arched crest at 214, three tall arches at 218, two and three storey brick sections at 222."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thc.texas.gov/public/upload/preserve/survey/highway/Sixth%20St%20Historic%20District%20Austin.pdf",
+      "terms": "reference-only",
+      "use": "North side of the 200 block described as a row of two and three storey buildings with deep metal cornices, including the Hannig Building."
+    }
+  ]
+}

@@ -3,14 +3,14 @@
   "id": "austin/saint-mary-cathedral",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The church occupies the west side of a larger connected footprint. The nave, roofs, gable and tower follow the survey. Door reveals, window tracery, buttress spacing, stone colours, finials and the low east buildings are approximations.",
+  "checked": "2026-12-24",
+  "description": "Measured from 2017 USGS lidar and the 2023 city footprint: nave outline, eaves and ridge, tower and turret plans, tower deck and spire heights, transept gables, chancel, sacristy, dormer spacing and the separate parish roof levels. Lidar returns thin out on finials, the front gable and the porch, so their tips and depths are estimates. Window sizes, tracery, louvres, buttress profiles, porch orders, stair count, parish windows, occupied rooms and colours are interpreted by eye from photos. The sixth dormer on the east slope is assumed to mirror the west. Statues, carved emblems and the sign are omitted. State StratMap orthoimagery was not used because its service states no licence.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 657311 (3/0_0/35)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, connected footprint of the church and parish buildings, including the east hall and the sacristy corner. Recorded maximum height as a comparison.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -27,8 +27,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.73965804, 30.27100749",
-      "use": "Nave ridge near x −34.5 at about 20 m and transept near y −11 m. A higher gable on the north face rises to about 25 m. Bell tower centred near −25.6, 14.0 with high points near 37 m. The connected school and offices are much lower.",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.73965804, 30.27100749. Remeasured 2026-12-24 from the USGS public point cloud copy of the same survey (USGS_LPC_TX_Central_B1_2017_LAS_2019)",
+      "use": "Nave 16 m wide with eaves near 10 m and ridge near 20 m. Tower 5.8 m square at the belfry, centred near -25.6, 14.1, deck near 30 m and spires to about 37 m. West turret 3.5 m square with a spire above 25 m. Dormers on both slopes about 4.8 m apart. Transept gables near 19 m. Sacristy 6.5 m. Rectory, school wing, classrooms and hipped east hall at separate levels.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -41,6 +41,24 @@
       "url": "https://www.census.gov/geographies/mapping-files/2025/geo/tiger-line-file.html",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP served by the USGS National Map (m_3009743_sw_14_060_20220608, captured 2022-06-08 per the service index), viewed over 30.2704 to 30.2716 N, 97.7401 to 97.7391 W. Charcoal nave roof with a row of six pale dormers, short transept arms, pale flat sacristy, rectory and school roofs, a raised pale roof section on the rectory and a brown hipped roof at the east hall. Compared by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mary_-_Austin_02.jpg",
+      "terms": "reference-only",
+      "use": "North and west fronts. One gabled porch with receding orders, large wheel window, spired west turret, paired lancets between gabled buttresses, dormers, belfry louvres and corner spires, wide stairs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://guidetoaustinarchitecture.com/places/saint-mary-catholic-cathedral/",
+      "terms": "reference-only",
+      "use": "Exterior and interior photos. Limestone and slate colours, chimney, coped gables, paired nave windows, traceried transept window and three high chancel windows."
     },
     {
       "kind": "reference",

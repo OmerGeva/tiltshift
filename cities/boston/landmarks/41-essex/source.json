@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "boston/41-essex",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original two-storey corner block at 41-45 Essex Street and 1 Harrison Avenue. The right-angled L outline and three large rooftop units follow the city model. Street level, the roof about 8.75 m and parapet about 9.1 m above it, the low rear extension (about 4 m, extending 2.2 m past the survey outline) and smaller equipment heights follow 2021 USGS lidar. The city sheet's roof is about 1.5 m higher relative to the catalog ground value, so the self-consistent lidar heights were preferred. Bay widths, floor heights, trim, duct shapes and small equipment positions are estimates by eye. The west and rear walls had no clear reference photo and are plain. Colors follow an April 2022 photograph and may have changed. Sign lettering, menus, murals and logos are omitted. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-64NUL-YX1KF-7V6GM",
+      "use": "Position, right-angled L outline and rooftop unit positions. Sheet BOS_H_4.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes to depth 11 within 20 m of the site, classes 1 to 6",
+      "use": "Street level, roof and parapet heights, the low rear extension and rooftop equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph by MassGIS, spring 2023, tile level 20. Checked by eye: L-shaped flat roof with a southeast notch, three large rooftop units with south-running ducts, small paired condensers, low rear strip with more condensers, parking lots to the west and south, no attached neighbor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph by MassGIS, captured between March 18 and April 23, 2025, tile level 20. Confirms the same building, roof equipment and open lots are still present. No tracing, pixel measurements or texture use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Boston_220408065950_(52203569915).jpg",
+      "terms": "reference-only",
+      "use": "April 2022 street photograph. Two storeys, blue Harrison Avenue wall, violet Essex Street wall, dark stone base, two upper window groups on Harrison and three on Essex, gray stone entrance with clipped corners."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lostnewengland.com/tag/harrison-avenue-boston/",
+      "terms": "reference-only",
+      "use": "2014 street photograph of the same corner. Brown lintel and sill bands, two-pane upper windows, red stone bands and ground floor glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gis.boston.gov/arcgis/rest/services/Assessing/PROPERTY_ASSESSMENT_PARCEL_JOIN_FY26/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Parcel 0304976000: address 45-41 Essex St, one building, 1899, remodeled 1997, bar or restaurant use, brick exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.timeout.com/boston/restaurants/kaze",
+      "terms": "reference-only",
+      "use": "Restaurant on the site is listed at 1 Harrison Avenue."
+    }
+  ]
+}

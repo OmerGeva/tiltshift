@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/4-west-28th-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original stylized model of the 1861-62 row house refaced in 1885 as Queen Anne stores and flats. Outline and rotation follow the NYC OTI footprint, squared to a 7.78 by 29.06 m plan. Heights come from USGS lidar relative to street returns: cornice 18.15 m, main roof falling from about 17.0 to 16.4 m, front chimney 19.75 m, sloping bulkhead 17.6 to 18.8 m, rear wing 16.5 m, court roof 7.2 m and yard addition 3.35 m. Sash sizes, facade floor levels, paint colors, second chimney height, rear windows and fire escape, court equipment, storefront divisions and occupied rooms are estimated. Carved spandrels are reduced to plain repeated bosses. Signs, advertisements and the flagpole mentioned in 2001 but not visible in the 2020 photos are omitted. The 2024 and 2022 overhead photos were inspected by eye only. The rear half is in deep shadow in both, so its layout relies on lidar.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 195241, BIN 1015692",
+      "use": "Placement, party-wall outline, rotation, survey replacement and 59.14 ft roof height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008290044, 4 WEST 28 STREET, 26v3",
+      "use": "Address, five floors, 25 ft frontage and lot depth",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, all depths, returns within 24 m of -73.9880279, 40.7447505, heights above street returns",
+      "use": "Roof fall, cornice, front chimney, bulkhead, rear wing, light court and yard addition heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo, exact day not given. Pale membrane roof, brown west party-wall coping, two west chimneys, long framed bulkhead, narrower rear wing beside a dark court and taller 246 Fifth Avenue wall to the east. Viewed only. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2022 overhead photo. Confirms the same roof features under different shadows. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/2097.pdf",
+      "terms": "reference-only",
+      "use": "LPC Madison Square North report, pages 127-128. Identity, 1885 Kilburn facade, five stories, three bays, two-story base, keyed brownstone surrounds, bracketed cornice, roof chimney and 1927 yard addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://daytoninmanhattan.blogspot.com/2020/06/an-1886-queen-anne-style-updating-4.html",
+      "terms": "reference-only",
+      "use": "2020 facade photos and history. Painted red brick, pale quoins, paired windows with spandrels, half bowl, green cornice, show windows and entrance pediment."
+    }
+  ]
+}

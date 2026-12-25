@@ -3,14 +3,14 @@
   "id": "austin/stubbs",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The restaurant sits uphill of a small outdoor stage and standing yard. The angled stage volume and service roof follow the survey. Deck landings, stage rig, lights, arcades and roof finishes are original approximations.",
+  "checked": "2026-12-24",
+  "description": "The corner restaurant faces Red River Street across a cedar-post porch. Behind it a covered two-level deck overlooks a leaning fabric stage shell and a sloping granite yard. Measured from the 2017 lidar and 2023 footprints: porch depth and roof slope, scalloped parapet crest at one metre steps, long gable, flat roofs, chimney positions, shell plan and roof section, bar and service roofs, fence line, mix platform and tree positions. Estimated: door and window spacing, pier spacing, stage deck and backdrop heights, trusses, deck furniture, stair, bar counters, gate details, string lights, night occupancy, board colours and planting species. Signs are blank shapes. Overhead check: the USDA NAIP 2022 image was opened and compared with a straight-down preview. The state 2019 and 2021 six-inch services returned only a placeholder checkerboard for this site. No pixels were measured or traced.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 529596 (3/1_0/3), 720073 (3/1_0/29), 548408 (3/1_0/2)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Site selection, plan of the restaurant, stage shell, service building and creek-side bar, plus comparison with recorded maximum heights.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.73618263, 30.26869126",
-      "use": "Roof profile across the Red River frontage and angular stage canopy. Ground and water classes checked against the steep bank east of the yard.",
+      "use": "Heights of the porch, parapet, gable, flat roofs, stage shell, bar, fence and platform. Ground levels across the yard. Positions and heights of four yard trees.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -44,15 +44,27 @@
     },
     {
       "kind": "reference",
-      "url": "https://guidetoaustinarchitecture.com/places/stubbs-bar-b-q/",
+      "url": "https://guidetoaustinarchitecture.com/places/stubbs-bar-b-q",
       "terms": "reference-only",
-      "use": "Mission arches, timber arcade, downhill audience area, elevated deck and stage."
+      "use": "Photographs and text checked for the rubble street wall, wavy parapet, cedar porch posts, stock-tank planters, green sash, brick Eighth Street piers over a stone lower storey, tapered vent, red blade sign, plank siding and sunburst gate."
     },
     {
       "kind": "reference",
       "url": "https://stubbsaustin.com/wp-content/uploads/2024/07/outdoor-stubbs-tech.pdf#page=9",
       "terms": "reference-only",
-      "use": "Outdoor stage at the Eighth Street end, with restaurant to its west and bars around the yard."
+      "use": "Earlier check of the outdoor stage at the Eighth Street end, with the restaurant to its west and bars around the yard. The link did not return a readable PDF on 2026-12-24."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through the Texas Geographic Information Office, flown May to September 2022, 60 cm. White rounded stage shell beside the grey deck roof, white west roof, pale metal porch, tan yard open to the north, bar roof at the east edge and tree canopy over the yard."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thevendry.com/venue/58949/stubbs-waller-creek-amphitheater",
+      "terms": "reference-only",
+      "use": "Venue photographs checked for the cream fabric shell, black stage surround, lattice towers, two-level timber deck with stair and red-brown railings, salvaged-board fence and long patio tables."
     }
   ]
 }

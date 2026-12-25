@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "new-york/924-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of 924-926 Broadway, two joined 1854 rowhouses behind a shared mid-20th-century metal-panel front. Measured: outline and site from the city footprint; roof about 16.7 m at Broadway falling to 15.9 m at the rear, bulkhead and unit tops up to 19.3 m from USGS lidar (city roof height 16.25 m); cooling unit position from the city's equipment survey. Lidar roof features were shifted about 1 m north to register with the footprint, a shift confirmed by the cooling unit and both party walls. Estimated: floor levels, window and panel sizes, fire escape, storefront layout, equipment shapes, the roof service run, small vents, roof seams, colours and lit rooms. The latest clear facade reference is the landmark designation photo from about 1989. Later storefront and facade repair filings mean today's shopfront and finish may differ. The overhead view is in deep shadow, so only the larger roof features could be compared. No sign lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1016243, DOITT 822736",
+      "use": "Plan outline, position and city roof height of 53.33 ft.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1008500014",
+      "use": "Address, four floors, 40 ft frontage and lot identity.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1016243, feature 2120",
+      "use": "Plan position of the low cooling unit near the rear of the roof.",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 45 m of -73.98922, 40.73994",
+      "use": "Street level, gentle roof fall, and positions and tops of roof bulkhead and equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 orthoimagery, visual check only: long plain roof in shadow between the taller 928 Broadway and the pale roof of 920 Broadway, three light units in the rear half near the north side, a line running across the roof and a small unit near the rear."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2022 orthoimagery, visual check that the same roof units and cross-roof line were present."
+    },
+    {
+      "kind": "reference",
+      "url": "https://s-media.nyc.gov/agencies/lpc/lp/1609.pdf",
+      "terms": "reference-only",
+      "use": "Ladies' Mile designation report entries for 924 and 926 Broadway: joined four-story rowhouses, 1854 and about 1950, metal panels over brick, four-part windows with transoms, three-panel end lights, fire escape platforms at 926 and a thin metal band at the top."
+    },
+    {
+      "kind": "reference",
+      "url": "https://nyclandmarks.lunaimaging.com/luna/servlet/detail/NYClandmarks~2~2~81443~94078:Ladies--Mile-Historic-District",
+      "terms": "reference-only",
+      "use": "Landmarks Preservation Commission photo of 924 Broadway, facts only: dark panels, pale frames and top band, solid-fronted landings, shop windows and south lobby door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+      "terms": "reference-only",
+      "use": "DOB NOW filings for BIN 1016243: 2025 facade repair and 2026 interior work at an existing four-story building, with no demolition or enlargement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+      "terms": "reference-only",
+      "use": "DOB filings for BIN 1016243: 2006 storefront change, 2008-09 facade and fire escape repair, 1995 rooftop units on steel beams and 1997 cooling equipment."
+    }
+  ]
+}

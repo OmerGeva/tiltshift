@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "cincinnati-sports/great-american-ball-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Great American Ball Park, 100 Joe Nuxhall Way, open since 2003 and the active home of Cincinnati's major league baseball club. Z=0 is the field at 149.2 m survey elevation, 463 m east and 160 m north of the pack origin. Measured from USGS lidar: field outline and infield (return intensity), plan and height of each seating tier, canopy, office block, stair blocks, scoreboard, center-field cabins, stacks, right-field board and all twelve lamp banks. The map's 32 m terrain mesh rises up to 1.6 m above the surveyed field in the foul corners, so the turf is drawn 1.7 m high and the first rows are compressed to meet it. Every surveyed top height is unchanged. Estimated: facade bay spacing, glazing and door layout, concourse levels in the gap, truss members, undersides, gate canopy detail, sign panel sizes, flagpoles, colors and lighting. Hidden rows below the canopy continue the surveyed rake. Overhead photo: USDA NAIP, 2023-05-22, served by the USGS National Map, viewed for roof layout, setbacks, equipment and neighbors only. All sign faces are blank and artwork, statues and lettering are left out. The separate museum and shop buildings, plaza furniture and arena podium are not modeled, so the bridges to them are omitted. The map ground beneath the podium is lower than the real deck. The compressed size is over the usual 17,000 bytes because of seven raked decks, twelve lattice light towers and four distinct outfield structures. Triangle counts are within both limits.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OH_StatewideP3_6_B21, survey.npz plus EPT depths 0-12, local bounds east 330..600 m, north 20..300 m from pack origin (2,994,322 returns)",
+      "use": "Position, plan and heights. Field 149.2 m elevation. Heights above field: canopies 39-42.4 m, upper decks from 21.4 and 27.3 m, offices 28.3 m, scoreboard 36.3 m with frame to 45 m, stacks 23.8 m, center-field cabins 18.5-21.4 m, right-field board 27.6 m, twelve lamp banks topping at 68.5 m with rods to 70.7 m. Poles at 328 and 325 ft agree with the infield position.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_StatewideP3_6_B21/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "tiger",
+      "record": "tl_2025_39061_roads, Joe Nuxhall Way and Mehring Way in the prepared local tiles",
+      "use": "Street context and access orientation only. No model dimensions.",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph, USDA NAIP tile m_3908460_ne_17_030_20230522, captured 2023-05-22. Checked the two-part white canopy, the open gap, paired lamp towers, blank-backed scoreboard, center-field deck, twin stacks and adjoining office roofs.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Great_American_Ball_Park",
+      "use": "Identity, address, opening year, current tenant, field distances, the 35 ft gap between home and third, and the outfield stacks.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Great_American_Ballpark_in_August_2025.jpg",
+      "use": "Current entry facade: limestone blocks, glazed club floor, open truss level, raking white masts and the exposed underside of the upper deck.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Great_American_Ball_Park_2022a.jpg",
+      "use": "River side: right-field board, lattice lamp towers, scoreboard frame and center-field deck.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Great_American_Ballpark_outfield_view.JPG",
+      "use": "Seat color, tier count, box level and thin canopy.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Great_American_Ballpark_View_From_Behind_Home_Plate.jpg",
+      "use": "Scoreboard composition, dark batter background, stepped cabins and flared stack crowns.",
+      "terms": "reference-only"
+    }
+  ]
+}

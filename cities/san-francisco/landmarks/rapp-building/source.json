@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/rapp-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Rapp Building, 121-131 Second Street, 1907, seven floors, Reid Brothers. Placement and replacement mask from the DataSF footprint. USGS lidar measured the pier planes (18.4 by 22.65 m), roof deck (27.3 m), cornice top (28.1 m), 1.4 m cornice projection, string course and sill heights, and rooftop volumes to 30.6 m. Heights are above median Second Street ground. High-noise returns (class 18) above the roof were excluded. Bay widths, window sizes, moulding profiles, shopfront layout, awnings, roof equipment identities, colors and lit rooms are estimates by eye. Original simplified drawing, with no lettering or signs. A thin rear wedge closes the survey gap beside 101 Second Street. The 2025 NOAA overhead photo leans south and is softly focused, so it confirms the roof outline and tower connection but not the small rooftop units.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Overhead photo. NOAA NGS four-band orthomosaic, captured 5-8 February 2025, 0.25 m, CC0. Building still standing. Flat gray and white roof with a pale street parapet, open to Second and Minna Streets, 101 Second Street tower tight behind it and the lower atrium roof to the northwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3721071.pdf",
+      "use": "Planning survey record. Identity, address, 1907 date, seven stories, four bays on Second Street and five on Minna Street, stucco, northernmost entrance hood, arched sixth floor, three intermediate cornices and modillioned main cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/5c8bcdc8-9079-4729-9007-202dc9791c4b",
+      "use": "National Register district nomination. Architect, floor count, string courses, keystones and paired double-hung windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Rapp_Building,_121_Second_St.,_Second_and_Howard_Streets_District,_San_Francisco,_CA_9-3-2012_5-42-43_PM.JPG",
+      "use": "Second Street bay rhythm, window divisions, cornice features and colors, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/architects/reid_brothers/rapp_building.asp",
+      "use": "2012 corner view. Minna Street bays, awnings, shopfront piers and relation to 101 Second Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll, parcel 3721071. Address, 1907 year built and seven stories."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0007591, filtered row 7590 (zero-based). Pack san-francisco/3/2_2/22",
+      "use": "Placement, orientation and replacement mask. Neighbor 201006.0000912 checked for the shared rear line.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns through octree depth 10 within 50 m east-west and north-south of -122.3991901, 37.7878291",
+      "use": "Wall planes, cornice edge, ledge heights, roof deck and rooftop volumes.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

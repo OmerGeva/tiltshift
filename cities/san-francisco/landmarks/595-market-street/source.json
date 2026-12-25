@@ -3,14 +3,14 @@
   "id": "san-francisco/595-market-street",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "595 Market Street. DataSF footprint and mask. Estimated height reference 125 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "595 Market Street, a six-sided ribbon-windowed tower of 1979 on a square podium. Measured from USGS laser returns: wall lines, 3.885 m ledge spacing, podium terrace near 13.2 m, main roof 125.0 m, parapet 126.7 m, plant room 131.75 m, and the size and position of the main rooftop units. Heights are above a median local ground of 8.8 m in the survey. DataSF supplies the podium footprint and the replacement mask. Estimated: glass height within each storey, pane and joint spacing, podium pier count, shopfronts, parapet depth on the podium, skylights at the north and south points, planting, colors and lit rooms. The louvred crown is seen on the west face only and the other faces are drawn plain. A small cluster of returns up to about 133.3 m beside the plant room could not be identified and is omitted. Overhead check: USGS NAIP Plus image service, capture date not established. It was used by eye for roof layout and was not traced or measured. Original stylized reconstruction without signs.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
-      "record": "Filtered rows 1370 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/48",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "record": "Filtered rows 1370 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_2/48. sf16_bldgid 201006.0001371",
+      "use": "Location, orientation, podium footprint and replacement mask. Height cross-check.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1339.48, 1470.69 m, radius 68 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, classes 0-6, square of 60 m half-width centred on -122.40079569, 37.78925041",
+      "use": "Tower outline, storey spacing, podium, roof, parapet, plant room and rooftop unit dimensions.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,30 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:595_Market_Street.jpg",
+      "use": "Photo of 5 December 2013. Checked pale bands, dark ribbon windows, storey count, louvred crown, corner podium and terrace planting by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/22204",
+      "use": "Checked the hexagonal plan, ribbon windows, architect and 1978-1979 construction."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/595_Market_Street",
+      "use": "Checked the 30 floors, 1979 completion, published 125 m roof height and corner location."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph, provider USGS National Map (NAIP Plus). Observed the six-sided roof with points to the north and south, long central plant room, rectangular rooflight and unit on the west side, equipment to the south, triangular lights at both points and the low west terrace."
     }
   ]
 }

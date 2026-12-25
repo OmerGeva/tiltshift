@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/federal-security-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Three-story commercial building of 1908 at 540 Howard Street, also 55 Natoma Street, in San Francisco. Measured: DataSF footprint, about 27.3 by 35 m; from the USGS survey, front parapet 11.8 m above the Howard sidewalk, main roof 12.3 m, sloping roof shoulders falling to about 9.6 m, rooftop rooms up to 16 m, the terrace edge and the rear balconies. Roof parts were shifted under 1 m to fit the footprint. Estimated: facade opening sizes and floor lines, the rear window layout, duct and furniture shapes, side wall finish, colors and night lighting. The pale green and white paint follows the 2007 city survey photo; no permitted photo of the current paint was found. Blank surfaces replace all signs. The overhead photo was used for visual comparison only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003107, SF3721015. Filtered row 3106. Pack san-francisco/3/3_2/54",
+      "use": "Location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, local centre 1652.44, 1327.74 m, 80 m square",
+      "use": "Parapet and roof heights, roof slopes, rooftop rooms, terrace extent and rear balconies.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39764,37.78766,-122.39684,37.78828&bboxSR=4326&imageSR=3857&size=1000,980&format=png&f=image",
+      "use": "Overhead photo from USGS The National Map, USDA NAIP image m_3712213_se_10_060_20220518, captured 2022-05-18. Shows a pale roof, brown terrace toward Howard Street with white umbrellas, a dark-roofed stair room beside a small tan roof, scattered equipment to the northwest, paired ducts on the northeast slope, open land to the southwest and an attached neighbor to the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3721015.pdf",
+      "use": "San Francisco Planning survey form, 2007. Name, 1908 date, three stories, brick with stucco, six bays, vehicle entry at left, recessed entry in the fourth bay, tall pilastered parapet, window divisions and paint colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?mapblklot=3721015",
+      "use": "Active parcel 3721015 at 538-540 Howard Street, checked 2026-12-24."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3721&lot=015",
+      "use": "Building permits. Existing three-story building in April 2026 filings; roof deck with bar and storage described in the March 2024 filing."
+    }
+  ]
+}

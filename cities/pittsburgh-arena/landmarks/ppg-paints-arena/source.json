@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "pittsburgh-arena/ppg-paints-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "PPG Paints Arena, 1001 Fifth Avenue (Consol Energy Center until 2016), open and home to the NHL team. MEASURED from 2019 USGS lidar: all plan outlines, the west front's three stepped roofs, the 18-degree barrel vault and its cross-section, parapet, east band, southwest gate portal, retail frontage, southeast terrace, northeast gate roof, rooftop unit positions and flagpole tops. The survey was read as a 1 m raster and edge scans; outlines are simplified to about 1 m and heights to about 0.3 m. ESTIMATED by eye from public photos: window, louver, door, mullion subdivision, brick courses, canopy depths, the level landing at the plaza gate, glass set 0.75 m behind the measured roof edge, individual flagpole spacing, colours and lit rooms. INTERPRETED: most openings on the Centre Avenue and east elevations, for which no clear permitted photo was found, and the glazing of the northeast gate. A recess in the east roof band is drawn at the main roof level, 0.9 m above its surveyed floor. The bowl and ice are enclosed and not visible, so they are not modelled. The player statue, building names, team marks and window artwork are omitted. The low deck and structures east of x=24 are separate or ambiguous and are omitted. Post-2019 exterior changes could not be measured. Overhead check: the USGS National Map orthoimage showed the same white vault, clipped vault corners, surrounding flat roof, stepped west roofs and southeast terrace. The higher-resolution NAIP service was unavailable, so small roof equipment could not be confirmed from above.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_WesternPA_2_2019, survey.npz sha256 18ef22a5…c3505 and EPT nodes (depth 5 and deeper) in local bounds x -150..45, y -40..170 m from origin -79.989, 40.439; 387,989 returns",
+      "use": "Siting, outlines and heights. Survey elevations: vault crown 287.26 m, springing about 281-282.5 m, main roof 277.5 m, east band 280.4 m, atrium roofs 275.3 / 270.45 / 265.55 m, Fifth Avenue frontage 255.5 m, terrace 259.7 / 257.55 m, northeast gate 270.4 m, plaza portal 256.65 m. Grade runs from about 236.5 m at the southwest to 256.6 m at the northeast. Main body spans x -120.3..24.8, y -13.6..148; atrium reaches x -129.2.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_2_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-79.9925,40.4371,-79.9860,40.4421&bboxSR=4326&imageSR=26917&size=1100,1100&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph, USGS The National Map, capture date not stated. Checked white roof membrane, vault orientation and clipped corners, flat perimeter roof, three stepped west roofs, separate church to the west and parking to the east. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pittsburgh,_Pennsylvania_(8482606755).jpg",
+      "terms": "reference-only",
+      "use": "Southwest corner: stepped glass, silver end blade, louvered buff brick tower, ticket windows and gate canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Consol_Energy_Center_March_2010.jpg",
+      "terms": "reference-only",
+      "use": "Order of the three atrium steps, pale metal south wall with long window, brick corner tower and lower Fifth Avenue frontage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:PPG_Paints_Arena_-_March_2017.jpg",
+      "terms": "reference-only",
+      "use": "Northwest plaza gate: brick portal, eight pairs of doors, metal canopy, glass proportions, four flagpoles and current name."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Pittsburgh,_Pennsylvania_(8483704534).jpg",
+      "terms": "reference-only",
+      "use": "Fifth Avenue frontage: brick piers, upper louvers, middle windows with shades and ground-floor glazing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/PPG_Paints_Arena",
+      "terms": "reference-only",
+      "use": "Address, 2010 opening, 2016 renaming and current tenant."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ppgpaintsarena.com/ppg-paints-arena/faqs",
+      "terms": "reference-only",
+      "use": "Existence of an upper Centre Avenue entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/ppg-paints-arena",
+      "terms": "reference-only",
+      "use": "Tied arch roof trusses, tall west atrium and site cut into a slope."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sweets.construction.com/swts_content_files/510/P594384.htm",
+      "terms": "reference-only",
+      "use": "Undulating downtown-facing glass wall made from 12 by 4 foot lites."
+    }
+  ]
+}

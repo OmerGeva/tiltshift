@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "new-york/747-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 747 Third Avenue on the NYC Open Data survey. Measured: plan, orientation, three setback tiers and the two rooftop bulkhead heights. Estimated by eye: 1.52 m bays, 3.4 m storeys and the taller second floor fitted between surveyed roofs, facade bands, colors, storefronts, entrance frame, planters, rear stair windows, roof screen, tanks, cooling tower and other equipment, and room lighting. The rear is plain concrete from a written description, since no clear rear photo was found. Its painted arrows, all signs and the older plaza artwork are left out. NYC inputs keep their own terms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1081179, DOITT 61356",
+      "use": "Site, plan, street orientation, 1971 construction year and 441.49 ft roof check.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013200046, 747 3 AVENUE",
+      "use": "Lot identity, 39 reported floors, office class and 200 by 115 ft frontage.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 61356, new-york/3/3_3/49",
+      "use": "Outlines and elevations of the 24.0, 44.2, 126.2, 129.7 and 135.3 m roofs, read from the city survey tile. Placement and replacement position.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthophoto, inspected top-down. Three stepped roofs, chamfered screen around the bulkheads, a tan conical tank beside a smaller dark tank, a grid-topped cooling tower to the south, terrace equipment and the abutting neighbor to the south-east. Exact capture day not stated. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://wikimapia.org/22101965/747-Third-Avenue",
+      "use": "Setbacks above floors 6 and 12, silver anodized mullions ending on a rail, black vents below windows, concrete rear with a projecting south section and paired staggered windows. Text and photo facts only. No map data used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/mojostumerassociates/project/747-3rd-avenue",
+      "use": "Renovated entrance: white frame, stainless steel canopy, lit panel between two doors, louvered bay and steps. Facade band order and general bay rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://newyorkoffices.com/building/747-third-avenue/",
+      "use": "Exterior views from the north-west and south-west for tier proportions, storefront piers, planters and current colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apops.mas.org/pops/m060046/",
+      "use": "Plaza location, 1972 completion and loading areas at the east end. Its artwork is excluded."
+    }
+  ]
+}

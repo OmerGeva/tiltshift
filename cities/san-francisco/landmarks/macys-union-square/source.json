@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/macys-union-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Macy's Geary Street building at 251-259 Geary, facing Union Square. The DataSF outline and USGS laser returns set the plan, the 31 m front, the 35 m setback level, the 38 m plant screen, the canopy and the larger roof equipment. Floor heights, base height, bay spacing, window subdivisions, small roof equipment, colors, terrace furniture, flagpole height and lighting are estimated. The bay count, concave center and materials follow factual checks of photos. The west party wall uses the laser position, about 1 m outside the 2010 outline. Sign lettering, the star and seasonal displays are left out. The curved roof frame is blank. The separate 233 Geary and O'Farrell Street buildings are not part of this model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000881, filtered row 880. Pack san-francisco/3/1_2/90",
+      "use": "Site, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 8, returns within 60 m of -122.4074542, 37.7871827",
+      "use": "Party walls, concave front, canopy, terrace, roof levels, flagpole positions and main rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 6109000",
+      "use": "Confirms the Geary Street frontage between Stockton and Powell.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured February 5-8, 2025, CC0-1.0, 0.25 m. Checked the shaded front terrace with its inward curve, pale clear roof behind it, screen wall across the building, two long brown trunks, curved pale ducts to the east, scattered units to the west and the taller 233 Geary wall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates, resolution and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record for block 0314 lot 014. Address 251-259 Geary and department store use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for 251 Geary. Eight to nine stories, a patio terrace and its 2019 glass windscreen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Macy's_Union_Square",
+      "use": "Identity, the late 1990s reconstruction and glass-fronted entry, and the November 2025 plan to keep the store."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Macys_Union_Square_in_San_Francisco_December_2024.jpg",
+      "use": "Five glazed floors over a stone base, three bays east and five west of a concave center, entrance canopy and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Macy%27s_Union_Square,_facade,_San_Francisco_(August_2014)_(14801790568).jpg",
+      "use": "Daytime glass, spandrel, granite and mullion colors, and the wide pane between narrow side lights."
+    }
+  ]
+}

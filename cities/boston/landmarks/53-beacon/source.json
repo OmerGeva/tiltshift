@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "boston/53-beacon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the brownstone row house at 53 Beacon Street. Measured: lot outline, wall lines, full-width bow, open light well and chimney positions from the city survey, and street, roof, terrace, skylight, stair-roof, equipment and chimney heights from airborne lidar. The generated map held this house twice, as a flat extrusion and inside a mesh covering the row, so one replacement mask removes the extrusion, five adjoining cuts follow this house's walls and two small cuts surround its party-line chimneys. The generated neighbours stand roughly 2 to 3 m high because their survey record uses a lower ground level, so this correctly measured roof looks slightly low beside them. Estimated by eye: storey levels, opening sizes, cornice tiers, balconies, flagpole and colours. The light-well, party-wall and Branch Street openings, room lights, small roof vents and terrace furniture are illustrative. The house number and all lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-U6CRQ-IDGWB-ERB8K and the 53 Beacon portion of Model_ID BOS-4B3RB-FSCNK-G4JA7 (sheet BOS_H_4)",
+      "use": "Lot outline, wall lines, light well, bow, chimney positions, stepped roof and the limits of the replacement masks.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, 35,449 returns within 32 m of -71.06806, 42.35680",
+      "use": "Street level, roof and terrace heights, parapets, skylights, stair roof, equipment and chimney tops.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "City of Boston FY2026 property assessment, parcel 0501424000. Confirmed 53 Beacon St, one mid-row building, condominium main record, three residential units, four floors, year built 1899, flat rubber roof, brick or stone exterior."
+    },
+    {
+      "kind": "reference",
+      "url": "https://content.boston.gov/sites/default/files/embed/file/2016-12/17.543bh_presentation_52beaconst_2016_12.pdf",
+      "terms": "reference-only",
+      "use": "Beacon Hill Architectural Commission review file for the neighbouring house, sheet BHAC-2, dated November 2016. The street photograph includes 53. Checked four storeys, two bays, brownstone bow, rusticated base, arched ground and top openings, hooded middle windows, bracketed cornice, two iron balconies, lantern and bare pole. Visual study only. No drawings or photographs reproduced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead orthophoto, captured between 18 March and 23 April 2025. Published with no restrictions. Checked the grey front roof, ridged skylight and row of units, open light well, roof deck with a green bed, second long skylight, copper stair roof, square pyramid skylight and north terrace. Not traced, measured or used as a texture."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "washington/suzzallo-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Suzzallo Library alone: the 1926 west wing, 1935 south wing and 1961-63 addition, shown complete without the temporary restoration scaffolding. Plan, axes, roof levels and buttress spacing are measured from USGS lidar flown in 2021. Window, portal, moulding, turret and fin sizes are estimates judged from photos and the measured bays. The addition's 2.45 m fin spacing, its storey lines, the south wing's window grouping, the courtyard elevations and all lit rooms are interpretations. Niches, shields and belts are blank; statues, lettering and arms are omitted. Allen Library adjoins at the east seam and is not modelled, so that wall is left plain. Overhead photo: USGS National Map orthophoto. No municipal or King County orthophoto was opened, and no capture date was available for the image used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021. survey.npz local bounds x -230..50, y -70..190 m; 23 EPT nodes at depths 0-10 from the same survey, cropped to local x -150..25, y 25..150 m (332,779 points, noise classes 7 and 18 excluded)",
+      "use": "Position, 10.24 degree axis, wall extents, roof heights and buttress spacing. Elevations in survey metres. West wing: ridge 82.4 (82.8 with cresting), eaves 72.8, parapet 73.9, 1.2:1 slopes, 18.6 m between parapets, apse ends 34.2 m north and 40.1 m south of the model origin along the axis, corner turrets to 78.8, 12 pinnacles at 5.31 m. South wing: ridge 71.3, eaves 64.2, 12.4 m wide, 61 m long, 35.4 degrees from the west wing's cross axis, buttresses at 4.93 m, gable coping 72.1. 1963 addition: roofs 69.4, 71.2, 73.75 and 65.0, rooflight 76.0, east seam parapet 66.8. Terrace 49.5, plaza about 48.0, east grade about 45.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS/USDA orthophoto viewed straight down around the library; the export gave no capture date. Checked the pale green pitched roofs, chamfered reading room ends, grey flat roofs, octagonal rooflight in a square kerb, roof plant and the seam to the darker Allen Library roof. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/5137",
+      "terms": "reference-only",
+      "use": "Identity, architects, 1960s addition. Site photos 1554 and 3952 checked by eye for eleven bays, three gabled portals, niches, pinnacles, turrets, cresting and brick above a stone base."
+    },
+    {
+      "kind": "reference",
+      "url": "https://lib.uw.edu/suzzallo/visit/tour",
+      "terms": "reference-only",
+      "use": "Sandstone, precast stone, terra cotta, brick and slate; 1926 opening, southeast wing of 1935, 1961-63 addition and its facade photo; separate 1990 Allen Library."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Suzzallo_Library",
+      "terms": "reference-only",
+      "use": "Building phases, third-floor reading room and window height of about 35 feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://live.staticflickr.com/3386/3312782584_79b6ea4496_b.jpg",
+      "terms": "reference-only",
+      "use": "Circa 1985 front view: arch proportions, tracery type, portal gables, steps and balustrade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.washington.edu/feature/iconic-suzzallo-library-undergoes-21-5-million-seismic-improvement-and-restoration-project/",
+      "terms": "reference-only",
+      "use": "Current status in June 2026: in use, seismic restoration under way, exterior scaffolding expected to come down in late 2026."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "boston/massachusetts-hall-harvard",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Massachusetts Hall, Old Harvard Yard, Cambridge. Measured from USGS laser returns: position and rotation, 30.8 by 12.8 m wall plan, eaves at 8.9 m, gambrel break at 12.45 m, ridge at 13.7 m, chimney tops at 16.7 and 17.6 m, parapet at 14.4 m, balustrade, 22 dormer positions, lift enclosure and hatch. Estimated by eye from reference photographs: belt course heights, window and door sizes, sash bars, bay offsets matched to the dormers, clock case size, colors and lantern. The south entrances follow the National Register text and their bays are assumed to mirror the north side. No clear photo of the lower west wall was found, so its ground floor windows are assumed. Clock numerals are replaced with plain strokes and the wall tablet is blank. Occupied rooms at night are invented. The regional 2-D outline sits about 3 to 4 m west of both the laser returns and the 2025 state orthophoto, as do nearby generated outlines, so this model uses the laser position.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, returns within 70 m of -71.1182833, 42.3744389, octree levels 0-12",
+      "use": "Position, 13 degree rotation, 30.8 by 12.8 m wall plan, gambrel profile, chimney, dormer, balustrade, parapet and rooftop box locations and heights, and local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231435_902730",
+      "use": "Identify the generated outline being replaced and set the replacement mask. Neighbouring STRUCT_IDs 231445_902688, 231443_902775 and 231410_902696 were checked to stay outside it.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Required overhead photo. MassGIS true color orthoimagery, 15 cm, flown between 2025-03-18 and 2025-04-23, publisher states no restrictions apply. Observed pale green metal upper roof, dark slate lower slopes, 11 dormers per long side, white balustrades broken by a central chimney pair, chimney pairs at both gables, a dark box near the west end, a small hatch in the east half and open ground toward Straus and Matthews Halls. Compared visually, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000769_text",
+      "terms": "reference-only",
+      "use": "Site off Massachusetts Avenue, long front facing north, 12 by 4 bays, about 95 by 40 feet, six chimneys, dormers, balustrades, belt courses, 12-over-12 sash with narrow 6-over-6 center bays, front and rear entrances with entablatures."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Massachusetts_Hall_(Harvard_University)",
+      "terms": "reference-only",
+      "use": "Identity, 1718 to 1720 construction date and approximate location check. Coordinates in the model come from laser returns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.harvard.edu/gazette/story/2018/05/mass-hall-retro",
+      "terms": "reference-only",
+      "use": "Clock on the west wall facing Harvard Square, and its pedimented case, pilasters, dark dial and gilded hands between the attic windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Massachusetts_Hall,_Harvard_University.JPG",
+      "terms": "reference-only",
+      "use": "North and east sides: bay rhythm, door bays, dormer form, downpipes, tablet and lantern positions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Massachusetts_Hall_building,_Harvard_Yard,_Cambridge,_Massachusetts,_US_(PPL2-Enhanced)_julesvernex2.jpg",
+      "terms": "reference-only",
+      "use": "East gable: four bays, off-center door, attic window sizes, belt courses, raked boards, chimney channels and brick color."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:BOS_07_2011_Massachusetts_Hall_2884.jpg",
+      "terms": "reference-only",
+      "use": "Long facade, narrow center bays, balustrade panels and hipped dormer roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Johnston_Gate_Harvard_Sep_2016.jpg",
+      "terms": "reference-only",
+      "use": "West end seen from the gate and the relation to the gate piers."
+    }
+  ]
+}

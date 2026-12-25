@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/155-schermerhorn",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "155 Schermerhorn Street, the rear building of the 166 Livingston Street tax lot. The city address point and BIN tie the address to this footprint. Plan, roof, parapets and the rear light court are measured. Window and door sizes, storey levels, colours, the roof flue, vent and aerial, recess depths and occupied rooms are estimates judged by eye. The rear court walls are left blank because no permitted view shows them. The roughly 41 m stack beside the court stands within the 180 Livingston Street footprint and is not part of this model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 589363, BIN 3329444",
+      "use": "Plan outline, bearing, placement and replacement centroid. Survey roof height 17.13 m and ground elevation checked against laser returns.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, returns within 50 m of the site, all octree depths",
+      "use": "Roof 17.47 m, front parapet 18.4 m, other parapets 18.1 to 18.5 m, and the low rear light court, all above the median ground return on Schermerhorn Street.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001640013",
+      "use": "Lot identity (166 Livingston Street, two buildings), four floors, 1920 and garage use.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 overhead photo. Flat grey roof without skylights, pale parapet lines, narrow rear court on the east side, small flue pad in the back corner, vent, thin aerial by the west parapet. Joined to 166 Livingston on two sides and 180 Livingston on the east."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2018/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2018 overhead photo. Same roof in better light, confirms the court, flue and lack of skylights."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(lNoUSbtyAsdX6uYPQDqejz)_(mapboy)_2024-04-04_15H02M34S401.jpg",
+      "terms": "reference-only",
+      "use": "April 2024 street view. Tan brick, two bays of three-part windows on three upper floors, two wide garage openings, grey door at the left, plain coping."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(lNoUSbtyAsdX6uYPQDqejz)_(mapboy)_2024-04-04_15H02M34S534.jpg",
+      "terms": "reference-only",
+      "use": "April 2024 street view. Solid upper window panels on the second floor, steel multi-pane sash above, blank notice boards on the shutters and conduit by the centre pier."
+    },
+    {
+      "kind": "reference",
+      "url": "https://photos.1940s.nyc/jpg/nynyma_rec0040_3_00164_0013.jpg",
+      "terms": "reference-only",
+      "use": "Circa 1940 tax photo of block 164 lot 13. Livingston Street side of the lot, to tell the two buildings apart."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/d/uf93-f8nk",
+      "terms": "reference-only",
+      "use": "Address point 3000960 gives 155 Schermerhorn Street for BIN 3329444. Identity check only."
+    }
+  ]
+}

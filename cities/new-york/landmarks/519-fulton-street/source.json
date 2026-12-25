@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "new-york/519-fulton-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the three-story corner store at 519 Fulton Street. The outline and 10.68 m roof height come from the city footprint. Three floors are recorded by PLUTO. Floor heights, bay count and spacing, storefront piers, sign panels, fire escape, cornice depth, parapet and roof equipment sizes are estimates by eye. No current street photo could be confirmed, so the neutral painted-brick color and the plain rear service doors are illustrative. The owner's image is a leasing visualization and its proposed colors, artwork and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 3000300, DOITT 604845",
+      "use": "Building outline, 35.04 ft roof height, position, construction year and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 3001450044",
+      "use": "Address, three floors, commercial class and 1920 construction year.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2024 orthoimagery, exact capture day not given by the service. Viewed for facts only: flat pale roof with crosswise laps, pale perimeter coping, cut corner with a small dark frame behind it, warmer deck and vents at the narrow north end, taller party-wall neighbors."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC 2022 orthoimagery. Confirm that the roof layout and cut corner persist between surveys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://thorequities.com/portfolio/519-fulton-street/",
+      "terms": "reference-only",
+      "use": "Owner's leasing page and visualization: corner of Fulton and Duffield, 125 feet of frontage, pale storefront piers, punched upper windows, dark roof band and fire escape on the side street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/w9ak-ipjd.json?bin=3000300",
+      "terms": "reference-only",
+      "use": "Buildings Department filings for the address: three existing stories and interior work filed through 2026, with no full demolition filing found."
+    }
+  ]
+}

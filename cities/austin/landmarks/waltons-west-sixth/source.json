@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "austin/waltons-west-sixth",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two-storey beige brick building at 609 West 6th Street with an outside stair, alley wing, rear link and kitchen. Outline and address are municipal. Wall positions, roof slopes, parapets, stair, canopies and rooftop unit heights were read from 2017 USGS returns, whose street wall lies about 1.1 m south of the municipal outline. Highest parapet 9.3 m above the sidewalk. City MAX_HEIGHT is 9.78 m above its lower base, the same elevation within 0.1 m. Window sizes and spacing, porch depth, colors, planting, alley and rear openings, small equipment detail and lit rooms are estimates. Openings above the alley wing are assumed. The wall sign is left blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 547970 (3/-2_0/48)",
+      "use": "Site selection, local envelope, long axis and recorded maximum height.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 257907 · 609 W 6TH ST",
+      "use": "Address match for the footprint",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-surfaces",
+      "record": "2023 OBJECTID 562564 (Covered Deck) and 603839 (paved frontage)",
+      "use": "Rear covered deck and paved frontage, used to identify the canopy and street side.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/1",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7490144, 30.2695472",
+      "use": "Heights and edges of roofs, parapets, canopies, outside stair and rooftop units above the sidewalk at 145.1 m.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, January 2021, by Surdex for Texas Geographic Information Office and partners (CC0 in the TxGIO catalog). Checked the low gabled roof with a central ridge, narrow alley roof, ribbed link, walled kitchen roof with one large unit and several small ones, rear canopy and planted strip beside the lot. Neither traced nor measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USGS National Map orthoimagery, capture date not reported by the service. Same overall roof arrangement and neighboring lots."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.waltonsfancyandstaple.com/",
+      "terms": "reference-only",
+      "use": "Current business at 609 West 6th Street. Its building drawing shows two storeys, four window groups on the side, two at the front, an open street porch and an outside stair. Facts only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.texasmonthly.com/eat-my-words/first-look-at-waltons-on-w-sixth/",
+      "terms": "reference-only",
+      "use": "Beige brick exterior, as reported in a search summary. The page itself could not be opened."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinchronicle.com/food/restaurant-reviews-11745209/",
+      "terms": "reference-only",
+      "use": "Cream woodwork on restored doors and windows, as reported in a search summary."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Search/Print/EABPRJB4820438",
+      "terms": "reference-only",
+      "use": "Storage and kitchen addition registered in 2014."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "colorado",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar CO_DRCOG_1_2020",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/CO_DRCOG_1_2020/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "c699b504e1c1a4e337ecd1eaf3ceebc104d652127d7539e3a41d9c86de30eec4",
+    "survey.npz": "0b9b283b67ec13f39987f28b91eb8684ce9738579f1fd55e2c2928c14e394a33"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 08013",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_08013_roads.zip": "458621b122057ef46048f21b18e1c5bc8e84b13a08443d659c9bfde44be1887e"
+   }
+  }
+ }
+}

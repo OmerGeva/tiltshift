@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/55-stockton-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "55 Stockton Street, the National Center, at the corner of Stockton and O'Farrell. Eight stories, 1988. Measured: plan, orientation and mask from the DataSF footprint; setbacks, corner drum radius, terraces at 30.1 m and 34.7 m, roof crown at 42.8 m, lantern roof, equipment well and flagpole from USGS laser returns, relative to a median local ground of 15.3 m. Rounded to simple shapes. Counted by eye from photos: five Stockton bays, seven O'Farrell bays, three corner bays and floor rows. Estimated: intermediate floor heights, window and pier sizes, reveal depths, setback and penthouse bays, rooftop equipment, colors, lit rooms. South and west party walls are shown blank because no permitted photo shows them clearly. No signs or lettering. Overhead comparison used the NOAA 2025 orthophoto listed below.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001932, area_id 1932, mblr SF0327002. Filtered row 1931, pack san-francisco/3/1_2/141",
+      "use": "Building location, orientation, outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through depth 10 within 60 m (EPSG:3857) of -122.4067058, 37.7863577",
+      "use": "Terrace, parapet, tower, eave and roof elevations, setback plan and local ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 5-8 February 2025, 0.25 m. Checked the conical corner lantern, sloped metal roof with hips, pale crown deck, recessed equipment well, two street terraces, small west roof bays, and the garage and low building next door. Looked at only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher, capture dates and use terms of the NOAA overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hellermanus.com/55-stockton",
+      "use": "Architect's page. Identity, eight stories, curved corner, bay and floor counts, pale stone, red-brown granite base, arches, sloped roof and flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialobserver.com/2026/11/thor-equities-55-stockton-san-francisco-office-retail/",
+      "use": "Current address and use, eight stories, built 1988, renovated 2023, still standing in 2026."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "cincinnati-sports",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar OH_StatewideP3_6_B21",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_StatewideP3_6_B21/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "bfb287386ad204af12686d45e4aa1718cb331ab2168dff204187a52136afe845",
+    "survey.npz": "effa48af997bd78c3c8579404f309f8cee3672fb173fc5260017dbb564ef8894"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 39061",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_39061_roads.zip": "11e4d3e35827547147ba88ac23d95a3c2ab5cfc04ec830cd369a945ee757b45e"
+   }
+  }
+ }
+}

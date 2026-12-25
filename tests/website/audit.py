@@ -17,8 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/"tests/website/audit.json"
 sys.dont_write_bytecode = True
-# Records also cite DOITT numbers and ten-digit lot numbers. Skip both.
-BIN = r"(?<!DOITT )(?<!\d)\d{7}(?!\d)"
+
+
+def building_numbers(record):
+    """Keep BIN lists, skipping footprint IDs, object IDs and ten-digit lots."""
+    cleaned = re.sub(r"\b(?:doitt|object)\s*(?:id)?[\s:#-]*\d+\b", " ", record, flags=re.I)
+    return re.findall(r"(?<!\d)\d{7}(?!\d)", cleaned)
 
 
 def rebuild(city, id, out):
@@ -90,9 +94,12 @@ def model(record, old=None):
 
 
 def live(models, cities):
-    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in re.findall(BIN, s["record"])})
-    where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins))
-    rows = get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where)
+    bins = sorted({b for m in models for s in m["sources"] if s.get("dataset") == "nyc-footprints" for b in building_numbers(s["record"])})
+    rows = []
+    # Keep each URL short and well under the publisher's result window.
+    for start in range(0, len(bins), 200):
+        where = urllib.parse.quote("bin in(%s)" % ",".join(f"'{b}'" for b in bins[start:start+200]))
+        rows.extend(get("https://data.cityofnewyork.us/resource/5zhs-2jue.json?$select=bin,name,construction_year,height_roof&$where="+where))
     grants = {}
     sys.path.insert(0, str(ROOT/"compiler"))
     from dc_sources import SURVEYS

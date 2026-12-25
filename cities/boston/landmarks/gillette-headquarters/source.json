@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/gillette-headquarters",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the connected Gillette plant at 20 Gillette Park (also One Gillette Park), Boston 02127. The requested survey record is its 2009 glass lobby, which shares a wall with the main plant record. City assessing lists one building on parcel 0601169000, so both records are modeled together and freestanding neighbors are left alone. Measured: outline, roof tiers, rooftop equipment positions and mask from the city survey, with heights checked against 2021 lidar. The plant record sits about 2.2 m high against the lobby datum, so its heights were lowered to match the lidar. Estimated: window sizes, floor and bay spacing, wall materials away from the photographed north side, the east and south facades, small equipment, colors and lighting. The hall's 40 bays are a rhythm, not a count. The roof sign is shown as blank boards. The compressed file is larger than usual because one connected plant spans about 430 m with 34 separate roof volumes and more than 50 rooftop units.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-VLCRC-RSQMV-U2S5Z",
+      "use": "Glass lobby outline, position and roof height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-V4KSV-IXR5M-Y7J0D",
+      "use": "Connected plant outline, roof tiers, rooftop equipment positions and replacement mask.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 returns within the plant outline, octree depth 9",
+      "use": "Roof, parapet, sign and stack heights above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured between March 18 and April 23, 2025. Checked the curved lobby front, white roofs, dark roof on the north wing, four tanks, sloping skylight, light court with a reddish roof and two green pyramids, rooftop units, stack shadow, sign position and gaps to nearby buildings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Confirmed the lobby, tanks and headquarters roof match the 2025 layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 record for parcel 0601169000. Address 20 Gillette Park, one building, brick exterior, built 1905 and remodeled 2022."
+    },
+    {
+      "kind": "reference",
+      "url": "https://bhdp.com/our-work/gillette-corporate-headquarters",
+      "terms": "reference-only",
+      "use": "2009 completion, multi-story glass lobby against older brick buildings, brick piers with two pale cornices, upper floor count, metal fins and entrance side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fortpointboston.com/2009/10/",
+      "terms": "reference-only",
+      "use": "October 2009 report of the headquarters expansion and its two-story glass lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://caughtinsouthie.com/features/southie-history-lesson-king-camp-gillette/",
+      "terms": "reference-only",
+      "use": "Tall patterned glass bays on the parking side and a blue and red roof sign, seen at dusk."
+    }
+  ]
+}

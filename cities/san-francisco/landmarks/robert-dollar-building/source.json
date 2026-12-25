@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/robert-dollar-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Robert Dollar Building, 311 California Street at Battery Street, standing in the 2020 photo and the 2023 survey. Plan simplified from the DataSF footprint. USGS returns give rounded heights above local ground: base cornice 10 m, roof deck 38.9 m, street parapet 42.6 m, central roof rooms 42.4 m, penthouse 48.1 m and three flagpoles near 50.5 m. Survey returns were shifted about 1 m to agree with the footprint. The straight southeast edge follows those returns in place of a small footprint jog. Seven California bays, storey pattern and materials come from looking at photos. Five Battery bays, pier and window sizes, plaza bays, rear windows, floor heights, colors, plant shapes, flag cloth and lighting are estimates. Lettering, seals and sculptural ornament are omitted or reduced to plain shapes.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead reference photo, USGS/USDA NAIP Plus, public domain, viewed at -122.4002, 37.79296. Capture date not shown by the export. Observed a pale roof with a terrace and planting along California, a central penthouse, separate plant areas either side of a south light well, and a gap to 351 California. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.foundsf.org/Captain_Robert_Dollar",
+      "use": "Identity and July 2020 facade photos by Chris Carlsson. Checked seven California bays, paired and triple windows, storey pattern, arched attic, cornices, arched entrance and flags. No copying or tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/13543",
+      "use": "Name, address, 1919 date, architect Charles McCall and 11-storey count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://downtownsf.org/lease/california-street-ground-floor-retail",
+      "use": "Current use and a photo of the plaza-side stone piers, tall storefronts and plain upper walls. Facts only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004169, area_id 4169, parcel 0261015. Pack san-francisco/3/2_3/21, filtered row 4168",
+      "use": "Location, orientation, plan, southwest setback, light well and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths within 32 m of -122.4001989, 37.7929629",
+      "use": "Roof deck, parapet, cornice, penthouse, mechanical plant and flagpole heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/580-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 580 Howard Street, the 1906 R. W. Kinney Building (later Dahl-Beck Electric) with its 1998 rooftop addition. DataSF gives the site, orientation and record; USGS laser returns set the wall planes, 17.4 m deck, 18.8 m cornice, 19.55 m parapet, sill lines, fire escape and sign position, and the penthouse roof breaks from 20.5 to 25.5 m. Estimated: window widths and head heights, storefront divisions, all of the rear window grid, the blank northeast wall finish, penthouse walls and glazing, deck furniture, colors and lighting. The projecting sign is blank. NAIP was checked visually only. Local-government aerial imagery was sought through an ArcGIS catalogue search, which returned no San Francisco service, so the public-domain federal photo was used.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://naipeuwest.blob.core.windows.net/naip/v002/ca/2022/ca_060cm_2022/37122/m_3712213_se_10_060_20220518.tif",
+      "use": "Top-down photo. USDA NAIP, captured 2022-05-18, 0.6 m, public domain. Checked four pale flat penthouse roofs at the corners, the darker cross-shaped roof between them, a mottled grey equipment area on the northeast side, front and rear decks, and open ground beside the northeast wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archives.sfplanning.org/CDG/docs/transit_center/Survey_A_and_B_forms.pdf",
+      "use": "City survey forms for parcel 3721092. Address, 1906 date, A. W. Smith, four stories, three bays, buff brick, paired windows, three storefronts, stringcourse, modillioned cornice, fire escape and 1998 conversion with penthouse."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/nat1999000894.aspx",
+      "use": "Page and 2020 photo. Building identity, six window columns, sash pattern, storefront materials, sign position and the recessed 1998 floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Confirmed that the active parcel 3721092 and its condominium lots carry the address 580 Howard Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits. Vertical addition from four to five stories, and re-roofing completed under a 2016 permit."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0005979, area_id 5979. Filtered row 5978. Pack san-francisco/3/3_2/45",
+      "use": "Building location, orientation, external dimensions and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 90 m square centred on -122.3980287, 37.7872851",
+      "use": "Wall planes, deck, cornice, parapet, facade projections and penthouse roof heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import type {Camera} from '../camera';
+import {atlas,crowd,register,type Site} from '../neighbors';
 import {coverageBand,field,type Region} from '../catalog';
-import type {Compositor} from '../gl/scene';
+import type {Compositor,HostDepth} from '../gl/scene';
 import {combine,orbit,ripple} from './shading';
-import {Block,Uniforms,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
+import {Block,Uniforms,behind,common,depthRead,premultiplied,sceneFormat,screen,untouched,type HostFrame} from './device';
 import {ImageTarget} from './engine';
 
 const block=new Block(combine.uniforms);
@@ -11,6 +12,8 @@ const code=(samples:number)=>screen(combine,block,`
 @group(0) @binding(2) var image:texture_2d<f32>;
 @group(0) @binding(3) var coverage:texture_2d<f32>;
 @group(0) @binding(4) var ink:texture_2d<f32>;
+@group(0) @binding(6) var sites:texture_2d<f32>;
+fn sample_sites(p:vec2f)->vec4f{return textureLoad(sites,vec2i(p*vec2f(2.,${crowd}.)),0);}
 @group(0) @binding(5) var zbuf:${samples>1?'texture_depth_multisampled_2d':'texture_depth_2d'};
 fn sample_image(p:vec2f)->vec4f{return textureSampleLevel(image,linear,flipped(p),0.);}
 fn sample_ink(p:vec2f)->vec4f{return textureSampleLevel(ink,linear,flipped(p),0.);}
@@ -19,15 +22,18 @@ fn size_coverage()->vec2u{return textureDimensions(coverage);}
 ${depthRead('zbuf','zbuf')}`);
 
 /** A pipeline for a draw on the host's canvas. */
-export function over({device,format,depthFormat}:HostFrame,label:string,source:string,topology:GPUPrimitiveTopology='triangle-list') {
+export function over({device,format,depthFormat}:HostFrame,label:string,source:string,topology:GPUPrimitiveTopology='triangle-list',depth=untouched) {
   const module=device.createShaderModule({label,code:source});
-  return device.createRenderPipeline({label,layout:'auto',vertex:{module},primitive:{topology},depthStencil:untouched(depthFormat),
+  return device.createRenderPipeline({label,layout:'auto',vertex:{module},primitive:{topology},depthStencil:depth(depthFormat),
     fragment:{module,targets:[{format,blend:premultiplied}]}});
 }
 
 export class Composite implements Compositor {
   host!:HostFrame;
   private coverage:GPUTexture;
+  private sites:Site[]=[];
+  private table?:GPUTexture;
+  private tile:[number,number]=[1,1];
   private linear:GPUSampler;
   private uniforms:Uniforms;
   private empty:GPUTexture;
@@ -35,14 +41,30 @@ export class Composite implements Compositor {
   private waves?:{pipeline:GPURenderPipeline;uniforms:Uniforms;source?:ImageTarget;group?:GPUBindGroup};
   private frame?:ImageTarget;
   private previous?:ImageTarget;
-  constructor(private device:GPUDevice,region:Region) {
+  constructor(private device:GPUDevice,private region:Region) {
     const {width,height}=region.coverage;
-    const usage=GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST;
-    this.coverage=device.createTexture({size:[width,height],format:'r8unorm',usage});
-    device.queue.writeTexture({texture:this.coverage},field(region) as Uint8Array<ArrayBuffer>,{bytesPerRow:width},[width,height]);
-    this.empty=device.createTexture({size:[1,1],format:sceneFormat,usage});
+    this.coverage=this.mask(field(region) as Uint8Array<ArrayBuffer>,width,height);
+    this.empty=device.createTexture({size:[1,1],format:sceneFormat,usage:GPUTextureUsage.TEXTURE_BINDING});
     this.linear=device.createSampler({magFilter:'linear',minFilter:'linear'});
     this.uniforms=new Uniforms(device,block);
+  }
+  private mask(data:Uint8Array<ArrayBuffer>,width:number,height:number) {
+    const texture=this.device.createTexture({size:[width,height],format:'r8unorm',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
+    this.device.queue.writeTexture({texture},data,{bytesPerRow:width},[width,height]);
+    return texture;
+  }
+  place(sites:Site[]) {
+    const {device}=this,previous=this.sites;
+    this.sites=sites;
+    if(!sites.length)return;
+    if(sites.length!==previous.length||sites.some((s,i)=>s.region!==previous[i].region)){
+      const {data,width,height,tile}=atlas(sites,field);
+      this.host.release(this.coverage);
+      this.coverage=this.mask(data,width,height);
+      this.tile=tile;
+    }
+    this.table??=device.createTexture({size:[2,crowd],format:'rgba32float',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
+    device.queue.writeTexture({texture:this.table},register(sites,this.tile),{bytesPerRow:32},[2,crowd]);
   }
   target(w:number,h:number) {
     const back=this.previous;
@@ -53,22 +75,23 @@ export class Composite implements Compositor {
     }else this.frame=back;
     return this.frame;
   }
-  draw(c:Camera,opacity:number,ink?:GPUTexture,depth?:GPUTexture) {
+  draw(c:Camera,opacity:number,ink?:GPUTexture,depth?:GPUTexture,world?:HostDepth) {
     if(!this.frame||!depth)return;
     const {device,host}=this,{offset,scale}=c.framing!,samples=depth.sampleCount;
-    let pipeline=this.pipelines.get(samples);
-    if(!pipeline)this.pipelines.set(samples,pipeline=over(host,'composite',code(samples)));
+    const key=world?-samples:samples;
+    let pipeline=this.pipelines.get(key);
+    if(!pipeline)this.pipelines.set(key,pipeline=over(host,'composite',code(samples),undefined,world&&behind));
     const axis=(v:number[])=>[v[0]/scale[0],v[1]/scale[1],v[2]];
-    this.uniforms.set({drape:!!ink,hasDepth:true,clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
-      limits:c.city.bounds,band:coverageBand(c.view.zoom),span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
+    this.uniforms.set({drape:!!ink,hasDepth:true,lots:this.sites.length,tile:this.tile,host:world??[0,0],clip:[c.near,c.far],vertical:[c.matrix[8],c.matrix[9],c.matrix[11]],
+      limits:this.region.bounds,band:coverageBand(c.view.zoom,this.region),span:[c.width/c.focal,c.height/c.focal],shift:[offset[0]/c.focal,-offset[1]/c.focal],
       origin:[c.target[0]+(c.eye[0]-c.target[0])/scale[0],c.target[1]+(c.eye[1]-c.target[1])/scale[1],
-        c.target[2]-c.view.altitude-c.eye[2]],
+        (this.sites.length?0:c.target[2]-c.view.altitude)-c.eye[2]],
       right:axis(c.right),up:axis(c.up),forward:axis(c.forward),opacity});
     const {pass}=host;
     pass.setPipeline(pipeline);
     pass.setBindGroup(0,device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[
       {binding:0,resource:{buffer:this.uniforms.buffer}},{binding:1,resource:this.linear},
-      ...[this.frame.texture,this.coverage,ink??this.empty,depth].map((t,i)=>({binding:i+2,resource:t.createView()}))]}));
+      ...[this.frame.texture,this.coverage,ink??this.empty,depth,this.table??this.empty].map((t,i)=>({binding:i+2,resource:t.createView()}))]}));
     pass.draw(3);
   }
   ripple(canvas:HTMLCanvasElement,seconds:number,dx:number,dy:number,night:number) {
@@ -100,7 +123,7 @@ export class Composite implements Compositor {
   }
   destroy() {
     this.waves?.uniforms.destroy();
-    this.frame?.destroy();this.previous?.destroy();this.coverage.destroy();this.empty.destroy();this.uniforms.destroy();
+    this.frame?.destroy();this.previous?.destroy();this.coverage.destroy();this.empty.destroy();this.table?.destroy();this.uniforms.destroy();
   }
 }
 

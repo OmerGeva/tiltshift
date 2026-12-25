@@ -3,14 +3,14 @@
   "id": "san-francisco/one-maritime-plaza",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "One Maritime Plaza. DataSF footprint and mask. Estimated height reference 121 m. USGS laser survey for scale and form. Original stylized reconstruction. Heights rounded, facade spacing, roof details, colors and lighting estimated.",
+  "checked": "2026-12-24",
+  "description": "Braced tower on its raised plaza deck. Measured: DataSF outline for the deck, replacement mask and orientation. USGS returns for the 65.0 by 33.9 m tower, notched corners, glass about 1.2 m behind the frame, main roof 115.85 m and plant screen 120.8 m above street level (3.4 m survey elevation), deck 7.3 m, and the extent of the roof enclosure and larger plant. The earlier model carried the 74 by 39 m deck outline to full height and put the roof at 121 m. Counted from photos: four bracing bays on the long sides, two on the short ones, four tiers, five and three plaza columns, end-bay tier beams and the louvered top band. Estimated: member widths, tier height of 23.55 m, soffit, floor bands set to the 4.07 m rows of the shared window material, lobby size and glazing, street wall openings, planting, small roof equipment, colors and lighting. Artwork, signs and lettering are omitted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "sf-footprints",
       "record": "Filtered rows 746 (zero-based, sf16_bldgid then :id). Pack san-francisco/3/2_4/53",
-      "use": "Building location, orientation, survey shell and replacement mask.",
+      "use": "Deck outline, orientation, placement and replacement mask.",
       "url": "https://data.sf.gov/d/ynuv-fyni",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "usgs-lidar",
-      "record": "CA_SanFrancisco_1_B23 EPT through d7, local centre 1476.57, 2178.19 m, radius 98 m",
-      "use": "Height and silhouette estimates from local returns.",
+      "record": "CA_SanFrancisco_1_B23 EPT through d9, centre -122.3992396, 37.79562466, half-width 100 m",
+      "use": "Tower width and length, corner notches, glass setback, deck, roof, plant screen and larger roof equipment heights and positions.",
       "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -38,6 +38,48 @@
       "url": "https://data.sf.gov/d/3psu-pn9h",
       "terms": "PDDL-1.0",
       "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA National Geodetic Survey, mosaic at 0.25 m captured 5 to 8 February 2025. Pale flat roof with notched corners and a clipped perimeter track. Off-center plant court with two fans on the west, two round white tanks on the east, a pair of pale roof panels, and an open north end. Lawn and low buildings on the decks to either side. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Provider, capture dates and CC0 dedication of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-11-09_-_One_Maritime_Plaza_(FKA_Alcoa_Building)_in_San_Francisco_US.jpg",
+      "use": "West and north faces: 4 bays and 4 tiers of X-bracing, tier beams in the end bays only, slim middle posts, louvered top band, open base and bronze tone."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Maritime_Plaza_Front.jpg",
+      "use": "Short face: two bays, four tiers, with a tier beam across both bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Maritime_Plaza_Corner.jpg",
+      "use": "Paired corner columns with a slot between them, and glass set behind the frame."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Maritime_Plaza_circa_1965_to_1985_(AAR-6682).tif",
+      "use": "Plaza columns, stopping of the slim posts at the lower girder, and scattered lit offices at dusk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Maritime_Plaza,_San_Francisco,_United_States_Oct_11,_2014_041108_PM.jpeg",
+      "use": "Ribbed concrete street wall with openings and planting along Washington Street."
     }
   ]
 }

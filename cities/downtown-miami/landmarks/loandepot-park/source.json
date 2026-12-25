@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "downtown-miami/loandepot-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "loanDepot park, 501 Marlins Way, Miami, with the retractable roof closed as surveyed. Measured from the USGS lidar grid (2 m cells, survey.npz) in local bounds x -120..162, y -108..124 m, relative to ground 2.15 m at the origin (42, 10): canopy rim about 104 to 118 m from the origin and 29.7 to 36.2 m high; upper roof panel y -83..99, crown 77.6 m; two lower panels y -77..95, crown 62.4 m; north track x -117.5..111, deck 45.4 m; south track x -102..122, deck 36.3 m; southwest ramps to about 22 m; north concourse blades 15 to 18 m; highest returns 79.6 m at (25, 23) and 80.1 m at (63, 23), drawn as two slim masts. Tables are rounded readings with smooth interpolation. Estimated by eye from reference photos: everything below the eaves, including glass wall position, fin spacing, white concourse band, ribbon windows, round columns, V supports and their spacing, beam depth, ramp floor levels, gates, fascia frames, colors and night lighting. The six-leaf sliding glass wall is placed on the east side as an estimate. The closed roof hides the field, seating and interior lighting rigs, so none are drawn. Names, logos, garage tiles, pavement art, the plaza letters and the home run sculpture are left out. The four garages and plaza planting are separate structures and are not modeled. Overhead comparison used USGS NAIP imagery; tall roofs lean in that image, so it was used only for layout.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_1_D23 returns gridded in tiles/downtown-miami/survey.npz, local bounds x -120..162, y -108..124 m",
+      "use": "Position, extent, canopy rim, roof panel arches, tracks, ramps, terrace edges, masts and all roof heights",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318449_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.22279148,25.77547257,-80.21720852,25.78052743&bboxSR=4326&imageSR=32617&size=1100,1100&format=jpg&f=image",
+      "use": "Overhead photo. Provider USGS National Map, NAIP Plus; the exact capture date was not available from the service. Checked three closed overlapping white roof panels, curved panel edges, two track beams running west, oval canopy, southwest ramps, pointed northern terraces and separate garages. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/LoanDepot_Park",
+      "use": "Identity, address, 2012 opening, current name since 2021, closed-roof operation, six sliding glass panels, white stucco, metal and blue glass, east and west plazas."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.walterpmoore.com/projects/loandepot-park-retractable-roof",
+      "use": "Three independent steel roof panels on a concrete column frame."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marlins_Park_north_side.jpg",
+      "use": "North facade: grey folded eave, finned blue glass, angular white band with ribbon window, recessed slatted street level."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marlins_Park_front_plaza.jpg",
+      "use": "West plaza: V supports, finned glass wall, white band and round columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marlins_Stadium_exterior_near_completion.jpg",
+      "use": "Southwest view: flared track supports, flanged track beams and four stacked ramp levels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_-_Marlins_Park_-_View_From_Dolphin_Expressway.jpg",
+      "use": "North view: track, support arrangement and blank fascia positions on the panel ends."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marlins_Park_windows_open.jpg",
+      "use": "Sliding glass wall opening, grey soffit and white lower wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:LoanDepot_Park_2024.jpg",
+      "use": "2024 street view: roof silhouette and slim masts on the crown."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "boston/11-channel-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Whole two-height federal warehouse at 11 Channel Street, also recorded as 660 Summer Street. The outline and roof step come from the city 3D survey. Lidar gives roof decks 8.63 and 6.27 m above local ground and parapets at 9.17 and 6.80 m. It replaces the older photogrammetric 10.3 and 8.6 m heights. The 2025 overhead photo was compared by eye for the two flat roofs, four skylight curbs, one hatch, the open yard and the separate tent to the west, which is kept. Seven by three structural bays, pale piers and brick infill were counted by eye in aerial views and spaced evenly along the surveyed walls. No permitted ground-level photo was found. Doors, small windows, colors, pier widths, wall lights, guard posts and night rooms are estimates. No signs are shown.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-MN2U2-BMFEI-CWHUQ",
+      "use": "Position, orientation, 54.7 by 23.5 m outline and the step between the two roof levels.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within the building outline and 7 m around it",
+      "use": "Roof decks, parapets and local ground heights. Positions and heights of skylight curbs, hatch and vent pipes.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured between 2025-03-18 and 2025-04-23. Building still present, lower northeast roof, higher southwest roof, four small curbs, one hatch, no large rooftop units, paved yard to the southeast. Used for comparison. No model coordinate or dimension was taken from the photo."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS 2023 aerial. Brick walls, pale edge band and evenly spaced pale piers on the northwest and southwest sides. Blank northwest wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/USGS_Orthos_2013_2014/MapServer",
+      "terms": "reference-only",
+      "use": "2013-2014 aerial. Concrete drive at the yard-side bay of the southwest wall and position of the four roof curbs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Records 132045 and 437828 give 660 Summer St and 11 Channel St the same building number, 141203."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Parcel 0602674020 lists one building owned by the United States of America."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.pbrb.gov/files/2025/08/Public-Hearing-Boston-July-2025-Final-PDF.pdf",
+      "terms": "reference-only",
+      "use": "July 2025 hearing describes 11 Channel Street as a Department of Homeland Security building under review."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonglobe.com/2025/07/31/business/federal-buildings-sale-boston/",
+      "terms": "reference-only",
+      "use": "Confirms warehouse and parking lot use in 2025."
+    }
+  ]
+}

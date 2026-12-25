@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/228-240-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "228–240 Post Street, a four-story (including mezzanine) 1909 store building, Assessor block 0294 lot 008. Original stylized reconstruction. Measured from public survey data: 20.8 m width, 37.4 m depth, street cornice at 7.3 m, crown cornice at 15.3 m, street parapet at 16.4 m, sloping roof and party parapets, skylight, penthouse to 18.1 m with its cap at 19.5 m, plant and stair hatch, all above the Post Street sidewalk. The model sits 0.45 m below its map origin to meet the smoothed terrain at the sidewalk. Estimated by eye: window and pier sizes, sill and head heights, moldings, brackets, shopfront divisions, colors and lighting. The Campton Place elevation is largely estimated: no clear permitted photo was found, and city notices only say it has windows, ground-floor openings and infilled openings. A roof deck approved in 2022 is omitted because no building permit for it was found. Awnings and flags in older photos, tenant names, logos and lettering are omitted. Overhead photo reviewed by eye for roof layout only, with no tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0003886, parcel SF0294008. Filtered row 3885. Pack san-francisco/3/1_2/182",
+      "use": "Location, orientation, width, cross-check of outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, nodes through depth 11 within 60 m of -122.405941, 37.7888782",
+      "use": "Facade and rear wall planes, both cornices, parapets, roof slopes, skylight, penthouse and equipment dimensions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the published city terrain grid at the site",
+      "use": "Offset between the map ground and the Post Street sidewalk.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 10627000, Post Street, Grant Avenue to Stockton Street",
+      "use": "Confirm the block, frontage and even address range.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "use": "USGS / USDA NAIP aerial orthophoto. Top-down photo m_3712213_se_10_060_20220518, USDA, captured May 18, 2022. Checked grey roof, pale glazed skylight on the west side, small hatch near Post Street, penthouse and plant at the northeast, light parapets and shared walls with both neighbors.",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Beckett Capital, 240 Post Street. Photo checked for six bays, two upper window rows, triple sashes, two shopfronts, pilasters, dentils, roundels, brackets and pale paint.",
+      "url": "https://www.beckettcapital.com/projects/2/240-post-street.php",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "WZ Architecture profile. Page 4. Photo and text checked for the crown cornice with seven brackets, pierced frieze panels, 1909 date in the project listing and 2012 renovation.",
+      "url": "https://www.wzarc.com/assets/images_startpage/WZARC-Profile-01092013.pdf",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "DataSF building permits, block 0294 lot 008. Building still standing with interior permits in 2026. Existing four stories, separate shopfronts at 236 and 240, basement, mezzanine and upper floors.",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "DataSF assessor roll, parcel 0294008. 228–240 Post address range, 1909 build year, four stories and retail use.",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "San Francisco Historic Preservation Commission agenda, November 16, 2022. Case 2022-000066PTA. Rear frontage on Campton Place and proposed rear and rooftop alterations.",
+      "url": "https://sfplanning.org/sites/default/files/agendas/2022-11/20221116_hpc%20(ID%201340487).pdf",
+      "terms": "reference-only"
+    }
+  ]
+}

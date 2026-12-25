@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "new-york/685-third-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original MIT model of 685 Third Avenue. NYC Open Data gives the plan, orientation, 106.9 m tower roof, 93.7 m glass slab, every terrace edge and height, 113.4 m plant screen, 122.3 m tank top and cooling tower outline, all rounded and simplified. Floor spacing, 30 office floors above the shops (PLUTO records 27 floors, listings advertise 31), bay and pane sizes, colors, blank floors, louvre positions, wing rooftop plant, cooling tower height, entrance position, room lighting and all pocket park furniture, planting and wall positions are estimated. Street photos predate the current lobby and shop tenants. No lettering or logos are included. Overhead state orthophotos from 2018 and 2024 were inspected for roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1037555, DOITT 99312",
+      "use": "Site identity, footprint position and street-grid orientation, 348.66 ft roof check, mask",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013170001, 685 3 AVENUE",
+      "use": "Address, block and lot, 1960 construction, 27 recorded floors and lot depth",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 99312, new-york/3/3_2/12",
+      "use": "Roof tiers, tower and wing plan, plant screen and tank heights, from the local full detail tile",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "source_id 1212001087, BIN 1037555",
+      "use": "Outline and position of the three-cell rooftop cooling tower",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=991560,212990,991760,213190&bboxSR=2263&imageSR=2263&size=1200,1200&format=jpg&f=image",
+      "use": "Overhead check, NYS ITS Geospatial Services, captured spring 2024. Pale tower rim, cut-corner tan inner deck, round tank west of three fans, plant and braced frame on the lower slab, terraces unchanged."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer/export?bbox=991560,212990,991760,213190&bboxSR=2263&imageSR=2263&size=1200,1200&format=jpg&f=image",
+      "use": "Clearer overhead check, NYS ITS Geospatial Services, 2018 (exact date not given). Two offset stairs of terraces with pale copings and hatches, tan lowest ledge, open court east of the wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cdn.commercialcafe.com/images/00C397C1-5019-4A5E-9D1A-CF3D41F049E5/6407.jpg",
+      "use": "Northwest street view. Six bays on 44th Street, five on the avenue side of the tower, grey brick, louvre bays, sea-green shop band and bronze piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cdn.commercialcafe.com/images/8A606FB5-A60D-4F73-92FE-32FB55E17FC9/6408.jpg",
+      "use": "Southwest street view. Brick base, reflective stepped wing, blank pale panel, dark louvres and windowless middle floors on the south side of the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cdn.commercialcafe.com/images/2CF0FDFE-4492-4618-95DB-BFFF9029DE08/6409.jpg",
+      "use": "Northeast street view. Multi-pane windows, five east bays, bay joints and paired louvres."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://apops.mas.org/pops/m060041/",
+      "use": "Pocket park behind the building, entered from East 44th Street, with trees and seating."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.gensler.com/projects/685-third-avenue-pocket-park",
+      "use": "Redesigned 4,000 sq ft park with a 30 ft living wall, entry water wall, ipe decking and movable seating."
+    }
+  ]
+}

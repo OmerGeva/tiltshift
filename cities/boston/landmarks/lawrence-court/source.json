@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/lawrence-court",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Lawrence Court, a 12-unit brick condominium at 348-358 Columbus Avenue and 82-90 Dartmouth Street. The city survey splits it into two volumes on one parcel. Both are modeled together with the planted garage deck that joins them. Survey outlines set the plan. Lidar from 2021 sets heights above the sidewalk: eaves 11.4 m, parapets 14.3 m, roofs 13.75 m, turret eave about 15.2 m, highest turret return 19.2 m and garden deck 1.85 m. The older survey heights use a lower ground datum. Window sizes, storey spacing, turret finial, colors, garden and rear openings are estimates. The three farther Columbus Avenue pavilions repeat the visible one. Rooftop equipment is simplified. The driveway is drawn level although the real one slopes down to the garage. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-2CJ97-8D1IB-DEPZ6 and BOS-RDAHO-P5MXW-OH4BK, sheet BOS_G_5",
+      "use": "Roof outlines, placement of both blocks, turret center and projecting bays. Building replacement masks.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Structures BOS-0B75J-DP2MW-GH1L4 and BOS-IAU3X-R9AJ0-MCHIO, sheet BOS_G_5",
+      "use": "Position of the raised garden edge and the planter by the driveway.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, EPT returns within 32 m of the site to octree depth 13",
+      "use": "Heights above the sidewalk for eaves, parapets, roofs, dormers, turret and garden deck. Wall offsets and bay projections.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, flown between March 18 and April 23, 2025. Checked the two flat roofs with parapets, green octagonal corner roof, four projections on Columbus Avenue, three on the Dartmouth Street block, skylights, roof terraces, condensers and the garden and driveway between blocks. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo from spring 2023. Confirmed the same roof layout and separation from 360 Columbus Avenue. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "FY2026 record for parcel 0400381000: Lawrence Court, 12 units, one building, brick, mansard roof with slate, year built 2000."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Current street addresses on parcel 0400381000."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/listing/82-dartmouth-street-unit-12-boston-ma-02116/745556681072739897/",
+      "terms": "reference-only",
+      "use": "Dartmouth Street facade: brick end pavilions, central metal bay, three stoops, dormers and materials."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/listing/90-dartmouth-street-unit-9-boston-ma-02116/1626614980700463889/",
+      "terms": "reference-only",
+      "use": "Corner turret, arched entry, window rhythm, bronze garden-side cladding, roof terraces and attached garage below the building."
+    }
+  ]
+}

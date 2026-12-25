@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "new-york/even-hotel-midtown-east",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the hotel and condominium tower at 219 (also 221) East 44th Street. Measured: NYC footprint and street angle; 2017 lidar tiers above street, rounded to about 0.5 m, for the 5.3 m terrace, 11 m bowed drum, 16 m base, 88.8 m hotel shaft, 108.5 and 112 m apartment roofs, 116.5 m service slab and plant room and 128 m tank enclosure. The lidar front edge lies about 1.5 m beyond the city footprint on this and the neighboring lots, so the street wall follows the footprint. Counted from photographs: five street-facing window bays, louver groups and seven glazed crown levels. Estimated: equal 3.0 m hotel floors and 3.3 m apartment floors, window sizes, all of the rear facade, ground-floor doors and glazing (known only from a pre-opening rendering), canopy details, tank heights inside the enclosure, furniture, planting, colors and lit rooms. City 3-D Building Model tiers are absent for this 2016 building. No logo, mural or lettering is included. Overhead images were used for visual facts only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 1286680, BIN 1090529",
+      "use": "Lot-line outline, rear projection, street angle, position, mask and 127.4 m height check",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1013187502",
+      "use": "Address match, 35 floors, 22.9 by 30.6 m lot, year and condominium use",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_990212.copc.laz, returns within 45 m of BIN 1090529",
+      "use": "Terrace, drum, podium, shaft, penthouse, plant and tank enclosure heights and extents relative to nearby ground",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-cooling",
+      "record": "BIN 1090529, globalid e1dfe6dd-a79c-400a-9ca5-5681875f0fdb",
+      "use": "Position and size of the rooftop cooling tower",
+      "url": "https://data.cityofnewyork.us/d/x748-37q7",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "use": "NYC OTI 2024 orthoimagery, exact capture day not stated. Two round tanks in a divided west enclosure, small south cell, dark plant well with twin fans, pale stepped roofs, bowed lounge roof, front terrace and glass canopy. Visual facts only; no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "use": "NYC OTI 2022 orthoimagery, exact capture day not stated. Second overhead check of the same roof layout and lower neighbor to the east. Visual facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cityrealty.com/nyc/market-insight/features/the-new-skyline/midtown-easts-even-hotel-gets-ready-november-opening/5385",
+      "use": "Exterior photographs for five window bays, dark frames, white horizontal panels, louver bands, blank west slab and east wall, bowed metal drum and glazed crown. Entrance rendering for canopy and terrace rail. Hotel on floors 4 to 26."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://6sqft.com/?p=138001",
+      "use": "Architect, hotel and apartment floor ranges and construction views of the blank west slab."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://forum.newyorkyimby.com/t/new-york-219-east-44th-st-415-ft-35-floors/167",
+      "use": "Construction view of columns beneath the curved second-floor volume and published height check."
+    }
+  ]
+}

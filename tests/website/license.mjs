@@ -2,6 +2,7 @@
 // Run audit.py and portraits.mjs first, then node tests/website/license.mjs.
 // A new building or dataset needs no edit here unless its terms are new.
 import {access,mkdir,readFile,stat,writeFile} from 'node:fs/promises';
+import {buildingNumbers} from './nyc.mjs';
 
 const audit=JSON.parse(await readFile('tests/website/audit.json','utf8'));
 const {models,cities,live}=audit,out='site/home/license/';
@@ -13,7 +14,8 @@ for(const [key,grant] of Object.entries(live.grants)){
   if(!valid)throw Error('Unexpected live grant '+key+' '+grant);
 }
 
-const place={'new-york':'New York',boston:'Boston','san-francisco':'San Francisco',austin:'Austin','washington-dc':'Washington, DC'};
+const regions=JSON.parse(await readFile('tiles/catalog.json','utf8')).cities;
+const place={...Object.fromEntries(regions.map(c=>[c.id,c.name])),'new-york':'New York',boston:'Boston','san-francisco':'San Francisco',austin:'Austin','washington-dc':'Washington, DC'};
 // Plain summaries of each publisher's own terms, read on their sites.
 const terms={
   'CC-BY-4.0':['CC BY 4.0','Keep the attribution and indicate changes'],
@@ -22,6 +24,7 @@ const terms={
   'PDDL-1.0':['Public Domain Dedication','Commercial use allowed'],
   'US-Public-Domain':['U.S. public domain','Free to use'],
   'MassGIS-Open':['MassGIS open data','Commercial use allowed'],
+  'NOAA-9842':['NOAA survey record','Credit Ayres Associates and SEWRPC. For illustration only.'],
   'NOAA-9306':['NOAA public survey','No access limits'],
   'NOAA-4921':['NOAA public survey','No access limits']
 };
@@ -45,21 +48,19 @@ const datasets=Object.entries(cities).flatMap(([city,all])=>Object.entries(all).
   }
   if(!terms[d.terms]||!kind)throw Error('Describe dataset '+key);
   const by=d.terms==='Austin-Open-Data'?d.name.split(' · ')[0]:publishers[host]||'U.S. Geological Survey';
-  return {key,city,name:title(key,d),by,use:kind[1],license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
+  return {key,city,name:title(key,d),by,use:kind[1],...(d.credit?{credit:d.credit}:{}),license:terms[d.terms][0],allows:terms[d.terms][1],url:d.url,terms:d.termsUrl};
 }));
 
 // Names people could mistake for another building, with extra search words.
 const clearer={'met-life-tower':['Met Life Clock Tower','Metropolitan Life Insurance Company Tower Madison Square']};
 
 const from={'nyc-footprints':'Position, outline and height','nyc-model':'Roof shape','bos-3d':'Position, outline and height','usgs-lidar':'Ground measurements'};
-// Building numbers, without the DOITT and lot numbers beside them.
-const bin=/(?<!DOITT )(?<!\d)\d{7}(?!\d)/g;
 const buildings=[];
 for(const m of models){
   const [city,id]=m.id.split('/');
   const manifest=JSON.parse(await readFile(`tiles/${city}/city.json`,'utf8')).landmarks.find(x=>x.id===id);
   for(const theme of ['day','night'])await access(`${out}portraits/${city}/${id}-${theme}.webp`);
-  const data=m.sources.filter(s=>s.kind==='data'),first=data[0].record.match(bin)?.[0];
+  const data=m.sources.filter(s=>s.kind==='data'),first=buildingNumbers(data[0].record)[0];
   const file=manifest.file,built=!/memorial/.test(id)&&data[0].dataset==='nyc-footprints'?live.buildings[first]?.construction_year:undefined;
   if(data.some(s=>s.terms==='CC-BY-4.0')&&!m.bundle)throw Error('Missing download credits for '+m.id);
   const [name,also]=clearer[id]||[m.name];
@@ -69,7 +70,7 @@ for(const m of models){
     name,city,...(m.bundle?{bundle:m.bundle,description:m.description}:{}),height:Math.round(manifest.height),built:built&&Number(built),bytes:(await stat(`tiles/${city}/${file}`)).size,
     file:`/tiles/${city}/${file}`,sha256:m.files[file],recipe:'https://github.com/tiltshift-maps/tiltshift/blob/main/'+m.recipe,checked:m.audited||audit.date,
     data:data.map(s=>{
-      const bins=s.dataset==='nyc-footprints'?(s.record.match(bin)||[]):[];
+      const bins=s.dataset==='nyc-footprints'?buildingNumbers(s.record):[];
       const d=datasets.find(x=>x.key===s.dataset&&x.city===city);
       return {name:d.name,by:d.by,url:d.url,use:d.credit?s.use:from[s.dataset]||d.use,...(d.credit?{credit:d.credit}:{}),license:d.license,allows:d.allows,terms:d.terms,
         records:bins.map(b=>['Building '+b,'https://data.cityofnewyork.us/resource/5zhs-2jue.json?bin='+b])};

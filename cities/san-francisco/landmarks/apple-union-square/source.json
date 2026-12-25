@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/apple-union-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Apple Union Square, 300 Post Street (also 345 Stockton Street, block 0295 lot 016), opened May 2016 on the site of a demolished four-storey store. The generated building came from a 2010 outline that also covered today's plaza. Measured from USGS returns: store plan about 32.2 by 25.7 m, roof 36.58 m and service building parapet 42.2 m elevation, roof trough 0.95 m deep, plaza 26.73 m, terrace and upper floor 27.93 m, 12 plaza trees on a regular grid, six Stockton street trees. Older tree records in front of Post Street are cleared because neither the 2023 returns nor the 2025 photo shows them. Estimated: frame taper, 2.35 m glass setback, pane and joint spacing, living wall channel, roof hatches, tree species, kerb planters, furniture, stairs, interior, colors and lighting. The Post Street floor is set about 0.6 m above its surveyed level because the map's coarser ground is higher there. The luminous ceiling is an actual feature of the building. No logo is shown. The Ruth Asawa fountain on the Stockton steps is protected artwork and is deliberately left out, so the steps continue across its place.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1160 (zero-based, sf16_bldgid order), sf16_bldgid 201006.0001161, area_id 1161, mblr SF0295016. Pack san-francisco/3/1_2/31",
+      "use": "Site, street alignment, service building's west and north limits and replacement mask. The 2010 heights describe the demolished store and are not used.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d12, 60 m around local 778.25, 1414.94 m, rotated 9 degrees",
+      "use": "Current store and service building outline and roof heights, roof trough, rooftop equipment, plaza, terrace, step, hedge, plaza tree and Stockton street tree positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, local relief in the San Francisco pack at the marker (24.66 m)",
+      "use": "Relate surveyed elevations to the map's ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo by NOAA National Geodetic Survey, captured 5 to 8 February 2025, 0.25 m, access constraints none (metadata https://www.fisheries.noaa.gov/inport/item/75476). Viewed for facts only: dark solar roof with a pale rim and thin inset line, a darker east-west band, a few pale hatches, crowded equipment on the narrow service roof to the west, tree planters, green wall, round fountain and Stockton steps in the plaza, and the hotel tower directly north. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commissions.sfplanning.org/cpcpackets/2013.0628EHUVX.pdf",
+      "terms": "reference-only",
+      "use": "San Francisco Planning Department case 2013.0628. Address and block, approved height of 47 feet 8 inches, two storeys, bead-blasted steel panels, chamfered frame, one 8-foot inset Stockton window, matching plaza front, cast stone service building with close joints at the top, metal louvers, solid Post Street gate, fountain and plaza changes. Drawings and renderings viewed, not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Back_entrance_of_Apple_Store,_San_Francisco_(2018).jpg",
+      "terms": "reference-only",
+      "use": "Photo viewed for the plaza front, terrace, steps, hedges, round white planters, green wall with a dark channel and pale service wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_Store,_San_Francisco_3_2017-01-16.jpg",
+      "terms": "reference-only",
+      "use": "Photo viewed for the framed sliding doors, glass stair and luminous ceiling with dark slots."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_Store,_San_Francisco_2_2017-01-16.jpg",
+      "terms": "reference-only",
+      "use": "Photo viewed for the row of indoor trees in round planters on the plaza level."
+    },
+    {
+      "kind": "reference",
+      "url": "https://newatlas.com/apple-store-foster-partners-union-square-san-francisco/43481",
+      "terms": "reference-only",
+      "use": "Two-storey glass store by Foster + Partners, 42-foot sliding doors, 50-foot green wall, 130 roof solar panels. Photo viewed for the south glazing rhythm."
+    },
+    {
+      "kind": "reference",
+      "url": "https://wallpaper.com/design/apple-unveils-futuristic-new-store-in-san-franciscos-union-square",
+      "terms": "reference-only",
+      "use": "Address 300 Post Street, sliding door size of 20.5 by 42 feet, stainless steel frame and rooftop solar panels."
+    }
+  ]
+}

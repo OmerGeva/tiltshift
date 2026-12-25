@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "united-center/united-center-arena",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The arena at 1901 West Madison Street, open since 1994 and in use in 2026, with its 2017 east addition. Measured from the 2017 lidar survey: roof centre at site-frame x -14.5, y -37 m; roof about 164 by 125 m; middle vault crest 42.1 m, arch crests 43.6 m, roof rim 33 to 34 m, long parapets 34.2 m, shoulders 31 m, corner terraces 26 to 29 m, canopies about 6.9 m, flagpole tips 16 m; atrium link roof 21 to 22 m with 24 m rooflights; wing 26 m roof, 27.3 m parapet and 31 m plant screen. Ground is about 181.3 m elevation. Top returns are on a 2 m grid, so outlines carry about 1 to 2 m uncertainty and heights about 0.5 m. Roof curves are parabolas fitted to those returns. A comparison with 4,805 survey cells gave a median height difference of 0.14 m and a mean absolute difference of 0.86 m; 75 percent agree within 1 m and 89 percent within 2 m, with the larger differences at walls, terrace steelwork and equipment. Estimated by eye from photos: window and pier spacing, glazed stairs, doors, canopy depth, panel joints, metal and concrete colours, floor bands in the addition, lit rooms, terrace equipment and dock doors. The closed roof hides the playing surface, bowl and tiers, so they are not modeled. Names, logos, roof graphics, facade screen images and statues are left out. The west garage and music hall under construction nearby in 2026 are outside this object.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT USGS_LPC_IL_4County_Cook_2017_LAS_2019, survey.npz height rows 456-530 columns 460-575 and ground rows 108-133 columns 114-145; site-frame bounds x -104..126, y -112..36 m",
+      "use": "Arena and east addition position, outline, roof curvature, arch and parapet heights, and grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead image served by USGS, inspected for longitude -87.67602 to -87.67217 and latitude 41.87942 to 41.8823. Exact capture date was not returned; the finished 2017 addition is visible. Checked pale roof, two cross arches, paired end beams, open corner terraces, bowed canopies, planted addition roofs, bent plant screen and two rooflights. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/United_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, 1994 opening, active use, precast concrete exterior, 43 m height and 2017 atrium addition."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.thorntontomasetti.com/project/united-center",
+      "terms": "reference-only",
+      "use": "Clear-span steel tied-arch roof over a concrete seating bowl."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.wttw.com/2026/06/03/officials-hold-groundbreaking-7b-project-redevelop-area-surrounding-united-center",
+      "terms": "reference-only",
+      "use": "2026 redevelopment concerns land around the arena, which remains."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Center_(17136283953).jpg",
+      "terms": "reference-only",
+      "use": "2015 frontage: two groups of four tall windows, small square panes, pale pipes, ribbed pylons and long canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Center_2014.jpg",
+      "terms": "reference-only",
+      "use": "Stepped end blocks, glazed corner stair, darker base and metal roof edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Center_060716.jpg",
+      "terms": "reference-only",
+      "use": "End bay with three vertical window strips and stepped massing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_NHL_Entry_Draft_(35346024092).jpg",
+      "terms": "reference-only",
+      "use": "East addition: fully glazed short end in a broad metal frame."
+    }
+  ]
+}

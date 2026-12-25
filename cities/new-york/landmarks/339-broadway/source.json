@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "new-york/339-broadway",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the one-story retail building at 339 Broadway (K1, built 1968). The plan, including the rear wing, uses the roof outline in the city 3D model, simplified to a few edges. It is offset about 0.6 m from the current footprint, matches the lidar walls and meets both neighboring map buildings. The 14.4 m roof height in that 3D model conflicts with both lidar surveys and was not used. NOAA 2017 lidar, checked against USGS 2014 returns, sets heights above the Broadway sidewalk: roof 5.5 m, parapet 6.65 m, projecting shopfront head 6.15 m, awning 3.6 to 4.1 m, tallest rooftop unit 8.1 m. The footprint record lists 26.41 ft (8.05 m), which matches that unit and not the main roof. The lidar shopfront lies about 1.4 m further east, so the front keeps the line shared with both neighbors. Rooftop unit plans are rounded from the 2017 returns. Estimates: six shopfront bays, doors, upper glazing, awning color, facade and party wall materials, lit panes, fans, pipes, vents and membrane seams. No permitted clear photo of the shopfront was found. The 2022 and 2024 city orthophotos show the roof in deep shadow, so equipment was only broadly compared. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 354631, BIN 1001882 (3/-3_-5/124)",
+      "use": "Site, rotation, rear wing check and replacement mask.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001730031",
+      "use": "339 Broadway address, one-story K1 store, 1968.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "20170504_982200.copc.laz",
+      "use": "Roof, parapet, awning and rooftop unit heights and positions.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT, 150 by 140 m Web Mercator selection around the site",
+      "use": "Second check of roof, parapet and unit heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2024 orthophoto, opened at the site. Low flat roof between two towers, deep in shadow. No material incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer",
+      "terms": "reference-only",
+      "use": "NYC OTI 2022 orthophoto. Faint small units along the roof and lower podium roofs to the north. No material incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/ic3t-wcy2.json?bin__=1001882",
+      "terms": "reference-only",
+      "use": "DOB job filings: one story, 14 ft floor height, 2018 rooftop HVAC replacement on existing dunnage, no demolition filing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?bin=1001882",
+      "terms": "reference-only",
+      "use": "Food service record for 339 Broadway current on December 23, 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.loopnet.com/Listing/339-Broadway-New-York-NY/28959734/",
+      "terms": "reference-only",
+      "use": "Search extract only, page access was blocked. Describes an all-glass facade and a large awning."
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 354631",
+      "use": "Roof outline and party wall lines. Its roof height was rejected.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    }
+  ]
+}

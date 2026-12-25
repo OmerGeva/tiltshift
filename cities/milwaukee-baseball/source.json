@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "milwaukee-baseball",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_WI_SEWRPC_2017_LAS_2019",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_WI_SEWRPC_2017_LAS_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "b2247ebc0b33ae936ed7ced5e490ceae5277fe1feec9d112c52dbc30fb576d25",
+    "survey.npz": "5550d90b3e5e858256a400390f7764f4f92a8ae33a700b64cef7193dce83553b"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 55079",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_55079_roads.zip": "1f35d75fb4ae7900f877125de9f0e322401bb8db036a0c6b83d7ef9cb97a6a00"
+   }
+  }
+ }
+}

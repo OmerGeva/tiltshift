@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "clemson/memorial-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Clemson's football stadium in its form since the 2022 season. Measured from USGS returns: field position and 14.2 degree axis, both curved upper decks, the lower bowl, the west club building and canopy, the sloped oculus crown, four pairs of light masts, two footbridges and the northwest stair tower. The mapped terrain is a 32 m grid that cuts across the sunken bowl, so the playing surface is lifted 3.25 m and the first rows are flattened to meet the true rake higher up. Roof and deck heights are not lifted. The east video board replaced an older one after the survey. Its size is published, its 14 m bottom height follows a published 20 ft clearance, and its centre and angle are estimated from the old board in the survey. Estimates: goal post uprights, suite glazing, balcony slope, column and raker sizes, facade bays, brick bands, gates, west boards, flags, mast heads and aisle counts. The building northwest of the stadium and the east plaza furniture are left out. No lettering, logos or artwork are drawn.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/clemson/survey.npz height and ground, local x -700..-460 m, y 50..375 m (rows 537..699, columns 162..282), and EPT nodes of SC_SavannahPeeDee_1_2019 to depth 11 over x -730..-430, y 65..335 m. Field centre -567.0, 193.4 at -82.84318689, 34.67874337",
+      "use": "Heights in metres above the field at 195.95 m: north deck 30.6 to 53.5 with parapet 55.5, south deck 29.3 to 49 with parapet 50.5, lower bowl top 18.7, canopy 28, club roof 25.4, link 30.2, oculus rim 31 to 41 with 6.2 m radius, mast tops 58.4 to 61.9, footbridges 26.4 falling to 22.9 and 22.5, stair tower 32.8. Return intensity separates natural grass from its border and fixed the field axis and both goal posts.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/SC_SavannahPeeDee_1_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, public domain, item m_3408218_sw_17_060_20230411, taken 2023-04-11. Compared deck curves, club roof and rear wing, oculus, corner tunnels, grass hill, footbridges and the thin new east video board. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Stadium_(Clemson)",
+      "terms": "reference-only",
+      "use": "Identity, current use, south upper deck of 1978, north upper deck of 1983, three phase west end and the grass hill."
+    },
+    {
+      "kind": "reference",
+      "url": "https://clemsontigers.com/memorial-stadium-construction-updates/",
+      "terms": "reference-only",
+      "use": "Old east board removed December 2021. New board about 126 by 57 ft with its lower edge about 20 ft above ground. New LED field lights and ribbon boards in 2022."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ls3p.com/portfolio/clemson-university-memorial-stadium/",
+      "terms": "reference-only",
+      "use": "Oculus and west facade. Metal shells, orange portal reveal, brick with pale bands, blue-green glazing, club balcony, canopy and flags. The 140 ft tower height agrees with the survey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:CU_Memorial_Stadium_Aug2010.jpg",
+      "terms": "reference-only",
+      "use": "Exposed concrete rakers, tall columns, brick base and paired light masts seen from the northwest."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:ClemsonMemorialStadium3.jpg",
+      "terms": "reference-only",
+      "use": "West concourse materials, gates and window bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Clemson_Memorial_Stadium_-_Clemson_University_-_DSC07484.JPG",
+      "terms": "reference-only",
+      "use": "Bowl at night, suite level below the upper deck and west club seating."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/anglo-bank-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Anglo Bank Building, 500 Montgomery Street, a two-storey bank completed about 1918-1919. Measured: plan size and 9.41 degree orientation from the DataSF footprint, nudged under 1 m to the USGS laser survey while keeping the party walls. Cornice 11.95 m, balustrade 13.7 m, roof deck 11.2 to 11.75 m and rooftop volumes up to 14.4 m from the laser survey, rounded. Counted from photos: six Montgomery bays, four Sacramento bays, Ionic columns, corner piers, balustrade, canopy and fire escape. Estimated by eye: storey and opening heights, column diameters, ornament, colors, rooftop equipment purpose, and all night lighting. The carved name and canopy lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 7493, sf16_bldgid 201006.0007494, parcel 0228013. Pack san-francisco/3/2_3/144",
+      "use": "Building identity, plan size, orientation, party wall positions and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 classes 1, 2 and 18 within 32 m of -122.4027883, 37.7940091, octree depths 0 to 10",
+      "use": "Ground, cornice, balustrade, roof deck and rooftop volume heights and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USGS / USDA NAIP orthoimagery export centered on the site, viewed 2026-12-24. Exact capture date not established. Checked pale flat roof, southwest plant room, L-shaped housing, north equipment, darker adjoining roofs and party walls. No tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/sftrajan/14283937855",
+      "use": "May 2014 Montgomery Street view. Counted six bays, two doors, canopy, two window rows, seven balustrade pedestals and stone color.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/sftrajan/14247977653",
+      "use": "2014 corner view. Counted four Sacramento Street bays, fluted corner pier, fire escape and adjoining buildings. Completion year 1919 in caption.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.flickr.com/photos/70323761@N00/4043202694",
+      "use": "Close view of Ionic capitals, dentils, tripartite upper windows, ornamental shelves and turned balusters.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0228013: address, two stories, year built 1918, office use.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0228 lot 013: completed work through 2024 and existing canopy. No demolition permit in the records returned.",
+      "terms": "reference-only"
+    }
+  ]
+}

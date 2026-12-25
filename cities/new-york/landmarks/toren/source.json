@@ -3,14 +3,14 @@
   "id": "new-york/toren",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "A triangular retail plinth carries the angled residential tower. Roof heights follow the city roof planes. The alternating panel rhythm is an original deterministic approximation.",
+  "checked": "2026-12-24",
+  "description": "Outline and roof levels come from the city footprint and roof planes: tower 122.77 m, plant screen 128.92 m, terrace 19.44 m, east deck 15.49 m, cooling yard floor 15.91 m with a 19.74 m rim, bulkhead 23.4 m and the slot behind the street screen 9.13 m. The survey does not record that north and northwest screen. Its 15.88 m top is an estimate from published photos. The slot also has a lower 5.11 m area at its northeast end, simplified here to 9.13 m. Estimated by eye: storey spacing, fin count, width and lean, panel rhythm, shopfront bays, skylights, fans, planting, pergola and small roof equipment. The east side is drawn like the visible sides because no clear photo of it was found. The panel and room-light patterns are original and deterministic.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 1105575, BIN 3394020, nyc-buildings-008.csv line 49066",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 128.31 m.",
+      "use": "Position, bearing, plan dimensions and replacement centroid. Outline rechecked against the live record on 2026-12-24.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 1105575, 9 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 1105575, DA19_3D_Buildings_Merged.gml, 9 roof planes",
+      "use": "Outlines and heights of the tower roof, plant screen, terrace, east deck, cooling yard, bulkhead and recessed slot.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,7 +37,7 @@
       "kind": "reference",
       "url": "https://www.som.com/projects/toren/",
       "terms": "reference-only",
-      "use": "SOM description of the angular shaft, 38 floors and the glass and metal cladding."
+      "use": "38 floors and 424 ft. Photos show folded metal fins on the podium, an upper fin row set back at the tower, staggered silver and dark panels, and wide panes with floor bands at the tower corners."
     },
     {
       "kind": "reference",
@@ -49,7 +49,7 @@
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, opened at level 20 (tiles 308796-308798, 394317-394321). Shows the wedge-shaped plant screen with small equipment inside, three framed skylights on the east deck, a slatted pergola, a planted terrace, a bulkhead and two cooling fans in the south yard. Exact capture day not stated. Not traced or measured."
     }
   ]
 }

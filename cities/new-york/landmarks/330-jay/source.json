@@ -3,14 +3,14 @@
   "id": "new-york/330-jay",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The central high slab, wings and south ledge follow the roof survey. Glazing bays, cladding colors and the exposed roof screen are stylized.",
+  "checked": "2026-12-24",
+  "description": "Measured: plan of every tier, sheer west, north and south fronts, stepped corners, both bowed fronts and the roof bulkhead, from the footprint and 20 roof planes. The planes are shifted 0.2 m west and 0.9 m north to sit on the footprint. Tier heights 25.8, 30.2, 52.2, 127.2, 135.2, 141.7 and 144.8 m. Shoulders surveyed at 126.8-127.6 m and ledges at 134.8-135.7 m are each merged to one level. Estimated by eye from photos: 3.75 m bays, 4.07 m storeys, the brick to metal change at 114.4 m, the 123.1 m notch in the east shoulder, the 0.7 m lip on the crown bow, ledge frames, sunken cooling plant, vents and window-cleaning rig. Room lighting and street doors are illustrative.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
       "record": "DOITT 942463, BIN 3347736, nyc-buildings-008.csv line 8556",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 140.51 m.",
+      "use": "Position, bearing, 61 by 62.8 m plan and replacement centroid. Survey roof height 140.51 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 942463, 20 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 942463, 20 matched roof planes, read from tile 3/0_-10 building 75",
+      "use": "Tier outlines, bow curvature, setback heights and the 144.8 m roof bulkhead.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,13 +37,25 @@
       "kind": "reference",
       "url": "https://enclos.com/project/330-jay-street/",
       "terms": "reference-only",
-      "use": "Green glazing, stone and brick and the office levels at the top."
+      "use": "Green glass, stone and brick, curved lower front, metal upper storeys and office levels at the top."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, opened at zoom 20 around the site. Checked the curved east roof edge, stepped corners, five fans in a sunken well on the east side, the L-shaped bulkhead, perimeter track, narrow ledges with frames and the open beams between the Jay Street terraces. Facts only, not traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://perkinseastman.com/?p=965",
+      "terms": "reference-only",
+      "use": "Architect's aerial and crown photographs. Checked buff brick piers, pale green spandrels between dark panes, eleven bays on the east front, the grey metal top storeys, notched shoulder, louvered crown and glass podium storey."
+    },
+    {
+      "kind": "reference",
+      "url": "https://home4.nyc.gov/site/dcas/business/dcasmanagedbuildings/brooklyn-family-courthouse.page",
+      "terms": "reference-only",
+      "use": "Identity, architect, 32 storeys and 2005 opening."
     }
   ]
 }

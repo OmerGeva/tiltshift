@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "san-francisco/i-magnin-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Former I. Magnin store, 233 Geary Street, block 0314 lot 001, at Geary and Stockton. Measured: the DataSF outline gives the 41.9 m square, placement, angle and mask, and USGS returns give the main roof, parapet, penthouse, plant rooms and mast heights above the shipped local terrain. The survey outline has a notch on the south side that a separate plant-room record partly fills. The memo and overhead image show a full square lot, so the model closes it. The facade is an original simplified drawing. Its 8 by 8 window grid, taller third and fourth floors, projecting aluminum sashes, granite openings, pierced parapet and rounded corner follow written facts. Estimated by eye: window sizes and spacing, floor levels, storefront widths, slot count, small roof equipment, colors and night lighting. Store signs are left out. The 2021 conversion permit was still listed as filed on 2026-12-24, so the existing building is modeled without the proposed changes.",
+  "sources": [
+    {
+      "kind": "reference",
+      "url": "https://commissions.sfplanning.org/hpcpackets/2020-005897PTA_ARC_051921.pdf",
+      "terms": "reference-only",
+      "use": "San Francisco Planning memo and historic evaluation. Checked identity, address, ten stories plus penthouse, 137.5 ft frontages, white marble and black granite, 8 by 8 window grid, storefront order, pierced parapet, rounded corner and penthouse description. Property photos checked by eye only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "terms": "reference-only",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, 0.25 m, captured 2025-02-05 to 2025-02-08, tile 551995 to 555005 E, 4181995 to 4185005 N. Observed a flat main roof, dark-roofed penthouse in the southeast quarter with a pale rectangular shed on it, plant rooms along the south edge, equipment in rows behind the Geary parapet, ducts by the west wall and lower Macy's roofs to the west and south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Building permits for 233 Geary. Application 202109218843 for the mixed-use conversion has status filed, with no issue or completion date."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001619, filtered row 1618. Pack san-francisco/3/1_2/93. Also 201006.0164539 for the south plant room",
+      "use": "Outline, placement, angle, plant-room position and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d7, 90 m square centred on -122.4068817, 37.7872671",
+      "use": "Main roof, parapet, penthouse, plant-room, equipment and mast heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the shipped San Francisco terrain at the four corners",
+      "use": "Local datum and the sidewalk slope along Geary and Stockton.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

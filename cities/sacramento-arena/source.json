@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "sacramento-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar USGS_LPC_CA_NoCAL_Wildfires_B5a_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_CA_NoCAL_Wildfires_B5a_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "b5e11e8616fe84a0a35c317dcce07f156f5cceaad1a5a7db0fcb7df69c0025a7",
+    "survey.npz": "201ba3875ee9bc9d0c4c65e9937e618f5e98e6094eb0872122c60038cf07674e"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 06067",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_06067_roads.zip": "06557f10a1ab12794c99af060e03d523593df3e6ea9b7b1db42f198fc31f2a77"
+   }
+  }
+ }
+}

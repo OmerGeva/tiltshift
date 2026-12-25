@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/22-myrtle",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original small brick row house at 22 Myrtle Street (also 22A), Beacon Hill. The city survey fixes the outline and site. Lidar fixes the flat roof at 10.9 m above the street, against 11.25 m in the city model, and the chimney top at 12.6 m. Roof deck, L-shaped seating, hatch and railing follow lidar heights and were checked against overhead photos. No permitted street photo of the facade was found, so the window and door positions, sash pattern, lintels, cornice profile, floor lines, rear windows, colors and lit rooms are estimates based on three storeys, brick walls and the wider district. The one-storey neighbor to the east is a separate lot and is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-RTFIW-IZJEI-PARMS (catalog name 22 22A MYRTLE ST, Parcel_ID 0501884010), sheet BOS_H_4",
+      "use": "Site, building outline, ground datum, replacement mask and a check on roof height.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, class 1 to 6 returns within 10 m of -71.0653554, 42.3592683",
+      "use": "Roof height above the street and the position and height of the chimney, hatch, deck seating and railing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=ee73430d-96c0-423e-ad21-c4cfb54c8961&q=0501884010",
+      "terms": "reference-only",
+      "use": "City assessor record for parcel 0501884010: 22 (22A) Myrtle Street, single family, three floors, built 1890, remodeled 2013, brick or stone exterior, flat rubber roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=6d6cfc99-6f26-4974-bbb3-17b5dbad49a9&q=99691",
+      "terms": "reference-only",
+      "use": "SAM address 99691 confirms 22 Myrtle St, 02114, on parcel 0501884010."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, 2025 aerial imagery (exact capture day not established), tile service Massachusetts_Aerial_Imagery_2025. Observed a wide grey roof strip along the street, a narrower rear roof, a pale deck, reddish L-shaped seating on its north and west, a grey hatch with a dark top on the east, potted plants and a pale rear edge. Viewed only. Not traced, measured or used as a texture."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=6c7009c789354573a42af7251fb768a4",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, spring 2023 aerial imagery. Confirms the same roof deck, seating and hatch. Viewed only."
+    }
+  ]
+}

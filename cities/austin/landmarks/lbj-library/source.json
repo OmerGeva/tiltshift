@@ -3,14 +3,14 @@
   "id": "austin/lbj-library",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The monumental archive block is set on a plinth above the western slope. Flush stone planes are broken by deep top-floor ribbon windows and a cut-back entrance. The plaza paving, terracing, landscaping and joint pattern are estimates. No seals or public artworks are depicted.",
+  "checked": "2026-12-24",
+  "description": "Rebuilt from USGS lidar returns and exterior photographs. Measured from lidar: roof edges and level, plant deck, southern platform, disc and round housing, plaza level and edges, parapets, three square planters, the balcony and its rail, and the slope and tread spacing of the southern stair. The tower stands about 5.5 m west and 2.4 m south of the centre of the 2023 footprint, which appears displaced by building lean in the aerial survey, so lidar sets its position. Published facts set the 8 ft wall base and the 15 ft overhang and setback. Estimates: the curve of the bearing walls, depths of the edge beams and soffit, the thirteen beam positions, window bays and lit rooms, stone course heights, joint spacing, paving square size, the flag's position and height, benches and planting. The paving module is taken as 15 ft, a quarter of the planter spacing. The plaza is raised 0.47 m above its surveyed height to clear the smoothed terrain. That terrain is also higher than the real southern forecourt, so the stair ends where it meets the lawn instead of continuing down to the lower entrance. No seals, lettering or public artworks are depicted.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 590259 (3/2_4/8)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Building identity, 37.6 by 62.6 m envelope as a check on lidar, recorded maximum height of 96.73 ft, and the replacement mask.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -28,7 +28,7 @@
       "kind": "data",
       "dataset": "usgs-lidar",
       "record": "TX Central B1 2017 · stratmap17_50cm 3097433a4 · local centre -97.7292228, 30.28589782",
-      "use": "Rectangular high terrace and roof, including recessed plant near the middle, at the top of the slope west of the very long adjoining building.",
+      "use": "First-hand selection of returns within 110 m of the site. Roof edges and tiers, tower position, plaza edge and level, parapets, planters, balcony heights, southern stair and the west face of the adjoining building.",
       "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -37,7 +37,7 @@
       "kind": "data",
       "dataset": "usgs-dem",
       "record": "n31w098 along the plaza axis from −60 to +60 m",
-      "use": "Slope of the west approach and heights of the retaining walls below the plaza.",
+      "use": "Local grade around the plaza and where the retaining walls and stair meet it.",
       "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
       "terms": "US-Public-Domain",
       "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
@@ -46,19 +46,37 @@
       "kind": "reference",
       "url": "https://www.lbjlibrary.org/history",
       "terms": "reference-only",
-      "use": "Ten storeys and monumental travertine architecture of the archives."
+      "use": "Ten storeys, plain travertine, east and west walls eight feet thick at the base and curving up to the tenth floor, fifteen-foot overhang on each side, end walls set back fifteen feet with balconies."
     },
     {
       "kind": "reference",
       "url": "https://www.wje.com/assets/pdfs/projects/LBJ_Library_and_Museum.pdf#page=1",
       "terms": "reference-only",
-      "use": "Broad horizontal upper window, light stone paving, adjoining long building and sloping plaza."
+      "use": "Southern elevation: recessed blank panel, balcony over the entrance, open loggia, sloping parapet of the outer stair, flagpole, and travertine and terrazzo plaza."
     },
     {
       "kind": "reference",
       "url": "https://lbjlibrary.org/visit",
       "terms": "reference-only",
       "use": "Campus and main Red River visitor address, distinct from the municipal point on the building."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph from USGS NAIP Plus, public domain, exported for the site on 2026-12-24. The service response did not state a capture date for this view. Shows the pale roof with a northern plant deck, a large southern disc and small round housing, the dark paving squares in a pale grid, three planted beds to the east, the southern stair and the long building along the eastern edge. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:LBJ_Presidential_LIbrary_-_UT_Austin_(54984753236).jpg",
+      "terms": "reference-only",
+      "use": "South-east view. Thirteen tapered beams with dark ends beneath the long fascia, dark joint above the walls, coffered soffit, two-part balcony rail, window strip and stone courses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.lbjlibrary.org/",
+      "terms": "reference-only",
+      "use": "Publisher's exterior photograph. Outward curve of the bearing walls and the paving pattern."
     }
   ]
 }

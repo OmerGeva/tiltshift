@@ -3,14 +3,14 @@
   "id": "austin/moody-center",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-23",
-  "description": "The roof follows the irregular polygon from the completed arena survey, with a lifted west entry, broad overhangs and a deep ribbon of glass. The exact curvature, bronze soffit, seams and mechanical screens are interpreted.",
+  "checked": "2026-12-24",
+  "description": "Measured: the roof outline follows the 2023 city footprint, simplified, with its uncovered west terrace separated by interpretation. The roof top is the surveyed 635.5 ft elevation, 23.9 m above the map ground at the arena centre (169.82 m). Terrace, screen and soffit levels, fascia depth, body setbacks, the inner roof line, west entry recess, column positions, vestibules and glass bays are estimates judged from reference photos. Fin spacing of about 1.1 m follows the published count of about 400. No clear reference was found for the east elevation, so the screen and glass continue there without a modeled gate. Logos, roof graphics and sign lettering are omitted; the west sign is blank.",
   "sources": [
     {
       "kind": "data",
       "dataset": "atx-buildings",
       "record": "2023 OBJECTID 726134 (3/2_3/9)",
-      "use": "Site selection, local envelope, axes and comparison with recorded maximum heights. Tile references identify survey volumes at full detail.",
+      "use": "Outline, corner positions, west terrace projection, roof elevation 635.50 ft and base elevation 546.43 ft. Simplified to one roof ring.",
       "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
       "terms": "Austin-Open-Data",
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
@@ -25,16 +25,55 @@
       "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
     },
     {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n31w098",
+      "use": "Ground level at the arena centre and around the walls, from the map's resampled terrain. Sets roof height above grade and wall depth on the slope.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
       "kind": "reference",
       "url": "https://projects.vitroglazings.com/project-assets/files/1126/VIT_Case%20Study_MoodyCenter.pdf#page=1",
       "terms": "reference-only",
-      "use": "Full perimeter glass curtain wall, outdoor terraces and sports and concert use."
+      "use": "Continuous curtain wall with a mid-height transom, terrace doors and vestibule, bronze fins, slim entry columns and the wood soffit."
     },
     {
       "kind": "reference",
       "url": "https://texaslonghorns.com/documents/download/2024/2/26/GameNotes_Texas_OU.pdf#page=11",
       "terms": "reference-only",
-      "use": "Swept roof silhouette with dark outer edge and wood-toned soffit."
+      "use": "Rounded northwest cantilever, dark fascia, long fins beside the west entry and glazed lobby."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7321,30.2800,-97.7291,30.2820&bboxSR=4326&imageSR=32614&size=1300,1000&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photograph from the USGS National Map NAIP Plus service, public domain. The service did not return a capture date; the finished roof and nearby construction are visible. Checked six rounded corners, white centre with a pale grey border, no exposed plant, ribs or skylights, the west terrace beyond the roof, and clear gaps to the southwest neighbours. Facts only, with no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://walterpmoore.com/projects/university-texas-austin-moody-center",
+      "terms": "reference-only",
+      "use": "Two exterior photos. West entry with columns, fin band, terrace and sign panel; north side with fins that step up the hill, dark lower panels and two-tier glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.walterpmoore.com/news/long-spans-for-the-longhorns",
+      "terms": "reference-only",
+      "use": "Cantilevers up to 75 ft, 24 in exposed columns, about 400 dark anodized fins, all-round glass and a 40 ft rise from west to east."
+    },
+    {
+      "kind": "reference",
+      "url": "https://metalconstruction.org/index.php/case-studies/moody-center",
+      "terms": "reference-only",
+      "use": "Wood-veneer soffit, aluminium composite walls, custom fins and entrances at several levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Moody_Center_-_UT_Austin_(54984998424).jpg",
+      "terms": "reference-only",
+      "use": "West elevation. Rounded cantilever, soffit joints, recessed lobby glass and box office block. Facts only."
     }
   ]
 }

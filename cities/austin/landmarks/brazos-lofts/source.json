@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/brazos-lofts",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Brazos Lofts, 411 Brazos Street and 201 East Fifth Street, the former Capitol Chevrolet premises plus a corner block added in the 1999 conversion. It fills the north half of the block between Brazos and San Jacinto, one block south of Sixth. The 84.0 by 38.7 m outline comes from the city footprint. Party walls, roof planes, parapets, the peaked and curved fronts, service run, deck, stair box and larger roof equipment positions come from 2017 USGS returns. Window and door positions, storey divisions, brick colours, awnings, loggia depth, small roof fittings and lighting are visual estimates. Recesses are shown as shaded faces. The Brazos front north of the entry, the alley bays east of the first two and the south end of the corner block were not seen clearly and are inferred. The city records a 20.3 m maximum height, while the laser returns place the main parapet at 17.4 m, which the model follows. A developer has proposed towers for this block. No demolition permit for the building was found in the city permit table on the checked date. Signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 530183 (3/0_-1/26)",
+      "use": "Outline, street alignment and replacement mask, simplified to an 84.0 by 38.7 m rectangle. Recorded MAX_HEIGHT compared with the laser returns.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTIDs 177155 · 411 BRAZOS ST, 182613 · 201 E 5TH ST and 372124 · 219 E 5TH ST",
+      "use": "Address match for the site and its Brazos and Fifth Street entrances.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7413899, 30.2663404",
+      "use": "Roof planes at about 7.2, 8.6 to 9.1, 8.1, 8.0 and 16.7 to 17.2 m above the Fifth Street pavement. Party walls near local x -14, 0, 12 and 28 m, parapets from 7.8 to 17.4 m, deck, service run and raised equipment. Ground falls about 1.4 m toward the southwest.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap/StratMap21_NCCIR_CapArea_Brazos_Kerr/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, Texas Geographic Information Office StratMap, flown January 2021, catalogued as CC0. Pale membrane roofs in five bays, dividing party walls, a continuous service run, timber deck and stair box at the southwest corner, plant beside Brazos, a condenser cluster on the taller east block and an open alley to the south. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://api.tnris.org/api/v1/collections/3e1530dc-d5be-4683-811b-9d4b162f0aa9",
+      "terms": "reference-only",
+      "use": "Publisher's catalogue entry for the overhead photo, with its acquisition date and CC0 license."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/brazos-lofts-becomes-third-major-downtown-austin-condo-buyout/",
+      "terms": "reference-only",
+      "use": "Identity, 1925 origin, 1999 conversion, two storeys along most of Fifth rising to three at San Jacinto. Photograph checked for the five brick fronts, bay rhythm, balconies and metal shades."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.har.com/brazos-lofts/highrise_1010",
+      "terms": "reference-only",
+      "use": "Photographs checked for the Brazos and alley corner, green awnings, rooftop rail with hoops, and the glazing of the corner block."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinrealestatehomesblog.com/downtown-austin-condos/brazos-lofts",
+      "terms": "reference-only",
+      "use": "Photographs checked for the tall recessed Brazos entry, corbelled brick bands and awnings."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.austintexas.gov/d/3syk-w9eu",
+      "terms": "reference-only",
+      "use": "City permit table. A finalised change of use at unit 101 dated December 2025, a 2025 gas repair, and no demolition permit found for the site addresses."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "boston/36-gloucester",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of 36 Gloucester Street, also addressed 279A Newbury Street, in parcel 0503083000. Boston 3D splits the site. The main house is fused into the row model labeled 32 Gloucester Street, and the block labeled 36 Gloucester Street covers a low rear terrace room but is extruded to 17.5 m. Plan corners and the party line come from Boston 3D. USGS lidar gives a 12.4 m eave, roof near 15.35 m, 17.25 m and 18.1 m chimneys, 5.1 m restaurant eave, 12.3 m rear ell and 1.5 m terrace, all above the sidewalk. Floor and sill heights, window widths, mansard slope, dormers, entrance vestibule, rear windows, hedge, umbrellas, colors and room lights are estimates. The sunken entrance area is drawn at grade. Signs are omitted. A plain panel up to 17.55 m closes the cut end of the neighboring survey row, which stands about 2 m above its lidar height. The 2025 overhead photo postdates the 2021 lidar and shows the same main roof.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-86EOM-X0WLP-04PLC and the south end of BOS-OM5RG-KJOVD-2BO4A",
+      "use": "Plan corners, bays and party line of the house, extent of the rear block, and replacement masks.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT, returns within 30 m of 42.349257, -71.0845297",
+      "use": "Eave, roof, chimney, party wall, skylight, restaurant roof, rear ell and terrace heights above the Newbury Street sidewalk.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://backbayhouses.org/36-gloucester-279-a-newbury/",
+      "terms": "reference-only",
+      "use": "Address, 1880-81 date, row of four, 1974 rear addition, 1985 entrance and bay changes. Exterior photos of 2013 viewed for floor count, bay rhythm, materials, dormers and chimney. No image or text incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, captured spring 2025. Checked the gray flat roof, light skylight near the party wall, south bay, wall chimney, rear terrace, restaurant roof, small glazed entrance structure and white umbrellas. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/live-street-address-management-sam-addresses",
+      "terms": "reference-only",
+      "use": "Current city address records placing 36 Gloucester St and 279A Newbury St in parcel 0503083000."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "One building on the parcel, brick structure, restaurant use and 2021 remodel year."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "virginia/university-chapel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of the 1884-1890 stone chapel north-west of the Rotunda. No generated building exists here, so nothing is replaced. Measured from USGS returns: axis, plan extents, ridges, roof pitches, tower position and top, porch, vestries and chimney. Heights are set against 170.78 m, about 0.5 m below surveyed front grade, because the coarse map terrain reads lower there. The tower rises 18.1 m above surveyed front grade. Estimated by eye: the gable cross (about 1.7 m, not resolved in the survey), window sizes and spacing, belfry openings, battlement rhythm, buttress depths, doors, bell, steps, colours and lit rooms. The west transept front, the west windows, the north chancel wall and the vestry windows have little or no exterior photo evidence and are the least certain parts. Tree cover hides part of the north eaves and the nave's west slope lies in a scan shadow, so that slope mirrors the measured east side. Stained glass is reduced to plain tints with no artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "VA_ChesapeakeBaySouth_2015 EPT returns, local bounds x -45 to -19 m, y 136 to 168 m, with survey.npz height rows 580-596 and columns 489-502",
+      "use": "Position, orientation, plan extent, roof planes and heights. Ridge axis 22.74 degrees east of north through local (-32.45, 153.0). Elevations: nave ridge 185.0 m, south gable apex 186.3-186.6 m, transept ridge 183.1 m, tower deck 188.6 m and battlements 189.4 m, narthex roof 173.4-174.4 m, portal ridge 176.3 m, north-west vestry ridge 179.5 m, north-east bay 175.4-176.5 m, chimney 178.8 m, front grade 171.3 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/VA_ChesapeakeBaySouth_2015/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VBMP_Imagery/MostRecentImagery_WGS/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto, Virginia Geographic Information Network, spring 2023-2026 (exact tile date not stated). Checked: cross plan, dark slate, square tower east of the nave with a pale roof frame, hipped narthex, polygonal north-east bay and brick forecourt. Viewed only, no pixels measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead photo m_3807860_se_17_060_20231023, 23 October 2023. Checked: chapel still standing with the surveyed roof layout."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Virginia_Chapel_1889.jpg",
+      "terms": "reference-only",
+      "use": "Circa 1889 view from the south-east. Checked: open two-light belfry, battlements, spouts, stepped buttresses, tower door gable, transept windows and chimney."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Virginia_Chapel_(5867611479).jpg",
+      "terms": "reference-only",
+      "use": "2011 west-front detail. Checked: four lancets, pointed eye windows, portal gable, slate skirt and brown sandstone."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.virginia.edu/node/354921",
+      "terms": "reference-only",
+      "use": "Exterior photo and renovation notice. Checked: identity, current front, cross, tower and triple narthex windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://news.virginia.edu/node/366516",
+      "terms": "reference-only",
+      "use": "Checked: renovation complete and chapel reopened January 2024."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~sullivanm/virginia/charlottesville/uvachapel/chapel.html",
+      "terms": "reference-only",
+      "use": "Front and south-east photos. Checked: tower position, bay counts and grey-green slate."
+    },
+    {
+      "kind": "reference",
+      "url": "https://uvamagazine.org/articles/seeing_the_chapel_in_a_new_light",
+      "terms": "reference-only",
+      "use": "Interior photos. Checked: nave window pairs, transept windows, triple chancel light and the polygonal reception bay with a central chimney."
+    }
+  ]
+}

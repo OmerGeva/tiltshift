@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/theatre-st-francis-333-geary",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Former Theatre St. Francis (1916), later Lefty O'Doul's, at 333-337 Geary Street. The generated map splits this one parcel into a front and a rear building and this model replaces both. Measured from DataSF footprints and USGS lidar, above a sidewalk reference of 22.1 m: pylons 15.7 m, arch crown 15.4 m, front hall 12.6 m, side bays 9.5 m, rear block 15.2 m, highest rear bulkhead 17.8 m, plus position and height of five hipped skylights. Estimated by eye: ornament, arch curvature, lower arch, green trim, colours, shopfront, awning profile, blade sign, skylight bars, use of the narrow west roof enclosures and all lighting. Lettering, logos and the 2025 street murals are omitted. The shop is shown vacant and has no lit rooms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 16367 and 18059 (sf16_bldgid 201006.0016368 and 201006.0018060). Pack san-francisco/3/1_2/103 and 105",
+      "use": "Site, outline, orientation and both replacement masks.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, 32 m half-width around -122.4086816, 37.7870107",
+      "use": "Heights of the sidewalk, pylons, arched parapet, roofs, five skylights, bulkheads and awning, in 0.5 m cells.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map NAIP service, U.S. public domain. Captured 2022-05-18 at 0.6 m (m_3712213_se_10_060_20220518). Opened over -122.40915, 37.78665 to -122.40820, 37.78738. Shows one narrow pale roof between two taller neighbours, five dark skylights in a line, a lower strip on the west side and a wider rear block. Used to compare the layout only. Coarse at this size, no pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sanfranciscotheatres.blogspot.com/2020/04/theatre-st-francis.html",
+      "terms": "reference-only",
+      "use": "Identity, 1916 date, reinforced concrete, address, use history and vacancy. Photos from 2014, 2016 and 2025 viewed to understand pylons, two arched bands, shell ornament, colours, awning and roof lights. Nothing traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only",
+      "use": "Assessor roll, block 0315 lot 026: 333 Geary, commercial, built 1916, three storeys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Active parcel 0315026 with address range 333-337 Geary. Confirms that both footprints share one parcel. Its outline was not used for geometry."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Permit list for block 0315 lot 026. No demolition or new-building permit found on 2026-12-24."
+    }
+  ]
+}

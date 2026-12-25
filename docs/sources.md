@@ -15,6 +15,43 @@ npm run model -- sources --release
 
 The first command reads the register and source records without executing model code. The second also checks local place links, recipe hashes, published models and the survey archive index. See [how to add a model](objects.md#sources-and-review).
 
+### Wikidata positions
+
+A standalone lot anywhere in the world can use a [Wikidata CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) coordinate in the same PR as its model. Use only the Earth position (P625). Check the statement's references, rank, precision and actual location. Reject imported coordinates from restricted maps, ambiguous locations and points too coarse for the site. A position gives no rights to linked images, outlines or other geometry.
+
+Open the item's [revision-specific JSON](https://www.wikidata.org/wiki/Wikidata:Data_access#Linked_Data_interface_(URI)) and verify the item ID and `lastrevid`. Hash the downloaded bytes before reformatting. For example, to reproduce the Eiffel Tower snapshot:
+
+```sh
+mkdir -p .cache
+curl -fsSL 'https://www.wikidata.org/wiki/Special:EntityData/Q243.json?revision=2582517712' -o .cache/Q243.json
+shasum -a 256 .cache/Q243.json
+```
+
+Put an entry like this in the lot register's `datasets`. Substitute the actual item, revision, digest and use. Keep the snapshot outside Git.
+
+```json
+{
+  "tower-position": {
+    "name": "Wikidata contributors, Eiffel Tower (Q243)",
+    "url": "https://www.wikidata.org/wiki/Special:EntityData/Q243.json?revision=2582517712",
+    "terms": "CC0-1.0",
+    "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "use": "WGS84 center from P625 only, citing IGN.",
+    "sha256": {"Q243.json": "47db25da2fd469a29890a2798e0ad581ab357ff0edcf8be11e590e8221276470"}
+  }
+}
+```
+
+Credit Wikidata contributors in the lot's `city.json` sources. With the lot environment set, pass the UUID after the dollar sign in the chosen `claims.P625[].id` to `cite` after creating the model.
+
+```sh
+npm run model -- cite paris eiffel-tower tower-position \
+  "Q243 revision 2582517712, P625 statement 9FC2F889-8A5B-47C7-B4DA-90C6A6562137" \
+  "WGS84 center of tower and plaza"
+```
+
+The offline check matches the item and revision in the citation to the pinned URL and checks the statement ID and digest formats. Reviewers verify the snapshot, position and upstream evidence.
+
 ## Verify a shared preview
 
 From the checkout that built the release, replace the example address with the HTTP or HTTPS root that serves `tiles/`.
@@ -205,3 +242,7 @@ To rebuild just the overview, run the following from the project root in the com
 python compiler/globe.py
 PYTHONPATH=compiler python -c 'from world import earth; earth()'
 ```
+
+### US world terrain
+
+The explorer reads [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) directly from AWS Open Data (accessed 24 December 2026). The SDK and tile packages contain no elevation files from that service. The browser requests Terrarium PNGs at up to zoom 15. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. See [provider credits and terms](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) for adjoining tiles, including Canada and Mexico. Keep the source attribution visible when using custom controls.

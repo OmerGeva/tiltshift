@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "yale/sterling-memorial-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original metric model of Sterling Memorial Library, 120 High Street, New Haven. Open and in use as Yale's main library. Site, wall lines, roof levels and block heights were measured from USGS lidar flown for CT_Statewide_B1_2016, using the city survey grid and the EPT returns behind it, relative to 13.1 m ground at the tower. The building axis is turned 28.6 degrees clockwise from east. Measured above that ground: tower 49.5 by 27 m with roof 36.5 m, east corner roofs 38.7 m, plant housing 42 m, north turret stonework about 48.5 m and vane 51.7 m; nave ridge 16.4 m; porch pyramid 19.3 m; south reading room ridge 17.1 m; High Street ridges 12.5 m; Wall Street wing ridge 24.1 m; music library vault 25.2 m. Estimated and illustrative: window counts away from the High Street face, all opening sizes and sill levels, buttress depth, wall thickness, parapet ornament, turret detail, materials and night lighting. York Street, Wall Street and south court elevations had few permitted photographs and are the least certain. The survey is from 2016, so later rooftop equipment is not measured. The library is joined to Trumbull College. The south limit of the High Street reading room and the York Street rooms is judged from roof breaks, and a hipped wing west of the High Street room, near local x 46 to 55 and y -46 to -30, was left out because its ownership is unclear. Sculpture, reliefs, the roof figure, lettering and glass imagery are omitted. Replaces nothing: this pack has no generated buildings.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CT_Statewide_B1_2016 EPT, local bounds x -260 to -70 m, y -80 to 110 m from the Yale origin; survey.npz height rows 472-566, columns 382-476",
+      "use": "Site, rotation, plan extents, wall lines, roof levels and ridge heights from 207,379 returns gridded at 0.5 m. Tree tops in the courtyard.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CT_Statewide_B1_2016/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://cteco.uconn.edu/ctraster/rest/services/images/Ortho_2023/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Connecticut GIS Office via CT ECO, 3 inch orthophoto flown 27 March to 13 April 2023, metadata states no restrictions. Checked the tower crown layout, curved music library roof with a plant strip to its west, nave ridge glazing, porch pyramid, hipped High Street wings, single open courtyard with crossing paths and links to Trumbull College. No measurements or tracing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Second overhead photo. USGS National Map orthoimagery, public domain, leaf-on, capture date not returned by the service. Checked ribbed west walls, courtyard trees and roof connections."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Sterling_Memorial_Library",
+      "terms": "reference-only",
+      "use": "Identity, address, architect, 1930-31 completion, 16 stack tiers, 150 ft published height, west court enclosed for the music library, present use."
+    },
+    {
+      "kind": "reference",
+      "url": "https://onlineexhibits.library.yale.edu/s/architecturalhistorysml/page/stacks",
+      "terms": "reference-only",
+      "use": "Stack tower tier count and published height."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cross_Campus_Highsmith.jpg",
+      "terms": "reference-only",
+      "use": "High Street front: three, seven and three tall windows, two unlike turrets, paired doors under one great window."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:DK-Sterling1.jpg",
+      "terms": "reference-only",
+      "use": "Tower crown silhouette, porch buttresses, stone and slate colours."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_Sterling_Memorial_Library_-_Yale_University_-_New_Haven_-_CT_-_USA_(7088650351).jpg",
+      "terms": "reference-only",
+      "use": "Seven canopies on the porch, copper crest, turret and vane character."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Selin_Courtyard_at_Sterling_Memorial_Library,_Yale_University.jpg",
+      "terms": "reference-only",
+      "use": "Courtyard arches, brick panels, cloister rhythm and central stone feature."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Selin_Courtyard_Sterling_Memorial_Library_from_above.JPG",
+      "terms": "reference-only",
+      "use": "Brick range, chimneys and slate roofs around the court."
+    }
+  ]
+}

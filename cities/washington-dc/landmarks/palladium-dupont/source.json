@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "washington-dc/palladium-dupont",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The Palladium, a ten-storey 1974 condominium at 1325 18th Street NW, and the attached rowhouse at 1331. The District surveys both in one footprint, OBJECTID 11300, so this model replaces both. Measured: outline, notches, projections and canopy plan from the 2023 footprint; 26.97 m median and 35.11 m maximum from the 2024 height statistics. Estimated by eye: floor heights, all rowhouse heights, the split between penthouse levels, penthouse and pool positions, ducts, planting, and window layouts on the east wing and rear walls, which no permitted photo shows. The rear wing is taken to reach the main roof because the mean height and the 2023 and 2025 aerial shadows support it. Wall colours follow photos. Canopy lettering is omitted. Lighting is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "dc-footprints",
+      "record": "OBJECTID 11300",
+      "use": "Roof outline, bay notches, balcony and canopy projections, turret plan, and replacement of generated building washington-dc/3/-2_3/0.",
+      "url": "https://www.arcgis.com/home/item.html?id=65246daf2e12425bae77e12dab00336f",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — Building Footprints 2023. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "data",
+      "dataset": "dc-heights",
+      "record": "OID_ORIG 11300",
+      "use": "Numeric attributes only. Median 26.97 m sets the main roof, maximum 35.11 m sets the penthouse top.",
+      "url": "https://www.arcgis.com/home/item.html?id=e402982650f04bc0aee600f2ab058427",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open Data DC, Office of the Chief Technology Officer — 2024 building height statistics. Adapted by Tiltshift. CC BY 4.0, supplied without warranty."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2025/ImageServer",
+      "use": "Overhead photo, DC Office of the Chief Technology Officer. Flown 27 March 2025. Viewed around 38.90803, -77.04135. Building stands. Stepped plant rooms, long white ducts, paved east terrace with covered pool, separate white rowhouse roof and turret at the north end, and the lower garage structure to the south. Observation only, no tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.dcgis.dc.gov/dcgis/rest/services/Ortho/Ortho_2023/ImageServer",
+      "use": "Overhead photo, DC Office of the Chief Technology Officer. 2023 edition, exact flight date not stated by the service. Same roof layout with the pool empty, mushroom vents, aerials, plant yard, entrance canopy and front bay notches. Observation only, no tracing or pixel measurement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Location_WebMercator/MapServer/0",
+      "use": "Active District addresses 1325, 1327, 1329 and 1331 18th Street NW fall within this footprint. Identity check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.compass.com/building/the-palladium-washington-dc/816819784275945821/",
+      "use": "Name, address, 1974 completion and common roof deck. This listing says 11 storeys.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dcmoderncondos.com/palladium-dupont-circle/",
+      "use": "Ten storeys, International style, ribbon windows and boxy balconies.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cparkre.com/uploads/agent-15/Palladium%20Condo%20DC.jpg",
+      "use": "2017 street photo. Ten levels, order of balcony stacks and glazed bays, buff brick, wall grilles, canopy with round columns and garage opening. Viewed only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1331_18th_Street_NW.jpg",
+      "use": "Rowhouse turret, mansard, dormer, copper trim, arched door, chimney and its height relative to the Palladium balconies. Viewed only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1319_18th_Street_NW.jpg",
+      "use": "Blank buff brick south wall of the Palladium behind the neighboring building. Viewed only.",
+      "terms": "reference-only"
+    }
+  ]
+}

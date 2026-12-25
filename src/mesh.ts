@@ -21,6 +21,45 @@ export interface Geometry {
   compact:boolean;
 }
 export const STRIDE = 32;
+
+/** A model emits three separate corners per face for flat shading, UVs
+ * and smooth normals. Once that work is done, adjacent triangles can use
+ * the same vertex if every attribute agrees. Leave the draw order intact. */
+export function shareCorners(mesh:Geometry) {
+  const {vertices,indices}=mesh;
+  // Survey buildings have independent, contiguous ranges for recoloring.
+  if(mesh.compact||mesh.field?.spans)return;
+  const words=new Uint32Array(vertices),count=words.length/8;
+  const remap=new Uint32Array(count),recent=new Uint32Array(1024);
+  let n=0;
+  for(let i=0;i<count;i++){
+    const at=8*i;
+    // One candidate per slot keeps the work bounded on repetitive facades.
+    // A collision only misses an opportunity to share.
+    const slot=Math.imul(words[at]+31*words[at+1]+73*words[at+2],0x9e3779b1)>>>22;
+    const other=recent[slot]-1;
+    let j=0;
+    if(other>=0)while(j<8&&words[at+j]===words[8*other+j])j++;
+    if(j===8){remap[i]=other;continue;}
+    if(i!==n)for(let j=0;j<8;j++)words[8*n+j]=words[at+j];
+    remap[i]=n++;
+    recent[slot]=n;
+  }
+  if(n===count)return;
+  mesh.vertices=vertices.slice(0,n*STRIDE);
+  // WebGL 2 reserves 65535 for primitive restart.
+  if(n<=65535&&indices.BYTES_PER_ELEMENT===4)mesh.indices=new Uint16Array(indices.length);
+  for(let i=0;i<indices.length;i++)mesh.indices[i]=remap[indices[i]];
+}
+
+/** Move the ground of a lot from its own origin to that of the scene. */
+export function shift({vertices,compact,clusters,field}:Geometry,[x,y]:Point) {
+  const f=new Float32Array(vertices),stride=compact?4:8;
+  for(let i=0;i<f.length;i+=stride){f[i]+=x;f[i+1]+=y;}
+  if(clusters)for(let k=0;k<clusters.length;k+=8)for(const i of [2,5]){clusters[k+i]+=x;clusters[k+i+1]+=y;}
+  if(field){field.x+=x;field.y+=y;}
+}
+
 export const pack = (a: number, b=0, c=0, d=0) => a | (b<<8) | (c<<16) | (d<<24);
 export const norm = (a:number,b:number,c:number) => {
   const f=127 / (Math.hypot(a,b,c)||1);
@@ -233,7 +272,6 @@ export class Mesh {
       const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
       const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
       const count=this.count,old=this.ix;
-      this.ix=new Uint32Array(old.length);this.count=0;
       for(let k=0;k<count;k+=3){
         const a=old[k],b=old[k+1],c=old[k+2], mat=this.i[8*a+4];
         const type=mat&255;
@@ -251,7 +289,15 @@ export class Mesh {
             Math.min(this.f[8*a],this.f[8*b],this.f[8*c])>=x1 ||
             Math.max(this.f[8*a+1],this.f[8*b+1],this.f[8*c+1])<=y0 ||
             Math.min(this.f[8*a+1],this.f[8*b+1],this.f[8*c+1])>=y1) {
-          this.raw(a,b,c);continue;
+          if(this.ix!==old)this.raw(a,b,c);
+          continue;
+        }
+        // A mask near a tile can miss all its triangles. Only allocate
+        // after the first hit, copying the untouched prefix in one go.
+        if(this.ix===old){
+          this.ix=new Uint32Array(old.length);
+          this.ix.set(old.subarray(0,k));
+          this.count=k;
         }
         let poly=[a,b,c];
         for(let j=0;j<ring.length && poly.length>=3;j++){

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "detroit-sports/ford-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the covered stadium at 2000 Brush Street, still in use as Ford Field. Only the exterior is modeled: the fixed opaque roof hides the field, seating bowl, tiers and trusses, so none are drawn. Measured from the 2 m local lidar survey: center at local x 276, y 3 m, axis 26.5 degrees north of east, main roof about 169 by 200 m, roof elevation above 183.3 m ground rising from 32.1 m at the north edge to 49.7 m near the crest and falling to 42.6 m at the south edge; wings 24.3 m, clerestory strips 26.3 and 28.9 m, southwest rotunda 26.1 m, atrium vault up to 38.9 m, south warehouse edge 28.2 m, west warehouse block 29.3 m with a 46.6 m head house, south block 33.6 m. Survey edges carry about 2 m of horizontal uncertainty, sloping wing roofs are flattened within about 0.6 m, and heights are 2017 top returns that may include equipment. Trees beside the north corners were excluded by judgment. Estimated by eye from photographs, not measured: bay counts, window and band heights, fascia depth, canopy, doors, mullions, colors, rooftop units and night lighting. The north and east elevations, the back of the warehouse and the low southeast service wing had little or no photo evidence and are generic interpretations; whether that service wing belongs to the stadium is unconfirmed. The bridge to the east garage is omitted because the garage is outside this model. No names, logos, banners or roof graphics are drawn. The site has no generated buildings, so replace is empty.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "tiles/detroit-sports/survey.npz (USGS_LPC_MI_WayneCo_2017_LAS_2018), local bounds x 120 to 460 m, y -190 to 150 m",
+      "use": "Site position, 26.5 degree orientation, footprint, absolute roof profile and mass heights. Height plus ground arrays, relative to 183.3 m elevation",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Permitted public-domain USGS and USDA overhead image, exported for longitude -83.04779 to -83.04342 and latitude 42.33820 to 42.34144 on 2026-12-24. Capture date not returned by the service. Checked by eye: plain white main roof with a crest joint, stepped wing strips and east roof units, curved southwest entrance, gridded glass atrium roof, separate warehouse roofs split by an alley, two small dark roof glazings, three north towers. Roof graphics deliberately left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ford_Field",
+      "terms": "reference-only",
+      "use": "Identity, address, 2002 opening, current use, east-west field, former warehouse on the south sideline, translucent roof-level panels and glass corners."
+    },
+    {
+      "kind": "reference",
+      "url": "https://detroitlions.com/news/detroit-tradition-continues-lions-and-ford-announce-extension-of-ford-field-partnership-through-2036-season",
+      "terms": "reference-only",
+      "use": "Search summary of the 2025 announcement: current name continues through 2036."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Detroit_December_2015_09_(Ford_Field).jpg",
+      "terms": "reference-only",
+      "use": "Rotunda order: gates, canopy, banded glass, brick band and pale cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Detroit_December_2015_10_(Ford_Field).jpg",
+      "terms": "reference-only",
+      "use": "Brush Street rhythm of brick piers, two window rows and leaning ribbed metal panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Field_exterior.JPG",
+      "terms": "reference-only",
+      "use": "White fascia over gridded pale panels, piers with stone bands."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Field_left_view_down_Brush_street.JPG",
+      "terms": "reference-only",
+      "use": "Warehouse brick and windows and the pale top of the head house."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Detroit_December_2025_04_(Ford_Field).jpg",
+      "terms": "reference-only",
+      "use": "Recent condition and night lighting: blue wash on the roof fascia and small lights on the metal panels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ford_Field_Stadium_-_Downtown_Detroit_-_Michigan.jpg",
+      "terms": "reference-only",
+      "use": "2023 view from the northeast: fascia, panel wall and brick with blue glass."
+    }
+  ]
+}

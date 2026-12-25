@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "houston-sports/nrg-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 2002 retractable-roof stadium at NRG Park, Houston. The label keeps the requested name; the venue returned to its earlier name, Reliant Stadium, in August 2026. Outline, orientation, roof surfaces, trusses, columns, ramps and glass wall planes are measured from USGS lidar. Lidar and the 2022 overhead photo both show the roof closed. The model rolls each surveyed roof half 28 m along its trusses to show the field, so the 56 m opening is a design choice, not a surveyed position; OPEN = 0 in model.py restores the surveyed closed roof. The interior was hidden from the survey: field level, seating rakes, tiers, seat colours, end displays, floodlights and the roof trusses below the fabric are estimates informed by photos. The field uses standard American football dimensions. Truss bay count, facade bays, doors, canopies, tower windows and night lighting are simplified. Real signs, logos, roof lettering and banners are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Coastal_B1_2018. Pack survey.npz sha256 2e948b412b51e21ef2f9e2930fcf687750a5de990cd43aa1f5d36aa07003910f, height rows 419-588, columns 394-543 (local x -235..64 m, y -185..152 m), and ground. EPT nodes of depth 7-11 intersecting local x -215..60, y -185..150 m, 1,055,184 returns, read 2026-12-24.",
+      "use": "Building frame centred at local x -77.0, y -16.0 m, axis 1.11 degrees counterclockwise of north. Heights above 15.4 m ground elevation: retractable roof crown 82.1 m, 118 x 146 m closed, scallops every 15 m; fixed end vaults 71.7 m, out to 101.6 m from centre; truss tops 69.2 m, undersides 55 m, 300 m long, 12 m wide, 117 m between centres; side roofs 57 to 50 m on 164 m radius arcs reaching 113 m from the axis; end decks 54.4 and 45.8 m; corner towers 54.6 m, supercolumns 50.4 m; ramp canopies 33.2 m; terraces 40.4 m; two masts at 85.7 m. Side returns placed the glass walls and exposed floors at 9.2, 20.8 and 29 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Coastal_B1_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-95.4135,29.6825,-95.4080,29.6872&bboxSR=4326&imageSR=3857&size=1000,980&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Required overhead photo: USDA NAIP orthophoto served by USGS, catalog tile m_2909521 at this site, captured 2022-09-14. Inspected for the closed white ribbed fabric roof between two north-south trusses, lower fabric vaults at each end, grey oval side roofs with cross ribs, four angled ramp blocks, corner towers and the Astrodome to the east. No dimensions or outlines taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:NRG_Stadium,_Houston,_Texas,_United_States.jpg",
+      "terms": "reference-only",
+      "use": "Oblique view with the roof partly open. Checked truss lattice, billowed fabric bays, pale concrete columns, green glass, open switchback ramps and grey metal side roofs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Reliant_Stadium_Aerial.JPG",
+      "terms": "reference-only",
+      "use": "Oblique aerial. Checked roof colours, end decks, ramp canopies, glass centre bays and recessed side halls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Reliantstadium.jpg",
+      "terms": "reference-only",
+      "use": "Interior view. Checked field direction, stacked seating tiers, end displays, arched roof trusses and pale wall inside the supertruss."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/NRG_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, 2002 opening, current use, two roof panels that part at midfield, ten trusses, and the 2026 naming changes."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.axios.com/local/houston/2026/07/17/reliant-stadium-is-back",
+      "terms": "reference-only",
+      "use": "Search result checked for current status: the return of the Reliant Stadium name in summer 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://walterpmoore.com/projects/nrg-stadium",
+      "terms": "reference-only",
+      "use": "Structural engineer's account of the two-part fabric roof running on supertrusses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.birdair.com/birdair-portfolio/nrg-stadium-replacement/",
+      "terms": "reference-only",
+      "use": "Fabric replacement on the retractable and fixed roofs, planned for completion in April 2026. Completion was not independently confirmed."
+    }
+  ]
+}

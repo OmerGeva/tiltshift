@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "new-york/87-franklin-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the five-story 1865-66 store and loft building. NYC footprint sets the plan; 2017 lidar sets the sloping roof, parapets, stair bulkhead, skylight, hatch and low yard extension. Storey spacing, window and fire escape dimensions, ground-floor layout, rear windows, east wall finish, colors and occupied rooms are estimates.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "DOITT 521160, BIN 1001898",
+      "use": "Plan, placement, orientation, construction year and status. 73.06 ft roof height checked against lidar.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1001740021, 87 Franklin Street",
+      "use": "Address, five floors, S4 class, four homes and one commercial unit, lot dimensions and historic district.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-lidar",
+      "record": "NOAA Digital Coast 9306, 20170504_982200.copc.laz, 30 m each side of E 584045.86 N 4507913.46 (EPSG:6347)",
+      "use": "2017 roof slope, parapets, bulkhead, skylight, hatch, yard extension and neighboring roof heights relative to 7.3 m sidewalk. Historical samples only, unsuitable for critical use.",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "terms": "NOAA-9306",
+      "termsUrl": "https://www.fisheries.noaa.gov/inport/item/64728"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_LPC_Tribeca_East1.pdf",
+      "use": "NYC Landmarks Preservation Commission, Tribeca East report pp. 143-144. Address, 1865-66 date, three bays, molded surrounds, flat pediments on stories two through four, sill courses, metal cornice, later brick and limestone storefront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_January_2023_058.jpg",
+      "use": "2023 street photograph. Three-bay soot-gray front, full-width black fire escape with four balconies, flights and side ladder, window units, dark bracketed cornice and brown brick base beside 85 and 89 Franklin."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer/export?bbox=-8238217.87,4970784.36,-8238157.87,4970844.36&bboxSR=3857&imageSR=3857&size=1200,1200&format=png24&f=image",
+      "use": "NYS ITS Geospatial Services orthoimagery, spring 2024. Gray roof, pale copings, front-east white bulkhead, long narrow skylight, small rear hatch on the east side and gap above low 85 Franklin. Inspected for facts only."
+    }
+  ]
+}

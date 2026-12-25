@@ -164,7 +164,7 @@ pub unsafe extern "C" fn decode(at: *const u8, mask_words: usize, bytes: usize) 
     let mut masks = Buf::new(&ARENA);
     while let [layers, corners, rest @ ..] = words {
         let (ring, tail) = rest.split_at(2 * *corners as usize);
-        masks.push(Mask { layers: *layers as u32, ring: ring.as_chunks().0 });
+        masks.push(Mask::new(*layers as u32, ring.as_chunks().0));
         words = tail;
     }
     emit(tile::decode(&ARENA, state, &masks, input))

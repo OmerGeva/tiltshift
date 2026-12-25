@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/ellis-ofarrell-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Ellis-O'Farrell Garage, 123 O'Farrell Street, with a second entrance on Ellis Street. Original stylized model. Measured: DataSF outline and position; USGS laser survey for street grades (16.2 m on O'Farrell, 12.8 m on Ellis, NAVD88), the two roof decks (38.45 and 36.85 m), ramps, parapets, penthouse (45.9 m), small roof rooms, O'Farrell eave and canopy, deck edges, light-well floor, truss nodes and lamp positions. Local zero is 14.0 m NAVD88 to match the map ground. Estimated: the topmost O'Farrell deck edge (continued from the measured rhythm), Ellis column spacing, spandrel and brace sizes, the upright screen on O'Farrell, storefronts, vehicle openings, side-wall relief, doors, stall lines, colors and night lighting. No usable street photo of the O'Farrell front was found, so that facade is inferred from laser returns. Real signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000647, area_id 647, mblr SF0327021. Filtered row 646, pack san-francisco/3/1_2/92",
+      "use": "Site, orientation, outline, light-well notch and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 62 m half-width window about -122.4071094, 37.7860593",
+      "use": "Street grades, roof decks, ramps, parapets, penthouses, eaves, deck levels, well truss and lamp heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo. NOAA NGS 4-band orthomosaic of San Francisco, captured 5-8 February 2025, CC0. Opened the site window of SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt. Observed two tan parking decks, a white zigzag truss across the east light well, two ramps with low walls, one tall penthouse, a small roof room to the northwest, the shaded O'Farrell eave, lamp posts and painted stalls. Existence in 2025 confirmed. Not traced or measured.",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Second overhead photo. USGS NAIP Plus natural color service, mosaic capture date not stated in the export. Cross-check of stall rows, light well, ramp and neighboring roofs. Not traced or measured.",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Architect's concept images including the existing Ellis Street front. Observed an open concrete frame, six parking tiers above a tall street storey, white inverted V braces, a blank west stair bay and a projecting cornice. The proposed tower is not modeled. Facts only.",
+      "url": "https://designbythebay.com/proposal-for-ellis-ofarrell-garage-conversion-to-residences/",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Current name, address, operation, and vehicle entrances on both O'Farrell and Ellis Streets.",
+      "url": "https://www.sfmta.com/garages-lots/ellis-ofarrell-garage",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Assessor roll 2023, block 0327 lot 021. Identity check: 121 O'Farrell, 33,684 square foot lot, year built 1957, six stories.",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only"
+    }
+  ]
+}

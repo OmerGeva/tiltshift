@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "raleigh-arena/lenovo-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Lenovo Center, 1400 Edwards Mill Road, opened 1999 and formerly RBC Center and PNC Arena. The model shows the exterior before the planned Phase Two facade work, which was still in planning in August 2026. Measured from the 2001 USGS lidar pack: position, long axis of 128 degrees counterclockwise from east, 171 x 136 m outer wall, high roof about 167 x 112 m, and levels against a 130.0 m datum: high roof rim +22.4 m, crown median about +25.5 m (scattered returns to +28.1 m), lower roof +15.3 m, lobby roof +16.1 m, lobby canopy +6.2 m, concourse +1.8 m, northwest truck deck -3.9 m. The survey pack stores height above a ground estimated from local minima, which swells under this large roof. Roof elevations were recovered by adding that ground back, and offset -11.85 m returns the model to the real grade. Returns are sparse (about one per 4-6 m) and noisy by roughly 1 m, so outlines are smooth fitted curves. Estimated by eye: facade bays, glazing heights, rooftop units, vent size and loop, flagpoles, rods, stairs, dock doors, night lighting and colours. The roof is closed, so ice, seating bowl and tiers are not visible and are not modeled. Signs are blank; names, logos and artwork are omitted. Rebuild after the exterior renovation. The pack has no generated building at this site, so nothing is replaced. The modeled vents top out at +27.0 m at both detail levels. A straight-down preview was compared with the state orthophoto: axis, roof oval, lobby, pavilions, terraces and truck deck agree; the photo shows more small rooftop units than the ten modeled, and a slightly longer truck deck at its north end.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_NC_PHASE1A_2001_000470.laz, survey.npz local bounds x -97..119, y 43..259 m, 2001 returns",
+      "use": "Site, axis, plan outlines and all principal levels. Local bounds x -97..119, y 43..259 m; about 685 returns above 151.5 m define the high roof and 931 above 144 m the whole building. Local superellipse fits: outer wall semi-axes 85.3 x 68.0 m, high roof 83.2 x 56 m, podium 94.6 x 77.8 m. Terrain from the same file.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000470.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "terms": "reference-only",
+      "use": "Top-down photo check. NC Orthoimagery Program, NC CGIA and NC 911 Board, 6-inch latest imagery, exact capture date not exposed by the service. Viewed at -78.7232,35.8020 to -78.7206,35.8045. Shows a smooth white oval high roof with an oblong loop of 18 small vents, a lower equipment ring wider on the southwest, paired square pavilions on the northeast and southwest flanks, a white curved southeast lobby with canopy brackets, terraces beside the lobby and a grey truck deck around the northwest. Viewed only, no measurements or tracing. NC OneMap terms (https://www.nconemap.gov/pages/terms) describe free and unrestricted access."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lenovo_Center_Side.jpg",
+      "terms": "reference-only",
+      "use": "January 2025 exterior: beige precast panels, teal glazed base, tall blank-panel sign positions, high metal roof fascia and west entrance pavilion."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Arena_Raleigh.JPG",
+      "terms": "reference-only",
+      "use": "Southeast lobby in 2013: teal curtain wall, projecting canopy trusses, eleven flagpoles with diagonal rods and a raised crown wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:PNC_Arena.jpg",
+      "terms": "reference-only",
+      "use": "Interior in 2021: closed trussed roof, red seating and ice. Confirms the bowl cannot be seen from outside."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Lenovo_Center",
+      "terms": "reference-only",
+      "use": "Identity, address, former names and 1999 opening."
+    },
+    {
+      "kind": "reference",
+      "url": "https://abc11.com/post/lenovo-center-renovations-bring-new-seating-upgrades/19710072/",
+      "terms": "reference-only",
+      "use": "20 August 2026 status: interior renovation under way, exterior Phase Two still in planning."
+    }
+  ]
+}

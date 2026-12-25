@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "ohio-state/ohio-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Ohio Stadium at 411 Woody Hayes Drive, in use. Original horseshoe with a sunken field, two raked decks, north rotunda and four old towers, west press box, freestanding south stand, unlettered video board and lamp trusses. Plan knots and main heights are smoothed from 2 m lidar profiles, so edges carry about 1-2 m uncertainty. Bay count and width, arch, window and gallery heights, wall and slab thickness, underside, row count, aisles, flagpole height, press box floor lines and lamp spacing are visual estimates. The field uses standard football dimensions and sits about 1 m above its surveyed level, because this pack's 32 m ground mesh would otherwise cover its edges. Rotunda diameter and height follow a published figure. The replacement list is empty because this pack has no generated buildings. Names, logos, field lettering and seat emblem are omitted. The file is about 18.8 KB, over the 17 KB guide, because the curved two-deck bowl, 76 facade bays, rotunda and south stand share few repeated shapes. Triangle counts stay within both guides.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "OH_StatewideP3_5_B21, tiles/ohio-state/survey.npz (sha256 b2a09517b9d2...). Local bounds x -430..-200, y -75..215 m",
+      "use": "Site, axis, plan and heights. Field centre x -318.8, y 71.7 from two goalpost returns 110.6 m apart; axis 7 degrees clockwise from north by mirror fit. Field ground 216.35 m, outside grade 4.2-4.3 m higher. Rim 45.8 m above field, balcony edge 22.8, lower deck 1.7-13.9, press box roof 53.7-57.2, end towers 36.5-37.7, rotunda parapet 37.2, south stand 1.7-31.7, board and header 49.5-57.5, east lamp trusses 55.5.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/OH_StatewideP3_5_B21/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP via USGS, m_4008364_se_17_030_20230521, captured 2023-05-21. Checked open north-pointing horseshoe, separate angled south stand, corner towers, white west press box roof, faded seat bands, darker west premium blocks and two east lamp trusses. The field was covered. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ohio_Stadium_Overhead.jpg",
+      "terms": "reference-only",
+      "use": "High oblique view of rotunda, stepped tower caps, arcade, open gallery, field colours, press box and south board."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ohio_State_University-Ohio_Stadium-Rotunda.jpg",
+      "terms": "reference-only",
+      "use": "Coffered half-dome, three doors, old concrete, tower windows, belt and glazed stair."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ohio_Stadium_and_surroundings,_September_2018_(cropped).JPG",
+      "terms": "reference-only",
+      "use": "East arcade rhythm, open and blank bays, lamp trusses, press box position."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Ohio_State_Stadium_2021.jpg",
+      "terms": "reference-only",
+      "use": "Press box glazing bands and lights along the roof edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ohio_State_University_June_2013_16_(Ohio_Stadium).jpg",
+      "terms": "reference-only",
+      "use": "South stand side profile, gap to the horseshoe and old southeast tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Ohio_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, address, current use, lowered field, permanent lights and south stand additions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://alumnimagazine.osu.edu/story/shoe-bob-long",
+      "terms": "reference-only",
+      "use": "Four towers and rotunda of reinforced concrete, rotunda 70 ft across and 85 ft high."
+    }
+  ]
+}

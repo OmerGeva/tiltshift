@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "austin/221-west-sixth",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "The city survey stores three connected structures as one building: the 1974 office tower at 221 West Sixth with its low wing, the parking deck south of it, and 504 Lavaca, reached by a bridge over Lavaca Street. The model replaces that single record and keeps all three. Measured: outlines from the municipal footprint, and roof, screen, wing, deck, bridge and plant heights from 2017 USGS lidar. The survey's 104 m maximum is higher than the 99 to 101 m lidar returns on roof equipment and probably includes slender fixtures, which are omitted. Judged by eye from photos: colours, pane counts, the white and bronze spandrel pattern, screen outlines, louvres and window bands. Estimated: storey spacing, the granite base bays, ground-floor glazing, garage tray spacing, courtyard planting, parked cars and lit rooms. Shallow joints in the south wall of 504 Lavaca are left out, as are all signs and logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 653216 (3/-1_0/5)",
+      "use": "Outline, placement, grid angle and replaced survey volume. Its 341.99 ft maximum was compared with the lidar roof heights.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 206838 · 221 W 6TH ST; OBJECTID 226381 · 504 LAVACA ST",
+      "use": "Address match for the tower and for the office block west of Lavaca Street.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1 · local centre -97.7452382, 30.2681552",
+      "use": "Heights above 149.3 m grade: main roof 89.6 m, screens 93 to 98 m, fans 99 m, east wing 12.3 m, parking deck 16.7 m, lift core 24.5 m, bridge 14.3 m, 504 Lavaca roof 38.9 m and stair tower 42 m. Positions of roof plant and skylight.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.7472,30.2668,-97.7434,30.2695&bboxSR=4326&imageSR=3857&size=1500,1230&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP served by USGS. The matching catalog sheet is m_3009743_sw_14_060_20220608, captured 8 June 2022. Observed the nested octagonal roof screens, white plant house with grey cooling cells to its east, white L-shaped low wing, planted court, tan parking roof with a central seam, lift core, skybridge, and the white roof of 504 Lavaca with a barrel skylight. The tower leans in the photo, so its striped west face is visible."
+    },
+    {
+      "kind": "reference",
+      "url": "https://austin.towers.net/in-loving-memory-downtown-austins-golden-mirror/",
+      "terms": "reference-only",
+      "use": "Built 1972 to 1974, 21 storeys, gold glass replaced and a 40 ft roof cap added by 1994. Photo viewed for blue glass, white and bronze spandrels, grey roof panels and tan garage walls."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.costar.com/article/671530746/one-time-tallest-building-in-downtown-austin-renamed-as-procore-tower",
+      "terms": "reference-only",
+      "use": "Former Chase Tower, 21 floors, renamed Procore Tower in 2023."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Indeed_Tower.jpg",
+      "terms": "reference-only",
+      "use": "West face stripe pattern and the stepped roof cap."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:P01_Austin,_Texas_21.jpg",
+      "terms": "reference-only",
+      "use": "Polished brown piers and recessed dark glazing beside West Sixth Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://unicoprop.com/properties/lavaca-plaza/",
+      "terms": "reference-only",
+      "use": "504 Lavaca has four office floors above a parking garage. Aerial photos viewed for roof plant, barrel skylight, stair tower, bridge and the open steel trusses inside the tower screens."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.ecrtx.com/properties/504-lavaca/",
+      "terms": "reference-only",
+      "use": "Recent photo viewed for white walls, four ribbon windows, five louvred garage bands and the recessed ground floor."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Hanover_Republic_Square_construction,_Lavaca_Plaza_and_BBVA_2021-08-10.jpg",
+      "terms": "reference-only",
+      "use": "North side of 504 Lavaca, including its blank stair tower."
+    }
+  ]
+}

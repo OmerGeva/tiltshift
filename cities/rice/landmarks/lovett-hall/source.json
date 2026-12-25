@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "rice/lovett-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Site, axis, plan and roof heights are measured from the 2018 USGS survey after excluding tree returns; edges are good to about 1 m. Bay spacing, floor levels, arch and window sizes, gallery and passage depths, column profiles, bay projections, flagpoles, lantern height and lit rooms are estimates judged by eye from photographs. Carved reliefs, shields and inscriptions are omitted or left as blank panels. The low cloisters joining the neighbouring halls, about 7 m high in the survey, are separate structures and are not modelled. No generated building exists in this local pack, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX_Coastal_B1_2018 · tiles/rice/survey.npz height and ground · local bounds x 170..245, y 180..268 m",
+      "use": "Centre at local x 210.4, y 224.2 m and long axis 24.5 degrees counterclockwise of north (fit uncertainty about 1 degree). Plan about 89.8 by 17.2 m. Wing ridge 16.4 m, gutters 14.5 m, parapets 15.7 to 16.5 m. Central block 16.8 m long with shoulder roof 19.9 m and raised walls at 21.5 to 22.5 m. Ground 14.0 to 14.3 m. Sample cells are 2 m wide.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/TX_Coastal_B1_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead check, USGS National Map NAIP Plus public domain imagery, exported for longitude -95.3984 to -95.3973, latitude 29.7184 to 29.7194. Capture date not returned by the service. Two long dark roofs inside pale parapets, a pale raised central block, a narrow link at the north-west corner and tiled neighbours. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/goodhue.html",
+      "terms": "reference-only",
+      "use": "Identity, 1912 date, 1947 renaming, materials, asymmetrical windows on the two wings and the passage through the centre."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/campussidewhole.jpg",
+      "terms": "reference-only",
+      "use": "Quadrangle front: seven arches on each side of the passage, taller centre and plain end bays."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/campussideside.jpg",
+      "terms": "reference-only",
+      "use": "South half of the quadrangle front: triple upper windows, alternating doors and blank panels, shafts and balustrade."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/campussidecenter.jpg",
+      "terms": "reference-only",
+      "use": "Passage arch, four middle windows, six-arch upper gallery and paired windows on the north half."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/streetsidewhole.jpg",
+      "terms": "reference-only",
+      "use": "Entrance front: three paired tall arches each side, balcony bays, outer wings and two roof lanterns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/streetsidecenter.jpg",
+      "terms": "reference-only",
+      "use": "Banded stone base, nested portal, gallery balustrades and dark columns."
+    },
+    {
+      "kind": "reference",
+      "url": "https://homepages.bluffton.edu/~SULLIVANM/texas/houston/riceadmin/streetsideangle.jpg",
+      "terms": "reference-only",
+      "use": "End wall openings and tall grouped light on the outer entrance wing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.traceries.com/projects/rice-university-lovett-hall/",
+      "terms": "reference-only",
+      "use": "Continuing status as the university centrepiece, with rehabilitation alternatives under study."
+    }
+  ]
+}

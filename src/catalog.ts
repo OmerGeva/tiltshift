@@ -1,4 +1,5 @@
 import {clamp,ease,mix,rad,spin} from './camera';
+import type {Access} from './access';
 import {readRelief} from './terrain';
 import type {Map as Host} from 'maplibre-gl';
 import type {Stream} from './stream';
@@ -10,6 +11,10 @@ export interface Region extends Pick<CityManifest,'id'|'name'|'home'|'scale'|'or
   /** Independent tile root for a region published outside the main release. */
   tiles?:string;
   places:Place[];
+  /** Driveways of a single lot. Each continues to the nearest world street. */
+  access?:Access[];
+  /** Footprints of a single lot that stand in for world buildings. */
+  replace?:LngLat[][];
   coverage:{width:number;height:number;values:string};
 }
 export interface Catalog {version:1; cities:Region[]}
@@ -81,21 +86,30 @@ export function openRegion(base:string,region:Region,signal:AbortSignal,terrain:
 // survey edge. Extend it inland for a gradual fade at neighborhood scale.
 // Keep the original samples for marker/anchor tests.
 const cell=256,range=12*cell,fadeInset=2*cell,margin=50;
+// A single lot uses a much finer grid. Measure its edge in its own cells,
+// or a blend made for whole neighborhoods swallows the entire site.
+const unit=(r:Region)=>Math.min(1,(r.bounds[2]-r.bounds[0])/r.coverage.width/cell);
+export const compact=(r:Region)=>unit(r)<.25;
 const fields=new WeakMap<Region,{raw:string;depth:Uint8Array<ArrayBuffer>}>();
 function distances(r:Region){
   const cached=fields.get(r);
   if(cached)return cached;
   const {width,height,values}=r.coverage,[w,s,e,n]=r.bounds;
-  const raw=atob(values);
+  const raw=atob(values),reach=range*unit(r);
   // The compiler leaves two cells of padding at the last roof. Continue
   // that ramp inland from a cut, then restore the unsurveyed cells to zero.
-  const edge=Math.ceil(255*(fadeInset+margin)/range);
+  // A lot starts from nothing at its own line, so no seam shows there.
+  const edge=compact(r)?Math.floor(255*fadeInset/range):Math.ceil(255*(fadeInset+margin)/range);
   const depth=Uint8Array.from(raw,v=>{
     const d=v.charCodeAt(0);
     return d===0?edge:d===255?255:Math.round(d/2);
   });
   // Two chamfer sweeps continue the ramp through saturated cells.
-  const step=Math.round(255*(e-w)/width/range),diagonal=Math.round(step*Math.SQRT2);
+  // The lawn of a lot melts into the world over a few metres. The renderer
+  // keeps the house, trees and paving above it solid.
+  const box=compact(r)?lot(r):[],size=box.length?Math.min(box[1][0]-box[0][0],box[2][1]-box[1][1]):0;
+  const blur=size?Math.max(1,Math.min(12,size/3)/(cell*unit(r))):1;
+  const step=Math.max(1,Math.round(255*(e-w)/width/reach/blur)),diagonal=Math.round(step*Math.SQRT2);
   for(const dir of [1,-1]){
     for(let k=dir>0?0:depth.length-1;k>=0&&k<depth.length;k+=dir){
       const prev=k-width*dir;
@@ -135,14 +149,15 @@ export function local(r:Region,p:LngLat):Point {
 
 // The host and the composite shader must agree on the opaque edge. The
 // extra margin starts the world source before the first exposed pixel.
-export function coverageBand(zoom:number):Point {
-  const near=ease(clamp((zoom-12)/2.25,0,1));
+export function coverageBand(zoom:number,r?:Region):Point {
+  // A lot is too small for the wide blend. Keep its narrow edge at every zoom.
+  const near=r&&compact(r)?1:ease(clamp((zoom-12)/2.25,0,1));
   // Mix over several blocks in an overview. Pull the narrow close-up
   // blend inside the data fringe so the last empty strip stays invisible.
   const width=mix(9*cell,cell,near);
   return [fadeInset/range,(fadeInset+width)/range];
 }
-export const solidAt=(zoom:number)=>coverageBand(zoom)[1]+margin/range;
+export const solidAt=(zoom:number,r?:Region)=>coverageBand(zoom,r)[1]+margin/range;
 export function coverageAt(r:Region,x:number,y:number) {
   const [w,s,e,n]=r.bounds,{width,height}=r.coverage;
   const u=(x-w)/(e-w)*width-.5,v=(y-s)/(n-s)*height-.5;
@@ -182,6 +197,39 @@ export function solidFootprint(r:Region,corners:Point[],limit:number) {
   return true;
 }
 
+/** The surveyed rectangle of a lot. The probes below are far enough apart
+ * to miss it, so compare it with the outline of the view instead. */
+const lots=new WeakMap<Region,Point[]>();
+function lot(r:Region){
+  let box=lots.get(r);
+  if(box)return box;
+  const {width,height,values}=r.coverage,[w,s,e,n]=r.bounds,raw=atob(values);
+  let a=width,b=height,c=0,d=0;
+  for(let k=0;k<raw.length;k++)if(raw.charCodeAt(k)){
+    const i=k%width,j=Math.floor(k/width);
+    a=Math.min(a,i);b=Math.min(b,j);c=Math.max(c,i+1);d=Math.max(d,j+1);
+  }
+  const x=(i:number)=>w+i*(e-w)/width,y=(j:number)=>s+j*(n-s)/height;
+  box=c?[[x(a),y(b)],[x(c),y(b)],[x(c),y(d)],[x(a),y(d)]]:[];
+  lots.set(r,box);
+  return box;
+}
+
+/** Two convex outlines meet unless one of their sides separates them. */
+function meets(a:Point[],b:Point[]){
+  if(!a.length||!b.length)return false;
+  for(const ring of [a,b])for(let i=0;i<ring.length;i++){
+    const p=ring[i],q=ring[(i+1)%ring.length],nx=q[1]-p[1],ny=p[0]-q[0];
+    const span=(points:Point[])=>{
+      const d=points.map(([x,y])=>x*nx+y*ny);
+      return [Math.min(...d),Math.max(...d)];
+    };
+    const [l,h]=span(a),[m,k]=span(b);
+    if(h<m||k<l)return false;
+  }
+  return true;
+}
+
 /** A very small directory lets us reject a city before requesting any of it.
  * Check the whole frustum, so the opposite bank can enter first during a pan. */
 export function survey(map:Host,cities:Region[],inset=0) {
@@ -205,10 +253,31 @@ export function survey(map:Host,cities:Region[],inset=0) {
       const v=coverageAt(r,...local(r,p));
       min=Math.min(v,min);max=Math.max(v,max);
     }
-    const limit=solidAt(zoom);
-    if(max>0)return {region:r,full:min>=limit&&zoom>=11.7&&
-      solidFootprint(r,[0,2,8,6].map(i=>local(r,probes![i])),limit)};
+    const limit=solidAt(zoom,r);
+    const outline=[0,2,8,6].map(i=>local(r,probes![i]));
+    // The basemap's own buildings also start at this zoom.
+    const found=compact(r)?zoom>=12&&meets(lot(r),outline):max>0;
+    if(found)return {region:r,full:min>=limit&&zoom>=11.7&&solidFootprint(r,outline,limit)};
   }
+}
+
+/** The lots in view and just outside it, nearest first. */
+export function lotsNear(map:Host,cities:Region[]) {
+  if(map.getZoom()<12)return [];
+  const {clientWidth:w,clientHeight:h}=map.getCanvas(),center=map.getCenter().toArray();
+  const corners=[[0,0],[w,0],[w,h],[0,h]].map(p=>map.unproject(p as Point).toArray());
+  const found:{region:Region;seen:boolean;distance:number}[]=[];
+  for(const region of cities){
+    if(!compact(region))continue;
+    const [x0,y0]=local(region,center),outline=corners.map(p=>local(region,p)),[l,b,r,t]=region.bounds;
+    const reach=1.6*Math.max(...outline.map(p=>Math.hypot(p[0]-x0,p[1]-y0)))+Math.hypot(r-l,t-b);
+    if(Math.hypot(x0,y0)>reach)continue;
+    const box=lot(region);
+    const [x,y]=[0,1].map(k=>outline.reduce((sum,p)=>sum+p[k]/4,0));
+    const wide=outline.map(([a,b]):Point=>[a+.3*(a-x),b+.3*(b-y)]);
+    if(meets(box,wide))found.push({region,seen:meets(box,outline),distance:Math.hypot(x0,y0)});
+  }
+  return found.sort((a,b)=>a.distance-b.distance);
 }
 
 /** Aim through the landmark down to the street plane. This preserves the

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "austin/shoal-creek-walk",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Outline and maximum height follow the 2023 municipal record. The 2017 lidar shows the tower under construction, with a deck near 39 m and cranes above, so it supports only the slab plan, parking roof, low wing and grade. The parapet 0.6 m lower on the precast volume, storey heights, glass on the diagonal face, south facade, ground floor recess, terrace, steps, equipment court dimensions, plant, street trees, colours and occupied rooms are estimates. Signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 124303 (3/-2_0/27)",
+      "use": "Outline, axes and MAX_HEIGHT of 211.638 US survey feet (64.5 m) above BASE_ELEVATION. Selection of the replaced survey volume.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 461082 · 835 W 6TH ST",
+      "use": "Address match for the building on the southeast corner of Sixth and Bowie.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097424d2 · local centre -97.7524036, 30.2705383",
+      "use": "Construction-stage returns. Plan of the office slabs and their diagonal corner, parking roof near 18.9 m, low east wing near 6.8 m and surrounding grade. Not used for the finished height.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://nelsenpartners.com/nb-portfolio/shoal-creek-walk/",
+      "terms": "reference-only",
+      "use": "Name and completed status. Fifteen storeys, two volumes around a core, glass to the east and folded precast to the west. Photographs viewed for floor and bay counts, materials, parking screens, terrace and entrance."
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-97.75345,30.2696,-97.75135,30.2715&bboxSR=4326&imageSR=26914&size=1000,1040&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto from USGS and USDA, The National Map. Capture date not established. Pale flat roof with no penthouse, long equipment court east of centre, projecting northeast volume, diagonal southeast corner, low east wing, and a separate building across the driveway. Viewed only, with no pixel measurement."
+    }
+  ]
+}

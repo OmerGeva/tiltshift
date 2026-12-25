@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-sports/lincoln-financial-field",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "A twelve-sided seating bowl with two winged sideline roofs, open northern corners and a dark woven screen facing the highway. Position, tier contours, roof edges, towers, stairs and plazas were measured in the USGS lidar, whose returns show the bowl after the 2013-14 expansion. Heights are NAVD88 metres less 3.25 m at midfield: turf 3.1-3.3, lower bowl 4.6-11, middle deck 18-26, suite ledge 32-33.7, sideline upper deck from 35.3, end-zone upper decks to 44.4 north and 44.6 south, roof 56.0-56.6 with an outer strip at 52-53.5, outrigger tube about 59, service towers about 42-44 and corner tower 51.8. Lidar cannot see beneath the roofs, so the back of the sideline upper decks (48 m, 47 m behind the contour) is an estimate. Bay counts, floor bands, arches, rib and brace profiles, screen lattice, video-board height, lamp spacing, field paint, stair pitch and interior glazing are simplified or judged from reference photos. The turf is drawn about 0.9 m high and the ring around it up to 1.3 m, so that the coarse local terrain mesh does not show through. The paved forecourt outline is an estimate. Field markings use standard football dimensions on the surveyed axis. The northern rotors seen in older photos are left out because 2024 and 2025 photos show plain light masts. All signs, banners, seat mosaics, end-zone lettering and logos are omitted. No generated building exists in this local pack, so nothing is replaced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017; tiles/philadelphia-sports/survey.npz and 60 EPT nodes to depth 11, pack-local bounds x 60..365 m, y -185..150 m",
+      "use": "Midfield at pack-local (217, -22.5). Turf outline and axis 9.1 degrees west of north from return intensity and elevation. Seating contours, tier heights, roof and tube edges, tower footprints, plaza level 10.7 m, stairs and tree positions from highest returns in 0.5 m cells and nine cross-sections.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-75.16929838552663,39.89919872932963,-75.16555644166866,39.9024410165363&bboxSR=4326&imageSR=4326&size=1280,1440&format=png&f=image",
+      "use": "Overhead orthophoto from USGS and USDA, The National Map. The service did not give a capture date for this view. Checked the white roofs with dark solar arrays at both ends and a slate middle field, grey club seats, filled southwest and northeast corners, open northwest plaza, corner tower, side towers and stairs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg",
+      "use": "April 2025 oblique view. Checked the dark diamond-pattern south screen with slanted ends, brick piers, raking roof columns, grey towers and present condition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_featuring_Lincoln_Financial_Field.jpg",
+      "use": "January 2024 oblique view. Checked the west front, stair towers, pale deck undersides and south screen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field,_Philadelphia,_2024.jpg",
+      "use": "Interior view from 2024. Checked green and grey seat tiers, end-zone video boards, roof-edge floodlights, light masts and stacked northeast decks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Philadelphia_East,_Philadelphia,_PA,_USA_-_panoramio_(13).jpg",
+      "use": "Street view of the north and northwest sides. Checked arched north glazing, brick piers, round lookout on the steel tower and roof tip shape. Its rotors predate the current light masts."
+    }
+  ]
+}

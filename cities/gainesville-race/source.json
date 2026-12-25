@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "gainesville-race",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar FL_Peninsular_Volusia_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_Volusia_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "e327ecd4899d6819328c1d20d9f5ee43f7bffa1c564f2d7349a04adbd6a48894",
+    "survey.npz": "d3b9e5953f2402d067e0f023ae2bfa2372a2d5e41537b21391243dd045bf2ace"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12127",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12127_roads.zip": "467a4d49758979dc71235df8cf1ce92c891d91a8ceeb4715f1dba9fd06f35dd6"
+   }
+  }
+ }
+}

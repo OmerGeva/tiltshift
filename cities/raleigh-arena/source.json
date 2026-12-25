@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "city": "raleigh-arena",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS National Map LiDAR NC_PHASE1A_2001",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000470.laz",
+   "tiles": [
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE1A_2001/LAZ/USGS_LPC_NC_PHASE1A_2001_000470.laz"
+   ],
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Lidar returns for dimensions and location. Check coverage, vegetation and survey vintage for each roof. Terrain estimated from local minima.",
+   "sha256": {
+    "USGS_LPC_NC_PHASE1A_2001_000470.laz": "8ec259e98dc47f707bd6dfb5b292e85e8fc02871066328629d256777d4860142",
+    "survey.npz": "e3357e3799d962dde5d5990ba20b19aed1c9b17b7b68a07c13ff5e715fdc96b7"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 37183",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_37183_roads.zip": "6f6561f7dd1797c6489b571dbd29c78cf87c3e4f28b92a4917f5a47a71ec3321"
+   }
+  }
+ }
+}

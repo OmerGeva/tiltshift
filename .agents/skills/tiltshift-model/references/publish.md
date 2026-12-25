@@ -1,18 +1,42 @@
 # Publish a model
 
+## Prepare the review
+
+Inspect the views. Commit only the object folder for a city pack, or the model folder and its own city and source JSON files for a [standalone lot](lot.md). Replace this example with what you changed and observed. The latest non-merge commit touching the featured model supplies the summary and optional review notes. Include only checks you performed. Put the evidence and known estimates in `source.json`.
+
 ```sh
 npm run work -- check                        # add object/CITY/ID if the branch has another name
 git add cities/CITY/landmarks/ID
-git commit -m "Add NAME"
+git commit -m "Refine the clock tower roof and light the four clock faces" \
+  -m "Visual-review: All four faces are visible on orbit. The surrounding windows stay dark.
+Overhead: The north setback matches the aerial photograph. Chimney height is estimated."
+npm run model -- pr --dry-run
+```
+
+Read `.cache/model-pr.md`. The dry run checks the sources and compiles the changed models against your local `origin/main`. It reuses the inspected pair when the meshes, camera, tile release and images match. Missing or stale images trigger a fresh render. Inspect any new views before publishing.
+
+## Open or refresh a PR
+
+```sh
+npm run model -- pr
+```
+
+This pushes the committed branch and opens or updates a PR against `main`. It uses your origin for the model and the separate `previews` branch. For a fork, the PR targets the parent. Two compact copies of the inspected frames link to a specific preview commit so they survive branch deletion. The original PNGs stay local. The first model in city and ID order supplies the pair for a batch. The table links to individual source records and shows up to 100 models. A shared mesh is counted once.
+
+The command requires GitHub CLI access and Git push access. In a sandbox with an HTTPS origin and `GH_TOKEN`, use `gh auth setup-git` if Git needs a credential helper. No Cloudflare credentials are needed. To keep a note through future updates, put it below `<!-- end tiltshift model review -->`. An existing free-form description is kept below the new review.
+
+## Release from a checkout
+
+```sh
 npm run release
 ```
 
 `npm run release` finds every model on the branch that is not live and takes it live. A contributed recipe is code, so read it before you run this.
 
-1. Brings the branch up to date with `main` and refuses anything besides model folders.
+1. Brings the branch up to date with `main` and refuses anything besides model folders and lot projects in `examples/`.
 2. Compiles only the new or changed models.
-3. Uploads the changed files while it makes the portraits and license record. Nobody sees an upload until `main` names it.
-4. Pushes, opens a pull request if there is none, and merges it.
+3. Uploads the changed files while it makes the portraits and license record. A lot gets its own address and an entry in `site/ui/lots.json` instead. Nobody sees an upload until `main` names it.
+4. Pushes the branch, opens or refreshes the screenshot-first PR, verifies the description and head, then merges it. A separate PR command is optional.
 5. Deploys tiltshiftmaps.com, then waits until the live site shows the release. The deploy includes anything else already on `main`.
 
 Afterwards open the printed link and look at the model in day and night. Report the link and the pull request.
@@ -24,8 +48,10 @@ To try everything without publishing, use `npm run release -- --dry-run` in a sc
 The [Release workflow](https://github.com/tiltshift-maps/tiltshift/actions/workflows/release.yml) does the same for one pull request, including one from a fork. No keys or checkout are needed. It takes longer, since GitHub builds the models again.
 
 1. Read the recipes in the pull request.
-2. Choose **Run workflow** and enter the number of the pull request. The first job builds without any key.
-3. When it is done, look at the portraits in the `release` file on the run page. Then approve the second job, which uploads, merges, deploys and checks the live site.
+2. Tick **Release to tiltshiftmaps.com** in the comment on the pull request. It takes write access and builds only the commit it names. A push clears the box. The first job builds without any key.
+3. Follow the link in the comment when it says **Ready to go live**. Inspect `day.jpg`, `night.jpg` and the portraits in the release artifact. Approve the second job to publish both screenshots, refresh the same PR, merge, deploy and check the live site.
+
+The comment appears on pull requests that hold nothing but models, except drafts. Run the **Release checkbox** workflow to add it where it is missing, or start the Release workflow with a pull request number.
 
 Only the reviewers of the `release` environment can approve. The second job never runs a recipe. It accepts only the files these models can have and refuses the build if the pull request or the models on `main` changed. Then start a new run. If only the deploy failed, use **Re-run failed jobs**.
 
@@ -33,7 +59,7 @@ Only the reviewers of the `release` environment can approve. The second job neve
 
 Fix the cause and run it again. Repeating it is safe.
 
-- **Before "Merging"**, nothing is public.
+- The PR and preview images become public before the merge. A failed PR update stops the merge. Fix GitHub access and retry.
 - **The merge is refused**: someone else published first. Running it again starts from their release.
 - **The deploy fails after the merge**: the model is on `main` but the site is old. Run `npm run site -- deploy` from a clean, current `main`.
 

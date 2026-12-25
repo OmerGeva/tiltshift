@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "miami-gardens/hard-rock-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "A white canopy hangs from four tapered masts above an open aqua seating bowl. Lidar sets its plan, roof profile, arches, masts and cable anchor groups. The 2024 survey project captured a temporary tennis court and stand on the field, so those are left out and a plain football field is shown. The roof hides much of the bowl from the survey. The rear of the lower deck, club and upper decks, super columns, corner struts, soffit depth, hanging trusses, video boards, interior walls and entries are estimates informed by photos. Ramp radii are inferred from the visible outer edges, and individual cables are spread evenly within their measured anchor groups. Two mast tips returned 107.3 m and 107.5 m, but all four use the measured maximum of 108.9 m, which agrees with the published 357 feet. The separate long building beyond the northeast edge and other surroundings are not modeled. Roof graphics, signs, field marks and screen artwork are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_314548_0901.laz and the matching height raster in tiles/miami-gardens/survey.npz. Local bounds east -168 to 197 m, north -186 to 169 m around -80.23884594, 25.95792941",
+      "use": "Measured the canopy at 273.8 by 248.2 m, turned 31.5 degrees clockwise, with edges at 49.1 m and a 135 by 80.2 m opening at 51.1 m. Four masts stand at local +-94, +-81.4 m. The highest return is 108.9 m. Arches peak at 61.7 m and 58.9 m. Cable anchor groups, club fronts with roofs at 21.5 m, the southeast terrace near 22.6 m, front parts of the lower seating, outer ramp edges and palms also come from returns. Heights use a ground datum of 2.5 m in the survey.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_314547_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.2417,25.9555,-80.2363,25.9605&bboxSR=4326&imageSR=3857&size=1100,1130&format=jpg&f=image",
+      "terms": "reference-only",
+      "use": "Overhead orthophoto. USDA NAIP through the USGS National Map, frame m_2508007_nw_17_030_20230111, captured 2023-01-11. White square canopy, rectangular opening, pale louvred panels beside it, four masts with round skirts, arches on each side of the opening and a separate long building beyond the northeast edge. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg",
+      "terms": "reference-only",
+      "use": "Public domain CBP aerial photo, January 2020. Tapered masts, cable fans, concrete piers, corner struts, spiral ramps with white parapets, glazed club front and hanging bowed truss under the canopy edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+      "terms": "reference-only",
+      "use": "Exterior in January 2026. Smooth sloping gray soffit, exposed trusses, corner struts and white ramp bands. Confirms the current form."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_press_box_view.jpeg",
+      "terms": "reference-only",
+      "use": "Interior in January 2026. Aqua seats, tier order, field orientation, corner screens and translucent panels at the opening."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_west_end_zone.jpeg",
+      "terms": "reference-only",
+      "use": "End-zone view in January 2026. Upper and lower decks, dark ribbon fascia, screen positions and lights below the roof."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.structuremag.org/article/hard-rock-stadium/",
+      "terms": "reference-only",
+      "use": "Eight concrete super columns, four corner masts described as 350 feet, 64 cables, open centre and four canopy-hung video boards."
+    },
+    {
+      "kind": "reference",
+      "url": "https://media.miamidolphins.com/wp-content/uploads/2016/09/Hard-Rock-Stadium-Modernization.pdf",
+      "terms": "reference-only",
+      "use": "Published spire height of 357 feet above the ground, compared with the lidar maximum."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.local10.com/sports/local/2026/05/27/hard-rock-stadium-to-be-renamed-miami-stadium-during-world-cup-matches/",
+      "terms": "reference-only",
+      "use": "Name and status. Miami Stadium was a temporary name for the 2026 World Cup matches."
+    }
+  ]
+}

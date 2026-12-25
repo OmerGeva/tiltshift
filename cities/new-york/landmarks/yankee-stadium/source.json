@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "new-york/yankee-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Yankee Stadium at 1 East 161st Street, the Bronx, opened in 2009. Measured from the city footprint and USGS lidar: outer walls, gate projections, infield fence, plan and height of the seating decks, canopy, light racks, ring roof, Great Hall roof, scoreboard wall and outfield blocks. Levels are lidar elevations less 7.26 m, within 0.2 m of the map grade at the origin. The real field lies 2.9 m below that grade. The map cannot cut the ground, so the field is raised 5 m and the field-level seats and bleachers have a gentler rake. Every level from the main deck up keeps its surveyed height. Home plate is fitted from the lidar mound and the published 318 ft and 314 ft foul lines. That puts the lidar center field wall within 1 m of the published 408 ft. Estimated: facade bay width and window sizes, frieze depth and scallops, suite glazing, lamp count, row counts, material colors, occupied rooms, bullpen fittings, scoreboard panels, gate doors and all lower openings on River Avenue and the garage side. The 9 m paved apron along 161st Street is also an estimate. Lettering, eagle medallions, team marks and advertising are omitted. Displays are blank. About 56 KB compressed, over the 17 KB guide: the curved bowl has 42 bays of four seating decks plus the frieze, and nearly every coordinate is distinct. Both detail levels stay under the triangle guides.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 2114490, DOITT 1101384",
+      "use": "Site, outer walls, gate projections, infield fence line, replacement mask and construction year 2009. Roof height of 120 ft checks the canopy level.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_NewYorkCity EPT to octree depth 9, within 170 m of 40.82965, -73.92645",
+      "use": "Radii and levels of the field, decks, canopy, light racks, ring roof, hall roof, scoreboard and outfield blocks. Position of the pitcher’s mound.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_NewYorkCity/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "USGS 13 n41w074, as compiled in the city terrain grid",
+      "use": "Map grade beside the facades and the lowest playing surface that clears it.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms/2024/MapServer",
+      "terms": "reference-only",
+      "use": "New York State ITS Geospatial Services natural color orthophoto, spring 2024. Overhead check at north up: pale canopy in a horseshoe open to the east, square-cut ends, flat ring behind it, ribbed Great Hall roof along 161st Street, two projecting gate roofs, split bleachers beside a pale center field block, thin scoreboard roof, mechanical yard at the southeast and north corners, elevated railway outside the east wall. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Gate_4_of_Yankee_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "Gate 4: flared cornice, stepped recess, three tall round-headed windows, granite base, door canopy and lower eave on the adjoining west side."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:161st_St_River_Av_td_(2019-01-24)_32_-_Yankee_Stadium.jpg",
+      "terms": "reference-only",
+      "use": "Gate 6 and 161st Street: pilaster bays with three tall arches below three pairs of small square windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Yankee-stadium-frieze.jpg",
+      "terms": "reference-only",
+      "use": "White scalloped frieze with vertical slots, two rows of lamps above it, flagpoles, split upper deck and slanted end wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_Yankee_Stadium_prior_to_day_game.jpg",
+      "terms": "reference-only",
+      "use": "Deck order, blue seats, dark suite band, warning track, infield shape and yellow foul poles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Yankee_Stadium",
+      "terms": "reference-only",
+      "use": "Opening year, limestone, granite and precast exterior, 318 ft and 314 ft foul lines, 59 by 101 ft center field screen, Great Hall between Gates 4 and 6."
+    }
+  ]
+}

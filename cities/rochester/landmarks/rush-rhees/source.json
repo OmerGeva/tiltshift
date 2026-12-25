@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "rochester/rush-rhees",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Rush Rhees Library as it stands, with the 1930 front building, the 1970 wing around it and the domed stack tower. Measured from USGS lidar, local axes 27.3 degrees counterclockwise from east, centred on the dome at local x 206.85, y 54.15 m. Heights count from the entrance plaza at 174.0 m elevation. Front block 58 m long, eaves 15.8 m, ridge 20.0 m. Portico 20 m wide, apex 18.4 m. Overall 99 m from portico to rear wall, wing 58.6 m wide with its gallery deck at 13.9 m and flat roof at 19.6 m. Tower base 21 m square to 26.4 m. Colonnade cornice at radius 10.5 m and 35.8 m high. Upper drum radius 8.7 m to 41.4 m, dome 41 to 44 m, lantern cap 53.1 m. Highest return 54.4 m. Ground is 4 m lower at the rear. The slim weathervane to 56.7 m follows the published 186 ft total height, since lidar missed its tip. Estimates: storey levels, column diameters, window sizes, wing bay spacing, gallery fins, steps, urns, rooftop units, lights and occupied rooms. Bay counts follow photographs. Pediment sculpture, inscriptions and ornament are replaced by plain shapes. The footbridge to the neighbouring library is left out because that building is absent from the map. Local terrain is coarse, so walls and steps continue below grade.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_FEMAR2_Central_3_2018, tiles/rochester/survey.npz rows 509-581 cols 580-650 and EPT returns in local x 125..290 m, y -25..140 m",
+      "use": "Position, orientation, outline, roof and tower heights, ground levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FEMAR2_Central_3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph from the USGS National Map, longitude -77.6296 to -77.6276, latitude 43.1278 to 43.1292, capture date not stated in the export. Checked green circular dome, grey slate skirts, pale flat decks, open court behind the tower, atrium west of it and the joined front block. No pixels measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sas.rochester.edu/his/sites/campus-history/RC/RRL.htm",
+      "terms": "reference-only",
+      "use": "Identity, 1930 opening, 1970 addition and the 2007 replacement of its windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sas.rochester.edu/his/sites/campus-history/RC/2014RRL.png",
+      "terms": "reference-only",
+      "use": "Aerial view. Roof layout, end pediments, three storeys and bay counts of the side walls, copper dome."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.sas.rochester.edu/his/sites/campus-history/RC/1931Library.pdf",
+      "terms": "reference-only",
+      "use": "Published tower height of 186 feet above the quadrangle."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rush_rhees_front.JPG",
+      "terms": "reference-only",
+      "use": "Six portico columns, tall reading room windows, brick piers and entablature."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:RushRheesLibrary2021.jpg",
+      "terms": "reference-only",
+      "use": "Night lighting of portico windows, colonnade, upper drum and lantern, with red beacons."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:RushRheesLibraryEastSide.jpg",
+      "terms": "reference-only",
+      "use": "Rear wing with eight brick panels, four projecting window bays and a finned gallery."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:RushRheesLibraryDomeViewedFromWilsonCommons.jpg",
+      "terms": "reference-only",
+      "use": "Tower with alternating window bays, fourteen upper bays, eight lantern buttresses and weathervane."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "NY_FEMAR2_Central_3_2018 · survey.npz rows 509-581, columns 580-650 · EPT returns x 125 to 290, y -25 to 140 m",
+      "use": "Position, orientation, outline, roof and tower heights, ground levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/NY_FEMAR2_Central_3_2018/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

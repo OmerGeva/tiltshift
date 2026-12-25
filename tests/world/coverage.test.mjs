@@ -3,6 +3,8 @@ import test from 'node:test';
 import {json,source} from '../modules.mjs';
 
 const {coverageAt,coverageBand,field,local,sample,solidAt,survey}=await source('src/catalog.ts');
+const {lotRegion}=await source('src/lot.ts');
+const somerset=()=>lotRegion(json('examples/somerset/cities/somerset/landmarks/colonial/lot.json'));
 const {cities}=json('tiles/catalog.json');
 const cell=256;
 
@@ -92,4 +94,34 @@ test('sparse ground outside Eastern Avenue leaves room for the world street grid
   const depth=point=>coverageAt(dc,...local(dc,point));
   assert.ok(depth([-76.960,38.933])<start,'expose the streets of Mount Rainier');
   assert.ok(depth([-76.963,38.931])>end,'keep the surveyed blocks in D.C.');
+});
+
+// A camera straight above a point. Its view is `metres` wide.
+function above(r,[x,y],metres,zoom){
+  const at=([px,py])=>({toArray:()=>[r.origin[0]+(x+(px-300)*metres/600)/r.scale[0],
+    r.origin[1]+(y-(py-300)*metres/600)/r.scale[1]]});
+  return {getRoll:()=>0,getZoom:()=>zoom,getCenter:()=>at([300,300]),unproject:at,
+    getCanvas:()=>({clientWidth:600,clientHeight:600})};
+}
+
+test('a single lot is solid at every zoom and its lawn fades over a few metres',()=>{
+  const r=somerset();
+  for(const zoom of [12,13,14,16,18,21]){
+    const [start,end]=coverageBand(zoom,r);
+    for(const p of [[0,0],[1,-5],[2,5]])assert.ok(coverageAt(r,...p)>=end,'opaque at '+p+' z'+zoom);
+    for(const p of [[-24,0],[26,0],[0,-30],[0,30]])assert.ok(coverageAt(r,...p)<=start,'world at '+p+' z'+zoom);
+    const lawn=[-12,-9,-6].map(x=>coverageAt(r,x,0));
+    assert.ok(lawn[0]<lawn[1]&&lawn[1]<lawn[2]&&lawn[0]<end,'a gradual edge');
+  }
+});
+
+test('a lot between the viewport probes is still found',()=>{
+  const r=somerset();
+  for(const at of [[0,0],[170,90],[-230,140]]){
+    const found=survey(above(r,at,700,16),[r]);
+    assert.equal(found?.region,r);
+    assert.equal(found.full,false,'the world stays awake around it');
+  }
+  assert.equal(survey(above(r,[900,0],700,16),[r]),undefined,'off screen');
+  assert.equal(survey(above(r,[0,0],9000,11.9),[r]),undefined,'before basemap buildings appear');
 });

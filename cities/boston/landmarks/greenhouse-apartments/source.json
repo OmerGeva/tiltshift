@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "boston/greenhouse-apartments",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the whole building at 150 Huntington Avenue: two 12-storey towers and the low glass lobby between them. Boston's survey files it as three records under one address and parcel. Measured: tower outline (regularised to one symmetrical ring), roof plan, roof levels, lobby, shopfront and canopy heights. The city record that fills the gap to 33.4 m conflicts with 2021 lidar and with 2023 and 2025 overhead photos, so the gap is modelled at 4 to 11.85 m. A short diagonal run of lidar returns up to 64 m over the southwest roof was left out as a temporary object because neither photo shows a mast. Estimated: storey height (2.6 m above a 4.3 m street floor), window widths and positions, mullions, colours, pool rectangle, small roof units, terrace furniture, canopy posts, glazing bars and lit rooms. The rear garden terrace and planting are left to the base map. No signs or lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-BLL2V-KLCNJ-VECAG",
+      "use": "Northeast tower outline, plant room plan and 41.79 m stair block, sheet BOS_G_5. Tile 3/-3_-3 building 69.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-BGQGR-8RQ9C-5U61N",
+      "use": "Southwest tower outline, terrace plan and 41.94 m stair block, sheet BOS_G_5. Tile 3/-3_-3 building 63.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-Z4H7D-XIATF-T4IQD",
+      "use": "Overlapping main roof record at 33.42 m, replaced with this model. Its full-height fill between the towers was rejected after comparison with lidar. Tile 3/-3_-3 building 75.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021 EPT to depth 10, within 95 m of 71.08214 W, 42.34466 N",
+      "use": "Roof deck 32.9 m, parapet 33.7 m, terrace 36.1 m, stair blocks 41.7 m, glass gable 11.8 m, lobby 4.0 to 4.3 m, shopfront glazing and entrance canopy 2.8 to 3.5 m above the avenue.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2025 (March 18 to April 23). Two separate towers, pale northeast and dark southwest roof, rooftop pool, cooling well, stair blocks, low glass between the towers and at the avenue recesses. Looked at only; no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photo, spring 2023. Confirms the same roof layout, the low glass link and the glazed canopy over the drop-off lane. Looked at only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Christian_Science_Plaza..View_from_the_Pru_-_panoramio.jpg",
+      "terms": "reference-only",
+      "use": "2004 oblique view. Tan concrete, blank bay piers, recessed window bands, raised pool terrace and stair blocks."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Boston_-_177_Huntington_Avenue_-_panoramio.jpg",
+      "terms": "reference-only",
+      "use": "2015 street view of one tower end. Single window columns on the bays, wide multi-pane windows in the recesses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.rentcafe.com/apartments/ma/boston/the-greenhouse-apartments/default.aspx",
+      "terms": "reference-only",
+      "use": "Current name and address, 12 storeys, rooftop pool and sun deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.csmonitor.com/1980/0829/082947.html",
+      "terms": "reference-only",
+      "use": "Reported in search results: concrete exterior meant to match the Church Center, rooftop pool, street-level shops. The page itself could not be opened."
+    }
+  ]
+}

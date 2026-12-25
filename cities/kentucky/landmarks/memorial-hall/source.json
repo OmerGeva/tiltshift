@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "id": "kentucky/memorial-hall",
+ "license": "MIT",
+ "origin": "survey",
+ "checked": "2026-12-24",
+ "description": "Original brick hall, white portico, clock tower, rear stage house and low half-round stage. The placement, axis, roof planes, eaves, ridges and tower stage levels are measured from USGS lidar; elevations are above 294.0 m. Wall faces are set in from measured roof edges by an estimated overhang. Estimates by eye: porch depth, column sizes, all doors and windows, clock size, mouldings, lantern widths between sparse returns, colors and night lighting. The spike above the 36.9 m highest return is an estimate reaching the published 130 ft. The third vent on each slope is placed by the spacing of the two seen in the lidar. Building lettering and carved pediment ornament are omitted. The outdoor theatre seating, paths, trees and neighboring buildings are outside this object. The building was standing and closed to students and visitors as of April 2026. The survey puts the rear stage 2.1 m below z=0. The pack's 32 m ground mesh is nearly flat there, so the stage and rear doors are raised to the drawn grade. No generated building exists in this local pack, so nothing is replaced.",
+ "sources": [
+  {
+   "kind": "data",
+   "dataset": "usgs-lidar",
+   "record": "KY_Eastern_B1_2019 EPT, 45,040 returns inside local bounds x -262..-178, y 828..908 m in the original study frame (origin -84.504, 38.029), plus survey.npz rows 926..965, cols 381..422. Tower at original local (-225.27, 887.13), axis 48.85 degrees clockwise from east, z=0 at 294.0 m. Same survey in the recentered campus frame, rows 510..549, cols 381..422. The geographic anchor is unchanged.",
+   "use": "Site, axis, roof edges and heights, tower stages, steps and rear stage level. Hall eave 9.6 m and ridge 13.6 m, hall roof 33.7 by 20.2 m. Portico roof ridge 12.2 m, 13.3 m wide. Rear block ridge 12.35 m, wings 6.3 to 7.45 m. Tower cornice 19.3 m, belfry cornice 25.0 m, lantern cornice 30.3 m, dome base about 34 m, highest return 36.9 m.",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/KY_Eastern_B1_2019/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+  },
+  {
+   "kind": "reference",
+   "url": "https://kyraster.ky.gov/arcgis/rest/services/ImageServices/Ky_KYAPED_Phase3_3IN_WGS84WM/ImageServer",
+   "terms": "reference-only",
+   "use": "Overhead photo, KyFromAbove Phase 3, Commonwealth of Kentucky, 3 inch, flown 2022-2024 (exact date not checked). Viewed a 100 m square centered on -84.50651, 38.03688. Checked the slate gable with hipped rear, lower rear gable with side wings, three small vents per slope, front gable meeting the tower, half-round stage and separate neighboring buildings. Nothing traced or measured."
+  },
+  {
+   "kind": "reference",
+   "url": "https://github.com/awslabs/open-data-registry/blob/main/datasets/kyfromabove.yaml",
+   "terms": "reference-only",
+   "use": "KyFromAbove license statement, public domain with attribution."
+  },
+  {
+   "kind": "reference",
+   "url": "https://explorekyhistory.ky.gov/items/show/148",
+   "terms": "reference-only",
+   "use": "Identity, 1929 completion and front photos. Six-column Corinthian front, two further supports along the side, clock faces, louvred belfry and two lantern stages."
+  },
+  {
+   "kind": "reference",
+   "url": "https://libguides.uky.edu/AnnRiceOHanlon/MemorialHall",
+   "terms": "reference-only",
+   "use": "Address, architect and archive photos. Five arched windows between two doors on the side, rear three-part window with balcony, wings, corner urns, clock on each visible face and dome color."
+  },
+  {
+   "kind": "reference",
+   "url": "https://en.wikipedia.org/wiki/Memorial_Hall_(University_of_Kentucky)",
+   "terms": "reference-only",
+   "use": "Identity, address and published 130 ft height."
+  },
+  {
+   "kind": "reference",
+   "url": "https://kykernel.com/125507/news/a-timeline-of-uks-memorial-hall-mural-it-still-stands/",
+   "terms": "reference-only",
+   "use": "April 8, 2026 report that the building stands and remains closed."
+  }
+ ]
+}

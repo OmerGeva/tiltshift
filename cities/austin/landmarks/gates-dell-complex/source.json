@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "austin/gates-dell-complex",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Two parallel wings, the stepped atrium and the rooftop enclosures follow the 2023 footprint and 2017 lidar profiles. Six visible storeys follow the measured terrace levels. Estimated: the west eave depth and other wall setbacks beneath the roof, facade bay width, the shallow west bays, piers, courses, trellises, entries, smaller rooftop units and colours. The east ends and courtyard face repeat the documented facade rhythm because no clear photo of them was found. The public sculpture by the Speedway entrance is protected artwork and is omitted, along with interior art, lettering and logos. The overhead photo is a coarse USGS mosaic with no capture date for this location. State 2019 and 2021 orthophoto services returned only a placeholder and the USGS NAIP image service timed out on 2026-12-24.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 589955",
+      "use": "Outline, axes, wing widths, recessed courts and replacement mask. Adjoining record 504518, the building to the north, was checked and left in place.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 224405 · 2317 SPEEDWAY",
+      "use": "Confirm the site and address. The point lies inside the selected footprint.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433a3 · local centre -97.73645, 30.28626",
+      "use": "Eaves at 26.8 m, inner roofs 27.9 m, rooftop screens 29.0 m, plant rooms 31.4 m, atrium roof 22.5 m and terraces at 5.4, 9.7, 13.9 and 18.2 m above 167.3 m local ground. Profiles were read through the USGS octree copy of the same TX Central B1 2017 survey.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "Overhead photograph, U.S. Geological Survey, The National Map, capture date not stated. Two pale parallel roofs with the longer wing to the north, inset rooftop enclosures, a central link between open west and east courts, and separate buildings to the north, south and east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/?p=160800",
+      "use": "Speedway elevation: brick spandrels between pale stone courses, paired dark joints in the piers, glazed corners, shallow projecting bays, deep flat eaves, tan rooftop screens and terraces stepping back between the wings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcparch.com/work/gates-dell-complex-the-university-of-texas-at-austin",
+      "use": "Two buildings joined by an atrium with bridges, Texas brick in a grid-like bond, completed in 2013."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archweekpeopleandplaces.blogspot.com/2013/03/pelli-clarke-pelli-in-austin-texas.html",
+      "use": "Six floors above ground, stone ground-floor piers and the warm timber character of the soffits."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Gates-Dell_Complex",
+      "use": "Address at 2317 Speedway and the north and south buildings connected by a glass atrium and bridges."
+    }
+  ]
+}

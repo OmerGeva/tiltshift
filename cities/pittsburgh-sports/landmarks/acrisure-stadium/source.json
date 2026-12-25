@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "pittsburgh-sports/acrisure-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the stadium alone. Measured from the 2019-programme lidar grid (2 m cells): siting, axis, canopy outlines, exposed seating slopes, end deck, rotundas, ramps, towers, main board and plaza levels. Estimated: everything hidden under the canopies (upper rows, rear edge near 45.6 m, soffit, suites and facade depths), facade bays, struts, masts, row and aisle counts, light banks, goals and field markings, and the depth and screen layout of the boards. The regulation field is centred by eye within the surveyed flat area, to within about 3 m. The grass is drawn 1.2 m above the surveyed level so the coarse 32 m terrain grid does not show through its corners. Scattered black replacement seats are placed at random. The 2025 video board facing Art Rooney Avenue and the 2026 terrace additions postdate the survey and are left out. No names, logos, sign lettering or sculpture are drawn. The pack has no generated building here, so nothing is replaced. The detailed mesh is about 24 KB compressed, over the 17 KB guide, because the site is 270 m across with four separately curved decks and exposed roof steel; triangle counts stay within both limits.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_WesternPA_2_2019 · survey.npz (sha256 b1451bdd…47f4) · local window x -580..-220, y -200..180 m · model origin x -401, y -25 (-80.0157268, 40.4467749)",
+      "use": "Position, 28 degree axis, plan outlines and heights. Elevations minus the 220.5 m field: roof ribbons 49.2-50.4 m, west ribbon outer edge 117 m and inner edge 89.5 m from the axis, east 111.8 m and 84.7 m, exposed upper deck fronts about 25 m, north deck 24 rising past 37 m, lower bowl 2 rising to about 10 m, rotundas 20 m radius with tents about 31-35 m, main board 46 m long at 31-33.5 m, its stair tower 42 m, service towers 34-36 m, northwest and northeast ramps 26-27 m, south plaza about 9 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/PA_WesternPA_2_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.018073,40.445019,-80.013357,40.448621&bboxSR=4326&imageSR=4326&size=1200,1200&format=png&f=image",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through USGS The National Map. Catalogue item m_4008040_ne_17_060_20220509, captured 9 May 2022, 0.6 m. Checked by eye only: two pale curved roof ribbons with seams, uncovered north deck, open northeast and northwest corners, gray ramp arms, two octagonal rotundas with white tents, narrow south board, gold seats and two gray club blocks at the south end. No dimensions were taken from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Acrisure_Stadium",
+      "terms": "reference-only",
+      "use": "Identity, renaming from Heinz Field in 2022, continuing use, 12,000 tons of exposed steel, cast stone and glass, mostly gold seats, and a main display about 28 by 96 feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.steelers.com/news/what-s-new-at-acrisure-stadium-in-2026",
+      "terms": "reference-only",
+      "use": "Current status in September 2026, bermudagrass field and changes at the south end."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/black-seats-are-being-installed-in-upper-deck-at-acrisure-stadium",
+      "terms": "reference-only",
+      "use": "Black replacement seats scattered through the upper deck in a random pattern, reported 1 April 2026."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Acrisure_Stadium,_North_Shore,_2026-10-22-1.jpg",
+      "terms": "reference-only",
+      "use": "River front in October 2026: raked decks, gold struts, masts above the roofs, tented rotundas, main board, steel portal and stone towers."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Acrisure_Stadium,_North_Shore,_2026-10-22-2.jpg",
+      "terms": "reference-only",
+      "use": "Back of the main board: ribbed gray cladding, dark sign band, stair tower, louvres and stone base. Lettering left out."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Heniz_Field_Pittsburgh_PA.JPG",
+      "terms": "reference-only",
+      "use": "East frontage: glass and steel grid, stone ends, deck struts and regular roof masts."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Heinz_Field_Panorama.JPG",
+      "terms": "reference-only",
+      "use": "Interior: suite bands, ribbon board, lights along the roof edge, field-side screen and end deck."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Pittsburgh,_Pennsylvania,_with_a_focus_on_Heinz_Field,_the_home_statium_of_the_Pittsburgh_Steelers_National_Football_League_team_(highsm.58438).png",
+      "terms": "reference-only",
+      "use": "Oblique view of the west frontage, its glazing, struts, roof and corner ramps."
+    }
+  ]
+}

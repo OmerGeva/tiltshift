@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "boston/72-clarendon",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "72-76 Clarendon Street, parcel 0400001000, the brick apartment block on the wedge at Columbus Avenue. Measured from the Bos3D record: roof edge plan, 21.11 m main roof and 23.64 m stair enclosure above the recorded ground. The survey dates from 2011. That record also contains 286 and 290 Columbus Avenue, which are separate parcels, so only the wedge is clipped from it and both neighbors stay. Estimated by eye: street walls set 0.5-0.9 m outside the surveyed roof edge to allow for the mansard slope, bay projections, eave and storey heights, window sizes, porch, stair, fence, fire escape, south parapet, stacks and rooftop fittings. The Columbus Avenue order follows a 2025 street photo. No usable photo of the Clarendon Street front was found, so its windows, shopfronts and door repeat the Columbus vocabulary around gable and dormer positions suggested by overhead photos. Yard windows are also estimated. The assessor gives 1905 as the year built. The Gothic detailing suggests an earlier date, which was not confirmed. No lettering is modelled. Occupied windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-T00XN-S71J9-LUFOJ, 73.03 ft and 81.33 ft roof parts",
+      "use": "Wedge roof edge, main roof and stair enclosure heights, and the clipping outline.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "Address 72-76 Clarendon St, parcel 0400001000, residential and commercial use, brick, year built 1905, remodel 2004. Separate addresses 286 and 290 Columbus Ave for the adjoining parcels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Boston_Parcels_2020/FeatureServer/0",
+      "terms": "reference-only",
+      "use": "Identity check only. The survey record spans three parcels and its tallest part alone matches parcel 0400001000."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, flown 18 March to 23 April 2025. Flat dark roof on a wedge plan with a clipped corner, two gables on Columbus Avenue, light well, stair enclosure, pale hatch, round vents and stacks on the south wall. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2023/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS, spring 2023. Same roof layout and separation from 286 Columbus Avenue. The shadow on the roof shows a continuous raised parapet with long pale-capped stacks along the south wall, and a small stack stands at the light well. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos2021/MapServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, MassGIS 2021 series. Row of small dormer tips and larger gables near both ends of the Clarendon Street edge. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MA_28_sb_Columbus_Avenue_wb_at_Clarendon_Street,_Boston,_April_2025.jpg",
+      "terms": "reference-only",
+      "use": "Street photo, 11 April 2025. Raised basement, three full floors and a banded slate mansard, red brick with pale stone courses, two gabled bays, pointed stone porch and window order on Columbus Avenue. Viewed only."
+    }
+  ]
+}

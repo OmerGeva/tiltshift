@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "boston/harvard-memorial-church",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the Memorial Church, 1 Harvard Yard, Cambridge. Measured from USGS laser returns in local metres: main roof 46.6 by 24 with eaves near 12.2 and ridge at 18.7, west wing ridge 16.7, east wing ridge 17.5, south portico ridge 16.6, tower stage tops near 28.7, 30.8, 38.2 and 44.2, and vane near 70.5. Heights are above the median ground around the church. The MassGIS roofprint confirms the site and bearing but sits about 2.8 m west of the laser roof edges, so the laser placement is used. Estimated by eye from photos: column and window sizes, bay spacing, entablature, tower openings, urns, obelisks and colors. The north and east window layouts and the south side door are not confirmed by a clear photo and are estimates. Overhead comparison: MassGIS spring 2025 aerial photo, viewed only and not traced or measured. Lettering, banners and shields are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "mass-buildings",
+      "record": "STRUCT_ID 231620_902781",
+      "use": "Confirm the site, bearing and stepped roofprint of the building being replaced.",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns to octree depth 12, 100 by 90 m about 42.37490, -71.11607",
+      "use": "Measure roof edges, eaves, ridges, tower stages, vane height and terrace levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.arcgis.com/home/item.html?id=a3bbd504c80746ac9aedc7b5ca4e0d00",
+      "terms": "reference-only",
+      "use": "Overhead photo by MassGIS, captured 3/18 to 4/23/2025. Checked three stepped slate gables, the south portico roof meeting the main slope below its ridge, the tower forward of the ridge, one small hatch on the north slope near the west end, the light terrace to the south and clear gaps to Canaday, Thayer and Sever."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Memorial_Church,_Harvard_University",
+      "terms": "reference-only",
+      "use": "Public photographs of the south and west fronts and tower. Counted four columns per portico, three round-headed windows each side of the south portico, three west doors, and the tower stage order, materials and colors. No image incorporated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Memorial_Church_of_Harvard_University",
+      "terms": "reference-only",
+      "use": "Identity and 1932 dedication."
+    }
+  ]
+}

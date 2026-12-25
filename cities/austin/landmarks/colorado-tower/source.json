@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "austin/colorado-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Colorado Tower at 303 Colorado Street and the low Nelson Davis Warehouse at 117 West Fourth, which share one municipal outline. Plan edges, setbacks and roof heights are measured from the 2017 airborne survey and checked against the outline. Storey spacing, mullion and louvre spacing, colours, the lobby setback, street piers, the east and north podium faces, and rooftop equipment details are estimates. The warehouse facade follows a 2009 photo of its Fourth Street side, so changes made in 2012 may be missing. Its other sides, window spacing and terrace furniture are estimates. No lettering, logo or lobby artwork is included. Lit rooms are illustrative. The overhead photo was compared by eye and never traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "atx-buildings",
+      "record": "2023 OBJECTID 548286 (3/-1_-1/11)",
+      "use": "Combined outline of the tower and the low warehouse on West Fourth, orientation, and maximum height of 394.35 ft.",
+      "url": "https://maps.austintexas.gov/arcgis/rest/services/Shared/PlanimetricsSurvey_1/MapServer/0",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "atx-addresses",
+      "record": "OBJECTID 8841 · 303 COLORADO ST; OBJECTID 75734 · 117 W 4TH ST",
+      "use": "Address points inside the outline. The first identifies the tower, the second the low building to its north.",
+      "url": "https://datahub.austintexas.gov/d/9s7j-tygf",
+      "terms": "Austin-Open-Data",
+      "termsUrl": "https://datahub.austintexas.gov/stories/s/ranj-cccq"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "TX Central B1 2017 · stratmap17_50cm 3097433c1, 3097433c3 · local centre -97.7446569, 30.2660055 · read through the USGS public point tiles of the same survey",
+      "use": "Podium, tower, west bay, crown slab, penthouse, canopy and warehouse roof edges, with roof heights above local grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_TX_Central_B1_2017_LAS_2019/laz/",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USDA NAIP through the USGS National Map, item m_3009743_sw_14_060_20220608, captured 8 June 2022. Shows the rimmed roof well along Colorado with paired fans at its north end, a separate rectangular penthouse on the lower east roof, the angled south-west corner, and the detached low roof on West Fourth with a terrace on its north edge."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dudapaine.com/?p=28569",
+      "terms": "reference-only",
+      "use": "Office tower with 13 above-grade parking levels and street retail, completed January 2015. Photos checked for the mullioned slab, banded corner bay, louvre pairs, lit crown and timber canopy."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.dudapaine.com/?p=25627",
+      "terms": "reference-only",
+      "use": "Wood-lined canopy over the pavement, recessed curved lobby corner and floor-to-ceiling lobby glass."
+    },
+    {
+      "kind": "reference",
+      "url": "https://skyscraperpage.com/b60613",
+      "terms": "reference-only",
+      "use": "29 floors, main roof at 363 ft and top at 397 ft. Agrees with the surveyed roof levels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB2810306",
+      "terms": "reference-only",
+      "use": "Nelson Davis Warehouse as the facility at 117 West Fourth."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.austinchronicle.com/news/scenes-from-the-warehouse-district-11672798/",
+      "terms": "reference-only",
+      "use": "2009 view of 117 West Fourth. Low red brick front, raised dock with a railing, long awning, green door trim and a row of small upper windows."
+    }
+  ]
+}

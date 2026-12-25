@@ -56,8 +56,20 @@ fn short(b: &[u8], i: usize) -> f64 {
 
 #[derive(Clone, Copy)]
 pub struct Mask<'a> {
-    pub layers: u32,
-    pub ring: &'a [Point],
+    layers: u32,
+    ring: &'a [Point],
+    bounds: [f64; 4],
+}
+impl<'a> Mask<'a> {
+    pub fn new(layers: u32, ring: &'a [Point]) -> Self {
+        let (mut left, mut right) = (f64::INFINITY, f64::NEG_INFINITY);
+        let (mut bottom, mut top) = (left, right);
+        for &[x, y] in ring {
+            (left, right) = (min(left, x), max(right, x));
+            (bottom, top) = (min(bottom, y), max(top, y));
+        }
+        Self { layers, ring, bounds: [left, bottom, right, top] }
+    }
 }
 fn inside(x: f64, y: f64, ring: &[Point]) -> bool {
     let mut result = false;
@@ -70,7 +82,10 @@ fn inside(x: f64, y: f64, ring: &[Point]) -> bool {
     result
 }
 fn hidden(masks: &[Mask], x: f64, y: f64, layers: u32) -> bool {
-    masks.iter().any(|m| m.layers & layers != 0 && inside(x, y, m.ring))
+    masks.iter().any(|m| {
+        let [left, bottom, right, top] = m.bounds;
+        m.layers & layers != 0 && x >= left && x <= right && y >= bottom && y <= top && inside(x, y, m.ring)
+    })
 }
 
 #[repr(C)]

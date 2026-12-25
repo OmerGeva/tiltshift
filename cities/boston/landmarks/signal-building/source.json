@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "boston/signal-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the converted brick works and its 2010 additions. Measured from city survey and USGS lidar: footprint, set-back lines, terrace, roof, deck, court and stair-head elevations, and rooftop units. The highest stair head uses the lidar level of 22.7 m, about 0.5 m under the city model's 23.3 m. Judged by eye from photographs: brick and metal storey heights, window sizes, the raised bay and entrance on West Second Street, and the rhythm on B Street, where 18 bays plus a narrow end bay is an estimate. No usable photograph was found of West First Street, the park gables or the court walls. Their windows, the garage entrance and court planting are estimates. Colors and lit rooms are illustrative. The name sign is a blank fascia.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "bos-3d",
+      "record": "Model_ID BOS-L0M9C-8LLIY-9BIJ2, tile BOS_I_5",
+      "use": "Footprint, step lines of the set-back floor, raised bay and stair heads. Heights cross-checked with lidar.",
+      "url": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://www.bostonplans.org/3d-data-maps/3d-smart-model/3d-data-download"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "MA_CentralEastern_1_2021, returns within 62 m of -71.0517355, 42.3422367",
+      "use": "Roof, terrace, deck, court and street elevations. Position, size and height of rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "Shipped terrain grid at -71.05171741, 42.34221419",
+      "use": "Ground elevation of 4.95 m under the model origin.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer",
+      "terms": "reference-only",
+      "use": "MassGIS overhead photograph, flown between 18 March and 23 April 2025. Checked the C plan open to the park, dark roofs, pale roof deck with a central equipment well, B Street and West First terraces, stair heads, condenser groups and paved court. Compared by eye, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "terms": "reference-only",
+      "use": "City assessing record for parcel 0601257000. Address 171-173 West First Street, apartment use, original construction about 1920."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.warrenre.com/buildings/the-signal-building/",
+      "terms": "reference-only",
+      "use": "Current name, address at 154 West Second Street, 2010 completion, renovated brick building joined to a new structure, roof deck, court and garage."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bostonloftspace.com/The-Signal-Building",
+      "terms": "reference-only",
+      "use": "Photograph of West Second Street. Checked the raised brick bay, arched and triple windows, blank fascia position, cornice and arched entrance hood."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MBTA_CRRC_Red_Line_1900-series_cars_at_north_end_of_Red_Line_test_track_May_2026_5.jpg",
+      "terms": "reference-only",
+      "use": "B Street in May 2026. Checked two arched brick storeys, dark metal third storey with triple windows, set-back floor, terraces and deck railing."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:MBTA_Red_Line_test_track_end.jpg",
+      "terms": "reference-only",
+      "use": "B Street at the West First corner. Checked the narrow end bay, belt course, cornice and set-back."
+    }
+  ]
+}

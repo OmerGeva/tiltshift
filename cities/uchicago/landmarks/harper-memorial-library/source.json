@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "uchicago/harper-memorial-library",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of Harper Memorial Library only, with its two lower north blocks and two short passages. Measured from the 2 m lidar grid: position, orientation, tower and hall extents, roof, turret, pinnacle and porch heights. Expect about 1 m of plan uncertainty and 0.5 m or more on narrow tops, since the grid keeps the highest return and is not classified. Estimated by eye from reference photographs: window sizes and sills, tracery, floor levels, buttress depths, parapet steps, passage arch and colors. Openings on hidden flanks and the lower blocks are simplified. Lit rooms are invented. Carved shields, figures and lettering are omitted. Wieboldt, Stuart, Haskell and Social Science Research buildings adjoin but are not modeled, so the outer flanks stay plain where they meet and each passage ends at a blank pier. Street trees returned by the survey are not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_IL_4County_Cook_2017_LAS_2019, tiles/uchicago/survey.npz, local bounds x -8..72 m, y -236..-205 m, height rows 394-409, columns 508-547; ground rows 98-102, columns 127-137",
+      "use": "Site, orientation and heights above local grade. Paired tower outline about 80 x 22 m centred on local (32,-224.2). Each tower about 20 m wide with a deck near 34.5 m, corner turret returns 39.8-41.9 m west and 39.8-41.1 m east, middle pinnacles 37-39 m. Hall ridge fit y=-224.2, 0.7 degrees counterclockwise, ridge 28.6-28.9 m, fall 0.52 m per m, gutters near 24 m. Six north pinnacle returns of 27.9-28.0 m at x=17,23,29,35,41,47 give the seven-bay rhythm. North blocks 21.4-21.5 m, west passage 15.9 m, east passage 14.7-15.8 m, north porch about 10 m. Ground falls about 0.6 m to 59th Street.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_IL_4County_Cook_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photograph of the site, USGS/USDA NAIP orthoimagery, inspected north-up; capture date not returned by the service. Checked red gable between two pale flat tower roofs, stone gutters on both long sides, corner turrets, north blocks, and links to Stuart and Haskell halls. Nothing traced or measured from it."
+    },
+    {
+      "kind": "reference",
+      "url": "https://architecture.uchicago.edu/locations/william_rainey_harper_memorial_library/",
+      "terms": "reference-only",
+      "use": "Identity, 1116 E. 59th Street, 1912 completion, architects, two similar but unlike towers, bridges to other halls. Main entrance photograph checked for the 59th Street bays, piers and door."
+    },
+    {
+      "kind": "reference",
+      "url": "https://college.uchicago.edu/news/campus-stories/library-isnt-evolution-harper-memorial-library",
+      "terms": "reference-only",
+      "use": "Current status: standing and in use for study space and College offices."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harper_Memorial_Library,_University_of_Chicago,_59th_Street,_Hyde_Park,_Chicago,_IL_(54514976112).jpg",
+      "terms": "reference-only",
+      "use": "Quadrangle face: seven arched reading-room windows, two rows of four-light windows, stepped porch, battlements and pinnacles."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harper_Memorial_Library,_University_of_Chicago,_59th_Street,_Hyde_Park,_Chicago,_IL_(54515834831).jpg",
+      "terms": "reference-only",
+      "use": "59th Street skyline: closed ribbed turret caps on the west tower and battlemented turrets on the east tower."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harper_Memorial_Library,_University_of_Chicago,_59th_Street,_Hyde_Park,_Chicago,_IL_(54514972622).jpg",
+      "terms": "reference-only",
+      "use": "East tower flank: two middle pinnacles, paired belfry windows and a small window between them."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harper_Memorial_Library,_University_of_Chicago,_59th_Street,_Hyde_Park,_Chicago,_IL_(54516020594).jpg",
+      "terms": "reference-only",
+      "use": "Tower parapet, stepped cresting, turret openings and corner buttresses."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Harper_Memorial_Library,_University_of_Chicago,_59th_Street,_Hyde_Park,_Chicago,_IL_(54515837226).jpg",
+      "terms": "reference-only",
+      "use": "Battlemented passage on a low arch, its central window and the plain lower block."
+    }
+  ]
+}

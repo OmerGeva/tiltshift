@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "michigan-state/beaumont-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-24",
+  "description": "Original model of the 1928 carillon tower alone. Position, plan extent, deck, set-off, turret and finial heights come from USGS lidar flown for the 2017 Ingham County survey. Lidar on the walls is sparse, so plan dimensions carry roughly 0.3 m uncertainty and the stair turret outline roughly 0.4 m. Heights are above the 259.5 m median ground return; the ground falls about 0.7 m from east to west. Estimated by eye from photographs: the shaft's zero rotation to within a few degrees, corner notches, window, clock, louvre, cornice and door sizes and heights, limestone quoin pattern, colours and clock time. The south and east tracery is simplified, and the east ground-floor window is inferred from the south one. Lit windows and ground lighting are illustrative. The Sower relief, inscriptions, shield carving and plaques are omitted. The renderer's detail threshold is set low because its distance test omits the 259 m ground elevation. No building is replaced because the pack has none. The overhead image is a coarse undated mosaic; it confirms the square open parapet, pale flat deck and tree setting but not small roof equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_MI_31Co_Ingham_2017_LAS_2019 · survey.npz height rows 617-622, cols 374-379 · EPT first returns in local bounds x -277..-261, y 208..224 m",
+      "use": "Shaft centre at local (-269.1, 216.3) m. Upper shaft about 6.5 x 6.4 m, lower buttresses about 7.7 m across. Above local grade (median ground return 259.5 m): deck 26.0 m, set-offs 19.5 and 24.2 m, parapet and corner turrets 28.1-29.1 m, northeast finial 31.77 m (survey.npz peak 31.9 m). Low west stair turret centred near local (-273.1, 218.0), roof 12.5 m and coping 13.1 m.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MI_31Co_Ingham_2017_LAS_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo. Provider USGS The National Map, NAIP Plus, exported for WGS84 bounds around -84.4823, 42.7319. Capture date not returned by the service. Square pale deck inside a lighter parapet, no large rooftop equipment, trees close on the north and west and a path at the southeast. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Beaumont_Tower",
+      "terms": "reference-only",
+      "use": "Identity, 1928 completion, Donaldson and Meier, 104 ft height as a cross-check, taller northeast finial and continuing use of the carillon."
+    },
+    {
+      "kind": "reference",
+      "url": "https://msutoday.msu.edu/news/2021/06/beaumont-dedication-anniversary-gallery",
+      "terms": "reference-only",
+      "use": "Photos from 1929, 2007 and 2021. Brick and limestone pattern, paired green louvres, open clock dials, low stair turret and warm floodlighting at night."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/Category:Beaumont_Tower",
+      "terms": "reference-only",
+      "use": "Photos of the south, southwest and north sides, including October 2022. North timber door, south traceried window, slit windows, pinnacles and stair turret position."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "city": "jacksonville",
+ "scope": "Local USGS elevation survey with Census roads. Original model recipes are separate from these inputs.",
+ "checked": "2026-12-24",
+ "datasets": {
+  "usgs-lidar": {
+   "name": "USGS 3DEP lidar FL_Peninsular_FDEM_Duval_2018",
+   "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_Peninsular_FDEM_Duval_2018/ept.json",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+   "use": "Local top heights, ground level, structure siting and dimensions. Top returns include vegetation and are not classified roof polygons.",
+   "sha256": {
+    "ept.json": "bf9d59911fc0d7b02ed1a14c9d911f7ae83f6eee81a36039fb488e70eddd8af2",
+    "survey.npz": "a15b507b67498f3b2948b3f8f2abcae2940ff8229366376dfc0367c2ae268692"
+   }
+  },
+  "tiger": {
+   "name": "US Census TIGER/Line all roads 12031",
+   "terms": "US-Public-Domain",
+   "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "use": "Road centerlines, local orientation and access. Road widths are illustrative.",
+   "sha256": {
+    "tl_2025_12031_roads.zip": "d80a2b99cc56ca078a6666874a66e4ed4e559a8aaa1e31da9a1091791db9d241"
+   }
+  }
+ }
+}

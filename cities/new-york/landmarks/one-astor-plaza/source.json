@@ -3,14 +3,14 @@
   "id": "new-york/one-astor-plaza",
   "license": "MIT",
   "origin": "survey",
-  "checked": "2026-12-22",
-  "description": "The surveyed roof outline places the slab on the west side of the site. The steel fins and the sculpted light parapet rise above the mechanical deck to an estimated overall 223 m. The display panels are original and unbranded.",
+  "checked": "2026-12-24",
+  "description": "Measured: site outline, the pinwheel plan of the tower, the 213.3 m main roof, four corner wings at about 200 m, the open cooling well with its floor at about 199 m, and podium roofs at 26.9, 30.5, 35.6 and 39.6 m. The survey model is shifted 0.65 m west and 0.8 m north to meet the footprint. Estimated: stone pinnacles at 227 m from the published overall height, glass folds at 221 m, the louvred storey at 43 to 49 m, facade module, floor spacing, stone band, storefront and sign sizes, cooling fans, hatches, mast, roof planting and rooftop units. The screens and banners are original color fields with no lettering or logos.",
   "sources": [
     {
       "kind": "data",
       "dataset": "nyc-footprints",
-      "record": "DOITT 669247, BIN 1024714, nyc-buildings-000.csv line 12891",
-      "use": "Position, bearing, plan dimensions and replacement centroid. Survey roof height 213.57 m.",
+      "record": "DOITT 669247, BIN 1024714",
+      "use": "Position, bearing, site outline, blade and corner wing plan, and replacement centroid. Survey roof height 213.57 m.",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -18,8 +18,8 @@
     {
       "kind": "data",
       "dataset": "nyc-model",
-      "record": "DOITT 669247, 10 matched roof planes",
-      "use": "Compare measured roof levels and the positions of setbacks and plant rooms.",
+      "record": "DOITT 669247, DA12_3D_Buildings_Merged.gml, 10 roof surfaces",
+      "use": "Plan and height of the main roof, corner wings, cooling well, sloping pinnacle feet and the four podium roof levels.",
       "url": "https://data.cityofnewyork.us/d/tnru-abg2",
       "terms": "NYC-Open-Data",
       "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
@@ -37,19 +37,37 @@
       "kind": "reference",
       "url": "https://en.wikipedia.org/wiki/One_Astor_Plaza",
       "terms": "reference-only",
-      "use": "Building identity and Broadway street wall."
-    },
-    {
-      "kind": "reference",
-      "url": "https://wirednewyork.com/skyscrapers/1515broadway/",
-      "terms": "reference-only",
-      "use": "Approximate top height and west service frontage."
+      "use": "Pinnacle height of 745 ft, 54 storeys, dark glass, one stone mechanical shaft per side left of center, pointed pinnacles, glass Broadway front, corner screens and through-block arcade."
     },
     {
       "kind": "reference",
       "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer",
       "terms": "reference-only",
-      "use": "2024 NYC OTI overhead visual check of the site in its block. Later construction can differ."
+      "use": "NYC OTI 2024 orthophoto, opened at the site. Eight pointed blades, four broad sloping pinnacle backs, pale corner wing roofs, four large and two small fans in an open well on the east half, hatches on the west deck, planted podium roofs and canted screens at both Broadway corners. Exact capture day not stated."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Astor_Plaza_(55283615616).jpg",
+      "terms": "reference-only",
+      "use": "Pinnacle silhouette, glass and stone alternation, stone top band, blank side wall and corner screen seen from the northeast."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_121.jpg",
+      "terms": "reference-only",
+      "use": "Louvred storey with four bays between stone piers, thin bright mullions and dark spandrels."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Feb_2022_09.jpg",
+      "terms": "reference-only",
+      "use": "South shaft, glass down to the street and slab cladding of the theatre wall."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Times_Sq_Nov_2021_124.jpg",
+      "terms": "reference-only",
+      "use": "Four tall rows of lobby glass, bright mullions and dark transoms above the shops."
     }
   ]
 }
