@@ -1,4 +1,5 @@
 import {usesSurveyInfill} from './survey-context';
+import {sceneFor,selections} from './camera/selection';
 import {ElevatedRoute} from './camera/elevated';
 import {Ripples} from './gl/ripples';
 import {Ambient} from './camera/ambient';
@@ -13,7 +14,7 @@ import {navigationMesh,type NavigationModel} from './gl/pointer/vehicle';
 import {LngLat as Position,type CustomLayerInterface,type Map as Host,type Marker} from 'maplibre-gl';
 import {Camera,clamp,displacement,ease,mercator,mix,rad,toGeo,toLocal} from './camera';
 import {crowd,gather,type Member,type Site} from './neighbors';
-import {compact,lotsNear,loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,survey,type Catalog,type Region,type Handover} from './catalog';
+import {compact,loadCatalog,loadRegion,local,pose,rootURL,sample,streetView,type Catalog,type Region,type Handover} from './catalog';
 import {begin,end,Composite} from './gl/composite';
 import {Renderer} from './gl/renderer';
 import type {Batch,Compositor,Engine,HostDepth,PositionModel} from './gl/scene';
@@ -397,10 +398,13 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     this.time=seconds;this.invalidate();return this;
   }
   viewFor(id:string,city?:string):View{
+    return this.placeView(id,city).view;
+  }
+  private placeView(id:string,city?:string){
     const list=this.directory?.cities;
     const r=city?list?.find(c=>c.id===city):list?.find(c=>c.places.some(p=>p.id===id));
     const model=r?.places.find(p=>p.id===id);
-    if(!model)throw Error('Unknown place '+id);
+    if(!r||!model)throw Error('Unknown place '+id);
     const canvas=this.host().getCanvas();
     const view=pose(model,canvas.clientWidth,canvas.clientHeight);
     const live=this.stream?.city;
@@ -411,13 +415,14 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       view.altitude+=h+groundAt(live.relief,x,y)-groundAt(live.relief,x+a,y+b);
     }
     const f=canvas.clientHeight*.5/Math.tan(this.host().getVerticalFieldOfView()*rad*.5);
-    const target=streetView(view,r!,f);
+    const target=streetView(view,r,f);
     target.altitude+=lotGround(this.host(),r,target.center)??0;
-    return target;
+    return {region:r,view:target};
   }
   show(id:string,options:Animation&{city?:string}={}) {
     const map=this.host();
-    const view=this.viewFor(id,options.city);
+    const {region,view}=this.placeView(id,options.city);
+    selections.set(this,{region,center:view.center});
     const {altitude,...camera}=view;
     const from=this.getView(),canvas=map.getCanvas();
     const span=Math.max(1,canvas.clientWidth,canvas.clientHeight)*metresPerPixel(from.center[1],from.zoom);
@@ -695,12 +700,14 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
     const map=this.map,moving=map.isMoving();
     this.dirty=false;
     if(this.changed) {
-      const s=survey(map,this.directory.cities);
-      const near=s&&compact(s.region)?lotsNear(map,this.directory.cities):[];
+      const choice=selections.get(this);
+      const {region,near,wanted,full,preferred}=sceneFor(map,this.directory.cities,choice);
+      // A flight may start a long way from the chosen building.
+      if(choice&&!moving&&!preferred)selections.delete(this);
       const stay=near.some(n=>n.seen&&this.sites.some(site=>site.region===n.region));
-      if(s?.region!==this.region&&!stay)this.enter(s?.region);
-      if(near.length)this.meet(near.map(n=>n.region));
-      this.cover(!!s?.full&&!!(this.request||this.stream||this.data));
+      if(region!==this.region&&!stay)this.enter(region);
+      if(wanted.length)this.meet(wanted);
+      this.cover(full&&!!(this.request||this.stream||this.data));
     }
     if(!this.data&&!this.stream){this.warm(gl,map,host);return;}
     // The files of the city can arrive before its shaders are compiled.
