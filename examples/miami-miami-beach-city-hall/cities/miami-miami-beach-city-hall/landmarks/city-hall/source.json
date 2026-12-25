@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "miami-miami-beach-city-hall/city-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Miami Beach City Hall, 1700 Convention Center Drive, opened in 1977. Measured from February 2024 lidar: position, 1.6 degree turn, 55.25 by 64.55 m roof outline, 14.95 m corner radius, 16.45 m parapet crest, 16.22 m deck, 12.0 to 12.5 m sloped ledge, set-backs over the court and passage, round atrium roof (20.7 m wide, 17.5 m, hub 19.0 m), penthouse 20.07 m, stair head 19.62 m, round plant enclosure 19.58 m with equipment to 22.2 m, bottom of the curved volume near 7.6 m (lowest return 8.05 m), garage footbridge levels, and the grass banks. Estimated by eye: window heights and spacing, wall line under the overhang (limited by where ground returns stop), soffit slope, balcony rail, lattice spacing, court and passage back walls and doors. The west and north faces had no usable photograph, so their ribbons repeat the photographed east side. The panel over the south court is simplified. Ground is modeled flat, about 0.6 m below the actual court. Tree positions and heights are approximate lidar tops and the species shapes are illustrative. Sign lettering, the city name and the red sculpture beside the entrance are left out. The two roof masts in the older photograph have no 2024 returns and are omitted. Lit rooms are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23 sheet LID2024_318155_0901, flown February 2024. 512,486 returns within 110 m of 25.7928, -80.1353. Noise classes 7 and 18 excluded. Heights relative to the median class 2 ground return, 1.09 m NAVD88.",
+      "use": "Position, angle, roof outline, parapet, ledges, curved corner, rooftop structures, bridge, banks and all measured heights. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318155_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/MDCImagery/MapServer",
+      "use": "Miami-Dade County 2026 orthophotography by Woolpert, flown December 20, 2025 to January 16, 2026. Overhead comparison only. White roof with a curved north-east corner, round lattice with a solid hub, penthouse, stair head, round enclosure, garage footbridge and the diagonal entrance paving."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Second overhead view. Same roof layout, trees, grass banks and neighboring garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bp-website.vercel.app/our-work/miami-beach-city-hall",
+      "use": "Four stories and the exterior photograph from the south-east. White walls, dark ribbon windows, bay counts, overhanging top floor, open passage, balcony and blank curved corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.floridaconstructionnews.com/miami-beach-unveils-upgraded-city-hall-space/",
+      "use": "Opened in 1977 and still in use as City Hall in 2024."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/",
+      "use": "1700 Convention Center Drive matches the site at 17th Street. Not used for placement."
+    }
+  ]
+}
