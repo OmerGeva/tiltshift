@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-lanesborough-philadelphia/the-lanesborough",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Lanesborough, 1601 Locust Street at South 16th Street, Philadelphia. The 1929 clubhouse tower is now condominiums. Measured from USGS returns: position, 9.6 degree rotation, a 13.24 by 30.6 m shaft, the northwest annex, corner terraces near 58 m, main roof steps near 65, 70, 74, 77 and 80 m, a stack to 82.75 m above local ground, and a marquee near 3.9 m. Estimated by eye from photos: floor heights, seven bays on 16th Street and three on Locust Street, window sizes, cornice levels, pilasters, fanlights, balconies, joints, bronze doors, flags and materials. The west and north elevations are largely hidden in the photos, so their window layouts are estimates that follow the visible fronts. Roof deck planting, the roof light and mechanical units are simplified. The marquee is blank and the state flag is a plain blue field. The lidar dates from 2015. The 2025 overhead shows the same roof steps.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, EPT points within 60 m of 75.16792 W, 39.94881 N. Heights above the 12.86 m median elevation of class 2 returns.",
+      "use": "Position, 9.6 degree rotation, wall lines, annex, seven roof levels, canopy height and overall height",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.16845,39.94846,-75.16740,39.94916&bboxSR=4326&imageSR=3857&size=1100,960&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 orthophoto, served by PASDA. Visual comparison only. White north penthouse roof with a glazed roof light and equipment at its northwest corner, narrow dark deck, pale south terraces, chamfered south corners, northwest annex and marquee on 16th Street. Exact capture day not stated by the service."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://allandomb.com/buildings/lanesborough",
+      "use": "Current name, address and 1929 date. The exterior photo shows limestone, rusticated middle floors, bay rhythm, dark recessed windows, fanlights with balconies, corner chamfers and two flags. Visual reference only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.thecondoshops.com/listing/the-lanesborough/",
+      "use": "Entrance photo. Dark metal marquee, bronze doors, paired lanterns, ground floor windows and iron balcony rails. Visual reference only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://phl.carto.com/api/v2/sql?q=select%20location,unit,year_built%20from%20opa_properties_public%20where%20location%20like%20%271601%25LOCUST%25%27",
+      "use": "City property records. Existing condominium units at 1601 Locust Street, built 1929."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/LI_BUILDING_FOOTPRINTS/FeatureServer/0",
+      "use": "City building record 1365587. Confirms the address and one standing building at the corner. No outline or height taken from it."
+    }
+  ]
+}
