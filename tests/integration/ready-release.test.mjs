@@ -56,8 +56,8 @@ else if(args[0]!=="fetch")process.exit(3)`
   await writeFile(join(dir,'npx'),'#!/usr/bin/env node\nif(process.argv.slice(2,5).join(" ")!=="wrangler@4.176.0 versions view")process.exit(4);console.log("{}")',{mode:0o755})
   const output=join(dir,'output'),dispatch=join(dir,'dispatch')
   execFileSync(process.execPath,['--import',pathToFileURL(join(dir,'fetch.mjs')).href,'scripts/catalog-publish.mjs',join(dir,'catalog')],
-    {env:{...process.env,PATH:dir+delimiter+process.env.PATH,GITHUB_OUTPUT:output,DISPATCH:dispatch,BASE:base,HEAD:head,PULL:'17',CACHED_CATALOG:'27'}})
+    {env:{...process.env,PATH:dir+delimiter+process.env.PATH,GITHUB_OUTPUT:output,DISPATCH:dispatch,BASE:base,HEAD:head,PULL:'17',REPLAN_COUNT:'0',CACHED_CATALOG:'27'}})
   assert.equal(await readFile(output,'utf8'),'restaged=true\n')
   assert.deepEqual(JSON.parse(await readFile(dispatch)),['workflow','run','release.yml','--repo','tiltshift-maps/tiltshift',
-    '--ref','main','-f','pull_request=17','-f','head='+head,'-f','restage=true'])
+    '--ref','main','-f','pull_request=17','-f','head='+head,'-f','replan_count=1','-f','restage=true'])
 })

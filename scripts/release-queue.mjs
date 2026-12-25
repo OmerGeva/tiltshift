@@ -3,6 +3,7 @@
 import {execFileSync} from 'node:child_process'
 import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
+import {setTimeout as sleep} from 'node:timers/promises'
 import {releasable} from './release-comment.mjs'
 
 const repo='tiltshift-maps/tiltshift'
@@ -35,12 +36,20 @@ function current(){
 
 function candidate(){
   const tip=current()
-  if(tip!==git('rev-parse','HEAD'))throw Error('Checkout is behind main')
+  // The sparse planning checkout can predate a concurrent publication.
+  // Compute against the observed main commit, never a moving branch name.
+  if(tip!==git('rev-parse','HEAD')){
+    if(base)throw Error('Publish checkout differs from the tested base')
+    git('fetch','--quiet','origin','refs/heads/main')
+    git('merge-base','--is-ancestor','HEAD',tip)
+    git('merge-base','--is-ancestor',tip,'FETCH_HEAD')
+    console.log('Main advanced. Planning against '+tip)
+  }
   git('fetch','--quiet','origin','refs/pull/'+pull+'/head')
   if(git('rev-parse','FETCH_HEAD')!==head)throw Error('A newer commit arrived')
-  const files=git('diff','--no-renames','--name-only','-z','HEAD...'+head).split('\0').filter(Boolean)
+  const files=git('diff','--no-renames','--name-only','-z',tip+'...'+head).split('\0').filter(Boolean)
   const kind=route(files)
-  const tree=git('merge-tree','--write-tree','HEAD',head)
+  const tree=git('merge-tree','--write-tree',tip,head)
   if(!/^[a-f0-9]{40}$/.test(tree))throw Error('Unexpected merge tree')
   return {kind,tree,base:tip}
 }
@@ -65,10 +74,29 @@ export function pushMain(commit){
   }
 }
 
+// Only a confirmed match can open the publication gate. Never repeat writes.
+export async function waitForProduction(tip,read,wait=sleep){
+  for(const delay of [0,1000,2000,4000,8000,16000]){
+    if(delay)await wait(delay)
+    const ledger=await read()
+    if(ledger.revision===tip)return ledger
+  }
+  throw Error('Production did not catch up to main at '+tip)
+}
+
+export function requeue({restage=false}={}){
+  const count=process.env.REPLAN_COUNT||'0'
+  if(!/^[0-4]$/.test(count))throw Error('Automatic release retry limit reached. Check main and production.')
+  run('gh','workflow','run','release.yml','--repo',repo,'--ref','main',
+    '-f','pull_request='+pull,'-f','head='+head,'-f','replan_count='+(Number(count)+1),
+    ...(restage?['-f','restage=true']:[]))
+  appendFileSync(process.env.GITHUB_OUTPUT,'restaged=true\n')
+}
+
 async function live(){
   const response=await fetch('https://tiltshiftmaps.com/api/authorship/head',{cache:'no-store',signal:AbortSignal.timeout(20000)})
   if(!response.ok)throw Error('Cannot verify the production revision')
-  return (await response.json()).revision
+  return response.json()
 }
 
 async function main(action){
@@ -81,10 +109,9 @@ async function main(action){
     if(pr.merged&&pr.head.sha===head&&pr.merge_commit_sha===git('rev-parse','HEAD')&&git('rev-parse','HEAD^{tree}')===process.env.TREE)return
     checkPull(pr,head)
     const tip=api('repos/'+repo+'/git/ref/heads/main').object.sha
-    if(await live()!==tip)throw Error('The previous deployment must finish before publishing code.')
+    await waitForProduction(tip,live)
     if(tip!==base){
-      run('gh','workflow','run','release.yml','--repo',repo,'--ref','main','-f','pull_request='+pull,'-f','head='+head)
-      appendFileSync(process.env.GITHUB_OUTPUT,'restaged=true\n')
+      requeue()
       console.log('Main advanced. Queued the code tests against its new parent.')
       return
     }
@@ -93,7 +120,7 @@ async function main(action){
     const commit=git('commit-tree',tree,'-p',base,'-p',head,'-m','Merge pull request #'+pull)
     pushMain(commit)
   }else if(action==='verify'){
-    if(await live()!==git('rev-parse','HEAD'))throw Error('The production revision does not match main')
+    await waitForProduction(git('rev-parse','HEAD'),live)
   }else throw Error('Unknown release action')
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main(process.argv[2])
