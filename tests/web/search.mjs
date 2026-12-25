@@ -238,12 +238,14 @@ await session(async(browser,origin)=>{
       await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
       const got=await page.evaluate(()=>({map:map.getCanvas().clientWidth,page:document.documentElement.clientWidth,
         out:[...document.querySelectorAll('.pane,#credits')].filter(n=>n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth+.5).map(n=>n.id||n.tagName)}))
-      // The column of map controls sits at the edge of the screen, over Safari's
-      // side column. The rest stays on the page.
-      const right=height>440?['share','zoom','locate']:['zoom','locate']
+      // Upright, the map controls sit in Safari's column, in the gap
+      // its own buttons leave. The rest stays on the page.
+      const right=height>width?['share','zoom','locate']:[]
       assert.deepEqual({...got,out:got.out.sort()},{map:width+84,page:width,out:[...right].sort()})
-      const edges=await page.evaluate(ids=>ids.map(id=>document.getElementById(id).getBoundingClientRect().right),right)
-      assert.deepEqual(edges,right.map(()=>width+84-(height>440?12:10)))
+      const boxes=await page.evaluate(ids=>ids.map(id=>{const {top,right,bottom}=document.getElementById(id).getBoundingClientRect();return {top,right,bottom}}),right)
+      let above=282
+      for(const box of boxes){assert.equal(box.right,width+84-26);assert.ok(box.top>=above+4,'clear of the one above');above=box.bottom}
+      assert.ok(above<=542-8,'clear of the buttons below')
       // Unfolding gives an ordinary page, without a reload.
       await page.evaluate(()=>{for(const [k,v] of [['width',669],['height',951]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
       await page.setViewportSize({width:669,height:867});await page.waitForFunction(()=>map.getCanvas().clientWidth===669)
