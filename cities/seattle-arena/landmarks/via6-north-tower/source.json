@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-arena/via6-north-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Via6 North Tower, the Blanchard Street tower of the Via6 apartments at 2121 Sixth Avenue, Seattle, completed 2013. Measured from 2021 federal laser returns: 139.8 degree angle, tower envelope about 35.4 by 29.6 m, main roof 73.8 m, penthouse 80.6 m and highest return 81.8 m above the Sixth Avenue grade, seven-story base at 20.9 m, Blanchard Street terrace at 14.1 m, bay breaks at the roof edge, parapets, and the main rooftop boxes. Estimated: floor heights by even division, pier and window widths, recess depth, balconies, storefronts, awnings, colors, small roof units and room lighting. The Blanchard Street and alley faces had no usable reference photo and follow the half-turn symmetry seen in the roof outline. The two towers share one base. This model supplies the north tower and its end of the base, up to the near edge of the roof pavilion where the street facade also changes. The pavilion, the rest of the base and the south tower stay out. The live map holds the base as one block and leaves it out here, so about 22 m of it stays open until the south tower has its own model. Grade rises about 2 m from the avenue to the alley, and the lot is flat at avenue level. The alley runs directly along the measured rear wall, so the lot check reports the road there. All sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, returns between 122.3424-122.3388 W and 47.6140-47.6168 N, noise classes 7 and 18 excluded. 888,294 returns in the window. Grade 34.1 m on the Sixth Avenue side.",
+      "use": "Position, 139.8 degree angle, outlines of tower and base, roof and terrace levels, parapets and rooftop equipment. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lewisbuilds.com/projects/via6-apartments/",
+      "use": "Lease Crutcher Lewis, builder's page. Photos from the east: pale full-height piers, three window ribbons, recessed paired balconies, blue glass bay, cut corner with balconies, stepped dark base, awnings. The north tower has cream piers, the south tower yellow. Floor and bay counts by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.teamredpropeller.com/work/via6/",
+      "use": "Red Propeller project page. Aerial oblique from the northeast: pale roof edge, metal penthouse, smaller roof units and the lower terrace on Blanchard Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.gglo.com/project/via6/",
+      "use": "GGLO, architect. Two towers over a seven-story base along the full block, street-level shops, shared roof pavilion between the towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Via6_Towers",
+      "use": "Name, Sixth Avenue and Lenora Street site, 24 floors, 240 ft roof, opening in 2013. The 73.8 m survey roof agrees."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/via6-north-tower/23483",
+      "use": "Council on Tall Buildings, as quoted in search results since the page refused access. Separate north tower entry, 24 floors, 81.4 m. Agrees with the 81.8 m highest return."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3422,47.6143,-122.3390,47.6165&bboxSR=4326&imageSR=3857&size=1000,1020&format=jpg&f=image",
+      "use": "USGS National Map, NAIP Plus overhead, viewed 2026-12-25, capture date not given in the response. North-up view of two separate white tower roofs on one block, a central penthouse, many small roof units, a small green roof patch north of the penthouse, and the shaded garden between the towers. Visual comparison only. The finer King County 2023 aerial was not used because its imagery is licensed from EagleView."
+    }
+  ]
+}
