@@ -68,16 +68,20 @@ export const norm = (a:number,b:number,c:number) => {
 export const UP = norm(0,0,1);
 
 export class Mesh {
-  constructor(readonly terrain?:Relief,readonly compact=false) {}
+  constructor(readonly terrain?:Relief,readonly compact=false,corners=0) {
+    this.f=new Float32Array(corners?corners*8:8192);
+    this.i=new Uint32Array(this.f.buffer);
+    this.ix=new Uint32Array(corners||3072);
+  }
   anchor=0;
   drape=false;
   followSlope=false;
   private flatZ=0;
   private wet=false;
   private clear=false;
-  private f = new Float32Array(8192);
-  private i = new Uint32Array(this.f.buffer);
-  private ix = new Uint32Array(3072);
+  private f:Float32Array<ArrayBuffer>;
+  private i:Uint32Array<ArrayBuffer>;
+  private ix:Uint32Array<ArrayBuffer>;
   private length = 0;
   private count = 0;
   objects: number[][] = [[],[],[],[],[],[],[]];
@@ -222,8 +226,8 @@ export class Mesh {
     // tint should leave its pedestrian plaza and street furniture untouched.
     const n=norm(v*z-w*y,w*x-u*z,u*y-v*x)|((material&128)<<23);
     material&=~128;
-    const first=this.vertex(...a,n,material);
-    this.tri(first,this.vertex(...b,n,material),this.vertex(...c,n,material));
+    const first=this.vertex(a[0],a[1],a[2],n,material);
+    this.tri(first,this.vertex(b[0],b[1],b[2],n,material),this.vertex(c[0],c[1],c[2],n,material));
     if((material&255)===88){
       // Give a curved glass face a *fixed* window grid before smoothing.
       // If it followed the interpolated surface normal, lights would slide
