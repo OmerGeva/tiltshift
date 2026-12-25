@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "miami-arena/intercontinental-miami",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "InterContinental Miami, 100 Chopin Plaza, Downtown Miami. Completed in the early 1980s as the Pavillon hotel of Miami Center, open and in use. MEASURED from the federal laser survey released in 2025: placement; the twelve-point tower section with three window walls of 34.2 to 34.5 m and three folded blank corners; roof 108.15 m, parapet 109.35 m, lift house 111.4 m and a slender mast 113.85 m above the street; eight bays at 4.1 m; a 2.615 m storey pitch with 1 m spandrels; the tall suite floor, the north and west plant openings and the closed south band; the sunken cooling yard; deck, pavilion roof, pylon and bay block outlines and tops; the lobby skylight ridges; the height and extent of the tiled bay wing. Zero is the street at 1.4 m NAVD88. ESTIMATED by eye: window recess, colors, lit rooms, louvre depth, tile roof slopes, loggia openings and columns, entrance openings, fans, pool size and position, planting, furniture and small roof units. Laser returns are missing over the pool terrace, so its level is taken from the deck around it. The deck and event lawn end 0.7 m short of the surveyed east wall of the Miami Center office tower, which is not modeled or masked. The entrance drive passes under the pavilion, so the live map service road meets the lot there. Sign lettering, emblems and the animated light display are omitted. The sign fields are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. EPSG 6438. Returns within 170 m of the hotel, withheld and noise classes 7 and 18 excluded.",
+      "use": "Tower section and height, bays, storeys, podium outline and levels, roof wells and equipment heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-80.1866,25.7713,-80.1838,25.7735&bboxSR=4326&imageSR=3857&size=1120,980&format=png&f=image",
+      "use": "USGS National Map NAIP overhead photo, opened and inspected. The service returned no capture date. Checked the triangular roof with folded corners, three cooling wells on the bay side, green pavilion roof, three-sided skylight, event lawn, pool, orange tile wing with an octagonal end, and the separate office tower to the west. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotelintercontinental.jpg",
+      "use": "Bay side. Eight bays, tall upper windows, plant openings, blank folded corner, promenade and terrace floors, tiled deck wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotelintercontinental2.jpg",
+      "use": "Park side. Two window walls either side of the recessed north corner, sign bands, small windows below the deck."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Intercontinental_Miami_20100707.jpg",
+      "use": "West wall, entrance pavilion, stone pylon and travertine color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Intercontinental_Miami_-_panoramio.jpg",
+      "use": "Travertine coursing, entrance openings and podium terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/InterContinental_Miami",
+      "use": "Address, hotel history, architect Pietro Belluschi, 34 floors and a 366 ft roof height compared with the survey."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hospitalitynet.org/announcement/41014373/renovation-of-intercontinental-miamis-meeting-spaces-to-begin-summer-2026",
+      "use": "Current name, address, operation and the hotel event lawn on the deck."
+    }
+  ]
+}
