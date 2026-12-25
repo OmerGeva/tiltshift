@@ -63,34 +63,31 @@ await session(async(browser,origin)=>{
   assert.ok(await page.evaluate(()=>window.scene===map.tiltshift.stream),'the scene stays while its lots do');
   assert.equal(asked.length,before);
 
-  // On a slope, each lot stands at its own height. The WebGPU host has no
-  // terrain.
-  if(!webgpu){
-    const png=await page.evaluate(()=>{
-      const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
-      const c=canvas.getContext('2d');
-      for(let x=0;x<256;x++){
-        const h=100000+5*x; // Mapbox RGB, in tenths of a metre.
-        c.fillStyle='rgb('+(h>>16)+','+((h>>8)&255)+','+(h&255)+')';c.fillRect(x,0,1,256);
-      }
-      return canvas.toDataURL().split(',')[1];
-    });
-    await page.route('**/hill/*',r=>r.fulfill({contentType:'image/png',body:Buffer.from(png,'base64')}));
-    await page.evaluate(async center=>{
-      map.addSource('hill',{type:'raster-dem',tiles:[location.origin+'/hill/{z}-{x}-{y}.png'],tileSize:256,minzoom:14,maxzoom:14});
-      map.setTerrain({source:'hill'});map.jumpTo({center,bearing:20});
-      await new Promise(done=>map.once('idle',done));
-      // The new levels arrive once the camera rests.
-      await new Promise(done=>setTimeout(done,1000));
-    },away(20,15));
-    now=await state();
-    const levels=await page.evaluate(()=>Object.fromEntries(map.tiltshift.sites.map(s=>[s.region.id,s.level])));
-    const ground=await page.evaluate(lots=>lots.map(l=>map.queryTerrainElevation(l.origin)),lots);
-    assert.ok(ground[1]-ground[0]>1,'the test slope is steep enough: '+ground);
-    assert.ok(Math.abs(levels.two-levels.one-(ground[1]-ground[0]))<.2,JSON.stringify({levels,ground}));
-    assert.ok(now.drift<1.5,'they follow the slope: '+now.drift);
-    assert.deepEqual(now.picks,['one-house','two-house','three-house']);
-  }
+  // On a slope, each lot stands at its own height.
+  const png=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+    const c=canvas.getContext('2d');
+    for(let x=0;x<256;x++){
+      const h=100000+5*x; // Mapbox RGB, in tenths of a metre.
+      c.fillStyle='rgb('+(h>>16)+','+((h>>8)&255)+','+(h&255)+')';c.fillRect(x,0,1,256);
+    }
+    return canvas.toDataURL().split(',')[1];
+  });
+  await page.route('**/hill/*',r=>r.fulfill({contentType:'image/png',body:Buffer.from(png,'base64')}));
+  await page.evaluate(async center=>{
+    map.addSource('hill',{type:'raster-dem',tiles:[location.origin+'/hill/{z}-{x}-{y}.png'],tileSize:256,minzoom:14,maxzoom:14});
+    map.setTerrain({source:'hill'});map.jumpTo({center,bearing:20});
+    await new Promise(done=>map.once('idle',done));
+    // The new levels arrive once the camera rests.
+    await new Promise(done=>setTimeout(done,1000));
+  },away(20,15));
+  now=await state();
+  const levels=await page.evaluate(()=>Object.fromEntries(map.tiltshift.sites.map(s=>[s.region.id,s.level])));
+  const ground=await page.evaluate(lots=>lots.map(l=>map.queryTerrainElevation(l.origin)),lots);
+  assert.ok(ground[1]-ground[0]>1,'the test slope is steep enough: '+ground);
+  assert.ok(Math.abs(levels.two-levels.one-(ground[1]-ground[0]))<.2,JSON.stringify({levels,ground}));
+  assert.ok(now.drift<1.5,'they follow the slope: '+now.drift);
+  assert.deepEqual(now.picks,['one-house','two-house','three-house']);
 
   // Far away there is another scene, with one lot.
   await page.evaluate(c=>map.jumpTo({center:c}),lots[3].origin);
