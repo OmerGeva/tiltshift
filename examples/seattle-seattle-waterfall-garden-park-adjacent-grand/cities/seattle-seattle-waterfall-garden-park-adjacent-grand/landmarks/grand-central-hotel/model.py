@@ -18,6 +18,7 @@ PLACE = dict(
     view=[2, -2, 8.5, 18.95, 60, 48],
     detail=70,
     replace=[[-HX, -HY, HX, HY]],
+    lot=dict(ground=[-22.95, -18, 23.9, 18], surface="plaza"),
 )
 
 BRICK = brick("a9664f")
