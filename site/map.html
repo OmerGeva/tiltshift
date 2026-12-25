@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-terrain>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -9,9 +9,10 @@
 <script src="./ui/host.js"></script>
 <link rel="modulepreload" href="./instant/instant.js">
 <link rel="modulepreload" href="./instant/chunk.js">
-<title>Tiltshift · New York</title>
+<title>New York 3D map · Tiltshift</title>
 <link rel="stylesheet" href="/explore.css">
 <body>
+<h1 id="heading" class="sr">New York 3D map</h1>
 <main id="map"></main>
 <div id="strip" aria-hidden="true"></div>
 <header>
@@ -26,7 +27,6 @@
    </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
    <form class="ph-no-capture" role="search" autocomplete="off">
     <input type="text" role="combobox" aria-label="Search addresses and landmarks" placeholder="Search" aria-expanded="false" aria-controls="found" aria-autocomplete="list" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80">
-    <kbd aria-hidden="true">/</kbd>
     <button type="button" class="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
    </form>
   </div>

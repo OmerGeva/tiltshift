@@ -41,6 +41,13 @@ test('terrain follows settled moves and leaves caller-owned terrain alone',()=>{
   assert.equal(terrain,null);
   assert.equal(clamp,false);
   assert.equal(sources.size,0);
+  events.webglcontextlost();
+  zoom=15;
+  events.moveend();
+  assert.equal(terrain,null);
+  events['style.load']();
+  assert.equal(terrain.exaggeration,1.25);
+  zoom=7;
   terrain={source:'custom'};
   events.moveend();
   assert.equal(terrain.source,'custom');

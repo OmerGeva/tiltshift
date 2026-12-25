@@ -1,6 +1,7 @@
 import {enableShare,viewport} from './ui/share.js'
 import {isNight} from './ui/theme.js'
 import {homes} from './ui/homes.js'
+import {mapHeading,mapTitle} from './ui/title.js'
 import {startFiles,initialCatalog,regionAt} from './ui/startup.js'
 import {addLocation} from './ui/location.js'
 import {labelAreas} from './ui/label-areas.js'
@@ -70,12 +71,18 @@ let requested,locateRequested=false
 let whereabouts=()=>city.value
 const finder=addSearch($('search'),{city:()=>city.value,near:()=>whereabouts()})
 $('locate').onclick=()=>{locateRequested=true}
+function entitle(place){
+  const name=city.selectedOptions[0]?.text||'World'
+  document.title=mapTitle(name,place)
+  $('heading').textContent=mapHeading(name,place)
+}
 function earlyMenu(id,placeId){
   const home=first?.[id]
   const known=home&&(!placeId||home.id===placeId)
   place.closest('nav').hidden=!known
   if(known)place.replaceChildren(new Option(home.name,home.id))
-  document.title=(known?home.name:city.selectedOptions[0]?.text||'Map')+' · Tiltshift'
+  // The page already names the place. A crawler may never get to the map.
+  if(known||!placeId)entitle(known&&home.name)
 }
 if(opening)setCity(opening)
 else{
@@ -136,7 +143,7 @@ function updateURL(){
   try{history.replaceState(null,'','?'+search)}catch{}
   drive.href='/navigation.html?'+new URLSearchParams({back:search.toString(),...(night?{theme:'night'}:{}),
     ...(query.has('local')?{local:''}:{}),...(query.has('renderer')?{renderer:query.get('renderer')}:{})})
-  document.title=(place.value?place.selectedOptions[0].text:city.selectedOptions[0].text)+' · Tiltshift'
+  entitle(place.value&&place.selectedOptions[0].text)
 }
 
 // Reuse the attribution published with each city manifest.
@@ -217,7 +224,7 @@ async function start(){
   const timer=setTimeout(styleHost,1500)
   const options={
     container:'map',catalog,quality:'auto',renderer:query.get('renderer')||undefined,theme:night?'night':'day',labels,labelOptions:policy(),
-    worldTerrain:query.get('renderer')==='webgpu'||query.has('local')?undefined:'us',
+    worldTerrain:query.has('local')?undefined:'us',
     landCover:query.has('local')?false:typeof __COVER__==='undefined'?true:__COVER__,
     city:region?.places.length?city.value:undefined,place:place.value||undefined,world:query.has('local')?false:undefined,...view,
     ...(view.center?{elevation:altitude}:{}),
