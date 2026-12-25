@@ -9,7 +9,10 @@ test('US local views use world terrain except inside survey frames',()=>{
   const lots=json('site/ui/lots.json');
   for(const id of ['jackson-hole','somerset','ann-arbor-burton','hualalai','paris-eiffel-tower']){
     const {lot}=lots.find(item=>item.lot.id===id);
-    assert.equal(usTerrain(...lot.origin,18,[...cities,lot]),id!=='paris-eiffel-tower',id);
+    const domestic=id!=='paris-eiffel-tower';
+    assert.equal(usTerrain(...lot.origin,18,[lot]),domestic,id);
+    // The Michigan survey contains the standalone Burton Tower.
+    assert.equal(usTerrain(...lot.origin,18,[...cities,lot]),domestic&&id!=='ann-arbor-burton',id);
   }
   for(const city of cities)assert.equal(usTerrain(...city.origin,16,cities),false,city.id);
   assert.equal(usTerrain(360-149.9,61.2,9,cities),true);
