@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "los-angeles-beverly-wilshire-hotel/beverly-wilshire",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Beverly Wilshire, A Four Seasons Hotel, 9500 Wilshire Boulevard, Beverly Hills. One hotel on one site: the 1928 Wilshire Wing, the 1971 Beverly Wing, their shared private drive and the pool terrace. Measured from the 2023 federal lidar: position and bearing, the E-shaped plan, podium and wing extents, roof houses, cornice at about 34.5 m, centre pavilion at 39.7 m, flagpole top at 46.6 m, tower balcony slab levels, 4.2 m bay spacing, blind shaft, crown at 50.5 m and plant at 53.9 m, connector, vaulted bridge, skylight, gate positions, cabana ridges and terrace level. Heights are above a common datum of 71.2 m; the real streets fall about 1.5 m from Wilshire and Rodeo to El Camino, so the base has a short skirt. Estimated by eye: window sizes and grouping, arcade profile, pediments, railings, end-wall openings of the tower, service-side windows, planting, pool outline, colours and which rooms are lit. Relief ornament, sign lettering, the gate emblem and flag emblems are left out. The paved strip between the wings is the hotel's private drive, open at both ends, so the live map reports a service road inside the lot. Neighbouring shops on Rodeo and El Camino Drives stay on the map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 1,018,824 returns selected in WGS84 bounds -118.40235, 34.0652 to -118.3996, 34.0678. Classes 7 and 18 excluded.",
+      "use": "Position, bearing, wall extents, roof levels, cornices, balcony slabs, 4.2 m bay spacing, connector, drive and pool terrace. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.40125,34.06570,-118.40015,34.06695&bboxSR=4326&imageSR=26911&size=900,1200&format=jpg&f=image",
+      "use": "USGS National Map NAIP overhead, capture date not returned by the service. Visual comparison only. E-shaped roof, higher centre pavilion, round feature on a planted roof terrace, green low roofs, glazed roof over the porte-cochere, pale bridge, long tower roof with plant west of centre, orange-tiled cabanas and a free-form pool."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/baa3ffa9-c663-4734-989b-3fe96a0e9b94",
+      "use": "National Register nomination, 1987. Nine storeys, thirteen arcade bays on Wilshire and seven on each side, buff-painted brick, terra cotta base and top floors, five-bay wings, pediments, fire stairs, balconets, service side, private street and bridges."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/1595",
+      "use": "Pacific Coast Architecture Database. Address, 1928 and 1971 dates, architects, ten- and fourteen-storey wing names, gated drive with lanterns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/learn/historic-places/beverly-wilshire/",
+      "use": "Los Angeles Conservancy. Walker & Eisen and Welton Becket attribution, fourteen-storey addition, terra cotta detail."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Beverly_Wilshire_Hotel",
+      "use": "Current name and operating status, 1928 and 1971 wings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:BeverlyWilshire01.jpg",
+      "use": "Wilshire frontage, 2007. Window rows, arched eighth floor, centre pavilion, awnings, flags and fire stairs, by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Beverly_Wilshire_Hotel_(15676919512).jpg",
+      "use": "Court side and centre pavilion. Quoins, paired windows, balconets, bracketed cornice and arcade reliefs, by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://westernartandarchitecture.com/august-september2020/western-landmark-californias-grande-dame",
+      "use": "Drive photograph and article. Beverly Wing bowed bays with scalloped balconies above, striped canopies, iron gate and lanterns; pool terrace. Emblem on the gate omitted."
+    }
+  ]
+}
