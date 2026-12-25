@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-faena-forum/faena-forum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Faena Forum, 3300 Collins Avenue, Miami Beach, Florida 33140. OMA, opened November 2016. Current name and address checked, with no earlier model in the city packs or lots. MEASURED from the 2024 federal laser survey, with zero at the plaza, 0.8 m NAVD88: position and 82.2 degree turn, drum radius 14.3 m, straight north, south, west and recess wall lines, level block roof 22.8 m, drum roof tilted from about 20.1 m southeast to 22.7 m northwest, four roof wells about 1.1 m deep, oculus position, and palm positions and heights. FITTED to sparse survey returns: the plane that slices the foot of the drum, about 6.4 m high at its outer edge on Collins Avenue, consistent with the published 45-foot cantilever, and the 4.2 m lean of the northwest corner. ESTIMATED by eye from photos: every window opening, pier, oblique band and recess depth, west loggia and glazing divisions, recess bridge, entry doors, stair, service doors, railings, planting beds, colors and room lighting. The window pattern is an original approximation with fewer openings than the published 350. The interior, reflecting pool and wider avenue plaza are not modeled. The Faena Bazaar and garage across 34th Street are separate buildings and are not covered. Sign lettering, logos and artwork are omitted. The near version is 6,448 triangles and 18,857 compressed bytes, over the 17,000 byte guide, because every irregular opening is a real recess and the shell is the building's identity. The distant version is about 1,260 triangles and 6,941 bytes with the same openings, lit rooms, silhouette and roof height. A straight-down preview was compared with both aerials: the seam, oculus, well layout, recess and separation from neighbors agree. Only two of the surveyed plaza palms are included so the sliced entry stays visible.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_317855_0901.laz. EPSG 6438, NAVD88 US feet. Class 1 and 2 returns within 60 m of -80.12435, 25.80805",
+      "use": "Position, wall lines, drum radius, roof planes, roof wells, sloping underside, leaning west wall and palm positions",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_317855_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1255,25.8063,-80.1225,25.8090&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead, capture date not returned. Opened and inspected. White drum joined to a white block, dark central oculus, four roof wells, streets on both sides and no attached neighbor. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1250,25.8066,-80.1230,25.8084&bboxSR=4326&imageSR=3857&size=1200,1200&format=png&f=image",
+      "use": "Miami-Dade County aerial, labeled 2026 imagery in the service text and 2024 in its description. Visual check only. Straight seam between block and drum roofs, two larger and two smaller wells, darker rim, open recess on the south side and planting beside the drum. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/12042-faena-forum-by-oma",
+      "use": "Drum and cube, wedge removed for the entry, pink stair, stucco over structural concrete arches."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.designboom.com/architecture/oma-faena-forum-cultural-district-miami-beach-shohei-shigematsu-interview-11-29-2016/",
+      "use": "About 350 irregular windows, cantilever of about 46 feet, and photo views of the north, west, south and east sides by day and dusk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archdaily.com/800439/faena-forum-faena-bazaar-and-park-oma",
+      "use": "Photo views of the shell openings, louvres, recess bridge, raked northwest corner, west loggia, soffit and stair. Address and 2016 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=3300+Collins+Ave,+Miami+Beach,+FL&benchmark=Public_AR_Current&format=json",
+      "use": "Census address range check that 3300 to 3398 Collins Avenue is on the west side of this block."
+    }
+  ]
+}
