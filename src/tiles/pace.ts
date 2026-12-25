@@ -4,6 +4,9 @@
 export class Pace {
   /** Transfers that can share the link without holding each other up. */
   window=3;
+  /** Small models can overlap more round trips at rest without telling
+   * us the link has room for large tiles or for prediction during a pan. */
+  models=6;
   private since=0;
   private small=0;
   get roomy(){return this.window>=6;}
@@ -14,6 +17,7 @@ export class Pace {
     if(entry&&entry.startTime>=performance.now()-ms-5?cached(entry):ms<20)return;
     // One round trip and a share of about 1.6 Mbps per transfer.
     const due=120+bytes/200;
+    if(model&&bytes<12000&&ms>=20&&ms<=1.5*due)this.models=Math.min(24,this.models+1);
     if(ms>2*due)this.stalled();
     // A tiny file alone only measures latency. In a dense view several
     // small models can arrive together. Count the whole transfer time
@@ -38,7 +42,11 @@ export class Pace {
     }
   }
   /** A transfer was given up on because it took too long. */
-  stalled(){this.small=0;this.window=Math.max(2,this.window>>1);}
+  stalled(){
+    this.small=0;
+    this.window=Math.max(2,this.window>>1);
+    this.models=Math.max(6,this.models>>1);
+  }
   /** Start from the city's own files, if the browser will tell. */
   seed(url:string) {
     if(!globalThis.location)return;
