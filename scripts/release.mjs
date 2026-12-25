@@ -128,15 +128,31 @@ async function page(models){
   await node('tests/website/proof.mjs')
 }
 /** Compile a building on its own lot and look at it on the live map. */
-async function compile({project,city,id}){
+async function compile({project,city,id,source}){
   await rm(lotFolder(project),{recursive:true,force:true})
   const env=lotEnv(project)
   await run(env,process.execPath,'scripts/model.mjs','sources')
   await run(env,python,'compiler/lot.py',city)
   if(git('status','--porcelain','--','examples/'+project))throw Error(`lot.json does not match the recipe. Run the model check for ${project} and commit it`)
+  if(made && process.env.BULK_REVIEW_ARCHIVE){
+    await run(env,python,'scripts/bulk-review.py','restore',process.env.BULK_REVIEW_ARCHIVE,project,source)
+    return
+  }
   await run(env,process.execPath,'scripts/model.mjs','shots',city,id)
   await rm(previewFolder(project),{recursive:true,force:true})
   await node('scripts/share-images.mjs','--lot',project,city,id)
+}
+// Each lot owns a separate compiler output, share directory and upload prefix.
+async function processLots(lots,limit,work){
+  const pending=lots.values()
+  let error
+  await Promise.all(Array.from({length:Math.min(limit,lots.length)},async()=>{
+    for(const lot of pending){
+      if(error)return
+      try{await work(lot)}catch(e){error=e}
+    }
+  }))
+  if(error)throw error
 }
 const onMap=async({project,city,id})=>(await measurements([[city,id]],{local:true,project:`examples/${project}/`}))[0]
 const rows=async(models,lots)=>[...await measurements(models),...(await Promise.all(lots.map(({project,city,id})=>
@@ -256,7 +272,7 @@ async function main(){
     bare.TILTSHIFT_REVIEW_SITE='.cache/model-review-site'
     await node('scripts/build.mjs','--model-review')
     for(const [city,id] of models)await node('scripts/model.mjs','add',city,id)
-    for(const lot of lots)await compile(lot)
+    await processLots(lots,process.env.BULK_REVIEW_ARCHIVE?4:1,compile)
     review=reviewText(await rows(models,lots))
     // A lot was rendered on the live map while it was built.
     images=await screenshots(models.length?review.rows[0]:await onMap(lots[0]),node)
@@ -271,7 +287,7 @@ async function main(){
     if(made)await save(made,models,from,images,lots,git('rev-parse','origin/main'))
     if(local)return say('Ready. Nothing was published')
   }
-  for(const lot of lots)lot.tiles=await uploadLot(lotFolder(lot.project))
+  await processLots(lots,12,async lot=>{lot.tiles=await uploadLot(lotFolder(lot.project))})
   if(lots.length){
     await listLots(lots)
     await publishPreviews(lots)

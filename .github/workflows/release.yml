@@ -20,6 +20,10 @@ on:
         description: Automatic retries already used for this release
         type: string
         default: '0'
+      bulk_review:
+        description: Optional SHA-256 of a reviewed share-card ZIP in the bulk-model-reviews release
+        required: false
+        type: string
       restage:
         description: Recover if a previously uploaded model version is unavailable
         required: false
@@ -88,7 +92,7 @@ jobs:
     outputs:
       artifact_run: ${{ steps.cached.outputs.run || github.run_id }}
     runs-on: ${{ needs.plan.outputs.kind == 'model' && (vars.MODEL_RENDER_RUNNER || 'macos-15') || vars.CODE_BUILD_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: 45
+    timeout-minutes: ${{ inputs.bulk_review && 180 || 45 }}
     steps:
       - &main
         uses: *checkout
@@ -149,6 +153,17 @@ jobs:
         run: |
           git fetch --quiet origin "refs/pull/$PULL/head"
           node scripts/model-artifact.mjs
+      - if: needs.plan.outputs.kind == 'model' && !steps.cached.outputs.run && inputs.bulk_review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_DIGEST: ${{ inputs.bulk_review }}
+        run: |
+          [[ "$REVIEW_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          archive="$RUNNER_TEMP/$REVIEW_DIGEST.zip"
+          gh release download bulk-model-reviews --pattern "$REVIEW_DIGEST.zip" --dir "$RUNNER_TEMP"
+          actual=$(shasum -a 256 "$archive" | cut -d' ' -f1)
+          test "$actual" = "$REVIEW_DIGEST"
+          echo "BULK_REVIEW_ARCHIVE=$archive" >> "$GITHUB_ENV"
       - if: needs.plan.outputs.kind == 'model' && !steps.cached.outputs.run
         env:
           CHANNEL: ${{ runner.os == 'macOS' && 'chrome' || '' }}

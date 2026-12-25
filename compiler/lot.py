@@ -117,7 +117,11 @@ def build(id):
         for i in (-1, 0):
             for j in (-1, 0):
                 tile = Tile(level, i, j)
-                tile.surface(surface, ground.intersection(box(i*width, j*width, (i+1)*width, (j+1)*width)))
+                clipped = ground.intersection(box(i*width, j*width, (i+1)*width, (j+1)*width))
+                parts = getattr(clipped, "geoms", [clipped])
+                for part in parts:
+                    if part.geom_type == "Polygon" and not part.is_empty:
+                        tile.surface(surface, part)
                 tile.save(city.out/str(level)/f"{i}_{j}.bkt")
 
 
