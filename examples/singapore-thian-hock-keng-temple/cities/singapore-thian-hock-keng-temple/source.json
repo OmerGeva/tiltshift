@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-thian-hock-keng-temple",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Thian Hock Keng, 158 Telok Ayer Street. Position, street bearing and front line only. Dimensions are estimates.",
+  "datasets": {
+    "temple-position": {
+      "name": "Wikidata contributors, Thian Hock Keng (Q2158122)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q2158122.json?revision=2543091198",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 point from P625 only, checked against the National Heritage Board address point.",
+      "sha256": {
+        "Q2158122.json": "58545f2733475f42f26e551580634d3fc790f20958d38f2e395e88e867bc2812"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Street-facing edges of two verified buildings opposite the temple (6PH57RJX+C5C3 at 0.8575 and 6PH57RJX+F59F at 0.8887). Street bearing and an approximate front line only. The temple itself has no qualifying record."
+    }
+  }
+}
