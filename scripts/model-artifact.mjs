@@ -29,6 +29,15 @@ export async function sameSurvey(base,tip){
   return isDeepStrictEqual(landscape(old.files),landscape(current.files))
 }
 
+// Only a forward change on main can invalidate a previously reviewed build
+// and request another one. Missing history, bad input and read errors fail closed.
+export async function needsRebuild(base,tip,head){
+  if(![base,tip,head].every(s=>/^[a-f0-9]{40}$/.test(s)))throw Error('Expected full model build revisions')
+  if(base===tip)return false
+  git('merge-base','--is-ancestor',base,tip)
+  return !compatible(base,tip,head)||!await sameSurvey(base,tip)
+}
+
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,HEAD:head,BASE:tip,PULL:pull,GITHUB_RUN_ID:current}=process.env
   const kind=process.env.KIND||'model',tree=process.env.TREE

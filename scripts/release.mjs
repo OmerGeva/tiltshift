@@ -9,13 +9,13 @@
 //   npm run release -- --build FOLDER --pull NUMBER      build, without a key
 //   npm run release -- --publish FOLDER --pull NUMBER    take that build live
 // Add --head COMMIT to stop if the pull request has anything newer.
-import {compatible,sameSurvey} from './model-artifact.mjs'
+import {needsRebuild} from './model-artifact.mjs'
 import {readPinned,release} from './tiles.mjs'
 import {pushMain} from './release-queue.mjs'
 import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
-import {cp,readFile,readdir,rm} from 'node:fs/promises'
+import {appendFile,cp,readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual,parseArgs} from 'node:util'
 import {measurements,screenshots} from './model-review.mjs'
 import {pushReview,reviewText} from './model-pr.mjs'
@@ -212,6 +212,16 @@ async function main(){
   }
   if(take&&process.env.GITHUB_ACTIONS&&!process.env.MODEL_STAGE)await node('scripts/release-queue.mjs','verify')
   const branch=dry?undefined:await prepare()
+  // Check before accepting files, downloading tiles or uploading anything.
+  // Only the reporting job can dispatch another release.
+  const built=take&&JSON.parse(await readFile(take+'/release.json','utf8'))
+  const tip=take&&git('rev-parse','origin/main')
+  if(take&&built.base&&await needsRebuild(built.base,tip,head)){
+    if(!process.env.MODEL_STAGE||process.env.OPERATION!=='release')
+      throw Error('The inputs to the model build changed. Start a new release.')
+    say('Main changed the model inputs. Requesting a new build of the approved commit.')
+    return appendFile(process.env.GITHUB_OUTPUT,'rebuild=true\n')
+  }
   prepared=!dry
   // Main may have brought a new library. Find out before the long part.
   await checkInstalled()
@@ -225,15 +235,11 @@ async function main(){
   let images,review
   if(take){
     say('Checking the build of '+names)
-    const built=JSON.parse(await readFile(take+'/release.json','utf8'))
-    const tip=git('rev-parse','origin/main')
     let baseline,expected=from
     if(built.base&&built.base!==tip){
-      if(!compatible(built.base,tip,head))throw Error('The inputs to the model build changed. Start a new release.')
       const tree=git('merge-tree','--write-tree',built.base,head)
       expected=inputs(tree)
       const old=await release(JSON.parse(git('show',built.base+':tiles.json')))
-      if(!await sameSurvey(built.base,tip))throw Error('The survey changed after rendering')
       baseline=async file=>JSON.parse(await readPinned(old,file.slice('tiles/'.length)))
     }
     images=await accept(take,models,expected,lots,baseline)
