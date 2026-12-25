@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-sofitel-philadelphia/sofitel-philadelphia",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original illustrative model of the 14-storey hotel at 120 South 17th Street, the former Philadelphia Stock Exchange (Vincent Kling & Associates, mid 1960s, enlarged and converted by Brennan Beer Gorman, opened 2000-01). Measured from USGS lidar flown in 2015: position and 8.95 degree rotation, 94.6 by 20.4 m outline with the northeast notch, main deck at 57.95 m and parapet at 58.4 m, west roof at 51.5 m with 55.7 to 56.4 m screens, the 17th Street equipment well, equipment returns up to 59.7 m, ledges at 11.4 m and every 3.66 m above, the 7.03 m bay spacing on Sansom Street, both canopies and the awning zone. Alley window spacing of 4.48 m is inferred from sparse ledge returns. Estimated by eye: window head heights, soffit slopes, pier widths, mullions, ground-floor glazing and lobby setback, slot windows, party-wall joints, alley doors, small rooftop shapes, colors and which rooms are lit. The west screen finish is interpreted. The city 2015 and 2025 aerials were viewed only, to confirm the roof layout. They were not traced or measured. The City of Philadelphia footprint was looked up to confirm the building at this address, and its numbers do not shape the model. Lettering and logos are omitted and the canopy fascias stay blank. The live map check notes the rear alley as close to the lot. The rear wall stands on that alley, whose mapped centerline runs about 2.4 m from the surveyed wall, inside the 2.5 m check margin. The model draws no paving there and was not moved. The site is flat in the model, with about 0.3 m of real fall toward 17th Street. Street trees, sidewalks and streets are left to the live map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, classes 1 and 2 within 130 m of -75.1696, 39.9509",
+      "use": "Placement, outline, facade ledges, canopies, roof levels, equipment and grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 overhead imagery, viewed for the dark main roof, west roof well with long duct and frame, two fans in the 17th Street well and light canopy slabs",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2015_3in/MapServer",
+      "use": "City of Philadelphia 2015 overhead imagery, viewed to confirm the same roof layout in the lidar year",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://opendataphilly.org/datasets/building-footprints/",
+      "use": "City building record 116-22 S 17th St named Sofitel, used only to confirm the building at the address",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://all.accor.com/hotel/2741/index.en.shtml",
+      "use": "Current name, address and that the hotel takes bookings in December 2026",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://barbaracampagna.com/tag/sofitel-hotel/",
+      "use": "Architects, history and two 2013 street photos, viewed for ribbon windows, piers, slot windows, blank attic, canopy and awnings",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.hospitalitynet.org/news/4004861/new-sofitel-philadelphia-makes-its-debut-first-new-sofitel-developed-by-accor-in-north-america-in-more-than-10-years",
+      "use": "Limestone and glass exterior, 14 floors and conversion with an added adjacent site",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.philadelphiabuildings.org/pab/app/pj_display.cfm/15234",
+      "use": "Building identity as the former Philadelphia Stock Exchange Building",
+      "terms": "reference-only"
+    }
+  ]
+}
