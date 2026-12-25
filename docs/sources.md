@@ -45,7 +45,7 @@ Put an entry like this in the lot register's `datasets`. Substitute the actual i
 Credit Wikidata contributors in the lot's `city.json` sources. With the lot environment set, pass the UUID after the dollar sign in the chosen `claims.P625[].id` to `cite` after creating the model.
 
 ```sh
-npm run model -- cite paris eiffel-tower tower-position \
+npm run model -- cite paris-eiffel-tower eiffel-tower tower-position \
   "Q243 revision 2582517712, P625 statement 9FC2F889-8A5B-47C7-B4DA-90C6A6562137" \
   "WGS84 center of tower and plaza"
 ```
