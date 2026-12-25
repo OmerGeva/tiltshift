@@ -42,7 +42,7 @@ const run=(env,command,...args)=>new Promise((done,fail)=>{
 const node=(...args)=>run(bare,process.execPath,...args)
 const lotEnv=project=>({...bare,TILTSHIFT_PROJECT:'examples/'+project,TILTSHIFT_OUT:lotFolder(project)})
 const read=(command,...args)=>{
-  const {status,stdout,stderr,error}=spawnSync(command,args,{encoding:'utf8'})
+  const {status,stdout,stderr,error}=spawnSync(command,args,{encoding:'utf8',maxBuffer:32*1024*1024})
   if(error||status)throw error??Error(`${command} ${args.slice(0,2).join(' ')} failed\n${stderr.trim()}`)
   return stdout.trim()
 }
