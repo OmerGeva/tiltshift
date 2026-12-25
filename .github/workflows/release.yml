@@ -12,6 +12,10 @@ on:
         type: choice
         options: [release, prepare, stage]
         default: release
+      approved_at:
+        description: Original release checkbox edit time for latency reporting only
+        type: string
+        required: false
       prepared_run:
         description: Optional run with a signed, staged release for this commit
         required: false
@@ -273,6 +277,8 @@ jobs:
     timeout-minutes: 45
     permissions: {contents: write, pull-requests: write, checks: write, actions: write}
     env:
+      APPROVED_AT: ${{ inputs.approved_at }}
+      PREPARED_RUN: ${{ inputs.prepared_run }}
       REPLAN_COUNT: ${{ inputs.replan_count }}
       BASE: ${{ needs.plan.outputs.base }}
       TREE: ${{ needs.plan.outputs.tree }}
@@ -331,7 +337,6 @@ jobs:
         id: activate
         env:
           BASE: ${{ inputs.prepared_run && github.sha || needs.stage.outputs.base || needs.plan.outputs.base }}
-          PREPARED_RUN: ${{ inputs.prepared_run }}
           DOWNLOAD: ${{ steps.prepared.outcome }}
           CACHED_CATALOG: ${{ needs.plan.outputs.catalog_run }}
           GH_TOKEN: ${{ github.token }}
@@ -379,6 +384,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OPERATION: ${{ inputs.operation }}
+          APPROVED_AT: ${{ inputs.approved_at }}
           REPLAN_COUNT: ${{ inputs.replan_count }}
       - if: always() && inputs.operation == 'release'
         run: node scripts/release-comment.mjs report "$STATE"

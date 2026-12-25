@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process'
 import {gunzipSync} from 'node:zlib'
 import {createHash,randomUUID} from 'node:crypto'
-import {readFile,writeFile} from 'node:fs/promises'
+import {appendFile,readFile,writeFile} from 'node:fs/promises'
 import {liveRelease} from './release-check.mjs'
 
 const origin='https://tiltshiftmaps.com'
@@ -120,7 +120,19 @@ export async function previousHead(){
   return r.json()
 }
 
+// Include GitHub dispatch, queueing and retries. Edge checks and the ledger
+// write finish later, so keep those out of the activation measurement.
+export function approvalTiming(start,activated,verified,prepared){
+  const click=Date.parse(start)
+  if(!Number.isFinite(click)||click>activated||activated>verified)return ''
+  const seconds=end=>Math.round((end-click)/1000)+'s'
+  return 'Release from checkbox · '+(prepared?'staged':'regular')+'\n\n'+
+    '- Cloudflare activation in '+seconds(activated)+'\n'+
+    '- Live revision recorded in '+seconds(verified)+'\n'
+}
+
 export async function recordLive({release,bearer,lots},out='.cache/site'){
+  const activated=Date.now()
   const code=await readFile(out+'/instant/chunk.js','utf8')
   const text=async path=>download(origin+path).then(r=>r.text()).catch(()=>'')
   for(let attempt=0;attempt<30;attempt++){
@@ -130,6 +142,11 @@ export async function recordLive({release,bearer,lots},out='.cache/site'){
         headers:{Authorization:bearer},redirect:'error',signal:AbortSignal.timeout(30000)}).catch(()=>null)
       if(result?.ok&&(await result.json()).id===release.id){
         console.log('Recorded production model history '+release.id)
+        const timing=approvalTiming(process.env.APPROVED_AT,activated,Date.now(),process.env.PREPARED_RUN)
+        if(timing&&process.env.GITHUB_STEP_SUMMARY){
+          console.log(timing)
+          await appendFile(process.env.GITHUB_STEP_SUMMARY,timing).catch(()=>console.warn('Release timing summary unavailable'))
+        }
         return
       }
       if(result?.status===409)throw Error('Ledger changed during deploy. Rebuild from current main.')

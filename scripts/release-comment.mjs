@@ -114,6 +114,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     if(now.head.sha!==head)return put(comment(now.head.sha))
     put(comment(head,'queued',`https://github.com/${repo}/actions/workflows/release.yml`))
     const inputs={pull_request:String(number),head}
+    if(event.comment.updated_at)inputs.approved_at=event.comment.updated_at
     const ready=staged.exec(event.comment.body)
     if(ready&&now.base.sha===ready[2])inputs.prepared_run=ready[1]
     try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs})}
