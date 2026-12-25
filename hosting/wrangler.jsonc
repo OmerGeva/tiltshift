@@ -13,11 +13,14 @@
   // Uploaded captures expire after 30 days. WebGL lab sessions are preview-only.
   "r2_buckets": [{"binding":"SHOTS","bucket_name":"tiltshift-map-shares"}],
   "d1_databases": [{"binding":"AUTHORSHIP","database_name":"tiltshift-authorship","database_id":"823fcbbd-19fd-4188-b5a8-779d74f94090"}],
-  "ratelimits": [{"name":"SHARE_LIMIT","namespace_id":"128","simple":{"limit":15,"period":60}}],
+  "ratelimits": [{"name":"SHARE_LIMIT","namespace_id":"128","simple":{"limit":15,"period":60}},
+    // Address suggestions, for each visitor and for everybody at one location.
+    {"name":"SEARCH_LIMIT","namespace_id":"129","simple":{"limit":60,"period":60}},
+    {"name":"SEARCH_TOTAL","namespace_id":"130","simple":{"limit":240,"period":60}}],
   "assets": {
     "directory": "../.cache/site",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/map", "/snapshot", "/buildings/*", "/*.js", "/*.mjs", "/*.css", "/start/*.json", "/hello/*", "/api/authorship/*", "/api/models/*"]
+    "run_worker_first": ["/", "/map", "/snapshot", "/search", "/buildings/*", "/*.js", "/*.mjs", "/*.css", "/start/*.json", "/hello/*", "/api/authorship/*", "/api/models/*"]
   },
   "routes": [
     {"pattern": "tiltshiftmaps.com", "custom_domain": true},
