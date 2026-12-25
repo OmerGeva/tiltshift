@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/one-hawthorne",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Hawthorne, 1 Hawthorne Street (formerly 645 Howard Street), a 24-storey residential tower completed in 2010. DataSF gives the footprint and mask. Measured from USGS laser returns, above a 9.2 m ground datum: stone blocks at 11.05 and 26.05 m, glass undersides near 13.5 and 28.35 m, floor spacing near 2.9 and 2.975 m, roof deck 73.4 m, parapet 74.5 m, roof rooms 78.4 and 79.1 m, lift housing 84.05 m, wall and balcony positions, slanted Howard Street glass, plant frame and planters. Estimated: window sizes, curtain wall bay widths, stone joints, shopfronts, entrance canopy details, rear windows, inset rear balconies, cooling units, planting, colors and night occupancy. Bays and stone window rows were counted by eye from photos. The lettering above the entrance canopy is left out. Street trees and neighboring buildings stay with the map.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 5 to 8 February 2025, CC0-1.0 per https://www.fisheries.noaa.gov/inport/item/75476. Checked the slanted Howard end, pale parapets, speckled roof paving, three hedged seating areas on the Hawthorne side, long white roof rooms with a higher lift housing, open dark plant frame at the rear and the low neighboring roof to the northeast. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://willisconstruction.com/?p=3740",
+      "use": "Precast contractor's page and photos. Architect EHDD, contractor Webcor, tan precast and limestone, pale spandrels and mullions. Counted four window bays on Howard Street, three on the Hawthorne corner, seven upper stone floors, balcony stacks, recessed glass floors and the canopy. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socketsite.com/?p=4072",
+      "use": "Photo of 19 October 2009. Checked the Hawthorne Street elevation, two tall balcony stacks, glass bay above the southeast stack and plain end wall. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socketsite.com/archives/2008/02/one_hawthorne_the_design_and_some_details_of_whats_comi.html",
+      "use": "Former address 645 Howard, 24 storeys and 165 homes. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nonaehyaei.com/san-francisco-real-estate-blog/discover-one-hawthorne-luxury-condo-living-in-the-heart-of-san-francisco",
+      "use": "Photo of the finished tower. Checked glass colors, metal frames, the separate narrow bay on Howard Street and balconies. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3735A001 carries 645 Howard Street, with condominium lots at 1 Hawthorne Street. Address check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002860, mblr SF3735A001. Filtered row 2859, pack san-francisco/3/2_2/63",
+      "use": "Location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 10, 120 m square centred on -122.3989049, 37.7857732",
+      "use": "Wall faces, floor lines, balcony stacks, setbacks, parapets, roof rooms, plant frame, planters and maximum height above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

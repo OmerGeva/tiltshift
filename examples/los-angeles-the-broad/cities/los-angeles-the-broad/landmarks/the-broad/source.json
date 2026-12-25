@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "los-angeles-the-broad/the-broad",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Broad, 221 South Grand Avenue, the 2015 museum only. Measured from 2023 USGS lidar: centre, 52.2 degree angle, 58.8 by 60.1 m outline, veil rim 23.25 m and skylight crowns 23.95 m above Grand Avenue grade (117.45 m NAVD88), roof deck 21.85 m, corner lifts of about 6.2, 7.6, 4.2 and 4.2 m, touchdown positions, oculus centre, diagonal skylight rows 3.04 m apart along each edge, drainage joints and the pit beside 2nd Street. Estimated by eye: lattice pitch, slot shape, veil thickness, oculus depth and window size, lobby glass, Hope Street service wall, colours and night lighting. The site is flat in the model; 2nd Street really falls about 4 m toward Hope Street, so the lower north wall is not shown. The expansion under construction to the northwest, the plaza, its olive trees and all lettering are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 33 nodes to depth 12 intersecting an 85 m half-width square about -118.25055555, 34.05444444. Classes 7 and 18 excluded.",
+      "use": "Position, angle, wall extents, lifted veil corners, oculus position, roof and skylight levels and spacing",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-13163681.6,4036024.9,-13163501.6,4036204.9&bboxSR=3857&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "Overhead photo. USGS The National Map, USGS Imagery Only, capture date not given. Near-square pale roof, vacant paved deck on the Hope Street side, open plaza to the southwest, no link to neighbours. Too coarse to resolve single skylights. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Broad",
+      "use": "Name, address, 2015 opening, architects, veil and vault concept, 318 skylight monitors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.thebroad.org/press/broad-marks-milestone-its-expansion-project-it-places-final-steel-beam-its-new-downtown-la",
+      "use": "The expansion was topped out in May 2026 and remains unfinished, so it is excluded."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q17060100.json?revision=2548029390",
+      "use": "Identity check only. Its P625 position is an English Wikipedia import and was not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Broad_(July_2026).jpg",
+      "use": "Current Grand Avenue and plaza sides: slot direction, lifted corners, oculus."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Broad_(Los_Angeles)_July_2022.JPG",
+      "use": "Hope Street side: slots fall to the right, staggered leaf-shaped cells."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Broad_Museum_LA.JPG",
+      "use": "2nd Street side: long diagonal slots between level seams."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Broad_%26_Walt_Disney_Concert_Hall_(July_2026).jpg",
+      "use": "Veil relief and smooth lower lip near the north corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Nighttime_view_of_the_Broad_in_LA,_corner_dllu.jpg",
+      "use": "Night: warm wash on the veil, dark slots, lit entry lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Nighttime_view_of_the_Broad_in_LA,_front_dllu.jpg",
+      "use": "Oculus glazing and recessed lobby glass."
+    }
+  ]
+}

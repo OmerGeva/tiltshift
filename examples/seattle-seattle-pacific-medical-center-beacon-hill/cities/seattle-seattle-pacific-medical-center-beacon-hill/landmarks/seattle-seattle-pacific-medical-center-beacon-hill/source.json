@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-pacific-medical-center-beacon-hill/seattle-seattle-pacific-medical-center-beacon-hill",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Pacific Tower, 1200 12th Avenue South, the former U.S. Marine Hospital and Pacific Medical Center. Measured from 2021 lidar: position, orientation (0.1 degree clockwise of true north), outline, the main roof tiers and parapets, larger plant rooms, the round north addition, the low east annexes and the 18 m flagpole. Roof levels above the south entrance are 27.8 m on the end wings, 44.2 m on the shoulders, 56.6 m on the tower deck, 58.3 m at the tower parapet and 60.6 m at the highest fin. The live map ground is flat, so the lower storey exposed on the north slope, about 6.3 m below the entrance, is not shown. Published heights of 220 and 239 feet are consistent with a lower datum. Estimated by eye: storey spacing of 3.75 m, window sizes and bays, brick colors, spandrels, terra cotta, portal depth and detail, planting, small rooftop units and flag size. Windows on the east annex, the end walls and the north laboratory wings are illustrative because no clear permitted photo of them was found. Overhead comparison used USGS NAIP imagery, whose tower shadow hides much of the northwest roof, so that part follows lidar alone. The separate west parking deck and the newer housing on the north lot are left to the live map. The facade carving is reduced to plain blocks, and sign lettering, the anchor and the caduceus are left out. Lit windows are illustrative. A straight-down render agrees with the overhead on the notched tower, plant rooms, forward end wings, dark low roof and pale annex. The lot check notes a mapped service lane that ends about 1 m from the measured southeast corner of the annex. That wall follows the lidar, so the lot line there stays half a metre outside it. A small low entry on the east side of the annex is also left to the live map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 46 nodes around 47.5928, -122.3158. 943,231 returns in a 260 m square. Noise classes 7 and 18 excluded. EPSG 3857 converted to UTM zone 10N. Heights relative to the median class 2 return at the south entrance, 86.0 m.",
+      "use": "Position, angle, outline, roof tiers, parapets, rooftop equipment, flagpole and entrance grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3178,47.5915,-122.3138,47.5942&bboxSR=4326&imageSR=3857&size=1200,1200&format=jpg&f=image",
+      "use": "USGS The National Map, NAIP Plus overhead. The service gave no capture date for this view. Visual comparison only. Notched tower with a sunken roof deck, stepped shoulders with pale plant rooms, end wings reaching south, a round-fronted north addition, a dark low roof and a pale annex to the east, and a separate parking deck to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/79002543_text",
+      "use": "National Register nomination, 1979. Sixteen-storey tower, thirteen-storey shoulders, seven-storey end units, three-storey 1953 east annex, brick on reinforced concrete, piers and woven spandrels, horizontal bands and chamfered corner windows, bronze and glass entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Pacific_Tower_(Seattle)",
+      "use": "Current name, address, 1932 completion, 1991 to 1994 north addition, later alterations and the 239-foot published height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Medical_Center_pano_01_crop.jpg",
+      "use": "South front. Window bays and rows, pier rhythm, corner windows, banding, crown, portal and flagpole, by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bethmichiel.blogspot.com/2018/06/usa-pacific-tower-art-deco-landmark-in.html",
+      "use": "2018 street views. North addition with a glazed center bay between brick piers and curved glass beside it, and the folded glass screen over the south entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://buildingsdb.com/WA/seattle/pacific-tower",
+      "use": "South front photo and the 220-foot published height."
+    }
+  ]
+}

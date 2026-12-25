@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-butler-garage/butler-garage",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Butler Garage, 114 James Street, also listed as 601 and 605 2nd Avenue, Seattle. Measured from the 2021 USGS point cloud: a 32.75 by 35.2 m plan at 31.4 degrees, 2.6 m floor spacing, roof decks 29.6 to 31.05 m, cornice 32.25 m and penthouse about 34.95 m above a mean street grade of 12.1 m in the survey datum. The sidewalks fall about 3 m from the north corner to the alley. The lot is modeled flat at the mean grade, so the lowest storey is about 1.5 m short at the alley and 1.5 m tall at the north corner. Bay widths, pier sizes, flutes, openings, stone and brick infill, awnings, shopfronts, colors, night lighting and parked cars are estimates or original simplifications from public photos. The north and alley walls were not seen in photos and repeat a plain version of the street bays. The entrance fascia and corner blade are blank. The lot check reports a service road touching the lot. On the live map the garage driveway ends at the James Street entrance and the alley runs along the west wall, so both meet the building itself. The lot edge is already 0.2 m from the alley wall. Sign lettering, the separate street pylon, sidewalks and trees are omitted. Overhead comparison used public domain USGS imagery, which is coarse at this scale and shows the deck, the penthouse and the gaps to the north and west neighbors. Newer King County orthophotos are licensed from EagleView and were not used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 entwine tiles listed by digest in the lot register. 329,477 returns in a 150 m square centered at 47.60225, -122.33300, noise class 7 excluded from fitting.",
+      "use": "Position, 31.4 degree angle, wall planes, 2.6 m floor spacing, deck levels, cornice, penthouse and surrounding grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-13618158.5,6040825.43,-13617936.04,6041047.9&bboxSR=3857&imageSR=3857&size=800,800&format=jpg&f=image",
+      "use": "USGS The National Map, USGSImageryOnly overhead. Capture date not stated by the service. Visual comparison only: near-square light deck, one dark penthouse south of center, narrow gap to the north neighbor and an alley to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FL/6761a4a40cbad67e7cbd47c7_flyer_wa_seattle_butler_garage_ps.pdf",
+      "use": "Leasing flyer with two oblique photos. Facts only: eight rows of openings, six James Street bays, four 2nd Avenue bays, fluted spandrels, flared piers under a thin roof slab, stone base with brick infill, entrance, arched door and green awnings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/4640",
+      "use": "Pacific Coast Architecture Database. Location, 1889 to 1890 construction, two retained ashlar storeys, reconstruction in 2000 and 12 levels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://unicoprop.com/properties/butler-garage",
+      "use": "Unico Properties. Current name, 114 James Street address, 451 stalls and surviving hotel facade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Butler_Hotel",
+      "use": "History of the hotel and the two lower floors kept in the garage."
+    }
+  ]
+}

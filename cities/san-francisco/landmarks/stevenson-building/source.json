@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/stevenson-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Stevenson Building, 601-609 Mission Street and 118 Second Street, 1907, six stories. Position and replacement mask use the DataSF footprint. USGS lidar measured the street wall planes, party walls, window-sill and belt-course heights, roof deck (24.1-24.6 m, drawn flat at 24.3 m), parapet (25.55 m), cornice edge (0.85 m out), fire escape levels and extent, two penthouses to 27.95 and 28.2 m, five pyramid skylights and the larger rooftop units. A thin stack reaches 28.6 m. Heights are above median sidewalk ground on both streets. Noise returns were excluded. Window widths and heads, bay spacing, arches, shopfront divisions, entrance hood, moulding profiles, colors, equipment identities and lit rooms are estimates by eye. The street photos date from 2007. Permits show shopfront doors and windows changed in 2013, so the ground floor is approximate. The old corner blade sign has no lidar returns and is left out. All lettering is omitted. The 2025 NOAA overhead photo leans, so it confirms the roof layout, skylights and neighbors but no dimensions.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Overhead photo. NOAA NGS four-band orthomosaic, captured 5-8 February 2025, 0.25 m, CC0. Building still standing. Pale flat roof open to both streets, white street parapet, five pyramid skylights, equipment rows between them, a penthouse at the Second Street rear corner, taller neighbor to the southwest and lower white roof to the southeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3722001.pdf",
+      "use": "Planning survey record. Name, address, 1907 date, six stories, four Mission Street bays, five Second Street bays, paired double-hung windows, second-floor segmental arches, west entrance hood, dentils and metal cornice. September 2007 photos of both fronts for proportions, colors and fire escape."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 3722001. Current office use, 601-609 Mission Street, 1907, six stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3722001, address 118 Second Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3722, lot 001. 2013 shopfront door changes, 2018 reroofing. No demolition permit in the 60 latest records."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004366, filtered row 4365 (zero-based). Pack san-francisco/3/2_2/19",
+      "use": "Site, outline, orientation and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns through octree depth 10 within 38 m east-west and north-south of -122.3997711, 37.7876855",
+      "use": "Wall planes, ledge heights, cornice edge, fire escape levels, roof deck and rooftop volumes",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

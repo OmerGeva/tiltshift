@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "singapore-city-square-mall/city-square-mall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original simplified model of City Square Mall, 180 Kitchener Road, Singapore 208539. Google Open Buildings v3 records, which are machine inferred and not surveyed, give the approximate hall outline (96.8 by 34.0 m), bearing, three annex strips (about 60 m deep, 46 m wide together) and roof pavilion (28.8 by 17.3 m). Those outlines trace roofs that lean in the source imagery. The hall and annex appear 7.8 m apart although they nearly adjoin, taken by eye as 2.5 m. With the estimated roof heights this gives about 0.48 m of lean per metre, so the hall was moved 14.7 m toward Kitchener Road and drawn 30 m deep, and the annex and pavilion were moved back by their own heights. Placement is approximate, within several metres. No permitted height survey was found. All heights are estimates from storey counts and photo proportions: ground floor 5.5 m, Kitchener Road block 17 m, sky park 30.5 m, vault crest about 35.5 m, office roofs 44 to 48 m, top of fin supports about 50.7 m. The Kitchener Road front block, north wing, canted corners, facade bays, colours, planting, roof plant and night lighting are also estimates. The City Green park, station canopies and public art are left out, and sign panels are blank. Overhead photo: none usable. OpenAerialMap returned zero scenes for the site on 2026-12-25, no reuse grant was found for Singapore Land Authority orthophotos, and Commons held no overhead view in the results checked. A commercial satellite image reproduced in the student report was not used. An oblique photo there was checked by eye for roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V64+GJJC, confidence 0.9526",
+      "use": "Hall placement and bearing, and approximate 96.8 by 34.0 m roof outline before lean correction",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V64+MP9X (0.9336), 6PH58V64+JQQ6 (0.9108), 6PH58V64+HRWR (0.9178)",
+      "use": "Approximate plan of the three parallel annex strips",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V64+MHHQ, confidence 0.9264",
+      "use": "Approximate plan and position of the roof terrace pavilion",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/City_Square_Mall",
+      "use": "Name, address, architect Ong and Ong, 2009 opening and stated floor count"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.meinhardt.com.sg/projects/city-square-mall/",
+      "use": "Six-storey retail mall and nine-storey commercial building, with location at Serangoon and Kitchener Roads"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cdl.com.sg/newsroom/city-square-mall-unveils-s-50-million-revamp-with-first-of-its-kind-community-wellness-facility-enhanced-green-spaces-and-expanded-f-b-offerings-reinforcing-its-role-as-a-community-hub",
+      "use": "Current name, operation in 2026, completed renovation and the Singapore Sustainability Academy on the roof terrace"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.slideshare.net/slideshow/building-science-report-singapore-final-37078615/37078615",
+      "use": "Student report, 2014. Visual check of street frontages, vaulted roof with rooflights, three-part annex, fin screen, sky park and facade materials. No drawing was traced, scaled or imported"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Square_Mall_at_night,_Singapore,_December_2025.jpg",
+      "use": "December 2025 visual check of the bronze cladding, canted entrance, balconies, steps, columns and night lighting"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Square_Mall_X%27mas2010_-_panoramio.jpg",
+      "use": "Visual check of the park facade, bronze shop box, atrium glass and glass awning"
+    }
+  ]
+}

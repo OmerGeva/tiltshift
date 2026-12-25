@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-the-martin/the-martin",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Martin, 2105 5th Avenue, Seattle, a 24-story apartment tower at the northwest corner of 5th Avenue and Lenora Street, completed in October 2013. Measured from 2021 federal lidar: position, 138.6 degree angle, 28.8 by 33 m main body, northwest wing to x 17.6 m, garage bay to x 18.9 m, podium 17 to 18 m with its alley wall 0.8 m behind the tower, 2.93 m apartment floor spacing, three balcony recesses or corners, roof deck 73 m, parapets 73.7 to 74.3 m, lower wing terrace 70.1 m, two red fins 76.7 m, penthouse 77.2 m, open equipment screen 79.7 m and core 83.9 m, all above the 5th Avenue grade. Estimated: window widths and grouping, alley and northwest elevations, mesh spacing, garage openings, shopfront divisions, canopy depth, fin outreach, planters, roof furniture and lit rooms. The site rises about 1.6 m from 5th Avenue to the alley and is modeled flat. Sign lettering and rooftop antennas are omitted. The site lies inside the southeast corner of the seattle-arena survey frame, which has no named model here. This is a separate standalone lot as assigned.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 27 octree nodes meeting a 170 m half-width window around the site. Noise classes 7 and 18 excluded. Local frame centred on the roof returns, angle fitted at 138.6 degrees",
+      "use": "Position, angle, footprint, recesses, floor spacing, podium, roof levels and rooftop structures. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=6292870-PH",
+      "use": "City of Seattle building permits. New residential and retail building at 2105 5th Ave, 188 units, permit completed 2013-10-08. Used to confirm the address, existence and approximate location."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vulcanrealestate.com/projects/the-martin/",
+      "use": "Developer page and photographs, 2013 and 2014. 24 stories, corner location, pale metal and glass bays, dark mesh podium, red fins and balconies, garage bay, roof lounge. Viewed for facts only, not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.34182,47.61394,-122.34022,47.61502&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "USGS and USDA NAIP overhead, m_4712230_nw_10_1_20170815, captured 2017-08-15 at 1 m. Visual comparison only. White service roof toward 5th Avenue, L-shaped planted deck along Lenora Street and the alley, stepped northwest wing, red fins at two edges, low roof adjoining on the northwest."
+    }
+  ]
+}

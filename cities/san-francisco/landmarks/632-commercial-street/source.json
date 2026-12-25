@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/632-commercial-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "632 Commercial Street (632-634 on the parcel), a five-story office building assessed as built in 1907. Measured: USGS laser returns give a 10.8 by 18 m plan, cornice about 16.3 m, main roof 20.9 m, parapet and mansard crest 21.8 m, skylight ridges 21.5 and 21.75 m, a stepped lift and stair head at 22.3, 23.15 and 23.7 m, condensers to 24.7 m and fire balconies near 4.8, 8.55, 12.45 and 17.05 m, all above local ground at 8.0 m NAVD88. Dormer spacing, the rear lightwell and small roof units also come from those returns. The city footprint stops about 1 m short of the laser front and overlaps the rear neighbor, so the laser extents are used. Isolated returns up to 28 m are classified as noise and omitted. Estimated: opening sizes, pier widths, storefront bars, side and rear windows, lower east wall, ironwork pattern, small vents, dish, colors and room lighting. The angled entrance recess is simplified to a flat front. One generic map lamp that crossed the lowest fire balcony is cleared. Lettering, logos and old painted wall signs are omitted. Overhead check: USDA NAIP of 2022-05-18 at 0.6 m through The National Map. Skylights, west stair head, rear lightwell and neighbor gaps agree with a straight-down preview. Its coarse pixels limit small roof details. Original geometry, no photo or plan tracing and no textures.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0036234, block/lot 0227030, filtered row 36233. Pack san-francisco/3/2_3/179",
+      "use": "Identity, location, orientation check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths within 32 m of -122.4037254, 37.7942913",
+      "use": "Plan extents, orientation, ground, cornice, mansard, dormer, roof, skylight, penthouse, equipment and fire balcony positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP m_3712213_se_10_060_20220518, 0.6 m, captured 2022-05-18. Checked the pale flat roof, bright west penthouse strip, long north-south skylight, wider southeast skylight, rear lightwell, open garden to the west and tower podium to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.avisonyoung.us/properties/632-commercial-street-for-sale",
+      "use": "Exterior views and sale summary. Noted five stories, cream stucco, four window bays, arched fourth-floor heads, slate mansard with four round-headed dormers, dark casements, iron guards, fire balconies on the east bay, black plinth and two storefronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for block 0227 lot 030. Confirmed the address, five stories, office use, 1989 window enlargement and work continuing through November 2026, with no demolition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor entry for parcel 0227030. Checked 1907 construction and address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0227030. Confirmed 632-634 Commercial Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Commercial_Street_1.jpg",
+      "use": "Street view west along Commercial Street. Noted the fire balconies and the darker masonry of the exposed upper east wall."
+    }
+  ]
+}

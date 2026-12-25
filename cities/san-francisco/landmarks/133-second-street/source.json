@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/133-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "133 Second Street, also 95 Minna Street, the four-story brick Morton L. Cook Building of 1906 by William Curlett. Measured: DataSF footprint, parcel and replacement mask; USGS laser wall planes (9.1 by 24.5 m), shopfront cornice (5.4 m), third-floor sill course (9.2 m), main cornice ledge (17.0 m) and its 0.75 m projection, parapet (18.1 m), sloping roof deck (16.2-16.75 m) and rooftop volumes to 19.5 m, above Second Street ground at 7.17 m. Laser features were moved 0.3 m on both local axes to register with the footprint. Estimated by eye: window sizes and spacing, fire escape position, quoins, modillion count, shopfront divisions, awning, duct route below the roof, chimney and equipment identities, colors, lamps and occupied rooms. The rear and party walls are left plain for lack of evidence. The shopfront follows a photo that shows a striped awning; a 2026 tenant permit may since have changed it. Original simplified geometry. The sign band is blank and all lettering, blade signs and tenant logos are omitted. The 2025 overhead photo is softly focused, and shadow hides part of the rear roof.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 17364 (sf16_bldgid 201006.0017365, parcel 3721051). Pack san-francisco/3/2_2/35",
+      "use": "Building location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, returns through octree depth 11 within 45 m of -122.398979, 37.787676, class 18 excluded",
+      "use": "Wall planes, shopfront cornice, sill course, main cornice, parapet, roof slope and rooftop volumes.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Overhead photo. NOAA NGS four-band orthomosaic, captured February 2025, 0.25 m. Building still standing. Long, narrow pale roof with pale street parapets, a cluster of rooftop units and a duct toward the Minna Street side of the rear half, the taller Rincon Building tight on the southeast and a separate low structure behind."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3721051.pdf",
+      "use": "Planning survey record with 2007 photo. Identity, 1906 date, four stories, brick, three Minna Street bays, segmental windows, quoined pilasters, cast iron shopfront columns, northernmost entrance and modillioned metal cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/5c8bcdc8-9079-4729-9007-202dc9791c4b",
+      "use": "National Register district nomination, entry 11. Architect William Curlett, 1906, four stories, light tan brick and corner quoins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/soma/133_137_second_street.jpg",
+      "use": "Corner view after the transit center opened. Dark painted street floor, striped awning, four bays on Second Street, fire escape, large duct near the rear of Minna Street and pale parapet, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 3721051. Address, 1906 year built and four stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3721 lot 051 through 2026. Both street addresses, four existing stories, rooftop kitchen blowers and no demolition of the building."
+    }
+  ]
+}

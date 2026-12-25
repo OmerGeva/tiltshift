@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-frye-art-museum/frye-art-museum",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the Frye Art Museum, 704 Terry Avenue, Seattle. Measured from USGS 2021 lidar: position, 58 degree clockwise bearing, roof extents (about 0.3 m), courtyard, skylight wells, roof boxes, rotunda drum (radius about 5.1 m, glass-block ring about 4.6 m) and heights above the Terry Avenue grade at 97.6 m in the lidar datum: canopy 6.3 m, original galleries 7.8 to 8.1 m, Cherry and Boren blocks 9.55 m, rotunda 14.85 m. The real site climbs roughly 3 m from Terry to Boren. The lot is flat, so rear walls are drawn from the Terry level and look taller than in reality. Estimated by eye: facade bay spacing, portal fins, ramp, glazing divisions, panel joints, colors, sunshades, lit rooms, pools, north wing openings and planting. Lidar cannot see under the canopy or trees. The display box on Boren keeps a blank panel. All lettering, banners and artworks, including the sidewalk pieces, are omitted. City of Seattle building outlines were viewed while checking the site but their terms carry no clear reuse grant, so no coordinate or dimension from them is used. Wikidata Q5506587 has an imported coordinate and is not used. The live map draws a service lane about 2 m from the rear gallery wall, so the lot check reports a road there. The lot already stops 0.3 m from that wall and lidar shows open pavement beside it, so the measured wall stays.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT nodes to depth 10 within 95 m of 122.32415 W, 47.6072 N, first and ground returns gridded at 0.25 m",
+      "use": "Placement, bearing, roof plan, roof and rotunda heights, courtyard and grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, public domain, catalog tile m_4712230_nw_10_1_20170815, dated 2017-08-15. Checked the white roofs, three parallel skylight strips, open north court, long narrow Terry canopy, dark slot beside the rotunda, Boren projection and the separate gray-roofed neighbor to the north. No pixel measurements or tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/image/60/",
+      "use": "Photo by Joe Mabel, February 15, 2007. Checked the Terry Avenue arcade, portal fins, thin metal roof edge, tall paired windows, tan concrete drum with vertical joints and glass-block ring. Judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://fryemuseum.org/blog/art-is-all-around-a-self-guided-tour",
+      "use": "Checked the ramp, arcade, pools, court screen, moss mound, rotunda and the Boren Avenue panel box and cast wall panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://fryemuseum.org/visit",
+      "use": "Checked the current name, address and that the museum operates, December 25, 2026."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.historylink.org/file/3711",
+      "use": "Checked the 1952 opening by Paul Thiry and 1997 Olson Sundberg remodel."
+    }
+  ]
+}

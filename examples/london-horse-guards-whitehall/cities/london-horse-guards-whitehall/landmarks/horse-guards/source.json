@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "london-horse-guards-whitehall/horse-guards",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Horse Guards, Whitehall, London SW1A, built 1750-59 to William Kent's design. OS OpenMap Local gives the position, the axis, a forecourt about 28 m wide, 11.4 m deep street wings, a northern extent about 44 m from the axis and 41 m from Whitehall to the generalized parade line. OS merges Horse Guards with its neighbours, so the southern extent is estimated by mirroring the north, and wall steps are estimates. The straight OS line is read as the set-back arcade. The main block and end wings project about 7 m past it, estimated from the listing and photographs and rechecked after the live-map review showed the first draft too shallow. The model is 88.4 by 48.8 m. No permitted height data was in the register. All heights are estimates from storey counts and proportions judged by eye against the published 2.26 m clock dials: main cornice 14 m, angle pavilions 19.7 m, end wing pediments 15.3 m, clock tower and vane 33 m. Window rhythm, chimneys, roofs, gatehouses and night lighting are simplified original work. The carved Royal Arms, sign lettering, flag designs and dial numerals are left out. Statues on the parade ground and neighbouring buildings are not modelled. Overhead: an oblique MOD aerial view was inspected. No usable vertical photo was found. The Environment Agency index lists 2008 40 cm RGB (Ortho-RGB-40CM-2008-TQ38sw.zip) and 2012 night imagery covering the site, but its map service returns only the index and the images are ECW archives that this checkout cannot open. The live map draws a service road through the central arch. It is the real public passage, so the lot check reports a road crossing there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "os-openmap-local-tq",
+      "record": "F88886F3-BFBF-4FEA-BDD3-E60EAD2282AF, Horse Guards part of the merged Whitehall shape, forecourt corners and northern court",
+      "use": "Position, 101.4 degree model angle, forecourt width and depth, street wing depth, northern extent and parade arcade line. Generalized to a few metres. The southern extent mirrors the north.",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://britishlistedbuildings.co.uk/101066100-horse-guards-st-jamess-ward",
+      "use": "List entry 1066100 text. Storeys, bay counts, Venetian windows, arcades, pediments, balustrades, pyramidal slate roofs, octagonal domed clock tower, Portland stone and architects."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Horse_Guards_(building)",
+      "use": "Name, address, dates, two clock faces and the 2.26 m dial diameter."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q492350.json?revision=2555713770",
+      "use": "Identity check only. The published point lies about 20 m from the modelled centre."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Horseguards_Building,_London_MOD_45152987.jpg",
+      "use": "MOD oblique aerial from Whitehall. Four-part roof layout, attic pavilions, chimneys, stable arcades, hipped street wings, sentry boxes, gates and open lantern. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Horse_Guards_(West_Face_-_01).jpg",
+      "use": "Parade front. Overall proportions, five-part composition, end pediments and flagpoles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Horse_Guards_Building_Wide_Shot_2013.jpg",
+      "use": "Parade front. Window rhythm, balustrade, tower stages and link with advanced arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Horse_Guards_Parade_Skyline_-_geograph.org.uk_-_2381667.jpg",
+      "use": "South end wing meeting Dover House, a separate building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Horse_Guards_Building,_Whitehall_-_geograph.org.uk_-_3101440.jpg",
+      "use": "Whitehall front, clock stage, gatehouses and railings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://environment.data.gov.uk/spatialdata/vertical-aerial-photography/wms?service=WMS&request=GetCapabilities",
+      "use": "Search for overhead photography. The index lists coverage but serves no image, so no vertical comparison was made."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/appraisers-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Appraisers Building, 630 Sansome Street, a stepped sixteen-storey federal building completed in 1944. Measured: DataSF outline, orientation and mask; USGS laser survey for the 5.75 m base, 19.8 m stores roof, parapets at 52.5, 58.9 and 62.4 m, 68.75 m top roof, 65.3 m plant court, 58.8 m Sansome terrace, wing decks, window rows including the low service row, bay spacing, dock canopy, Washington Street awning, main rooftop plant and mast tips up to 79.8 m. Laser positions were shifted 1.15 m north along Sansome to fit the DataSF outline. Heights use a 4.3 m NAVD88 pavement level. Counted by eye from photos: nine paired Sansome bays, three paired side bays, single corner bays, separated top windows, colours, banded granite, brass entrance, flags. Estimated: window widths and reveals to about 0.2 m, panel joints, stores screen divisions, dock depth and columns, ground-floor openings, Jackson Street door, antenna elements, small roof fittings and lit rooms. The parapet grilles are an original simplified pattern. The carved eagle and all lettering are left out and the entrance sign rail is blank. Scattered laser returns above the Sansome kerb between 70 and 91 m could not be identified and are not modelled. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40205,37.79575,-122.40085,37.79675&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, capture date not returned by the service. Observed the stepped C plan, long trench terrace behind the Sansome parapet, sunken brown plant court in the pale top roof, deep terraces at the wing corners and the separate Custom House to the east. A straight-down render agrees. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/7ad2b6b4-5d2c-48c5-bea4-2ca15add6256",
+      "use": "National Register nomination 13000590: address, 1944 date, architect, sixteen storeys, nine paired Sansome bays, three paired side bays, granite base, enamel spandrels, loading dock, canopy, screen wall, precast grilles, entrance photographs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/pictures/item/2014650055/",
+      "use": "Washington and Sansome elevations: window rhythm, low service row, separated top windows, colours, banded base, awning."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.gsa.gov/real-estate/find-a-historic-federal-building/appraisers-building-san-francisco-ca",
+      "use": "Name, address, dates and photo of the Jackson and Sansome elevations, corner setbacks and rooftop flags."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0197002&closed_roll_year=2025",
+      "use": "2025 assessor roll lists 630 Sansome as a government office, confirming the parcel and address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://missionlocal.org/2025/08/ice-hq-in-s-f-s-financial-district-has-an-80-year-history-of-detaining-immigrants/",
+      "use": "Building standing and in federal use in August 2025, completed 1944."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 642 (sf16_bldgid 201006.0000643, SF0197002). Pack san-francisco/3/2_4/57",
+      "use": "Placement, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 62 m around -122.4014468, 37.7962452",
+      "use": "Roof, terrace and parapet heights, setbacks, window rows and bay positions, canopy, masts and rooftop plant.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

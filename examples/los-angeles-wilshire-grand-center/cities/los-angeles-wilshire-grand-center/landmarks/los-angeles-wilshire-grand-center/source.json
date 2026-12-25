@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "los-angeles-wilshire-grand-center/los-angeles-wilshire-grand-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Wilshire Grand Center, 900 Wilshire Boulevard, a completed 2017 hotel and office tower with its attached podium. Measured from 2023 USGS lidar: position, 38.29 degree axis, curved south sheet, north sheet, tapering notched ends and spine, 4.33 m office and 3.525 m hotel floor lines, 255 m parapet, crown slope to 282.8 m, spire position and shaft width, podium outline, sloping main roof, 112.2 m deck, pool gap and skylight slope. Heights are above the 87.0 m plaza grade on the Figueroa side. The Francisco side is about 6 m higher in reality and is flattened here. The laser saw the spire only to about 306 m, so the 335.3 m tip uses the published height and the upper taper is estimated. Horizontal survey scaling uses the spherical Mercator factor, with an error under 0.4 percent. Estimates: colours, glazing divisions, transfer-storey brace pattern, vertical fins, crown lattice and rails between measured levels, rescue platform thickness, podium facade, display panel position, canopy lattice, planting, plaza extent, furniture and all night lighting. The crown display, building name and hotel signs are omitted and the street display is a blank panel. The close mesh compresses to about 21 KB, over the 17 KB guide, because sixty measured floor lines follow a taper that changes at every storey on four broad faces.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23: 43 EPT nodes intersecting a 230 m square centred on longitude -118.2602, latitude 34.0500. Classes 7 and 18 excluded.",
+      "use": "Position, axis, outlines, taper, floor lines, crown, spire position, podium roof and deck heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2612,34.0486,-118.2580,34.0513&bboxSR=4326&imageSR=3857&size=1200,1220&format=jpg&f=image",
+      "use": "Overhead photo. USGS The National Map, NAIP Plus. Capture date unknown, as the attribute query timed out. Pale jointed podium roof, turquoise pool along the 7th Street edge, blue loungers, curved glass prow with trees, glass canopy beside the tower. The tower top is lost to mosaic blending and shadow. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wilshire_Grand_Center",
+      "use": "Current name, address, 2017 opening, 1,100 ft tip, 928 ft roof, 73 floors, office and hotel floor ranges, sail-shaped lit crown, light strips on the spine, street display and small rescue helipad."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/wilshire-grand-center/9686",
+      "use": "CTBUH height of 335.3 m, from the search listing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilshire_Grand2017.jpg",
+      "use": "West end: white floor edges, dark central spine, diagonal braces at the transfer storeys and top, blank grey podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_Center.jpg",
+      "use": "Southwest view: blue curved sheet, white zigzag transfer brace, paired fins, lattice crown and spire at the east end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_(cropped).jpg",
+      "use": "Crown lattice, projecting edge of the south sheet and notched west end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_Center,_Los_Angeles_(July_2022)_from_Aven.jpg",
+      "use": "Southeast view: spire running down beside the crown, horizontal crown rails and four pairs of fins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wilshire_Grand_-_February_2024_-_Sarah_Stierch_01.jpg",
+      "use": "Night plaza: curved podium glass with horizontal rails, sagging lattice canopy, palms, steps and warm lamps."
+    }
+  ]
+}

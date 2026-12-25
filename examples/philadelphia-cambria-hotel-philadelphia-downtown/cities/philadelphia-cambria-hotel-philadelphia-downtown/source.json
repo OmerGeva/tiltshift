@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "city": "philadelphia-cambria-hotel-philadelphia-downtown",
+  "checked": "2026-12-25",
+  "scope": "One hotel at 219 South Broad Street, Philadelphia. Neighbors and streets are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar, PA_17County_D24, work unit PA_17Co_5_D24, sheets 18SVK485422 and 18SVK486422",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_17County_D24/PA_17Co_5_D24/LAZ/USGS_LPC_PA_17County_D24_18SVK485422.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, bearing, wall planes, roof outline and heights above local ground. Only the point chunks near the hotel were read by HTTP range. Digests cover the header bytes and the concatenated chunks of each sheet.",
+      "sha256": {
+        "18SVK485422/header": "c9697f243aebc623e1caeb32d8b15da378cd128ed9af50c89847a6dc7682766f",
+        "18SVK485422/chunks": "0145328f6fb40892702c627ffd5aa8dbb41b83102055b2cab81f58a9704bec51",
+        "18SVK486422/header": "1224a23c5501648162d0624d9b37ab2a379258e7e9aad07d0f37e8acb7a7dcaf",
+        "18SVK486422/chunks": "0b2405a2ea69fe751243274d44b8296de2a34f689bc748b9e3ddadd84c4003d1"
+      }
+    }
+  }
+}

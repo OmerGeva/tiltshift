@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "los-angeles-hollywood-first-national-bank-building",
+  "checked": "2026-12-25",
+  "scope": "One standalone office tower on the northeast corner of Hollywood Boulevard and Highland Avenue. Surroundings are supplied by the live map at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar CA_LosAngeles_1_B23",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, wall extents, roof tiers, parapets, octagonal tower stages and heights above local grade.",
+      "sha256": {
+        "ept.json": "191c6f88cb080fae59863aeca00f9da6805e8547ba76c5e43eb8833d0ffc7bbb",
+        "survey.npz": "1fe1fe87009dd501393661502c8ef3ee210245365d1953038afe3ac2d5e1e898"
+      }
+    },
+    "usgs-lidar-2016": {
+      "name": "USGS Lidar Point Cloud CA LosAngeles 2016 L4 6455 1857d LAS 2018",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/USGS_LPC_CA_LosAngeles_2016_LAS_2018/laz/USGS_LPC_CA_LosAngeles_2016_L4_6455_1857d_LAS_2018.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Second survey date. Confirms the tower stages and gives the highest return on the thin roof mast.",
+      "sha256": {
+        "USGS_LPC_CA_LosAngeles_2016_L4_6455_1857d_LAS_2018.laz": "be1949d23c4187fb706bfdf0ca5037dc2ded27de10afd8aa5705e7522ef460a9"
+      }
+    }
+  }
+}

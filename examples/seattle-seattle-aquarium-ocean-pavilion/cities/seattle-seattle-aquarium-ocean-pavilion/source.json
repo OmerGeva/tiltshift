@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "city": "seattle-seattle-aquarium-ocean-pavilion",
+  "checked": "2026-12-25",
+  "scope": "One waterfront building in Seattle. The lidar was flown in April 2021, before construction, so it fixes the ground and the surveyed neighbors but not the building itself. The lidar digest identifies the index of the federal point cloud, not every remote point. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar WA_KingCo_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Ground elevation, siting against the surveyed aquarium piers, seawall and hillside buildings, and the street-grid angle. Flown before the pavilion was built.",
+      "sha256": {"ept.json": "bdd9ad1f7fe2e55c7ac55849e05d7ca4b9c3008004f988d0cec7153775457697"}
+    },
+    "tiger": {
+      "name": "US Census TIGER/Line all roads 53033",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+      "use": "Former Alaskan Way centerline, which crosses the site and confirms the block.",
+      "sha256": {"tl_2025_53033_roads.zip": "515ed08d504aeaf6cab0afbd8ff6c81f6d547f6abab30c578b3b39a231b53b36"}
+    }
+  }
+}

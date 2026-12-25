@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "mumbai-byculla-masina-hospital-palace-building/masina-hospital-palace",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the main palace building of Masina Hospital (the former Sans Souci), Sant Savta Marg, Byculla, Mumbai 400027. Only the plan comes from data. Open Buildings record 7JCJXRFP+MFQ5 (machine inferred, confidence 0.9418, not a survey) gives position, 1.56 degree bearing, a 29.3 m garden front, 43.7 m depth and 46.8 m across the wings. The match was confirmed by the labelled Masina Hospital plan on the 1914-18 city survey, by the garden photograph and by Sentinel-2 imagery. The Wikidata Q6783279 position was rejected because it falls on another campus building about 60 m to the northwest. All heights are estimates by eye from storey counts and doors in photographs: main eave 14.9 m, ridge about 17.5 m, wings and rear flanks 13.5 m. Bay spacing follows the measured front divided by nine photographed bays. Rear and side openings, east and west wing details, roof pitch and hips, porch size, forecourt, two trees, colors and lit rooms are estimates. No permitted high-resolution overhead photo was found. OpenAerialMap lists none, and Bhuvan terms restrict reuse. The 10 m Sentinel-2 image shows only a dull grey roof with lawn to its north, so roof details are unverified. Hospital sign lettering, temporary notice boards, the Sassoon arms, statues and the fountain are left out. The live map supplies the oval garden and campus drives. The entrance board is blank. The live map draws private campus drives against the porch and rear wall, so the lot check reports a service road although the lot stops about 1.4 m outside the walls. Other campus buildings are not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JCJXRFP+MFQ5, Open Buildings v3 tile 3bf, confidence 0.9418, centroid 72.83624801, 18.97420009",
+      "use": "Approximate placement, bearing, front block, side wings, rear block and plan dimensions. No heights.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rotaryclubofbombay.org/a-brief-photo-history-of-masina-hospital/",
+      "use": "Identity as Sans Souci, gifted to Dr Masina in 1907. Current garden front: nine bays, arched principal floor, square upper windows, central arched window, concrete porch, colors and overhanging eave."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://johbawa.com/2018/11/14/parsis-jews-join-hands-for-masina-hospital-restoration/",
+      "use": "The palace building beside the oval garden, its relation to the neighboring white block, and the note that one large asbestos roof replaced the timber roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://asiaconverge.com/2019/02/masina-hospital-right-path-regain-past-glory/",
+      "use": "Frontal view: symmetric nine-bay block with lower set-back wings, porch piers and white pole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bombaywiki.with.camp/File:1919_Bombay_City_Survey_1914-18.pdf",
+      "use": "Bombay City Survey 1914-18, sheet 7. Label Masina Hospital, side wings, wider rear block and oval approach on the north side. No dimensions taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rotaryclubofbombay.org/wp-content/uploads/2019/06/a-brief-photo-history-of-masina-hospital-5.jpg",
+      "use": "Partial reproduction of the 1876 engraving of Sans Souci. Facade order, balustrades and arches before later changes to the porch and roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2026/4/S2B_43QBB_20260411_0_L2A/TCI.tif",
+      "use": "Overhead check. Contains modified Copernicus Sentinel data 2026, captured 11 April 2026, 10 m pixels. Dull grey roof at the matched outline, green garden directly north. Too coarse for roof details."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6783279.json?revision=2560716419",
+      "use": "Address and identity. Position rejected because it is unreferenced and lies on a different campus building."
+    }
+  ]
+}

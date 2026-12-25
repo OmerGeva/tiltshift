@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "singapore-sultan-mosque/singapore-sultan-mosque",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the 1932 mosque. The separate annex stays on the live map. Placement and 67 degree angle come from one Google Open Buildings v3 polygon (confidence 0.8793), machine inferred and not surveyed. It gives a 15.0 m wide south-east portal, projecting 4.3 m, an 8.0 m north-east shoulder, a 49.0 m long side and an 11.9 by 5.3 m north-east wing. The polygon misses the south-west shoulder and the projection of the north-west portal, which photos show as matching the opposite sides. Both were mirrored, so the 31.0 m hall width, 44.7 m hall length and 53.3 m overall length are estimates. Neighboring footprints in this tile sit a median 2.4 m east and 4.0 m north of official URA shapes (13 matches within 1.2 km, 4 to 5 m spread). No correction was applied, so allow about 5 m of position error. The replacement mask adds 7 m on the south-west (10 m at the south corner) and 3.4 m on the north-west for that error, to hide the live map copies of the same minarets and domes. No published heights were found. All heights are visual estimates: hall parapet 11.5 m, portal blocks 12.7 m, dome towers 17.5 m, minarets 28.9 m, dome finials 31.4 m. Dome width 8.6 m, minaret size and position, roof pitch, window counts, wing height, canopy, colors and night lighting are also estimates. No usable permitted top-down photo was found on 2026-12-25. OneMap documents no imagery layer and its terms bar incorporation, its satellite tile request was refused, and Wikimedia Commons offers oblique aerials only. The roof was checked by eye against those obliques. The URA Master Plan 2019 building layer has no shape for this site and supplied no geometry. Calligraphy, sign lettering and emblems are left out. Railings, planting and gravestones are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V25+WJ7H, confidence 0.8793",
+      "use": "Approximate placement, bearing, portal width and projection, north-east shoulder and north-east wing. Machine-inferred footprint adapted into simplified rectangles with the missing sides mirrored.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.roots.gov.sg/places/places-landing/Places/national-monuments/sultan-mosque",
+      "use": "National Heritage Board page: current name, 3 Muscat Street address, 1932 completion, two-storey hall facing Mecca, two end domes, cresting and miniature minarets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nlb.gov.sg/main/article-detail?cmsuuid=12ffc367-4687-4c85-beb6-b5779a42983f",
+      "use": "National Library Board article: identity, national monument status and general arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_shot_of_Masjid_Sultan_-_20250628_-_RSKY.jpg",
+      "use": "Robertsky, 2025-06-28, CC BY-SA 4.0. High oblique roof photo, not overhead. Checked green gabled roof, flat side decks, four corner minarets, two domes, cupolas, sunshades, north-east wing with a white rooftop box, and the separate annex with solar panels. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_Masjid_Sultan_and_Kampong_Glam.jpg",
+      "use": "2018-02-18, CC BY-SA 4.0. Opposite oblique view for the hipped roof end, relative minaret and dome heights and courtyard gap to the annex. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sultan_Mosque,_Singapore.jpg",
+      "use": "Street view of the entrance: side bays, paired shutters, three central arches, balcony, canopy and relative heights. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:North_Bridge_Road_2,_Oct_06.JPG",
+      "use": "2006 street view of the north-west portal, minaret and side bays. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.gov.sg/datasets/d_e8e3249d4433845bdd8034ae44329d9e/view",
+      "use": "URA Master Plan 2019 Building layer. Confirmed it has no shape here. Neighboring buildings served only as a check on the pinned footprint position error."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1907146.json?revision=2543087674",
+      "use": "Rough identity check of the site only. Its position is imported from Wikipedia without a survey reference and was not used for placement."
+    }
+  ]
+}

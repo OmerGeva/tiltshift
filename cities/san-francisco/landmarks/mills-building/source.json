@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/mills-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Mills Building, 220 Montgomery Street, San Francisco Landmark 76. One object covers the ten-storey block across two City footprint records: the 1892 building with its 1907 addition, and the matching 1914 and 1918 addition on Bush Street. The separate 22-storey Mills Tower at 220 Bush Street is not included and keeps its own survey geometry. Outline, courts and mask come from DataSF. Measured from USGS laser returns and rounded, with 8.8 m NAVD88 as local ground: the 43.4 m roof, 44.3 m cornice, 46.4 m raised west wing, 51.4 m penthouse with 52.9 m rim, both light courts and their glazed roofs, larger rooftop units, the main string courses, floor spacing, the 9, 6 and 4 arched bays on Bush Street, the pavement fall along Bush Street and the southern bays on Montgomery Street. The flagpole ends at 57.4 m, its highest laser return, and may be taller. Eleven Montgomery Street arches and the matching north end bay combine measured spacing with a count by eye. Window sizes, attic spacing in the additions, moulding profiles, entrance proportions, shop fronts, court and lane windows, small vents, colours and night lighting are estimates. Carved ornament is reduced to plain bands. No logos or lettering. The 2025 overhead photo is heavily shadowed, so court floors rely on laser returns.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, captured 5-8 February 2025, CC0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked two light courts, pale raised roof beside the west court, the roof seam between the building phases, scattered plant, and contact with the Mills Tower on the east. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/sf076.asp",
+      "use": "Landmark number, ten storeys, dates and widths of the Bush Street additions, separate tower, and the Bush Street arcade seen in its photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://themillsbuilding.com/about-the-building/facts-and-features",
+      "use": "Current identity, white marble on the first two storeys, dates and the arched Montgomery Street entrance. Site photos viewed for bay rhythm, colours and the entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Mills_Building_and_Tower",
+      "use": "Identity, address, separate tower address and ten-storey count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mills_Building_wide.jpg",
+      "use": "Street corner view. Eleven Montgomery Street arches, entrance position, end bays, attic windows, flagpole and materials, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mills_Tower.jpg",
+      "use": "Plain end bay on Bush Street and the joint with the tower, judged by eye."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000960, mblr SF0268008, and 201006.0004771, mblr SF0268007. Filtered rows 959 and 4770. Pack san-francisco/3/2_3/113 and 119",
+      "use": "Placement, orientation, outline, light courts and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, within 75 Web Mercator units of -122.4018, 37.7913",
+      "use": "Roof, cornice, court and rooftop heights, wall planes, floor lines, bay spacing and flagpole.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-escala/escala",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Escala, 1920 Fourth Avenue at Virginia Street, a condominium tower completed in 2009. Measured from 2021 USGS lidar: position, 41.3 degree street angle, 65.3 by 33.2 m tower outline, 28 floor plates 3.17 m apart above a 10.75 m podium, main roof at 100.45 m, central screen at 107.9 m and lift overrun at 109.4 m above the local datum, roof equipment positions and heights, 5.9 m courtyard deck, and the edge of the older block to the southeast, which stays outside the mask. The published architectural height is 109.7 m. Estimated by eye: glass wall lines behind the balconies, bay widths, colours, the eight upper floors with broad corner decks, the height of the pale masonry beside the central bay, shopfronts, entrance columns, awnings and lit rooms. The ground is flat here, while the real alley is about 2.5 m lower than Fourth Avenue. Street trees and sidewalks are left to the live map. No lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, EPSG 3857. Points within 100 m of -122.3398, 47.6126. 415,951 returns, 23,193 of them on the tower above 85 m. Local ground datum 41.58 m.",
+      "use": "Position, 41.3 degree street angle, tower and podium outline, floor spacing, roof and equipment heights, and the edge of the building next door.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County 2023 overhead aerial (EagleView), viewed only. Two curved wings, long central screen with open plant deck and two fans toward Fourth Avenue, stepped equipment pens on both wings, pale courtyard canopy to the southeast, and an older block beyond it."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "USDA NAIP overhead served by USGS, capture date not checked. Confirms the same roof layout and neighbours at lower resolution."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://skyscrapercenter.com/building/escala/14248",
+      "use": "Escala entry. Address, completion in 2009, 30 floors, 109.7 m architectural height, classically inspired podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.crsi.org/wp-content/uploads/CRSI_Case_Study_Escala.pdf",
+      "use": "CRSI case study. Name, completed concrete structure, large cantilever balconies, curved white upper decks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.urbnlivn.com/building/condos/escala",
+      "use": "Current name, address and 31 stories. Exterior photo checked for teal and navy glass, central balcony bay, pale lower masonry, glass entrance canopy and warm scattered windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://urbancondospaces.com/developments/escala",
+      "use": "Listing photo from the southeast, checked for the end wall, corner balconies and courtyard canopy."
+    }
+  ]
+}

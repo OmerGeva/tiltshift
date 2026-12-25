@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/belasco-theater",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Belasco Theater, 1050 South Hill Street, Los Angeles, a music venue in a 1926 theater by Morgan, Walls & Clements. Measured from the USGS lidar flown in autumn 2023: position, frontage rotation, an envelope of about 29.9 by 43.6 m, the front, auditorium and stagehouse steps, ballroom roof about 13.1 m, faceted auditorium roof rising to 17.0 m, scalloped parapet about 16.8 m, stagehouse parapet 25.15 m and vents to 25.9 m above local ground. Estimated by eye from photographs: pier and window positions, facade levels, awnings, readerboard, doorways, south windows, passage arches, vents' diameters, colors, lamps and which rooms are lit. Cast stone figures are reduced to plain balusters and generic leaves. All lettering, crests and logos are omitted and sign panels are blank. The attached single-story corner building, the Mayan, street trees and public sidewalk are separate and not modeled. Temporary 2026 facade scaffolding is omitted. The stagehouse wall stands directly on the rear alley at 21.7 m in the lidar, so the live map check reports the alley centerline near the lot. The plaza edge stops 5 cm past that wall. Overhead comparison: the round auditorium roof, stagehouse, setbacks and front equipment zone agree in layout, with the equipment simplified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, returns within 91 m of 34.04038 N, 118.25943 W. Unclassified, ground and class 7 returns, class 18 excluded. Ground datum is the median class 2 elevation within 60 m.",
+      "use": "Position, 232.5 degree frontage rotation, 29.9 by 43.6 m outline, setbacks, roof levels, conical dome roof, equipment positions, parapet and stagehouse heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2604,34.0397,-118.2582,34.0415&bboxSR=4326&imageSR=3857&size=1200,1185&format=jpg&f=image",
+      "use": "USGS The National Map, NAIP Plus overhead photo, capture date not stated in the export. Visual comparison only. Pale stagehouse roof along the alley, round grey auditorium roof, darker front roof with equipment, low separate building on the 11th Street corner and the Mayan alongside to the northeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2018/08/belasco-theatre.html",
+      "use": "Los Angeles Theatres history page. Name, address, 1926 opening, architects Morgan, Walls & Clements, upstairs ballroom with its own south entrance, single-story building to the south, current Live Nation operation."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2018/08/belasco-recent-exterior-views.html",
+      "use": "Photos from 2003 to 2026. Current colors, awnings, green shutter, readerboard, cast stone crown, scalloped pale parapet, four south lancets, plain stagehouse with vents. September 2026 note of temporary scaffolding for facade repairs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2018/08/belasco-early-exterior-views.html",
+      "use": "Views from 1926 to 1930. Seven tall piers, six bays with paired windows, blank south bay, faceted round auditorium roof. Facade levels judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Belasco_Theater_(Los_Angeles)",
+      "use": "Current name, 1050 S Hill Street, Historic-Cultural Monument 476 and use as a music venue since 2011."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q124466144",
+      "use": "Identity check only. Its two unreferenced coordinates were not used for placement."
+    }
+  ]
+}

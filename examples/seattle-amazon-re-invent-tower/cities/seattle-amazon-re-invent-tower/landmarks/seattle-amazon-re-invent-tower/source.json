@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-re-invent-tower/seattle-amazon-re-invent-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon re:Invent, 2121 8th Avenue, Seattle. Measured from the 2021 federal survey: a 41.5 by 50.6 m shaft aligned with true north, crown 158.55 m above a mid-slope datum, east and west bays at 137.6 and 145.85 m, podium outline, rooftop enclosures and crane. The crown agrees with the published 520 ft. Estimated: raised shaft underside at 22 m, 31 equal levels above it, facade module, fin and maroon panel arrangement, podium glazing, terrace planting and lit rooms. The south face is assumed to match the north. The ground is flat at 27.5 m on the survey datum. Real grade falls from about 1.6 m above that on the south-west to 3.3 m below on the north-east. The separate north-west building is left to the live map, and the skybridge stops at its edge. The commissioned fountain, all lettering and logos are left out. A straight-down preview agrees with the October 2023 federal overhead photo on the roof enclosures, two-fan cooling unit, crane, side bays and neighboring buildings. Seattle and King County orthophotos were not used because their vendor license is restricted or unclear.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 entwine points. EPSG:3857 square of half side 190 m centred on -13618702.9, 6043271.4, all 50 octree nodes that intersect it. 685,293 returns, saved as selection.npy. Classes 7 and 18 excluded.",
+      "use": "Position, orientation, podium and tower outlines, roof steps, rooftop equipment, skybridge and relative heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.3402,47.6155,-122.3376,47.6173/900x900.png?collection=naip&item=wa_m_4712230_nw_10_060_20231007_20240209&assets=image&asset_bidx=image|1,2,3",
+      "use": "USDA NAIP overhead, captured 2023-10-07, 0.6 m. Visual comparison only. Pale roof with two enclosures, a two-fan cooling unit at the south-east, a diagonal maintenance crane, lower bays east and west, a faceted podium terrace to the east and a separate green-roofed building to the north-west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Re:Invent",
+      "use": "Name, 2121 8th Avenue address, 37 floors, 520 ft roof, June 2019 opening, NBBJ as architect."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:AmazonTowers1-3.jpg",
+      "use": "View from the north-east. White fins staggered by floor on the north face, maroon east bay, pale columns under the raised shaft and white blades on the podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mka.com/projects/amazon-in-the-regrade-blocks-14-19-and-20/",
+      "use": "Structural engineer's project photos. 37 stories. Plain glass west bay, bronze corner reveals and open frame across the podium notch."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://senecagroup.com/portfolio/block-20/",
+      "use": "Completed 2019. Podium levels and a skybridge connect the tower to a separate lower building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://asla.org/2022awards/6196.html",
+      "use": "Garden walk and plaza between the two buildings. The commissioned fountain is left out of the model."
+    }
+  ]
+}

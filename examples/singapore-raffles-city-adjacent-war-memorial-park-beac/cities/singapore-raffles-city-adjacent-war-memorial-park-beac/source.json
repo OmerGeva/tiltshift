@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-raffles-city-adjacent-war-memorial-park-beac",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at 100 Beach Road, Singapore. Site point from Wikidata, street alignment from neighbouring Open Buildings footprints.",
+  "datasets": {
+    "shaw-tower-position": {
+      "name": "Wikidata contributors, Shaw Tower (Singapore) (Q61993533)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q61993533.json?revision=2543052626",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 site point from P625 only, checked against neighbouring footprints.",
+      "sha256": {
+        "Q61993533.json": "80c453454e438ca7017f176ecef72d72771625831fba4bb53e5d9fc4074ea9e5"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Neighbouring footprints only (6PH57VW4+VVWF, 6PH57VW4+RV82): Beach Road alignment and the lot's north-east limit."
+    }
+  }
+}

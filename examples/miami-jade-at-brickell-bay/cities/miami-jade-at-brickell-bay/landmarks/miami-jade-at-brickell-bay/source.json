@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "miami-jade-at-brickell-bay/miami-jade-at-brickell-bay",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Jade at Brickell Bay, 1331 Brickell Bay Drive, Miami: one 48-storey condominium tower with its own podium. MEASURED from two USGS laser surveys (2024 and 2019): placement and 103.2 degree rotation, the tower outline (76 m across the balcony tips, 31 m deep), curved balcony edges, floor levels (about 2.97 m apart from 25.5 to 135.3 m), roof tiers at 143.1, 147.2, 150.4, 153.1 and 154.8 m, the oval screen at 159.7 to 161.5 m, pointed roof canopies to about 159 m, the mast tip at 164.9 m, podium edge, deck at 21.3 m, side pylons at 25.3 m, lift hall at 26.4 m, pool outlines, palm positions and entrance canopy at 8.7 m. Heights are above local grade, 0.9 m NAVD88. The published height of 160.94 m agrees with the oval screen. ESTIMATED by eye: glass depth behind the balconies, window and post spacing, slab and rail thickness, small windows, louvre pattern, canopy trusses, glazing on the lift hall, simplified front ramp and planters, tree sizes, hedges, colors and which rooms are lit. The entrance signs, facade letters and all artwork are omitted. No public street, sidewalk or baywalk is modeled. The live lot check reports a service road on the lot: these are the private drop-off drive under the entrance canopy and the two garage entries, which belong to this building, so the ground outline keeps them.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz. EPSG 6438 with NAVD88 feet, converted to metres. Unclassified and ground returns within 60 m of -80.189335, 25.760271. Noise classes 7 and 18 excluded. Local grade 0.9 m.",
+      "use": "Position, 103.2 degree rotation, outlines, balcony edges, floor levels, roof tiers, elliptical crown, sails and mast tip 164.9 m above grade",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2019",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, EPT nodes over longitude -80.1902 to -80.1882 and latitude 25.7593 to 25.7611",
+      "use": "Second check of the outline, roof tiers and floor levels. Fills gaps on facades and at the entrance",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1908,25.7588,-80.1878,25.7615&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead image, opened and inspected. No capture date was returned. Checked the oval crown and pointed roof canopies, the podium pools, the slanted bayside edge, and the separate towers and cleared lot nearby. The tower leans across the podium in this image. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imgprd.condoblackbook.com/buildings/42/images/100175552.webp",
+      "use": "Condo Blackbook straight-down photograph of the recreation deck, undated. Checked the L-shaped pool to the south, small pool to the north, reflecting pool, six palms, side pylons and stepped balconies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imgprd.condoblackbook.com/buildings/42/images/100205030.webp",
+      "use": "Condo Blackbook oblique from the northeast. Bay facade rhythm, white blades and fins, crown, mast and podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imgprd.condoblackbook.com/buildings/42/images/100175531.webp",
+      "use": "Condo Blackbook view of the southeast podium corner. Balcony stack, louvred parking, raised gardens and teal glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/brickell/jade",
+      "use": "Condo Blackbook building page. Current name, 1331 Brickell Bay Drive, 48 stories, Revuelta Vega Leon, 31,200 square foot deck on the seventh floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Jadeatbrickellbay.jpg",
+      "use": "Wikimedia Commons street-side view. Paired central bays, solid white slabs, small windows, curved wings and stepped roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://structurae.net/en/structures/jade-at-brickell-bay",
+      "use": "Structurae. 160.94 m height and 48 floors. It gives 1295 Brickell Bay Drive; current listings use 1331."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1331+Brickell+Bay+Drive+Miami+FL+33131&benchmark=Public_AR_Current&format=json",
+      "use": "U.S. Census geocoder. Confirms that 1331 is a valid address on this block. Not used for placement."
+    }
+  ]
+}

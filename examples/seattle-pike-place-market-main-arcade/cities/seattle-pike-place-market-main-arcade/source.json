@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "city": "seattle-pike-place-market-main-arcade",
+  "checked": "2026-12-25",
+  "scope": "The Main Arcade at Pike Place Market, the joined Leland and Fairley buildings. Digests identify the public USGS point service index and the local point selection used for measurement. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar WA_KingCo_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, outline, roof levels, rooftop volumes, sign frame and street grades.",
+      "sha256": {
+        "ept.json": "bdd9ad1f7fe2e55c7ac55849e05d7ca4b9c3008004f988d0cec7153775457697",
+        "selection.npz": "4e2601cc68fe4c1496abfbf3d76ccd4e3fb98828293c738e3f049d5de5f51d0f"
+      }
+    }
+  }
+}

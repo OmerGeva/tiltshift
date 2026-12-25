@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/101-geary-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "101-111 Geary Street at Grant Avenue, a four-storey 1907 corner building that the Planning Code calls Paragon. Outline and mask from DataSF. Measured from USGS laser returns against a 16.0 m street datum and rounded: wall planes, five Geary Street bays and two Grant Avenue bays, sills at 7.0, 11.0 and 15.0 m, street cornice near 6.8 m, 19.0 m roof deck, 20.3 m parapet, 21.35 m bulkhead, rooftop units, fire escape landings and a 22.45 m corner screen. Estimated: colors, sash divisions, pier relief, shopfront layout, frieze and fascia heights, equipment finishes and all lighting. No open photo of the Grant Avenue front was found, so its finishes and shopfront repeat the Geary Street treatment. The fourth-floor window head is inferred from sparse returns. A blue rooftop cover seen in 2025 is treated as temporary and omitted. Signs are blank. Photos were not traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 23882, sf16_bldgid 201006.0023883, mblr SF0313001. Pack san-francisco/3/1_2/165",
+      "use": "Building identity, street orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 32 m of -122.4052848, 37.7876084",
+      "use": "Wall planes, bay positions, sills, hoods, cornice, fire escape landings, parapet, deck and rooftop equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey overhead orthophoto, 0.25 m, captured 2025-02-05 to 2025-02-08. Checked the buff roof, pale parapet edge, western bulkhead, row of mechanical units toward the south side, conduit behind the Geary Street parapet and the darker roof of the southern neighbor. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Provider, capture dates and CC0 terms of the overhead photo, as recorded for neighboring models."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Geary_Street_(San_Francisco)_July_2022.jpg",
+      "use": "Geary Street front in July 2022: five bays, tan-brown brick with hoods, mauve top storey and plain parapet, transoms on the second storey, street cornice, pale metal fascia and black western shop."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_planning/0-0-0-28957",
+      "use": "Planning Code Category IV list: 101 Geary, block 313, lot 1, Paragon."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0313001&closed_roll_year=2025",
+      "use": "Assessor facts: 101-111 Geary Street, 1907, four storeys, commercial retail."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0313&lot=001",
+      "use": "Permit records through 2022: four storeys, separate shopfronts, brick, and rooftop antennas inside a simulated vent. No demolition found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0313001, 101-109 Geary Street. Address check only."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/160-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "160 Pine Street, also 100-120 Battery Street, the former American Fore Building of 1956. Original geometry in metres above a median ground level of 4.17 m NAVD88. Measured from classified USGS returns: outer walls, 9.15 degree orientation, the 20.2 m wide frame projecting 1.45 m over Battery Street, two Pine Street bays recessed about 1.15 m, the recessed north bay, six balcony levels from 5.42 m at 3.95 m pitch, handrails 0.78 m above them, roof edge 29.15 m, roof deck 29.3 m, penthouse levels at 31.95, 33.4 and 35.15 m, lift overrun and maximum height 37.1 m, the walled roof enclosure, both flagpoles, two dishes, the entrance canopy and awning heights. DataSF gives a 28.98 m median height, which agrees with the main roof. Counted in photos: twelve window modules on Battery Street and eight in each Pine Street bay, with the east bay assumed to match the west. Estimated: slab thickness, window frames, colors, shop divisions, clock size and position, inlaid stone lines, entrance doors, small roof vents, penthouse louvers, flag cloth and lit rooms. The north window layout is not visible in the photos and is estimated from its surveyed ledges. Sign lettering, the address numerals, logos and flag emblems are omitted. The overhead photo is about 0.6 m per pixel, so small roof equipment stays approximate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002349, filtered row 2348, pack san-francisco/3/2_3/16",
+      "use": "Building identity, placement, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through depth 11 within 45 m of -122.3994575, 37.7925169",
+      "use": "Plan, orientation, balcony levels and depths, rails, roof, penthouse, canopy, awning, flagpole and dish positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "Overhead photo, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured 18 May 2022. Viewed for the tan roof, central two-part penthouse with a pale lift overrun, pale wall along its west side, narrow enclosure to the west, slim paler roof edge, the gap to 130 Battery Street and the adjoining 100 Pine tower. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.saitowitz.com/160-pine-street",
+      "use": "Three exterior photos viewed for the Battery Street frame, balcony rails, window module counts, blank granite wall with clock and pale inlays, flagpoles, awnings, entrance canopy and colors. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://calisphere.org/item/727893525439714ce6b5de3b335c7a7d/",
+      "use": "Search summary only: American Fore Building name and a 1957 library photograph. The image was not opened."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 0262018. Office use, seven stories and 1956 construction."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0262 lot 018. Work at 160 Pine through November 2026 confirms the standing seven-story building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address points for parcel 0262018: 140 and 160 Pine Street, 100 and 120 Battery Street."
+    }
+  ]
+}

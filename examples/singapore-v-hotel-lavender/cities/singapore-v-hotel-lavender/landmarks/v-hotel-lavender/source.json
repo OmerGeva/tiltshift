@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "id": "singapore-v-hotel-lavender/v-hotel-lavender",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of V Hotel Lavender, 70 Jellicoe Road, Singapore 208767, opened 2011 above Lavender station. DATA: Open Buildings v3 record 6PH58V57+53FV (machine inferred, confidence 0.9316) gives one tower slab of 73.5 by 12.3 m and the 41.9 degree axis. These are inferred values, not surveyed ones. Record 6PH58V57+3383 (0.8586) marks the low station entrance on the Kallang Road side, which is left out of this model. ESTIMATES: the pinned roof polygon leans off the hotel lot in its imagery, so the slab is moved by about 12.5 m west and 22 m south. The direction agrees with the lean seen on nearby towers, and the resulting podium centre falls within 2 m of the official hotel point. Official planning, hotel and station records were consulted only to test this position. Expect a few metres of uncertainty. The second parallel slab repeats the first. Its 8.3 m gap, the 76 by 44.8 m podium, the corner radius, the lift core between the slabs and all rooftop plant are estimates. Height is estimated from 15 storeys: 15.8 m podium, 7.7 m open deck and glazed level, eleven 3.05 m room floors, 58.2 m parapet, 60.1 m lift core. Bays and lit rooms are simplified. Signs are blank and all lettering is omitted. The live map shows a service road meeting the lot on the arcade side. Photos show vehicles using a covered drop-off beneath the raised podium there, so the overlap is expected and the model draws no road. OVERHEAD: no usable permitted photo was found on 2026-12-25. OpenAerialMap returned no images for the site, OneMap lists no satellite layer and its terms bar adaptation, National Archives aerials need permission, and Wikimedia Commons searches were rate limited or empty. Roof layout is therefore unverified.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V57+53FV, confidence 0.9316, polygon near 103.86266785, 1.3079473",
+      "use": "Tower slab 73.5 by 12.3 m and 41.9 degree axis. Placement after an estimated correction for roof lean",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V57+3383, confidence 0.8586, polygon near 103.86269752, 1.30765425",
+      "use": "Low station entrance roof on the Kallang Road side, used to limit the podium's south-east edge",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.v3construction.sg/portfolio-2/non-residential/v-hotel-lavender/",
+      "use": "Contractor record: 15 storeys, 888 rooms, pool, food court and shops at Kallang Road and Jellicoe Road, architect Archiwave Architects. Photos checked for bays and podium corners.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wwhotels.com/v-hotel/lavender/",
+      "use": "Current name, address, station below the hotel and restaurant on level 4.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.eatstayssingapore.com/hotels/v-hotel-lavender",
+      "use": "Current grey and gold podium cladding, rounded corner, deck planting and glass facade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.traveloka.com/en-sg/hotel/singapore/v-hotel-lavender-254056",
+      "use": "Two parallel slabs, end wall openings, open deck level and roof edge frame seen from the north corner. Lists 15 floors.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.oyster.com/singapore/hotels/v-hotel-lavender/",
+      "use": "Fourth floor pool deck with columns between the slabs and a glass gym.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.gov.sg/datasets/d_654e22f14e5bb817423f0e0c9ac4f632/view",
+      "use": "Hotels Licensing Board entry for postal code 208767 with 888 rooms. Identity and position check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view",
+      "use": "LTA Lavender station Exit B. Site identity check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.gov.sg/datasets/d_90d86daa5bfaa371668b84fa5f01424f/view",
+      "use": "URA Master Plan 2019 hotel parcel. Independent plausibility check of the lean correction and podium extent.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.gov.sg/datasets/d_ee3bd86e1334fbc58b520cd987090e54/view",
+      "use": "URA building outlines for nearby towers. Checked the direction of roof lean in the pinned records. The hotel itself is absent.",
+      "terms": "reference-only"
+    }
+  ]
+}

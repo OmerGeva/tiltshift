@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-one-union-square/one-union-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Union Square, 600 University Street, completed in 1981 with 36 floors. Existing building, separate from Two Union Square. Measured from classified USGS returns: center, 31.64 degree angle, 43.9 m square plan with clipped corners, main parapet 140.1 m above the University Street edge at 55.7 m elevation, lower north and south planes at 134.3 m, roof channels at 132.6 m, the main roof at 138.7 m, penthouse, cooling well and window washing arm near 142.7 m. The published height is 456 feet (139 m). Estimated: floor pitch, ribbon and pane widths, the long slots and angular openings in the crown, fan sizes, lobby glazing, colors and occupied rooms. The real site falls about 3.5 m toward the northeast and has a raised plaza on the west. This lot is flat at the street edge and leaves out the plaza, garage, retail pavilion and Two Union Square. Sign lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, all 42 octree nodes meeting a 260 m square centered on -122.332, 47.6095. 875,259 returns, withheld excluded. Tower returns between 186 and 206 m elevation.",
+      "use": "Position, 31.64 degree angle, outline, street grade, parapets, roof channels and large rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3335,47.6085,-122.3305,47.6105&bboxSR=4326&imageSR=3857&size=1200,1186&format=jpg&f=image",
+      "use": "USGS National Map NAIP overhead photo, capture date not stated in the export. Inspected by eye: pale square roof between Two Union Square to the north and the brown-roofed Park Place tower to the south, narrow edge channels, small penthouse near the middle and a dark framed cooling well on the east side. No attached neighbor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/6192/",
+      "use": "Pacific Coast Architecture Database. Name, 600 University Street address, 1980-1981 construction, TRA design, 36 floors, 456 feet and all-aluminum skin."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Union_Square_(Seattle)",
+      "use": "Existing office complex on Sixth Avenue between Union and University Streets. Confirms One and Two Union Square are separate towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commercialcafe.com/commercial-property/us/wa/seattle/one-union-square",
+      "use": "Street photo from the southwest. Three ribbons of windows per floor, clipped corners with a dark joint, angular crown openings and tall lobby glazing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://unionsquareseattle.com/leasing/",
+      "use": "Owner photos from Freeway Park and from the air. White skin, copper-colored linings, long slot on the lower faces, three roof fans, penthouse and window washing arm."
+    }
+  ]
+}

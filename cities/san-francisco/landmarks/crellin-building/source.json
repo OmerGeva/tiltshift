@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/crellin-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Crellin Building, 617-623 Mission Street and 101 New Montgomery, 1908, six floors, parcel 3722/073. Measured: DataSF outline, placement and mask; USGS lidar wall planes, 24.95 m cornice top, 0.85 m cornice projection, roof deck (24.0 to 24.7 m, drawn flat at 24.35 m), five fire escape decks on Mission and on Minna, and rooftop volumes to 27.95 m. Heights are above 7.25 m NAVD 88, the median sidewalk level around the building. The DataSF outlines on this block sit about 0.9 m northeast of the lidar walls. The model follows the DataSF position so that it meets the two generated neighbors without a gap. Estimated by eye: bay and pilaster widths, window sills and heads, moulding profiles, shopfront layout, colors, equipment identities and lit rooms. No permitted photo of the Minna Street wall was found, so its two bays, windows and service doors are estimates; only its fire escape decks, wall plane and cornice are measured. Original simplified drawing. Sign lettering is omitted and the two corner sign boxes are blank. The overhead photos are softly focused or shaded, so they confirm the L plan, the large pale cooling unit, looping ducts and roof houses, but not small vents.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002526 (filtered row 2525, zero-based), mblr SF3722073. Pack san-francisco/3/2_2/13",
+      "use": "Placement, orientation, plan shape, party lines and replacement mask. Adjoining outlines checked for shared walls.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns through octree depth 10 within 52 m east-west and north-south of -122.4000336, 37.7874242",
+      "use": "Ground, wall planes, cornice edge, roof deck, fire escape decks and rooftop volumes.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3722073.pdf",
+      "use": "Planning survey record and 2007 corner photo. Crellin Building name, 1908 date, six stories, L plan, buff brick, five bays on Mission and four on New Montgomery, triple double-hung windows, shallow pilasters ending at floor five, dentilled sheet-metal cornice, fire escape position, dark shopfronts and deep south entrance. Judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40055,37.78700,-122.39945,37.78785&bboxSR=4326&imageSR=26910&size=1000,980&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP via USGS, frame m_3712213_se_10_060_20220518, captured 2022-05-18. Flat gray roof, pale cooling unit, looping ducts, inner-corner roof houses, and tight joins to 611 Mission and 111 New Montgomery. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Overhead photo. NOAA NGS orthomosaic, February 2025. Building still standing with the same cooling unit and duct loops, mostly in shadow. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=3722073&closed_roll_year=2025",
+      "use": "Assessor roll. 617-623 Mission, built 1908, six stories, office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=3722&lot=073",
+      "use": "Building permits through November 2026 for 101 New Montgomery. Six existing stories, still occupied, no demolition of the building."
+    }
+  ]
+}

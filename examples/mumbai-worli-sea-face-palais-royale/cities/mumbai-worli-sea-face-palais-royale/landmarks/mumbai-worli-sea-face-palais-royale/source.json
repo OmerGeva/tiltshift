@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "mumbai-worli-sea-face-palais-royale/mumbai-worli-sea-face-palais-royale",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Palais Royale is on the former Shree Ram Mills land in Worli, inland of Worli Sea Face. It is topped out. Wikipedia still calls it under construction, while the developer's site claims an occupation certificate. Position: Wikidata P625, stated to one arc second (about 30 m) and imported from a Wikimedia project with no survey cited. Sentinel-2 imagery supports it. The roof, corrected for the 7 degree look angle, falls about 18 m away. Wikipedia's own point is about 90 m northwest and was rejected. The pinned Open Buildings extract has no matching footprint and was not used. Published: 297.5 m structural height, octagonal plan, 30 m atrium. Other sources give 320 m, and floor counts of 72, 84 and 88. Estimated: 74 m width across the flats, judged by eye from photos and the 10 m satellite view (one trade article instead mentions a 100 m base), cardinal orientation, 75.5 m base zone, five tiers of 11 residential bands, facade spacing, crown depth and room lights. The bands are not a floor count. All four main faces are assumed alike. The parcel boundary is unknown, so the lot stops just outside the tower and leaves out the podium, gardens and drive. Live map check: one map building is replaced and no neighbors overlap. The end of one mapped minor drive runs about 5 m under the northwest side, within the position and width uncertainty, so the model was not moved to suit it. Overhead: only 10 m Sentinel-2 views were usable. They show a pale roof with a dark center, but no small equipment. OpenAerialMap returned no scenes. Logos and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "palais-royale-position",
+      "record": "Q620809 revision 2565002872, P625 statement 958DAB2E-8B52-47DC-A2A7-8B41085C01D4",
+      "use": "WGS84 center of the tower and its plaza lot",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q620809.json?revision=2565002872",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Palais_Royale,_Mumbai",
+      "use": "Status, 297.5 m height, octagonal plan and conflicting floor counts",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.constructionworld.in/formwork-industry/Palais-Royale/1734",
+      "use": "Octagonal plan, 30 m atrium, transfer level 70 to 80 m above ground, Corian cladding",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.palaisroyaleworli.com/",
+      "use": "Name, Worli address, completion claim and artist's impressions of facade, balconies and roof opening",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_Royale.jpeg",
+      "use": "2019 north elevation. Framed center bay, five tiers, base opening and proportions by eye",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_Royale_Mumbai_25_May_2013.JPG",
+      "use": "Alternating framed faces and balcony faces",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2026/12/S2B_43QBB_20261207_0_L2A/TCI.tif",
+      "use": "Overhead check, Copernicus Sentinel-2, 2026-12-07. Pale roof, dark central opening, long shadow. Used to check the position, not to set it",
+      "terms": "reference-only"
+    }
+  ]
+}

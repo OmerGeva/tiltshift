@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/530-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "530 Sansome Street, San Francisco Fire Station 13 (1974-75), a two-storey-plus-mezzanine concrete station between Washington and Merchant. Measured: DataSF outline and mask; USGS laser survey for the 10.45 m roof, 10.6 m edge, about 5.65 m underside of the concrete, the 14.3 by 12.2 m open court with its floor at 7 m, guard rail, ducts, air handler, flues, corner aerials, western mast at 14.55 m and two Sansome flagpoles at about 14.5 m. The laser roof was shifted 1.07 m north and 0.15 m east to fit the DataSF outline. Heights are above local ground near the centre. Counted or observed from permitted text and photos: two open apparatus bays and a metal-clad south bay on Sansome, vertical dark metal panels, two window bands, windowless concrete above, round emblem panels, Merchant service door and exhaust riser. Estimated: band heights, panel spacing, bay widths, colours, emblem size and the Merchant emblem position, court windows, flag designs, fire engines, hall interior, duct supports and lit rooms. Emblems are blank. The 1976 copper sculpture on Washington Street is protected artwork and is left out. The city has approved replacing the station with a tower, and no source found shows demolition had begun. Original stylized geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3706 (sf16_bldgid 201006.0003707, SF0206017). Pack san-francisco/3/2_4/93",
+      "use": "Placement, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 45 m around -122.4013645, 37.795534",
+      "use": "Roof, open court, guard rail, overhang, ducts, rooftop units, flues, aerials and flagpole heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40175,37.79523,-122.40080,37.79588&bboxSR=4326&imageSR=26910&size=1000,870&format=png&f=image",
+      "use": "Overhead photo, USDA NAIP via USGS The National Map, frame m_3712213_se_10_060_20220518, captured 2022-05-18. Observed a pale flat roof, a large square sunken court north of centre, duct loops to its south and east, and a lower neighbour against the east wall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://files.ceqanet.lci.ca.gov/308599-2/attachment/NHEHNpDYmJ6jsFbwkKOdYuNKgIU5Z6-l7pmJ5uYDj-k4cw7vT4Sud1HUQlXz4AmA1UwN0FR0UczBYUj30",
+      "use": "San Francisco Planning draft EIR, March 2025, pages 3.A-10 and 3.A-11: structure, storeys, three Sansome bays, metal panels, window bands, windowless upper floor, emblems, Merchant door and duct, and the sculpture to leave out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco_Fire_Department_-_panoramio.jpg",
+      "use": "Sansome facade: open bays, corner panel, red door frames, dark fascia, concrete upper wall, emblem position and engines."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Abolish_ICE_Protest_(43531795551).jpg",
+      "use": "Washington facade: panel rhythm, upper window band, shadow gap, concrete staining and emblem position, 2018."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.oftmw.com/projects/530-sansome/",
+      "use": "Redevelopment status verified by the publisher on 23 November 2026: announced, with no demolition or construction reported."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0206&lot=017",
+      "use": "Building permits: fire station use, no demolition permit listed on 25 December 2026."
+    }
+  ]
+}

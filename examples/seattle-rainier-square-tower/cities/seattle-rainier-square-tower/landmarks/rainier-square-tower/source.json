@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-rainier-square-tower/rainier-square-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Rainier Square Tower, 1301 Fifth Avenue at Union Street, completed 2020. Measured from the 2021 USGS point cloud: position, 31.5 degree orientation, 36.7 m square shaft, the stepped east profile (4.22 m floors, tilted lower 1.72 m, reach of 57 m from the shaft axis at the base), the lean of the south face, north and west lines, chamfered corner canopy at Fourth and Union, 14.3 m podium roof, roof deck at 253.5 m, parapet at 259.0 m and the outlines and heights of rooftop plant. Heights are above 42.2 m survey elevation at Union Street. Estimated by eye: the 80 m height and curve of the hollow northwest corner, residential floor spacing, folded aluminum panel positions, shades of glass, shopfront bays, planting, pipework and lit rooms. The real block climbs about 5 m toward University Street and this model stands on flat ground. The podium is modeled only to 35.2 m south of the shaft axis. Rainier Tower and 400 University are separate buildings left to the live map, with the shared podium south of that line omitted. The plaza is limited to the building edge and there is no private drive. No sign lettering, logo or artwork is modeled. Both detail levels keep the same silhouette, roofline, height, roof plant and lit bays.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, EPSG 3857, longitude -122.33585 to -122.3327, latitude 47.6079 to 47.6101. 641,541 returns, noise classes 7 and 18 excluded.",
+      "use": "Position, 31.5 degree orientation, 36.7 m square roof outline, 34 facet steps on the east face, south lean, corner cut, podium roof, canopy lines, parapet, roof deck and equipment boxes. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer/export?bbox=-122.33565,47.60865,-122.33425,47.6096&bboxSR=4326&imageSR=3857&size=1100,1100&format=jpg&f=image",
+      "use": "King County 2023 overhead by EagleView Technologies. Visual comparison only, no measurements. Square white roof with a central penthouse, solar array in the northwest corner, two rows of three large fans on the west and south, window-washing crane on the east, stepped glass sweep with pale panels, and two skylights in the podium garden. Clear gaps to Rainier Tower and 400 University."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/export?bbox=-122.33565,47.60865,-122.33425,47.6096&bboxSR=4326&imageSR=3857&size=1100,1100&format=jpg&f=image",
+      "use": "King County 2025 overhead by EagleView Technologies. Visual comparison only. Confirms the same roof layout, podium trees and hedged equipment court."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Rainier_Square_Tower",
+      "use": "Name, Union Street location between Fourth and Fifth, completion in 2020, 850 foot height, 58 stories and separate 400 University building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://architecturalrecord.com/articles/15099-rainier-square-by-nbbj",
+      "use": "Facade facts: flat glass stepping in at each office floor, two-foot aluminum panels turned end for end, panel cuff around the top mechanical floor, glazed scoop at a retail corner and four-story podium on Fifth Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nbbj.com/work/rainier-square",
+      "use": "Architect images. East sweep, vertical west face, slight south lean and pale staggered panels, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainier_Square_Tower,_May_2020_from_4th_Avenue_and_Union_Street.jpg",
+      "use": "Street photograph. Blue glass, ribbed cuff, scattered pale panels and plain curved glass at the Fourth and Union corner, judged by eye."
+    }
+  ]
+}

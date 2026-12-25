@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/665-clay-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "665 Clay Street (661-665 Clay, also 658-666 Commercial), a three-storey 1906 masonry residential hotel owned by Chinatown CDC. Measured: DataSF outline and mask. USGS survey roof deck 21.3 m and parapet 22.3 m elevation over street ground of about 9.5 m, modelled as 11.8 m and 12.8 m. Highest equipment 14.6 m. Raised lightwell curbs and equipment blocks were rounded from the survey. The survey places the Commercial Street parapet about 1.5 m farther south than the outline; the outline was kept so the front stays in line with its neighbours. Estimated: storey heights, bay and window sizes, trim profiles, colours, lit rooms, small vents and the purpose of the roof equipment. The Clay Street front follows one undated owner photo by eye: painted brick, three arched bays, west fire escape, transomed shops and red door. Its paint and shopfronts may have changed since. No permitted photo of the Commercial Street front was found. That facade is an estimate that repeats the 3.3 m Clay Street window module, giving five bays, over plain piers. A news image of that front was opened and found to be a Google Street View screenshot. It was set aside and not used for dimensions, colours or details. Party walls are blank. All lettering, signs and street numbers are left out. Overhead check: NOAA 2022 orthophoto, 0.25 m, clear view of the roof. The 2025 mosaic shows the same roof in shade.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2022_9784/SanFranciscoCA_RGBN_2022_m9784_EPSG-6339.vrt",
+      "use": "Overhead photo, NOAA NGS 2022. Inspected for the pale grey roof, narrow dark lightwell near Clay Street, central equipment cluster, bright white unit, low band across the roof and open rear roof. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA NGS, February 2025. Confirms the building and the same roof features remain, in shade. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.chinatowncdc.org/our-portfolio/665-clay",
+      "use": "Owner page and photo: identity, address, 25 homes, seismic upgrade, Clay Street materials, bay count, fire escape and shopfront arrangement. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record for parcel 0227042: 661-665 Clay, commercial hotel, 3 storeys, built 1906."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permit records: three storeys, masonry, rear fire escape removed 1992, Commercial Street concrete frame and pilasters completed after 2019, interior work through 2026. No whole-building demolition permit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address records for parcel 0227042: 661, 663 and 665 Clay, 658, 662 and 666 Commercial."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0007851, parcel SF0227042. Filtered row 7850 (zero-based, sf16_bldgid order). Pack san-francisco/3/2_3/169",
+      "use": "Outline, orientation, placement, 13.01 m median height check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all 50 nodes meeting a 30 m half-width window centred -122.4041014, 37.7943008",
+      "use": "Ground, roof deck and parapet heights, and rooftop curb and equipment positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

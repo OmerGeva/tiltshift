@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "seattle-arena/mccaw-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Marion Oliver McCaw Hall, 321 Mercer Street, Seattle Center, open as the home of Seattle Opera and Pacific Northwest Ballet. Measured from first-party USGS lidar, in metres above the promenade at 33.3 m: curved west edge, roof 19.7, auditorium ridge 26.5 at y -13.9 falling evenly to 19.3, stage tower roof 36.4 with parapet 37.5, north blocks 15.2, south stage block 14.9, southwest block 14.5, three penthouses near 23, flue frame 21.2, and ten promenade portal frames with beams at 14.4. Estimated by eye from photos: glass bay count, transom and balcony levels, inner columns, entries and canopies, street glazing, the underside of the projecting Mercer Street box, cladding colour and seams, workshop windows, small vents and the night room pattern. The real site slopes: Mercer Street is about 3 m below the promenade and the service court about 7 m below. The flat lot uses promenade level, so those lower wall bases are shortened. The adjoining Seattle Opera Center at 363 Mercer Street, Memorial Stadium, the exhibition hall to the west and the garage footbridge are not modeled. The mesh scrim artwork, signs and banners are omitted. Only the plain steel frames remain.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Curved west lobby edge, grey auditorium roof between white decks, tower roof with a central pale panel and a northeast notch, small penthouses, service court on the south. The newer Opera Center adjoins the east side. No pixels were measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_1_20170815_20171128",
+      "use": "Overhead photo by USDA NAIP, captured 2017-08-15. Bare ground directly east of the tower shows that everything east of that line belongs to the separate 2018 Opera Center."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://mccawhall.com/about-mccaw-hall",
+      "use": "Current name, open status, City ownership, two resident companies and five-story serpentine glass lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/McCaw_Hall",
+      "use": "Street address, 2003 reopening and architect."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/22751",
+      "use": "Seattle Opera at the Center, 363 Mercer Street, is a separate four-story building completed in 2018."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/ae/11145692.html",
+      "use": "Glass lobby wall and nine metal scrims crossing the promenade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:McCaw_Hall_01.jpg",
+      "use": "Paired round columns, tie beams and glass wall rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreielsheimer_Promenade_01.jpg",
+      "use": "Transom levels, mullions, white inner wall and entry portal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle,_October_6,_2023_-_29.jpg",
+      "use": "Entry canopies, portal and curved glass foot."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Space_Needle_0152.jpg",
+      "use": "Violet-grey cladding, tower, roof levels, workshop windows and flue frame on the south side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(uwrapid)_2020-05-10_13H49M55S000_(680045973363544_at_vqzc6l5wqu9njnj62oyv73)_taken_with_NCTECH_LTD_iSTAR_Pulsar.jpg",
+      "use": "Mercer Street side: ribbed dark cladding, low glazing and a projecting box on square piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(uwrapid)_2020-05-10_13H49M51S000_(1433317340375884_at_vqzc6l5wqu9njnj62oyv73)_taken_with_NCTECH_LTD_iSTAR_Pulsar.jpg",
+      "use": "Garage footbridge, flush street wall and rounded glass corner."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 46 nodes to depth 12, 800,206 returns within 130 m of 122.3502 W 47.6241 N",
+      "use": "Position, outline, roof planes, parapets, promenade frames and local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

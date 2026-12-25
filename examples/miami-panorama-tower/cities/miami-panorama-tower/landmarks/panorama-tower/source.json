@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "miami-panorama-tower/panorama-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Panorama Tower, 1100 Brickell Bay Drive (site once addressed 1101 Brickell Avenue), Miami. Completed 2018 and standing. MEASURED from classified 2024-release USGS laser returns, relative to local grade near 1.1 m NAVD88: position and bearing, tower envelope about 70 by 34 m with cut corners, balcony edges, piers' spacing, podium outline and curved east edge, 56.2 m deck and 57.3 m rim, 251.8 m roof rim, roof wells near 244 and 248 m, plant boxes, drop-off canopy near 9 m, mast tip 260.8 m and 2.93 m floor spacing. Published figures of 252 m to the roof agree. A published 265 m antenna tip has no survey returns and is not modelled. ESTIMATED by eye from photos: plant floor detail, glass and panel divisions, garage louvres, office windows, hotel floor spacing, street-level glazing, pool levels, palms, loungers, colors and night lighting. Sixty regular balcony floors are modelled, with two pale lines at the plant floor. Rooms lit at night are invented. The two older office buildings on Brickell Avenue, the public street and all signs are left out. The plaza stops about 1 m from the walls. The live-map check still reports a service road because the private drop-off lane passes under the measured street canopy and beside the curved front.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, EPSG 6438 with NAVD88 heights, file dated 2024-05-20. Returns within 110 m of -80.190392, 25.763106.",
+      "use": "Position, bearing, tower and podium outlines, roof levels, mast height and floor spacing. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1914,25.7623,-80.1892,25.7642&bboxSR=4326&imageSR=3857&size=1200,1150&format=png&f=image",
+      "use": "Miami-Dade County GIS overhead imagery, labelled 2026 by the service (its map description says 2024). Opened and inspected. Cut roof corners, framed roof wells, fan banks at both ends, round tank, west and southeast pools, angled pavilion, curved podium edge and street canopy. No pixels traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-80.1920,25.7618,-80.1888,25.7646&bboxSR=4326&size=1100,1070&format=png&f=image",
+      "use": "USGS National Map NAIP overhead image, capture date not returned. Second overhead check of the roof, pools and neighboring buildings. No pixels traced or measured.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Tower_(60062).jpg",
+      "use": "West and south faces. Balcony stacks, pale piers, two white lines at the plant floor, solid crown panels, glazed corners, lattice mast and banded podium.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Tower_2020.jpg",
+      "use": "East and north faces in 2020. Completed state, crown and glazed corners.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Tower_Miami_April_2018.jpg",
+      "use": "Blue glass with white floor lines, balcony stacks and three dark office bands in the podium.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Tower_UC_Jan_2017_from_the_north.jpg",
+      "use": "North podium face: white frame, garage louvres under three office floors, blank street corner of the tower.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Tower_UC_Jan_2017_street_view.jpg",
+      "use": "East podium face: curved hotel balconies and the balconies that continue below the deck at the street corner.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Brickell_at_night_(60045p).jpg",
+      "use": "Scattered lit rooms and blue lighting along the glazed crown corners.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://bakerconstruction.com/project/panorama/",
+      "use": "Concrete contractor's page: 19-story pedestal, garage, offices, 208-room hotel and two retail levels.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Panorama_Tower",
+      "use": "Name, address, 2018 completion, roof and antenna heights, floor counts and architect.",
+      "terms": "reference-only"
+    }
+  ]
+}

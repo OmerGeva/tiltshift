@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-tang-plaza",
+  "checked": "2026-12-25",
+  "scope": "A single hotel and department store block at 320 Orchard Road. Surroundings are supplied at runtime.",
+  "datasets": {
+    "hotel-position": {
+      "name": "Wikidata contributors, Singapore Marriott Tang Plaza Hotel (Q11308512)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11308512.json?revision=1873475907",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 site position from P625 only, citing the Marriott property record.",
+      "sha256": {
+        "Q11308512.json": "b54d4980d67786b868edf40c6848940ce2658e476ce5354b49bf67793d058a15"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Lucky Plaza's machine-inferred west side only, for the approximate street bearing, building line, rear line and eastern limit of the site. No Tang Plaza outline exists at usable confidence."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-arena/armory",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Seattle Center Armory, 305 Harrison Street, built 1939, known earlier as the Food Circus and Center House. Measured in the 2021 federal lidar: position, a -0.37 degree turn, the 70.8 m wide hall body, 74.8 m north block and 77.4 m south block, 102.8 m between the main end walls, side parapets near 17.8 m, hall eaves 19.6 m and ridge 24.45 m above the first floor datum of 38.9 m, the projecting north bays, the largest roof units, seven skylight positions and the surrounding grade. Estimated: every opening, brick band, relief, door, canopy, coping, color and night lighting pattern, small vents, terrace width and the 7.55 m service bay's openings. Only the 5.9 m nearest part of the southeast bay is included. The real site climbs about 9 m from the northeast to the southwest corner. The datum sits at the middle grade and the foundation and paved edge follow the surveyed ground, so on a flat map the south doors stand on a terrace 4.4 m high and the foot of the north wall is slightly buried. All sign lettering, banners and the 1939 eagle reliefs are omitted, with plain blocks and blank walls in their place. Facade floodlights proposed in 2023 are omitted because their completion was not confirmed.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Checked the pale gabled hall roof, seven skylights, flat side roofs, two larger side plant rooms, stair heads on the north block, wider north and south blocks and the attached southeast bay. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/HistoricPreservation/Landmarks/LandmarksPreservationBoard/MeetingDocuments/2023/LPB040523ArmoryPP.pdf",
+      "use": "City of Seattle landmarks briefing, 2023. Name, address, 1939 date, concrete with brick accents, three stories at the south and four at the north, restored colors, new entry canopies and removed additions"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/Departments/Neighborhoods/HistoricPreservation/Landmarks/LandmarksPreservationBoard/MeetingDocuments/2023/LPB040523ArmoryDWGS.pdf",
+      "use": "City of Seattle landmarks submission, 2023. Stated floor levels, count and general rhythm of windows, reliefs and entrances. Judged by eye, without tracing"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Center_Armory",
+      "use": "Identity, former names and current use as a food hall"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 35 nodes meeting a 220 m square about 47.62139, -122.35083, 578,239 returns",
+      "use": "Position, orientation, wall lines, roof heights, projections, rooftop units and surrounding grade. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

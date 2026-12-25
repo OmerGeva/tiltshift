@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-pico-house/pico-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Pico House, 430 North Main Street, El Pueblo de Los Angeles Historical Monument. Built 1869 to 1870, standing. Measured from lidar, relative to plaza ground: position, 148.4 degree turn, 25.9 m plaza front, 35.4 m Main Street front with its 5 degree skew, 14.0 m cornice, 14.8 m parapet, 15.45 m corner piers, 16.25 m plaza sign gable, 16.85 m double-humped Main Street gable, the roof slopes, the court outline, gallery roofs at 9.35 and 12.1 m, and a 15.7 m rooftop box. Storey levels follow the dimensions written on the 1930s federal survey sheet and were checked against lidar. Counted from photos and that sheet: 10 plaza bays, 13 Main Street bays with a paired center bay. Estimated by eye: window and pier widths, moldings, brackets, colors, court doors, gallery posts, the function of the rooftop box and roof vents. The Sanchez Street brick front is partly hidden by trees in the photos, so its 12 evenly spaced windows per floor and arched gate position are estimates. Sanchez Street falls about 1.1 m toward the south and is modeled flat. The attached Merced Theatre is a separate building and stays on the map. The court floor is drawn 0.36 m up so that it stays solid on the live map. Overhead check against NAIP: the court, stepped gallery roofs, copings, rooftop box and party wall line agree. Both sign panels are blank. Lit rooms and ground lights are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 34 nodes around 34.05597, -118.23933. 374,267 returns in an 80 m Web Mercator half-width window. Heights relative to the plaza and Main Street ground returns, 90.1 m.",
+      "use": "Position, angle, wall lines, courtyard, roof levels, cornice, parapets, sign gables and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS NAIP Plus public-domain orthoimagery, about 0.6 m, capture date not returned by the service, viewed 2026-12-25. Overhead comparison only. Pale flat roof around a long narrow court, low roofs stepping down on the court sides, reddish copings, one box on the Main Street range, and a party wall line where the Merced Theatre begins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pico_Hotel,_430_North_Main_Street,_Los_Angeles,_Los_Angeles_County,_CA_HABS_CAL,19-LOSAN,6-_(sheet_3_of_8).png",
+      "use": "Historic American Buildings Survey, CAL 3-17, sheet 3. Written storey dimensions of 16 ft 11 in, 12 ft 11 in and 11 ft 0 in, bay counts, arch types, entrance bay and gable forms. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pico_Hotel,_430_North_Main_Street,_Los_Angeles,_Los_Angeles_County,_CA_HABS_CAL,19-LOSAN,6-_(sheet_6_of_8).png",
+      "use": "Historic American Buildings Survey, sheet 6. Stepped piers, impost moldings, arch bands and recessed doors. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pico_House_(May_2026).jpg",
+      "use": "Plaza front in May 2026. Current condition, pale stucco, blue-gray cornices, maroon joinery, brackets and sign gable."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pico_House_-_Merced_Theater_-_Masonic_Hall.jpg",
+      "use": "Main Street front. Paired center windows, iron balcony, double-humped gable and the join with the Merced Theatre."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_089.jpg",
+      "use": "Plaza and Sanchez Street corner in 2022. Plain brick side with rectangular windows and a short cornice return."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pico_House_-_R%C3%BCckseite.jpg",
+      "use": "Sanchez Street from the south. Brick, sash windows, plain coping and an arched opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pico_House_-_panoramio.jpg",
+      "use": "Plaza front at night. Warm ground lights on the piers and a few lit rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ohp.parks.ca.gov/ListedResources/Detail/159",
+      "use": "California Historical Landmark 159. Name, dates, block and landmark status."
+    }
+  ]
+}

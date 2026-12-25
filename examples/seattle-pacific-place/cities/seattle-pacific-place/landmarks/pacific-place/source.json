@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "seattle-pacific-place/pacific-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Pacific Place, 600 Pine Street, Seattle, an open 1998 shopping centre remodelled in 2020. Measured from 2021 USGS lidar: position, 31.3 degree bearing, 78 by 106 m walls, eaves, north roof 34.9 m, west roof 37.0 m, south roof 26.7 m and highest rooftop unit 38.9 m above a 36.8 m datum, half-moon skylight, large rooftop units, Pine Street terraces, the glazed corner's 13.3 m top and the skybridge's plan and top. Estimated: storey lines, bay and window spacing, canopy depths, skylight framing, entrance details, skybridge floor depth and stays, colors and night lighting. Real street grade falls about 6 m from Seventh and Pine to Sixth and Olive. The model uses one level base, so street-level heights differ by up to about 3 m at those corners. The skybridge stops at the facade across Sixth Avenue, and that other building is not modeled. Tenants, signs, lettering, logos and artwork are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.seattle.gov/basemap/rest/services/BaseMaps/SP_Aerial_2021/MapServer/export?bbox=-122.3372,47.6117,-122.3338,47.6141&bboxSR=4326&imageSR=3857&size=1100,1150&format=jpg&f=image",
+      "use": "City of Seattle, 2021 overhead photo. Visual comparison only. Half-moon skylight with radial framing, higher north roof with ducts, two pale screened rooms on the lower south roof, corner eaves and the skybridge to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County 2023 overhead imagery, licensed to the county by EagleView. Visual check only that the roof arrangement had not changed since the 2021 survey."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Pacific_Place_(Seattle)",
+      "use": "Current name, location between Sixth, Seventh, Olive and Pine, 1998 opening, 2020 reopening, ownership and skybridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/special/comm99/10050073.htm",
+      "use": "Two-storey shopfronts, courtyard skylight, architects and third-level skybridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mka.com/projects/pacific-place/",
+      "use": "Structural engineer's project page. Cable-stayed skybridge, full-size skylight, corner bays, eaves, window rhythm and precast colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mka.com/projects/pacific-place-retail-reposition/",
+      "use": "Remodelled entrances, tall glazed corner at Seventh and Olive, blank panels, grey base and arched Pine Street canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_northwest_corner_of_Pacific_Place.jpg",
+      "use": "Sixth and Olive corner. Floor rhythm, ochre base, piers, blank upper panels and deep eave."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_skybridge_from_Nordstrom_to_Pacific_Place_01.jpg",
+      "use": "Glazed skybridge proportions and evening lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Blue_Hour.jpg",
+      "use": "Night view of Pine Street. Five facade sections, recessed terraces, scattered lit windows and a dim skylight."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT nodes to depth 11 within 150 m (east/west and north/south) of -122.3355, 47.6129. 950,700 points, withheld returns excluded. Roof returns above 60 m elevation fit at 31.3 degrees.",
+      "use": "Position, bearing, roof outline and levels, eaves, skylight, terraces, rooftop units, skybridge and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

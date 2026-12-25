@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "los-angeles-griffith-observatory/griffith-observatory",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Griffith Observatory, 2800 East Observatory Road, Los Angeles. Opened 1935, renovated and expanded 2002 to 2006, standing and in use. Measured from 2023 lidar: position, orientation, wing, porch and gallery extents, 7.2 m roof, 8.2 m parapet, rotunda walls, octagon eave and 14 m lantern, both telescope domes (5.05 m radius, 16.35 m top), the planetarium dome (12.8 m radius, 23.4 m top), its 16 evenly spaced piers, promenade floor and rail, terrace levels, curved roof stairs and front landing. The published 77 ft and 55 ft dome heights, taken from the lawn, agree within about 0.4 m. Estimated by eye: window and door sizes and spacing, grilles, wall courses, frieze and dentil ornament, arches through the buttresses, stair soffits, dome seams, shutter width and direction, step counts, planting and colors. The stairs, ramps and pitched gallery roofs are simplified. The site is modeled flat at the paving beside the north walls. The hill really drops 9 to 12 m to the south. The map fades anything below the lot plane, so the walls stop at grade and the lower part of the drum, with its small paired windows, is left out. The service court, its road, the café terrace, the round stair kiosk on the west terrace and the lawn are left out. The Astronomers Monument (1934) is separate public art and is left out. The name over the door is left out and its panel is blank. Lit windows and the soft pier lights are illustrative, after the building's real night lighting. The lot check notes a service road beside the building. The real drive follows the east walls closely, and the plaza already stops at those walls.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 52 nodes to octree depth 12 within 110 m of 34.11856, -118.30037. 875,273 returns. Noise class 7 excluded. Heights relative to 347.1 m, the paving beside the north walls.",
+      "use": "Position, wall extents, dome profiles, pier angles, terraces, stairs, roofs and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead comparison only. USDA NAIP orthophoto m_3411862_ne_11_060_20220511, 0.6 m, flown May 11, 2022, served by USGS. Brown main dome south of a T-shaped hall, pale green octagon in a square parapet at the crossing, dark domes at both ends, curved walls round them, a brown pitched roof on each side of the hall with a skylight on the east one, terraces in both angles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://griffithobservatory.lacity.gov/about/fun-facts/",
+      "use": "Published dimensions compared with the survey: 236 ft wide, 176 ft deep, 77 ft to the main dome and 55 ft to the telescope domes from the front lawn."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://griffithobservatory.lacity.gov/visit/",
+      "use": "Current name, address and operation."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Griffith_Observatory,_Los_Angeles,_California_LCCN2013633241.tif",
+      "use": "North and east sides in 2012, Carol M. Highsmith, Library of Congress. Window count, porch blocks, blank panel position, octagon cresting, stairs, galleries, planters and materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Griffith_Observatory,_Los_Angeles,_California_LCCN2013633239.tif",
+      "use": "South and west sides in 2012, Carol M. Highsmith, Library of Congress. Buttress arches, promenade rail, paired windows, friezes, dome courses, west terrace and stair."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Griffith_Observatory_-_Dusk.jpg",
+      "use": "Night lighting. Dim cream walls with small warm lights at the piers and dark domes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_Doors_of_The_Griffith_Observatory_-_panoramio.jpg",
+      "use": "Verdigris bronze grille over dark glass. The emblems are left out."
+    }
+  ]
+}

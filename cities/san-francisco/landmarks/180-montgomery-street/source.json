@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/180-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "180 Montgomery Street (also 295 Bush Street), assessor lot 0289009, a 25-storey office tower of 1978-79. Measured: DataSF outline, 34.3 by 35.3 m, turned 9.05 degrees. USGS laser returns, with local ground taken as 9.5 m NAVD88: main roof 103.8 m, parapet 104.7 m, south core wall 105.9 m, roof house screen 109.65 m and mast tip 120.4 m above ground, 23 window floors at a 4.11 m pitch with the first sill at 9.6 m, four bays on Montgomery and the east side, three on Bush, glass set back about 0.55 m, blank south wall standing 1.5 m proud over 21 m, low link beside 225 Bush at 9.55 m and rear terrace at 5.5 m. The laser returns sit about 0.8 m south of the city outline, so their plan positions were shifted to match it. Estimated: pane widths, canopy profile, shopfront divisions, lobby position, colors, joints, roof plant shapes, the terrace edges and the service gate size. Occupied windows are illustrative. All sign lettering and logos are omitted. Original geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002311 (area_id 2311, mblr SF0289009). Filtered row 2310. Pack san-francisco/3/2_3/39",
+      "use": "Site, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 75 m half-width square on -122.4020462, 37.7907707",
+      "use": "Roof, parapet, roof house and mast heights, floor pitch, pier spacing, window recess, south wall depth and low roofs east and south.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address check only. 180 Montgomery Street and 295 Bush Street both belong to parcel 0289009."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0289009. Commercial office, built 1978, 25 storeys. Still on the current roll."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0289009 checked by eye. The lot includes the strip beside 225 Bush and the ground behind the tower. No coordinates used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/16489/",
+      "use": "Built 1978-1979, precast concrete exterior, strip windows with reflective glass in each bay."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/180_Montgomery_Street",
+      "use": "Name, southeast corner of Bush and Montgomery, 1979 completion. Its 98 m height is lower than the laser survey and was not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:180_Montgomery_Street.jpg",
+      "use": "Street view from Bush and Montgomery. Three bays on Bush and four on Montgomery, flush pale concrete piers and spandrels, dark recessed strip windows, vertical joints and white tapered canopies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:130_Montgomery_-_Looking_Up.jpg",
+      "use": "South edge from Montgomery. Blank concrete side wall, canopy end, narrow service gate beside 130 Montgomery."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, 5-8 February 2025, CC0-1.0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked by eye: pale flat roof with a double perimeter line, central walled plant house with a solid southwest roof and sunken courts, two louvred enclosures on the east, 225 Bush to the east. The tower leans well to the west in the image and the lower roofs are in shadow. No positions were taken from it."
+    }
+  ]
+}

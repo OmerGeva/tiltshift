@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "id": "toronto-toronto-courthouse-10-armoury/toronto-toronto-courthouse-10-armoury",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Ontario Court of Justice Toronto, 10 Armoury Street, completed 2023. The City of Toronto 3D Massing 2026 snapshot has no shape for the courthouse, so nothing here is a survey of the building itself. Placement: the Wikidata point is rounded to 0.0001 degree (about 8 by 11 m) and was imported from a Wikipedia article without a further reference. Its position inside the tower was confirmed on the City overhead. The block angle and lot sides come from neighbouring City Planning shapes, which leave a 73 m wide lot. Published figures: 116.3 m to the mast tip, an 89 m mast rising 25 m above the roof (hence a roof near 91.3 m), a 20 m atrium, 95.7 m to the highest rooftop enclosure, 17 storeys, a level 16 roof garden, lot frontages of 100, 70 and 75 m and minimum tower setbacks of 3.2, 4.7 and 12.5 m. Estimates: the 65 m tower width fills the published setbacks, and wing depths were chosen so a typical floor is near 3,600 square metres, consistent with the published 780,000 square foot total. Even 5.33 m storeys, wing offset, slot, canopy depths, rear ranges, service shaft, courtyard size, solar rows, columns, window rhythm and lit rooms are original approximations. Expect errors of several metres in plan. The entrance lettering is a blank glass panel and the flags are plain cloth. Public sidewalk planting and streets are left to the live map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "toronto-massing-2026",
+      "record": "City Planning ids 2474, 2477, 2473 and 2700, neighbouring shapes near 79.3861 W 43.6541 N. No shape for the courthouse itself",
+      "use": "Block angle of 16.75 degrees, Centre Avenue and Chestnut Street frontage lines and the stepped north lot boundary",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions."
+    },
+    {
+      "kind": "data",
+      "dataset": "courthouse-position",
+      "record": "Q124322743 revision 2143399508, P625 statement 0eeda2c4-522b-44bf-ac5b-f8fc44ffb2e6",
+      "use": "WGS84 anchor point inside the tower plan",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q124322743.json?revision=2143399508",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2024_color_8cm/MapServer/export?bbox=-79.38680,43.65350,-79.38535,43.65452&bboxSR=4326&imageSR=3857&size=1100,1069&format=jpg&f=image",
+      "use": "City of Toronto 2024 color overhead. Visual comparison only, with no pixel measurement or tracing. West wing reaches farther south than the east wing, solar rows ring a planted light court, chillers sit in a northwest shaft, white canopies extend toward Armoury Street, and low planted roofs separate the tower from its north neighbours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2025_color_8cm/MapServer/export?bbox=-79.3880,43.6530,-79.3850,43.6550&bboxSR=4326&imageSR=3857&size=1100,1014&format=jpg&f=image",
+      "use": "City of Toronto 2025 color overhead. Building complete, same roof arrangement and neighbours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.toronto.ca/legdocs/mmis/2016/te/bgrd/backgroundfile-93523.pdf",
+      "use": "City staff report on 11 and 33 Centre Avenue and 80 Chestnut Street. Written lot frontages, area, tower setbacks and 13 to 16 m rear range heights. Its earlier concept drawings were not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.infrastructureontario.ca/48e228/contentassets/e1a65653336041a39b1a7a008701423f/ntc-newsletter-winter2022.pdf",
+      "use": "Infrastructure Ontario construction update. 89 m mast projecting 25 m above the roof at level 18, level 16 rooftop courtyard, solar array, curtain wall on three sides and precast on the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/ontario-court-of-justice-toronto/49342",
+      "use": "Search summary of the listing. 116.3 m height and 17 floors. The page itself refused automated access."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://urbantoronto.ca/forum/threads/toronto-ontario-court-of-justice-toronto-95-7m-17s-infrastructure-on-renzo-piano.20591/page-8",
+      "use": "Thread title gives 95.7 m and 17 storeys. Used as the top of the rooftop enclosure."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.rpbw.com/project/ontario-court-of-justice",
+      "use": "Architect's project photographs viewed for proportion, facade rhythm, canopies, paired columns, yellow atrium wall and mast position."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.aia.org/design-excellence/award-winners/ontario-court-justice-toronto",
+      "use": "Four-storey transparent podium, tower above, day and dusk appearance of the southwest and southeast corners."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.glasscanadamag.com/elegant-security/",
+      "use": "20 m glazed atrium, metal canopies on the lower floors, projecting corner frames and mast on the south front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://infrastructureontario.ca/en/news-and-media/io-stories/standing-tall-the-new-ontario-court-of-justice-in-toronto/",
+      "use": "780,000 square foot gross area, 19 floors including two below grade, and completion."
+    }
+  ]
+}

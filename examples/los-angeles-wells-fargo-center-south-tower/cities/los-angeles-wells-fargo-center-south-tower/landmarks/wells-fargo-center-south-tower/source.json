@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "los-angeles-wells-fargo-center-south-tower/wells-fargo-center-south-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Wells Fargo Center South Tower, 355 South Grand Avenue, Los Angeles. Also called KPMG Tower and formerly Crocker Center South. Completed in 1983 and standing. This record covers the south tower alone. The north tower at 333 South Grand, the glass atrium and the plaza are left to the live map. Measured from the federal point cloud: the four-sided plan with walls of about 41.1, 41.5, 57.3 and 81.8 m, its angle, a floor spacing of about 3.97 m, the parapet at 301.6 m, the roof at 300.3 m, and the outlines and heights of the helipad, louvred plant, stair head and two round units. The model base is 116 m, the middle of the Grand Avenue frontage at 115.2 to 116.1 m. The parapet stands 185.6 m above it. Published heights differ, at 171 m and 185 m, and the survey supports the larger one. The plaza is near 116.9 m on the northeast side and the ground falls to about 106 to 108 m on the southwest side. The model has a flat base, so the lower wall on that side is not shown. Estimated by eye from photographs: 8, 8, 11 and 16 bays, a 4.8 m bay, window and pier widths, the tall lobby, 43 rows of offices above it, the blank crown, colors, roof ribs, the triangular roof frame and all lighting. Lettering on the building is left out. The letters had no backing panel.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all nodes intersecting -118.2539,34.0508 to -118.2517,34.0532, EPSG 3857. Noise classes 7 and 18 excluded. 28,809 roof returns between 299 and 303 m.",
+      "use": "Center, wall lines and corners, parapet and roof heights, helipad and plant envelopes, floor spacing, and class 2 ground levels at each frontage.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2539,34.0510,-118.2517,34.0532&bboxSR=4326&imageSR=3857&size=1000,1200&format=jpg&f=image",
+      "use": "USGS The National Map, NAIP Plus overhead. Capture date not given by the service. Visual comparison only. Sharp west corner, pale ribbed gutter inside the parapet, tan roof, square helipad toward Grand Avenue, long louvred unit beside it, two round units and a white triangular frame. The north tower and round-ended tower across Grand Avenue are separate."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://downtownla.com/building/wells-fargo-center-south-tower",
+      "use": "DTLA Alliance. Current name, 355 South Grand Avenue, 45 stories, opened in 1983, Skidmore, Owings & Merrill."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/9976",
+      "use": "Pacific Coast Architecture Database. Alternate names, address, 45 stories and dates of 1981 to 1983."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/wells-fargo-center",
+      "use": "Los Angeles Conservancy. Sharp-angled plan and light reddish-brown granite."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wells_Fargo_Center_(Los_Angeles)",
+      "use": "Published height of 171 m and 45 floors. The height was not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skydb.net/building/936643329/kpmg-tower-los-angeles",
+      "use": "Published height of 185 m and 45 floors, compared with the survey."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_LA.jpg",
+      "use": "Bay count on the southwest wall, wide blank corner, paired panes over a low transom, blank crown and salmon granite."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_in_downtown_Los_Angeles,_California.jpg",
+      "use": "Bay count on the northwest wall, tall lobby openings and granite plinth."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/ritz-carlton-la-live",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Ritz-Carlton, Los Angeles, 900 West Olympic Boulevard, with the JW Marriott wing, residences and podium of the same building. Measured from federal lidar: position, 28.1 degree angle, two offset curved slabs (22 m wide at the base, 29.8 m at 155 m, 16.2 m at the crest), end walls, facade recesses up to 69 m, main roof at 196.6 m, crest at 200 m, helipad at 202.3 m, lower decks at 187.6 m, hotel wing roof at 83 m, podium at 14.5 m and the wing roof pool. Horizontal scale is within about 0.4 percent. Heights are above the median lidar ground. Floor pitch is fitted at 3.05 m below 82 m and 3.84 m above. Estimated: the podium pool, inferred from a laser void and hidden by tower lean in the overhead, glass colours and bar lengths, occupied rooms, mullion spacing, ground-floor frontage, canopy edge, planting, pool deck furniture, trellis and mechanical shapes, flagpole thickness. The two flagpoles reach 216 and 214 m from sparse returns. Name lettering, emblems and the supergraphic are left out and the sign bands are blank. The skybridge over Georgia Street and the building west of it are excluded. The lot lies inside the published los-angeles-arena survey pack, which holds only a generated mass here.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 58 nodes to depth 12 over a 260 m square at -118.2668, 34.0453. 867,143 returns, class 7 excluded",
+      "use": "Position, angle, wall planes, curved section, roof levels, podium outline and relative heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.268208,34.044128,-118.265392,34.046472&bboxSR=4326&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "USGS The National Map, NAIP Plus overhead, public domain, capture date not returned by the service. Visual comparison only. Round pale helipad on a narrow white roof strip, lower decks with plant at both ends, blue rectangular pool and pavilions on the hotel wing, light podium deck, and separate buildings across Georgia Street and the plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.gensler.com/projects/the-ritz-carlton-hotel-residences-and-jw-marriott-at-l-a",
+      "use": "Architect. Current use, 54 storeys, 878 JW Marriott and 123 Ritz-Carlton rooms with residences above."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://skyscrapercenter.com/building/the-ritz-carlton-los-angeles/1734",
+      "use": "Published height of 203.3 m and 54 floors as quoted in a web search summary, page not opened, compared with the 202.3 m lidar helipad."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.marriott.com/stay/hotel-info/LAXLZ",
+      "use": "Current name and the address at 900 West Olympic Boulevard, as quoted in a web search summary, page not opened."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:LA_Live_Ritz_Carlton_Hotel_%26_Residences_tower.jpg",
+      "use": "South-east view. Random blue, white and grey bars, recess under the slab and wing, sign position."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marriott%27s_Ritz_Carlton_and_J.W._Marriott_hotel_Profile_View_in_Downtown_Los_Angeles.JPG",
+      "use": "End view. Curved slab edges, plain end wall and overhanging west slab."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ritz-Carlton,_Los_Angeles_L.A._Live.jpg",
+      "use": "Recent plaza view. Current colours, helipad rim, flag and lower end deck."
+    }
+  ]
+}

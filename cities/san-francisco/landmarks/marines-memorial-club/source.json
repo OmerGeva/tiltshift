@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/marines-memorial-club",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Marines' Memorial Club, 609 Sutter Street at Mason, built 1926-27 as the Western Women's Club. Original simplified model. Heights are lidar elevations less 39.0 m, the Sutter sidewalk at the entrance. Measured from DataSF and USGS lidar: plan and west light well, 9.1 degree street angle, wall faces, window sill levels for each floor, bay centres on both streets, belt courses at 15 and 43 m, balcony cornice 50 to 51 m, eave 57.3 m, tile crest near 61.4 m, roof deck 60.8 m, glazed Mason-side roof room and skylight 62.2 m, tiled roof houses 69.5 and 72.35 m (highest modeled point), rear flue, main plant boxes, two roof flagpoles, awning slopes, entrance canopy and domed bay. Judged by eye from photos: window divisions, columns, arches, trim, colors and the entrance surround. Estimated: flag designs and sizes, bay flagpole height, antenna shapes, small roof curbs, storefront divisions, service doors, underside of the rear stage projection, rear and light-well windows, and lit rooms. The Mason awnings follow the lidar survey and an older photo. One undated recent photo appears to show fewer of them. The map's smoothed terrain is up to 1.2 m higher than the surveyed sidewalk at the south end of Mason, so the lowest base there is buried. All sign panels, awnings and flags are free of lettering and emblems. The overhead photo was compared by eye only and not traced.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002806, MBLR SF0297001 (filtered row 2805, pack san-francisco/3/0_2/279)",
+      "use": "Outline, light well, placement and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 44 nodes through d11, 38 m half-width around -122.41047, 37.78869, 592,111 returns",
+      "use": "Street-grid angle, wall faces, window sill levels and bay centres, cornices, tile roof planes, penthouses, skylight, roof plant, flagpoles, awnings, entrance bay and street grades.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4110,37.7882,-122.4099,37.7892&bboxSR=4326&imageSR=3857&size=1100,1265&format=png&f=image",
+      "use": "Overhead photo, provider USGS and USDA NAIP, capture date not exposed by the export service. Orange tile roofs along Sutter and the rear wing, two tiled roof houses, long greenish skylight on the Mason side, gray service deck, west light well and adjoining roofs. Visual comparison only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0297001 is active and contains the requested point. The parcel address is 535 Mason Street. Address check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll for parcel 0297001: 609 Sutter Street, club and lodge use, built 1927, 12 stories.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for 609 Sutter Street through 2021: 12-story hotel, club and theater still in use, with no demolition permit found.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Marines%27_Memorial_Club",
+      "use": "Name, 1926 completion, architects Bliss and Faville, 12 stories.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://noehill.com/sf/landmarks/poi_marines_memorial_club.asp",
+      "use": "Two exterior photos and history: bay rhythm, buff brick, arched eleventh floor, terra-cotta balcony cornice, columned top floor, entrance bay, lead dome, awnings and flags. Facts and proportions by eye only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Marines%27_Memorial_Hotel_exterior_3.JPG",
+      "use": "Mason Street front: seven bays, four narrow window columns, balconettes, roundels and continuous blue awnings. Visual check only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sanfranciscotheatres.blogspot.com/2021/02/marines-memorial-theatre.html",
+      "use": "Theatre on the second and third floors, high loading door on the rear alley, and an evening view of the Sutter entrance. Facts and visual check only.",
+      "terms": "reference-only"
+    }
+  ]
+}

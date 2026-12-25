@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-la-placita-church/la-placita-church",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "La Placita Church (Our Lady Queen of Angels, the Old Plaza Church), 535 North Main Street, Los Angeles. One connected parish building: the 1861 church and belfry, the later nave behind it, the garden aisle, courtyard roofs and two-story parish house. Measured from lidar: position, 60 degree turn, roof edges, the 10.7 m old ridge, 12.5 m nave ridge, 10.6 m bell gable, stepped rear parapet to 14.9 m and its cross to 17.0 m, buttress spacing, chapel, transept, roof well, shade roofs, street wall and palms. The roofs sit within about 0.4 degrees of a shared axis and are drawn square to it. The site rises about 0.6 m toward the back and is modeled flat. Estimated by eye: window and door sizes and positions, wall thickness, belfry openings and bells, moldings, the front cross above 12.9 m, the patio portal, parish house and garden aisle windows, nave window shapes, balcony, posts and rooftop units. No clear photo of the nave sides or parish house was available. The mosaic over the door, inscriptions, plaques, statues, angels, monograms, street number and all sign lettering are left out. Their panels stay blank. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 33 nodes to octree depth 12 around 34.05698, -118.23939. 511,312 returns in a 150 m square. Noise classes 7 and 18 excluded. Heights relative to the median class 2 ground return, 90.48 m.",
+      "use": "Position, angle, extents, roof planes, parapet steps and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS National Map, NAIP Plus orthoimagery, overhead comparison only. Retrieved December 25, 2026 from the exportImage view of the block. The service did not return a capture date for this spot. Tiled gable roofs in line, white buttress caps along both nave eaves, a hipped parish block with a pale equipment well, pale shade roofs in the courtyard, a flat-roofed chapel beside the church and an open garden to the southwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Iglesia_de_Nuestra_Se%C3%B1ora_la_Reina_de_Los_%C3%81ngeles,_Los_Angeles,_California_(14524862275).jpg",
+      "use": "Street front in the 2010s. Yellow walls, white piers, maroon trim and base, three front bells, one side bell arch, round windows, arched red doors and the stepped bell gable."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Nuestra_Se%C3%B1ora_Reina_de_los_Angeles_2007.jpg",
+      "use": "Front gable in 2007. Pier set-offs, cornices, pilasters, wavy door straps and pedestal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Placita_Parish_2007.jpg",
+      "use": "Main Street side in 2007. Tiled street wall, open gateway, palms and roof tile."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:LaPlacitaChurchFromSpringStreet2.JPG",
+      "use": "Spring Street end. Stepped center, niche, cross, tall arched window, entrance canopy and low garden aisle."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:CHL-_144_Nuestra_Se%C3%B1ora_La_Reina_De_Los_Angeles_(3545226058).jpg",
+      "use": "Patio entrance. White banded surround, scrolled pediment, finials and arched window reveal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_Church,_535_North_Main_Street,_Los_Angeles,_Los_Angeles_County,_CA_HABS_CAL,19-LOSAN,1-_(sheet_1_of_16).png",
+      "use": "Historic American Buildings Survey sheets 1, 9 and 10. Arrangement of belfry, chapel, patio door and bells only. Not traced or measured for this model."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/3446",
+      "use": "Address, 1861 date and early belfry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ohp.parks.ca.gov/ListedResources/Detail/144",
+      "use": "Name and California Historical Landmark 144."
+    }
+  ]
+}

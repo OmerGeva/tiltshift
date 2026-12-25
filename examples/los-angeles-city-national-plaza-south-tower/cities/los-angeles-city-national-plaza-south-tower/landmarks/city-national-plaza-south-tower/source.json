@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "los-angeles-city-national-plaza-south-tower/city-national-plaza-south-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "City National Tower, 555 South Flower Street, the south tower of City National Plaza (completed 1972, formerly Bank of America Tower). Measured from 2023 USGS lidar: position, bearing, a 68.2 by 38.2 m shaft (wall planes about 0.3 m), blank parapet at 213.1 m above the 87.8 m plaza grade, main roof 211.35 m, window sill levels and their 3.66 m spacing, louvre storeys near 53-60, 143-149 and 197-203 m, a 3.06 m bay, the roof well, the row of twelve fans and the window washing carriage reaching about 216.5 m. Estimates informed by photos: 22 by 12 bay layout agrees with the measured bay, while pier and glass widths, window heads, reveal depth, colonnade height and pier spacing, lobby setback, granite and bronze glass colours, equipment inside the roof well and the night room pattern are approximate. Sign lettering and logos are omitted, leaving the fascia and base band blank. The north tower, the low pavilion between the towers, the plaza, its sculpture, flagpoles and mall stairs are not modelled. The site is treated as flat at plaza level although 6th and Figueroa Streets rise up to about 4 m above it at the west corner. The los-angeles-arena pack also covers this block with generated buildings but has no landmark model of either tower, so its overlap with this lot needs a decision before release. Overhead check: public domain USGS NAIP Plus photo inspected, capture date not returned by the service.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2590,34.0488,-118.2555,34.0518&bboxSR=4326&imageSR=3857&size=1200,1240&format=jpgpng&f=image",
+      "use": "Overhead photo. Provider USGS The National Map, NAIP Plus. Capture date unknown. Pale flat roof, long fan strip toward the north tower, dark roof well toward Flower Street, open plaza between the towers and separate buildings across 6th and Figueroa Streets. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/City_National_Plaza",
+      "use": "Names, 505-555 South Flower Street, 1972 completion, 52 storeys, published 213 m height, green granite and bronze glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://laconservancy.org/locations/city-national-plaza",
+      "use": "Twin office towers standing on a granite plaza at Flower Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q1093968",
+      "use": "Identity and 52 storeys only. The coordinate is imported and coarse, so it is not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:City_National_Plaza_(September_2025).jpg",
+      "use": "Tower standing in September 2025. Granite grid, louvre storeys, solid band above the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:PaulHastingsCityNationalTwinTowers.jpg",
+      "use": "Bay counts, tall top openings with louvres over glass, blank fascia proportions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:City_National_Plaza,_Los_Angeles,_night.jpg",
+      "use": "Occupied rooms in short runs, dark louvre storeys."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Arco_Plaza,_Los_Angeles_(2570326773).jpg",
+      "use": "Deep openings two bays apart at plaza level, granite joints and window reveals."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, 65 EPT nodes intersecting 170 m around -118.25725, 34.0504 (depths 0-12). Classes 7 and 18 excluded. Parapet lines fitted to returns 300.3-301.1 m NAVD88.",
+      "use": "Center, bearing -38.11 degrees, wall planes, plaza grade 87.8 m, sill and louvre levels, bay spacing, parapet, roof well, fan row and carriage heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

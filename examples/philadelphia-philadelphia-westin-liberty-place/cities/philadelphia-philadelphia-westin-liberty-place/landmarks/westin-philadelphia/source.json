@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "philadelphia-philadelphia-westin-liberty-place/westin-philadelphia",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Westin Philadelphia, 99 South 17th Street, the hotel wing of Liberty Place. Measured from public lidar: a 20 by 76 m tower turned 9.1 degrees, wall top at 47.5 m, mansard deck at 57.2 m, south steps at 33 and 41 m, dormer apexes near 52.7 m at 16.4 m spacing, the flush penthouse at 54.1 m, plant wells, a two-plane street base at 11 and 15.8 m, and a 4.6 m canopy. Heights are above 17th Street grade. Estimated by eye from public photographs: floor and bay spacing, windows, stone and granite pattern, glazed street bays, steel posts, flags, colours and rooftop units. The east facade repeats the street rhythm and the north end is kept plain, since neither was seen clearly. Lit rooms are invented. The sign fascia is blank. One and Two Liberty Place, the Shops at Liberty Place and its glass corner entrance are separate structures and are not modeled. The live map draws the mall podium as one shape that runs under the hotel, so that shape stays and is hidden inside the model.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, EPT nodes within 110 m of -75.1682, 39.9521 (527,843 returns, withheld excluded, class 7 noise dropped). Grade from class 2 returns on South 17th Street.",
+      "use": "Position, 9.1 degree angle, tower and base envelope, stepped south end, mansard, dormer spacing, penthouse, canopy height and all heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2024/MapServer/export?bbox=-8367829.2,4858840.5,-8367542.3,4859127.5&bboxSR=3857&imageSR=3857&size=1400,1400&format=png&f=image",
+      "use": "City of Philadelphia 2024 color orthophoto through PASDA, April to May 2024. Overhead comparison only, not traced or measured. Long narrow hotel with pale blue seamed mansard, street and court dormers, open plant well over the north half, gravel deck to the south, stepped gables at Chestnut Street, One Liberty Place just north and the mall roof and dome to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.marriott.com/en-us/hotels/phlwi-the-westin-philadelphia/photos/",
+      "use": "Current hotel name and operation. Exterior photographs viewed for floor and bay counts, paired granite spandrel bays, teal top storey, dormers, penthouse, blank south wall with louvers, glazed base, brass canopy and flags. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Liberty_Place",
+      "use": "Hotel of 14 stories on 17th Street, opened in 1990 as the Ritz-Carlton and later rebranded as the Westin. Separate mall and two office towers in the same complex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=99+S+17th+St,+Philadelphia,+PA+19103&benchmark=Public_AR_Current&format=json",
+      "use": "U.S. Census geocoder. Confirms the address on the 17th Street block at the hotel."
+    }
+  ]
+}

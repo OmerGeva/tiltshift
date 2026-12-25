@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "singapore-kwan-im-thong-hood-cho-temple/singapore-kwan-im-thong-hood-cho-temple",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the rebuilt temple at 178 Waterloo Street (postal code 187964). Placement, 50 degree orientation and plan extents are approximate: they adapt two machine-inferred Open Buildings footprints, not surveyed measurements. 6PH58V23+966W (27 by 18 m) matches the front hall seen in photos. 6PH58V23+94GW joins the rear hall to a separate neighboring block at a step in its outline; only the eastern part is used and the split is a judgment. No height record exists in the dataset. All heights are estimates by eye from storeys, doors and people in public photos: lower eaves 7 m, upper eaves 13 m, main ridge 18.1 m, ornament to about 19.6 m, rear ridge 16.6 m. The gates, forecourt depth, walls, awnings, roof curves, rear windows and side elevations are also estimates. Night room lighting is invented. Sign panels are blank; lettering, murals, dragons, lions and guardian figures are omitted or reduced to plain shapes. Overhead check: no usable permitted overhead photo was found. OneMap (Singapore Land Authority) imagery requests returned HTTP 403 and Wikimedia Commons had only ground-level and elevated oblique views, so the roof plan, especially the rear hall, is an estimate.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V23+966W (confidence 0.9042)",
+      "use": "Approximate placement, 50 degree street orientation and 27 by 18 m plan of the front hall",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V23+94GW (confidence 0.8854), eastern half only",
+      "use": "Approximate 27 by 14 m extent of the rear hall; the western half is a neighboring block and is not modeled",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.roots.gov.sg/places/places-landing/Places/historic-sites/kwan-im-thong-hood-cho-temple",
+      "use": "National Heritage Board: current name, address 178 Waterloo Street and 1884 founding.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5164818.json?revision=2550734333",
+      "use": "Independent identity check: the listed point falls about 6 m from the center of the front hall. Not used for placement.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Kwan_Im_Thong_Hood_Cho_Temple",
+      "use": "Reported expansion around 1980 and approximate site area of 1500 square meters, as a plausibility check.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kwan_Im_Thong_Hood_Cho_Temple_1.jpg",
+      "use": "Elevated oblique view: green hip-and-gable main roof, offset rear roof, lower tiled roof, awnings, three gates and the alley to the next building.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kwan_Im_Thong_Hood_Cho_Temple_%E8%A7%80%E9%9F%B3%E5%A0%82%E4%BD%9B%E7%A5%96%E5%BB%9F_%282025%29_-_img_10.jpg",
+      "use": "2025 frontal view: bay count, window arrangement, colors, gate positions and neighboring buildings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kwan_Im_Thong_Hood_Cho_Temple_%E8%A7%80%E9%9F%B3%E5%A0%82%E4%BD%9B%E7%A5%96%E5%BB%9F_%282025%29_-_img_02.jpg",
+      "use": "2025 corner view: side windows, terrace balustrade, gable end and gate tiles.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Kwan_Im_Thong_Hood_Cho_Temple,_Aug_06.JPG",
+      "use": "Gate construction, connecting roof, globe lamps and tiled forecourt walls.",
+      "terms": "reference-only"
+    }
+  ]
+}

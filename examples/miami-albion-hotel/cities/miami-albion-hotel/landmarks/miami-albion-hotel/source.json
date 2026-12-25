@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-albion-hotel/miami-albion-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Albion Hotel, 1650 James Avenue at Lincoln Road, Miami Beach. Measured from classified USGS returns: the 58.9 by 46.1 m envelope, 1.6 degree angle, 23.1 m hotel roof, 20 m terraces, 13 m Lincoln Road wing, five James Avenue eyebrows from 6 to 18.9 m and their 3.23 m spacing, the Lincoln Road bay, canopy, four roof patios, six 28 m corner fins, the 32.8 m vaned crown, lift housings, cooling towers, mezzanine decks and courtyard tree positions. Estimated by eye: window sizes and spacing, portholes, the entrance, shopfronts, storey sills, the shape of the vanes, the 26.2 m mast (no survey return), and the north and courtyard facades, for which no clear photo was found. The survey and the 2026 county aerial both show the mezzanine pool opened up as a bare basin about 0.7 m below grade, so no water is shown and its floor is drawn at grade. Sign lettering, banner artwork and the relief panels over the courtyard entry are left out. The sign rails stay blank. The neighbouring building at the west lot line is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318155_0901.laz. EPSG 6438. 416,394 returns in a 150 m square around the site, noise class excluded, heights above median classified ground.",
+      "use": "Position, 1.6 degree angle, footprint, roof levels, eyebrow and canopy edges, fins, rooftop structures and courtyard trees",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318155_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1320,25.7902,-80.1302,25.7919&bboxSR=4326&imageSR=3857&size=1100,1100&format=jpg&f=image",
+      "use": "Miami-Dade County, 2026 aerial imagery (service description; exact flight date not stated). Overhead comparison only. L-shaped hotel block and Lincoln Road wing around a planted courtyard, four square patios on the James Avenue edge, radial vaned crown, corner fins, two cooling towers and terracotta-colored ducts on the wing, pale western roof, and an emptied pool basin."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1320,25.7902,-80.1302,25.7919&bboxSR=4326&imageSR=3857&size=1100,1100&format=jpg&f=image",
+      "use": "USGS National Map NAIP Plus overhead. Location check of the block between Washington and James Avenues. Capture date not returned by the service."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sah-archipedia.org/buildings/FL-01-086-0065",
+      "use": "SAH Archipedia, Albion Hotel. Name, address, 1939 date, Polevitzky and Russell, three-story office wing, two sculptural roof elements, porthole windows and white metal bay. Its photo was used to count floors and window bays and to note white stucco, green glass, eyebrows, pierced roof edge and mast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/2018736915/",
+      "use": "Library of Congress, Gottscho-Schleisner, general exterior. Rounded corner, fins, eyebrows and Lincoln Road bay."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/2018737222/",
+      "use": "Library of Congress, Gottscho-Schleisner, pool and hotel. Porthole column and paired windows on the courtyard side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/2018737287/",
+      "use": "Library of Congress, Gottscho-Schleisner, down shot from solarium. Original arrangement of mezzanine deck, west gallery and courtyard."
+    }
+  ]
+}

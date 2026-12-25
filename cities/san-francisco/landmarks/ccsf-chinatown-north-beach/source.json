@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "san-francisco/ccsf-chinatown-north-beach",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "City College of San Francisco Chinatown/North Beach Center main building, 808 Kearny Street at Washington Street, 14 storeys, opened 2012. Measured from USGS lidar in a frame turned 8.5 degrees: podium and tower wall planes, the bend in the Washington Street screen, terrace 15.4 m, 3.97 m floor pitch, main roof 59.6 m, screen top 61.7 m, tilted canopy 64 to 65.8 m, penthouse parapet 65.8 m, roof wells and plant positions. Heights are above map terrain at the anchor. The tallest modelled return is a slim object near the north parapet at 68.6 m, drawn as a davit; its identity is a guess. A few isolated returns 77 m up and higher matched no structure in the photos and were left out. The city footprint dates from 2010 and stops about 5 m short of the present south front, so it only sets the site and mask. Estimated by eye from public photos: louvre spacing, mullions, bay counts, panel joints, north window groups, lobby, doors, corner canopy, planting and colours. The east wall above the neighbours was not seen in any photo and is drawn as plain panels with one glazed slot where the survey shows a recess. The artwork and lettering on the Washington Street glass are left out and the panel is blank. Night occupancy is illustrative. The separate annex at 628 Washington Street is not included. Overhead check: a USGS NAIP image and a NOAA 2025 orthomosaic were both usable by eye.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002569, area_id 2569, mblr SF0195010. Filtered row 2568. Pack san-francisco/3/1_4/40",
+      "use": "Site identity, orientation and replacement mask. The 2010 outline predates the present building, so walls come from later lidar.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, returns within 48 m of -122.4046874, 37.7956016",
+      "use": "Wall planes, podium, floor pitch, screen bend, canopy slope, roof enclosures and equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, compiled terrain at the anchor and building corners",
+      "use": "Local ground datum, 10.29 m, and street slope.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40525,37.79513,-122.40412,37.79603&bboxSR=4326&imageSR=7131&size=1200,1200&format=png&f=image",
+      "use": "USGS/USDA NAIP overhead photo, public domain, capture date not returned. Observed a plain pale canopy across the south, a parapeted penthouse at centre north, an open well with plant at the west, cooling towers at the north-east and the terrace around the south and west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo, NOAA NGS orthomosaic, 5-8 February 2025. The tower leans in the image, showing the west slab, glass bay and south slab, and terrace planters along Washington Street. Confirms the building stands. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0195010",
+      "use": "Active parcel 0195010 confirms the address range 800 to 808 Kearny Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ccsf.edu/about/our-locations/map/chinatownnorth-beach-main-building",
+      "use": "Current name and address of the main building, read through search results."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://forell.com/projects/city-college-of-san-francisco-chinatown-north-beach-campus",
+      "use": "14-storey tower and separate 4-storey annex, concrete frame. Construction photo viewed for the screen, columns above the terrace and canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coolshadow.com/?p=421",
+      "use": "Horizontal louvred screen. Dusk photos viewed for podium levels, lobby, terrace planting, corner canopy and lit rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.langan.com/portfolio/ccsf-chinatown-northbeach",
+      "use": "Photo viewed for overall proportions, the two blank Kearny Street slabs, glass bay and canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://serc.carleton.edu/details/images/33352.html",
+      "use": "Photo viewed for louvre rhythm, corner window, Kearny Street slabs and the solid bay beside the eastern neighbour."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Sterne_School_exterior.jpg",
+      "use": "Background of the photo viewed for the north wall: panel joints, window column, glazed ribbons and slim piers."
+    }
+  ]
+}

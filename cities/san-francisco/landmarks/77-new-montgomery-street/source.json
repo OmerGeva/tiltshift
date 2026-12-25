@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/77-new-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "77 New Montgomery Street (also 79), a five-story commercial building with a set-back sixth level, on the corner of Mission Street. City records disagree on the date: the assessor says 1907, the 2016 planning study says 1913 with three stories added in 1920. Measured: DataSF outline and mask, with the lidar plan used for the 2 m rear notch and light court; USGS laser heights for the roof (22.3 m), cornice (23.0 m), front parapet (23.6 m), attic (26.1 m), elevator housing (31.1 m), light court floor (10.7 m), flue and front pole (about 33.3 m), skylights, tanks and fire escape positions, above local ground at 7.7 m. Laser features were moved 1.25 m along the block depth and 0.2 m along the front to register with the footprint. Estimated by eye: story divisions, window and pier sizes, trim depth, storefronts, awnings, entrance, colors, equipment type and occupied rooms. The Jessie Street front follows the written description that it matches the other fronts. Light court and attic windows are assumed. Original stylized geometry. Sign panels are blank and all lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1266 (sf16_bldgid 201006.0001267, parcel 3707014). Pack san-francisco/3/2_2/20",
+      "use": "Building location, orientation, outline, light court and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns within 60 m of -122.4005394, 37.7878989",
+      "use": "Roof and parapet heights, penthouses, elevator housing, light court floor, rear ledge, fire escape and equipment positions above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3707014.pdf",
+      "use": "Identity, address, architect, eight bays on New Montgomery and six on Mission, white fronts, paired cornices, toothed brick strips, arched top windows with keystones, and a September 2007 street photo for window counts, awnings, fire escape and colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanning.s3.amazonaws.com/sfmea/2008.0586E_Volume%202%20Final%20AAU%20ESTM.pdf",
+      "use": "Pages 4-503 to 4-511. Five stories, 1913 and 1920 construction, recessed marble entrance, belt course, awnings on three streets, Jessie Street roll-up door and filled openings, and photos 111 to 116."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3707011.pdf",
+      "use": "Background of the 2007 photo of 84 Second Street. White rear wall, groups of four dark steel windows and shallow piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3707012.pdf",
+      "use": "Background of the 2007 photo of 90 Second Street. Blank rear wall at the Jessie Street end. Its painted sign was later removed and is omitted."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo viewed, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured May 18, 2022. Square plan, central light court, dark U-shaped attic roof, pale main roof and rear attic, pale elevator housing, skylights and tanks at the Jessie Street end, and lower neighbors behind. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3707 lot 014 through 2021. Standing building with alterations only, no demolition found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 3707014. Address, 1907 date and six stories."
+    }
+  ]
+}

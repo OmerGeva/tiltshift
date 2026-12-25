@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-geylang-serai-market",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Geylang Serai Market. Position from Wikidata and an approximate machine-inferred footprint only.",
+  "datasets": {
+    "market-position": {
+      "name": "Wikidata contributors, Geylang Serai Market (Q107803916)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q107803916.json?revision=2457340969",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 model origin from P625 only.",
+      "sha256": {
+        "Q107803916.json": "11f919b0abc677ee88254ffc0e73a228507fd2dc30d6c5e8eb2aa1743c058ea9"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Approximate plan extent and rotation of the single record 6PH58V8X+M7G3, confidence 0.8935."
+    }
+  }
+}

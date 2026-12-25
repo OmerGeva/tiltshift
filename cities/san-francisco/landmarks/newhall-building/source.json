@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/newhall-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Newhall Building, 260 California Street at Battery Street, an office building of 1910 by Lewis P. Hobart, extended by two bays in 1917. The mask is the DataSF footprint. Wall lines, the east light court, low rear wing (10.7 m), base cornice (11.2 m), belt courses (14.6 and 33.3 m), main cornice (42.25 m, projecting about 1 m), attic parapet (46.2 m), main roof (45.2 m), penthouse (48.9 m), equipment positions and the 50.45 m highest rooftop unit are measured from USGS laser returns relative to street ground at about 4.0 m elevation. Laser positions were shifted 0.4 m west and 0.6 m north to agree with the footprint. The four repeated sill heights follow laser returns spaced about 3.65 m. Three bays on California Street and six on Battery Street were counted in photographs. Bay and window widths, arch profiles, ornament, base openings, canopy details, penthouse windows, equipment shapes, rear and north windows, colors and lighting are estimates or simplified by eye. A 0.76 m plain low strip closes the joint to the surveyed outline of 220 Battery Street. Sign panels and the canopy are blank. No lettering or logos. Overhead check: USGS NAIP Plus imagery was opened. Its capture date query timed out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006147, Filtered row 6146, lot SF0237011. Pack san-francisco/3/2_3/49",
+      "use": "Placement, orientation, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths to 10, 36 m half-width square about -122.3997973, 37.7935001",
+      "use": "Wall lines, roof levels, cornice and belt heights, sill spacing, setbacks and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph. Provider USGS / USDA NAIP, capture date not returned. Observed a tan penthouse roof set back from both streets, gray main roof with equipment at the north, a pale attic parapet, the light court to the east and a lower neighbor at the north. Not traced, measured or used as texture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0237011 was retired in 2001 for condominium lots 020 to 045, all active at 260 California Street. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through May 2026 for 260 California: existing 11 to 12-story office, twelfth-floor penthouse, no demolition seen. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, lots 020 and 045: 260 California, built 1910. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/architects/hobart/newhall_building.asp",
+      "use": "Name, architect, 1910 date, 1917 expansion, and a 2019 photograph. Checked red brick piers, cream terra cotta, ochre base, three by six bays, arches, cornice brackets, attic window groups, lanterns and blank canopy form."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/the-newhall-building/",
+      "use": "Building name, 1910 date and three public exterior photographs. Checked bay counts, floor grouping, the brick north wall, the balcony over the Battery entrance and the low neighbor. Facts only."
+    }
+  ]
+}

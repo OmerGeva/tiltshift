@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "miami-historymiami-museum/museum-north-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Museum of Miami, 101 West Flagler Street, known as HistoryMiami Museum until May 2026. Open. The museum uses two separate halls in Philip Johnson's 1980s Miami-Dade Cultural Center. This model is the North Building only, the gabled hall with the main entrance on the plaza, with the covered ramp along its street wall. The South Building (the former Miami Art Museum), the library, kiosk and Flagler ramp are not modeled. MEASURED from the 2019 USGS lidar: position, 1.97 degree angle, 55.3 by 20.9 m roof, 26.5 degree roof planes, ridge 22.2 m and eave 17.0 m above NW 1st Street, long walls 19.6 m apart, the plaza 4.8 m above that street, and the three stepped roofs of the ramp with their extents. ESTIMATED by eye from photos: end walls 0.6 m inside the roof edge, arch positions and sizes, porch depth, doors, cornice profile, lunette size, slot windows, gable copings, colors and lighting. The street-facing north and east elevations were not found in a permitted photo: their coral stone base, small grilled windows and matching east lunette are inferred from the South Building and west gable, and the ramp's wall and arched openings from the similar ramp on Flagler Street. The ramp continues west past this building; it is cut at the building's west end. The plaza is a deck shared by several buildings and is not modeled, so the entrance and west windows sit 4.8 m up and need the map's own deck in front of them. Museum names, logos, banners and posters are omitted; the letters were fixed straight to the stucco, so no sign panel remains.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, all returns within WGS84 -80.1981,25.7734 to -80.1953,25.7756 except noise classes 7 and 18. Digest is for ept.json",
+      "use": "Position, 1.97 degree angle, both roof planes, ridge, eaves, long wall lines, the stepped ramp roofs, plaza deck and NW 1st Street levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1982,25.7733,-80.1950,25.7758&bboxSR=4326&imageSR=3857&size=1280,1110&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead, opened and inspected. No capture date returned. Plain red tile gable with an east-west ridge and pale stone copings at both ends, no skylights or rooftop equipment, low tiled ramp roof along the western part of the street wall, open plaza to the south and west, courtyard and separate hipped South Building to the south, elevated transit tracks to the east. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:HistoryMiami_and_Plaza.jpg",
+      "use": "West gable and plaza front. North and South Building identification, three arches, open pediment, louvred lunette and coral base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami-Dade_Cultural_Center,_Miami_FL_7_January_2023_-_01.jpg",
+      "use": "Entrance porch. Coral columns, dark fanlit doors in two bays, blank third bay and hanging lanterns.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami-Dade_Cultural_Center,_Miami_FL_7_January_2023_-_02.jpg",
+      "use": "Cornice profile, broken cornice returns, control joints and slot windows.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Cultural_Center_Downtown_Miami,_6_August_2025.jpg",
+      "use": "Exterior condition in August 2025, facade proportions and roof color.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_FL_cultural_center01.jpg",
+      "use": "South Building and Flagler Street ramp. Coral base, small grilled windows, stepped tile shelter and arched openings, used to infer the street side of the North Building.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Museum_of_Miami",
+      "use": "Current name, address, use of the cultural center since 1984 and the 2014 expansion into the former art museum.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wlrn.org/arts-culture/2026-05-07/historymiami-museum-of-miami",
+      "use": "May 2026 change of name from HistoryMiami to Museum of Miami.",
+      "terms": "reference-only"
+    }
+  ]
+}

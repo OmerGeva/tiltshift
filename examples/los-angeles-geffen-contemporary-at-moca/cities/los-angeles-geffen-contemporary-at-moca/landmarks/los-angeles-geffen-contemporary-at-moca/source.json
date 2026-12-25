@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "los-angeles-geffen-contemporary-at-moca/los-angeles-geffen-contemporary-at-moca",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Geffen Contemporary at MOCA, 152 North Central Avenue, Little Tokyo. Measured from 2023 lidar: position, the six wall corners (66.6 m south, 65.5 m north, about 78 m deep), the step between the halls, roof planes and valleys, the 11.98 m shared parapet, the 11.2 m south parapet with cut corners, the 10.3 m side parapets, 9.8 m eaves, twenty skylights on the high hall, rooftop units up to 2 m tall, and the canopy outline, its 7.35 m top and its seven ties to the wall. Estimated by eye: opening widths, sash and door heights, pane layout, canopy post lines and braces, planters, wall lamp spacing, the eight low-hall skylight sizes and all colors. The southern part of the Central Avenue front follows a station photo. Its northern bays continue that rhythm by estimate. The ground is modeled flat at the west entrance level, although Central Avenue lies about 0.8 m lower and the north lot about 0.5 m higher. The north wall artwork, the entrance sculpture, all lettering, logos and banners are left out. The mural field, the south sign and the canopy banners are blank panels. The tree at the canopy's southwest corner and the hedge west of it are outside the lot and are not modeled. Lit windows are illustrative. The Japanese American National Museum next door is a separate building and is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 55 nodes around 34.0503, -118.2391. 796,291 returns in a 260 m square, noise classes 7 and 18 excluded. Heights relative to 82.60 m, the class 2 ground at the west entrance.",
+      "use": "Position, wall lines, roof planes, parapets, skylights, rooftop units, canopy outline and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2408,34.0491,-118.2374,34.0517&bboxSR=4326&imageSR=3857&size=1200,1100&format=png&f=image",
+      "use": "USGS NAIP Plus overhead image, capture date not given by the service. Visual comparison only. White membrane roof with a seam at the step, four columns of five dark skylights on the high hall, two rows of four on the low hall, scattered rooftop units, and a separate gray canopy with a narrow gap to the west wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.moca.org/visit/geffen-contemporary",
+      "use": "Museum page for the venue. Current name."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.moca.org/about",
+      "use": "Built in 1947 by A. C. Martin for Union Hardware, leased by the museum in 1983 and adapted by Frank Gehry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/1242",
+      "use": "Street address, 1947 date, architect and the 1983 renovation."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Geffen_Contemporary_at_MOCA,_Los_Angeles,_California,_US.jpg",
+      "use": "Southwest corner in 2024. White south wall with cut corners and riser pipe, concrete west wall, glazed entry under steel sash, dark sectional doors, red canopy steel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.timeout.com/los-angeles/museums/the-geffen-contemporary-at-moca",
+      "use": "Northwest corner. Brick infill bay with a yellowed window, order of glazed and closed bays, canopy posts with diagonal braces, gridded planters, wall lamp arms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Little_Tokyo-Arts_District_Station_LACMTA.jpg",
+      "use": "Central Avenue front seen from the former station. Bare concrete, wide steel sash above gray sectional doors, and a plain bay with a small window and door."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.moca.org/exhibitions/barbara-kruger-untitled-questions-2",
+      "use": "Position and overall size of the painted field on the north wall, 30 by 191 feet. The artwork is not reproduced."
+    }
+  ]
+}

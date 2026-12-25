@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-frontier/amazon-frontier",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Frontier, Amazon's 17-storey office building at 2205 7th Avenue, Seattle, between Blanchard and Bell streets, completed in 2021. Measured from the federal laser survey of April 2021: position, 138.8 degree axis, a 77.3 by 32.1 m tower, a 25.4 m wide low wing with a 14.4 m roof, main roofs at 75.9 and 70.8 m, the planted ledge at 66.2 m, plant enclosure at 81.5 m with an 81.9 m cap, the sunken roof terrace, and ledges near 62, 50, 40.5 and 19.5 m. These agree with the published 268 ft. Estimated from reading photos: storey heights of 4.1 m above a 9.6 m base, limits of the stacked glass boxes, shadow gaps, stair glass, mullion spacing, lobby depth, canopies, shops, planters and roof furniture. Occupied rooms are an invented pattern. The lot is flat, while the real avenue rises about 2 m toward Bell Street and the alley stands 1 to 2.5 m higher. All sign lettering, the street number and artwork are left out. The site straddles the east edge of the Seattle Center pack, which has no authored model of it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021, EPT nodes to depth 22 within 130 m of -122.3398, 47.6168 and 60 m of -122.3413, 47.6169. Points flown 2021-04-14 UTC, noise classes 7 and 18 excluded.",
+      "use": "Position, long-axis angle, footprint, roof levels, terrace ledges and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "USDA NAIP orthophoto, 60 cm, captured 2023-10-07. Overhead visual comparison only. Pale green roof with a bite toward the avenue, sunken square terrace at the Blanchard end, planted rim on the Bell Street terrace, long plant enclosure along the alley with green cut-outs, and a low wing with a small stepped green roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.constructionspecifier.com/urban-treehouse-models-inside-out-concept-redefining-seattle-offices/",
+      "use": "Frontier by Graphite Design Group. 17 storeys, low daycare extension, green roofs, terraces, visible central stair, braces and stacked glass volumes. Photos read by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://senecagroup.com/portfolio/block-18/",
+      "use": "Project page. Current name, 17 storeys, architect and 2021 completion. Photos checked for bands, terraces, corner shops and lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gbdmagazine.com/amazon-frontier-graphite/",
+      "use": "Seven outdoor terraces, a large one on level 17, and the stair just inside the avenue facade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.geekwire.com/2017/amazons-urban-treehouse-revealed-new-images-future-seattle-office-building/",
+      "use": "Address, half-block site on the west side of 7th Avenue between Blanchard and Bell streets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/frontier/33024",
+      "use": "Address, 268 ft height and 17 floors, read from the search listing. The page itself refused the request."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-hollyhock-house/hollyhock-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hollyhock House, 4800 Hollywood Boulevard, Los Angeles, in Barnsdall Art Park. Frank Lloyd Wright, 1919-1921, now a public house museum. Measured from the federal lidar: position, cardinal alignment, every wing outline, roof levels, the 6.2 m living room and 7.6 m bedroom parapets, the 8.1 m fireplace bulkhead, terrace wall lines and tops, the semicircular south terrace, the circular east basin and the 21 m entrance loggia. From the landmark record: the ten degree lean of the upper walls, water table and frieze arrangement, the open bridge over the court and the five-step loggia. Estimated by eye: frieze height and spacing, window sizes and divisions, pier details, finial sizes, roof stairs, pool margins, wall thicknesses, planting and occupied rooms. The frieze and finials are simple original stepped forms, not copies of the cast ornament, and the basin sculpture is left out. The hilltop is modeled flat. The real ground rises about 1.5 m at the east garden and falls about 2 m past the south terraces, so the east garden stands on a low bank and the outer walls start at one grade. The former animal cages, garage, Residence A, galleries and motor court are separate and remain with the live map. No public street adjoins this hilltop lot, so it has no driveway. No lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 47 nodes to octree depth 14 in an 80 m half-width window around 34.0999, -118.2944. 566,568 returns, noise class 7 excluded. Local zero is 149.75 m, close to the median class 2 ground around the house.",
+      "use": "Position, cardinal orientation, wing extents, roof and parapet heights, terrace walls, garden circle, loggia length and tree positions. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA NAIP Plus public domain orthoimagery, frame m_3411862_ne_11_060_20220511, captured May 11, 2022. Overhead comparison only. Cruciform living room wing, narrow gallery and dining ranges around the planted court, long bedroom range on the east, circular turquoise basin, stepped and semicircular south terrace walls, pale flat roofs and the thin loggia running north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/a5540b67-29d3-44d2-aad8-bd2fc37c1514",
+      "use": "National Historic Landmark nomination, designated 2007. Name, address, 121 by 99 ft overall size, materials, ten degree cant, frieze and water table, 68 ft loggia, balcony, terraces, bridge, pergola, colonnade, roof stairs and finials. 2006 photographs checked for the west front and the east garden. Its plans were not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://hollyhockhouse.org/",
+      "use": "Current name, address and operation as a museum. Photographs of the west front and the courtyard at dusk checked for stucco and frame colours, the five-part west opening, frieze rhythm, pergola, stair and pinnacles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://franklloydwright.org/site/hollyhock-house/",
+      "use": "Frank Lloyd Wright Foundation. South terrace steps, wall planter, plain canted walls and the twin roof pinnacles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hollyhock_House",
+      "use": "Current status, parapet heights, terrace levels and restoration dates."
+    }
+  ]
+}

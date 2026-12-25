@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-moca-grand-avenue/moca-grand-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "MOCA Grand Avenue, 250 South Grand Avenue, by Arata Isozaki, 1986. Measured from the 2023 federal lidar survey: position, 52.7 degree street angle, wall extents, gallery roofs 4.85, 6.63 and 4.3 m above the Grand Avenue sidewalk, shop block 12.6 m, green link 16.2 m, vault crown 16.3 m and rooftop room 19.8 m, the vault section, eight north and three south pyramids, eleven linear skylights, the 5.1 m canopy and the upper court 1.6 m above the sidewalk. Estimated by eye: window and door sizes, stone courses, panel joints, colors, entrance opening and pillars, canopy frame and props, railings, benches, planters, rooftop equipment sizes, rear steps and lighting. The live map is flat, so the gallery court, which drops up to about 3.5 m below the sidewalk, is drawn as a shaded floor at street level with its entrance stairs left out, and the garden walk behind, about 1 m above the sidewalk, meets the model at grade. Sign lettering, banners, logos and courtyard sculpture are left out. The street sign panel is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 48 nodes to octree depth 12 within 110 m of 34.05327, -118.25043. 827,725 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the Grand Avenue sidewalk, 117.0 m NAVD88.",
+      "use": "Position, angle, wall extents, roof levels, vault profile, skylights, canopy, court levels and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.25145,34.05245,-118.24945,34.0541&bboxSR=4326&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "USGS The National Map, NAIP imagery. Overhead comparison only, capture date not returned by the service. Eight pale pyramids in two rows on the north roof, one large and two small on the south roof, pale linear skylights beside them, tan roofs, gray-green vault along the street and a glazed canopy over the court. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.moca.org/visit",
+      "use": "Museum visitor page. Current name, street address and operating status."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconservancy.org/locations/museum-contemporary-art",
+      "use": "Los Angeles Conservancy. Architect, red sandstone, barrel vault over the offices, sunken court, four levels above the street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://homepages.bluffton.edu/~Sullivanm/lamoca/lamoca.html",
+      "use": "Mary Ann Sullivan, Bluffton University. Street, court and rear photographs. Five bays and two window rows on the shop block, green panels with diagonal joints, glass block, half-round window, entrance passage, dark base of the large pyramid, canopy props."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:MOCA_LA_(2026).jpg",
+      "use": "Court in 2026. Rough red stone with thin smooth courses, dark granite base, clear canopy glass and pale steel frame."
+    }
+  ]
+}

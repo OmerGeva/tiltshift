@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/bankers-investment-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Bankers Investment Building, 722-742 Market Street, running through the block to 49-67 Geary Street. Five storeys, 1912, fifth floor 1918. Measured: DataSF outline and mask. USGS laser returns, above the map's 14.55 m ground at the anchor, for the 27.15 m roof deck, 27.85 m parapet, main cornice, window sills and belts, nine Market Street bays and arches, five Geary Street bays and their fire escape, eleven pyramid skylights, penthouses, 32.65 m stack, the struts across the light court and its 7.95 m low roof. Street walls were moved up to 0.4 m from the city outline to match those returns. Counted from photos: Market Street window groups, pilasters, cornice brackets, arch glazing and awnings. Estimated: moulding profiles, pane and sash sizes, colours, lighting, roof seams, small vents, court windows and penthouse finishes. No open photo of the Geary Street front was found. Laser returns show the same floor lines, bays and cornices there, so its upper windows repeat Market Street and its shopfronts are plain estimates. Terra cotta ornament is simplified. Sign and blade panels are blank, with no lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001148, filtered row 1147, mblr SF0312009. Pack san-francisco/3/2_2/102",
+      "use": "Location, outline, light court notch and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 65 m of -122.4043583, 37.7874434",
+      "use": "Roof, parapet, cornice, sill and arch levels, bay spacing on both fronts, court roof, skylights, penthouses and street level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey ortho-rectified mosaic, captured February 5-8, 2025, 0.25 m, CC0. Checked the L-shaped roof, light court and its struts, skylight row, dark roof seams, penthouses and the adjoining roofs at 744 Market, 50 Grant and 720 Market. Much of the roof is in shade. Viewed only. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo metadata: publisher, capture dates, resolution and terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/SF/LANDMARKS/poi_bankers_investment_building.asp",
+      "use": "Name, architect Frederick H. Meyer, 1912 and 1918 dates, steel frame, terra cotta. Its January 2020 photos were viewed for the Market Street bay count, arcade, window groups, pilasters, cornice and colours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025: 722-742 Market, parcel 0312009, built 1912, five storeys, still on the roll."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0312009 with the address 49-67 Geary."
+    }
+  ]
+}

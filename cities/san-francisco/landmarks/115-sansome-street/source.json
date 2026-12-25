@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/115-sansome-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "115 Sansome Street, the 1912 Standard Oil headquarters by Benjamin G. McDougall, also addressed 200 Bush Street. Original stylized reconstruction. Measured: DataSF outline, orientation and mask. USGS laser heights above a 6.6 m sidewalk datum: roof deck 50.25 m, cornice edge 49.3 m, parapet 51.65 m, south penthouse 54.05 m, office penthouse 57.4 m, lift house 62.35 m, north rooftop room 54.0 m and stair shaft 61.25 m, plus main equipment blocks and the corner flagpole at 65.2 m. The laser returns sit about 0.35 m west and 1.2 m south of the city outline. Roof parts were moved by that amount to agree with the outline and neighbors. Walls are set in about 0.8 m from the outline because the survey includes the overhanging cornice. Observed by eye in photographs: twelve facade floors, seven paired bays on Sansome Street and three on Bush Street between single corner windows, sandstone base with arched entrances, buff brick, cream terra cotta colonnades, arched top windows, balconettes, dark copper cornice and balustrade. Estimated: story heights, opening and molding sizes, column and baluster spacing, ground-floor glazing, penthouse windows, all lane-side windows, colors and the occupied-room pattern. The north party wall is plain. Building names, tenant signs, banners and lettering are omitted, and the flagpole carries no flag.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3053 (zero-based, sf16_bldgid order), sf16_bldgid 201006.0003054, mblr SF0268002. Pack san-francisco/3/2_3/0",
+      "use": "Outline, orientation, neighboring edges and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 71 m square centered at -122.4010481, 37.7914375",
+      "use": "Sidewalk datum, cornice, parapet, deck, penthouse and flagpole positions and heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS The National Map, NAIP Plus, exported for -122.40155,37.79105,-122.40055,37.79185. Capture date not returned by the service. Checked by eye: brown north and south penthouse roofs, grey tall lift house, pale long middle roof, blue-grey perimeter deck, pale parapet on the streets, narrow gap to the taller western neighbor and abutting building to the north. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1787340243/MyListing/public/prod/property-47967/115-sansome-august-2026.pdf",
+      "use": "August 2026 leasing brochure. Confirms the building in use, 1912 date, floor count and copper-clad windows. Cover photograph checked by eye for both street fronts: bay and floor counts, arched entrances, belt courses, colonnade tiers, balconettes, dark cornice, balustrade, penthouse and flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.argcs.com/project/115-sansome/",
+      "use": "Architect, date and materials: Colusa sandstone base, buff pressed brick, cream glazed terra cotta lintels and sills, two double-height tiers of engaged columns, copper cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://swigco.com/userfiles/media/images/293/large_sf6115sansome.jpg",
+      "use": "Upper-floor photograph. Arched top windows, column count, balustrade and rooftop rooms counted by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0268002",
+      "use": "2025 assessor roll: 115 Sansome, commercial office, built 1912, 15 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0268&lot=002",
+      "use": "Permits through July 2026: interior office work in the existing 15-story building. No demolition listed among the recent records checked."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/3mea-di5p.json?parcel_number=0268002",
+      "use": "City address records joining 115 Sansome Street and 200 Bush Street to parcel 0268002."
+    }
+  ]
+}

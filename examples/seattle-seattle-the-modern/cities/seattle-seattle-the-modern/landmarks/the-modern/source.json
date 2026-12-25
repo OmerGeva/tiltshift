@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-the-modern/the-modern",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Modern, formerly Third and Lenora, 2031 Third Avenue and 255 Lenora Street, Belltown, Seattle. Offices below apartments, complete and standing. Measured from USGS 3DEP lidar flown in 2021, NAVD88 metres less a Third Avenue sidewalk datum of 45.4: podium 54.45 by 33.1 m turned 139 degrees; Z-plan tower faces; office terrace at 44.15 m; two-storey terrace room to 51.9; roof deck 133.05, plant decks 132.65, open wells to 126.4, parapet 134.15 (published height 440 ft, 134.1 m) and davit arms to about 137.15; street canopies at 4.1 m and their outlines. Estimated from counts in photos and even division of the measured heights: nine office storeys above a 6.5 m ground floor, one taller amenity storey, 22 apartment storeys at 3.35 m and a tall glass crown; a 4.6 m wide-narrow window bay; panel widths, louvres, colours, solid party wall height, shopfronts, alley doors, terrace furniture, planting and the night room pattern. The site is flat in the model, while the real ground falls from about 2.4 m above datum at the alley to 0.4 m below at Lenora. No lettering, logos or artwork. Sidewalk, street trees and the attached neighbour to the southeast are left to the live map. The centre is 5 m outside the south edge of the Seattle Center pack, which has no building on this site. The rear wall stands on the narrow service alley in the survey, so the lot check's note about a service road is expected. Street canopies overhang the sidewalk as surveyed. Overhead: the default USGS mosaic shows the 2017 demolition, so NAIP 2023 was compared by eye.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 562,155 returns in a 163 by 163 m ground square around 122.3422 W 47.6128 N, from the 44 octree nodes to full depth. Site bounds x -27.2..27.25, y -16.55..16.55 m in the model frame.",
+      "use": "Position, angle, Z plan, podium, terrace, canopy, roof deck, plant wells, davits and heights. Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "USDA NAIP overhead, captured 2023-10-07. Z plan, pale main deck with ochre planting and a long grey strip, light fan units on the corner deck, two dark wells on the wing, terrace toward Third Avenue, attached lower neighbour to the southeast and the alley. No pixels were measured for geometry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Third_and_Lenora",
+      "use": "Names, address, 440 ft height, 38 storeys, nine office floors, 178 ft Third Avenue width, setback above the offices, completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://perkinswill.com/project/the-modern/",
+      "use": "Architect's page and photos. Z plan, metal panel weave with A-B rhythm, storey counts, tall crown glazing, louvres, corner glass and canopies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://martinselig.com/?p=4763",
+      "use": "Owner's article and aerial photo from the east. Notch, terrace room, solid wall above the neighbour, davits. Apartments begin on the 13th floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattlemet.com/home-and-real-estate/2022/05/modern-apartment-building-belltown-third-lenora",
+      "use": "255 Lenora Street address, 36 storeys, opening as apartments, double-height lounge on the top two floors."
+    }
+  ]
+}

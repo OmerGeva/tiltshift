@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "san-francisco/union-trust-company-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Union Trust Company Building, 744 Market Street at Grant Avenue, 1910, San Francisco Landmark 131. Measured: DataSF outline and mask. USGS laser returns, above a 13.5 m street datum, for the curved Market Street cornice (16.3 m radius, straight ends), the Grant Avenue front, cornice at 17.3 m, parapet at 19.4 m, entrance crests near 20.4 m, roof deck at 19.0 m, crossing roof beams at 20.8 m, equipment up to 23.5 m, and the Grant Avenue canopy. Column positions follow the regular raised parapet blocks in the laser returns. Counted from photos: three Market Street bays and four Market Street columns. A published count of ten columns agrees with six on Grant Avenue. Estimated: opening sizes, moulding profiles, column diameter, basement guards, colors, lighting, the detailed layout of the Grant Avenue openings, which no permitted photo shows square on, roof equipment shapes and rear walls. The dark frieze panel and canopy are blank. All lettering and logos are omitted, and the parapet shields are plain.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004280, filtered row 4279, pack san-francisco/3/1_2/205",
+      "use": "Location, site outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 48 m of -122.4046803, 37.7871201",
+      "use": "Cornice line and curve, wall planes, parapet and crest heights, column spacing from the parapet, roof beams, equipment and canopy.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey ortho-rectified mosaic, captured February 5-8, 2025, 0.25 m, CC0. Checked the curved Market Street edge, narrow parapet, two long roof beams joined by two short ones, equipment groups at the north and southeast, and the higher adjoining roofs. The roof was in shadow. Viewed only. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo metadata: publisher, capture dates, resolution and CC0 terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Trust_Company_Building,_744_Market_Street-July_2022.JPG",
+      "use": "Current appearance in 2022: columns, windows, entrance, balustrade, dark frieze panel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Trust_Building,_San_Francisco,_California_LCCN2013630085.tif",
+      "use": "Market Street bay count, entrance surround, lanterns, fanlights and parapet crest, 2012."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Market_Street_and_Grant_Avenue,_San_Francisco,_USA_-_panoramio.jpg",
+      "use": "Grant Avenue colonnade, paired corner columns and sidewalk canopy, 2011."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Grant_Avenue_at_Market_Street,_San_Francisco,_1915.jpg",
+      "use": "Original corner and Grant Avenue parapet, 1915."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/sf131.asp",
+      "use": "Landmark 131 identity, address, 1910 date and architect."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.untappedcities.com/architectural-spotlight-two-old-banks-stand-proud/",
+      "use": "Ten columns, curved Market Street front and balustrade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025: parcel 0312006, 744 Market, bank, 1910, three stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits: the building is active in 2026, with canopy and mechanical work."
+    }
+  ]
+}

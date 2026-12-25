@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-arena/ziff-ballet-opera-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Sanford and Dolores Ziff Ballet Opera House, 1300 Biscayne Boulevard, the western half of the Adrienne Arsht Center (opened 2006). Measured from the 2019 USGS point cloud: position, terrace outlines, roof planes and creases, decks near 6.5, 12.9, 18.7 and 25.1 m, a stage roof peak near 46 m, the cooling yard, the glass bay and a lobby wall that leans outward about 2.75 m between base and roof. The recipe's top surface differs from the returns by a median of about 0.1 m, with larger differences at wall edges, open glass and trees. Estimated: window and mullion counts, stone coursing, reveals, column spacing, arcade depth, ground floor glazing, balconies, fan layout, skylight outline, colors and all lighting. The heights are above a flat local ground. The two display frames on the corner box and the entrance fascias are blank. The plaza artwork, planting, the footbridge over the boulevard, the Knight Concert Hall and the 1929 store tower at the plaza corner are left out. The live map draws that tower inside the same building shape as the opera house, so the tower disappears with it until it has its own lot. The entrance canopy projects past the lot over the drop-off lane.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, EPSG 3857, 85 octree nodes within 160 m of 80.1897 W 25.7873 N, about 1.84 million returns after clipping. Classes 7 and 18 excluded. Ground median 1.17 m NAVD88",
+      "use": "Site position, terrace outlines, roof planes, lobby wall lean, cooling yard and heights above local ground. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1906,25.7869,-80.1892,25.7883&bboxSR=4326&imageSR=3857&size=1200,1330&format=jpg&f=image",
+      "use": "Miami-Dade County overhead imagery, viewed 2026-12-25. The service text names both 2024 and 2026, so the flight date is uncertain. Visual check only: faceted stage roof with two dark joints, trapezoid skylight at the north, open cooling yard with a braced screen, fanned terraces, square corner box, curved plaza terrace and the separate octagonal tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcparch.com/work/adrienne-arsht",
+      "use": "Pelli Clarke & Partners. Architect, 2006 completion, granite with glass and steel lobby walls, and the two halls on opposite sides of the boulevard."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://enclos.com/project/adrienne-arsht-center-for-the-performing-arts/",
+      "use": "Facade contractor's photographs. Lobby grid of roughly 27 by 15 panes, wrapped corner, tapered bay with two balconies, ribbon windows, arcade and evening lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_FL_Arsht_Center02.jpg",
+      "use": "West elevation. Four stepped terraces with dark reveals, two ribbon window bands and five small slots beside the lobby."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Adrienne_Arsht_Center_for_Performing_Arts_20100203.jpg",
+      "use": "Aerial from the northeast. Corner display box, plaza terraces and the footbridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Adrienne_Arsht_Center_for_the_Performing_Arts",
+      "use": "Current name, street address, opening date, venue names and the retained seven-story store tower."
+    }
+  ]
+}

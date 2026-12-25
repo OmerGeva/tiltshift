@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-sports/union-station",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Union Station, 401 South Jackson Street, Seattle, now the Sound Transit headquarters. Measured from USGS 3DEP lidar (WA_KingCo_1_2021): position and north-south axis, 45 m eave width and 58 m main length, the projecting entrance bay, wing and hall ridges, valleys, roof slopes, front block, cornice and balustrade levels, canopy, south annex, five rooftop units, three street flagpoles and the roof flagpole. Heights use the forecourt at 13.5 m NAVD88 as zero: main cornice 11.2 m, wing eaves 15.3 m, hall ridge 20.1 m, clock gable 23.6 m and flagpole 30.7 m. The 4th Avenue sidewalk is about 1.1 m lower and the plaza side has an open areaway about 7 m deep. Both are flattened to one level. Estimated by eye from photographs: window and door sizes and spacing, brick courses, stone profiles, the clock, the arched south window, canopy brackets, colors, paving pattern and lit rooms. The east front repeats the documented 4th Avenue rhythm, and the south and east annex walls are plain because no clear view was found. Sign letters, the street number and flag emblems are left out. The bus tunnel shelters, 5th Avenue office buildings, planting south of the annex and public sidewalks are not modeled. The overhead comparison used a 1 m USGS/USDA photograph from 15 August 2017. It agrees on the red tile outer slopes and hips, dark hall roof, raised front block, units in both valleys and grey annex. King County's newer aerials were not used because the county licenses them from a commercial provider.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, all depths, 41 nodes; returns within 125 m of -122.3284, 47.5985; station at local x -33..13 m, y -23..55 m",
+      "use": "Position, axis, plan outline, roof slopes and ridges, parapets, canopy, annex, rooftop units and flagpole heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3300,47.5975,-122.3268,47.5997&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "Overhead photograph, USGS NAIP Plus / USDA, record m_4712230_nw_10_1_20170815, captured 2017-08-15. Checked red tile outer slopes and hips, dark central gable, raised front block, rooftop units in the valleys, grey south annex, checkered forecourt, and separate shelters to the east and offices to the south. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Union_Station_in_2016.jpg",
+      "use": "North front: three doors under a suspended canopy, balustrade, clock gable, brick and pale stone, roof flagpole and three street flagpoles.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Union_Station_01.jpg",
+      "use": "Street number 401, north and west fronts, rusticated corner pavilions, forecourt wall and railings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Union_Station_02.jpg",
+      "use": "4th Avenue front: ten bays on three floors, tiled eave and longer end pavilions.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Union_Station_03.jpg",
+      "use": "South gable, semicircular window, low arcaded annex and its hipped roof.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Union_Station_(34834045802).jpg",
+      "use": "West window rhythm and the green entrance in the eighth bay.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Station_complex,_Seattle_-_from_Municipal_Tower.jpg",
+      "use": "Oblique check of the hall roof, red tile hips, plant in the valleys and neighboring offices.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_World_Cup_crowds_at_Union_Station_(Seattle)_-_01.jpg",
+      "use": "Current condition in 2026: building, canopy, flagpoles and forecourt still in place.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Union_Station_(Seattle)",
+      "use": "Current name, corner of South Jackson Street and 4th Avenue South, 1911 opening, Beaux-Arts design by Daniel J. Patterson and Sound Transit use since 1999.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.historylink.org/file/1697",
+      "use": "Identity, 1911 completion, barrel-vaulted hall with a semicircular track-side window, and 1999 reopening.",
+      "terms": "reference-only"
+    }
+  ]
+}

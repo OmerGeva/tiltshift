@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/south-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "South Hall, 1201 South Figueroa Street, 1993, by Pei Cobb Freed with Gruen Associates. Measured from 2023 USGS lidar: the west wall arc (209.4 m radius), hall corners, 24.0 m roof, 5.3 m loading deck with a 254 m edge radius, dock shed, 17.7 m link roofs, curved gallery (17.9 to 24.1 m), barrel vault section, tower radius 35.7 m, 49.5 m tower parapet, 42.8 m core shoulder, 23.5 m truss, sloping skirt, 9.5 m canopy edge and 64 rooftop units. Estimated by eye: glazing grid, facet count, truss and strut spacing, canopy columns, doors, parking bay openings, solar row spacing, skylight arc, dock doors, trucks, panel joints, colors and lit windows. The site falls about 2.7 m to the west and is modeled flat at plaza level, so the west deck edge looks lower than it is. The elevated truck ramp stops at the deck edge. The footbridge over Pico, West Hall and the expansion under construction since October 2025 are left out: this is the hall before that work. All sign lettering is left out and those walls are plain panels. The close mesh is over 17 KB because the hall is about 337 m long on a 254 m radius deck and its square panel joints, tower and skirt mullions, truss and lidar-placed roof units are what identify it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 63 nodes covering local x -218..238, y -278..238 m around 34.0400, -118.27025. 2,200,937 returns, classes 1 and 2; other classes and withheld returns excluded. Heights relative to 71.5 m, the entrance plaza.",
+      "use": "Hall arc, plan corners, roof and deck levels, lobby tower and canopy section, barrel vault section, dock shed and rooftop unit positions. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USGS The National Map, NAIP Plus, public domain, export of longitude -118.2720 to -118.2686, latitude 34.0383 to 34.0418. Capture date not returned. Solar fields either side of a roof spine, unit clusters along both long edges, teal curved gallery and vault, glass skirt, canopy, tower skylight arc and trucks on the west deck. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_-_Convention_Center_005.jpg",
+      "use": "Entrance in January 2020. Faceted tower, white truss ring, sloping glass, canopy struts, concrete columns, teal door frames and the round glass stair."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_-_Convention_Center_003.jpg",
+      "use": "Tower and canopy from Figueroa Street in January 2020. Bay rhythm and railing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_-_Convention_Center_002.jpg",
+      "use": "South gable in January 2020. Glass arch with a white rim, sloping side, white panels and the round bay beside the hall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_351.jpg",
+      "use": "Pico side in September 2022. Square white panel grid above a concrete deck edge and open parking bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_9,_2022)_-_352.jpg",
+      "use": "Pico side toward the footbridge in September 2022. Corner bay and concrete columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Los_Angeles_Convention_Center",
+      "use": "Name, address, 1993 annex by James Ingo Freed, 347,000 square feet of exhibits and expansion from October 2025."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.laconventioncenter.com/expansion/faqs",
+      "use": "South Hall stays in use while new space is built between the West and South Halls. Pico Boulevard is closed from December 2025."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://enclos.com/project/los-angeles-convention-center/",
+      "use": "Pavilions about 160 ft tall in reflective glass over a white steel space frame. Agrees with the 49.5 m lidar parapet."
+    }
+  ]
+}

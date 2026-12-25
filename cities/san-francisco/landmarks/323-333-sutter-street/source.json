@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/323-333-sutter-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "323-333 Sutter Street (hotel address 325 Sutter, now Hotel Ikon, formerly the Park Hotel), San Francisco. Five storeys, 1909, on parcel 0294021. Measured from DataSF and USGS laser returns, above a 20.97 m local ground datum: wall planes and rear notch, orientation, roof near 41.0 m, front cornice top near 42.1 m, party parapets 41.7 to 42.3 m, belt and ledge near 32.1 and 27.7 m, upper sills, two light wells, roof boxes, bare flagpole to 50.9 m, entrance canopy, awning and front and rear fire balconies. The roof is modeled level, while the survey shows it varying from about 40.7 to 41.4 m. Estimated by eye: window widths and heights, mouldings, bracket and dentil counts, shopfront division, colors. No clear photo of the rear or side walls was found, so their materials, frames, alley-level openings and light-well windows are estimates, with some sill lines and window positions taken from laser returns. Overhead comparison at matching orientation agreed on both wells, skylights, vent boxes, notch and neighbors. Room lights are illustrative. All sign panels, canopy faces and awnings are blank.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map. Checked the pale roof, long west light well, shorter east well, rear notch and separate neighbors. Capture date was not returned with the exported image. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/tiles/p2024_rgb8cm/20/167755/405243",
+      "use": "Overhead photo. City and County of San Francisco, 2024 series, exact date not stated. Checked struts across both wells, a raised glazed skylight, a low skylight behind it, small vent boxes, parapet stays and the deep front cornice. No explicit reuse licence was found, so it was only looked at."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.booking.com/hotel/us/325-sutter-street.html",
+      "use": "Listing photos of the Sutter Street front. Three bays of triple windows, five storeys, cream blocks, fluted belt, four square ornaments, bracketed cornice, white fire escape, black canopy, black west shopfront. Observation only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.trip.com/hotels/san-francisco-hotel-detail-7618632/325-sutter-street/review.html",
+      "use": "Listing photo square to the front. Bay spacing, flagpole, awning and the lower neighbors on both sides. Observation only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialsearch.com/commercial-property/us/ca/san-francisco/323-333-sutter-st/",
+      "use": "Year 1909, hotel on the top four floors and shops at street level."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0294021. 323-333 Sutter, built 1909, five stories, hotel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0294021 contains the requested point. Address range 323-333 Sutter Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits for 323, 325 and 333 Sutter through 2017. No demolition permit in the 80 latest records for the lot."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0005728, area_id 5728, block and lot 0294021. Filtered row 5727. Pack san-francisco/3/1_2/125",
+      "use": "Site, outline check, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 34 m half-width square centred on -122.4058452, 37.7893112",
+      "use": "Wall planes, belts, sills, cornice, parapets, light wells, roof boxes, flagpole, canopy, awning and fire balconies.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, packed city terrain sampled at the origin",
+      "use": "20.97 m vertical datum for local zero.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

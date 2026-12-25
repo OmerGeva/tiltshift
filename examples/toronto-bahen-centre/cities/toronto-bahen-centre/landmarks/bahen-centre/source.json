@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "toronto-bahen-centre/bahen-centre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Bahen Centre for Information Technology, 40 St George Street, University of Toronto, opened 2002. Measured from City Planning massing building 699: position, 16.31 degree axis, plan outlines, north facade bay jogs at 9 m, facade mullion strips, ground-floor columns, south drum arc (9.8 m radius) and the record's 38.2 m height. The shapefile has one height per building and no roof levels. The 38.2 m is assigned to the south drum. The bar (34.6 m), its core (36.2), upper south range (33.4), south terrace (25.2), east garden wing (22.2), links (21.6), north block (20.6), atrium (about 17.6), entrance bay (18.4), St George wing (14.0), house (13.4 ridge) and every floor level are estimates from storey counts. The west edge of the central spine, the north drum, skylight, light wells, solar rows and rooftop equipment were placed by eye and are approximate. The Koffler building shares record 699 and is excluded from the model and mask. The Victorian house at 44 St George Street is included because it is built into the centre. The City's data is for information and illustrative purposes only. Sign lettering, banners and logos are omitted. The local origin is a rounded point inside the surveyed outline.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "toronto-massing-2026",
+      "record": "Building 699, tile 50H_NORTH, City Planning. Faces 1484443 to 1485145 of the 2026 WGS84 shapefile (zero-based), using only Bahen outlines",
+      "use": "Placement, axis, wing outlines, facade bay jogs, drum arc and 38.2 m peak. Koffler outlines excluded.",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions."
+    },
+    {
+      "kind": "reference",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho/MapServer",
+      "use": "City of Toronto current-year orthophoto, level 20 tiles around the site, capture date not stated by the service, viewed 2026-12-25. Solar rows on the long bar, two drums with paired cooling fans, glass strip beside the white Koffler roof, stepped south terraces, light wells and slate house roof. Viewed only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://updc.utoronto.ca/project/bahen-centre/",
+      "use": "University planning office. Address, architect, 2002 opening, site wrapping the Koffler Centre and three exterior and atrium photos. Historic building kept in the design.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://magazine.utoronto.ca/?p=6694",
+      "use": "U of T Magazine. Eight-storey building, five-storey glass pavilion, atrium and south quadrangle.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://tboake.com/sustain_casestudies/bahen_gallery.html",
+      "use": "Exterior photos by view. Pale brick, precast window grids, glass louvres, slot windows on the north side, round drum and corner glazing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://exhibits.library.utoronto.ca/items/show/6057",
+      "use": "2013 exterior photo. Glass entrance bay, sloping canopy, dark columns and louvred window on St George Street.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "use": "City publisher page. Dataset description and illustrative-use notice.",
+      "terms": "reference-only"
+    }
+  ]
+}

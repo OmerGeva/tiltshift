@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-arena/seattle-childrens-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Seattle Children's Theatre, 201 Thomas Street, Seattle Center: the Charlotte Martin Theatre (1993), Eve Alvord Theatre (1995) and the attached technical pavilion, modeled as one connected building in its present form. Measured from federal lidar: placement, wall lines to about 0.2 m, roof levels, roof arcs, canopies and larger rooftop units. Heights are above the entry terrace at 44.6 m survey elevation. The stage tower parapet is 21.0 m and the workshop hall roof is 18.1 m. Estimated: storey lines, mullion spacing, tile and check sizes, parapet thickness, window positions on the garden and avenue sides, small roof cabinets, tree sizes, paving limits, colors and night lighting. The real site falls about 3.5 m from east to west and is drawn flat. Tile murals, figures, banners, logos and all lettering are left out, with blank canopy fascia and sign frame. The planned Dillard-Coons expansion is unbuilt and is not shown. The overhead comparison matched the curved auditorium, tower hatches, five lobby vaults, entry vault, ribbed roofs, terraces and link. About 5,700 triangles near and 2,900 far. The live check reports a service road inside the lot: it is the building's own loading dock drive from Second Avenue North, which the model paves to the lot line.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 72 nodes intersecting -122.3545,47.6183,-122.3503,47.6213, last returns within 48 m east-west and 56 m north-south of -122.35225,47.62047, withheld and noise classes 7 and 18 excluded where profiled",
+      "use": "Position, wall lines, roof levels, roof arcs, canopies, rooftop equipment and terrace datum",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer",
+      "use": "King County 2025 overhead imagery, licensed to the county by EagleView Technologies. Visual comparison only, with no tracing or pixel measurement. Curved auditorium front, rectangular stage tower, five blue lobby vaults and a larger entry vault, ribbed Alvord roof, white workshop roofs with two paved terraces, and small blue vault at the east link."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer",
+      "use": "King County 2023 overhead imagery, licensed to the county by EagleView Technologies. Visual comparison only, with no tracing or pixel measurement. Same roof layout as 2025, confirming no demolition or expansion between the two."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://michaelminn.net/cities/seattle/seattle-center/seattle-childrens-theatre/index.html",
+      "use": "Address, 1993 opening, architect McKinley Gordon, and 2011 photographs for facade materials, checkered stage tower, blue vault edges, glazed entry, orange Alvord walls, wave canopies and terracotta workshops."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orarchitects.com/work/seattle-childrens-theatre-arts-civic-educational",
+      "use": "2024 renovation was limited to public interiors and the Charlotte Martin Theatre."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://orarchitects.com/work/seattle-childrens-theatre-dillardcoons-arts-civic-educational",
+      "use": "Expansion was in design in spring 2025 with construction planned for 2027, so it is excluded. Views of retained parts confirm tower checks and the glazed link."
+    }
+  ]
+}

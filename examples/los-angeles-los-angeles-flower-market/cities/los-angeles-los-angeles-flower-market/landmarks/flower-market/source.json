@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-los-angeles-flower-market/flower-market",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original Los Angeles Flower Market of the American Florists' Exchange, 754 Wall Street, through to San Julian Street. One connected market: the low Wall Street hall, the twin-crowned San Julian hall with its low annex, and the adjoining market structure with public rooftop parking. Measured from federal lidar: a 23.2 by 40.3 m Wall Street hall with a 6.0 m street parapet, barrel roofs about 7.0 and 5.9 m high, a parking roof sloping from 7.7 to 7.0 m with 1.06 m parapets, two ramps, solar arrays on both halls, four tilted solar canopies up to 12.9 m, and stair enclosures up to 11.4 m. The neighboring Wall Street shops, the separate middle building at 719 San Julian and the Southern California Flower Market across Wall Street keep their own map buildings. Estimated, because no usable public exterior photograph was found: facade colors, door and window sizes, bay rhythm, clerestory panes, blank sign panels, lighting, canopy columns and stall markings. The cart entrance position near the middle of Wall Street and San Julian openings follow the published floor plan only in general order. Ground is treated as flat across a real fall of about 0.7 m. Sign lettering, logos and murals are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, EPT resource, EPSG:3857 with heights in metres. 1,331,682 returns within 150 m east-west and north-south of -118.2492, 34.0403, all octree levels, saved as survey.npy (X, Y, Z, class, return, intensity). Street axis 48.5 degrees north of east. Local datum 75.6 m.",
+      "use": "Position, street angle, wall lines, roof, parapet and ramp heights, barrel roof profiles, solar canopies, roof arrays and rooftop enclosures. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13163621.749329222,4034033.5973886456,-13163259.712094711,4034395.634623156&bboxSR=3857&imageSR=3857&size=1200,1200&format=png&f=image",
+      "use": "USGS NAIP Plus overhead, provider USDA and USGS, viewed 2026-12-25, capture date not stated by the service for this mosaic. A straight-down render was compared by eye. Visual comparison only. Tan parking roof with four dark solar canopies, white hall roofs with parallel solar arrays, a separate gray building and yard notched into the San Julian side, and shops attached along Wall Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.originallaflowermarket.com/visit",
+      "use": "Current name, 754 Wall Street address, operating hours in December 2026, and rooftop parking entered from the west side of San Julian Street at 723 San Julian."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.originallaflowermarket.com/s/Vendors-Map-l4al.pdf",
+      "use": "Published vendor map, facts only. Market runs from Wall Street to San Julian Street, separate merchants to each side, general order of the entrances and the parking elevator."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.originallaflowermarket.com/blog/the-original-los-angeles-flower-market-vs-the-southern-california-flower-market",
+      "use": "Distinguishes this market from 755 Wall Street across the road. About 55,000 square feet of sales floor and 35 vendors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0/query?where=AIN+IN+(%275145005008%27,%275145005019%27,%275145006019%27)&outFields=AIN,SitusFullAddress,YearBuilt1,SQFTmain1&returnGeometry=false&f=json",
+      "use": "Los Angeles County parcel facts, not geometry. 754 Wall, 1982, 9,984 square feet. 753 San Julian, 1943, 20,860 square feet. 717 San Julian, 1962, 132,392 square feet."
+    }
+  ]
+}

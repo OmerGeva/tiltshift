@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-wind-by-neo/miami-wind-by-neo",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Wind by Neo, 350 South Miami Avenue, a completed 41-story residential tower (about 2008). Measured from the 2024 USGS point cloud: position, stepped outline on axes turned 33 degrees, 31 upper floors at 2.97 m, podium edges, pool outline, pool deck at 26.7 m, main roof at 120.7 m, stepped parapets at 123.35 m, folded roof screens near 125 m, equipment covers and curved screens up to 129 m above local ground. The published 501 ft (153 m) height disagrees with these returns, so the lidar height is used. Estimated: balcony depth, railings, window sizes, materials, loft and garage openings, podium west front, south wall pattern, planting, deck furniture, fan details and lighting. The site is drawn flat, although South Miami Avenue climbs to its bridge along the east side. Only this tower and its own podium are modeled. All lettering is omitted. The live-map road notice comes from garage and service drives that end at entrances in the north and south podium walls, not from a public street under the model. Compared straight down with the county aerial, the zigzag edge, two equipment covers, three fans, end screens, pool and deck hut positions agree. Small rooftop pipes and beams are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, collected 2024, EPSG 6438 and NAVD88. Returns within 85 m of 80.19416 W, 25.77056 N, local ground 2.05 m NAVD88 from class 2, noise classes 7 and 18 excluded",
+      "use": "Position, stepped plan outline, 2.97 m floor spacing, podium edges, pool void, deck and roof heights",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imageserverintra.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery/MapServer/export?bbox=-80.1947,25.77015,-80.1936,25.77105&bboxSR=4326&imageSR=3857&size=1200,1100&format=jpg&f=image",
+      "use": "Miami-Dade County color aerial, exact capture date not confirmed. Viewed only for comparison. Two long pale equipment covers, three large fans at the east end, curved screens at both ends, zigzag bays, pool and lawns on the south deck. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wind_(Miami)",
+      "use": "Name, 41 floors, 2008 completion, garage on floors 2 to 8, recreation level, lofts, architect and published height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wind_Tower_Miami.jpg",
+      "use": "North side in 2008. White walls, grey balcony bays, seven rows of garage openings, palms on the deck."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wind_Tower_Miami_se.jpg",
+      "use": "Southeast view in 2008. Teal glass on the curved end, balcony rhythm, three loft tiers and plain south podium wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/miami-river/wind-by-neo",
+      "use": "Current name, 350 S Miami Ave address and later exterior views with a white south podium wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=350+S+Miami+Ave+Miami+FL+33130&benchmark=Public_AR_Current&format=json",
+      "use": "Census address match on the South Miami Avenue frontage, used to confirm the site."
+    }
+  ]
+}

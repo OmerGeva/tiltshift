@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-colman-building/colman-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Colman Building, 811 First Avenue, between Marion and Columbia Streets. Standing in the 2021 federal laser survey and reported sold in January 2025 with no conversion under way. Measured from lidar: 121.8 degree heading, 75.4 by 35.5 m cornice envelope, main roof 26.6 m, cornice 28.1 m, elevator house 31.55 m and west penthouse 29.7 m above the First Avenue sidewalk, both light wells and their 6.5 m floor, the inner shaft, skylight positions and the 3.7 m canopy height. Estimated: 1.15 m cornice overhang, wall planes behind it, storey levels, window sizes and spacing, storefront divisions, fire escapes, colours and small rooftop equipment. The block falls about 4 m from First Avenue to Post Avenue. Standalone lots are flat, so First Avenue is the datum. The exposed lower storey on Post Avenue, the Columbia Street canopy and the public Marion Street walkway fall at or below that datum and are left out. Sign panels are blank. Lobby art and bronze ornament are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 260 m square centred on 122.33562 W, 47.60358 N. 718,975 returns, classes 1 and 2 used. EPSG 3857 corrected to local metres.",
+      "use": "Position, angle, 75.4 by 35.5 m cornice envelope, roof and parapet heights, two light wells, inner shaft, two penthouses, canopy height and grades of the four streets.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-122.3368,47.6028,-122.3344,47.6044&bboxSR=4326&imageSR=3857&size=900,890&format=jpg&f=image",
+      "use": "USGS and USDA NAIP overhead, public domain. Service returned m_4712230_nw_10_1_20170815, captured 2017-08-15, first for this point. Visual comparison only. Pale E-shaped roof, two wells open to Post Avenue, central penthouse pair, dark inner shaft and a detached neighbor across the alley."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/Documents/Departments/Neighborhoods/HistoricPreservation/Landmarks/LandmarksPreservationBoard/MeetingDocuments/ColmanBldg_Briefing.pdf",
+      "use": "City of Seattle landmarks briefing, 2021-08-05. Facts only. Window counts of 17 on First Avenue and 8 on each side street, material zones, green marble corner, iron canopy, awnings, fire escapes and penthouses."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/bc85427a-20b0-447f-b320-2d6d0517454a",
+      "use": "National Register nomination. Name, address, six storeys on First Avenue with one more at the rear, and metal and glass awning."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Colman_Building",
+      "use": "Address, history, rusticated stone second floor, red brick above and copper cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://therealdeal.com/national/seattle/2025/01/21/buyer-pays-10-million-for-landmark-seattle-office-building",
+      "use": "Search summary only. January 2025 sale, vacant shops and abandoned residential conversion."
+    }
+  ]
+}

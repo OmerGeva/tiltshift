@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-philadelphia-one-franklin-town/one-franklin-town",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Franklin Town, 1 Franklin Town Boulevard, Philadelphia. The 1987 apartment building was renamed ReNew Logan Square in November 2025. Measured from USGS returns relative to 11.0 m NAVD88 at mid-block: 9.5 degree clockwise orientation, two wings about 57 to 70 m and 21.5 m deep, main roof 51.5 m, parapet 52.65 m, stair tower 55.2 m, lift tower 57.85 m, highest slim rooftop return 60.7 m, floor spacing 2.637 m, terrace 6.7 m and pool pavilion 4.2 m. Wall lines are fitted to within roughly 0.3 m. Estimated by eye: bay widths and order, balcony depth, colors, base panels, canopy, garden, furniture, trees and small roof fans. The solid stair-tower wall on Callowhill Street, court facades, ground-floor openings and the bays east of the stair tower had no clear photo and follow the visible pattern. Real grade falls about 1.6 m from Callowhill Street to the south corner and the model is flat. Lettering, banners and the Video Arbor artwork with its canopy are deliberately omitted, leaving open paving at that place.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, EPSG 3857, NAVD88 metres. 35 octree nodes meeting a 150 m square centered on -75.16738, 39.95985, from 0-0-0-0 down to 11-847-840-1024 through 11-849-843-1024. 334,503 returns in the square.",
+      "use": "Orientation, wing outlines, floor spacing, parapet, penthouses, rooftop runs, terrace, pavilion and grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 three-inch orthophoto, viewed at the site for visual comparison only. White roofs, two joined penthouses, bent duct on the court wing, long duct and raised cooler on the 17th Street wing, triangular furnished terrace, pyramid rooflight and two garden courts. Freestanding, with streets on every side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.baldwinparkphilly.org/one-franklin-town-renew-apartments",
+      "use": "Neighborhood page. Current name, address, 1987 date, 335 apartments, balconies, pool and courts, and the 1990 artwork that is omitted. Photos show the bay order, solid end walls, gray paint, white railings, dark base and entrance canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/one-franklin-town-apartments/28933",
+      "use": "Published listing seen in search results, 19 floors and 57 m. Checked against the independently measured roof and floor spacing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1+Franklin+Town+Blvd+Philadelphia+PA+19103&benchmark=Public_AR_Current&format=json",
+      "use": "US Census geocoder. Address match on Franklin Town Boulevard beside the measured block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/BLOOM/project/oft",
+      "use": "Renovation designer's page. Precast concrete structure, added entrance canopy, two courts and a pool between them."
+    }
+  ]
+}

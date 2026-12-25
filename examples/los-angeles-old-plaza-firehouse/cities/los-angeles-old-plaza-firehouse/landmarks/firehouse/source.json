@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-old-plaza-firehouse/firehouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Old Plaza Firehouse (Plaza Fire House, Fire House No. 1), 501 North Los Angeles Street, built 1884 and now a museum. Measured from 2023 federal lidar: angle, an 8.6 m front, 18.5 m depth, a street wall at a 5.8 degree skew that narrows the back to about 6.7 m, a roof falling from 10.7 to 9.9 m, stepped parapets from 11.5 m at the front centre to 10.4 m at the rear, the balcony and canopy extents, the tower eave at 12.05 m, the spire tip near 14.9 m and the flagpole ornament at 18.66 m. Estimated by eye from photographs: openings, brick arcade, brackets, railing, roof hatch, colours and finial shape. The rear wall openings, the rear door on the street side and occupied rooms are assumed. The board over the engine door is blank, and the plaque, flag, halyard and all lettering are left out. The adjoining single-storey building is not modelled. The site falls about 0.4 m to the rear, simplified to level.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 64 m square around the site, all returns to native depth 12, measured in EPSG 6340. Local grade 89.6 m NAVD88 at the front.",
+      "use": "Position, angle, wall lines, roof slope, parapet steps, balcony extents, bell tower and flagpole heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.2391,34.0558,-118.2385,34.0563&bboxSR=4326&imageSR=3857&size=900,900&format=jpg&f=image",
+      "use": "USGS National Map, USDA NAIP colour overhead, capture date not confirmed. Visual comparison only. Pale grey tapered roof beside a lower white roof to the northwest, small dark tower cap at the plaza end, two small roof fixtures, open paving on the street side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ohp.parks.ca.gov/ListedResources/Detail/730",
+      "use": "California Office of Historic Preservation, Old Plaza Firehouse. Name, 501 N Los Angeles St address, 1884 construction, 1960 restoration and museum use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:October_2,_1960_NORTHEAST_ELEVATION_(FRONT)_-_Plaza_Fire_House,_126_Plaza_Street,_Los_Angeles,_Los_Angeles_County,_CA_HABS_CAL,19-LOSAN,14-4.tif",
+      "use": "Historic American Buildings Survey photograph, 1960. Sixteen brick arches with six raised, bracketed bell tower, balcony, four-leaf engine door and number of side windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Plaza_Firhouse_(Los_Angeles).jpg",
+      "use": "Recent street photograph. Green joinery, white balcony rail, shingled flared spire, side window rhythm and stepped side parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Oldplazafirehouse.JPG",
+      "use": "Street photograph from the plaza. Front opening arrangement and lower attached neighbor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socallandmarks.com/index.php/2025/04/17/plaza-firehouse",
+      "use": "SoCal Landmarks, 2025. Current condition, weathered shingles, flagpole ornament and street-side door."
+    }
+  ]
+}

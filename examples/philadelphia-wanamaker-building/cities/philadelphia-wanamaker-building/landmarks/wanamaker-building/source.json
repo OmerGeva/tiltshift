@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-wanamaker-building/wanamaker-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original metric model of the Wanamaker Building, 1300 Market Street (also 100 East Penn Square), a full block beside City Hall, completed in 1910-11. MEASURED from the 2015 federal lidar, relative to a median street level of 13.85 m: block axis 9.5 degrees clockwise, walls 76.4 by 146.6 m, main cornice projecting 2.75 m with its top at 74.55 m, roof deck at 73.0 m, lower cornice top at 17.4 m, sills of floors four to eight at 24.15, 29.4, 34.65, 39.9 and 45.4 m, 19 inner bays of about 6.9 m on the long sides, end bays of 7.75 m, hipped end roofs to 78.6 m, Grand Court skylight to 81.0 m, two roof towers to 90.05 m, and the plan and height of the monitors, penthouses and main plant. Edges are good to about 0.3 m. The nomination form gives about 480 by 250 feet, which agrees. COUNTED from photos: nine inner bays on the Market Street front and the window arrangement. ESTIMATED: window widths and heads, arch sizes, every level between 50 and 73 m, moulding profiles, pilaster width, shopfront divisions, colors, small rooftop units, dishes and lamp frames. The Chestnut and 13th Street entrances are assumed to match the three-bay entrances seen on Market and Juniper Streets. The street falls about 0.7 m from east to north-west and is shown level. Lettering, store signs, banners, wall plaques, street flagpoles and the interior are left out. A residential conversion is under way with completion planned for 2028. The model shows the building as in the 2025 overhead photo. The close view has 21,384 triangles, just over the 20,000 target, because about 700 windows and 56 bays of arches have real recesses. It compresses to 12.9 KB and the distant version stays near the target. Compared straight down with the 2025 overhead at the same orientation, the roof volumes, skylights and cornice agree. The live map shows garage access stubs that end at the 13th Street wall, so its road warning there is expected. No street or sidewalk is modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, EPT nodes to depth 11 around -75.1619, 39.95185, EPSG 3857 scaled to ground metres. 95,537 returns inside the block, 84,735 of them on the roof.",
+      "use": "Position, 9.5 degree clockwise angle, wall and cornice outlines, window sill levels, bay pitch, roof volumes and heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 overhead orthophoto, capture day not stated. Visual comparison only. Two pale hipped roofs with ridge skylights at the north and south ends, a hipped glass roof over the Grand Court between them, two tall dark-roofed towers, four long monitors, a pale penthouse on the 13th Street side, cooling plant towards the south, dishes in the south-west corner, lamp frames on the west edge and a broad pale cornice all round. Streets on all four sides, with Juniper Street narrow opposite the neighbor to the south-west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/cc53a97c-fe04-454f-b4c0-10a479e34830",
+      "use": "National Historic Landmark nomination. Block bounds, about 480 by 250 feet, 12 stories, limestone below and granite above, giant fluted pilasters, Tuscan columns at recessed entrances, paired sash with single end windows, arched ninth floor, two-story arcade, belt course, small twelfth-floor windows and bracketed cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.phila.gov/media/20190401093001/1301-25-Chestnut-St-interior-nomination.pdf",
+      "use": "Philadelphia Register interior nomination. Address, completion in 1910 and position of the Grand Court under a large skylight."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wanamaker_Building",
+      "use": "Current name and address, store closure in March 2025 and the approved conversion of the upper floors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wanamaker_Building.jpg",
+      "use": "North-west corner from below. Nine inner bays on Market Street, window pattern, arches, cornices and rooftop lamps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:WanamakerBuilding6.JPG",
+      "use": "Juniper Street entrance. Three open bays, two free-standing columns, green frames and the lower cornice. The inscription is left out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://homepages.bluffton.edu/~sullivanm/pennsylvania/philadelphia/burnham/wanamaker.html",
+      "use": "Street views of the base, Market Street entrance, arcade and eaves. Materials and arrangement only."
+    }
+  ]
+}

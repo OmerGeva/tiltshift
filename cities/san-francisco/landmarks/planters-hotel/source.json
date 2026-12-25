@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/planters-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Planters Hotel, a four-story wood-frame residential hotel at 282 Second Street, also 600 and 606 Folsom Street, by Salfield and Kohlberg, 1906 to 1907, now offices over shops. Measured from USGS laser returns: wall lines 24.5 by 28.0 m with a wing 2.05 m deeper on Second Street, cornice reach 0.85 m, cornice edge 13.95 m, roof falling about 0.5 m to the southwest, roof houses 16.6 and 15.4 m, flue 18.4 m and the main rooftop units. Heights are above a street datum of 16.0 m NAVD88. The sidewalk runs from about 0.4 m above it at the corner to 0.9 m below at the north end. Bay counts come from the city survey form. Estimates: floor levels, equal bay spacing, window sizes, storefront layout, corner recess depth, rear and side windows, colors, rooftop unit types and night occupancy. Hood ornament is simplified to plain blocks. Signs, lettering, awnings and street trees are left out. Original geometry. Overhead photo reviewed for the roof layout only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004369, SF3735008. Filtered row 4368, pack san-francisco/3/3_2/4",
+      "use": "Location, orientation, ground reference, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 30 m half-width square around -122.3971121, 37.7855474",
+      "use": "Wall and cornice lines, roof height and slope, rooftop houses, ducts and vents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39745,37.78525,-122.39675,37.78583&bboxSR=4326&imageSR=26910&size=900,900&format=png&f=image",
+      "use": "Overhead photo from USGS and USDA, NAIP tile m_3712213_se_10_060_20220518, captured 2022-05-18, 0.6 m. Shows a near-white flat roof with a deeper wing beside 246 Second Street, two roof houses near the middle, smaller units and ducts to the south, small vents near the edges, and a lower gray neighbor to the southwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3735008.pdf",
+      "use": "San Francisco Planning survey form for parcel 3735008, with a 2007 photo and a 2010 update. Name, history, four stories, seven bays on Folsom and five on Second, wood siding, single and paired sash windows with hoods, two intermediate cornices, dentil frieze, modillions and windows on all four sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2nd_Street_in_San_Francisco.jpg",
+      "use": "Street view from 2012-11-27. Taupe walls, ochre bands, plain third-floor windows, hoods on the second and fourth floors, recessed corner entrance with one pier and dark storefronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3735008 at 282 2nd St. Confirms the current address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll, four-story office building of 28,720 sq ft on an 8,075 sq ft lot. Confirms the building is still on the roll."
+    }
+  ]
+}

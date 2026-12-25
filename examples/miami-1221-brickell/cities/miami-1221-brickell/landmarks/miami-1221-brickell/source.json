@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "miami-1221-brickell/miami-1221-brickell",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "1221 Brickell (1221 Brickell Building), 1221 Brickell Avenue, Miami: a standing office tower of 1986 with its own parking structure on one parcel. MEASURED from the 2019 USGS point cloud: position, the 13.4 degree grid, the pleated tower outline and its mirror symmetry, terraces at 82.4 and 93.65 m, main roof 104.9 m, elevator shaft 110.9 m, crown screen 112.4 m, plant block, garage outline and east arm, roof parking at 21.85 m, sunken ramp, main roof frame lines at 25.6 m, mechanical podium, elevator lobby and palm heights. Zero is the 0.87 m local ground. Survey positions use a spherical projection and may differ from ellipsoidal metres by up to 0.3 m at the ends. ESTIMATED: the west 24 m of the garage beside the tower, which the survey does not see; the lobby height and openings, 3.75 m office storeys fitted between the measured roofs and facade returns, slab line and mullion widths, position and width of the ten blue lines, louvers, smaller roof equipment, lit rooms, cars, plaza bands, planting bed and exact palm positions. Published floor counts differ from 26 to 28. All sign lettering is omitted and the panel at the head of the shaft is blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, EPT nodes meeting a 260 m square centred on -80.1911, 25.7613 (1,614,084 returns). Classes 7 and 18 excluded.",
+      "use": "Placement and -13.4 degree grid, tower outline, terraces at 82.4 and 93.6 m, main roof 104.9 m, shaft 110.9 m, crown screen 112.4 m, garage outline, deck 21.85 m, parking storey lines and roof frame 25.6 m, all above 0.87 m local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1918,25.7606,-80.1902,25.7620&bboxSR=4326&imageSR=3857&size=900,875&format=png&f=image",
+      "use": "USGS National Map NAIP Plus. Top-down photo opened and inspected, no capture date returned. Checked the faceted crown screen open to the plant, sloped shaft roof, pleated terraces on both streets, beams over the roof parking, the east arm and the gap to the apartment tower northeast of it. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_LandInformation/MapServer/26",
+      "use": "Miami-Dade County parcel layer. The tower, garage, east arm and west plaza all return one parcel with the site address 1221 Brickell Ave. No parcel geometry used.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_LandInformation/MapServer/24",
+      "use": "Miami-Dade County property record. Office building, year built 1986, 26 floors.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1221+Brickell+Ave,+Miami,+FL&benchmark=Public_AR_Current&format=json",
+      "use": "U.S. Census geocoder. Address match on the east side of Brickell Avenue beside the tower.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.goldenduskphotography.com/blog/2017/4/26/1221-brickell-purchased-for-155m",
+      "use": "Aerial and dusk photographs, 2017. Dark glass, pale line at each floor, three pleats per street front, two terrace steps, crown screen, cream garage and frame, palms, and ten blue vertical lines on the corner shaft.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.goldenduskphotography.com/blog/2017/7/5/rockpoint-group-receives-109m-mortgage-for-1221-brickell",
+      "use": "Second 2017 article with a photograph of the tower and its night lighting.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/1221_Brickell_Building",
+      "use": "Name, 1986 completion, about 111 m published height and 28 floors.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.cbre.com/properties/properties-for-lease/office/details/US-SMPL-84687/1221-brickell-1221-brickell-ave-miami-fl-33131",
+      "use": "Current name, address and recent renovation. The building is in use and offered for lease.",
+      "terms": "reference-only"
+    }
+  ]
+}

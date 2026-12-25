@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "checked": "2026-12-25",
+  "id": "seattle-benaroya-hall/benaroya-hall",
+  "origin": "survey",
+  "license": "MIT",
+  "description": "Original procedural model of the 1998 concert hall at 200 University Street, standing and in use. Measured from classified 2021 federal lidar: the 31.75 degree street bearing, 103.5 m Third Avenue wing, 96 m maximum depth to Second Avenue, rotunda roof circle of 24.13 m radius (fit residual 0.2 m), wing roof 12.3 m, recital roof 17.55 m, rotunda roof 17.05 m, and the auditorium roof sloping from 17.9 m to 24.65 m with its parapet at 25.2 m. Heights are above the Third Avenue sidewalk at 37.85 m in the survey. Canopy depths, rooftop housings and garden crown tops are also surveyed. Estimated by eye from photographs: the eight-bay window rhythm, thirteen rotunda bays, glazing divisions, slot windows, sign frames, colors and lit rooms. The Union Street openings are a plain guess because no clear view was found. The block falls about 6 to 10 m from Third to Second Avenue. A lot is flat, so the model stands at Third Avenue level, omits the garden terrace storey below it and shows only the upper part of the garden trees. The memorial walls, pool, interior art and all lettering are left out, with blank sign panels in place. Overhead comparison: 2017 USDA NAIP at 1 m, partly in tower shadow, agrees on the stepped roofs, box, round lobby and equipment court.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT nodes at all depths, returns within 130 m east/west and north/south of -122.3369, 47.6081, excluding classes 7 and 18",
+      "use": "Placement, 31.75 degree street bearing, wall lines, rotunda circle, roof planes, parapets, canopies, rooftop equipment, street grades and garden crown heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Top-down photo, USDA NAIP m_4712230_nw_10_1_20170815, captured 2017-08-15. Checked roof steps, sloped box, curved lobby roof, Third Avenue wing, equipment court and separation from neighbors. Much of the west half is in shadow. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Benaroya_Hall",
+      "use": "Name, address at 200 University Street, 1998 opening, architect and full-block site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://lmnarchitects.com/?p=12409",
+      "use": "Architect photographs and text. Checked the glazed rotunda, grouped lobby windows, stone fascia, canopy, slot windows, panelled auditorium box and block-long arcade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Benaroya_Hall,_Seattle,_Washington,_USA.jpg",
+      "use": "2009 view from Second Avenue and University Street. Checked rotunda columns, projecting roof rim, stone flank and stacked windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:20240510_111159_Bus_stop_-_3rd_Ave_%26_Union_St.jpg",
+      "use": "2024 street view. Checked that the Third Avenue front, tie rods, canopy and corner sign frame remain."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Benaroya_Concert_Hall-23.jpg",
+      "use": "2013 view of the entrance canopy, leaning corner frame, granite base and header panel."
+    }
+  ]
+}
