@@ -28,7 +28,7 @@ export function coverCredit(root:string){
  * CC BY 4.0 for Washington, DC. This page names every publisher and license. */
 export const dataCredit='<a href="https://tiltshiftmaps.com/home/license/" target="_blank" rel="noopener noreferrer">Map data credits</a>';
 
-type Asset={file:string;width:number;height:number};
+type Asset={file:string;width:number;height:number;bytes?:number};
 type Grid=Pick<Region,'bounds'|'scale'|'origin'>&{full:Asset;small:Asset};
 type Layout=Pick<Grid,'bounds'|'scale'|'origin'>;
 export function matches(region:Layout,grid:Layout){
@@ -42,14 +42,28 @@ async function read(url:string,signal:AbortSignal){
   return res;
 }
 
+/** Land color at the best size that has arrived. Pass the width of the last
+ * one to wait for a larger one, or for nothing if there is none. */
+export type Cover=(than?:number)=>Promise<ImageBitmap|undefined>;
+
 /** Start the download with the city manifest. The preview and host share
- * the bytes but each owns (and closes) its own decoded texture. */
-export function cityCover(root:string,region:Region,compact:boolean,signal:AbortSignal){
-  const source=cityImage(root,region,compact,signal).catch(error=>{
-    if(!signal.aborted)console.warn('Land cover unavailable',error);
-  });
-  return async()=>{
-    const data=await source;
+ * the bytes but each owns (and closes) its own decoded texture. In stages, a
+ * large screen opens with the small image where that is less than half of the
+ * transfer. The full one starts when a map first asks for more. */
+export function cityCover(root:string,region:Region,compact:boolean,signal:AbortSignal,stages=false):Cover{
+  const grid=cityGrid(root,region,signal);
+  const staged=({small,full}:Grid)=>stages&&!compact&&2*(small.bytes??Infinity)<(full.bytes??0);
+  const get=async(pick:(grid:Grid)=>Asset|undefined)=>{
+    try{
+      const found=await grid,asset=found&&pick(found);
+      return asset&&await cityImage(root,asset,signal);
+    }catch(error){if(!signal.aborted)console.warn('Land cover unavailable',error);}
+  };
+  const first=get(grid=>compact||staged(grid)?grid.small:grid.full);
+  let full:ReturnType<typeof get>|undefined,sharp:Awaited<ReturnType<typeof get>>;
+  return async than=>{
+    const more=than!==undefined;
+    const data=more?await (full??=get(grid=>staged(grid)?grid.full:undefined).then(image=>sharp=image)):sharp??await first;
     if(!data||signal.aborted)return;
     const {blob,width,height}=data;
     const image=await createImageBitmap(blob,{premultiplyAlpha:'premultiply',colorSpaceConversion:'none'});
@@ -59,11 +73,13 @@ export function cityCover(root:string,region:Region,compact:boolean,signal:Abort
   };
 }
 
-async function cityImage(root:string,region:Region,compact:boolean,signal:AbortSignal){
+async function cityGrid(root:string,region:Region,signal:AbortSignal){
   const grids:Record<string,Grid>=await (await read(root+'cities.json',signal)).json();
   const grid=grids[region.id];
-  if(!grid||!matches(region,grid))return;
-  const {width,height,file}=compact?grid.small:grid.full;
+  return grid&&matches(region,grid)?grid:undefined;
+}
+
+async function cityImage(root:string,{width,height,file}:Asset,signal:AbortSignal){
   if(!/^cities\/[a-z0-9-]+\.png$/.test(file)||width<1||height<1||Math.max(width,height)>3072)
     throw Error('Invalid land cover grid');
   const blob=await (await read(root+file,signal)).blob();

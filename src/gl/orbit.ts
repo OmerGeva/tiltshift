@@ -3,6 +3,7 @@ import type {CustomLayerInterface,Map as Host} from 'maplibre-gl';
 import {Program} from './renderer';
 import {fullScreen} from './shaders';
 import {webgpu} from './surface';
+import {loadGPU} from '../backend';
 import type {Orbit} from '../gpu';
 
 /** Soft light on the planet and a painted sky. Solve in view space so
@@ -62,7 +63,7 @@ void main(){
 export function orbitLayer(map:Host):CustomLayerInterface {
   let shader:Program|undefined,gpu:Orbit|undefined;
   return {id:'bk-atmosphere',type:'custom',onAdd(_map,_gl,...rest:unknown[]){
-    if(rest[0])void import('../gpu').then(m=>{gpu=new m.Orbit();map.triggerRepaint();});
+    if(rest[0])void loadGPU().then(m=>{gpu=new m.Orbit();map.triggerRepaint();});
   },render(gl,args){
     const zoom=map.getZoom();
     if(zoom>=5.4||map.getProjection()?.type!=='globe')return;

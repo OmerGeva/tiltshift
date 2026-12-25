@@ -13,7 +13,7 @@ import {groundAt} from './terrain';
 import {packedURL,tileURL} from './tiles/store';
 import { Predictor } from './tiles/predictor';
 import { PageTable, selectResidents } from './tiles/pages';
-import type {cityCover} from './cover';
+import type {Cover} from './cover';
 export { shownModels } from './tiles/spatial';
 
 declare const __WORKER__: string;
@@ -192,11 +192,18 @@ export class Stream {
     });
     if(overview)this.backdrop(overview);
   }
-  cover(load:ReturnType<typeof cityCover>){
+  cover(load:Cover){
     this.land=null;
-    load().then(image=>{
-      if(this.dead)image?.close();
-      else if(image){this.land=image;this.invalidate();}
+    const show=(image?:ImageBitmap)=>{
+      if(this.dead||!image){image?.close();return 0;}
+      const {width}=image;
+      this.land?.close();
+      this.land=image;this.invalidate();
+      return width;
+    };
+    load().then(async image=>{
+      const width=show(image);
+      if(!this.dead)show(await load(width));
     }).catch(error=>{if(!this.dead)console.warn('Land cover unavailable',error);});
   }
   takeLand(){

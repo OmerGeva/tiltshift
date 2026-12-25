@@ -23,6 +23,7 @@ import {BuildingPaint,type Building,type BuildingTarget,type Highlight,type High
 import {building,pick,zoomAnchor} from './pick';
 import {Stream,traffic} from './stream';
 import {groundAt} from './terrain';
+import {loadGPU} from './backend';
 import {metresPerPixel} from './camera/anchor';
 import {StreetClearance} from './camera/clearance';
 import type {RouteFollower} from './camera/follower';
@@ -282,7 +283,7 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   /** Compile shaders while the city's own files are on the way. */
   private async prepareGPU(device:GPUDevice) {
     try {
-      const gpu=await import('./gpu');
+      const gpu=await loadGPU();
       if(this.device!==device)return;
       this.gpu=gpu;
       this.map?.triggerRepaint();
