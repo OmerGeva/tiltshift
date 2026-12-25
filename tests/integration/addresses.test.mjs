@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {blend,results,search,streetOnly,where} from '../../hosting/addresses.js'
-import {stripWidth} from '../../site/ui/strip.js'
+import {drawsStrip,stripWidth} from '../../site/ui/strip.js'
 import {fits,indexPlaces,matchPlaces,needsStreet,nextPace,pauseFor,settled,terms,tidy,worthAsking} from '../../site/ui/query.js'
 
 const at=(id,name,lng,lat,places=[])=>({id,name,origin:[lng,lat],scale:[84000,111000],bounds:[-20000,-20000,20000,20000],places})
@@ -176,4 +176,10 @@ test('only the closed iPhone Duo has a side column to fill',()=>{
   assert.equal(at(669,[669,951]),0);assert.equal(at(951,[669,951],true),0);assert.equal(at(385,[669,951]),0)
   assert.equal(at(390,[390,844]),0);assert.equal(at(844,[390,844],true),0)
   assert.equal(at(1200,[1280,800],true,'Mozilla/5.0 (Macintosh)'),0)
+  // In X, closed and open. It has the column, but only Safari draws the page there.
+  assert.equal(at(382,[466,678]),84);assert.equal(at(867,[669,951],true),84)
+  const app='Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
+  const safari=app.replace('Mobile','Version/27.1 Mobile')+' Safari/604.1'
+  assert.ok(drawsStrip({userAgent:safari,inset:0}))
+  assert.ok(!drawsStrip({userAgent:app,inset:0}));assert.ok(!drawsStrip({userAgent:safari,inset:82}))
 })

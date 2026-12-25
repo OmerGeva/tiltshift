@@ -16,7 +16,11 @@ On phones the city shrinks to an icon while the search has text.
 
 ## iPhone Duo
 
-When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it. Upright, share, compass, zoom and location sit in that column, in the gap between Safari's own buttons. The gap was measured on a Duo with the back, bookmarks and tab buttons showing. Turned, they stay on the page. The other buttons and the labels stay on the page. If Safari doesn't draw the map there, it shows the map's background color. This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
+When the phone is closed, Safari puts its controls in a column beside the page. [strip.js](../../site/ui/strip.js) spots it and lets the map run on below it. Upright, share, compass, zoom and location sit in that column, in the gap between Safari's own buttons. The gap was measured on a Duo with the back, bookmarks and tab buttons showing. Turned, they stay on the page. The other buttons and the labels always do. If Safari doesn't draw the map there, it shows the map's background color.
+
+In-app browsers such as X's have the column too, but don't show the page there, so the map and buttons keep to the page. X also reports an 82px margin at the top, although the clock is in the column. The page ignores the top margin whenever there is a column.
+
+This follows [WebKit's notes](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/) and published tests. It has only been tried at these screen sizes in Chromium, so check it on a Duo or in the Xcode 27.1 simulator.
 
 ## Turn it off
 

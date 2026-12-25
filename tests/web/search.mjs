@@ -252,11 +252,31 @@ await session(async(browser,origin)=>{
       assert.deepEqual(errors,[]);await page.close()
     }
   }
+  async function inApp(){
+    // X on the Duo, closed with a post open below, closed without it, and open.
+    for(const [width,height,screen] of [[382,482,[466,678]],[382,620,[466,678]],[867,551,[669,951]]]){
+      const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'}),errors=watch(page)
+      await page.addInitScript(([w,h])=>{for(const [k,v] of [['width',w],['height',h]])Object.defineProperty(Screen.prototype,k,{get:()=>v})},screen)
+      await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:82}})
+      await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city&&!map.isMoving())
+      const got=await page.evaluate(()=>({map:map.getCanvas().clientWidth,inset:getComputedStyle(document.getElementById('strip')).paddingTop,edge:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge')),
+        tops:['header','aside'].map(s=>document.querySelector(s).getBoundingClientRect().top),
+        out:[...document.querySelectorAll('.pane')].filter(n=>n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth+.5).map(n=>n.id)}))
+      assert.equal(got.inset,'82px');assert.equal(got.map,width);assert.deepEqual(got.tops,[got.edge,got.edge]);assert.deepEqual(got.out,[])
+      assert.deepEqual(errors,[]);await page.close()
+    }
+    // Other phones keep clear of the clock.
+    const page=await browser.newPage({viewport:{width:402,height:760},hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'})
+    await page.addInitScript(()=>{for(const [k,v] of [['width',402],['height',874]])Object.defineProperty(Screen.prototype,k,{get:()=>v})})
+    await (await page.context().newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:62}})
+    await page.goto(origin+'/map?local&city=new-york');await page.waitForFunction(()=>window.map?.tiltshift?.city)
+    assert.equal((await page.locator('header').boundingBox()).y,74);await page.close()
+  }
   const failed=[]
   const run=f=>f().then(()=>console.log('ok',f.name),e=>{failed.push(f.name);console.error('not ok',f.name,e.message)})
   await Promise.all([typing,choosing,elsewhere].map(run))
   await Promise.all([bar,menu,duo].map(run))
-  await Promise.all([fast,icon].map(run));await run(framed)
+  await Promise.all([fast,icon,inApp].map(run));await run(framed)
   await Promise.all([closed,broken,early,phone,abroad,retry,recovers].map(run))
   if(failed.length)process.exitCode=1
 })
