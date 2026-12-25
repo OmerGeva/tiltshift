@@ -3,7 +3,7 @@
 export const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 export const size=n=>n<1e6?Math.round(n/1000)+' KB':(n/1e6).toFixed(1)+' MB'
 export const grant=r=>`<dl class="grant"><div data-authors hidden><dt>Author</dt><dd></dd></div><div><dt>Tiltshift model license</dt><dd>MIT</dd></div><div><dt>Commercial use</dt><dd>Allowed under MIT</dd></div><div><dt>Include</dt><dd>${r.bundle?'MIT notice and survey credits':'MIT notice'}</dd></div></dl>`
-export const rights=(r,key)=>`<p class="rights">Data licenses apply separately. Tiltshift cannot grant rights in third-party designs, artwork or trademarks.<span class="issue-addendum">Have an issue with this model? <button type="button" class="text" aria-haspopup="dialog" data-model-issue="${esc(key)}" data-name="${esc(r.name)}" data-recipe="${esc(r.recipe)}">Get a prompt for your agent</button>.</span></p>`
+export const rights=(r,key)=>`<p class="rights">Data licenses apply separately. Tiltshift cannot grant rights in third-party designs, artwork or trademarks. <span class="issue-addendum">Have an issue with this model? <button type="button" class="text" aria-haspopup="dialog" data-model-issue="${esc(key)}" data-name="${esc(r.name)}" data-recipe="${esc(r.recipe)}">Send this to your agent</button>.</span></p>`
 export const download=r=>{
   const {file,bytes}=r.bundle||r
   return `<a class="button download" href="${esc(file)}" download>
