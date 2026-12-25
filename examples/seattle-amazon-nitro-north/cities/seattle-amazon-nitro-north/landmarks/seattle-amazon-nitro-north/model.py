@@ -6,7 +6,8 @@ from art import clear_glass, edges, glass, metal, warm, window
 
 PLACE = dict(name="Amazon Nitro North", at=[-122.340553, 47.6174845], angle=-41.2,
              group="attraction", view=[2, -2, 48, 17.15, 58, 0], detail=70,
-             replace=[[(-20.7, -30.9), (-10.5, -30.0), (20.7, -35.6), (20.7, 30.3), (10.4, 29.5), (-20.7, 34.9)]])
+             replace=[[(-20.7, -30.9), (-10.5, -30.0), (20.7, -35.6), (20.7, 30.3), (10.4, 29.5), (-20.7, 34.9)]],
+             lot=dict(ground=[(-21.8, -32.1), (-10.6, -31.1), (21.8, -36.9), (21.8, 31.5), (10.4, 30.6), (-21.8, 36.2)], surface="plaza"))
 
 # Faces in order: 7th Avenue, plaza, 8th Avenue, Bell Street.
 PLAN = [(-20.7, -30.9), (-10.5, -30.0), (20.7, -35.6), (20.7, 30.3), (10.4, 29.5), (-20.7, 34.9)]
