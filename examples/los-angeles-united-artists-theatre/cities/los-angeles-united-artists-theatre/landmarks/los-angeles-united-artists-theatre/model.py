@@ -15,7 +15,8 @@ OUTLINE = [P(-10.2, 10.3), P(33.9, 10.3), P(33.9, 15.3), P(35.8, 15.3), P(36, 54
 
 PLACE = dict(name="United Artists Theatre", at=[-118.256998689, 34.041872399],
              angle=52.5, group="attraction", view=[0, -10, 34, 18.85, 52, -94], detail=60,
-             replace=[OUTLINE])
+             replace=[OUTLINE],
+             lot=dict(ground=[P(-10.35, 9.3), P(37, 9.3), P(37, 56.15), P(-10.35, 56.15)], surface="plaza"))
 
 TERRA = ashlar("dcc29d")
 PALE = "ead6b4"
