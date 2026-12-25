@@ -150,7 +150,9 @@ async function merge(branch,names,review,images){
   if(pull){
     // One push puts the merge on main, or fails if main moved. GitHub then
     // marks the pull request as merged. A fork's own branch stays as it is.
-    const commit=git('commit-tree',head+'^{tree}','-p','origin/main','-p',head,'-m',`Merge pull request #${pull}`,'-m','Add '+names)
+    // Keep the reviewed PR tip as the second parent, even for a fork.
+    // Generated portraits, tiles and records belong to the merge tree.
+    const commit=git('commit-tree',head+'^{tree}','-p','origin/main','-p','refs/pull/'+pull,'-m',`Merge pull request #${pull}`,'-m','Add '+names)
     try{if(process.env.GITHUB_ACTIONS)pushMain(commit);else git('push','--quiet','origin',commit+':refs/heads/main')}
     catch(error){throw Error(error.message+'\nIf main changed in the meantime, run this again')}
     return
