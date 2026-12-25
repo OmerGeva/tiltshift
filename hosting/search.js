@@ -3,7 +3,7 @@ export const site='https://tiltshiftmaps.com'
 
 // Lots outside the city packs can be private homes. One is only listed in
 // search results once it is named here.
-const publicLots=new Set(['jackson-hole','ann-arbor-burton','hualalai'])
+const publicLots=new Set(['jackson-hole','ann-arbor-burton','hualalai','paris-eiffel-tower'])
 export const listedLot=id=>publicLots.has(id)
 
 export const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
