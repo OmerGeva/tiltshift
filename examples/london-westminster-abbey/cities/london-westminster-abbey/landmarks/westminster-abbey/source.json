@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "london-westminster-abbey/westminster-abbey",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Westminster Abbey church, Lady Chapel, chapter house, north cloister walk and Weston Tower on one plaza lot. The other cloister walks, Deanery, school and St Margaret's stay with the live map. The OS outline is generalized and joins the church to the cloister and school, so it supports approximate placement, the five degree axis and plan extents only. Published 68.7 m tower pinnacles, 161.5 m length and 30.9 m Lady Chapel turrets. Estimated 33 m parapet, 42.5 m ridge, 51.4 m lantern roof, 34 m chapter house roof, 23 m Weston Tower, cloister walk, bay spacing, buttress positions and sizes, windows, colors and lighting. The lot check notes a service drive. It ends beside the Weston Tower, where the outer flying buttress piers also stand. No usable vertical photo was available. The Environment Agency index lists a 40 cm orthophoto, but only as an ECW archive that the prepared tools cannot open. Two high oblique photos were used to understand the roof layout. Sculpture and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "os-openmap-local-tq",
+      "record": "Building D417B7C9-F7B4-4E17-9EC4-72F2B69F88E6",
+      "use": "Approximate placement, five degree orientation and plan extents of nave, transepts, east end and chapter house",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement."
+    },
+    {
+      "kind": "data",
+      "dataset": "abbey-position",
+      "record": "Q5933 revision 2586349657, P625 statement D174F64A-61EA-4A2D-9BD0-6238DF3481B3 (National Heritage List reference)",
+      "use": "WGS84 model origin",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5933.json?revision=2586349657",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.westminster-abbey.org/media/lnbl3alq/abbey-dimensions-for-web.pdf",
+      "use": "Westminster Abbey dimensions sheet. Exterior length 530 ft, west towers 225 ft 4 in to pinnacles, nave width 85 ft, Lady Chapel 115 ft 2 in by 79 ft 6 in and 101 ft 6 in to turrets, interior nave height 101 ft 8 in, chapter house 60 ft.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Westminster_Abbey",
+      "use": "Name, Dean's Yard address, eleven nave bays, two tiers of flying buttresses, octagonal lead-roofed chapter house, three north porches and the 2018 Weston Tower star plan.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Westminsterabbeyfromeye.jpg",
+      "use": "High oblique from the northeast. Lead roofs, square lantern with pyramid roof, transept turrets, tower clocks and pinnacles. Visual reference only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Westminster_Abbey_from_Altitude_360_-_geograph.org.uk_-_2043409.jpg",
+      "use": "High oblique from the south. Bay rhythm, double flying buttresses, south rose, hipped apse roof and pyramidal chapter house roof. Visual reference only.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Westminster_Abbey_Towers_-_geograph.org.uk_-_2379352.jpg",
+      "use": "West tower stages, louvred belfry openings, clock and stone roundel, parapet and pinnacles.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:London-Westminster_Abbey-Lady_Chapel.jpg",
+      "use": "Lady Chapel turret and bay window rhythm, panel tiers and stone color.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Lift_tower_for_Queen%27s_Diamond_Jubilee_Galleries.jpg",
+      "use": "Weston Tower position, dark glazed shaft and crown between the south transept and Lady Chapel.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://environment.data.gov.uk/spatialdata/survey-index-files/wms?SERVICE=WMS&REQUEST=GetCapabilities",
+      "use": "Environment Agency vertical photography index, layer Vertical_photography_index_catalogue. Lists a 2007 to 2008 orthophoto of this site at 40 cm as an ECW archive. The photo itself was not opened.",
+      "terms": "reference-only"
+    }
+  ]
+}
