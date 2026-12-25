@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-met-3-monarc",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Monarc at Met, the apartment tower built as Met 3 at 201 SE 2nd Avenue, Miami. One building: a west slab and a lower north wing on their own parking podium. Met 1, Met 2 and the building across the roadway to the east are separate and not modeled. Measured from classified USGS lidar relative to 2.7 m local ground: 1.9 degree rotation; podium about 93 by 68 m with two rounded east corners; pool deck 43.3 m, open southeast parking 39.6 m; slab roof 104.1 m, screen rim 107.2 m, stair house 110.5 m, cooling towers and maximum height 111.4 m; wing roof 88.9 m, rim 91.7 m; floor spacing 3.15 m below the deck and 2.945 m above; balcony positions, widths and depths on the east and north faces, the wing's south face, and the west face up to about 43 m. Balcony tables are rounded readings with straight interpolation. The west face between about 47 and 100 m had no returns, so its balcony waves there are estimated by eye from photos and the overhead image, tied to surveyed floors below and the roof eaves above. A listed height of 116.1 m differs from the 111.4 m survey maximum; the survey is used. Estimated: window widths, narrow window strips, colors, garage screen pattern and bands, shopfront divisions, canopy, ground openings, pool outline (water returned no points), deck planting, cabanas, shade frames, small roof equipment and which rooms are lit. Sign lettering and logos are left out; the curved market sign wall is blank. Public sidewalks, street palms and the Metromover guideway are not modeled. The site falls inside the fading southern edge of the miami-arena pack, which has no model of this building and shows only partial generated volumes there. Its Wikidata position lands on neighboring Met 2 and was not used.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, EPSG 6438 with NAVD88 height. Withheld returns excluded; 655,987 returns within 110 m of 80.18935 W, 25.77215 N, relative to 2.7 m ground.",
+      "use": "Position, 1.9 degree angle, podium and tower outlines, roof, deck and equipment heights, floor spacing and balcony extents.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1905,25.7714,-80.1883,25.7729&bboxSR=4326&imageSR=32617&size=1320,1000&format=jpg&f=image",
+      "use": "Overhead photo. Provider USGS National Map, NAIP Plus; the service response gave no capture date. L-shaped tower with a taller west slab and lower north wing, balcony waves on the west face, four-fan cooling tower, wing roof screens, two-part pool with palms, clubhouse, slatted shade, open parking and dark ramp in the southeast corner, rounded east corners. A roadway separates the podium from the building to the east. The tall roof leans in the image. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://suffolk.com/project/monarc-and-whole-foods-at-met-3/",
+      "use": "Builder page and photos: 32 stories, 462 units, Nichols Architects, eleven parking levels above ground, market in the podium. West face with white wall, grey balconies, dark narrow windows and two-storey lobby glass in broad frames; woven metal garage screen and blank curved wall at the market corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.goldenduskphotography.com/blog/category/Monarc%20at%20Met%203",
+      "use": "Aerial construction photos, November 2015: merged lower balconies near the southwest corner, white wall at the south end, leaning plain bands in the north garage screen, wing roof rim and plant positions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Monarc_at_Met_3,_Whole_Foods.jpg",
+      "use": "Street view of the avenue: drop-off canopy, columns, storefront frames and tall windows below the first balconies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/downtown-miami/monarc-at-met-3",
+      "use": "Address 201 SE 2nd Ave, 2016 completion, 32 stories, architect; courtyard photo of stacked balconies, clubhouse and slatted shade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.aptamigo.com/FL/Miami/Apartment/monarc-at-met",
+      "use": "Current name Monarc at Met, address and active leasing in December 2026."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/monarc-at-met-3/16290",
+      "use": "Listed height 116.1 m (381 ft) and 32 floors, read from a search summary because the page blocked direct access. Not used for geometry."
+    }
+  ]
+}
