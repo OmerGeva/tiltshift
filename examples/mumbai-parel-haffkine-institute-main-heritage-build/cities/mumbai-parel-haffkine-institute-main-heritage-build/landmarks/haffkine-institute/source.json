@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "id": "mumbai-parel-haffkine-institute-main-heritage-build/haffkine-institute",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Haffkine Institute main building (former Government House, Parel), Acharya Donde Marg, Mumbai 400012. Heritage register no. 538, Grade II B. Plan: machine-inferred Open Buildings footprint 7JFJ2R2V+RMGG, about 40 m of front and a 15 m wide rear range reaching 43.5 m deep; not an exact survey. Identity inferred from the Wikidata point at its west corner, open ground to the northwest, bluish roof in Sentinel-2 and photos, and space for the published 35 x 10 m Durbar Hall. The long block 12 m southwest is excluded. The footprint does not resolve the porch. As an estimate its front plane was split: porch 1.5 m outside it, main wall 2.5 m inside. All heights are eye estimates from storeys and doors: roof 11.2 m, main battlements 12.35 m, porch 12.7 m, tower 16 m, pole 18.2 m. Bay widths, the tower position, rear and court elevations, hall roof, skylight size, blue rooftop sheets, water tanks and forecourt edge are also estimated. No usable permitted high-resolution overhead photo was found: OpenAerialMap had no coverage and NRSC/Bhuvan terms allow non-commercial use only. Sentinel-2 at 10 m shows only the L shape and pale bluish roof, not roof equipment. The live map has no building here and draws a rear service lane ending at the courtyard wall, within its 2.5 m road allowance of the lot; the lot keeps about 0.2 m of paving there and the lane was not used to move the model. Sign lettering, the nearby direction sign and the institute emblem are omitted. Occupied rooms are invented and match at both detail levels.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JFJ2R2V+RMGG, confidence 0.9167",
+      "use": "Approximate centre, rotation and L-shaped plan envelope; front plane adjusted for the projecting porch",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "haffkine-position",
+      "record": "Q5638342 revision 2478699184, P625 statement 67917f32-4322-e509-1ed1-1e1d513c7f1e",
+      "use": "Corroborates the main building's footprint; not used as the model centre",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5638342.json?revision=2478699184",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://azureskyfollows.com/heritage-walk-haffkine-institute-mumbai-bombay",
+      "use": "2023 visitor photos viewed for the white walls, battlements, tower, four-arch carriage porch, arched upper windows, red hoods and blue rooftop sheets. Not traced or copied."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.haffkineinstitute.org/durbarhall.htm",
+      "use": "Institute page. Durbar Hall stated as 35 m x 10 m and 7.5 m high; used as a plausibility check for the rear range."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.haffkineinstitute.org/",
+      "use": "Institute banner photo viewed for facade order: three-storey wing, tower, link, porch and lawn."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://indiacinehub.gov.in/location/haffkine-institute",
+      "use": "Location photo viewed for the lawn, driveway, tower and shaded front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mmrhcs.org.in/images/documents/projects/heritage-listning/01-Heritage-List.pdf",
+      "use": "Heritage list entry 538, page 52. Address, Grade II B, carriage porch, castled parapet, arched openings and roof skylight."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2026/12/S2B_43QBB_20261207_0_L2A/TCI.tif",
+      "use": "Copernicus Sentinel-2, 7 December 2026, 10 m overhead image. L-shaped pale bluish roof, cream roof on the long southwest block and green open ground to the northwest. Contains modified Copernicus Sentinel data 2026. Visual reference only."
+    }
+  ]
+}
