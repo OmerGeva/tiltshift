@@ -12,13 +12,14 @@
 import {spawn,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {existsSync} from 'node:fs'
-import {readFile,readdir,rm} from 'node:fs/promises'
+import {cp,readFile,readdir,rm} from 'node:fs/promises'
 import {isDeepStrictEqual,parseArgs} from 'node:util'
 import {measurements,screenshots} from './model-review.mjs'
 import {pushReview,reviewText} from './model-pr.mjs'
 import {accept,save} from './handoff.mjs'
 import {checkInstalled} from './installed.mjs'
 import {listLots,lotFolder,pendingLots,registry,uploadLot} from './lots.mjs'
+import {previewFolder,previewIndex,publishPreviews,verifyCards} from './share-previews.mjs'
 import {liveRelease,releaseNames} from './release-check.mjs'
 
 const {values:{'dry-run':dry=false,build:made,publish:take,pull,head}}=parseArgs({options:{
@@ -45,7 +46,7 @@ const read=(command,...args)=>{
 const git=(...args)=>read('git',...args)
 const list=path=>readdir(path).catch(()=>[])
 // What a release changes besides the model folders.
-const shared=['tiles.json','site/home/license','tests/website/audit.json',registry]
+const shared=['tiles.json','site/home/license','tests/website/audit.json',registry,'hosting/shares',previewIndex]
 
 /** Published models stay byte for byte as they are. Another computer can round
  * a few coordinates differently, and that is no reason to replace them. */
@@ -110,10 +111,17 @@ const venv=process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/pyth
 const python=process.env.PYTHON||(existsSync(venv)?venv:'python3')
 async function page(models){
   await run(bare,'npm','run','--silent','build')
+  // A skipped render must not silently re-use the previous model's portrait.
+  const out='.cache/release-portraits'
+  await rm(out,{recursive:true,force:true})
   await Promise.all([
     run(bare,python,'tests/website/audit.py','--live','--changed'),
-    node('tests/website/portraits.mjs',...models.map(m=>m[1]))
+    run({...bare,OUT:out},process.execPath,'tests/website/portraits.mjs',...models.map(m=>m[1]))
   ])
+  for(const [city,id] of models)for(const theme of ['day','night']){
+    const file=city+'/'+id+'-'+theme+'.webp'
+    await cp(out+'/'+file,'site/home/license/portraits/'+file)
+  }
   await node('tests/website/license.mjs')
   // The proof opens the built site, which needs the new license records.
   await run(bare,'npm','run','--silent','build')
@@ -127,6 +135,8 @@ async function compile({project,city,id}){
   await run(env,python,'compiler/lot.py',city)
   if(git('status','--porcelain','--','examples/'+project))throw Error(`lot.json does not match the recipe. Run the model check for ${project} and commit it`)
   await run(env,process.execPath,'scripts/model.mjs','shots',city,id)
+  await rm(previewFolder(project),{recursive:true,force:true})
+  await node('scripts/share-images.mjs','--lot',project,city,id)
 }
 const onMap=async({project,city,id})=>(await measurements([[city,id]],{local:true,project:`examples/${project}/`}))[0]
 const rows=async(models,lots)=>[...await measurements(models),...(await Promise.all(lots.map(({project,city,id})=>
@@ -164,6 +174,8 @@ async function live(models,lots){
     if(tries===30)throw Error('The deploy finished, but the site does not show this release yet. Check it by hand')
     await new Promise(done=>setTimeout(done,2000))
   }
+  const index=JSON.parse(await readFile('.cache/share-index.json','utf8'))
+  await verifyCards(site,index,[...models,...lots.map(({lot})=>[lot.id,lot.place.id])])
   for(const [city,model] of models)console.log(`${site}/map?city=${city}&place=${model}\n${site}/home/license/#${city}/${model}`)
   for(const {lot} of lots)console.log(`${site}/map?city=${lot.id}&place=${lot.place.id}`)
 }
@@ -238,7 +250,10 @@ async function main(){
     if(local)return say('Ready. Nothing was published')
   }
   for(const lot of lots)lot.tiles=await uploadLot(lotFolder(lot.project))
-  if(lots.length)await listLots(lots)
+  if(lots.length){
+    await listLots(lots)
+    await publishPreviews(lots)
+  }
   say('Merging')
   await merge(branch,names,review,images)
   await deploy(models,lots,branch)

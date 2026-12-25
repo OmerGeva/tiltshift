@@ -15,6 +15,7 @@ import {build} from 'esbuild'
 import {shell} from '../hosting/building.js'
 import {directory,listedLot,sitemap} from '../hosting/search.js'
 import stillModels from '../hosting/still-models.json' with {type:'json'}
+import {lotRevisions} from './share-previews.mjs'
 import {homes} from './homes.mjs'
 import {pack} from './delivery.mjs'
 import {placed,release,served} from './tiles.mjs'
@@ -103,7 +104,8 @@ export async function analytics(out,config){
 // still without making a second request on every visit.
 export async function shareIndex(out,files){
   const {cities}=JSON.parse(await readFile('tiles/catalog.json'))
-  for(const home of homes())if(!cities.some(c=>c.id===home.id))cities.push({...home,listed:listedLot(home.id)})
+  const lots=homes(),revisions=await lotRevisions(out,lots)
+  for(const home of lots)if(!cities.some(c=>c.id===home.id))cities.push({...home,listed:listedLot(home.id)})
   // Each model states its own license. Its folder is also the public source.
   const sources=new Map()
   for await(const file of glob(['cities/*/landmarks/*/source.json','examples/*/cities/*/landmarks/*/source.json'])){
@@ -112,7 +114,11 @@ export async function shareIndex(out,files){
     sources.set(city+'/'+id,{license,source:file.replaceAll('\\','/').replace('/source.json','')})
     // The page for a building shows the notes that come with its model.
     const record=out+'/home/license/records/'+city+'/'+id+'.json',text=await readFile(record,'utf8').catch(()=>'')
-    if(text)await writeFile(record,JSON.stringify({...JSON.parse(text),description})+'\n')
+    if(text){
+      const data=JSON.parse(text)
+      if(files[city+'/landmarks/'+id+'.bkm']?.[0]!==data.sha256)throw Error('Stale catalog record: '+city+'/'+id)
+      await writeFile(record,JSON.stringify({...data,description})+'\n')
+    }
   }
   const assets=new Set()
   for await(const file of glob(['share/*/*.jpg','home/license/portraits/*/*.webp','home/license/records/*/*.json'],{cwd:out}))assets.add(file)
@@ -122,10 +128,14 @@ export async function shareIndex(out,files){
     id,name,origin,scale,bounds,coverage,...listed===false?{listed}:{},places:places.map(({id:key,name,center})=>{
       const base=id+'/'+key
       const pair=(prefix,ext)=>['day','night'].every(t=>assets.has(prefix+base+'-'+t+ext))
-      const revision=files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
+      const lot=revisions.get(base)
+      const revision=lot??files[id+'/landmarks/'+key+'.bkm']?.[0].slice(0,16)
+      const portrait=pair('home/license/portraits/','.webp')
+      if(!lot&&(!revision||!portrait||!assets.has('home/license/records/'+base+'.json')))
+        throw Error('Missing catalog preview: '+base)
       const still=pair('share/','.jpg')
-      const stale=still&&revision&&stillModels[base]!==revision
-      return {id:key,name,center,portrait:pair('home/license/portraits/','.webp'),still,revision,...stale?{stale:true}:{},
+      const stale=!lot&&still&&revision&&stillModels[base]!==revision
+      return {id:key,name,center,portrait,still,revision,...stale?{stale:true}:{},
         ...sources.get(base),...recorded(base)?{record:true}:{}}
     })
   }))
