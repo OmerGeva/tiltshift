@@ -642,7 +642,8 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
   }
   prerender(gl:GL,args?:unknown) {
     const host=webgpu(args);
-    const frames=this.frames;
+    const frames=this.frames,prior=this.camera;
+    const streetsReady=this.stream&&!this.stream.groundOnly&&!this.stream.refining;
     this.prepare(gl,host);
     this.steer(gl,host);
     const {camera:c,pointer}=this;
@@ -650,8 +651,12 @@ export class TiltshiftLayer extends EventTarget implements CustomLayerInterface 
       const ll=pointer?.marker.getLngLat().wrap().toArray();
       const moved=this.labels.reserve(ll&&c.project(...toLocal(c.city,ll)),pointer?.style.size);
       // In overview the marker moves across an otherwise static map.
-      if(moved||this.frames!==frames)
-        this.labels.draw(c,this.visible,this.night,this.alpha,this.settle,this.moving||moved&&this.frames===frames);
+      if(moved||this.frames!==frames){
+        // Once the streets are in place, follow their names between searches
+        // as during a gesture. Still lay out a new view and the final batch in full.
+        const loading=streetsReady&&c===prior&&!!this.stream?.pending;
+        this.labels.draw(c,this.visible,this.night,this.alpha,this.settle,this.moving||loading||moved&&this.frames===frames);
+      }
     }
     this.surface?.prepare(!!(this.camera&&this.alpha&&this.renderer?.sceneDepth),this.full,host,this.gpu?.Capture);
   }
