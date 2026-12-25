@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "singapore-rochor-sim-lim-square/singapore-rochor-sim-lim-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the 1987 six-storey Sim Lim Square, 1 Rochor Canal Road, Singapore 188504. No reviewed footprint exists for the building: the pinned Open Buildings extract has no match and the URA Master Plan 2019 and 2025 building layers omit it. The center is the Wikidata position, which was imported from English Wikipedia with stated precision of 0.00001 degrees and has not been surveyed. The 139.7 degree bearing follows walls of two neighboring Open Buildings footprints and assumes a shared street grid. All dimensions are estimates: an 80 by 84 m plan inside the published 7,260 square metre site, 26 to 27 m glazed roof edge from six storeys, and 34.5 m towers judged by eye from photos. Facade bays, roof plant, the skylight, the rear facade and the entrances are illustrative. All signs and advertising panels are blank. An oblique 2025 aerial photo was inspected. No usable straight-down photo was found: OneMap imagery terms restrict adaptation and commercial map imagery is not permitted here.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sim-lim-position",
+      "record": "Q3483927 revision 2543053024, P625 statement 40EEB586-BD17-4DCF-B0C6-33827E499258",
+      "use": "WGS84 center of the building",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3483927.json?revision=2543053024",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V33+2FXH (confidence 0.9122) and 6PH58V32+5J89 (confidence 0.8752)",
+      "use": "Bearing of the street grid from neighboring walls, 139.8 and 49.5 degrees from east, and clearance across Bencoolen and Prinsep Streets",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Sim_Lim_Square",
+      "use": "Name, address, six floors above ground, two basements and January 1987 completion.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://sg.finance.yahoo.com/news/sim-lim-square-owners-eye-000000167.html",
+      "use": "Collective sale history and the lack of a completed sale. Used to check that the building still stands.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.edgeprop.sg/project/non-residential/sim-lim-square-11987",
+      "use": "Published land area of about 7,261 square metres and gross floor area of 36,325 square metres, as reported in a search listing.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_shot_of_Sim_Lim_Square_-_20250628_-_RSKY.jpg",
+      "use": "Oblique aerial photo dated June 28, 2025. White plant rooms, a tan roof canopy, sloped glass roof edge, corner towers with descending wing walls, and LASALLE behind. Not a straight-down view.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sim_Lim_Square_-_20230829_-_RSKY.jpg",
+      "use": "Stepped glass storeys, corner towers, blue ventilation cowls and lamp arms in 2023.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sim_Lim_Square_20210503_123533.jpg",
+      "use": "Rochor Canal Road front: five glazed storeys, end slots, central billboard and recessed arcade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:SimLimSquare-Singapore-20051212.jpg",
+      "use": "Corner of Bencoolen Street and Rochor Canal Road, confirming orientation and matching side facade.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sim_Lim_Square.JPG",
+      "use": "Slot depth, soffits, tower shape and pane rhythm.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.onemap.gov.sg/legal/termsofuse.html",
+      "use": "Checked imagery terms. No OneMap imagery was used.",
+      "terms": "reference-only"
+    }
+  ]
+}

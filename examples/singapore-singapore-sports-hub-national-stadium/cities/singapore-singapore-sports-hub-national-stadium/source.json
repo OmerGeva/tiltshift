@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-singapore-sports-hub-national-stadium",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at the National Stadium, 1 Stadium Drive, Singapore. Position and roof axis only.",
+  "datasets": {
+    "stadium-position": {
+      "name": "Wikidata contributors, National Stadium (Q4201688)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4201688.json?revision=2560280870",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only, identifying the site to about one arc second.",
+      "sha256": {
+        "Q4201688.json": "b42c36ba197e9cfdb5e712d245d2100b4f844af64f824731c8d4a8bfb9bd4956"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Approximate placement and roof axis only, from the inner faces of three ring buildings and one detected roof fragment."
+    }
+  }
+}

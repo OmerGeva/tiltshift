@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "singapore-parkroyal-collection-pickering/singapore-parkroyal-collection-pickering",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Parkroyal Collection Pickering, 3 Upper Pickering Street, Singapore 058289. Three individual Open Buildings roof shapes give the position, the heading, wings about 17 m wide and wing centres about 51 m apart. They are machine inferred, so expect an error of a few metres. The published overall height is 89 m. Estimated by eye: 32 m wing depth, terrace at 28 m, underside of the wings at 40 m, 3.72 m floors, garden levels, room slab, podium outline and every contour. The roof plant, tanks and solar panel arrangement are invented within the parapet, since only the presence of rooftop solar panels is reported. Facade joints, planting, lit rooms and cabana colours are original approximations. Signs are left out. The office block to the west is a separate building and stays on the live map. The bridging garden and drive-through canopy between the two are left out, so the podium ends just past the west wing. No permitted overhead photo was found. The OneMap satellite tiles returned HTTP 403, the NUS Libraries 2023 mosaic is 10 m Sentinel-2 imagery and too coarse for roof details, and web searches gave no straight-down view.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Parkroyal_Collection_Pickering",
+      "use": "Current name since 2020, address, 2013 opening, WOHA as architect, 89 m height, twelve storeys of rooms on a five storey podium. Rooms face the park and corridors run along the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archdaily.com/363164/parkroyal-on-pickering-woha-2",
+      "use": "Architect's photos and drawings, viewed for understanding. Three wings, joined by rooms, with planted balconies every fourth floor. Contoured podium, round columns, birdcage cabanas and a separate office block to the west. Proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.beca.com/what-we-do/projects/buildings/parkroyal-on-pickering-hotel",
+      "use": "The office building is a separate block that accompanies the hotel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.gov.sg/datasets/d_255551acbbce32df735e14d62e067e4f/view",
+      "use": "URA Master Plan 2025 building layer. Identity check only: it shows the public housing block south of Upper Hokkien Street, which rules out Open Buildings 6PH57RPW+592H as the hotel. The layer has no shape for the hotel."
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH57RPW+8CJJ (confidence 0.9367), 6PH57RPW+6HR9 (0.9064), 6PH57RPW+5P79 (0.9221)",
+      "use": "Position, orientation, wing width and wing spacing from three individual roof shapes. Approximate, machine inferred.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mynewsdesk.com/sg/pan-pacific-hotels-group/pressreleases/parkroyal-on-pickering-sustainable-and-green-features-2437465",
+      "use": "Operator's press release. Rooftop solar cells power the garden lighting, with about 15,000 square metres of planting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://libmaps.nus.edu.sg/maps/2023_satellite",
+      "use": "NUS Libraries 2023 Sentinel-2 mosaic. Checked as a possible overhead reference and rejected, since its 10 m resolution cannot show the roof."
+    }
+  ]
+}

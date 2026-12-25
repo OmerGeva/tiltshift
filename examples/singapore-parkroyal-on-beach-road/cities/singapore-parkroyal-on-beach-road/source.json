@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "checked": "2026-12-25",
+  "city": "singapore-parkroyal-on-beach-road",
+  "scope": "Single hotel block at 7500 Beach Road, Singapore. The tower and podium behind it are excluded.",
+  "datasets": {
+    "hotel-position": {
+      "name": "Wikidata contributors, Parkroyal on Beach Road (Q107803725)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q107803725.json?revision=2543049209",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only. The statement cites a Travel Weekly hotel listing.",
+      "sha256": {
+        "Q107803725.json": "d98bd3320393c6dfba09613b1d3bfe6f83bcd18871a9a081d068a1d210fb1b4d"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Record 6PH58V26+25MM (confidence 0.893) for the entrance canopy's approximate extent and the street-facing bearing"
+    }
+  }
+}

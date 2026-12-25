@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-church-of-our-lady-of-lourdes",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at 50 Ophir Road, Singapore.",
+  "datasets": {
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Record 6PH58V34+7CPR (confidence 0.8895) only: approximate placement, bearing and overall plan extent of the church. Machine inferred, not a survey."
+    },
+    "lourdes-position": {
+      "name": "Wikidata contributors, Church of Our Lady of Lourdes (Q1105770)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1105770.json?revision=2569520935",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "P625 position, used to identify the church among nearby footprints.",
+      "sha256": {
+        "Q1105770.json": "48e535fa972a497b66bab78e9e46138b970bf85e0b5a59b110c145ef09f28afb"
+      }
+    }
+  }
+}

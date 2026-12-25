@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "singapore-the-ritz-carlton-millenia/the-ritz-carlton-millenia",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Ritz-Carlton, Millenia Singapore, 7 Raffles Avenue. Position, 29.7 degree angle, 107 m length and pier stations follow one machine-inferred Open Buildings polygon and are approximate, not surveyed. Published height is 129 m with 32 floors. That polygon is about 40 m deep because it appears to include the tall slab leaning in the satellite view. Its notched bay edge matches the base piers and the roof edge above is continuous, so that edge was taken as the ground line. The 24 m depth is an estimate by eye and the position across the slab may be off by several metres. Twenty-nine window rows were counted. The 3.2 m row spacing, 22 m openings, 5.5 m bay-side reveals, window sizes, lobby vaults and low rooftop equipment (up to 2.4 m above the parapet) are estimates. The model covers the tower only. The shared podium and entrance canopy come from the live map and pass through the tower base by design, with the lobby vaults rising above them. The replacement mask covers only the bay half of the slab because a full-depth mask also removed that podium. Gardens, artworks and signs are left out. No usable permitted overhead was found: OneMap imagery tiles returned HTTP 403, Commons had oblique views only, and the published Airbus scene is too coarse to show roof equipment. Roof layout is therefore estimated from oblique photos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH57VR6+72HP, confidence 0.8667",
+      "use": "Tower position, 29.7 degree long-axis angle, 107 m length and pier spacing. Approximate machine-inferred outline, adapted to a slab.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/ritz-carlton-millenia-singapore/14699",
+      "use": "Published height of 129 m and 32 floors, read from the search listing. The page itself refused automated access."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/The_Ritz-Carlton_Millenia_Singapore",
+      "use": "Name, 32 floors, 1996 opening and design by Kevin Roche with DP Architects."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ritz-Carlton_Millenia_Singapore_-_20050505.jpg",
+      "use": "Landward side. Projecting ends, tall base openings, glazed vaults and pale panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ritz-Carlton%2C_Millenia_Singapore_from_Benjamin_Sheares_Bridge.jpg",
+      "use": "Landward window rhythm of wide panes and paired octagons, with a blank crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Floating_Platform_and_Ritz-Carlton_Millenia_Singapore_View_from_Merlion_Park_20130210.JPG",
+      "use": "Bay side. Two tall reveals beneath a flush top row, narrow window columns and low roof equipment."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Ritz-Carlton_Millenia_Hotel_4%2C_Dec_05.JPG",
+      "use": "Depth of the bay-side reveals and projecting window hoods, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Ritz-carlton_Sg.JPG",
+      "use": "End elevation with two columns of 29 octagonal windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Floating_Platform_and_illuminated_East_Coast_Parkway_seen_from_the_sky_observation_deck_of_Marina_Bay_Sands_Singapore.jpg",
+      "use": "Oblique view from above of the freestanding slab, its flat roof and neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://space-solutions.airbus.com/resources/satellite-image-gallery/pleiades-neo/pleiades-neo-marina-bay-singapore",
+      "use": "Published overhead scene, Airbus DS, 10 August 2022. Viewed only for context. The site sits west of the expressway. Too coarse to read the roof layout, skylights or equipment."
+    }
+  ]
+}
