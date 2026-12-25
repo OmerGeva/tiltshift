@@ -3,7 +3,7 @@ import {cityName as name} from './cities.js'
 import {loadAuthors} from './authors.js'
 // A gallery built for a long list. Cards arrive in batches while scrolling,
 // pictures load as they come near and each record loads when it is opened.
-import {download,esc,evidence,grant,notes,rights,zip} from './record.js'
+import {download,esc,evidence,grant,notes} from './record.js'
 
 const $=id=>document.getElementById(id)
 const root=document.documentElement,theme=()=>root.classList.contains('night')?'night':'day'
@@ -100,10 +100,9 @@ async function open(key){
   <div class="facts">
     <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <h2 id="sheet-name">${esc(b.name)}</h2><p>${esc(about)}</p>
-    ${grant(r)}
-    ${rights(r,key)}
+    ${grant(r,key)}
     <div class="actions"><a class="button" href="${esc(map)}">Open in the map</a>${download(r)}</div>
-    ${r.bundle?zip(r)+notes(r):''}
+    ${r.bundle?notes(r):''}
     ${evidence(r)}
   </div>`
   loadAuthors($('record').querySelector('[data-authors]'),key)

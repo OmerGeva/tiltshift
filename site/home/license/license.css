@@ -57,15 +57,27 @@ dialog::backdrop{background:#071026a6;backdrop-filter:blur(6px)}
 .close{position:absolute;top:26px;right:26px;display:grid;place-items:center;width:44px;height:44px;border-radius:15px}
 .close:hover{background:#8882}.close svg{width:22px;height:22px}
 .grant{margin:24px 0 0;padding:6px 18px;border-radius:14px;background:var(--land)}
-.grant div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}
-.grant div+div{border-top:1px solid var(--wall)}
-.grant dt{color:var(--soft)}.grant dd{margin:0;font-weight:550;text-align:right}
-.grant [data-authors][hidden]+div{border-top:0}
+.grant dl{margin:0}
+.grant [data-authors],.license-body dl>div,.model-license summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0}
+.grant [data-authors]:not([hidden])+.model-license,.license-body dl>div,.license-body .rights{border-top:1px solid var(--wall)}
+.grant dt,.model-license summary{color:var(--soft)}
+.grant dd{margin:0;font-weight:550;text-align:right}
+.model-license summary{list-style:none;cursor:pointer}
+.model-license summary::-webkit-details-marker{display:none}
+.model-license summary span{display:inline-flex;align-items:center;gap:8px;font-weight:550;color:var(--ink)}
+.model-license summary svg{width:16px;height:16px;transition:transform 200ms ease}
+.model-license[open] summary svg{transform:rotate(180deg)}
+.model-license::details-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows 220ms ease,content-visibility 220ms allow-discrete}
+.model-license[open]::details-content{grid-template-rows:1fr}
+.license-body{min-height:0;overflow:hidden}
+.license-body>p:not(.rights){padding:4px 0 14px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){
+  .model-license::details-content,.model-license summary svg{transition:none}
+}
 .grant [data-authors] dd{display:grid;gap:4px}
 .grant [data-authors] dd>*{display:inline-flex;gap:7px;align-items:center;justify-content:flex-end}
 .grant [data-authors] svg{width:16px;height:16px;stroke:none;fill:currentColor}
 .facts .rights{margin:0;padding:14px 0 18px;font-size:13px;line-height:1.5;color:var(--soft)}
-.facts .rights+.actions{margin-top:0}
 .facts .download{display:inline-flex;align-items:center;gap:8px;padding-inline:14px;background:transparent;color:var(--ink);border:1px solid var(--wall)}
 .facts .download:hover{background:color-mix(in srgb,var(--wall) 28%,transparent)}
 .download svg{width:16px;height:16px}
