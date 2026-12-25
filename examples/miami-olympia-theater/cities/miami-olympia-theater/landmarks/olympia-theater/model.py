@@ -13,7 +13,10 @@ MARQUEE = [(-5.7, -13), (5.7, -13), (5.7, -9.4), (-5.7, -9.4)]
 
 PLACE = dict(name="Olympia Theater", at=[-80.190479065, 25.774070921],
              group="attraction", angle=181.9, view=[-4, 4, 17, 19.15, 57, 229],
-             detail=60, replace=[FOOTPRINT, MARQUEE])
+             detail=60, replace=[FOOTPRINT, MARQUEE],
+             lot=dict(surface="plaza", ground=[
+                 (-16.4, -10.4), (-6.1, -10.4), (-6.1, -13.3), (6.1, -13.3), (6.1, -10.4), (15.9, -10.4), (15.9, 10.4), (21, 10.4), (21, 11.8),
+                 (31.2, 11.8), (31.2, 42.3), (13.8, 42.3), (13.8, 40.8), (-16.4, 40.8)]))
 
 BRICK = brick("a26f55")
 SHADE = brick("8d5e48")
