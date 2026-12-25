@@ -17,6 +17,8 @@ This uploads immutable assets and a zero-traffic version. Production still requi
 
 ## Reading a release time
 
+For a prepared checkbox, open the **Release checkbox** run and its **publish** job. One GitHub-hosted runner checks the approval and promotes the signed version under the shared release lock. An early click or an outdated base uses the **Release** workflow. Its publish job takes the same lock. A later refresh of other pull requests runs outside the lock.
+
 The publish job summary measures from the GitHub checkbox edit. It includes runner startup, queueing and any automatic retries. The first time ends when Cloudflare acknowledges activation. The second includes confirmation from the public site and the authorship ledger. Allow for further edge propagation and final checks of records and share images. Direct manual workflow runs without a checkbox timestamp omit the timing summary.
 
 If the staged parent or deployment changed, expect a new plan. A changed PR requires fresh approval. If a release failed after merging, inspect the publish log and the live revision at `/api/authorship/head` before rerunning failed jobs. Never force a replacement of main.
