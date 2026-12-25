@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "mumbai-wankhede-stadium/wankhede-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Wankhede Stadium, D Road, Churchgate, Mumbai, as rebuilt for 2011. MEASURED from machine-inferred, approximate outlines: a circle through nine separate Open Buildings roof bays gives the centre, a 95 m mid-roof radius (residuals under 1.3 m), fabric from about 87 to 103 m and eight-degree spacing, which agrees with 45 published roof trusses. The Wikidata point lies about 15 m west of this fitted centre and only confirms identity. PUBLISHED FACTS: 29 m overall stand height and 70 m floodlight masts (each from a single secondary source). ESTIMATED: tier levels and rakes, balcony, facade and pavilion layouts, stand limits, the 89 m radius of the open east and west stands, mast positions, screens, sight screens, roof vents, colours and occupied rooms. The street sides of the north, south and pavilion stands had no usable photo and are generic open concourses. All signs, sponsor boards and screens are blank. The plaza ends a few metres outside the building and there is no modeled street. Overhead comparison used a 10 m Sentinel-2 image, enough for roof sectors but not small equipment. A north-up straight-down preview agrees with it on the covered arcs, the bare pavilion, the open east and west stands and the pitch direction. The compressed files exceed the size target because the exposed ring truss, purlins and three curved seating tiers continue round a ring of about 540 m at both scales. Triangle counts stay within both limits. No permitted high-resolution overhead was found on Wikimedia Commons or OpenAerialMap.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "Open Buildings v3 roof-bay outlines 7JCJWRQG+68FP, 7JCJWRQG+83H7, 7JCJWRQG+R35C, 7JCJWRQG+V5Q8, 7JCJWRQG+W653, 7JCJWRQG+W793, 7JCJWRQG+W94W, 7JCJWRQG+WC47, 7JCJWRQG+VFPR. Confidence 0.859 to 0.911.",
+      "use": "Circle fitted to nine roof-bay outlines, for the centre, the inner and outer fabric radii and the eight-degree bay rhythm",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZF/2026/12/S2C_42QZF_20261212_0_L2A/TCI.tif",
+      "use": "Overhead photo, Copernicus Sentinel-2C, captured 2026-12-12, 10 m pixels. Visual check only. Pale roof fabric covers the north arc, the south-west arc and a short south-east piece. East, west and the south-south-east pavilion have no broad fabric. Round green outfield with a north-south square. Nothing was traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q177067.json?revision=2557802555",
+      "use": "Identity and approximate position check only. The point is imported from another Wikimedia project and was not used for placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Wankhede_Stadium",
+      "use": "Current name, address, 2011 reconstruction of the north and south stands, fabric cantilever roof, roof exhaust fans and end names."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mumbaiindians.com/stadium",
+      "use": "Published stadium height of 29 m, address, stand names and capacity."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.re-thinkingthefuture.com/case-studies/a3625-wankhede-stadium-by-shashi-prabhu-the-oldest-icons-of-cricket-world/",
+      "use": "Read through search excerpts because the page refused a direct request. 45 roof trusses, 22 m cantilever and four 70 m floodlight masts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wankhede_Stadium_as_seen_from_Marine_Lines,_Mumbai.jpg",
+      "use": "East side, January 2024. Blue-grey posts, forked brackets, triangulated ring, screened openings, cream base and orange window bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wankhede_Stadium_(86312941).jpeg",
+      "use": "Interior view. Continuous ring, open purlins, covered and open stands, pavilion balconies, two masts and screen between posts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wankhede_Stadium_Feb2011.jpg",
+      "use": "Three seating tiers, mixed blue, green and grey seats, glazed room over the sight screen and tall lamp frames."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wankhede_Stadium.jpg",
+      "use": "Bowed fabric bays, passages between stands, north-south pitch strips and mast proportion."
+    }
+  ]
+}
