@@ -1,5 +1,5 @@
 // Only run from a clean main checkout. Never check out a candidate in the job
-// with the push key. Build the same merge tree again from the two approved IDs.
+// with write access. Build the same merge tree again from the two approved IDs.
 import {execFileSync} from 'node:child_process'
 import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
@@ -48,7 +48,7 @@ function candidate(){
 // Publish the required check only on the exact, tested merge commit. The PR
 // head never gets a passing queue check, even while production is deploying.
 export function pushMain(commit){
-  if(!process.env.GITHUB_ACTIONS||!base||git('rev-parse',commit+'^1')!==base)
+  if(!process.env.GITHUB_ACTIONS||!base||git('rev-parse',commit+'^1')!==base||git('rev-parse',commit+'^2')!==head)
     throw Error('Expected a queued merge of the tested main revision')
   current()
   const ref='refs/heads/release-candidates/'+commit
