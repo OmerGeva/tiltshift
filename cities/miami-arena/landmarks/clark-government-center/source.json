@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "miami-arena/clark-government-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Stephen P. Clark Government Center, 111 NW 1st Street, the county office tower only. Measured from USGS lidar: position, 2.05 degree angle, 65.6 by 37.2 m stretched octagon with 44.4 m window walls, 5.8 m wide end notches 1.9 m deep, loggia glass about 5.2 m behind the south face, roof deck 148.7 m and parapet 152.5 m above local ground, 24 window rows at 4.12 m spacing and six rooftop frames near 158.7 m with isolated returns to 165.4 m. Estimated: 1.8 m pane height, 28 bays per side, 21.3 m loggia height, pier widths, east notch depth matched to the west, plant sizes, frame shape and lights. The Metrorail station, glazed atrium, bridges and octagonal commission chamber are separate structures and are left to the live map. The live map draws one podium outline that continues below the tower, so its low slab shows inside the open loggia. The survey has plaza level returns there, so the model keeps the loggia open. No lettering or public art is modeled.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.19715,25.77505,-80.19555,25.77625&bboxSR=4326&imageSR=3857&size=1200,1000&format=png&f=image",
+      "use": "USGS National Map NAIP Plus orthoimage, capture date not stated by the export. Overhead comparison: stretched octagonal roof inside a pale parapet, dark deck, central banks of plant, pale raised roof at the northeast, open lattice frames. Atrium abuts the north side, the station lies east and a separate octagonal chamber lies south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Government_Center_building_from_the_Miami_Main_Library.JPG",
+      "use": "South side. 24 dark window ribbons, blank stone bevels, tall blank band below the offices and four open bays between broad piers at the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:North_side_of_Government_Center_building,_Miami.JPG",
+      "use": "North side. Matching ribbon windows, narrow mullions and blank stone bevels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Government_Center_from_East.jpg",
+      "use": "East end. A narrow recess with one small window at each floor, open at the roofline."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Stephen_P._Clark_Government_Center",
+      "use": "Current name, address, 1985 opening, 28 storeys and published height of 510 feet."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, 41 EPT nodes covering an 170 m square centered at 80.19645 W, 25.77555 N. EPSG 3857. 595,948 returns, with noise classes 7 and 18 excluded. Ground datum 2.4 m.",
+      "use": "Tower position, angle, outline, parapet and roof heights, window row spacing and rooftop equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
