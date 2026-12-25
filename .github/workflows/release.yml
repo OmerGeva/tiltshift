@@ -162,7 +162,7 @@ jobs:
       always() && !cancelled() && inputs.operation == 'release' && needs.plan.result == 'success' &&
       (needs.stage.result == 'success' || (needs.plan.outputs.kind == 'code' && needs.build.result == 'success'))
     outputs:
-      restaged: ${{ steps.activate.outputs.restaged }}
+      restaged: ${{ steps.activate.outputs.restaged || steps.merge.outputs.restaged }}
     concurrency:
       group: release
       queue: max
@@ -177,6 +177,7 @@ jobs:
       - *main
       - *node
       - if: needs.plan.outputs.kind == 'code'
+        id: merge
         run: |
           gh auth setup-git
           node scripts/release-queue.mjs merge
@@ -197,10 +198,10 @@ jobs:
         run: |
           gh auth setup-git
           node scripts/catalog-publish.mjs "$RUNNER_TEMP/catalog"
-      - if: needs.plan.outputs.kind == 'code'
+      - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with: {python-version: '3.13'}
-      - if: needs.plan.outputs.kind == 'code'
+      - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -208,9 +209,9 @@ jobs:
           git fetch --quiet origin main
           git checkout --quiet --detach origin/main
           test "$(git rev-parse HEAD^{tree})" = "$TREE"
-      - if: needs.plan.outputs.kind == 'code'
+      - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
         run: npm run setup -- --no-browser
-      - if: needs.plan.outputs.kind == 'code'
+      - if: needs.plan.outputs.kind == 'code' && !steps.merge.outputs.restaged
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
