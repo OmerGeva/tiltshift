@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {blend,results,search,streetOnly,where} from '../../hosting/search.js'
+import {blend,results,search,streetOnly,where} from '../../hosting/addresses.js'
 import {stripWidth} from '../../site/ui/strip.js'
 import {fits,indexPlaces,matchPlaces,needsStreet,nextPace,pauseFor,settled,terms,tidy,worthAsking} from '../../site/ui/query.js'
 

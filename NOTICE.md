@@ -45,7 +45,7 @@ The world example can request live [OpenFreeMap](https://openfreemap.org/) tiles
 
 MapLibre GL JS is a separate peer dependency, not part of the SDK files, under [BSD-3-Clause](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt). The website build writes its notice to `dist/maplibre-license.txt`, together with those of the packages compiled into it. Keep that file with redistributions. The optional WebGPU build in `dist/maplibre-webgpu` is a modified copy of [MapLibre GL JS 6.23.0](https://github.com/maplibre/maplibre-gl-js/tree/09dcd1c14) (commit `09dcd1c14`) under the same license. Its notices and a README on the changes are next to it. The standalone city scene does not load MapLibre.
 
-The address search on tiltshiftmaps.com is powered by [Geoapify](https://www.geoapify.com/), with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). It is a live service of the website. The SDK and self-hosted maps do not contact it, and no results are distributed here. See [address search](https://github.com/tiltshift-maps/tiltshift/blob/main/docs/integration/search.md).
+The address search on tiltshiftmaps.com is powered by [Geoapify](https://www.geoapify.com/), with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). It is a live service of the website. The SDK and self-hosted maps do not contact it, and no results are distributed here. See [address search](https://github.com/tiltshift-maps/tiltshift/blob/main/docs/integration/address-search.md).
 
 ## Font
 

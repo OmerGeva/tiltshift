@@ -3,7 +3,7 @@ import {frame,snapshot} from './snapshot.js'
 import cities from '../.cache/share-index.json' with {type:'json'}
 import {describe,sharePage} from './share.js'
 import worker from './worker.js'
-import {search} from './search.js'
+import {search} from './addresses.js'
 import {authorship} from './authorship/api.js'
 import deployment from '../.cache/authorship.json' with {type:'json'}
 

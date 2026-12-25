@@ -2,7 +2,7 @@
 
 The bar at the top left has the city and, after a divider, a search. It finds landmarks in the detailed cities, and addresses, streets and places anywhere in the world.
 
-Landmarks come from the catalog that the page already has, so they answer every key press without a request. Addresses come from `/search`. The [Worker](../../hosting/search.js) asks [Geoapify](https://www.geoapify.com/address-autocomplete/) with a key that never reaches the browser. [query.js](../../site/ui/query.js) has the rules that both sides share, such as when a text is worth a request.
+Landmarks come from the catalog that the page already has, so they answer every key press without a request. Addresses come from `/search`. The [Worker](../../hosting/addresses.js) asks [Geoapify](https://www.geoapify.com/address-autocomplete/) with a key that never reaches the browser. [query.js](../../site/ui/query.js) has the rules that both sides share, such as when a text is worth a request.
 
 ## The city menu
 
@@ -48,7 +48,7 @@ The free plan requires the Geoapify credit, and the data requires the one for Op
 ## Check it
 
 ```sh
-node --test tests/integration/search.test.mjs
+node --test tests/integration/addresses.test.mjs
 npm run build && node tests/web/search.mjs
 ```
 

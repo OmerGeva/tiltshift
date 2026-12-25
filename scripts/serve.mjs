@@ -13,7 +13,7 @@ const port=Number(process.env.PORT||4827),host=process.env.HOST||'127.0.0.1';
  * from .env.local. Without a key the page only finds landmarks. */
 async function suggest(req,res){
   try{process.loadEnvFile('.env.local')}catch{/* Optional */}
-  const {search}=await import('../hosting/search.js');
+  const {search}=await import('../hosting/addresses.js');
   const {cities}=JSON.parse(await readFile('tiles/catalog.json','utf8'));
   const answer=await search(new Request(new URL(req.url,'http://localhost'),{method:req.method,headers:{'sec-fetch-site':req.headers['sec-fetch-site']??''}}),process.env,undefined,cities);
   res.writeHead(answer.status,Object.fromEntries(answer.headers)).end(Buffer.from(await answer.arrayBuffer()));

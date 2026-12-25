@@ -1,5 +1,5 @@
 // Address suggestions for the map. The key stays here, and one secret turns
-// the feature off without a deploy. See docs/integration/search.md.
+// the feature off without a deploy. See docs/integration/address-search.md.
 import {fits,terms,tidy,worthAsking} from '../site/ui/query.js'
 
 const upstream='https://api.geoapify.com/v1/geocode/autocomplete'
