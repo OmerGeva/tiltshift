@@ -6,18 +6,47 @@ import {previousHead} from './authorship.mjs'
 import {appendFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim()
 const api=path=>JSON.parse(execFileSync('gh',['api',path],{encoding:'utf8',maxBuffer:16*1024*1024}))
+// A cached render is still decoded and audited by the current publisher.
+// Only ignore paths known to have no effect on rendering or source checks.
+const orchestration=/^(?:\.github\/workflows\/release(?:-comment)?\.yml|scripts\/(?:model-artifact|release-comment|release-queue|authorship|catalog-publish|promote)\.mjs|scripts\/build-fork-model\.sh|tests\/(?:integration\/[^/]+|authorship|release-comment)\.test\.mjs|AGENTS\.md|README\.md)$/
+const generated=/^(?:cities\/[^/]+\/landmarks\/|examples\/[^/]+\/cities\/|site\/home\/license\/(?:records\/|downloads\/|portraits\/|buildings\.json$|datasets\.json$)|hosting\/lot-previews\.json$|hosting\/shares\/|site\/ui\/lots\.json$|tests\/website\/audit\.json$|tiles\.json$)/
+const paths=(...refs)=>git('diff','--no-renames','--name-only','-z',...refs).split('\0').filter(Boolean)
+
+function sameRegistrations(base,tip,head,modified){
+  const registry='compiler/lot_surveys.json'
+  const read=(ref,path)=>JSON.parse(git('show',ref+':'+path))
+  const before=read(base,registry),after=read(tip,registry)
+  const roots=new Set()
+  for(const file of modified){
+    if(/^examples\/[a-z0-9-]+\/README\.md$/.test(file))continue
+    const city=file.match(/^((?:examples\/[a-z0-9-]+\/)?cities\/[a-z0-9-]+)\//)
+    if(!city)return false
+    roots.add(city[1])
+  }
+  // register() checks every dataset in the city, including newly added
+  // registrations that shadow an existing key. Use the tested merge tree.
+  if(!roots.size)return false
+  const tree=git('merge-tree','--write-tree',base,head)
+  for(const root of roots){
+    const {datasets}=read(tree,root+'/source.json')
+    if(!datasets||!Object.keys(datasets).length)return false
+    for(const key of Object.keys(datasets))if(!isDeepStrictEqual(before[key],after[key]))return false
+  }
+  return true
+}
 export function compatible(base,tip,head){
   if(![base,tip,head].every(s=>/^[a-f0-9]{40}$/.test(s)))return false
   if(base===tip)return true
   if(git('merge-base',base,tip)!==base)return false
-  const files=git('diff','--name-only',base,tip).split('\n')
-  const modified=git('diff','--name-only',base+'...'+head).split('\n')
-  const targets=modified.map(path=>path.startsWith('examples/')?path.split('/').slice(0,2).join('/'):path.split('/').slice(0,4).join('/'))
-  const orchestration=/^(?:\.github\/workflows\/release(?:-comment)?\.yml|scripts\/(?:model-artifact|release-comment)\.mjs|AGENTS\.md|README\.md)$/
-  return files.every(path=>orchestration.test(path)||path.startsWith('docs/')||path.startsWith('.agents/skills/')||!targets.some(folder=>path.startsWith(folder+'/'))&&
-    /^(?:cities\/[^/]+\/landmarks\/|examples\/[^/]+\/cities\/|site\/home\/license\/(?:records\/|downloads\/|portraits\/|buildings\.json$|datasets\.json$)|hosting\/lot-previews\.json$|hosting\/shares\/|site\/ui\/lots\.json$|tests\/website\/audit\.json$|tiles\.json$)/.test(path))
+  const files=paths(base,tip),modified=paths(base+'...'+head)
+  const targets=modified.map(path=>path.split('/').slice(0,path.startsWith('examples/')?2:4).join('/'))
+  return files.every(path=>{
+    if(path==='compiler/lot_surveys.json')return sameRegistrations(base,tip,head,modified)
+    return orchestration.test(path)||path.startsWith('docs/')||path.startsWith('.agents/skills/')||
+      generated.test(path)&&!targets.some(folder=>path===folder||path.startsWith(folder+'/'))
+  })
 }
 export async function sameSurvey(base,tip){
   const pin=ref=>JSON.parse(git('show',ref+':tiles.json'))

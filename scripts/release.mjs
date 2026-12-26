@@ -247,7 +247,14 @@ async function main(){
   await node('scripts/tiles.mjs',...(made||take?['pull','--models']:[]))
   await node('scripts/model.mjs','sources')
   await leftovers()
-  const models=await pending(),lots=await pendingLots(path=>git('rev-parse','HEAD:'+path)),from=pull&&inputs()
+  // One inventory instead of spawning Git once per standalone model.
+  const trees=new Map(git('ls-tree','-rd','--format=%(path)%x09%(objectname)','HEAD','examples')
+    .split('\n').map(line=>line.split('\t')))
+  const models=await pending(),lots=await pendingLots(path=>{
+    const id=trees.get(path)
+    if(!id)throw Error('Missing committed lot '+path)
+    return id
+  }),from=pull&&inputs()
   const all=[...models,...lots.map(l=>[l.city,l.id])],names=releaseNames(all)
   if(!all.length)throw Error('Every model here is already live')
   let images,review
@@ -277,12 +284,15 @@ async function main(){
     await processLots(lots,process.env.BULK_REVIEW_ARCHIVE?4:1,compile)
     review=reviewText(await rows(models,lots))
     // A lot was rendered on the live map while it was built.
-    images=await screenshots(models.length?review.rows[0]:await onMap(lots[0]),node)
     const local=dry||made
+    // In isolated builds tiles.json stays pinned (dry-run). The gallery and
+    // review use separate outputs. Never overlap a real upload with review.
+    const capture=async()=>{images=await screenshots(models.length?review.rows[0]:await onMap(lots[0]),node)}
+    if(!local||!models.length)await capture()
     if(models.length){
       say(local?'Making the license page':'Uploading the tiles and making the license page')
       // The upload is not visible to anyone until tiles.json is on main.
-      const work=await Promise.allSettled([page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[])])
+      const work=await Promise.allSettled([...(local?[capture()]:[]),page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[])])
       const failed=work.find(w=>w.status==='rejected')
       if(failed)throw failed.reason
     }

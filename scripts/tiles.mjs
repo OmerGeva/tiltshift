@@ -81,6 +81,9 @@ const prefix=(list,id,name)=>{
   const found=/^([a-z0-9-]+)\/city\.json$/.exec(name),data=found&&store(list,id,found[1])
   return data?`{"store":${JSON.stringify(data)},`:''
 }
+export function samePrefix(old,list,id,name){
+  return prefix(old,old.pin.id,name)===prefix(list,id,name)
+}
 const wrap=(data,head)=>head?Buffer.concat([Buffer.from(head),data.subarray(1)]):data
 const unwrap=(data,head)=>head&&data.subarray(0,Buffer.byteLength(head)).equals(Buffer.from(head))?
   Buffer.concat([Buffer.from('{'),data.subarray(Buffer.byteLength(head))]):data
@@ -174,7 +177,11 @@ async function publish(...flags){
   const index=JSON.stringify({version:2,folders,files,packed:FORMAT}),id=sha(index).slice(0,16),list=parse(index,id)
   // Prepare the folder first. Then a failed upload can simply run again.
   const stage=resolve('.cache/release',id),own=names.filter(n=>where(n)===null)
-  const same=own.filter(n=>!changed.includes(n)&&!/^[^/]+\/city\.json$/.test(n)),send=own.filter(n=>!same.includes(n))
+  // The pinned hash excludes the city storage prefix. Only server-copy a
+  // manifest if its relative addresses are also identical in this release.
+  const changedSet=new Set(changed)
+  const same=own.filter(n=>old&&!changedSet.has(n)&&samePrefix(old,list,id,n))
+  const copies=new Set(same),send=own.filter(n=>!copies.has(n))
   await pool(own,32,async n=>{
     const file=join(stage,n)
     await mkdir(dirname(file),{recursive:true})
