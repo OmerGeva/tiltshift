@@ -112,7 +112,8 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
     canvasContextAttributes:{powerPreference:'high-performance'},
     ...start,elevation:altitude,...host,style:style??stock
   };
-  const apart=style?undefined:plots(()=>directory.cities,host.transformRequest);
+  const relief=(worldTerrain==='us'||worldTerrain==='global')&&!style&&world!==false;
+  const apart=style?undefined:plots(()=>directory.cities,host.transformRequest,relief);
   if(apart)settings.transformRequest=apart.route;
   const earth=stock&&!settings.bounds&&!settings.hash&&(settings.zoom??0)>12?laterEarth(stock):undefined;
   const cover=coverRoot(landCover);
@@ -122,7 +123,6 @@ export async function createMap(options:Options,preview?:Handover&{around<T>(mak
       customAttribution:[...(typeof custom==='string'?[custom]:custom),dataCredit,...(cover?[coverCredit(cover)]:[])]};
   }
   const plain=!style&&!host.canvasContextAttributes;
-  const relief=(worldTerrain==='us'||worldTerrain==='global')&&!style&&world!==false;
   const device=wantsGPU(renderer,plain)?await patient((HostMap as DeviceSource).requestWebGPUDevice?.()):undefined;
   settings.webgpuDevice=device;
   // Somebody may have started to drag while the GPU answered.

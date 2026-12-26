@@ -1,3 +1,4 @@
+import {terrarium} from './foundation-terrain';
 import type {Map as Host} from 'maplibre-gl';
 import {local,type Region} from './catalog';
 
@@ -37,7 +38,7 @@ export function bindTerrain(map:Host,regions:Region[],scope:WorldTerrain){
     if(active){
       if(!map.getSource(source))map.addSource(source,{
         type:'raster-dem',encoding:'terrarium',tileSize:256,maxzoom:15,
-        tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+        tiles:[terrarium+'{z}/{x}/{y}.png'],
         attribution:credit
       });
       map.setCenterClampedToGround(true);
