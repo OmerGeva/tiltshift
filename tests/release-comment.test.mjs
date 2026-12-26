@@ -118,7 +118,8 @@ test('the comment follows the release and offers another try',async()=>{
     return log[0]?.[2].body
   }
   assert.match(await report('building'),/Building/)
-  assert.match(await report('live',{merged:true}),/Live on/)
+  assert.match(await report('live',{merged:true}),/map\?city=boston&place=hall/)
+  assert.match(await report('live',{merged:true,files:['src/map.ts']}),/Live on/)
   assert.match(await report('failed'),/- \[ \] \*\*Release/)
   assert.match(await report('failed',{merged:true}),/Re-run failed jobs/)
   assert.equal(await report('building',{},{head:newer}),undefined,'a newer push has its own comment')
@@ -266,4 +267,44 @@ test('refresh waits through overlapping approvals including a failed publication
   waits=0
   await settle('root','1',api,async()=>{waits++},1)
   assert.equal(waits,1)
+})
+
+test('the prepared checkbox keeps its timing and links directly to the published standalone model',async()=>{
+  const path='examples/market/cities/saigon-market/landmarks/market/'
+  const {api,log}=site({body:comment(head),files:[path+'model.py',path+'source.json']})
+  const timed=(url,...args)=>url.endsWith('/actions/runs/98')?{created_at:'2026-12-26T07:26:26Z'}:api(url,...args)
+  await main(['ready'],{repo,pull:'7',event:{inputs:{head}},run:run+'/98',api:timed,
+    preparedBase:newer,nowISO:'2026-12-26T07:30:15Z'})
+  const ready=log[0][2].body,event=edit(tick(ready),ready)
+  assert.match(ready,/Preparation 3m 49s/)
+  event.comment.updated_at='2026-12-26T07:44:22Z'
+  const urls=[]
+  await main(['report','live'],{repo,pull:'7',event,run,api,nowISO:'2026-12-26T07:44:47Z',
+    request:async url=>{
+      urls.push(url)
+      return new Response('<meta property="og:title" content="Binh Tay Market · Ho Chi Minh City">')
+    }})
+  assert.deepEqual(urls,['https://tiltshiftmaps.com/map?city=saigon-market&place=market'])
+  const body=log.at(-1)[2].body
+  assert.ok(body.includes('[Binh Tay Market]('+urls[0]+') · Ho Chi Minh City'))
+  assert.ok(body.includes('Preparation 3m 49s · Approval to live 25s · [View deployment logs]('+run+')'))
+})
+
+test('a release uses its own PR paths, handles missing metadata and excludes removed models',async()=>{
+  const {api,log}=site({body:comment(head,'building',run)})
+  const wrapped=(url,...args)=>{
+    if(url.includes('/files?'))return [
+      {filename:'cities/boston/landmarks/old/model.py',status:'removed'},
+      {filename:'cities/boston/landmarks/city-hall/model.py'},
+      {filename:'cities/boston/landmarks/park/source.json'}]
+    if(url.endsWith('/99/jobs'))return {jobs:[{name:'publish',conclusion:'success',completed_at:'2026-12-26T07:44:47Z'}]}
+    return api(url,...args)
+  }
+  await main(['report','live'],{repo,pull:'7',event:{inputs:{head,approved_at:'2026-12-26T07:44:22Z'}},
+    run:run+'/99',api:wrapped,request:async()=>{throw Error('timeout')}})
+  const body=log.at(-1)[2].body
+  assert.match(body,/City Hall.*city=boston&place=city-hall/)
+  assert.match(body,/city=boston&place=park/)
+  assert.doesNotMatch(body,/place=old|NaN/)
+  assert.match(body,/Approval to live 25s/)
 })

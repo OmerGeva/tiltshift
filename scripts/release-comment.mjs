@@ -25,13 +25,58 @@ const recipe=/^(?:examples\/[a-z0-9-]+\/)?cities\/[a-z0-9-]+\/landmarks\/[a-z0-9
 const example=/^examples\/[a-z0-9-]+\/(?:README\.md|cities\/[a-z0-9-]+\/(?:city|source)\.json)$/
 export const forkModel=files=>files.length<=100&&files.some(f=>recipe.test(f))&&files.every(f=>recipe.test(f)||example.test(f))
 
-export function comment(head,state='offer',run=''){
+function elapsed(start,end){
+  const seconds=Math.round((Date.parse(end)-Date.parse(start))/1000)
+  if(!Number.isFinite(seconds)||seconds<0)return
+  return (seconds>=60?Math.floor(seconds/60)+'m ':'')+seconds%60+'s'
+}
+
+// Derive destinations only from this PR's paths, even in a combined release.
+// Names from public pages are display text only. Never use them as URLs.
+async function liveLinks(files,request){
+  const places=new Map()
+  for(const {filename,status} of files){
+    if(status==='removed')continue
+    const match=/^(?:examples\/[a-z0-9-]+\/)?cities\/([a-z0-9-]+)\/landmarks\/([a-z0-9-]+)\//.exec(filename)
+    if(match){
+      const [,city,id]=match
+      places.set(city+'/'+id,{city,id})
+    }
+  }
+  const rows=await Promise.all([...places.values()].slice(0,100).map(async({city,id},i)=>{
+    const url='https://tiltshiftmaps.com/map?city='+city+'&place='+id
+    const title=slug=>slug.replace(/-/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase())
+    let name=title(id),location=title(city.endsWith('-'+id)?city.slice(0,-id.length-1):city)
+    if(i<8&&request)try{
+      const response=await request(url,{redirect:'error',signal:AbortSignal.timeout(2500)})
+      const label=response.ok&&/<meta property="og:title" content="([^"]{1,240})"/.exec(await response.text())?.[1]
+      if(label&&label.includes(' · ')){
+        const clean=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"')
+          .replace(/[\r\n]/g,' ').replace(/[\\[\]*_`<>@~]/g,'\\$&')
+        const split=label.lastIndexOf(' · ')
+        name=clean(label.slice(0,split))
+        location=clean(label.slice(split+3))
+      }
+    }catch{ /* A slow title lookup must never hide a verified release. */ }
+    return '['+name+']('+url+') · '+location
+  }))
+  if(places.size>rows.length)rows.push('And '+(places.size-rows.length)+' more models')
+  return rows.join('  \n')
+}
+
+function liveText(run,links,prepared,deployed){
+  const status=links?'**🟢 Deployed successfully**\n\n'+links:'**Live on [tiltshiftmaps.com](https://tiltshiftmaps.com/map)**'
+  const times=[prepared&&'Preparation '+prepared,deployed&&'Approval to live '+deployed].filter(Boolean)
+  return status+'\n\n'+[...times,'[View deployment logs]('+run+')'].join(' · ')
+}
+
+export function comment(head,state='offer',run='',live){
   const at='`'+head.slice(0,7)+'`',box=`${empty}\n\nReview the changes first. Checking this box approves ${at} for testing, merge and production deployment. Requires write access.`
   const text={
     offer:box,
     queued:`**Queued ${at}** · [releases](${run})`,
     building:`**Building ${at}** · [progress](${run})\n\nThis takes a few minutes. Nothing is live yet.`,
-    live:`**Live on [tiltshiftmaps.com](https://tiltshiftmaps.com/map)** · [details](${run})`,
+    live:live??liveText(run),
     failed:`The last release stopped · [see why](${run})\n\n${box}`,
     stuck:`**Merged, but the site was not updated** · [see why](${run})\n\nChoose **Re-run failed jobs** there to try again.`
   }[state]
@@ -88,8 +133,18 @@ export async function settle(root,id,api=github,pause=sleep,rounds=36){
   }catch{console.warn('Queue status unavailable. Refreshing against current main.')}
 }
 
-export async function main([action,state],{repo,event,run,pull,preparedBase,api=github,attempt='1'}){
+export async function main([action,state],{repo,event,run,pull,preparedBase,api=github,request,nowISO=new Date().toISOString(),attempt='1'}){
   const root='repos/'+repo
+  const timing=(id,end)=>{
+    if(!/^[1-9]\d*$/.test(id??''))return
+    try{
+      const path=root+'/actions/runs/'+id
+      const started=api(path)?.created_at
+      if(!started)return
+      const finished=end||api(path+'/jobs').jobs.find(j=>j.name==='stage'&&j.conclusion==='success')?.completed_at
+      return elapsed(started,finished)
+    }catch{return}
+  }
   // A PR can keep its original base.sha across many successful merges.
   // The branch ref is the parent to compare with a refreshed preparation.
   const mainTip=()=>api(root+'/git/ref/heads/main').object.sha
@@ -139,7 +194,8 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     // A later push, click or failed release takes precedence.
     if(old?.body!==comment(head))return
     const id=run.split('/').pop()
-    const note=`<!-- prepared ${id} ${preparedBase} -->\n**Ready to ship** · [Staged build](${run}) against \`${preparedBase.slice(0,7)}\`\n\n`
+    const duration=timing(id,nowISO)
+    const note=`<!-- prepared ${id} ${preparedBase} -->\n**Ready to ship** · [Staged build](${run}) against \`${preparedBase.slice(0,7)}\`${duration?' · Preparation '+duration:''}\n\n`
     return write(old,pull,comment(head).replace(empty,note+empty))
   }
   if(action==='start'||action==='promote'){
@@ -191,7 +247,24 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     // After a new push the comment offers that one instead.
     const approved=event.inputs?.head||mark.exec(event.comment?.body??'')?.[1]
     if(approved&&approved!==head)return
-    return write(old,pull,comment(head,state==='failed'&&now.merged?'stuck':state,run))
+    let live
+    if(state==='live'){
+      let links
+      try{links=await liveLinks(api(root+'/pulls/'+pull+'/files?per_page=100'),request)}
+      catch{console.warn('Cannot read model paths for the release comment')}
+      const body=event.comment?.body??''
+      const prepared=staged.exec(body)?.[1]||event.inputs?.prepared_run
+      const approved=event.comment?.updated_at||event.inputs?.approved_at
+      const id=run.split('/').pop()
+      let end=nowISO
+      if(event.inputs&&/^[1-9]\d*$/.test(id))try{
+        const jobs=api(root+'/actions/runs/'+id+'/jobs').jobs
+        end=jobs.find(j=>j.name==='publish'&&j.conclusion==='success')?.completed_at||end
+      }catch{ /* Use the reporting time if job metadata is unavailable. */ }
+      const duration=/ · Preparation ((?:\d+m )?\d+s)$/m.exec(body)?.[1]||timing(prepared||id)
+      live=liveText(run,links,duration,elapsed(approved,end))
+    }
+    return write(old,pull,comment(head,state==='failed'&&now.merged?'stuck':state,run,live))
   }
   throw Error('Use offer, refresh, ready, start, promote or report STATE')
 }
@@ -199,7 +272,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,GITHUB_EVENT_PATH:path,GITHUB_SERVER_URL:server,GITHUB_RUN_ID:id,PULL:pull}=process.env
   if(process.argv[2]==='refresh')await settle('repos/'+repo,id)
-  const result=await main(process.argv.slice(2),{repo,pull,preparedBase:process.env.BASE,attempt:process.env.GITHUB_RUN_ATTEMPT,
+  const result=await main(process.argv.slice(2),{repo,pull,request:fetch,preparedBase:process.env.BASE,attempt:process.env.GITHUB_RUN_ATTEMPT,
     event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
   if(process.argv[2]==='promote'&&result?.approved){
     const {head,prepared_run,base}=result.approved
