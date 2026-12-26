@@ -31,10 +31,26 @@ function within(cities:readonly Region[],x:number,y:number) {
   });
 }
 
+/** Keep the last few results of split(). Close up, the host asks for the same
+ * tile once for every level it overzooms to, and again as the view turns. */
+export function memo(run:typeof split,size=4):typeof split {
+  const kept:{x:number;y:number;tile:Uint8Array;lots:Region[];result:ArrayBuffer}[]=[];
+  return (tile,x,y,lots)=>{
+    const now=new Uint8Array(tile);
+    const at=kept.findIndex(k=>k.x===x&&k.y===y&&k.tile.length===now.length&&
+      k.lots.length===lots.length&&k.lots.every((lot,i)=>lot===lots[i])&&k.tile.every((b,i)=>b===now[i]));
+    const own=at<0?{x,y,tile:now,lots,result:run(tile,x,y,lots)}:kept.splice(at,1)[0];
+    kept.unshift(own);
+    kept.length=Math.min(kept.length,size);
+    // The host moves the buffer that it gets to a worker, so keep this one.
+    return own.result.slice(0);
+  };
+}
+
 /** Route the tiles with a lot through split(). */
 export function plots(cities:()=>readonly Region[],inner?:RequestTransformFunction|null) {
   // Each map has its own catalog.
-  const scheme='tiltshift-plots-'+maps++;
+  const scheme='tiltshift-plots-'+maps++,apart=memo(split);
   addProtocol(scheme,async(request,abort)=>{
     const mark=request.url.lastIndexOf('#'),url=request.url.slice(scheme.length+3,mark);
     const [x,y]=request.url.slice(mark+1).split('/').map(Number);
@@ -44,7 +60,7 @@ export function plots(cities:()=>readonly Region[],inner?:RequestTransformFuncti
     const data=await response.arrayBuffer();
     let result=data;
     // The tile still serves as it is.
-    try{result=split(data,x,y,within(cities(),x,y));}catch(error){console.warn(error);}
+    try{result=apart(data,x,y,within(cities(),x,y));}catch(error){console.warn(error);}
     return {data:result,cacheControl:response.headers.get('Cache-Control'),expires:response.headers.get('Expires')};
   });
   const route=(request:RequestParameters):RequestParameters=>{
