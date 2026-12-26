@@ -62,6 +62,28 @@ await session(async(browser,site)=>{
   assert.ok(!(await rows()).includes('Berlin'))
   assert.deepEqual(errors,[]);await page.close()
 
+  // A list too long for the window shows an arrow wherever there is more.
+  {
+    const {page,errors}=await open('&city=new-york')
+    const menu=page.locator('.menu:visible'),shows=()=>menu.evaluate(m=>['before','after'].map(e=>getComputedStyle(m,'::'+e).pointerEvents==='auto'))
+    const press=async edge=>{
+      const box=await menu.boundingBox(),from=await menu.evaluate(m=>m.scrollTop)
+      await page.mouse.click(box.x+box.width/2,edge==='below'?box.y+box.height-12:box.y+12)
+      await page.waitForFunction(from=>document.getElementById('place-menu').scrollTop!==from,from)
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+    }
+    await page.locator('#place-button').click()
+    await page.keyboard.press('Home');await page.waitForFunction(()=>document.querySelector('#place-menu').matches('.below:not(.above)'))
+    assert.deepEqual(await shows(),[false,true])
+    await press('below');assert.deepEqual(await shows(),[true,true])
+    await press('above');assert.deepEqual(await shows(),[false,true])
+    await page.keyboard.press('End');await page.waitForFunction(()=>document.querySelector('#place-menu').matches('.above:not(.below)'))
+    // The row in use is never under an arrow.
+    await page.keyboard.press('PageUp');await page.keyboard.press('PageUp')
+    const clear=await menu.evaluate(m=>{const a=m.querySelector('.active').getBoundingClientRect(),b=m.getBoundingClientRect();return a.top-b.top>=40&&b.bottom-a.bottom>=40})
+    assert.ok(clear,'the active row is clear of the arrows')
+    assert.deepEqual(errors,[]);await page.close()
+  }
   for(const viewport of [{width:320,height:568},{width:667,height:330}]){
     const {page,errors}=await open('&city=new-york',{viewport,hasTouch:true})
     for(const id of ['city','place']){

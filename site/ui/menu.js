@@ -21,6 +21,11 @@ export function addMenu(select,button){
     button.setAttribute('aria-label',select.getAttribute('aria-label')+(text?': '+text:''))
     if(!list.hidden)fill()
   }
+  // Scrollbars can be hidden, so an arrow at either edge says there is more.
+  function edges(){
+    list.classList.toggle('above',list.scrollTop>4)
+    list.classList.toggle('below',list.scrollHeight-list.clientHeight-list.scrollTop>4)
+  }
   function mark(i,scroll){
     rows[active]?.li.classList.remove('active')
     active=i
@@ -42,6 +47,7 @@ export function addMenu(select,button){
     })
     list.replaceChildren(...rows.map(r=>r.li))
     mark(rows.findIndex(r=>r.option.selected),'center')
+    edges()
   }
   function open(){
     list.hidden=false
@@ -78,6 +84,15 @@ export function addMenu(select,button){
       if(rows[i].option.text.toLowerCase().startsWith(text)){mark(i,'nearest');return}
     }
   }
+  list.addEventListener('scroll',edges,{passive:true})
+  new ResizeObserver(edges).observe(list)
+  // Only the arrows are the list itself. The rows cover the rest.
+  list.addEventListener('click',e=>{
+    if(e.target!==list)return
+    const box=list.getBoundingClientRect(),down=e.clientY>box.top+box.height/2
+    const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+    list.scrollBy({top:(down?1:-1)*(list.clientHeight-100),behavior:still?'instant':'smooth'})
+  })
   button.addEventListener('click',()=>list.hidden?open():close(true))
   button.addEventListener('keydown',e=>{
     if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return
